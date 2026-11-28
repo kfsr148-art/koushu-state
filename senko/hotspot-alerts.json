@@ -1,5 +1,5 @@
 {
- "at": 1795880344,
+ "at": 1795909502,
  "third": [
   {
    "key": "panel.html｜function send｜1795670837",
@@ -43,28 +43,6 @@
     "v1506：判定の一言が助言の頭・結論は一度だけ・受け直し・緩急と間・麻雀の言葉98語・声はAAC(m4a 24kHz 48k)・30秒以内（公開の荷 780MB）",
     "v1547：判定画面に「ここ変」の釦（押した部品の字と配牌・人格・方言・金の丸・版をエラー送りと同じ道で送る・一言は任意）（枠 三百七十三）",
     "v1549・panel v281：パネルの『指さす』でゲームの画面を指せるようにし、『ここ変』と送りの仕掛けを消す（枠 三百九十五）"
-   ]
-  },
-  {
-   "key": "advice-tone-core.js｜const body｜1795650211",
-   "file": "advice-tone-core.js",
-   "part": "const body",
-   "n": 4,
-   "why": [
-    "advscan: 助言の通し読みの数え上げ（枝・本流に入れない）",
-    "本体と助言の核を v1536 に戻す（雲の数え上げの枝の押し戻しで作りかけが main に入ったため・検査 ADV_TEXT の食い違いで配信が止まっていた）",
-    "v1537：助言の組み立てを通し読みで直した（受け直しはつなぎ言葉で・中身のない一文と口癖の切れ端を出さない・語尾の二重（武士・大阪）・同じ語尾の連続をつなぐ／体言止め／問いかけで"
-   ]
-  },
-  {
-   "key": "koushu-handan.html｜const body｜1795650211",
-   "file": "koushu-handan.html",
-   "part": "const body",
-   "n": 4,
-   "why": [
-    "advscan: 助言の通し読みの数え上げ（枝・本流に入れない）",
-    "本体と助言の核を v1536 に戻す（雲の数え上げの枝の押し戻しで作りかけが main に入ったため・検査 ADV_TEXT の食い違いで配信が止まっていた）",
-    "v1537：助言の組み立てを通し読みで直した（受け直しはつなぎ言葉で・中身のない一文と口癖の切れ端を出さない・語尾の二重（武士・大阪）・同じ語尾の連続をつなぐ／体言止め／問いかけで"
    ]
   },
   {
@@ -293,78 +271,6 @@
    "changed": "panel-core.js",
    "missing": "panel-check.js",
    "conf": 81
-  },
-  {
-   "key": "a06717772｜ver.txt",
-   "sha": "a06717772",
-   "s": "本体と助言の核を v1536 に戻す（雲の数え上げの枝の押し戻しで作りかけが main に入ったため・検査 ADV_TEXT の食い違いで配信が止まっていた）",
-   "changed": "koushu-handan.html",
-   "missing": "ver.txt",
-   "conf": 96
-  },
-  {
-   "key": "a06717772｜serifu-adv.txt",
-   "sha": "a06717772",
-   "s": "本体と助言の核を v1536 に戻す（雲の数え上げの枝の押し戻しで作りかけが main に入ったため・検査 ADV_TEXT の食い違いで配信が止まっていた）",
-   "changed": "advice-tone-core.js",
-   "missing": "serifu-adv.txt",
-   "conf": 80
-  },
-  {
-   "key": "a06717772｜serifu.txt",
-   "sha": "a06717772",
-   "s": "本体と助言の核を v1536 に戻す（雲の数え上げの枝の押し戻しで作りかけが main に入ったため・検査 ADV_TEXT の食い違いで配信が止まっていた）",
-   "changed": "advice-tone-core.js",
-   "missing": "serifu.txt",
-   "conf": 80
-  },
-  {
-   "key": "272e25586｜ver.txt",
-   "sha": "272e25586",
-   "s": "advscan: 通し読みの数え上げ 2回目（前の切れ端を除く・枝）",
-   "changed": "koushu-handan.html",
-   "missing": "ver.txt",
-   "conf": 96
-  },
-  {
-   "key": "272e25586｜serifu-adv.txt",
-   "sha": "272e25586",
-   "s": "advscan: 通し読みの数え上げ 2回目（前の切れ端を除く・枝）",
-   "changed": "advice-tone-core.js",
-   "missing": "serifu-adv.txt",
-   "conf": 80
-  },
-  {
-   "key": "272e25586｜serifu.txt",
-   "sha": "272e25586",
-   "s": "advscan: 通し読みの数え上げ 2回目（前の切れ端を除く・枝）",
-   "changed": "advice-tone-core.js",
-   "missing": "serifu.txt",
-   "conf": 80
-  },
-  {
-   "key": "15650e053｜ver.txt",
-   "sha": "15650e053",
-   "s": "advscan: 助言の通し読みの数え上げ（枝・本流に入れない）",
-   "changed": "koushu-handan.html",
-   "missing": "ver.txt",
-   "conf": 96
-  },
-  {
-   "key": "15650e053｜serifu-adv.txt",
-   "sha": "15650e053",
-   "s": "advscan: 助言の通し読みの数え上げ（枝・本流に入れない）",
-   "changed": "advice-tone-core.js",
-   "missing": "serifu-adv.txt",
-   "conf": 80
-  },
-  {
-   "key": "15650e053｜serifu.txt",
-   "sha": "15650e053",
-   "s": "advscan: 助言の通し読みの数え上げ（枝・本流に入れない）",
-   "changed": "advice-tone-core.js",
-   "missing": "serifu.txt",
-   "conf": 80
   }
  ]
 }
