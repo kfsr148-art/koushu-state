@@ -1,5 +1,5 @@
 {
- "at": 1795829437,
+ "at": 1795880344,
  "third": [
   {
    "key": "panel.html｜function send｜1795670837",
@@ -13,6 +13,17 @@
    ]
   },
   {
+   "key": "koushu-handan.html｜function send｜1795748955",
+   "file": "koushu-handan.html",
+   "part": "function send",
+   "n": 6,
+   "why": [
+    "v1539・panel v271：エラーを送る仕掛けは https の公開ページだけで送る（file:// の検査・手元の確かめからは送らない）・パネルの版の字を verTag か",
+    "v1541：助言の声の部品が欠けた時は部品の名と数を client-errors へ送る・青森×一姫で欠けていた7本の声を足す（枠 三百六十二）",
+    "v1547：判定画面に「ここ変」の釦（押した部品の字と配牌・人格・方言・金の丸・版をエラー送りと同じ道で送る・一言は任意）（枠 三百七十三）"
+   ]
+  },
+  {
    "key": "panel.html｜function copyUrl｜1795655936",
    "file": "panel.html",
    "part": "function copyUrl",
@@ -21,28 +32,6 @@
     "panel v178：「URLを写す」を「様子を写す」へ（番地でなく、パネルが持つ様子を同期で字にして写す）・panel-check に足した",
     "panel v191：「指さす」の釦（透明な幕・部品の名とid・様子を写すと同じ字を一度に写す）・panel-check ⑤の十一",
     "panel v265：「様子を写す」に VAIO の状態の写し（vaio-snap.md）の番地を一行足し、同時に ntfy で VAIO へ合図（「指さす」はそのまま・VAIOを"
-   ]
-  },
-  {
-   "key": "koushu-handan.html｜function send｜1795748955",
-   "file": "koushu-handan.html",
-   "part": "function send",
-   "n": 5,
-   "why": [
-    "v1539・panel v271：エラーを送る仕掛けは https の公開ページだけで送る（file:// の検査・手元の確かめからは送らない）・パネルの版の字を verTag か",
-    "v1541：助言の声の部品が欠けた時は部品の名と数を client-errors へ送る・青森×一姫で欠けていた7本の声を足す（枠 三百六十二）",
-    "v1547：判定画面に「ここ変」の釦（押した部品の字と配牌・人格・方言・金の丸・版をエラー送りと同じ道で送る・一言は任意）（枠 三百七十三）"
-   ]
-  },
-  {
-   "key": "panel.html｜function ybPopOpen｜1795597977",
-   "file": "panel.html",
-   "part": "function ybPopOpen",
-   "n": 5,
-   "why": [
-    "panel v244：「直して」も字が二段（直しを送った→直しが通った）・受け側は直しの印も一覧から落とす（枠 二百四十六）",
-    "panel v257：ヨシの「やめる」は yoshi-stop を送る（枠 二百八十九）・底の八つの釦は決め打ちの高さ（枠 二百八十八）",
-    "panel v260：ヨシ待ちの札の推しの釦を太枠・直しなら言葉を入れ欄へ（枠 三百六）"
    ]
   },
   {
@@ -79,6 +68,17 @@
    ]
   },
   {
+   "key": "koushu-handan.html｜const names｜1795775610",
+   "file": "koushu-handan.html",
+   "part": "const names",
+   "n": 4,
+   "why": [
+    "v1484：全部の判定に助言と声（攻めは型・訳・特殊形・場面、守りは訳・序盤の切り方・リーチ後の逃げ方）",
+    "v1509：口調表を本体へ・段0 共通の土台（枠 三十三・Opus。声が揃うまで押さない）",
+    "v1553：カメラを押すと声が28本重なる鍵開けをやめ、声は一度に一本にする（受付ページ・枠 四百六）"
+   ]
+  },
+  {
    "key": "koushu-handan.html｜window.ssMakeWarp｜1795799073",
    "file": "koushu-handan.html",
    "part": "window.ssMakeWarp",
@@ -98,17 +98,6 @@
     "v1507：面白みの一言が終わりに来る時は別の終わりの一言（closer）を付けない・新しい声1本（advy-f65076e7）",
     "v1509：口調表を本体へ・段0 共通の土台（枠 三十三・Opus。声が揃うまで押さない）",
     "v1543：方言の決まり文句に使う場面を付け、合う場所にだけ入れる（礼・詫び・挨拶は入れない／励ましは攻めの締め／驚きは大物手の攻め）（枠 三百六十五）"
-   ]
-  },
-  {
-   "key": "koushu-handan.html｜const names｜1795775610",
-   "file": "koushu-handan.html",
-   "part": "const names",
-   "n": 3,
-   "why": [
-    "v1484：全部の判定に助言と声（攻めは型・訳・特殊形・場面、守りは訳・序盤の切り方・リーチ後の逃げ方）",
-    "v1509：口調表を本体へ・段0 共通の土台（枠 三十三・Opus。声が揃うまで押さない）",
-    "v1553：カメラを押すと声が28本重なる鍵開けをやめ、声は一度に一本にする（受付ページ・枠 四百六）"
    ]
   },
   {
@@ -167,6 +156,17 @@
    ]
   },
   {
+   "key": "koushu-handan.html｜window.ssDoubtFlip｜1795838740",
+   "file": "koushu-handan.html",
+   "part": "window.ssDoubtFlip",
+   "n": 3,
+   "why": [
+    "v1558：写真を黒く塗ってずらすのをやめ、真ん中の枠のまわりから牌を一枚ずつ見つけて読み、合わせは13枚見つかったかで決める（枠 四百十一）",
+    "v1558 を打ち消し、main は v1557 の中身へ戻す（枠 四百十三で四百十一を止めた。直しは控えの枝 hold/w411）",
+    "v1562：パソコンから取る で左上のドラ表示牌も読み、確かな時は手で押す場面を飛ばす（枠 四百十六）"
+   ]
+  },
+  {
    "key": "koushu-handan.html｜window.ssPhotoQuality｜1795799601",
    "file": "koushu-handan.html",
    "part": "window.ssPhotoQuality",
@@ -175,6 +175,17 @@
     "v1477：撮り直しに足す・怪しい牌を二番目に似た牌へ替えて攻守が変わる時だけ撮り直す",
     "v1558：写真を黒く塗ってずらすのをやめ、真ん中の枠のまわりから牌を一枚ずつ見つけて読み、合わせは13枚見つかったかで決める（枠 四百十一）",
     "v1558 を打ち消し、main は v1557 の中身へ戻す（枠 四百十三で四百十一を止めた。直しは控えの枝 hold/w411）"
+   ]
+  },
+  {
+   "key": "koushu-handan.html｜window.ssTakeHandoff｜1795838740",
+   "file": "koushu-handan.html",
+   "part": "window.ssTakeHandoff",
+   "n": 3,
+   "why": [
+    "v1558：写真を黒く塗ってずらすのをやめ、真ん中の枠のまわりから牌を一枚ずつ見つけて読み、合わせは13枚見つかったかで決める（枠 四百十一）",
+    "v1558 を打ち消し、main は v1557 の中身へ戻す（枠 四百十三で四百十一を止めた。直しは控えの枝 hold/w411）",
+    "v1562：パソコンから取る で左上のドラ表示牌も読み、確かな時は手で押す場面を飛ばす（枠 四百十六）"
    ]
   }
  ],
@@ -354,30 +365,6 @@
    "changed": "advice-tone-core.js",
    "missing": "serifu.txt",
    "conf": 80
-  },
-  {
-   "key": "ec9c2c983｜panel-check.js",
-   "sha": "ec9c2c983",
-   "s": "panel v262：全部終わった待ちの猫は立っている現場猫でなく寝ている猫（cat-sleep）に替える・字は休憩中（枠 三百十五）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 81
-  },
-  {
-   "key": "c8bdf7789｜panel-check.js",
-   "sha": "c8bdf7789",
-   "s": "panel v260：ヨシ待ちの札の推しの釦を太枠・直しなら言葉を入れ欄へ（枠 三百六）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 81
-  },
-  {
-   "key": "06d6302a2｜panel-check.js",
-   "sha": "06d6302a2",
-   "s": "panel v258：まとめて写すの数は state.json の panelView.left だけを出す（枠 二百九十八）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 81
   }
  ]
 }
