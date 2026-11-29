@@ -1,17 +1,6 @@
 {
- "at": 1795909502,
+ "at": 1795937870,
  "third": [
-  {
-   "key": "panel.html｜function send｜1795670837",
-   "file": "panel.html",
-   "part": "function send",
-   "n": 15,
-   "why": [
-    "panel v270：橋の札の数とまとめて写すの数が合わない時、赤い行に一言出す（beats.json の relay・枠 三百五十三）",
-    "v1539・panel v271：エラーを送る仕掛けは https の公開ページだけで送る（file:// の検査・手元の確かめからは送らない）・パネルの版の字を verTag か",
-    "panel v272：予定%の元を一つにする（今の枠は台帳の見込みの残り・待ちの枠は直近24時間の実測の中央値・件数×1%の決め打ちをやめ・横に元の短い字）（枠 三百五十二）"
-   ]
-  },
   {
    "key": "koushu-handan.html｜function send｜1795748955",
    "file": "koushu-handan.html",
@@ -21,17 +10,6 @@
     "v1539・panel v271：エラーを送る仕掛けは https の公開ページだけで送る（file:// の検査・手元の確かめからは送らない）・パネルの版の字を verTag か",
     "v1541：助言の声の部品が欠けた時は部品の名と数を client-errors へ送る・青森×一姫で欠けていた7本の声を足す（枠 三百六十二）",
     "v1547：判定画面に「ここ変」の釦（押した部品の字と配牌・人格・方言・金の丸・版をエラー送りと同じ道で送る・一言は任意）（枠 三百七十三）"
-   ]
-  },
-  {
-   "key": "panel.html｜function copyUrl｜1795655936",
-   "file": "panel.html",
-   "part": "function copyUrl",
-   "n": 5,
-   "why": [
-    "panel v178：「URLを写す」を「様子を写す」へ（番地でなく、パネルが持つ様子を同期で字にして写す）・panel-check に足した",
-    "panel v191：「指さす」の釦（透明な幕・部品の名とid・様子を写すと同じ字を一度に写す）・panel-check ⑤の十一",
-    "panel v265：「様子を写す」に VAIO の状態の写し（vaio-snap.md）の番地を一行足し、同時に ntfy で VAIO へ合図（「指さす」はそのまま・VAIOを"
    ]
   },
   {
@@ -101,14 +79,14 @@
    ]
   },
   {
-   "key": "panel.html｜function copyBundle｜1795656411",
-   "file": "panel.html",
-   "part": "function copyBundle",
+   "key": "panel-core.js｜function boxSpec｜1795917074",
+   "file": "panel-core.js",
+   "part": "function boxSpec",
    "n": 3,
    "why": [
-    "panel v156：返事パネルの「ヨシした数（ヨシ済み確認）」の欄を外す",
-    "panel v165：状態と札を小さい置き場 koushu-state から読む",
-    "panel v266：まとめて写すを押した時も ntfy で VAIO の写しを新しくする（枠 三百三十七）／.gitignore に senko-vaio-snap.md"
+    "panel v213：見込みは見込みを書いた刻から数える（mikomiAt・mikomiEnd 一つ）・流れごとの見込み（記録が無ければ見込み不明で赤にしない）（枠 八十三・八十四",
+    "panel v280：見出しの帯を136pxに詰め（枠 三百九十三）、表の仕事の箱の『枠 漢数字』を普通の数字にする（枠 三百九十四）",
+    "panel v285：まだ始めていない順番待ちを表の見込みに入れず、5分ずつ延ばすのをやめる・待機中の表の箱は残り時間を出さない（枠 四百二十九）"
    ]
   },
   {
@@ -169,6 +147,22 @@
  ],
  "oneSided": [
   {
+   "key": "b8921fb13｜panel.html",
+   "sha": "b8921fb13",
+   "s": "panel-check：様子を写すの「順番待ち」は字を変えていないので検査を元へ（枠 四百三十）",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "b8921fb13｜panel-ver.txt",
+   "sha": "b8921fb13",
+   "s": "panel-check：様子を写すの「順番待ち」は字を変えていないので検査を元へ（枠 四百三十）",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
    "key": "37e7bc74c｜koushu-handan.html",
    "sha": "37e7bc74c",
    "s": "v1552：核と本体の写しを一致させる（commit していなかった lastConn の4行を v1552 に混ぜていたので、公開の本体と同じ形へ戻す・枠 四百四）",
@@ -206,7 +200,7 @@
    "s": "panel v278：題の行の高さを150pxに固定して下の釦が動かないようにした（雲の ⑤の二十六の二）",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 85
+   "conf": 84
   },
   {
    "key": "d0c1c5bad｜panel.html",
@@ -222,55 +216,7 @@
    "s": "panel-check：v277 の置き場の検査を改行が LF でも合う形に（雲の取り出しは LF・枠 三百七十五）",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 85
-  },
-  {
-   "key": "ab63d98d0｜panel.html",
-   "sha": "ab63d98d0",
-   "s": "panel-check.js：脈の赤い行・鳴った！釦（v268）と拾われなかったエラーの送り（v269）の検査を足す（項目 195→197）（枠 三百五十九）",
-   "changed": "panel-check.js",
-   "missing": "panel.html",
-   "conf": 86
-  },
-  {
-   "key": "ab63d98d0｜panel-ver.txt",
-   "sha": "ab63d98d0",
-   "s": "panel-check.js：脈の赤い行・鳴った！釦（v268）と拾われなかったエラーの送り（v269）の検査を足す（項目 195→197）（枠 三百五十九）",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 85
-  },
-  {
-   "key": "9becd4b48｜panel-check.js",
-   "sha": "9becd4b48",
-   "s": "v1539・panel v271：エラーを送る仕掛けは https の公開ページだけで送る（file:// の検査・手元の確かめからは送らない）・パネルの版の字を verTag か",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 81
-  },
-  {
-   "key": "4a4ef107f｜panel-check.js",
-   "sha": "4a4ef107f",
-   "s": "panel v270：橋の札の数とまとめて写すの数が合わない時、赤い行に一言出す（beats.json の relay・枠 三百五十三）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 81
-  },
-  {
-   "key": "4d999f6ad｜panel-check.js",
-   "sha": "4d999f6ad",
-   "s": "v1538・panel v269：拾われなかったエラー（error・unhandledrejection・読み込み失敗）を版・画面の名・文と場所だけ、センコ用の別の話題へ send",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 81
-  },
-  {
-   "key": "59fe6690a｜panel-check.js",
-   "sha": "59fe6690a",
-   "s": "panel v268：脈（senko/beats.json）が遅れた仕組みを赤い一行で出す・月一の知らせの試しの『鳴った！（試し）』釦（押すと beat-ack を ntfy へ）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 81
+   "conf": 84
   }
  ]
 }
