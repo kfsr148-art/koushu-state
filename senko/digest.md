@@ -7,7 +7,17 @@ VAIOの写し：書いた刻 2026-12-01 01:01:25／番地 senko/vaio-snap.md／�
 雲の落ちた走り：koushu-handan『panel v287：上の見出しを今の仕事の名に・表の仕事にモデルとエフォート・…』（自動検査と配信・12-01 01:47）／koushu-state『brief.txt：短い様子を更新』（配信・12-01 05:08）
 一番古い待ち：無し
 
-書いた刻：2026-12-01 05:42:16／読み印：2026-12-01 01:14:32／札 4件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-01 05:45:12／読み印：2026-12-01 01:14:32／札 5件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## 🪟 異常です（控えの預けが落ちました）｜12-01 05:45
+
+控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。
+最後に押せた日：2026-11-27
+記録の末尾：
+2026-11-29 05:01:24	home-backup	押さない：鍵か話題名が混じっている → keep-1127/senko-watch/test-senko-watch.js（鍵らしい字面） / keep-1127/senko-watch/test-senko-watch.js.bak-20261127-601（鍵らしい字面）
+2026-11-30 05:01:43	home-backup	押さない：鍵か話題名が混じっている → keep-1127/senko-watch/test-senko-watch.js（鍵らしい字面） / keep-1127/senko-watch/test-senko-watch.js.bak-20261127-601（鍵らしい字面）
+2026-12-01 05:01:47	home-backup	押さない：鍵か話題名が混じっている → keep-1127/senko-watch/test-senko-watch.js（鍵らしい字面） / keep-1127/senko-watch/test-senko-watch.js.bak-20261127-601（鍵らしい字面）
+全文は ~/.claude/git-push-full.log
 
 ## 👀 見てください（返事不要）｜12-01 02:38
 
