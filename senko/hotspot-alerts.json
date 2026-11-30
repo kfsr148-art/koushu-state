@@ -1,28 +1,6 @@
 {
- "at": 1795984777,
+ "at": 1796027749,
  "third": [
-  {
-   "key": "koushu-handan.html｜function send｜1795748955",
-   "file": "koushu-handan.html",
-   "part": "function send",
-   "n": 6,
-   "why": [
-    "v1539・panel v271：エラーを送る仕掛けは https の公開ページだけで送る（file:// の検査・手元の確かめからは送らない）・パネルの版の字を verTag か",
-    "v1541：助言の声の部品が欠けた時は部品の名と数を client-errors へ送る・青森×一姫で欠けていた7本の声を足す（枠 三百六十二）",
-    "v1547：判定画面に「ここ変」の釦（押した部品の字と配牌・人格・方言・金の丸・版をエラー送りと同じ道で送る・一言は任意）（枠 三百七十三）"
-   ]
-  },
-  {
-   "key": "koushu-handan.html｜const _sceneAdv｜1795755960",
-   "file": "koushu-handan.html",
-   "part": "const _sceneAdv",
-   "n": 4,
-   "why": [
-    "v1506：判定の一言が助言の頭・結論は一度だけ・受け直し・緩急と間・麻雀の言葉98語・声はAAC(m4a 24kHz 48k)・30秒以内（公開の荷 780MB）",
-    "v1547：判定画面に「ここ変」の釦（押した部品の字と配牌・人格・方言・金の丸・版をエラー送りと同じ道で送る・一言は任意）（枠 三百七十三）",
-    "v1549・panel v281：パネルの『指さす』でゲームの画面を指せるようにし、『ここ変』と送りの仕掛けを消す（枠 三百九十五）"
-   ]
-  },
   {
    "key": "koushu-handan.html｜const names｜1795775610",
    "file": "koushu-handan.html",
@@ -46,28 +24,6 @@
    ]
   },
   {
-   "key": "advice-tone-core.js｜const s｜1795731746",
-   "file": "advice-tone-core.js",
-   "part": "const s",
-   "n": 3,
-   "why": [
-    "v1497：方言を選んだ助言を、人格×方言の56人の人物が自分の言葉だけで通して話す（人物表・全文に人物の語尾・呼びかけと口癖・二人の語尾を混ぜない）。声は未作成（字が先）",
-    "v1543：方言の決まり文句に使う場面を付け、合う場所にだけ入れる（礼・詫び・挨拶は入れない／励ましは攻めの締め／驚きは大物手の攻め）（枠 三百六十五）",
-    "v1545：長さの詰めは本文の重なりを先に削り、人格の言葉（麻雀の言葉・面白み）を最後まで残す（枠 三百九十）"
-   ]
-  },
-  {
-   "key": "koushu-handan.html｜const s｜1795731746",
-   "file": "koushu-handan.html",
-   "part": "const s",
-   "n": 3,
-   "why": [
-    "v1497：方言を選んだ助言を、人格×方言の56人の人物が自分の言葉だけで通して話す（人物表・全文に人物の語尾・呼びかけと口癖・二人の語尾を混ぜない）。声は未作成（字が先）",
-    "v1543：方言の決まり文句に使う場面を付け、合う場所にだけ入れる（礼・詫び・挨拶は入れない／励ましは攻めの締め／驚きは大物手の攻め）（枠 三百六十五）",
-    "v1545：長さの詰めは本文の重なりを先に削り、人格の言葉（麻雀の言葉・面白み）を最後まで残す（枠 三百九十）"
-   ]
-  },
-  {
    "key": "panel-core.js｜function boxSpec｜1795917074",
    "file": "panel-core.js",
    "part": "function boxSpec",
@@ -76,28 +32,6 @@
     "panel v213：見込みは見込みを書いた刻から数える（mikomiAt・mikomiEnd 一つ）・流れごとの見込み（記録が無ければ見込み不明で赤にしない）（枠 八十三・八十四",
     "panel v280：見出しの帯を136pxに詰め（枠 三百九十三）、表の仕事の箱の『枠 漢数字』を普通の数字にする（枠 三百九十四）",
     "panel v285：まだ始めていない順番待ちを表の見込みに入れず、5分ずつ延ばすのをやめる・待機中の表の箱は残り時間を出さない（枠 四百二十九）"
-   ]
-  },
-  {
-   "key": "panel.html｜function pointEnd｜1795755960",
-   "file": "panel.html",
-   "part": "function pointEnd",
-   "n": 3,
-   "why": [
-    "panel v264：「👆 指さす」を「VAIOを見る」釦に替える（押すと ntfy の話題へ vaio-look を送り、VAIO の聞き手が読むだけの写しを札にする・1分に1",
-    "panel v265：「様子を写す」に VAIO の状態の写し（vaio-snap.md）の番地を一行足し、同時に ntfy で VAIO へ合図（「指さす」はそのまま・VAIOを",
-    "v1549・panel v281：パネルの『指さす』でゲームの画面を指せるようにし、『ここ変』と送りの仕掛けを消す（枠 三百九十五）"
-   ]
-  },
-  {
-   "key": "panel.html｜function pullSeen｜1795760560",
-   "file": "panel.html",
-   "part": "function pullSeen",
-   "n": 3,
-   "why": [
-    "panel v165：状態と札を小さい置き場 koushu-state から読む",
-    "panel v268：脈（senko/beats.json）が遅れた仕組みを赤い一行で出す・月一の知らせの試しの『鳴った！（試し）』釦（押すと beat-ack を ntfy へ）",
-    "panel v283：黄色い帯を赤い帯の大きさに・見出しの帯を字に合わせる・試しの釦の字（枠 三百九十八・四百・四百三）"
    ]
   },
   {
@@ -149,7 +83,7 @@
    "s": "panel-check：様子を写すの「順番待ち」は字を変えていないので検査を元へ（枠 四百三十）",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 84
+   "conf": 85
   },
   {
    "key": "37e7bc74c｜koushu-handan.html",
@@ -174,22 +108,6 @@
    "changed": "advice-tone-core.js",
    "missing": "serifu.txt",
    "conf": 80
-  },
-  {
-   "key": "3800ff2e5｜panel-ver.txt",
-   "sha": "3800ff2e5",
-   "s": "panel v278：題の行の高さを150pxに固定して下の釦が動かないようにした（雲の ⑤の二十六の二）",
-   "changed": "panel.html",
-   "missing": "panel-ver.txt",
-   "conf": 96
-  },
-  {
-   "key": "3800ff2e5｜panel-ver.txt",
-   "sha": "3800ff2e5",
-   "s": "panel v278：題の行の高さを150pxに固定して下の釦が動かないようにした（雲の ⑤の二十六の二）",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
   }
  ]
 }

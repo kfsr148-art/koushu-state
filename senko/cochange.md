@@ -1,12 +1,12 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-11-30 05:39（日本時間）
-見る範囲：直近90日の commit 385 件・ファイル 16 本
+書いた刻：2026-11-30 17:35（日本時間）
+見る範囲：直近90日の commit 379 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
-- panel-ver.txt → panel.html｜100%（180／180）
+- panel-ver.txt → panel.html｜100%（179／179）
 - serifu-adv.txt → serifu.txt｜100%（108／108）
 - serifu.txt → serifu-adv.txt｜100%（108／108）
 - panel-core.js → panel-ver.txt｜100%（77／77）
@@ -17,13 +17,13 @@
 - serifu-adv.txt → ver.txt｜97%（105／108）
 - serifu.txt → ver.txt｜97%（105／108）
 - koushu-handan.html → ver.txt｜96%（129／134）
-- panel.html → panel-ver.txt｜96%（180／188）
+- panel.html → panel-ver.txt｜96%（179／187）
 - panel-view.js → panel-check.js｜94%（33／35）
 - panel-view.js → panel-ver.txt｜94%（33／35）
 - panel-view.js → panel.html｜94%（33／35）
 - advice-tone-core.js → koushu-handan.html｜87%（40／46）
-- panel-check.js → panel.html｜86%（120／140）
-- panel-check.js → panel-ver.txt｜84%（118／140）
+- panel-check.js → panel.html｜86%（119／138）
+- panel-check.js → panel-ver.txt｜85%（117／138）
 - panel-core.js → panel-check.js｜82%（63／77）
 - voice-used.txt → voice-advice-dial.json｜82%（18／22）
 - advice-tone-core.js → serifu-adv.txt｜80%（37／46）
@@ -38,9 +38,7 @@
 ## 直近3日の直しで、片方だけ変わった物（A→B が8割以上の組で、A だけ変わった commit）
 
 - 11/29 11:51 b8921fb13 panel-check：様子を写すの「順番待ち」は字を変えていないので検査を元へ（枠 四百三十）｜panel-check.js は変わったが panel.html は変わっていない（いつもは 86% で一緒）
-- 11/29 11:51 b8921fb13 panel-check：様子を写すの「順番待ち」は字を変えていないので検査を元へ（枠 四百三十）｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
+- 11/29 11:51 b8921fb13 panel-check：様子を写すの「順番待ち」は字を変えていないので検査を元へ（枠 四百三十）｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 85% で一緒）
 - 11/27 17:41 37e7bc74c v1552：核と本体の写しを一致させる（commit していなかった lastConn の4行を v1552 に混ぜていたので、公開の本体と同じ形へ戻す・枠 四百四）｜advice-tone-core.js は変わったが koushu-handan.html は変わっていない（いつもは 87% で一緒）
 - 11/27 17:41 37e7bc74c v1552：核と本体の写しを一致させる（commit していなかった lastConn の4行を v1552 に混ぜていたので、公開の本体と同じ形へ戻す・枠 四百四）｜advice-tone-core.js は変わったが serifu-adv.txt は変わっていない（いつもは 80% で一緒）
 - 11/27 17:41 37e7bc74c v1552：核と本体の写しを一致させる（commit していなかった lastConn の4行を v1552 に混ぜていたので、公開の本体と同じ形へ戻す・枠 四百四）｜advice-tone-core.js は変わったが serifu.txt は変わっていない（いつもは 80% で一緒）
-- 11/27 05:59 3800ff2e5 panel v278：題の行の高さを150pxに固定して下の釦が動かないようにした（雲の ⑤の二十六の二）｜panel.html は変わったが panel-ver.txt は変わっていない（いつもは 96% で一緒）
-- 11/27 05:59 3800ff2e5 panel v278：題の行の高さを150pxに固定して下の釦が動かないようにした（雲の ⑤の二十六の二）｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
