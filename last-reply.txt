@@ -1,21 +1,9 @@
-刻: 2026-12-01 17:11:16
+刻: 2026-12-01 17:11:43
 件名: 枠 四百四十八：棚43 標準の助言の文を場面ごとに作る（Fable・高）
 
-Frame 447 (green idle cat, plus the zoom fix from 445's addendum) is done. Frame 448 (rebuilding the advice wording) is half-way.
+Frame 448 is at step 3 of 5; I marked the step that decides the situations and line counts as done. The split follows how the game already sorts hands (in `reports/advice-kumitate.md`):
+- **Attack:** 国士, close to yakuman, 七対子, 対々和, タンヤオ, one or two away from ready, four or more 猫牌, the 染め and 役牌 situations, and ordinary hands.
+- **Defence:** 九種九牌, cheap hand, far from ready, bad shape, many safe tiles, few safe tiles, many pairs, and the default.
+- **Lines:** 2 versions per situation for each of the 7 characters.
 
-**Frame 447**
-- The cloud check passed and the public panel returns version 290.
-- On the public panel at 390px, the nothing-left state now shows the green cat. This is the case where it used to show the sleeping cat.
-- After a yoshi is answered, the cat goes straight to the white running cat without zooming. I checked this on my local copy, with a frame every 40ms.
-- **To check on the phone:** when there's no job, the top-right cat wears green. After you send a yoshi, the white cat runs without growing first.
-
-**Frame 448**
-- I sorted the existing drafts. Both draft sets only cover the one-line judgement remark, not the advice body text, so nothing breaks under the rebuild.
-- Today's dialect remake drafts: 4,173 of 5,040 lines can be kept and 867 need rework. The main problems are attack words in defence lines, saying the verdict twice, and repeating reasons the body text already gives.
-- Of the butler fix proposals from 437, only 3 typo fixes still apply. The rest are replaced by today's remakes. Details are in `reports/y1201-w448-reuse.md`.
-- The standard (no-dialect) wording for the attack and defence situations is still being written by the two helpers running on Fable at high effort.
-- When they finish, I'll put the situation list, the number of lines and samples on the card. Then I'll go through it in stages so you can stop it at any point.
-
-**Housekeeping**
-- The 447 card is posted and 442's card moved to 済んだ札, so five cards remain in 窓から（札）.
-- One fix along the way: picking 448 back up first brought back an old parked job (355). I moved 448's entry to the top of the parked list by hand and swapped it in. A backup of the list is in `job-stack.json.bak-20261201-w448`.
+Step 4 (writing the standard lines) is still running in the two helpers on Fable at high effort. When they finish, I'll check what they wrote, put it in `reports/`, and post the card with samples, line counts and the week and Fable usage.
