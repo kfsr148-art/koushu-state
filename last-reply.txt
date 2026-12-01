@@ -1,17 +1,7 @@
-刻: 2026-12-01 15:57:01
-件名: 枠 四百四十五：パネル上の白い字が切れる所を小さくして全部見せる
+刻: 2026-12-01 15:58:05
+件名: 枠 四百四十六：使用量の統計と見込みをモデルとエフォートの組ごとに
 
-Frame 445 (header text getting cut off) is pushed as panel v289, but not finished: the cloud check is still running and the public panel hasn't been checked yet.
+Both frames are still in progress; nothing new is finished yet.
 
-- **What was cut off:** only the current-job name at the top of the panel. It was one line at 14px, and at 390px wide (iPhone width) it ended in "…" (`枠 445：パネル上の白い字が切れる所を…`). Nothing else in the header was cut.
-- **Fix:** that name is now 12px and wraps onto more lines instead of ending in "…". The 30-character limit on the name is now 60, so names up to 60 characters show in full. Wording, colours, order, the white frame and the buttons are unchanged.
-- **Checked on my local copy at 390px:** nothing is cut in any of the three cases. For the waiting-for-yoshi case I used a fake 60-character job name, which fits on three lines without reaching the cat.
-- **Test change:** `panel-check.js` used to require the name to stay on one line and end in "…". It now allows wrapping and fails if the name is cut or reaches the cat.
-- **Quick check (`panel-check --static`):** it stopped at its 175-second limit after 144 checks had passed. The one failure ("送りと読みの口が違う") is the same one frame 443 already had.
-- **Pushed:** commit `b00a1f2ec`. `check.yml` was running when I registered the cloud wait; the watcher will wake me when it finishes.
-
-**Next:** once the cloud check passes, I'll confirm the public `panel-ver.txt` returns 289, photograph the three cases on the public panel at 390px with before/after pictures, and post the card. Then I'll start frame 446, which asks for usage stats split by model and effort and says to begin after 445.
-
-**Bridge doc:** two new frames came in (445 and 446) and I wrote both receipt lines. The 15:25 signal had no new frame, so I closed it as "該当せず". The frame-reading script also listed about 80 older frames (142–411) that have a receipt but no card in the doc. Those cards probably moved to the "済んだ札" section, which the script doesn't search, so I didn't go through them.
-
-**Inbox:** the other 12 unchecked items are older wake-up prompts and yoshi replies that earlier work already handled. They still show as unprocessed because editing `inbox.txt` was refused earlier today, so I can't tick them off.
+- **Frame 445 (header text cut off):** the fix is pushed as panel v289. The cloud check (`check.yml`) has been running about 3 minutes, and the public panel still shows v288. Once it passes I'll take the public before/after pictures and post the card.
+- **Frame 446 (usage stats per model and effort):** started. A read-only search is listing every place that works out a usage estimate or limit. It also checks which history files record the model and effort, and whether a Fable reset mid-job would throw the numbers off. I'll do the edits once that list is back.
