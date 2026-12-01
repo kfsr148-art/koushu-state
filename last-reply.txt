@@ -1,9 +1,4 @@
-刻: 2026-12-01 17:11:43
+刻: 2026-12-01 17:16:36
 件名: 枠 四百四十八：棚43 標準の助言の文を場面ごとに作る（Fable・高）
 
-Frame 448 is at step 3 of 5; I marked the step that decides the situations and line counts as done. The split follows how the game already sorts hands (in `reports/advice-kumitate.md`):
-- **Attack:** 国士, close to yakuman, 七対子, 対々和, タンヤオ, one or two away from ready, four or more 猫牌, the 染め and 役牌 situations, and ordinary hands.
-- **Defence:** 九種九牌, cheap hand, far from ready, bad shape, many safe tiles, few safe tiles, many pairs, and the default.
-- **Lines:** 2 versions per situation for each of the 7 characters.
-
-Step 4 (writing the standard lines) is still running in the two helpers on Fable at high effort. When they finish, I'll check what they wrote, put it in `reports/`, and post the card with samples, line counts and the week and Fable usage.
+The defence lines check out: 252 lines, 36 per character, 18 situations. The longest sentence is 30 characters, and there are no attack words, no "ヨシ" and no "リーチなら降り" habit lines. Still waiting on the attack part.
