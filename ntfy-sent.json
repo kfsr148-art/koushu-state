@@ -1,12 +1,5 @@
 [
     {
-        "time":  1795010986,
-        "at":  "2026-11-18 23:09:46",
-        "title":  "😽 終わったにゃ、写して",
-        "parts":  1,
-        "body":  "止まりの合図 StopFailure を足す（asyncRewake の枠は取り消し）\r\n取り消し：23:02 の asyncRewake の枠で入れた三つ（rewake.js の合図・変換表の asyncRewake・見張りの「合図が変わったら60秒で押す」）を控えから戻した（rewake.js・turn-mark.js・inbox-watch.ps1。構文OK・常駐 23:08:44 に起こし直し）。\n一、turn-mark.js に StopFailure を足した：settings.json に StopFailure の hook（turn-mark.js StopFailure＝ev に英語のまま書く／turn-push.ps1＝async で押す）。控え settings.json.bak-20261118sf。\n二、変換表に「StopFailure→止まり」を一行足した（UserPromptSubmit→作業中・Stop→手待ち・StopFailure→止まり）。\n三、今止まった訳（記録で確かめた事だけ）：直前の手番は 23:04:52 に普通に終わっている（会話の記録＝stop_hook_summary・所要156秒、hook.log の stop 23:04:53〜57「画面=出」）。画面の最後の文言は、私の返事の終わり「次の枠で、パネルの合図の英語と最終確認の刻が変わったかを見て札に書きます。」。エラー（API Error）や Esc の止まりの記録は無かった。合図は Stop（23:04:48）が鳴り、手待ちの state.json が 23:05:01（cd7578fd）と 23:05:16（7973f44b）に押されている。パネルが作業中のままに見えたのは、公開ページへの反映の遅れ（押してから公開まで約1〜数分）と見られる（未確認：その刻の公開の字は取っていない）。窓は止まったのではなく、返事を終えて手待ちだった。\r\nファイル: ~/.claude/turn-mark.js・~/.claude/settings.json（bak-20261118sf）・~/.claude/rewake.js（戻し）・~/.claude/inbox-watch.ps1（戻し）"
-    },
-    {
         "time":  1795011687,
         "at":  "2026-11-18 23:21:26",
         "title":  "😽 終わったにゃ、写して",
@@ -228,6 +221,14 @@
         "time":  1796152144,
         "at":  "2026-12-02 04:09:04",
         "title":  "🪟 窓を起こす待ち手が居ません（窓は手待ち・受信箱の未処理 2件・雲待ち なし）",
+        "parts":  1,
+        "body":  "​",
+        "eid":  ""
+    },
+    {
+        "time":  1796152456,
+        "at":  "2026-12-02 04:14:15",
+        "title":  "🪟 窓が止まっています（打ち込んでも進まない・受信箱の一番古い行 12-02 04:05）。Codeタブに一言打ってください",
         "parts":  1,
         "body":  "​",
         "eid":  ""
