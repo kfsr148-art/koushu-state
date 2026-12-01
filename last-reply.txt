@@ -1,6 +1,23 @@
-刻: 2026-12-01 18:48:14
-件名: 枠 四百五十二の決め足し：雲0件の時は「雲」を出さない（v292 済み）・雲の見積もりを組ごとに揃える
+刻: 2026-12-01 18:49:49
+件名: 枠 四百五十三：直しの輪の一行を見出しから「くわしく」の中へ移し、型ごとの内訳と見本を分かる言葉で出す
 
-Works: Fable・高 in the cloud for 60 minutes estimates to 1.9% (目安).
+Frame 453 has started: the investigation step is done, but nothing in the panel has changed yet. I'm pausing because the 5-hour session is at 91% and resets at 19:00.
 
-The cloud checks for panel v291 and v292 are still running, and the public panel still shows 290. When they finish, the watcher wakes me. Then I'll confirm 292 is public and photograph the shelf list at 390px in two states: with nothing sent to the cloud (「雲」 hidden) and with a test cloud item. After that I'll post 452's card and start 453.
+**Why 「直しの輪：残り25件」 hasn't moved:** the number comes from `fix-loop.json`, and nothing updates that automatically. It is only rewritten by hand when the loop is run as a frame, and the last run was frame 372 on 11-27 (version 1551). The cloud sample does keep running on each new version. Its latest result (version 1563, 11-28) shows 23 of 130 flagged, so the panel's 25 is out of date.
+
+**The 25 by type:**
+
+| Type | Count |
+|---|---|
+| 二度言い | 9 |
+| 頭だけ方言 | 7 |
+| 二重語尾 | 5 |
+| 語尾の三回 | 2 |
+| 決まり文句 | 1 |
+| 牌の名 | 1 |
+
+The findings are saved in `reports/y1201-w453-notes.md`, which isn't committed yet.
+
+**Next for 453:** take the line out of the header and show it inside 「くわしく」 as 「助言の文で、まだ直っていない所：N件（最後に調べた日）」, with each type listed in plain words and one example each. I'll also need to choose which count it reads: the hand-written loop file (25) or the newer cloud sample (23).
+
+**452** (panel v291 and v292) is pushed and both cloud checks are still running. A cloud wait is registered, so after the reset I'll confirm the public panel shows 292 and photograph the shelf list. I'll post 452's card before continuing 453.
