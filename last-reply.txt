@@ -1,9 +1,30 @@
-刻: 2026-12-01 18:56:49
+刻: 2026-12-01 19:13:27
 件名: 枠 四百五十三：直しの輪の一行を見出しから「くわしく」の中へ移し、型ごとの内訳と見本を分かる言葉で出す
 
-A new bridge signal came in at 18:56. I'll read the bridge doc for it after 452 and 453, the jobs I have in hand, once the session resets at 19:00 (it's at about 91% now).
+Frame 452 is finished and frame 453 is pushed as panel v293; its cloud check is still running.
 
-The order after the reset:
-1. Confirm the public panel shows 292 and post 452's card.
-2. Read the bridge doc for the 18:56 signal and write a receipt for anything new.
-3. Continue 453: move 「直しの輪」 into 「くわしく」.
+**Frame 452 (shelf usage):**
+- The public panel shows v292.
+- The shelf list shows, for each item, which model and effort it runs on, the estimated week % and Fable %, and whether that comes from measured jobs or a rough estimate (目安). Today that is 11 items, week 約36.1%, Fable 約44.6%.
+- Items with no estimate show 未見積もり and stay out of the total. A new item that arrived while I was photographing showed up that way.
+- When nothing is queued in the cloud, the button no longer shows 「雲 0件」.
+
+The card is on the bridge doc. The 18:56 bridge signal had no new frame, so I closed it.
+
+**Frame 453 (the stuck 「直しの輪：残り25件」):**
+- **Why it never changed:** the 25 came from a file that is only updated by hand when the fix loop runs, and the last run was 11-27. The cloud sample re-checks the advice on every new version, and its newest result (11-28, version 1563) is 23 of 130 flagged.
+- **The change:** the line is gone from the header. 「くわしく」 now shows 「助言の文で、まだ直っていない所：23件（130局を調べた・最後に調べた日 11月28日・版1563）」. The number comes from the cloud sample, so it updates by itself with each version.
+- **What it lists**, each with one example sentence:
+
+  | Shown as | Count |
+  |---|---|
+  | 同じ事を二度言っている | 9 |
+  | 頭の一言だけ方言になっている | 6 |
+  | 語尾が二重になっている | 5 |
+  | 同じ語尾が三回出る | 2 |
+  | 配っていない牌の名を言う | 1 |
+
+- **Check:** the quick panel check showed only the known failure.
+- **One limit:** 「くわしく」 only appears while there's an active job, so you can't see this breakdown when the panel is idle.
+
+When the cloud run finishes, I'll photograph 「くわしく」 opened on the public panel and post 453's card.
