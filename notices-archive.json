@@ -1,6 +1,12 @@
 [
     {
         "title":  "⚠ 新しい版で初めて出たエラー（実機）",
+        "time":  1795856695,
+        "message":  "新しい版 v1563 で、前の版では出ていないエラーが 4 件、実機から届いた。\n・【本体】声の部品が欠けた：3本 advy-bf13e14f(予) advy-496bfcf8(予) advy-2a1bab24(予)（voice）1通\n・【本体】声の部品が欠けた：2本 advy-1da8811b(予) advy-8ff1c8d1(予)（voice）1通\n・【本体】声の部品が欠けた：3本 advy-bf13e14f(予) advy-baba56a1(予) advy-848864f0(予)（voice）1通\n・【本体】声の部品が欠けた：3本 advy-bf13e14f(予) advy-eb88c859(予) advy-616f0f8d(予)（voice）1通\n数と版の一覧は senko/client-errors.md。\n",
+        "eid":  ""
+    },
+    {
+        "title":  "⚠ 新しい版で初めて出たエラー（実機）",
         "time":  1795856537,
         "message":  "新しい版 v1563 で、前の版では出ていないエラーが 2 件、実機から届いた。\n・【本体】声の部品が欠けた：2本 advy-44d3957c(予) advy-bf13e14f(予)（voice）1通\n・【本体】声の部品が欠けた：3本 advy-98fba591(予) advy-fbbcc75d(予) advy-695c9da8(予)（voice）1通\n数と版の一覧は senko/client-errors.md。\n",
         "eid":  ""
@@ -292,11 +298,5 @@
         "time":  1795770131,
         "message":  "枠 四百四：方言が付いた段の語尾は方言の組だけにし、人柄は言葉選びで出す（全組み合わせ）\n枠四百四：方言が付いた段の文の終わりから人柄の語尾を外し、v1552で公開した。同じ100局の比べで混じりは67件から0件になり、ほかの型は増えていない。全部の組み合わせでも0件。武士の姫君・奥方様の「ですわ・ますわ」、大阪の「ですわ・ますわ」、一姫の最後の「にゃ」は残した。一度目の検査は、commitしていなかった4行を私が混ぜて落ちたので、公開の本体と同じ形に戻して通した。4行は commit 9aa0aa183 に残り、本体には入れていない。字が変わった文の新しい声はまだ無い。\nファイル: advice-tone-core.js・koushu-handan.html・tools/advice-sift-extra.js・serifu.txt・serifu-adv.txt・reports/y1127-w404.md\n実測: 混じる段：全組み合わせ87,132以上→0／同じ100局67件（23局）→0。語尾の三回：全組み合わせ4,640→260、100局1→1。公開 ver.txt 1552\n実機: v1552の本体で配牌11289m124p157s22z・軍師×武士の助言に「のじゃ」「であろう」が無ければ合格",
         "eid":  "e1795770128"
-    },
-    {
-        "title":  "🔗 新しい線",
-        "time":  1795766540,
-        "message":  "https://claude.ai/code/session_012aGgAJG1cxefrkQ3LXWBUX\n\nCode タブ：引き継ぎは試していない（claude-loop は新しい会話で立てた。pick-resume.log を見る）\n\n窓の claude（pid 4804）の remote-control の宛先です。\n＊記録は ~/.claude/inbox-watch.log。\n",
-        "eid":  ""
     }
 ]
