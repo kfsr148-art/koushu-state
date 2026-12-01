@@ -1,15 +1,28 @@
-刻: 2026-12-01 18:08:38
-件名: 枠 四百五十：棚35・25・26 の標準の文（Fable・高）と棚58 一段目の画面の読み取りの試し（Fable・中）
+刻: 2026-12-01 18:43:15
+件名: 枠 四百五十二：棚の各件に組を書き、組ごとの実測から見積もりと合計を出す（未見積もりは分けて出す）
 
-Frame 449 is done, frame 450 has started, and neither 450 helper has reported back yet.
+Frames 449, 450 and 451 (with all three addenda) are done. 452 is pushed as panel v291 and v292 but not finished: its cloud check is still running. 453 hasn't been started. The 5-hour session is at 89% and resets at 19:00, so I'm pausing; a cloud wait is registered with the remaining steps written down.
 
-**Frame 449 (merging shelf items #57 and #58)**
-- Only #58 is open now, labelled 棚-採用; #57 is closed.
-- #57 had three points #58 didn't: a table of average distance-to-ready by turn, the push-or-fold rules once someone declares riichi, and the first hurdle (can discards and riichi sticks be read from the screen). I added them to #58 as section 八 and changed nothing else in #58.
-- The 採用 label was missing because the script that creates shelf items (`senko-peek.js`) only read the 「印：」 line for 使い切り. It decided 採用 or 案 from the 「置き場：」 line only. 「印：棚-採用」 now gives 採用 too; I checked five sample inputs.
+**Done:**
+- **449:** #57 is merged into #58 and closed, and #58 is labelled 棚-採用. 「印：棚-採用」 in `shelf-in.md` now sets the 採用 label; before, only 「置き場：」 did.
+- **450:** standard advice for shelf items 35, 25 and 26 is written: 196 lines, and the automatic checks found no problems.
+  - **#58 screen reading:** I couldn't measure how well anything reads, because there are no full mid-game screenshots on this PC. I wrote a plan for reading each item and a test tool.
+  - **Screenshots I need from you:** 24 full screenshots of the mirrored game during real play (40 if you can). Run `node tools/w450-read-test.js --capture "%LOCALAPPDATA%\uxplay-extra\w450-shots"` on the VAIO once per shot. Cover early, mid and late game, hands with riichi and with calls, and each seat as dealer. Don't resize the mirror window between shots.
+  - **448's four open decisions** are now one question with a recommended answer, mark **y1201-1827**. The recommendation is to send ヨシ.
+- **451 and its three addenda:** all added to the shelf item descriptions.
+  - **What was added:** one-story advice with the retreat numbers said once; the 5W1H skeleton plus character flavour; one point per sentence, no それ/あれ, no restated conclusion; no prohibition at the end of a sentence.
+  - **Where:** #43, #35, #25 and #26 got everything; #58 got the three addenda but not the one-story rule.
+  - **Examples:** #43 also got three real examples of saying the same thing twice and two skeleton/flavour samples.
+  - **七 tiles:** always say the suit (チーマン・チーピン・チーソー). The call "chi" is said as an action, never right after a tile name.
 
-**Frame 450 (two parallel jobs, both started)**
-1. **Standard lines for shelf items 35, 25 and 26** (special hands and yakuman): one helper on Fable at high effort, same format and rules as 448.
-2. **Reading a mid-game 雀魂 screen for #58:** I found no full mid-game screenshots on this PC. The iPhone mirroring only saved small crops of your hand and the dora tile. So read rates can't be measured yet. A second helper (Fable, medium effort) is writing the reading plan for each item and a test tool that reports how often each item is read correctly. It will also spell out which screenshots I need from you.
+**Can you listen to** `https://kfsr148-art.github.io/koushu-handan/advy-9aa034db.m4a` (ずんだもん saying ちーまん)? Tell me whether it could be mistaken for the call チー. I can't listen myself.
 
-When both are back I'll check them, then post the card. It will carry the screenshot request and 448's four open decisions as one question with a recommended answer.
+**452 (shelf usage stuck at 60%), pushed, cloud check running:**
+- Each of the 11 adopted shelf items now has a combo (model, effort, where it runs) and a rough size in minutes. The estimates come from the per-combo measured rates. The total is now week 36.1%, with 0 items left 未見積もり. Most items are still rough estimates (目安); only Opus・中 has measured rows so far.
+- Fixed along the way: for Fable at higher effort, the Fable % wasn't scaled up for effort.
+- v292 hides 「雲 0件・0%」 when nothing has been sent to the cloud.
+- **Still to do:** confirm the public panel shows 292, photograph the shelf list at 390px, and estimate cloud items the same way (the rest of the addendum).
+
+**After the reset:** finish 452, then start 453, which moves 「直しの輪：残り25件」 into 「くわしく」 with a breakdown by problem type.
+
+**Usage today:** week went from 4% to 13%, and Fable from 0% to 10%.
