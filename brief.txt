@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 四百五十三：直しの輪の一行を見出しから「くわしく」の中へ移し、型ごとの内訳と見本を分かる言葉で出す
-sNow:  (3/3)
-mikomi: 60分 開始 18:24 書いた 19:35 終わり 20:35
-omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 10.7分＝直近24時間の24枠の中央値）・見込みと実測の比 0.36（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
+subj: 枠 三百四十七：公開の後の試しと自動の戻し（post-publish.yml）
+sNow: 検査にかけて型ごとの件数を出す (1/4)
+mikomi: 30分 開始 11/26 12:44 書いた 19:36 終わり 20:06
+omoteEnd: 20:06 (今の仕事 残り3段（始まり 19:24・見込みを 19:36 に 30分へ書き替え）・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 10.7分＝直近24時間の24枠の中央値）・見込みと実測の比 0.36（直近24時間 1…)
 uraEnd: 19:41 (下請け 1本（1本 15分＝直近24時間 73本の中央値）・雲 0本)
 rl: s 10% sr 12/2 00:00 w 14%
 fable: 10% リセット 12/7 20:00（API 19:26）
 card: 12/01 19:11:44 ✅ 終わりました（返事不要） / 棚の合計は各件の組ごとの見積もりの足し算（公開の panel v292 で 11件・週 約36.1%…
 ura: 下請け1本動作中（Rework standar…）／直近 18:24 Standard tex… 終、18:14 Screen-readi… 終、17:17 Standard att… 終／雲 走り0・直近 19:31 公開の後の試し 成功、19:31 自動検査と配信 成功、19:23 雲で回す 成功
-reply: 2026-12-01 19:27:19 枠 四百五十四：標準の文（448の504・450の196）を新しい決めで作り直す…
-replyBody: Frame 454 is running, frame 453 is waiting on its cloud check, and the 19:24 bridge signal turned out to be frame 454. - **454:** redo the standard lines (448's 504 and 450's 196) under all the newer 
-wait: 0
+reply: 2026-12-01 19:36:23 枠 四百五十四：標準の文（448の504・450の196）を新しい決めで作り直す…
+replyBody: Frame 453 is finished; frame 454's rework helper is still running. **453 (stuck 「直しの輪：残り25件」, panel v293):** - The cloud check passed and the public panel returns 293. - At 390px on the public panel, 
+wait: 1
