@@ -1,21 +1,23 @@
-刻: 2026-12-01 21:18:39
-件名: 枠 四百五十七：iPhone のボタンで届いた画面を VAIO の手元に刻つきで取っておく（棚58の読み取りの試しに使う）
+刻: 2026-12-01 21:41:18
+件名: 枠 四百五十八：四百五十四への答え（三つともヨシ）の続き・橋の「への答え」を拾い損ねた直し
 
-Frame 457 is done. Every screenshot your iPhone 「麻雀の助言」 shortcut sends is now saved on the VAIO before it's judged, so I can use them for the screen-reading test in #58.
+Frame 458 is half done. Both fixes are in; adding the turn number to the 454 attack lines is still running in a helper.
 
-- **Where they go:** `%LOCALAPPDATA%/uxplay-extra/shots/`, one file per press, named by date and time. Files older than 7 days, and anything past 300 files, are deleted oldest first. They stay on the VAIO and aren't uploaded anywhere public.
-- **No change to the judgement:** mid-game screens still get the same answer as before, and the voice is unchanged.
-- **Tested:**
-  - I restarted the receiver, sent one test image from the VAIO itself, and it was saved with the usual answer returned. I then deleted the test file, so the folder is empty now.
-  - The connection your iPhone uses reconnected by itself after the restart.
-  - I haven't tried it from the iPhone itself.
-- **#58:** the description now says the test uses these saved shots. It lists the situations to collect: mid-game, just after a riichi, two or more calls, and late game.
-- The card is posted on the bridge doc.
+**Why your ヨシ answers were dropped:**
+1. `bridge-pick.js` only recognised headings like 「枠 N（…）」 or 「枠 N の〜（…）」. 「枠 四百五十四への答え」 has 「へ」 after the number, so both answer frames (18:56 and 20:47) were skipped.
+2. My own 17:32 change made things worse. It ticked off any yoshi line once the yoshi was recorded. Your 20:17 panel-button ヨシ for y1201-1959 arrived while I was busy with 456. The clean-up after 456's card then marked it done at 20:25, before I ever saw it.
 
-**What I need from you:**
-- **Screenshots:** during real games, press the iPhone button a few times in each of those four situations.
-- **Question y1201-1959 (frame 454):** three proposals, and I recommend ヨシ.
-  1. Show only one part when two sections of the advice repeat each other.
-  2. Add a turn number to attack advice.
-  3. Keep the strict rule on repeated sentence endings.
-- **Listen to `advy-9aa034db.m4a`:** tell me whether 「ちーまん」 could be mistaken for the call チー.
+**Fixes:**
+- `bridge-pick.js` now treats any short suffix after the frame number as part of the heading, as long as the brackets say センコ. On the doc it now finds both answers and 458.
+- The inbox clean-up only closes yoshi replies older than 24 hours. Otherwise I close them myself with the new `job-sync.js inbox-done "time"`, once the follow-up is done.
+- The stuck-window alarm still ignores answered yoshi lines, so it won't fire falsely.
+
+**What the answers mean now:**
+- **450 answer (four ヨシ):** already carried out. The same answer came through the panel button (y1201-1827) at 18:46, and the four decisions went into #43 then.
+- **454 answer (three ヨシ, y1201-1959):**
+  - ① show only one of any repeated part, and ③ keep the strict ending rule, are written into #43.
+  - ② adding the turn number to attack lines is with the helper, which will re-check them to 0.
+
+  y1201-1959 is already closed.
+
+When the helper reports back, I'll check its results and post the card.
