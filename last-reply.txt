@@ -1,12 +1,17 @@
-刻: 2026-12-01 19:27:19
+刻: 2026-12-01 19:36:23
 件名: 枠 四百五十四：標準の文（448の504・450の196）を新しい決めで作り直す（一つの検査で0件まで回す）
 
-Frame 454 is running, frame 453 is waiting on its cloud check, and the 19:24 bridge signal turned out to be frame 454.
+Frame 453 is finished; frame 454's rework helper is still running.
 
-- **454:** redo the standard lines (448's 504 and 450's 196) under all the newer rules. A Fable high-effort helper is working on it now:
-  1. Build one combined check covering every rule: retreat line said once, no repeats, must-have parts, no それ, no repeated endings, no restated conclusion, no prohibition at the end, tile readings, no forms of address, no ヨシ, sentence length.
-  2. Run it on all the lines.
-  3. Fix and re-run until nothing is flagged, or four rounds at most.
+**453 (stuck 「直しの輪：残り25件」, panel v293):**
+- The cloud check passed and the public panel returns 293.
+- At 390px on the public panel, the header no longer has the 「直しの輪」 line.
+- Opening 「くわしく」 shows 23 flagged lines (130 hands checked, last checked 11月28日, version 1563). Each problem type is listed in plain words with its count and one example. The count now comes from the cloud sample, so it updates by itself with each new version.
+- **Why it was stuck at 25:** the old number was only rewritten by hand when the loop ran as a frame, and none has run since 11-27.
+- **One limit:** 「くわしく」 only appears while there's an active job, so you can't see this when nothing is running.
 
-  It writes only new files and doesn't touch the game itself. The session reset, so it's at 5% (week 14%).
-- **453 (move the fix-loop line into くわしく, panel v293):** waiting for the cloud check. The public panel is still on 292. When it passes I'll photograph くわしく opened at 390px and post the card.
+The card is on the bridge doc and 451's card moved to 済んだ札.
+
+**One thing that keeps going wrong:** twice now, swapping one parked job for another (`job-sync.js resume --swap`) has put the job I parked at the bottom of the list. The next resume then grabs an old job (347, 348) instead. Each time I fixed the order by hand; it's back on 454 now. I haven't changed `job-sync.js` itself, because this frame didn't ask for that.
+
+**454 (rework the 700 standard lines under all the new rules):** waiting for the helper (Fable, high effort) to come back with before-and-after counts per check type and examples.
