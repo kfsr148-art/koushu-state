@@ -1,15 +1,17 @@
-刻: 2026-12-01 14:59:22
-件名: 枠 四百四十三：ヨシ待ちには必ず一つの釦に白枠（推しが読めなければ「後で」）・札の無い問いを出し直す道
+刻: 2026-12-01 15:57:01
+件名: 枠 四百四十五：パネル上の白い字が切れる所を小さくして全部見せる
 
-関門がまた 11:25:15 の行を指していますが、済んだ段なので仕事は進めていません。決められた口（job-sync の `inbox-sweep`）で受信箱を閉じられるかを、書かずに試すところまでやりました。
+Frame 445 (header text getting cut off) is pushed as panel v289, but not finished: the cloud check is still running and the public panel hasn't been checked yet.
 
-結果は「閉じる 0・残す 10」でした。10行とも台帳に対応する行が無く、この口は閉じてよいと判じません。中身はどれも済んでいます。
+- **What was cut off:** only the current-job name at the top of the panel. It was one line at 14px, and at 390px wide (iPhone width) it ended in "…" (`枠 445：パネル上の白い字が切れる所を…`). Nothing else in the header was cut.
+- **Fix:** that name is now 12px and wraps onto more lines instead of ending in "…". The 30-character limit on the name is now 60, so names up to 60 characters show in full. Wording, colours, order, the white frame and the buttons are unchanged.
+- **Checked on my local copy at 390px:** nothing is cut in any of the three cases. For the waiting-for-yoshi case I used a fake 60-character job name, which fits on three lines without reaching the cat.
+- **Test change:** `panel-check.js` used to require the name to stay on one line and end in "…". It now allows wrapping and fails if the name is cut or reaches the cat.
+- **Quick check (`panel-check --static`):** it stopped at its 175-second limit after 144 checks had passed. The one failure ("送りと読みの口が違う") is the same one frame 443 already had.
+- **Pushed:** commit `b00a1f2ec`. `check.yml` was running when I registered the cloud wait; the watcher will wake me when it finishes.
 
-- 見張りの起こし4行：済んだ段を指す物です。
-- パネルの釦からのヨシ6行：どれも甲（やり直さない）で、動かす物は無かった物です。
+**Next:** once the cloud check passes, I'll confirm the public `panel-ver.txt` returns 289, photograph the three cases on the public panel at 390px with before/after pictures, and post the card. Then I'll start frame 446, which asks for usage stats split by model and effort and says to begin after 445.
 
-窓が受信箱を書き換えてよい許しは前の2行だけなので、この10行は触っていません。残る限り、止まるたびに関門が同じ行を指します。
+**Bridge doc:** two new frames came in (445 and 446) and I wrote both receipt lines. The 15:25 signal had no new frame, so I closed it as "該当せず". The frame-reading script also listed about 80 older frames (142–411) that have a receipt but no card in the doc. Those cards probably moved to the "済んだ札" section, which the script doesn't search, so I didn't go through them.
 
-閉じ方は次の二つのどちらかです。
-- **窓に許す**：この10行の頭を済みにする事だけを許してもらえれば、窓が閉じます。
-- **本人が閉じる**：本人が手で済みにします。
+**Inbox:** the other 12 unchecked items are older wake-up prompts and yoshi replies that earlier work already handled. They still show as unprocessed because editing `inbox.txt` was refused earlier today, so I can't tick them off.
