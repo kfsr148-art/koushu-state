@@ -1,24 +1,6 @@
-刻: 2026-12-01 17:19:57
+刻: 2026-12-01 17:20:07
 件名: 枠 四百四十八：棚43 標準の助言の文を場面ごとに作る（Fable・高）
 
-Frame 448 is finished. The standard (no-dialect) advice is written: 504 lines, 252 for attack and 252 for defence. Each side has 18 situations, with 2 versions for each of the 7 characters. Nothing has gone into the game, no voices were made, and the dialect stage waits for your go-ahead.
+There's nothing new to start: the ledger has 0 jobs waiting, and the hook is pointing at the same old 11:25 inbox item ("6人ぶんを確かめて押す"). That work was done this morning; the six-person dialect report was pushed in `74b355a45`.
 
-- **Checks:** the longest sentence is 36 characters. No line contains "ヨシ", no attack line has defence words, and no defence line has attack words. The habit of tacking on "リーチが来たら降りる" is gone. I haven't checked how they sound read aloud.
-- **Samples:**
-  - Close to yakuman, 軍師: 「役満の芽が見えているぞ。その役に使う牌を残し、使わぬ牌から切るといい。」
-  - Bad shape, ずんだ: 「粒のそろわない枝豆みたいに、形が悪くてまとまらないのだ。」
-- **Existing drafts:**
-  - Of the 1,308 butler-era fix proposals, only 3 typo fixes still apply.
-  - Of today's 5,040 dialect remake lines, 4,173 can be kept and 867 need rework.
-  - Both sets only cover the one-line remark at the top, not the advice body.
-- **Usage:** week went from 4% to 7%; that includes frames 446 and 447. Fable went from 0% to 3%, all from the two writing helpers. This window stayed on Opus・中.
-
-Decisions for you:
-1. The game currently tacks defence talk onto the end of attack advice: the turn-count line, and 「リーチが来たら降りる」 for 国士. The new lines leave it out. Is that right?
-2. The defence side has two situations for "after someone declares riichi". Do you want to use them, or does that break the "don't habitually add 降りる" rule?
-3. The writers put a few forms of address into the standard lines: 執事「お客様」, 一姫「ご主人」, マダム「モナミ」. Keep them or drop them?
-4. Some lines already contain the character's mahjong word. In the game, the separate mahjong-word line would then repeat it, so one of the two has to go when these go in.
-
-Also: the attack and defence files label the characters differently (English keys vs Japanese names), which needs matching up when the lines are put together.
-
-The card is on the bridge doc and 444's card moved to 済んだ札. Everything is in `reports/y1201-w448.md`, pushed as `e9d2ec10b`.
+The inbox still shows 10 unticked lines, which is why this reminder keeps coming. They are 6 yoshi replies that are already recorded and 4 old wake-up prompts for steps that frames 442 and 443 have since finished. The tick-off tool skips them because they have no ledger row, and my attempt to tick them by hand was refused earlier today. Tick them in `~/.claude/inbox.txt`, or tell me "tick the 10 old inbox lines" and I'll do it.
