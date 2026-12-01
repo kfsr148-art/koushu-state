@@ -1,17 +1,14 @@
-刻: 2026-12-02 00:15:03
+刻: 2026-12-02 03:43:56
 件名: 枠 四百六十：返事パネルの底の八つの釦を下の段の大きさに揃える（棚 #34 の一部）
 
-I didn't change anything for frame 460 (make the eight bottom panel buttons the same size). On the public panel they already look identical, so I need one screenshot from your iPhone to see what's uneven.
+I read `~/.claude/inbox.txt` and there's nothing to do: every line is already ticked `[x]`.
 
-At 390px on the public panel (v293), all eight buttons in both rows are 85 wide, 72 tall, with 13px bold text. The before-screenshot is `reports/y1202-w460-before-390.png`. The only visible differences:
-- Some labels wrap to two or three lines (公開, 棚, 遠隔).
-- まとめて写す has a blue background.
-
-So I've posted a question (mark y1202-0013). Send a screenshot of where it looks uneven on your iPhone, and I'll match the buttons to that.
-
-The other half of #34, the panel showing 「待機中」 while the window is closed, is still not fixed. Frame 447 only changed the cat picture, not that text.
-
-The panel is still v293. The card is on the bridge doc, and the inbox is empty.
+Since last time:
+- **Frame 459** (notes file 「感染呪術 材料帳」): finished, card posted on the bridge doc.
+- **Frame 460** (make the eight bottom panel buttons the same size): I changed nothing. On the public panel at 390px all eight buttons in both rows already have the same width, height and text size. The only visible differences are that some labels wrap to two or three lines and まとめて写す has a blue background. Screenshot: `reports/y1202-w460-before-390.png`.
+  - I've posted the question as y1202-0013. I need one screenshot of where it looks uneven on your iPhone, and I'll match the buttons to that.
+- **The rest of #34** (the panel showing 「待機中」 while the window is closed) is still not fixed. Frame 447 only changed the cat picture, not that text.
+- The panel is still v293.
 
 Still waiting on you:
 - The iPhone screenshot for y1202-0013.
