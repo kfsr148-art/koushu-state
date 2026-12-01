@@ -1,7 +1,32 @@
-刻: 2026-12-01 15:58:05
-件名: 枠 四百四十六：使用量の統計と見込みをモデルとエフォートの組ごとに
+刻: 2026-12-01 16:20:36
+件名: 枠 四百四十五：パネル上の白い字が切れる所を小さくして全部見せる
 
-Both frames are still in progress; nothing new is finished yet.
+Both frames are finished and their cards are on the bridge doc.
 
-- **Frame 445 (header text cut off):** the fix is pushed as panel v289. The cloud check (`check.yml`) has been running about 3 minutes, and the public panel still shows v288. Once it passes I'll take the public before/after pictures and post the card.
-- **Frame 446 (usage stats per model and effort):** started. A read-only search is listing every place that works out a usage estimate or limit. It also checks which history files record the model and effort, and whether a Fable reset mid-job would throw the numbers off. I'll do the edits once that list is back.
+**Frame 445: header text cut off (panel v289)**
+- At 390px wide, only the current-job name at the very top of the panel was cut off. It was one line at 14px, ending in "…". Nothing else in the header was cut.
+- It is now 12px and wraps onto two or three lines instead of being cut. The name's length limit went from 30 to 60 characters. Wording, colours, order, the white frame and the buttons are unchanged.
+- The cloud check passed and the public panel returns version 289. On the public panel at 390px, three cases show nothing cut and nothing touching the cat: working (2 lines), waiting-for-yoshi with a 60-character name (3 lines), and idle.
+- I photographed the waiting-for-yoshi and idle cases by feeding the panel a modified status file inside the screenshot browser. No real questions or notices were created.
+- **To check on the phone:** the top job name should wrap and show in full, in a slightly smaller font.
+
+**Frame 446: usage estimates by model and effort**
+- **The list:** there are eight places that work out a usage estimate or limit. The full list, with which combo each one draws on, is in `reports/y1201-w446.md`. Before this change only the 使用量の見込み line on ヨシ待ち cards separated model and effort.
+- **One ledger:** the measurements now all come from `job-use-history.tsv`, the ledger from frame 440. A new `~/.claude/use-rate.js` gives the rate for the model and effort currently running. The per-job wallet (財布), the panel's 予定 % and its 1セッション≒棚 figure now use it. The window and shelf records also now note the model and effort for each job.
+- **Two existing bugs, fixed:**
+  - The wallet was reading a dollar-cost column as if it were week %.
+  - `shelf-measure.js` had a syntax error, so shelf measurements had never been recorded at all.
+- **Opus・中 right now:** it has 0 measured jobs, so everything is the rough estimate (目安), built from all the other combos' measurements. For 90 minutes that is about 1.3% of the week; the panel shows 予定 4.2% and 1セッション≒棚 13.5%.
+- **Where the 目安 mark shows:** only in the data and in the 財布 line, not as words on the panel. I kept it off the panel because of your earlier decisions (枠 二百十五 and 三百五十六) and this frame's "don't change the look". Tell me if you want it shown on the panel.
+- **Fable reset:** before, if Fable reset in the middle of a job and then climbed back past where it started, the gap was recorded as a real increase. The Fable figure was undercounted with no warning. Now such a job gets a blank Fable value and a "Fableリセット跨ぎ" mark, and it isn't used for estimates. I checked three cases with made-up numbers: reset, no reset, and a drop.
+- **Not split by model yet:** the size of each shelf item, the shelf scheduler, and the cloud-queue percentage. The cloud runs on its own model, and the shelf has no measurements yet.
+
+**Bridge doc**
+- The 14:59 and 15:01 signals were frames 445 and 446. The 15:25 signal had no new frame, so I closed it as 該当せず.
+- I moved the cards for frames 441 and 440 into 済んだ札 without changing a word, checked by hash.
+- Older cards still sitting in 窓から（札）: roughly 240 of them. I didn't move those in this pass.
+
+**Other notes**
+- The panel quick check (`--static`) hit my 110–175 second time limit before it finished. Every check that ran passed except the one failure already seen in frame 443. I ran the panel tests touched by 446 directly, and they gave the expected values.
+- The 11 older inbox items can't be ticked because editing `inbox.txt` was refused earlier today.
+- Commits: `b00a1f2ec` (v289), `a7adeb946` (`panel-view.js`), `1930cec58` (reports). The `~/.claude` scripts I changed have backups named `.bak-20261201-w446`.
