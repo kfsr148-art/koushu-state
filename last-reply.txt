@@ -1,6 +1,6 @@
-刻: 2026-12-01 16:25:25
+刻: 2026-12-01 16:35:51
 件名: 枠 四百四十五：パネル上の白い字が切れる所を小さくして全部見せる
 
-There's no new work. The watcher woke me again for the same old inbox item from 11:25 ("6人ぶんを確かめて押す"), and that work is done: the six-person dialect report was pushed in `74b355a45`. The ledger has 0 jobs waiting, and there are no new frames on the bridge doc.
+Nothing new to do: the watcher is waking me again for the same old 11:25 inbox item ("6人ぶんを確かめて押す"), and that work was pushed this morning in `74b355a45`. The ledger has 0 jobs waiting and there are no new frames on the bridge doc.
 
-It will probably keep nudging about this. The inbox still has 10 old items: 6 yoshi replies that are already recorded and 4 old wake-up prompts. None of them has a ledger row, so the tick-off tool won't mark them, and my attempt to tick them by hand was refused earlier. If you want them cleared, tick them in `~/.claude/inbox.txt` yourself, or tell me "tick the 10 old inbox lines" and I'll do it.
+The nudge will keep coming until the 10 old inbox lines are ticked. I can't tick them myself: the tick-off tool skips them because they have no ledger row, and ticking them by hand was refused earlier. Tick them in `~/.claude/inbox.txt`, or tell me it's fine for me to do it.
