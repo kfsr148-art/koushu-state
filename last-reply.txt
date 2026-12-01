@@ -1,26 +1,21 @@
-刻: 2026-12-01 22:03:32
-件名: 枠 四百五十八：四百五十四への答え（三つともヨシ）の続き・橋の「への答え」を拾い損ねた直し
+刻: 2026-12-01 22:24:51
+件名: 枠 四百六十：返事パネルの底の八つの釦を下の段の大きさに揃える（棚 #34 の一部）
 
-Frame 458 is done. Your ヨシ on 454 is now carried out, and the two ways your answers were getting lost are fixed.
+Frame 459 is done. I stopped frame 460 before changing anything because the session is at 91% (it resets at 00:00); 460 said to stop and post a card if that happened.
 
-**Why the answers were lost:**
-- **Bridge answers:** the script that picks new frames off the bridge doc didn't recognise headings like 「枠 四百五十四への答え」. Both of Senko's answer frames, at 18:56 and 20:47, were skipped.
-- **Panel answers:** this one was my mistake. Your panel-button ヨシ for y1201-1959 came in at 20:17. My 17:32 inbox clean-up change marked it done at 20:25, before I'd acted on it.
+**459 (shelf item #59, the novel's notes file):**
+- I added four sections to the 「整える仕組み」 part of 「感染呪術 材料帳」, after 五、手順: 六、骨と肉の順, 七、二人の語り手の決まりの表, 八、篩の四つ, 九、直しの輪.
+- The narrator table in section 七 has its columns but blank cells. You can fill them from the 「二人の語り手」 section, or I can do it with you.
+- I didn't write or edit any of the story itself. The card and report only name the sections, with no story content.
+- #59 closes through the commit that went out.
 
-**Fixes:**
-- The bridge script now accepts any short addition after the frame number, as long as the brackets say センコ. On the current doc it picks up both answer frames.
-- The inbox clean-up no longer closes a yoshi reply unless it's more than 24 hours old. I close it myself with the new `job-sync.js inbox-done` command once I've done the follow-up work.
-- Whether an answer comes from the panel button or the bridge doc, it now stays open until the work is actually done.
+**460 (making the eight bottom panel buttons the same size), stopped:**
+- **Possible mix-up:** both rows already use the same layout rule. In today's 390px screenshots both rows are 72px tall and the widths are equal.
+  - What looks different is the label text: the top row (遠隔, ヨシ待ち, くわしく, まとめて写す) is bold and larger.
+  - So I think you want the top-row labels made the same size as the bottom row. Tell me if that's wrong; otherwise I'll do it after 00:00 and post before-and-after screenshots.
+- **The rest of #34** (the panel saying 「待機中」 while the window is closed) is not fixed. 447 only changed the cat picture, not the wording.
+- The panel is still v293.
 
-**What happened to the answers:**
-- **450 (y1201-1827):** already done. The same answer also came through the panel button at 18:46, and the four decisions went into #43 then.
-- **454 (y1201-1959):**
-  1. "Show only one copy of overlapping parts" is written into #43.
-  2. All 322 attack "what to do" lines now say 「{turn}巡目までに一向聴」 once. For 国士, close-to-yakuman, 1–2 tiles from ready, no-yaku and 七対子 it's 聴牌 instead. All 12 check types are at 0.
-  3. "Keep the strict ending rule" is written into #43.
-
-**Still to decide when this goes into the game:** each situation has a fixed target (一向聴 or 聴牌), but how close a hand is to ready varies from hand to hand. The game will need to pick the target per hand.
-
-The card is posted. I'm waiting on two things from you:
-- iPhone-button screenshots for the screen-reading test (mid-game, just after a riichi, two or more calls, late game).
+The card is posted. Still waiting on you:
+- iPhone-button screenshots from real games.
 - Whether 「ちーまん」 in `advy-9aa034db.m4a` could be mistaken for the call チー.
