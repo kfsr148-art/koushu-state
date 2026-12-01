@@ -1,6 +1,15 @@
-刻: 2026-12-01 17:20:07
-件名: 枠 四百四十八：棚43 標準の助言の文を場面ごとに作る（Fable・高）
+刻: 2026-12-01 17:38:16
+件名: 受信箱の一番古い行 11:49 で出た止まりの札を調べて片付け、二度と出ない形にする
 
-There's nothing new to start: the ledger has 0 jobs waiting, and the hook is pointing at the same old 11:25 inbox item ("6人ぶんを確かめて押す"). That work was done this morning; the six-person dialect report was pushed in `74b355a45`.
+The inbox is clear: 0 unticked lines. The "窓が止まっています" alarm at 17:21 was a false alarm, and it shouldn't fire for these lines again.
 
-The inbox still shows 10 unticked lines, which is why this reminder keeps coming. They are 6 yoshi replies that are already recorded and 4 old wake-up prompts for steps that frames 442 and 443 have since finished. The tick-off tool skips them because they have no ledger row, and my attempt to tick them by hand was refused earlier today. Tick them in `~/.claude/inbox.txt`, or tell me "tick the 10 old inbox lines" and I'll do it.
+- **What the 11:49 line was:** it was your yoshi reply from the panel button (y1201-1117). The yoshi itself had been received and recorded. The other 9 stuck lines were 5 more yoshi replies, all already recorded, and 4 old wake-up lines for steps that frames 442–448 had since finished.
+- **Why it raised the alarm:** the stuck-window watcher (`window-unstick.js`, every 2 minutes) already skipped its own wake-up lines, but it counted yoshi replies from the panel button. Nothing ever ticked those replies in the inbox, so they stayed and set off the alarm while the window sat idle.
+- **Cleanup:** all 10 lines are ticked. The tick-off step (`job-sync.js inbox-sweep`) did it once fixed.
+- **Changes so it doesn't recur:**
+  1. `inbox-sweep` now also closes a panel-button yoshi reply once its mark is recorded as answered and no longer open. It also closes wake-up lines once a later frame has closed, or when the current job has no steps left.
+  2. Every card post (`card-out`) now runs that tick-off step once afterwards, so finished lines don't build up.
+  3. The stuck-window watcher no longer counts yoshi replies whose question is already answered.
+- **Checked:** I ran the watcher on throwaway data. With only answered yoshi lines and wake-up lines, it does nothing; with a still-open yoshi question, it wakes the window as before. The clean-up step also ran automatically after this job's card.
+
+The two scripts I changed are backed up with the `.bak-20261201-w1732` suffix. The write-up is in `reports/y1201-1732-inbox-stuck.md`, pushed as `94e7a88af`.
