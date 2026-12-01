@@ -1,23 +1,26 @@
-刻: 2026-12-01 21:41:18
+刻: 2026-12-01 22:03:32
 件名: 枠 四百五十八：四百五十四への答え（三つともヨシ）の続き・橋の「への答え」を拾い損ねた直し
 
-Frame 458 is half done. Both fixes are in; adding the turn number to the 454 attack lines is still running in a helper.
+Frame 458 is done. Your ヨシ on 454 is now carried out, and the two ways your answers were getting lost are fixed.
 
-**Why your ヨシ answers were dropped:**
-1. `bridge-pick.js` only recognised headings like 「枠 N（…）」 or 「枠 N の〜（…）」. 「枠 四百五十四への答え」 has 「へ」 after the number, so both answer frames (18:56 and 20:47) were skipped.
-2. My own 17:32 change made things worse. It ticked off any yoshi line once the yoshi was recorded. Your 20:17 panel-button ヨシ for y1201-1959 arrived while I was busy with 456. The clean-up after 456's card then marked it done at 20:25, before I ever saw it.
+**Why the answers were lost:**
+- **Bridge answers:** the script that picks new frames off the bridge doc didn't recognise headings like 「枠 四百五十四への答え」. Both of Senko's answer frames, at 18:56 and 20:47, were skipped.
+- **Panel answers:** this one was my mistake. Your panel-button ヨシ for y1201-1959 came in at 20:17. My 17:32 inbox clean-up change marked it done at 20:25, before I'd acted on it.
 
 **Fixes:**
-- `bridge-pick.js` now treats any short suffix after the frame number as part of the heading, as long as the brackets say センコ. On the doc it now finds both answers and 458.
-- The inbox clean-up only closes yoshi replies older than 24 hours. Otherwise I close them myself with the new `job-sync.js inbox-done "time"`, once the follow-up is done.
-- The stuck-window alarm still ignores answered yoshi lines, so it won't fire falsely.
+- The bridge script now accepts any short addition after the frame number, as long as the brackets say センコ. On the current doc it picks up both answer frames.
+- The inbox clean-up no longer closes a yoshi reply unless it's more than 24 hours old. I close it myself with the new `job-sync.js inbox-done` command once I've done the follow-up work.
+- Whether an answer comes from the panel button or the bridge doc, it now stays open until the work is actually done.
 
-**What the answers mean now:**
-- **450 answer (four ヨシ):** already carried out. The same answer came through the panel button (y1201-1827) at 18:46, and the four decisions went into #43 then.
-- **454 answer (three ヨシ, y1201-1959):**
-  - ① show only one of any repeated part, and ③ keep the strict ending rule, are written into #43.
-  - ② adding the turn number to attack lines is with the helper, which will re-check them to 0.
+**What happened to the answers:**
+- **450 (y1201-1827):** already done. The same answer also came through the panel button at 18:46, and the four decisions went into #43 then.
+- **454 (y1201-1959):**
+  1. "Show only one copy of overlapping parts" is written into #43.
+  2. All 322 attack "what to do" lines now say 「{turn}巡目までに一向聴」 once. For 国士, close-to-yakuman, 1–2 tiles from ready, no-yaku and 七対子 it's 聴牌 instead. All 12 check types are at 0.
+  3. "Keep the strict ending rule" is written into #43.
 
-  y1201-1959 is already closed.
+**Still to decide when this goes into the game:** each situation has a fixed target (一向聴 or 聴牌), but how close a hand is to ready varies from hand to hand. The game will need to pick the target per hand.
 
-When the helper reports back, I'll check its results and post the card.
+The card is posted. I'm waiting on two things from you:
+- iPhone-button screenshots for the screen-reading test (mid-game, just after a riichi, two or more calls, late game).
+- Whether 「ちーまん」 in `advy-9aa034db.m4a` could be mistaken for the call チー.
