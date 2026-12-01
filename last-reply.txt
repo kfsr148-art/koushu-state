@@ -1,21 +1,19 @@
-刻: 2026-12-01 22:24:51
+刻: 2026-12-02 00:15:03
 件名: 枠 四百六十：返事パネルの底の八つの釦を下の段の大きさに揃える（棚 #34 の一部）
 
-Frame 459 is done. I stopped frame 460 before changing anything because the session is at 91% (it resets at 00:00); 460 said to stop and post a card if that happened.
+I didn't change anything for frame 460 (make the eight bottom panel buttons the same size). On the public panel they already look identical, so I need one screenshot from your iPhone to see what's uneven.
 
-**459 (shelf item #59, the novel's notes file):**
-- I added four sections to the 「整える仕組み」 part of 「感染呪術 材料帳」, after 五、手順: 六、骨と肉の順, 七、二人の語り手の決まりの表, 八、篩の四つ, 九、直しの輪.
-- The narrator table in section 七 has its columns but blank cells. You can fill them from the 「二人の語り手」 section, or I can do it with you.
-- I didn't write or edit any of the story itself. The card and report only name the sections, with no story content.
-- #59 closes through the commit that went out.
+At 390px on the public panel (v293), all eight buttons in both rows are 85 wide, 72 tall, with 13px bold text. The before-screenshot is `reports/y1202-w460-before-390.png`. The only visible differences:
+- Some labels wrap to two or three lines (公開, 棚, 遠隔).
+- まとめて写す has a blue background.
 
-**460 (making the eight bottom panel buttons the same size), stopped:**
-- **Possible mix-up:** both rows already use the same layout rule. In today's 390px screenshots both rows are 72px tall and the widths are equal.
-  - What looks different is the label text: the top row (遠隔, ヨシ待ち, くわしく, まとめて写す) is bold and larger.
-  - So I think you want the top-row labels made the same size as the bottom row. Tell me if that's wrong; otherwise I'll do it after 00:00 and post before-and-after screenshots.
-- **The rest of #34** (the panel saying 「待機中」 while the window is closed) is not fixed. 447 only changed the cat picture, not the wording.
-- The panel is still v293.
+So I've posted a question (mark y1202-0013). Send a screenshot of where it looks uneven on your iPhone, and I'll match the buttons to that.
 
-The card is posted. Still waiting on you:
-- iPhone-button screenshots from real games.
+The other half of #34, the panel showing 「待機中」 while the window is closed, is still not fixed. Frame 447 only changed the cat picture, not that text.
+
+The panel is still v293. The card is on the bridge doc, and the inbox is empty.
+
+Still waiting on you:
+- The iPhone screenshot for y1202-0013.
+- A few iPhone-button screenshots from real games, for the screen-reading test.
 - Whether 「ちーまん」 in `advy-9aa034db.m4a` could be mistaken for the call チー.
