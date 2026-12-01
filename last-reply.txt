@@ -1,23 +1,9 @@
-刻: 2026-12-01 18:49:49
+刻: 2026-12-01 18:56:49
 件名: 枠 四百五十三：直しの輪の一行を見出しから「くわしく」の中へ移し、型ごとの内訳と見本を分かる言葉で出す
 
-Frame 453 has started: the investigation step is done, but nothing in the panel has changed yet. I'm pausing because the 5-hour session is at 91% and resets at 19:00.
+A new bridge signal came in at 18:56. I'll read the bridge doc for it after 452 and 453, the jobs I have in hand, once the session resets at 19:00 (it's at about 91% now).
 
-**Why 「直しの輪：残り25件」 hasn't moved:** the number comes from `fix-loop.json`, and nothing updates that automatically. It is only rewritten by hand when the loop is run as a frame, and the last run was frame 372 on 11-27 (version 1551). The cloud sample does keep running on each new version. Its latest result (version 1563, 11-28) shows 23 of 130 flagged, so the panel's 25 is out of date.
-
-**The 25 by type:**
-
-| Type | Count |
-|---|---|
-| 二度言い | 9 |
-| 頭だけ方言 | 7 |
-| 二重語尾 | 5 |
-| 語尾の三回 | 2 |
-| 決まり文句 | 1 |
-| 牌の名 | 1 |
-
-The findings are saved in `reports/y1201-w453-notes.md`, which isn't committed yet.
-
-**Next for 453:** take the line out of the header and show it inside 「くわしく」 as 「助言の文で、まだ直っていない所：N件（最後に調べた日）」, with each type listed in plain words and one example each. I'll also need to choose which count it reads: the hand-written loop file (25) or the newer cloud sample (23).
-
-**452** (panel v291 and v292) is pushed and both cloud checks are still running. A cloud wait is registered, so after the reset I'll confirm the public panel shows 292 and photograph the shelf list. I'll post 452's card before continuing 453.
+The order after the reset:
+1. Confirm the public panel shows 292 and post 452's card.
+2. Read the bridge doc for the 18:56 signal and write a receipt for anything new.
+3. Continue 453: move 「直しの輪」 into 「くわしく」.
