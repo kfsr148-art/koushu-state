@@ -1,15 +1,21 @@
-刻: 2026-12-01 17:01:30
+刻: 2026-12-01 17:11:16
 件名: 枠 四百四十八：棚43 標準の助言の文を場面ごとに作る（Fable・高）
 
-Three helpers are running, and nothing from them has come back yet.
+Frame 447 (green idle cat, plus the zoom fix from 445's addendum) is done. Frame 448 (rebuilding the advice wording) is half-way.
 
-**Frame 448 (rebuild the advice wording):**
-- Shelf item 43 is now labelled 採用.
-- Two helpers are writing the standard (no-dialect) advice on Fable at high effort, one for the attack situations and one for the defence situations.
-- Each covers all 7 characters with 2 versions per situation. They follow your rules: only what fits the situation, no attack words in defence, no habitual "リーチが来たら降りる", and no saying the same thing twice. Each character's own mahjong words are worked in.
-- The third helper is sorting today's existing drafts into keep, rework and drop.
-- Nothing goes into the game itself, and no voices are made.
+**Frame 447**
+- The cloud check passed and the public panel returns version 290.
+- On the public panel at 390px, the nothing-left state now shows the green cat. This is the case where it used to show the sleeping cat.
+- After a yoshi is answered, the cat goes straight to the white running cat without zooming. I checked this on my local copy, with a frame every 40ms.
+- **To check on the phone:** when there's no job, the top-right cat wears green. After you send a yoshi, the white cat runs without growing first.
 
-This window stays on Opus・中. Only those two writing helpers run on Fable at high effort, so there's nothing to switch back afterwards.
+**Frame 448**
+- I sorted the existing drafts. Both draft sets only cover the one-line judgement remark, not the advice body text, so nothing breaks under the rebuild.
+- Today's dialect remake drafts: 4,173 of 5,040 lines can be kept and 867 need rework. The main problems are attack words in defence lines, saying the verdict twice, and repeating reasons the body text already gives.
+- Of the butler fix proposals from 437, only 3 typo fixes still apply. The rest are replaced by today's remakes. Details are in `reports/y1201-w448-reuse.md`.
+- The standard (no-dialect) wording for the attack and defence situations is still being written by the two helpers running on Fable at high effort.
+- When they finish, I'll put the situation list, the number of lines and samples on the card. Then I'll go through it in stages so you can stop it at any point.
 
-**Frame 447 (green idle cat, panel v290):** the cloud check has been running about 10 minutes, and the public panel still shows 289. When it passes, I'll photograph the green idle cat on the public panel and post the card.
+**Housekeeping**
+- The 447 card is posted and 442's card moved to 済んだ札, so five cards remain in 窓から（札）.
+- One fix along the way: picking 448 back up first brought back an old parked job (355). I moved 448's entry to the top of the parked list by hand and swapped it in. A backup of the list is in `job-stack.json.bak-20261201-w448`.
