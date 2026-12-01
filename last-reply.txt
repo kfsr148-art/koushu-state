@@ -1,17 +1,17 @@
-刻: 2026-12-01 19:36:23
-件名: 枠 四百五十四：標準の文（448の504・450の196）を新しい決めで作り直す（一つの検査で0件まで回す）
+刻: 2026-12-01 19:56:05
+件名: 枠 四百五十六：棚36 標準の7人格の言葉の蓄え（四つの引き出し・元URL付き・Fable・中）
 
-Frame 453 is finished; frame 454's rework helper is still running.
+Frame 455 is finished, and frames 454 and 456 are both running in helpers, with nothing back yet.
 
-**453 (stuck 「直しの輪：残り25件」, panel v293):**
-- The cloud check passed and the public panel returns 293.
-- At 390px on the public panel, the header no longer has the 「直しの輪」 line.
-- Opening 「くわしく」 shows 23 flagged lines (130 hands checked, last checked 11月28日, version 1563). Each problem type is listed in plain words with its count and one example. The count now comes from the cloud sample, so it updates by itself with each new version.
-- **Why it was stuck at 25:** the old number was only rewritten by hand when the loop ran as a frame, and none has run since 11-27.
-- **One limit:** 「くわしく」 only appears while there's an active job, so you can't see this when nothing is running.
+- **455 (opponent warning signs for #58):** done.
+  - #58 now has a list of warning signs: 14 rows, each written as "sign → what it means → dangerous tiles".
+  - Each sign is marked for whether one screenshot can show it: ◎ visible, △ partly, × not from one screenshot.
+  - Signs that need hand-discard vs tsumogiri or discard order are left to check once the full screenshots exist.
+  - The card is posted, and 451 addendum 2's card moved to 済んだ札.
+- **454 (rework the 700 standard advice lines under the new rules):** still running in its helper (Fable, high effort).
+- **456 (shelf item #36, each character's word bank):** started.
+  - Four helpers on Fable at medium effort are gathering words for the 7 characters, in standard speech without dialect.
+  - Each character's words go into four groups: tile nicknames, life metaphors, catchphrases, and proverbs or grumbles. The aim is 100+ per character, each with a source link.
+  - Their files don't overlap with 454's. I also changed #36's combo line from Fable・高 to Fable・中 so its shelf estimate matches.
 
-The card is on the bridge doc and 451's card moved to 済んだ札.
-
-**One thing that keeps going wrong:** twice now, swapping one parked job for another (`job-sync.js resume --swap`) has put the job I parked at the bottom of the list. The next resume then grabs an old job (347, 348) instead. Each time I fixed the order by hand; it's back on 454 now. I haven't changed `job-sync.js` itself, because this frame didn't ask for that.
-
-**454 (rework the 700 standard lines under all the new rules):** waiting for the helper (Fable, high effort) to come back with before-and-after counts per check type and examples.
+When the helpers report back I'll check the files and post the 454 and 456 cards.
