@@ -1,24 +1,15 @@
-刻: 2026-12-01 16:58:40
-件名: 枠 四百四十七：待機中の緑の猫を戻す・ヨシを受けた時の拡大を外す（四百四十五の決め足し）
+刻: 2026-12-01 17:01:30
+件名: 枠 四百四十八：棚43 標準の助言の文を場面ごとに作る（Fable・高）
 
-Frame 447 (green idle cat, plus the zoom fix from 445's addendum) is pushed as panel v290 (`023d498c5`), but not finished. The cloud check (`check.yml`) is still running, and the public panel still returns 289.
+Three helpers are running, and nothing from them has come back yet.
 
-**Green cat**
-- It came in with 枠 三百二十六 (v263) for idle with work left. An earlier rule (枠 三百十五) showed a sleeping cat when nothing was left at all.
-- It went missing with v287 (枠 四百三十九). From then on the top title says "待機中" whenever there's no job, while the cat was still asleep in the nothing-left case.
-- The fix: the cat is green whenever the title says 待機中, including when nothing is left. The sleeping cat is now only for 接続不良 (connection lost). The wording at the top is unchanged.
+**Frame 448 (rebuild the advice wording):**
+- Shelf item 43 is now labelled 採用.
+- Two helpers are writing the standard (no-dialect) advice on Fable at high effort, one for the attack situations and one for the defence situations.
+- Each covers all 7 characters with 2 versions per situation. They follow your rules: only what fits the situation, no attack words in defence, no habitual "リーチが来たら降りる", and no saying the same thing twice. Each character's own mahjong words are worked in.
+- The third helper is sorting today's existing drafts into keep, rework and drop.
+- Nothing goes into the game itself, and no voices are made.
 
-**Zoom after a yoshi (445's addendum)**
-- The cause: the rule that shrinks the 240px yoshi picture into the 80px box was switched off before the next picture had finished loading. For that moment the big picture showed at full size, which looked like a zoom.
-- The fix keeps that rule on until the next picture has loaded. On my local copy, frames taken every 40ms show it going straight from the yoshi picture to the white running cat, with no zoomed frame.
+This window stays on Opus・中. Only those two writing helpers run on Fable at high effort, so there's nothing to switch back afterwards.
 
-**Why I missed the addendum**
-- Its heading read "枠 四百四十五の決め足し（… センコ）", and `bridge-pick.js` only recognised headings shaped "枠 N（…）".
-- It now also picks up "枠 N の決め足し／の続き（… センコ）". On the current doc it finds only this addendum and 447; no old frames were picked up again.
-- I wrote a receipt under the addendum as well.
-
-**Panel check:** the quick check on my machine (`panel-check --static`) failed on the same known item as frames 443 and 445 and nothing else. The cat-and-text check covers all 1,344 combinations with 0 mismatches. One check that reads the yoshi class name from the code broke because I rewrote that line; I updated how it reads it.
-
-**When the cloud run finishes:** confirm the public panel returns 290, photograph the idle green cat on it at 390px, push the report (`reports/y1201-w447.md`) and post the card.
-
-**Next frame (448):** it arrived at 16:49 and its receipt is written. It asks for the advice wording to be rebuilt (shelf item 43), standard wording first, starting after 447. It also says to switch this window to Fable・high and back to Opus・中 at the end. I'll check how frame 444 switched the window's model before doing that.
+**Frame 447 (green idle cat, panel v290):** the cloud check has been running about 10 minutes, and the public panel still shows 289. When it passes, I'll photograph the green idle cat on the public panel and post the card.
