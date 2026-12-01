@@ -1,28 +1,8 @@
-刻: 2026-12-01 18:43:15
+刻: 2026-12-01 18:43:44
 件名: 枠 四百五十二：棚の各件に組を書き、組ごとの実測から見積もりと合計を出す（未見積もりは分けて出す）
 
-Frames 449, 450 and 451 (with all three addenda) are done. 452 is pushed as panel v291 and v292 but not finished: its cloud check is still running. 453 hasn't been started. The 5-hour session is at 89% and resets at 19:00, so I'm pausing; a cloud wait is registered with the remaining steps written down.
+There was no new frame behind the 18:28 bridge signal, so I closed it as 該当せず. My full read of the bridge doc came after 18:28 and had already picked up the only new items, 452's addendum and frame 453.
 
-**Done:**
-- **449:** #57 is merged into #58 and closed, and #58 is labelled 棚-採用. 「印：棚-採用」 in `shelf-in.md` now sets the 採用 label; before, only 「置き場：」 did.
-- **450:** standard advice for shelf items 35, 25 and 26 is written: 196 lines, and the automatic checks found no problems.
-  - **#58 screen reading:** I couldn't measure how well anything reads, because there are no full mid-game screenshots on this PC. I wrote a plan for reading each item and a test tool.
-  - **Screenshots I need from you:** 24 full screenshots of the mirrored game during real play (40 if you can). Run `node tools/w450-read-test.js --capture "%LOCALAPPDATA%\uxplay-extra\w450-shots"` on the VAIO once per shot. Cover early, mid and late game, hands with riichi and with calls, and each seat as dealer. Don't resize the mirror window between shots.
-  - **448's four open decisions** are now one question with a recommended answer, mark **y1201-1827**. The recommendation is to send ヨシ.
-- **451 and its three addenda:** all added to the shelf item descriptions.
-  - **What was added:** one-story advice with the retreat numbers said once; the 5W1H skeleton plus character flavour; one point per sentence, no それ/あれ, no restated conclusion; no prohibition at the end of a sentence.
-  - **Where:** #43, #35, #25 and #26 got everything; #58 got the three addenda but not the one-story rule.
-  - **Examples:** #43 also got three real examples of saying the same thing twice and two skeleton/flavour samples.
-  - **七 tiles:** always say the suit (チーマン・チーピン・チーソー). The call "chi" is said as an action, never right after a tile name.
+The two inbox lines still open are for 452 and 453.
 
-**Can you listen to** `https://kfsr148-art.github.io/koushu-handan/advy-9aa034db.m4a` (ずんだもん saying ちーまん)? Tell me whether it could be mistaken for the call チー. I can't listen myself.
-
-**452 (shelf usage stuck at 60%), pushed, cloud check running:**
-- Each of the 11 adopted shelf items now has a combo (model, effort, where it runs) and a rough size in minutes. The estimates come from the per-combo measured rates. The total is now week 36.1%, with 0 items left 未見積もり. Most items are still rough estimates (目安); only Opus・中 has measured rows so far.
-- Fixed along the way: for Fable at higher effort, the Fable % wasn't scaled up for effort.
-- v292 hides 「雲 0件・0%」 when nothing has been sent to the cloud.
-- **Still to do:** confirm the public panel shows 292, photograph the shelf list at 390px, and estimate cloud items the same way (the rest of the addendum).
-
-**After the reset:** finish 452, then start 453, which moves 「直しの輪：残り25件」 into 「くわしく」 with a breakdown by problem type.
-
-**Usage today:** week went from 4% to 13%, and Fable from 0% to 10%.
+452 (panel v291 and v292) is pushed and its cloud check is still running; I'm waiting for the 19:00 session reset to continue. Then I'll finish the parts still open: confirm the public panel shows 292, photograph the shelf list, estimate items sent to the cloud the same way as shelf items, and post the card. After that comes 453, which moves 「直しの輪：残り25件」 into 「くわしく」.
