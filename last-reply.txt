@@ -1,15 +1,15 @@
-刻: 2026-12-01 17:38:16
-件名: 受信箱の一番古い行 11:49 で出た止まりの札を調べて片付け、二度と出ない形にする
+刻: 2026-12-01 18:08:38
+件名: 枠 四百五十：棚35・25・26 の標準の文（Fable・高）と棚58 一段目の画面の読み取りの試し（Fable・中）
 
-The inbox is clear: 0 unticked lines. The "窓が止まっています" alarm at 17:21 was a false alarm, and it shouldn't fire for these lines again.
+Frame 449 is done, frame 450 has started, and neither 450 helper has reported back yet.
 
-- **What the 11:49 line was:** it was your yoshi reply from the panel button (y1201-1117). The yoshi itself had been received and recorded. The other 9 stuck lines were 5 more yoshi replies, all already recorded, and 4 old wake-up lines for steps that frames 442–448 had since finished.
-- **Why it raised the alarm:** the stuck-window watcher (`window-unstick.js`, every 2 minutes) already skipped its own wake-up lines, but it counted yoshi replies from the panel button. Nothing ever ticked those replies in the inbox, so they stayed and set off the alarm while the window sat idle.
-- **Cleanup:** all 10 lines are ticked. The tick-off step (`job-sync.js inbox-sweep`) did it once fixed.
-- **Changes so it doesn't recur:**
-  1. `inbox-sweep` now also closes a panel-button yoshi reply once its mark is recorded as answered and no longer open. It also closes wake-up lines once a later frame has closed, or when the current job has no steps left.
-  2. Every card post (`card-out`) now runs that tick-off step once afterwards, so finished lines don't build up.
-  3. The stuck-window watcher no longer counts yoshi replies whose question is already answered.
-- **Checked:** I ran the watcher on throwaway data. With only answered yoshi lines and wake-up lines, it does nothing; with a still-open yoshi question, it wakes the window as before. The clean-up step also ran automatically after this job's card.
+**Frame 449 (merging shelf items #57 and #58)**
+- Only #58 is open now, labelled 棚-採用; #57 is closed.
+- #57 had three points #58 didn't: a table of average distance-to-ready by turn, the push-or-fold rules once someone declares riichi, and the first hurdle (can discards and riichi sticks be read from the screen). I added them to #58 as section 八 and changed nothing else in #58.
+- The 採用 label was missing because the script that creates shelf items (`senko-peek.js`) only read the 「印：」 line for 使い切り. It decided 採用 or 案 from the 「置き場：」 line only. 「印：棚-採用」 now gives 採用 too; I checked five sample inputs.
 
-The two scripts I changed are backed up with the `.bak-20261201-w1732` suffix. The write-up is in `reports/y1201-1732-inbox-stuck.md`, pushed as `94e7a88af`.
+**Frame 450 (two parallel jobs, both started)**
+1. **Standard lines for shelf items 35, 25 and 26** (special hands and yakuman): one helper on Fable at high effort, same format and rules as 448.
+2. **Reading a mid-game 雀魂 screen for #58:** I found no full mid-game screenshots on this PC. The iPhone mirroring only saved small crops of your hand and the dora tile. So read rates can't be measured yet. A second helper (Fable, medium effort) is writing the reading plan for each item and a test tool that reports how often each item is read correctly. It will also spell out which screenshots I need from you.
+
+When both are back I'll check them, then post the card. It will carry the screenshot request and 448's four open decisions as one question with a recommended answer.
