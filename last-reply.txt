@@ -1,10 +1,6 @@
-刻: 2026-12-01 16:23:10
+刻: 2026-12-01 16:25:25
 件名: 枠 四百四十五：パネル上の白い字が切れる所を小さくして全部見せる
 
-The old inbox item the hook pointed at ("6人ぶんを確かめて押す", from 11:25) has already been done: the six-person dialect-lines report was pushed this morning in `74b355a45`. There is nothing new to start, and the ledger has 0 jobs waiting.
+There's no new work. The watcher woke me again for the same old inbox item from 11:25 ("6人ぶんを確かめて押す"), and that work is done: the six-person dialect report was pushed in `74b355a45`. The ledger has 0 jobs waiting, and there are no new frames on the bridge doc.
 
-The inbox still shows 10 unchecked items, all stale:
-- **Six yoshi replies from the panel button (11:49–14:57):** they answered the automatic question about a refused operation (y1201-1117, 1209, 1203, 1156, 1451, 1420). They are already recorded as answered.
-- **Four old wake-up prompts (11:25–14:18):** "未着手の段：…" reminders for steps that frames 442 and 443 have since finished.
-
-The tool that ticks inbox items, `job-sync inbox-sweep`, only ticks one that has a closed ledger row. It ticked the 15:25 signal, but these 10 have no ledger row, so it leaves them. Ticking them by hand was refused earlier today. When you answered y1201-1103-2 with 乙, I took that to mean you only wanted those two specific lines marked done. So I'm leaving these alone. If you want them cleared, mark them yourself or tell me it's fine for me to tick them.
+It will probably keep nudging about this. The inbox still has 10 old items: 6 yoshi replies that are already recorded and 4 old wake-up prompts. None of them has a ledger row, so the tick-off tool won't mark them, and my attempt to tick them by hand was refused earlier. If you want them cleared, tick them in `~/.claude/inbox.txt` yourself, or tell me "tick the 10 old inbox lines" and I'll do it.
