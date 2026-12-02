@@ -1,19 +1,19 @@
-刻: 2026-12-02 20:48:16
-件名: 枠 四百七十五の続き（y1202-2036 にヨシ＝甲）：七つの方言の書き直しを edits.json へ入れ、同じ字0を確かめて commit
+刻: 2026-12-02 21:24:03
+件名: 枠 四百七十六：棚 #5 残りの人格（お嬢様・マダム・執事・軍師）の潰れた方言の行を書き直す
 
-Frame 475 is done: after all proposed fixes, sensei and ichihime have 0 sentences identical across dialects. That's the check the frame asked for. Every fix still applies cleanly to the game file. The game and voices are untouched, and the work is committed and pushed (`c04c9c740`).
+Frame 476 is underway: seven subagents (Fable, medium effort) are rewriting the collapsed sentences, one per dialect. None has reported back yet, so nothing is written or committed so far.
 
-- **Sensei:** 463 rewrites replaced the earlier proposals for the same sentences, so sensei still has 613 fixes.
-- **Ichihime:** 146 earlier proposals were replaced, and 151 sentences that were already identical across dialects in the current game were added. That takes her from 492 to 643 fixes.
-- **Nothing lost:** no earlier fix disappeared or got narrower in the merge.
+There are 914 sentences to fix across four personas:
 
-Sentences rewritten per dialect:
+| Persona | Sentences |
+|---|---|
+| Lady (お嬢様) | 395 |
+| Madam (マダム) | 264 |
+| Butler (執事) | 232 |
+| Strategist (軍師) | 23 |
 
-| Persona | 宮崎 | 博多 | 大阪 | 京都 | 青森 | 沖縄 | 武士 |
-|---|---|---|---|---|---|---|---|
-| Sensei | 90 | 90 | 88 | 12 | 90 | 90 | 3 |
-| Ichihime | 26 | 26 | 26 | 26 | 47 | 80 | 66 |
+Blunt (ずんだ) has no collapsed sentences, and sensei and ichihime were already brought to 0 in frame 475.
 
-Lady, madam and butler still collapse into identical text once their proposals are applied. Lady has 85–87 identical sentences in 宮崎, 博多, 青森 and 沖縄, madam 72–85, and butler about 80 in 青森 and 沖縄. That's option 丙, which you didn't choose, so I left them alone.
+The budget check put this frame's estimate at 3.2% of the week, with the stop line at 8%. If it trips, I'll stop and post a card as I did for 475.
 
-The card is on the bridge, the 468 card moved to 済んだ札, and the ledger rows and inbox are closed.
+When all seven are back, I'll merge their files into each persona's edit file and check all seven personas across every dialect for 0 identical sentences. Then I'll commit, post the card, and move the sixth card to 済んだ札.
