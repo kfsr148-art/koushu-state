@@ -1,9 +1,22 @@
-刻: 2026-12-02 11:04:47
+刻: 2026-12-02 11:20:34
 件名: 枠 四百六十三：棚 #43 の方言の段（標準の文を方言へ・検査0件まで）
 
-I'm still holding: you stopped my last check, and the hook's automatic nudge doesn't override that. Nothing is running from my side right now.
+Both background runs have now finished. I'm still holding, so nothing is committed and no cards are posted.
 
-- **Frame 461 (dialect words):** all eight dialect files are written. Nothing is committed and no card is posted yet.
-- **Frame 463 (rewriting texts into dialect):** 宮崎, 博多, 大阪 and 京都 are written; the other four are still running in the background.
+- **Frame 461 (dialect words):** all eight dialect files are written, about 100–117 words each.
+- **Frame 463 (rewriting the 672 texts into each dialect):** all eight dialects are written. Of the five summaries I could read (the result was cut off after the first five), the remaining checker hits are judged false positives:
 
-Tell me to continue and I'll check the files, commit, and post the cards. Or tell me what to change.
+| Dialect | Existing checker, first → last | Own-dialect checker, first → last | 461 words used in |
+|---|---|---|---|
+| 宮崎 | 13 → 6 | 23 → 0 | 27 texts |
+| 博多 | 48 → 0 | 94 → 1 | 21 texts |
+| 大阪 | 8 → 1 | 28 → 0 | 8 texts |
+| 京都 | 12 → 0 | 5 → 0 | 4 texts |
+| 青森 | 1 → 2 | 2 → 0 | 5 texts |
+
+The 沖縄, 武士 and 幼児 numbers were in the cut-off part, so I haven't read them yet. What stands out so far:
+- **Texts left in standard Japanese:** many lines for 執事, 先生, お嬢様 and マダム stayed unchanged where the tone tables have no dialect source for those polite forms (宮崎 110 texts, 大阪 69).
+- **Not proofread:** none of the subagents read all 672 texts one by one.
+- **京都:** some endings repeat a lot (目指しおし appears 38 times), and a few forms aren't in the tone tables.
+
+Tell me to continue and I'll read the last three summaries, check all the files, commit, and post both cards.
