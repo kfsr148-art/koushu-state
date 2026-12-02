@@ -1,4 +1,12 @@
-刻: 2026-12-02 20:33:00
+刻: 2026-12-02 20:34:29
 件名: 枠 四百七十五：棚 #5 標準に潰れた方言の行を書き直す（先生・一姫）
 
-Frame 475 is still in progress: the 大阪, 沖縄 and 武士 subagents are running, so the rewrite step stays open. 京都, 宮崎, 博多 and 青森 are done. Once the last three report back, I'll merge all seven files, check that sensei and ichihime have no identical dialect sentences left, then commit and post the card.
+大阪 is done: 114 sentences rewritten (88 sensei, 26 ichihime), none matching 京都's versions. The subagent reports its checks passed, and 110 rewrites have a source link. The other 4 sensei lines use classroom wording instead of dialect forms, since no source backed one.
+
+It flagged these for review:
+- About 12 of sensei's invitations (「ましょう」) became commands (「なはれ」).
+- Some of sensei's forms follow the usual pattern, but no real example was found.
+- 「まへん」 also appears in the 京都 rewrites.
+- Ichihime's 迷えへん / 逃せへん could be read as "can't" rather than plain negatives.
+
+That makes five of seven dialects done; 沖縄 and 武士 are still running.
