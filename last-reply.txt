@@ -1,33 +1,6 @@
-刻: 2026-12-02 18:19:09
+刻: 2026-12-02 18:21:48
 件名: 枠 四百七十二：棚 #43 の今の様子を写すだけ（senko/w43-nokori.md）
 
-Frame 469 hit its usage budget and I stopped it before it finished; it needs your decision. Frame 471 just confirmed 469. Frame 472 is done.
+Frames 469 and 471 are still open on purpose: they're waiting on your answer to y1202-1812 (continue, stop or discard). I updated their ledger rows to say so, which keeps the hook from picking them up again. A backup of the ledger is at `~/.claude/orders-open.tsv.bak-20261202-w469`.
 
-**469 (shelf #5: fixes for madam, ichihime and sensei):**
-- At 18:07 the budget check reported 3.9% of the week used against a 1.8% cap (week 39.4% → 43.3%). I stopped all three subagents at 18:08.
-- Madam's edits file reached 431 fixes and ichihime's 492. Every "before" text matches its line in the game file.
-- Both notes files are still the 12-01 light-read versions. Sensei's files are unchanged (96 fixes).
-- Nothing is committed. The session went from 24% to 59%.
-- I couldn't report the Fable-only usage: I have no record of it.
-
-**Decision for you (mark y1202-1812):**
-- **甲:** finish the work: notes for madam and ichihime, and the full read for sensei. Estimated another 2.5–3.8% of the week. This is my recommendation.
-- **乙:** commit the two finished edits files and stop.
-- **丙:** discard and return the files to their 12-01 state.
-
-**471:** frame 470 never reached me, so there was nothing to undo. No usage was spent while stopped.
-
-**472 (shelf #43, copy only, nothing fixed):**
-- The standard sentences pass all 12 checks with 0 hits.
-- The 130-game sample check hasn't been run, because these sentences aren't in the game yet.
-- The persona and dialect words are almost absent from the sentences:
-
-  | Word list | Found in the sentences |
-  |---|---|
-  | 456 standard words (837) | 0–3 per persona |
-  | 461 dialect words (883) | 1–15 per dialect, all personas together |
-
-  The current sentences were written before those word lists existed, and no step to weave them in has been done yet. The 30 words per persona in `wordsUsed` are from a shared list of mahjong terms, not these lists. I counted exact matches only, so conjugated forms are missed and the true numbers may be slightly higher.
-- Results are in `senko/w43-nokori.md` on the senko branch (commit `fcff490`).
-
-Both cards are on the bridge, and the 463 and 464 cards moved to 済んだ札 with their hashes unchanged. No frames are left in the inbox.
+Nothing else is queued, so I'm waiting for that answer.
