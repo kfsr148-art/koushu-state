@@ -1,6 +1,11 @@
-刻: 2026-12-02 18:21:48
-件名: 枠 四百七十二：棚 #43 の今の様子を写すだけ（senko/w43-nokori.md）
+刻: 2026-12-02 18:26:15
+件名: 枠 四百七十三・四百七十四：四百六十九の続き（甲・Fable・中）マダム・一姫は notes・先生は全部
 
-Frames 469 and 471 are still open on purpose: they're waiting on your answer to y1202-1812 (continue, stop or discard). I updated their ledger rows to say so, which keeps the hook from picking them up again. A backup of the ledger is at `~/.claude/orders-open.tsv.bak-20261202-w469`.
+The work stopped by frame 469 is running again, per your 甲 answer in frame 473. It uses Fable at medium effort, the change from frame 474. Nothing had run with Opus, so nothing needs re-reading.
 
-Nothing else is queued, so I'm waiting for that answer.
+- **Madam and ichihime:** their edit files (431 and 492 fixes) were already written. Two subagents are now writing only the matching notes files. The ichihime one will also check whether the 12-01 light-read fixes are covered, since the current file has no standard-line edits.
+- **Sensei:** a third subagent is doing the full read. It saves its edits file as it goes, so partial work survives if the budget check stops it again.
+
+Both frames have their 受領 on the bridge, the y1202-1812 question is closed, and the ledger rows for 469 and 471 now point at this job. Usage at the restart was 44% of the week and 63% of the session.
+
+When all three finish, I'll check the files, then commit and push. The card will give fix counts per persona and the week and Fable usage.
