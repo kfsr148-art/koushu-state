@@ -1,6 +1,34 @@
-刻: 2026-12-03 02:53:49
-件名: 枠 四百七十八〜四百八十：四百七十八を取り消し、棚41を棚から消す
+刻: 2026-12-03 03:52:02
+件名: 枠 四百八十三〜四百八十五：四百七十七の続きに棚25・26を足し、順を並べ替える（36の言葉集めは外す）
 
-The search I'd started earlier, for where the panel's shelf list gets its data, has now finished by itself. Nothing is still running in the background.
+I've cleared all 10 items in the inbox. One question is open for you: whether to restart frame 477 (y1203-0350).
 
-I'm still paused and waiting for you to tell me how to continue.
+**Frames 478–480:** 478 was cancelled before I touched it, as 479 asked. For 480 I closed shelf #41 as not planned.
+
+**Budget stop:** the alert fired on the 478–480 job, but that job wasn't the cause. Frame 477's subagents were running at the same time and pushed weekly usage from 60.4% to 66%. You can see what each one used under "Spend" below.
+
+**Frame 486:**
+- **#36:** added a line saying the "56 people × 100 words" target is covered by crossing frame 456's words (837) with frame 461's (883), so nobody re-collects 100 words per person. Its done-condition is now "the 456/461 words are mixed into the advice, one per scene, with 0 recent repeats."
+- **#47:** closed, noting it already shipped in panel v287.
+- **#48 and #49:** closed as not planned, folded into #50.
+- Open shelf items should drop from 28 to 25. GitHub's issue list still showed 28 because its search index lags, but each of the three issues reads as closed.
+
+**Frames 483–485:** these only change the order of the frame 477 chain:
+1. 477 part 1 (weave the 456/461 words into #43) and part 2 (re-check the doubtful forms from frame 476)
+2. 481 (#35)
+3. #25, then #26
+4. Put the advice text for #43, #5, #35, #25 and #26 into `koushu-handan.html` in one go
+5. Make the voices in the cloud once
+
+The 56-people word collection is dropped, and it had never started, so nothing was collected.
+
+Where 477 stands: part 1 hasn't started. Part 2's web check is finished (192 of 272 doubtful forms had a real usage example), but I haven't merged or committed those results.
+
+**Spend for this session's three cards:**
+- 478–480: 5.6% of the week, from 477's subagents running alongside it.
+- 486 and 483–485: no reading taken.
+- Your usage log at 03:48 shows the week at 29%. That doesn't match the 66% in the alert, so the alert may be measuring something else.
+
+**Your call (y1203-0350):** should I resume 477 now in the new order? A "Yoshi" means I start by merging part 2's results. "Later" means it waits on the shelf until the weekly reset. My estimate for the whole chain is about 2.4% of the week on Opus, or about 6.8% if parts run on Fable.
+
+I wrote the receipt lines and three cards onto the bridge doc. I didn't move the cards past the newest five down to the done section this time, and I didn't chase the 86 older frames that `bridge-pick.js` flags as missing a card.
