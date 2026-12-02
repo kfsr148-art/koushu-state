@@ -1,41 +1,19 @@
-刻: 2026-12-02 20:38:09
-件名: 枠 四百七十五：棚 #5 標準に潰れた方言の行を書き直す（先生・一姫）
+刻: 2026-12-02 20:48:16
+件名: 枠 四百七十五の続き（y1202-2036 にヨシ＝甲）：七つの方言の書き直しを edits.json へ入れ、同じ字0を確かめて commit
 
-Frame 475 stopped at its usage budget: it used 5.4% of the week against a 5.25% cap (47% → 52.4%), so I stopped and need your answer to continue.
+Frame 475 is done: after all proposed fixes, sensei and ichihime have 0 sentences identical across dialects. That's the check the frame asked for. Every fix still applies cleanly to the game file. The game and voices are untouched, and the work is committed and pushed (`c04c9c740`).
 
-**Done:** all seven dialects are rewritten, 760 sentences in total.
+- **Sensei:** 463 rewrites replaced the earlier proposals for the same sentences, so sensei still has 613 fixes.
+- **Ichihime:** 146 earlier proposals were replaced, and 151 sentences that were already identical across dialects in the current game were added. That takes her from 492 to 643 fixes.
+- **Nothing lost:** no earlier fix disappeared or got narrower in the merge.
 
-| Dialect | Sentences |
-|---|---|
-| 京都 | 38 |
-| 宮崎 | 116 |
-| 博多 | 116 |
-| 大阪 | 114 |
-| 青森 | 137 |
-| 沖縄 | 170 |
-| 武士 | 69 |
+Sentences rewritten per dialect:
 
-- That's 463 for sensei and 297 for ichihime. Ichihime's count includes about 25 にゃ lines per dialect that were already identical in the current game.
-- Every "before" appears exactly once on its line in the game file.
-- 756 of 760 have a source link. The other 4 are 大阪 lines where no source was found, so they use the persona's everyday words instead.
-- Sensei's 青森 uses ごす/す, as decided on 11-21.
-- My first stop card said 沖縄 wasn't written. That was wrong: its subagent had finished the file just before I stopped it, and I posted a correction.
+| Persona | 宮崎 | 博多 | 大阪 | 京都 | 青森 | 沖縄 | 武士 |
+|---|---|---|---|---|---|---|---|
+| Sensei | 90 | 90 | 88 | 12 | 90 | 90 | 3 |
+| Ichihime | 26 | 26 | 26 | 26 | 47 | 80 | 66 |
 
-**Not done:**
-- The seven files (`reports/y1202-w475-*.json`) aren't merged into the edit files and aren't committed.
-- The check that no identical sentences remain hasn't been run. It's a local script with no subagents, so it costs almost nothing.
+Lady, madam and butler still collapse into identical text once their proposals are applied. Lady has 85–87 identical sentences in 宮崎, 博多, 青森 and 沖縄, madam 72–85, and butler about 80 in 青森 and 沖縄. That's option 丙, which you didn't choose, so I left them alone.
 
-**Worth reviewing before these go in:**
-- Some forms follow the dialect's normal pattern but have no real example behind them (宮崎 ぢゃす, 青森 嬉しごす).
-- Some invitations became commands (大阪 ましょう → なはれ).
-- Several sources are Wikipedia pages flagged as poorly sourced.
-- Ichihime's 武士 lines carry the samurai colour with one period word plus にゃ, since her rule table forbids ござる/じゃ/ぞ.
-
-**Outside this frame:** lady, madam and butler's edits also collapse dialects into identical text, 80–87 sentences each in several dialects. I haven't touched them.
-
-**Decision for you (mark y1202-2036):**
-- **甲 (my recommendation):** merge the files, run the check, and commit.
-- **乙:** commit the files as they are and stop.
-- **丙:** do 甲, then fix lady, madam and butler the same way.
-
-The card is on the bridge, the 466 card moved to 済んだ札, and the ledger row says it's waiting on you.
+The card is on the bridge, the 468 card moved to 済んだ札, and the ledger rows and inbox are closed.
