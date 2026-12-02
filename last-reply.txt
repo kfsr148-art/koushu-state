@@ -1,11 +1,8 @@
-刻: 2026-12-03 04:46:53
+刻: 2026-12-03 04:56:50
 件名: 枠 四百八十三〜四百八十五：四百七十七の続きに棚25・26を足し、順を並べ替える（36の言葉集めは外す）
 
-I've left frames 481 and 482 in the queue. They belong to the paused frame 477 chain, so they wait on your answer to y1203-0350.
+Nothing has changed: frames 477, 481 and 482 are still paused on your answer to y1203-0350.
 
-- **481** (#35, more advice for special hand shapes) is step ② of the new order.
-- **482** (make the voices only once) is already step ⑤, the single cloud voice run at the end.
+Frame 482 doesn't need its own work. It only says to make the voices once, after frame 481's text is fixed, and that is already the last step of the reordered chain. If I started any of the three now, I'd be resuming the work that hit the weekly usage limit, which is the thing I'm asking you about.
 
-I changed the ledger status for 477, 481 and 482 to "waiting on y1203-0350". I backed the ledger up first, to `orders-open.tsv.bak-20261203` next to it in `~/.claude`.
-
-**Decision for you:** whether to resume the frame 477 chain now, in that order. If you say yes (ヨシ), I start by merging the finished web check of the doubtful dialect forms. If you say later (後で), all three stay queued until the weekly reset.
+Reply yes (ヨシ) to y1203-0350 and I'll resume the chain in the new order. Reply later (後で) and all three stay queued until the weekly reset.
