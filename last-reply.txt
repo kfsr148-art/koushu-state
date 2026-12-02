@@ -1,10 +1,19 @@
-刻: 2026-12-02 10:08:08
+刻: 2026-12-02 10:22:28
 件名: 枠 四百六十一：棚 #36 の続き・方言8つの言葉を四つの引き出しに集める
 
-Frame 461 (shelf #36, dialect word collection) is received and the collection run is under way; nothing is written yet. Eight subagents (Fable, medium) are working in parallel, one per dialect: 宮崎, 博多, 大阪, 京都, 青森, 沖縄, 武士, 幼児.
+I've finished frame 462 and posted its card. Frame 461's run is still going, and frame 463 is queued until it finishes.
 
-- **What each one collects:** about 80–100 words split into the four drawers (何を, なぜ, どうする, 締め). Each word gets a source URL, a short example sentence in the dialect, and an attack/defence tag. Each dialect sticks to its own endings and the word limits in the existing tone tables; 幼児 also follows the sound rule.
-- **Where it goes:** each dialect gets one `.json` and one `.md` under `reports/y1202-w461-*`. Nothing goes into the game, the 454 texts or the voices.
-- **Usage:** session 5%, week 26% at the start. The session resets again at 05:00.
+**Frame 462 (stop counting started shelf items):**
+- **Labeled:** the eight items frames have already worked on (#5, #25, #26, #34, #35, #36, #43, #58) now carry a new label, 棚-着手. I found them from commit messages and reports. #46 is only mentioned in reports, never worked, so I left it alone.
+- **Count:** labeled items no longer count toward the shelf button. The public panel at 390px now shows 「棚 3件・約0.6%」 instead of 「棚 11件・約32.3%」. The three left are #19, #41 and #46. Screenshot: `reports/y1202-w462-after-390.png`.
+- **From now on:** when a frame's head line names 「棚 #N」, receiving it labels that item automatically.
+- **Unchanged:** the item texts and the rule for closing an item.
+- **To undo:** use the `.bak-20261202-w462` backups of `shadow-run.js` and `job-sync.js`, and remove the label.
 
-When they finish I'll check each file against the tone rules and count the words. Then I'll commit, and post a card that starts with the word count per dialect plus the week and Fable % used. If they run out of time or Fable allowance, I'll stop there without pressing the Fable reset and write down how far each got.
+**Frame 461 (dialect words):**
+- No dialect files are written yet. Only two subagents (宮崎 and 博多) run at a time, and they only started at 10:08, so this will run past the 70 minutes you asked for.
+- The watcher's three 「未着手」 wake-ups were false alarms, and I ticked them off.
+- The machine clock jumped from about 05:00 to 10:10 while I was waiting; I don't know why.
+- Usage so far: session 6%, week 28%.
+
+**Frame 463 (shelf #43, extending the standard texts to the dialect rows):** received, and it starts after 461 since it needs 461's words. I'll fold the card for 461 and then start 463 when the run reports back.
