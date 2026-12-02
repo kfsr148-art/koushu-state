@@ -1,4 +1,41 @@
-刻: 2026-12-02 20:35:41
+刻: 2026-12-02 20:38:09
 件名: 枠 四百七十五：棚 #5 標準に潰れた方言の行を書き直す（先生・一姫）
 
-Frame 475 is waiting on the 沖縄 subagent; it's the last of the seven dialects still running. The rewrite step stays open until it reports back. Then I'll merge all seven into the sensei and ichihime edit files, check that no identical sentences remain across dialects, and commit and post the card.
+Frame 475 stopped at its usage budget: it used 5.4% of the week against a 5.25% cap (47% → 52.4%), so I stopped and need your answer to continue.
+
+**Done:** all seven dialects are rewritten, 760 sentences in total.
+
+| Dialect | Sentences |
+|---|---|
+| 京都 | 38 |
+| 宮崎 | 116 |
+| 博多 | 116 |
+| 大阪 | 114 |
+| 青森 | 137 |
+| 沖縄 | 170 |
+| 武士 | 69 |
+
+- That's 463 for sensei and 297 for ichihime. Ichihime's count includes about 25 にゃ lines per dialect that were already identical in the current game.
+- Every "before" appears exactly once on its line in the game file.
+- 756 of 760 have a source link. The other 4 are 大阪 lines where no source was found, so they use the persona's everyday words instead.
+- Sensei's 青森 uses ごす/す, as decided on 11-21.
+- My first stop card said 沖縄 wasn't written. That was wrong: its subagent had finished the file just before I stopped it, and I posted a correction.
+
+**Not done:**
+- The seven files (`reports/y1202-w475-*.json`) aren't merged into the edit files and aren't committed.
+- The check that no identical sentences remain hasn't been run. It's a local script with no subagents, so it costs almost nothing.
+
+**Worth reviewing before these go in:**
+- Some forms follow the dialect's normal pattern but have no real example behind them (宮崎 ぢゃす, 青森 嬉しごす).
+- Some invitations became commands (大阪 ましょう → なはれ).
+- Several sources are Wikipedia pages flagged as poorly sourced.
+- Ichihime's 武士 lines carry the samurai colour with one period word plus にゃ, since her rule table forbids ござる/じゃ/ぞ.
+
+**Outside this frame:** lady, madam and butler's edits also collapse dialects into identical text, 80–87 sentences each in several dialects. I haven't touched them.
+
+**Decision for you (mark y1202-2036):**
+- **甲 (my recommendation):** merge the files, run the check, and commit.
+- **乙:** commit the files as they are and stop.
+- **丙:** do 甲, then fix lady, madam and butler the same way.
+
+The card is on the bridge, the 466 card moved to 済んだ札, and the ledger row says it's waiting on you.
