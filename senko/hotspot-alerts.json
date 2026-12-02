@@ -1,15 +1,15 @@
 {
- "at": 1796091823,
+ "at": 1796179836,
  "third": [
   {
-   "key": "panel-core.js｜function boxSpec｜1795917074",
+   "key": "panel-core.js｜function headCat｜1796057228",
    "file": "panel-core.js",
-   "part": "function boxSpec",
+   "part": "function headCat",
    "n": 4,
    "why": [
-    "panel v213：見込みは見込みを書いた刻から数える（mikomiAt・mikomiEnd 一つ）・流れごとの見込み（記録が無ければ見込み不明で赤にしない）（枠 八十三・八十四",
-    "panel v280：見出しの帯を136pxに詰め（枠 三百九十三）、表の仕事の箱の『枠 漢数字』を普通の数字にする（枠 三百九十四）",
-    "panel v285：まだ始めていない順番待ちを表の見込みに入れず、5分ずつ延ばすのをやめる・待機中の表の箱は残り時間を出さない（枠 四百二十九）"
+    "panel v267：頭の字（猫の横）を『本人が今する事』に替える（する事。訳、いつまで・緑＝何もせんでよい／黄＝見ておく／赤＝手が要る・数はパネルにある物だけ）・元の状態の字は ",
+    "panel v277：頭の字を猫の口ぶりの詳しい文に（枠番号は出さない・題の行の下に15pxで2〜3行・控えの「ねこ：」の一文を使う）（枠 三百七十五）",
+    "panel v287：上の見出しを今の仕事の名に・表の仕事にモデルとエフォート・上と下のヨシ待ちを届いた問いの札の数から（枠 四百三十九）"
    ]
   },
   {
@@ -20,17 +20,6 @@
    "why": [
     "panel v277：頭の字を猫の口ぶりの詳しい文に（枠番号は出さない・題の行の下に15pxで2〜3行・控えの「ねこ：」の一文を使う）（枠 三百七十五）",
     "panel v278：頭の字を普通の言葉にして猫の左へ戻し、赤い待ちの行を直しの輪の一行に（枠 三百七十六・三百八十七・三百八十九）",
-    "panel v287：上の見出しを今の仕事の名に・表の仕事にモデルとエフォート・上と下のヨシ待ちを届いた問いの札の数から（枠 四百三十九）"
-   ]
-  },
-  {
-   "key": "panel-core.js｜function headCat｜1796057228",
-   "file": "panel-core.js",
-   "part": "function headCat",
-   "n": 3,
-   "why": [
-    "panel v267：頭の字（猫の横）を『本人が今する事』に替える（する事。訳、いつまで・緑＝何もせんでよい／黄＝見ておく／赤＝手が要る・数はパネルにある物だけ）・元の状態の字は ",
-    "panel v277：頭の字を猫の口ぶりの詳しい文に（枠番号は出さない・題の行の下に15pxで2〜3行・控えの「ねこ：」の一文を使う）（枠 三百七十五）",
     "panel v287：上の見出しを今の仕事の名に・表の仕事にモデルとエフォート・上と下のヨシ待ちを届いた問いの札の数から（枠 四百三十九）"
    ]
   },
@@ -46,29 +35,69 @@
    ]
   },
   {
-   "key": "koushu-handan.html｜window.ssDoubtFlip｜1795838740",
-   "file": "koushu-handan.html",
-   "part": "window.ssDoubtFlip",
+   "key": "panel.html｜function ybInfo｜1796102751",
+   "file": "panel.html",
+   "part": "function ybInfo",
    "n": 3,
    "why": [
-    "v1558：写真を黒く塗ってずらすのをやめ、真ん中の枠のまわりから牌を一枚ずつ見つけて読み、合わせは13枚見つかったかで決める（枠 四百十一）",
-    "v1558 を打ち消し、main は v1557 の中身へ戻す（枠 四百十三で四百十一を止めた。直しは控えの枝 hold/w411）",
-    "v1562：パソコンから取る で左上のドラ表示牌も読み、確かな時は手で押す場面を飛ばす（枠 四百十六）"
+    "panel v260：ヨシ待ちの札の推しの釦を太枠・直しなら言葉を入れ欄へ（枠 三百六）",
+    "panel v276：ヨシ待ちは問いの一文を一番上に大きく（印は下に小さく）・「まとまった知らせ」の束は印のある🙋の段だけ読む（枠 三百六十九・三百七十のパネル側）",
+    "panel v288：ヨシ待ちには必ず一つの釦に白枠（推しが読めない・問いの札が無い時は「後で」に白枠と訳の一言）・印の字を部分一致で当てない（枠 四百四十三）"
    ]
   },
   {
-   "key": "koushu-handan.html｜window.ssTakeHandoff｜1795838740",
-   "file": "koushu-handan.html",
-   "part": "window.ssTakeHandoff",
+   "key": "panel.html｜function ybOshi｜1796102751",
+   "file": "panel.html",
+   "part": "function ybOshi",
    "n": 3,
    "why": [
-    "v1558：写真を黒く塗ってずらすのをやめ、真ん中の枠のまわりから牌を一枚ずつ見つけて読み、合わせは13枚見つかったかで決める（枠 四百十一）",
-    "v1558 を打ち消し、main は v1557 の中身へ戻す（枠 四百十三で四百十一を止めた。直しは控えの枝 hold/w411）",
-    "v1562：パソコンから取る で左上のドラ表示牌も読み、確かな時は手で押す場面を飛ばす（枠 四百十六）"
+    "panel v274：ヨシ待ちの推しの釦を白の太枠に・札の行頭の「直しの案：」を直しての入れ欄に最初から入れる（枠 三百六十）",
+    "panel v276：ヨシ待ちは問いの一文を一番上に大きく（印は下に小さく）・「まとまった知らせ」の束は印のある🙋の段だけ読む（枠 三百六十九・三百七十のパネル側）",
+    "panel v288：ヨシ待ちには必ず一つの釦に白枠（推しが読めない・問いの札が無い時は「後で」に白枠と訳の一言）・印の字を部分一致で当てない（枠 四百四十三）"
    ]
   }
  ],
  "oneSided": [
+  {
+   "key": "c6fa40128｜panel-check.js",
+   "sha": "c6fa40128",
+   "s": "panel v293：直しの輪の一行を見出しから外し、くわしくの中に「助言の文で、まだ直っていない所」の件数・型ごとの内訳（分かる言葉）・見本を出す（元は雲の見本の篩）（枠 四百五",
+   "changed": "panel-view.js",
+   "missing": "panel-check.js",
+   "conf": 85
+  },
+  {
+   "key": "167182021｜panel-check.js",
+   "sha": "167182021",
+   "s": "panel v291：棚の各件に組（モデル・エフォート・窓か雲か下請けか）・見積もり（週％・Fable％）・元（実測N件か目安）を出し、未見積もりは合計に入れずに数を出す（枠 四百",
+   "changed": "panel-view.js",
+   "missing": "panel-check.js",
+   "conf": 85
+  },
+  {
+   "key": "a7adeb946｜panel-ver.txt",
+   "sha": "a7adeb946",
+   "s": "panel-view：1セッション≒棚と予定%を今の組（モデル・エフォート）の実測から（3件に満たなければ全部の組で出し basis に目安）・画面の字は変えない（枠 四百四十六）",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 90
+  },
+  {
+   "key": "a7adeb946｜panel.html",
+   "sha": "a7adeb946",
+   "s": "panel-view：1セッション≒棚と予定%を今の組（モデル・エフォート）の実測から（3件に満たなければ全部の組で出し basis に目安）・画面の字は変えない（枠 四百四十六）",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 90
+  },
+  {
+   "key": "a7adeb946｜panel-check.js",
+   "sha": "a7adeb946",
+   "s": "panel-view：1セッション≒棚と予定%を今の組（モデル・エフォート）の実測から（3件に満たなければ全部の組で出し basis に目安）・画面の字は変えない（枠 四百四十六）",
+   "changed": "panel-view.js",
+   "missing": "panel-check.js",
+   "conf": 85
+  },
   {
    "key": "4c6feca81｜panel-ver.txt",
    "sha": "4c6feca81",
@@ -78,20 +107,12 @@
    "conf": 95
   },
   {
-   "key": "67256169d｜panel-check.js",
-   "sha": "67256169d",
-   "s": "panel-view：パネルに出すヨシ待ちは、問いの札が一覧に入った印だけ（枠 四百三十八・棚54）と報告",
-   "changed": "panel-view.js",
-   "missing": "panel-check.js",
-   "conf": 92
-  },
-  {
    "key": "67256169d｜panel-ver.txt",
    "sha": "67256169d",
    "s": "panel-view：パネルに出すヨシ待ちは、問いの札が一覧に入った印だけ（枠 四百三十八・棚54）と報告",
    "changed": "panel-view.js",
    "missing": "panel-ver.txt",
-   "conf": 92
+   "conf": 90
   },
   {
    "key": "67256169d｜panel.html",
@@ -99,7 +120,15 @@
    "s": "panel-view：パネルに出すヨシ待ちは、問いの札が一覧に入った印だけ（枠 四百三十八・棚54）と報告",
    "changed": "panel-view.js",
    "missing": "panel.html",
-   "conf": 92
+   "conf": 90
+  },
+  {
+   "key": "67256169d｜panel-check.js",
+   "sha": "67256169d",
+   "s": "panel-view：パネルに出すヨシ待ちは、問いの札が一覧に入った印だけ（枠 四百三十八・棚54）と報告",
+   "changed": "panel-view.js",
+   "missing": "panel-check.js",
+   "conf": 85
   },
   {
    "key": "b8921fb13｜panel.html",
@@ -107,7 +136,7 @@
    "s": "panel-check：様子を写すの「順番待ち」は字を変えていないので検査を元へ（枠 四百三十）",
    "changed": "panel-check.js",
    "missing": "panel.html",
-   "conf": 87
+   "conf": 88
   },
   {
    "key": "b8921fb13｜panel-ver.txt",
@@ -115,7 +144,7 @@
    "s": "panel-check：様子を写すの「順番待ち」は字を変えていないので検査を元へ（枠 四百三十）",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 85
+   "conf": 86
   }
  ]
 }
