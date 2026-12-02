@@ -1,23 +1,36 @@
-刻: 2026-12-02 16:24:55
-件名: 枠 四百六十五：ヨシ待ちの白枠を一つの元から出す作りへ・四百六十三の止まり
+刻: 2026-12-02 16:33:22
+件名: 枠 四百六十六：棚 #44 使用量のリセットの後に止まった窓を起こす件
 
-I've stopped and made no further changes. `~/.claude/inbox.txt` has no line for 467 (line 467 of the file is an old 11-25 item). Frame 467 is in the bridge doc, from the 15:47 signal, and the doc hasn't changed since.
+Frames 467 and 466 are both done, with reports pushed and cards on the bridge doc. Nothing is left unprocessed in the inbox. I couldn't tell what you meant by "受信箱の467から読んで", so I read it as: start 467 properly through job-sync (as the stop hook also asked), then carry on.
 
-**What frame 467 says:** your 15:46 decision is to stop 465's ヨシ-wait box rebuild, because the cause (the panel reading card text) was Senko's guess and was never confirmed. Its steps:
-- Stop 465 items 1–4.
-- Put back anything already changed, and confirm the public panel looks the same as before.
-- Carry on with 465 item 5, why 463 stopped.
-- Then start 466.
+**467: stop 465's ヨシ-box rebuild and put it back**
+- **Stopped:** 465 items 1–4.
+- **Put back:** none of it had been committed or pushed.
+  - In the repo: `panel.html`, `panel-check.js`, `panel-view.js`, `panel-core.js` and `panel-ver.txt` are restored from git, and the new `yoshi-ask.js` is deleted.
+  - In `~/.claude`: `job-sync.js`, `watch-notify.ps1` and `yoshi-shown.js` are restored from the copies I took before editing. The new `yoshi-asks.json` is deleted.
+  - The public `panel-ver.txt` still returns 293, as before.
+- **Why 463 seemed to stop:** its work finished at 11:35, and the bridge card went up at 11:36. Only the panel card went missing.
+  - watch-notify skips resending a card whose first line already appears among the sent cards.
+  - The 10:55 budget warning had quoted 463's title in full, so at 11:42 the card was marked done without being sent.
+  - I haven't changed that check, because no frame asked for it.
+- **Per-dialect counts (dialect checker, first→last):**
 
-**Done so far:**
-- **Receipt:** written under the 467 heading on the bridge doc.
-- **Stopped and put back:** none of 465's changes had been committed or pushed. I restored `panel.html`, `panel-check.js`, `panel-view.js`, `panel-core.js` and `panel-ver.txt` from git, and deleted the new `yoshi-ask.js`. In `~/.claude` I restored `job-sync.js`, `watch-notify.ps1` and `yoshi-shown.js` from the copies taken before editing, and deleted `yoshi-asks.json`. A search for the new code in the three restored files finds nothing.
-- **Public panel:** `panel-ver.txt` returns 293, the same as before. It never changed, since nothing was pushed.
-- **Why 463 stopped (465 item 5):** the work itself finished at 11:35, and its card is on the bridge. Only the panel card went missing.
-  - Before resending a card, watch-notify checks whether its first line already appears in the sent cards.
-  - The 10:55 🪟 budget warning quoted 463's title in full, so the check took 463's card for one already sent.
-  - At 11:42:25 it marked the card done without sending it; `watch-notify.log` records this.
+| 宮崎 | 博多 | 大阪 | 京都 | 青森 | 沖縄 | 武士 | 幼児 |
+|---|---|---|---|---|---|---|---|
+| 562 · 23→0 | 525 · 94→1 | 603 · 28→0 | 637 · 5→0 | 433 · 2→0 | 277 · 39→0 | 603 · 72→0 | 660 · 7→7 |
 
-**Not done:** the report file `reports/y1202-w465-467.md`, which was the write you rejected. Also not done: 465's card with the per-dialect text counts and checker counts, and the bridge card. Frame 466 hasn't been started, and the 15:41 signal line is still `[ ]`.
+The first number is how many of the 672 standard texts that dialect changed.
 
-I'm waiting for your instruction. Should I go on with the report and cards, then 466, or does "467から読んで" mean something different?
+**466 (shelf #44): resuming after a usage-limit stop**
+1. The window is the terminal Claude Code, version 2.1.334, not the desktop Code tab.
+2. Auto-continue at the usage limit is already on (`autoContinueAtUsageLimit: true` in `~/.claude/settings.json`, set since 11-20). Nothing needs adding.
+3. The VAIO never sleeps: sleep and hibernate are both off, and no sleep or wake was logged that morning.
+4. **The 04:00 stall was not a usage limit.** Session usage was only 16% at 04:08.
+   - At 03:57 my Workflow call opened a permission dialog, and the window sat on it until 10:07, 6 hours 10 minutes.
+   - The wake helpers couldn't help. The waiter only starts when a turn ends, so it never ran. window-unstick couldn't find an input box (04:11, `notfound`), so at 04:13 it sent you 🪟.
+
+If a real usage-limit stop happens next time, settings 2 and 3 mean the window will continue on its own.
+
+**Your call:** the 6-hour stall came from the Workflow permission dialog. Adding Workflow to the allowed list would prevent that, but it widens permissions, so I left it. If you want it, add it yourself with `/permissions`.
+
+465 is still parked in the job stack; 467 replaced it.
