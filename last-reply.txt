@@ -1,8 +1,10 @@
-刻: 2026-12-02 03:51:12
-件名: 枠 四百六十：返事パネルの底の八つの釦を下の段の大きさに揃える（棚 #34 の一部）
+刻: 2026-12-02 10:08:08
+件名: 枠 四百六十一：棚 #36 の続き・方言8つの言葉を四つの引き出しに集める
 
-I've ticked the inbox line for your ヨシ on y1202-0013. Nothing on the buttons changes until your iPhone screenshot arrives.
+Frame 461 (shelf #36, dialect word collection) is received and the collection run is under way; nothing is written yet. Eight subagents (Fable, medium) are working in parallel, one per dialect: 宮崎, 博多, 大阪, 京都, 青森, 沖縄, 武士, 幼児.
 
-No screenshot has come in yet: the folder where the iPhone button saves its screenshots on the VAIO is empty. `yoshi-grant.js` also said y1202-0013 was no longer on the open-questions list, so there was nothing to clear.
+- **What each one collects:** about 80–100 words split into the four drawers (何を, なぜ, どうする, 締め). Each word gets a source URL, a short example sentence in the dialect, and an attack/defence tag. Each dialect sticks to its own endings and the word limits in the existing tone tables; 幼児 also follows the sound rule.
+- **Where it goes:** each dialect gets one `.json` and one `.md` under `reports/y1202-w461-*`. Nothing goes into the game, the 454 texts or the voices.
+- **Usage:** session 5%, week 26% at the start. The session resets again at 05:00.
 
-When the screenshot arrives, I'll make the buttons match what it shows and post before-and-after screenshots. Send it with the iPhone button, or by any other route.
+When they finish I'll check each file against the tone rules and count the words. Then I'll commit, and post a card that starts with the word count per dialect plus the week and Fable % used. If they run out of time or Fable allowance, I'll stop there without pressing the Fable reset and write down how far each got.
