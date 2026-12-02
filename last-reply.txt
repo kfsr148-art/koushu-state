@@ -1,8 +1,23 @@
-刻: 2026-12-02 15:34:42
-件名: 枠 四百六十四：毎朝の控えの預け（ClaudeHomeBackup）が 11-27 から押せていない件を直す
+刻: 2026-12-02 16:24:55
+件名: 枠 四百六十五：ヨシ待ちの白枠を一つの元から出す作りへ・四百六十三の止まり
 
-The inbox has no unprocessed `[ ]` items, as of 15:34. The newest entry is the 11:29 bridge signal, which brought frame 464, and that frame is done and its card is on the bridge. I started no new work.
+I've stopped and made no further changes. `~/.claude/inbox.txt` has no line for 467 (line 467 of the file is an old 11-25 item). Frame 467 is in the bridge doc, from the 15:47 signal, and the doc hasn't changed since.
 
-Two things are still waiting on you:
-- **Frame 460 (the bottom panel buttons):** I need an iPhone screenshot showing where the buttons look uneven before I change anything. At 390px wide they measure the same size (85×72, same text size).
-- **The voice clip `advy-9aa034db.m4a`:** does 「ちーまん」 sound like the call チー?
+**What frame 467 says:** your 15:46 decision is to stop 465's ヨシ-wait box rebuild, because the cause (the panel reading card text) was Senko's guess and was never confirmed. Its steps:
+- Stop 465 items 1–4.
+- Put back anything already changed, and confirm the public panel looks the same as before.
+- Carry on with 465 item 5, why 463 stopped.
+- Then start 466.
+
+**Done so far:**
+- **Receipt:** written under the 467 heading on the bridge doc.
+- **Stopped and put back:** none of 465's changes had been committed or pushed. I restored `panel.html`, `panel-check.js`, `panel-view.js`, `panel-core.js` and `panel-ver.txt` from git, and deleted the new `yoshi-ask.js`. In `~/.claude` I restored `job-sync.js`, `watch-notify.ps1` and `yoshi-shown.js` from the copies taken before editing, and deleted `yoshi-asks.json`. A search for the new code in the three restored files finds nothing.
+- **Public panel:** `panel-ver.txt` returns 293, the same as before. It never changed, since nothing was pushed.
+- **Why 463 stopped (465 item 5):** the work itself finished at 11:35, and its card is on the bridge. Only the panel card went missing.
+  - Before resending a card, watch-notify checks whether its first line already appears in the sent cards.
+  - The 10:55 🪟 budget warning quoted 463's title in full, so the check took 463's card for one already sent.
+  - At 11:42:25 it marked the card done without sending it; `watch-notify.log` records this.
+
+**Not done:** the report file `reports/y1202-w465-467.md`, which was the write you rejected. Also not done: 465's card with the per-dialect text counts and checker counts, and the bridge card. Frame 466 hasn't been started, and the 15:41 signal line is still `[ ]`.
+
+I'm waiting for your instruction. Should I go on with the report and cards, then 466, or does "467から読んで" mean something different?
