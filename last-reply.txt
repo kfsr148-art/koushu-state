@@ -1,6 +1,33 @@
-刻: 2026-12-02 18:31:16
+刻: 2026-12-02 18:37:29
 件名: 枠 四百七十三・四百七十四：四百六十九の続き（甲・Fable・中）マダム・一姫は notes・先生は全部
 
-Madam's and ichihime's proposals are committed and pushed (`3f34e8ceb`): 431 and 492 fixes. Every "before" text matches its line in the game file, and none of the edits leaves the text unchanged.
+Shelf #5 is done (frames 469, 471, 473, 474): all seven personas now have full edit proposals. None of them are in the game or voices yet; per your 11-30 decision they go in with the 1,651 voices.
 
-Sensei's full read is still running. When it finishes, I'll check and commit it and post the card for frames 469 and 471–474.
+| Persona | Fixes |
+|---|---|
+| Butler | 519 (already done) |
+| Strategist | 72 (already done) |
+| Blunt (ずんだ) | 183 (already done) |
+| Lady (お嬢様) | 411 (already done) |
+| Madam | 431 (this round) |
+| Ichihime | 492 (this round) |
+| Sensei | 613 (this round) |
+
+Every "before" in the 1,536 new fixes matches its line in the game file, and sensei keeps all 96 earlier fixes. The files are committed and pushed (`3f34e8ceb`, `101ea5bdf`).
+
+**Things to know before the fixes go in:**
+- **Dialects collapse together.** With all fixes applied, several dialect rows end up as the same plain polite Japanese.
+  - Sensei: 宮崎, 博多, 青森 and 沖縄 become identical in all 90 sentences.
+  - Ichihime: 沖縄 and 武士 match in 66 of 90.
+
+  Whether to rebuild the dialect rows instead is still your open decision from the 12-01 summary (`reports/y1201-shelf5-matome.md`).
+- **Madam's fixes are minimal.** They only remove the endings the rule table names. Other dialect endings stay, such as 宮崎's っちゃ in 86 sentences.
+- **Sensei went beyond minimal in two places.**
+  - The first line of five dialects (20 fixes) was replaced wholesale with the standard wording.
+  - 武士 ph[0]「目を掩う」 says the opposite of the standard line, but fixing it means choosing words, so it's listed for you rather than changed.
+- **Ichihime's 「ヨシ」** appears in 89 sentences. It is allowed by 作法11, so it's listed for you, not removed.
+- **One shortcut:** for sensei's 120 青森/沖縄 dere/taunt sentences, the subagent didn't read each one. It confirmed by script that they match 博多 once the endings are removed.
+
+**Usage:** 3.9% of the week before the budget stop (Fable, high effort), then 44% → 45% for the rest (Fable, medium; the 45% is from an 18:26 reading). I have no record of the Fable-only usage.
+
+The card is on the bridge and the 467 card moved to 済んだ札 unchanged. The inbox is empty.
