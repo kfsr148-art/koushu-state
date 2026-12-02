@@ -1,11 +1,8 @@
-刻: 2026-12-02 17:53:53
-件名: 枠 四百六十九：棚 #5 マダム・一姫・先生の判定の一言の直し案（執事と同じ形）
+刻: 2026-12-02 17:55:20
+件名: 枠 四百七十一：四百七十を取り消し・四百六十九をそのまま進める
 
-I've started frame 469, but no proposals exist yet: three subagents are still reading the madam, ichihime and sensei lines.
+Frame 471 is recorded and merged into 469; nothing was stopped or undone. I never received frame 470, so there was nothing to cancel.
 
-- **What was already done:** butler, strategist, blunt and lady have full edit proposals, so I skipped them as the frame says. Madam, ichihime and sensei only had the 12-01 light read, which listed broken sentences only (10, 17 and 96 edits).
-- **What's running:** one subagent per persona, Fable at high effort as the frame asks. Each writes the full proposal in the same format as butler's. It must keep the light read's fixes, and it writes only its own two report files. None of them touch the game, the voices or git.
-- **When they finish:** I'll check that each "before" text matches the game file line for line, then commit and push. Then I'll post the card with edit counts per persona and the usage spent. Usage at the start was 24% of the session and 39% of the week.
-- **Possible problem:** job-sync's budget for this frame is 1.8% of the week, based on Opus. Three full reads at roughly 1% each could go past that. If the budget check stops the work, I'll say so on the card.
+The work is unchanged: madam, ichihime and sensei are still being read by three subagents. The other four personas were already done. Once they finish, I'll check, commit and post one card for both frames.
 
-The second bridge signal at 17:49 brought no new frame, so I closed it as 該当せず.
+Frame 471 also asks for the usage spent while 469 and 470 were stopped. That was none, because nothing stopped, and the card will say so.
