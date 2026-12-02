@@ -1,17 +1,12 @@
-刻: 2026-12-02 18:51:37
+刻: 2026-12-02 20:31:06
 件名: 枠 四百七十五：棚 #5 標準に潰れた方言の行を書き直す（先生・一姫）
 
-I've started frame 475, but nothing is rewritten yet: seven subagents (Fable, medium effort) are running, one per dialect.
+Six of the seven dialect subagents for frame 475 were cut off at about 18:54 by the 5-hour limit. The limit reset at 20:30 and I've resumed all six from where they stopped.
 
-**What needs rewriting.** I applied all the existing edit proposals to the game's dialect rows and checked which sentences come out identical across dialects within the same persona:
+- **京都 is finished:** 38 sentences rewritten (12 for sensei, 26 for ichihime), all with a source link. It needs your review:
+  - A few of sensei's forms (高うおす, お待ちやす and similar) follow the normal pattern but no real example was found.
+  - Ichihime's lines lean heavily on えにゃ/よしにゃ, so they read as repetitive.
+- **Still running:** 宮崎, 博多, 大阪, 青森, 沖縄 and 武士. 大阪 has been told to keep its forms distinct from 京都.
+- **Usage:** the week was at 50% at 20:20.
 
-- **Sensei:** before the edits there were none. After them, 宮崎, 博多, 青森 and 沖縄 are identical in all 90 sentences. 大阪 matches in 88 and 京都 in 12, which goes beyond what the frame named.
-- **Ichihime:** about 25 sentences per dialect were already identical in the current game text, before any edits. These are standard にゃ lines reused in every dialect. The edits push 沖縄 to 80 identical sentences and 武士 to 66.
-
-To reach the frame's goal of zero identical sentences within each persona, I'm rewriting all of these: 760 sentences for sensei and ichihime across 7 dialects. Each rewrite needs a web source, and sensei's 青森 uses ごす/す as decided on 11-21. The game and voices aren't touched.
-
-**Other personas.** Lady, madam and butler also end up with identical dialect rows after their edits; for example lady has 87 in each of four dialects. The frame names only sensei and ichihime, so I'm reporting those numbers on the card and not changing them.
-
-**Cost.** This is bigger than first estimated, so I raised the estimate to 120 minutes and the budget cap is now 5.25% of the week. At 18:48 the session was at 85% (it resets at 20:30) and the week at 47%. The session limit may cut in before the subagents finish; auto-continue is on.
-
-When they return I'll merge the results into the persona edit files, re-check that no identical sentences remain, then commit and post the card.
+When all six report back I'll merge the results into the edit files, re-run the identical-sentence check for sensei and ichihime, then commit and post the card.
