@@ -1,12 +1,13 @@
-刻: 2026-12-02 21:31:30
+刻: 2026-12-02 21:32:11
 件名: 枠 四百七十六：棚 #5 残りの人格（お嬢様・マダム・執事・軍師）の潰れた方言の行を書き直す
 
-博多 is done: 195 rewrites (執事 32, 軍師 6, お嬢様 85, マダム 72), all with a source link. Most are blogs, a Yahoo Q&A post, or the Wikipedia 博多弁 page. The subagent's checks passed: each rewrite maps to exactly one target sentence, and each "before" appears once on its line.
+Merge dry run on the six finished dialects: every "before" is unique on its line, and every rewrite has a source link. Some targets were already identical in the game file, with no earlier fix to replace. Those come in as new fixes, which is why each persona gains more than it loses:
 
-- **Unattested forms:** some 「とります」, 「とが・とば」 and 「〜んしゃる」 follow the dialect's pattern, with no real example behind them.
-- **No source for the refusal sense:** 「よかです」 is used as a polite "no thanks", and nothing backs that usage.
-- **お嬢様:** her standard 「わ」 and 「の」 endings were dropped, per her tone table.
-- **マダム:** she avoids 「ばい」 and uses 「とよ・と？」 instead.
-- **執事:** some of his sentences mix standard Japanese and 博多弁.
+| Persona | Earlier fixes replaced | Rewrites added |
+|---|---|---|
+| Butler | 150 | 152 |
+| Strategist | 18 | 20 |
+| Lady | 284 | 308 |
+| Madam | 167 | 179 |
 
-That's 6 of 7 dialects done; only 沖縄 is still running.
+Only 沖縄 is left (255 sentences). Once it reports, I'll write the merge, run the 0-identical check across all seven personas, then commit and post the card.
