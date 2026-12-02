@@ -1,17 +1,11 @@
-刻: 2026-12-02 16:44:44
-件名: 枠 四百六十八：四百六十三の残り8件を senko 枝へ写す
+刻: 2026-12-02 17:53:53
+件名: 枠 四百六十九：棚 #5 マダム・一姫・先生の判定の一言の直し案（執事と同じ形）
 
-The 8 leftover checker hits from 463 are now in `senko/w463-nokori.md` on the koushu-state `senko` branch (commit `be371c0`). Each entry has the full sentence, the check it tripped and the reason, as frame 468 asked. Nothing was fixed or changed in the game, voices or panel.
+I've started frame 469, but no proposals exist yet: three subagents are still reading the madam, ichihime and sensei lines.
 
-The reports only named some of the sentences, so I re-ran the 463 幼児 and 博多 checkers on the saved sentence files to get them exactly.
+- **What was already done:** butler, strategist, blunt and lady have full edit proposals, so I skipped them as the frame says. Madam, ichihime and sensei only had the 12-01 light read, which listed broken sentences only (10, 17 and 96 edits).
+- **What's running:** one subagent per persona, Fable at high effort as the frame asks. Each writes the full proposal in the same format as butler's. It must keep the light read's fixes, and it writes only its own two report files. None of them touch the game, the voices or git.
+- **When they finish:** I'll check that each "before" text matches the game file line for line, then commit and push. Then I'll post the card with edit counts per persona and the usage spent. Usage at the start was 24% of the session and 39% of the week.
+- **Possible problem:** job-sync's budget for this frame is 1.8% of the week, based on Opus. Three full reads at roughly 1% each could go past that. If the budget check stops the work, I'll say so on the card.
 
-| Dialect | Check | Speaker and pattern |
-|---|---|---|
-| 幼児 | ら行 (5) | お嬢様・先生 toitoi, マダム tanyao・churen, 軍師 ryuiso |
-| 幼児 | ending owner (1) | 一姫 ikk |
-| 幼児 | ending table (1) | ずんだ shosangen |
-| 博多 | ending (1) | 軍師 nito |
-
-The checker sub-agents had judged all 8 as false positives. For the five ら行 hits, the report gave one shared reason, and I filled it in per sentence.
-
-The card is on the bridge, and the oldest card (461) moved to 済んだ札 unchanged. The inbox is empty.
+The second bridge signal at 17:49 brought no new frame, so I closed it as 該当せず.
