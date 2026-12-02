@@ -1,10 +1,17 @@
-刻: 2026-12-02 16:36:12
-件名: 枠 四百六十六：棚 #44 使用量のリセットの後に止まった窓を起こす件
+刻: 2026-12-02 16:44:44
+件名: 枠 四百六十八：四百六十三の残り8件を senko 枝へ写す
 
-I closed 465's open row in the work ledger (`~/.claude/orders-open.tsv`) and removed it from the parked-job list. No work went with it: your 467 decision stopped items 1–4, and item 5 went out on the 467 card at 16:26.
+The 8 leftover checker hits from 463 are now in `senko/w463-nokori.md` on the koushu-state `senko` branch (commit `be371c0`). Each entry has the full sentence, the check it tripped and the reason, as frame 468 asked. Nothing was fixed or changed in the game, voices or panel.
 
-The row now reads 「済（枠 四百六十七で本人が一〜四を止めた・戻した。五は四百六十七の札 16:26 で出した）」, so the reason stays recorded rather than the row being dropped. The ledger was backed up first as `orders-open.tsv.bak-20261202-w465`; the parked-job file I edited without a backup.
+The reports only named some of the sentences, so I re-ran the 463 幼児 and 博多 checkers on the saved sentence files to get them exactly.
 
-Nothing is left in the ledger or the inbox. The two decisions from earlier are still yours:
-- **Frame 460:** I'm waiting for the iPhone screenshot.
-- **Workflow permission:** whether to allow it via `/permissions`.
+| Dialect | Check | Speaker and pattern |
+|---|---|---|
+| 幼児 | ら行 (5) | お嬢様・先生 toitoi, マダム tanyao・churen, 軍師 ryuiso |
+| 幼児 | ending owner (1) | 一姫 ikk |
+| 幼児 | ending table (1) | ずんだ shosangen |
+| 博多 | ending (1) | 軍師 nito |
+
+The checker sub-agents had judged all 8 as false positives. For the five ら行 hits, the report gave one shared reason, and I filled it in per sentence.
+
+The card is on the bridge, and the oldest card (461) moved to 済んだ札 unchanged. The inbox is empty.
