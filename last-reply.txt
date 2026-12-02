@@ -1,12 +1,4 @@
-刻: 2026-12-02 20:35:30
+刻: 2026-12-02 20:35:41
 件名: 枠 四百七十五：棚 #5 標準に潰れた方言の行を書き直す（先生・一姫）
 
-武士 is done: 69 rewrites (3 for sensei, 66 for ichihime). The subagent's checks passed and every rewrite has a source link.
-
-Things to review:
-- **Ichihime's 武士 colour:** her rule table forbids ござる, じゃ and ぞ. So the samurai feel comes from one 武家/時代劇 word per sentence (兵糧, 助太刀, 苦しゅうない…) plus にゃ.
-- **Ichihime's sources:** the links are dictionary entries that prove the word exists, not examples of it in period drama.
-- **Small meaning shifts in three of ichihime's taunt lines:** 平常心, 油断大敵, 問答無用.
-- **Sensei's v.d[1] and v.d[4]:** invitations became なされ / でござる.
-
-That's six of seven dialects done; 沖縄 is still running. When it finishes I'll merge everything and run the identical-sentence check.
+Frame 475 is waiting on the 沖縄 subagent; it's the last of the seven dialects still running. The rewrite step stays open until it reports back. Then I'll merge all seven into the sensei and ichihime edit files, check that no identical sentences remain across dialects, and commit and post the card.
