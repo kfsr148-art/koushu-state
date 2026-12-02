@@ -1,13 +1,33 @@
-刻: 2026-12-02 21:32:11
+刻: 2026-12-02 21:38:58
 件名: 枠 四百七十六：棚 #5 残りの人格（お嬢様・マダム・執事・軍師）の潰れた方言の行を書き直す
 
-Merge dry run on the six finished dialects: every "before" is unique on its line, and every rewrite has a source link. Some targets were already identical in the game file, with no earlier fix to replace. Those come in as new fixes, which is why each persona gains more than it loses:
+Frame 476 is done: after all proposed fixes, all seven personas have 0 sentences identical across dialects, in every dialect. Every fix still applies to the game file. The game and voices are untouched, and the work is committed and pushed (`a9f0d3c9d`).
 
-| Persona | Earlier fixes replaced | Rewrites added |
-|---|---|---|
-| Butler | 150 | 152 |
-| Strategist | 18 | 20 |
-| Lady | 284 | 308 |
-| Madam | 167 | 179 |
+Sentences rewritten, 914 in total, every one with a source link:
 
-Only 沖縄 is left (255 sentences). Once it reports, I'll write the merge, run the 0-identical check across all seven personas, then commit and post the card.
+| Persona | 宮崎 | 博多 | 大阪 | 京都 | 青森 | 沖縄 | 武士 |
+|---|---|---|---|---|---|---|---|
+| Lady (お嬢様) | 87 | 85 | 26 | 18 | 87 | 87 | 5 |
+| Madam (マダム) | 4 | 72 | 12 | 2 | 85 | 85 | 4 |
+| Butler (執事) | – | 32 | 2 | 37 | 81 | 80 | – |
+| Strategist (軍師) | 6 | 6 | 3 | – | 1 | 3 | 4 |
+
+Blunt (ずんだ) had nothing collapsed, and sensei and ichihime were already done in frame 475.
+
+**Needs your call:** the butler's 青森 lines now use 「でごえし」. The 11-21 decision was standard polite Japanese for him until a source turned up. The Wikipedia 津軽弁 page backs the form, but 名詞＋でごえし is a pattern guess. Tell me if you'd rather he stay standard.
+
+Things to review before these go into the game:
+- **Unattested forms:** these follow the dialect's normal pattern but have no real example behind them:
+  - 博多: とが・とば, 〜んしゃる
+  - 宮崎: 連用形＋やんせ
+  - 京都: わたくしやおへんえ
+  - 大阪: お押しやす
+- **Small meaning shifts:** a handful of lines, mainly lady and madam in 青森 and the butler in 京都.
+- **Weak sources:** many of 博多's links are personal blogs or a Yahoo Q&A post.
+- **Placeholder pronoun:** madam's 大阪 first-person pronoun is still the placeholder 「わたくし」.
+- **Shared-scratchpad slip:** the 沖縄 subagent accidentally ran 博多's script in the shared scratchpad. All seven output files still match their targets one-to-one, so nothing was lost.
+- **Merge:** 7 earlier fixes dropped out, but each is covered by a new rewrite of the whole sentence.
+
+Usage: the week went from 52.4% (20:35) to 56% (21:29 reading). The seven Fable subagents used about 1.14M tokens.
+
+The card is on the bridge, the oldest card (frames 469 and 471) moved to 済んだ札, and the ledger and inbox are closed.
