@@ -1,27 +1,8 @@
-刻: 2026-12-02 11:46:58
+刻: 2026-12-02 15:34:42
 件名: 枠 四百六十四：毎朝の控えの預け（ClaudeHomeBackup）が 11-27 から押せていない件を直す
 
-Frames 461, 463 and 464 are done, and their cards are on the bridge doc. I resumed because your 11:28 frame (464) said to start after 463. The inbox is empty and nothing is queued.
+The inbox has no unprocessed `[ ]` items, as of 15:34. The newest entry is the 11:29 bridge signal, which brought frame 464, and that frame is done and its card is on the bridge. I started no new work.
 
-**461, dialect words (shelf #36):** 883 words across the eight dialects, each with a source link, an example sentence in the dialect, and an attack/defence tag. Most tile nicknames are new combinations with no source for the combination itself, and many sources are Wikipedia pages flagged as unsourced.
-
-| 宮崎 | 博多 | 大阪 | 京都 | 青森 | 沖縄 | 武士 | 幼児 |
-|---|---|---|---|---|---|---|---|
-| 100 | 117 | 112 | 100 | 102 | 107 | 123 | 122 |
-
-**463, the 672 standard texts in each dialect (shelf #43):** every dialect is written out. The subagents say no real problems remain and judged the leftover checker hits to be false alarms:
-- **幼児:** 120 texts still trip the existing checker, because the baby-talk sound rule changes the words it looks for.
-- **Not reviewed:** nobody read all 672 texts one by one, and naturalness wasn't checked.
-- **Unchanged texts:** many polite lines stayed in standard Japanese where the tone tables have no dialect source.
-- **沖縄:** it didn't use 461's words, because its run started before that word list existed.
-- **Budget:** 463 went over its budget, 3.9% of the week against a cap of 2.15%. The work was already finished when that showed up.
-
-**Usage:** the week went from 26% to 36% across 461, 462 and 463. The usage records don't show Fable separately; the per-model weekly figure went from 27% to 38%. I didn't press the Fable reset, and the window is still on Opus, medium.
-
-**464, the daily 05:00 backup:** fixed, and today's backup is pushed. The log ends with 「押した：控え: 2026-12-02（404件の変更）」 at 11:44.
-- **The cause** was a fake key in an old test script, not a real one. It is `ghp_` followed by letters and digits in order, used by a test that checks key-like text is never output. Nothing needs replacing.
-- **The fix:** I changed that test (and its backup copy) to assemble the string at runtime. The backup's key check is unchanged.
-- **Nothing else would trip it:** scanning the 508 files the backup picks up found only those two.
-- **Two things I saw but didn't fix:**
-  - Five days of backlog made the commit hit its 30-second limit. It went through anyway, and a single day's changes should fit.
-  - The first file pickup failed because a status file was being written at that moment. The automatic retry got it.
+Two things are still waiting on you:
+- **Frame 460 (the bottom panel buttons):** I need an iPhone screenshot showing where the buttons look uneven before I change anything. At 390px wide they measure the same size (85×72, same text size).
+- **The voice clip `advy-9aa034db.m4a`:** does 「ちーまん」 sound like the call チー?
