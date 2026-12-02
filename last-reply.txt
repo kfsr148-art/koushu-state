@@ -1,19 +1,12 @@
-刻: 2026-12-02 21:24:03
+刻: 2026-12-02 21:25:40
 件名: 枠 四百七十六：棚 #5 残りの人格（お嬢様・マダム・執事・軍師）の潰れた方言の行を書き直す
 
-Frame 476 is underway: seven subagents (Fable, medium effort) are rewriting the collapsed sentences, one per dialect. None has reported back yet, so nothing is written or committed so far.
+武士 is done: 13 rewrites (軍師 4, お嬢様 5, マダム 4). The subagent's checks passed: each "before" appears once on its line, and each rewrite differs from the collapsed text.
 
-There are 914 sentences to fix across four personas:
+- **Sources:** all 13 links are reused from the tone tables or the 475 round; none was opened again this time.
+- **Meaning shift:** お嬢様's taunt.d[3] went from 「嫌われましてよ」 to 「わらわは好みません」.
+- **No colour:** マダム's v.d[4] 「エレガンスでございます」 has no samurai flavour, and its only source is a general Wikipedia article.
+- **Mixed register:** 軍師's dr[0] puts 「でござる」 and the classical 「見えたり」 in the same sentence.
+- **Not cross-checked:** these weren't compared with the other dialects' rewrites. The final same-text check will catch any overlap.
 
-| Persona | Sentences |
-|---|---|
-| Lady (お嬢様) | 395 |
-| Madam (マダム) | 264 |
-| Butler (執事) | 232 |
-| Strategist (軍師) | 23 |
-
-Blunt (ずんだ) has no collapsed sentences, and sensei and ichihime were already brought to 0 in frame 475.
-
-The budget check put this frame's estimate at 3.2% of the week, with the stop line at 8%. If it trips, I'll stop and post a card as I did for 475.
-
-When all seven are back, I'll merge their files into each persona's edit file and check all seven personas across every dialect for 0 identical sentences. Then I'll commit, post the card, and move the sixth card to 済んだ札.
+That's one of seven dialects done; 宮崎, 博多, 大阪, 京都, 青森 and 沖縄 are still running.
