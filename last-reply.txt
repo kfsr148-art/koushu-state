@@ -1,11 +1,30 @@
-刻: 2026-12-02 10:24:21
+刻: 2026-12-02 11:04:35
 件名: 枠 四百六十三：棚 #43 の方言の段（標準の文を方言へ・検査0件まで）
 
-Frames 461 and 463 are both running in the background; nothing is committed for either yet.
+Stopped as you asked; I won't run anything else until you say how to proceed.
 
-- **461 (collecting dialect words):** 宮崎 is done, 博多's word list is written but its summary isn't, and the third subagent is running. Only about two subagents run at once, so this will finish well past the 70 minutes the frame asked for.
-- **463 (rewriting texts into dialect):** started now. Eight subagents (Opus, medium) will rewrite the 682 standard texts from 454/458 into each dialect. Each one runs the existing checker plus a new checker for its dialect's own rules, and repeats until both find nothing or stop improving.
-  - A dialect gets 461's words only if they exist when its subagent starts. The later dialects may start before their words exist; their reports will say so.
-  - Nothing goes into the game or the voices.
+**Frame 461 (dialect words):** all eight subagents have finished, with 100–117 words per dialect. Nothing is committed and no card is posted yet.
 
-When each run reports back, I'll check the files, commit, and post the cards. 461's card leads with the word count per dialect plus the week and Fable % used. 463's card leads with the text count and check counts per dialect, plus one before-and-after sample each.
+| Dialect | Words |
+|---|---|
+| 宮崎 | 100 |
+| 博多 | 117 |
+| 大阪 | 112 |
+| 京都 | 100 |
+| 青森 | 102 |
+| 沖縄 | 107 |
+| 武士, 幼児 | finished; counts are in their files, which I haven't read yet |
+
+Things I'd want you to know before I write the card:
+- **Tile nicknames are invented:** most words in the 何を drawer are combinations the subagents made up (a sourced dialect word plus a tile name). The source covers the dialect word, not the combination.
+- **Weak sources:** many words rest on Wikipedia pages flagged as unsourced, and some verb forms apply a pattern without an attested example.
+- **京都:** 17 example sentences use 〜まひょ, which the 執事 tone table marks as having no source.
+- **大阪:** it includes 「食い倒れ」, which the tone table bans for ずんだ.
+
+**Frame 463 (rewriting texts into dialect):** 宮崎, 博多, 大阪 and 京都 are written; the other four are still running.
+
+When you're ready, the remaining steps are:
+- **461:** check the files, commit, record the usage figures, post the card, and switch the window back to Opus, medium.
+- **463:** wait for the other four, then do the same.
+
+Or tell me what to change.
