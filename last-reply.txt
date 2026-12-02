@@ -1,33 +1,17 @@
-刻: 2026-12-02 18:37:29
-件名: 枠 四百七十三・四百七十四：四百六十九の続き（甲・Fable・中）マダム・一姫は notes・先生は全部
+刻: 2026-12-02 18:51:37
+件名: 枠 四百七十五：棚 #5 標準に潰れた方言の行を書き直す（先生・一姫）
 
-Shelf #5 is done (frames 469, 471, 473, 474): all seven personas now have full edit proposals. None of them are in the game or voices yet; per your 11-30 decision they go in with the 1,651 voices.
+I've started frame 475, but nothing is rewritten yet: seven subagents (Fable, medium effort) are running, one per dialect.
 
-| Persona | Fixes |
-|---|---|
-| Butler | 519 (already done) |
-| Strategist | 72 (already done) |
-| Blunt (ずんだ) | 183 (already done) |
-| Lady (お嬢様) | 411 (already done) |
-| Madam | 431 (this round) |
-| Ichihime | 492 (this round) |
-| Sensei | 613 (this round) |
+**What needs rewriting.** I applied all the existing edit proposals to the game's dialect rows and checked which sentences come out identical across dialects within the same persona:
 
-Every "before" in the 1,536 new fixes matches its line in the game file, and sensei keeps all 96 earlier fixes. The files are committed and pushed (`3f34e8ceb`, `101ea5bdf`).
+- **Sensei:** before the edits there were none. After them, 宮崎, 博多, 青森 and 沖縄 are identical in all 90 sentences. 大阪 matches in 88 and 京都 in 12, which goes beyond what the frame named.
+- **Ichihime:** about 25 sentences per dialect were already identical in the current game text, before any edits. These are standard にゃ lines reused in every dialect. The edits push 沖縄 to 80 identical sentences and 武士 to 66.
 
-**Things to know before the fixes go in:**
-- **Dialects collapse together.** With all fixes applied, several dialect rows end up as the same plain polite Japanese.
-  - Sensei: 宮崎, 博多, 青森 and 沖縄 become identical in all 90 sentences.
-  - Ichihime: 沖縄 and 武士 match in 66 of 90.
+To reach the frame's goal of zero identical sentences within each persona, I'm rewriting all of these: 760 sentences for sensei and ichihime across 7 dialects. Each rewrite needs a web source, and sensei's 青森 uses ごす/す as decided on 11-21. The game and voices aren't touched.
 
-  Whether to rebuild the dialect rows instead is still your open decision from the 12-01 summary (`reports/y1201-shelf5-matome.md`).
-- **Madam's fixes are minimal.** They only remove the endings the rule table names. Other dialect endings stay, such as 宮崎's っちゃ in 86 sentences.
-- **Sensei went beyond minimal in two places.**
-  - The first line of five dialects (20 fixes) was replaced wholesale with the standard wording.
-  - 武士 ph[0]「目を掩う」 says the opposite of the standard line, but fixing it means choosing words, so it's listed for you rather than changed.
-- **Ichihime's 「ヨシ」** appears in 89 sentences. It is allowed by 作法11, so it's listed for you, not removed.
-- **One shortcut:** for sensei's 120 青森/沖縄 dere/taunt sentences, the subagent didn't read each one. It confirmed by script that they match 博多 once the endings are removed.
+**Other personas.** Lady, madam and butler also end up with identical dialect rows after their edits; for example lady has 87 in each of four dialects. The frame names only sensei and ichihime, so I'm reporting those numbers on the card and not changing them.
 
-**Usage:** 3.9% of the week before the budget stop (Fable, high effort), then 44% → 45% for the rest (Fable, medium; the 45% is from an 18:26 reading). I have no record of the Fable-only usage.
+**Cost.** This is bigger than first estimated, so I raised the estimate to 120 minutes and the budget cap is now 5.25% of the week. At 18:48 the session was at 85% (it resets at 20:30) and the week at 47%. The session limit may cut in before the subagents finish; auto-continue is on.
 
-The card is on the bridge and the 467 card moved to 済んだ札 unchanged. The inbox is empty.
+When they return I'll merge the results into the persona edit files, re-check that no identical sentences remain, then commit and post the card.
