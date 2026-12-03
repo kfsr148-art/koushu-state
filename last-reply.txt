@@ -1,17 +1,8 @@
-刻: 2026-12-03 19:47:43
+刻: 2026-12-03 19:48:14
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-The cloud voice run for frame 492 has started, and I've registered a wait for it.
+The watcher was still counting frame 492 as untouched, so I've updated two records to show it's running in the cloud:
+- The voice step in the step list is now marked as a cloud wait.
+- Frame 492's ledger row now says "started (cloud)". It had said "started (subagent preparing the voices)", which the watcher didn't accept.
 
-**Counts:** 6,888 new voice clips to make (the subagent's count). Identical text in different personas and dialects shares one clip, so it's fewer than the 8,494 I estimated earlier. 10 more lines already had clips and are reused. The estimate is about 158MB, which takes the public site to about 765MB, under 1GB.
-
-**Version 1565** is pushed: `koushu-handan.html` now has the code to play the new lines' voices, but it stays switched off until the clips exist. The syntax check passes and `serifu.txt` matches. The cloud is running its checks on 1565 alongside the voice run.
-
-**A hiccup on the way:** my first push was rejected because the cloud had added a commit in the meantime. I'd already started the voice run, so it would have used the old input. I cancelled it, rebased, pushed, and started it again.
-
-**Next:**
-1. The voices take 2–3 cloud runs of about 30 minutes each, run one after another. After each, I'll count what's still missing and start the next.
-2. Once nothing is missing, I'll add the new clips to the voice list, switch the voices on, and push version 1566.
-3. Then I'll check the site is under 1GB with no missing-voice beeps.
-
-The subagent says the voice tool encodes at 24kbps, not the 48kbps written in the project rules. Frame 492 said not to change the format, so I've left it.
+The first voice run is going. When the watcher wakes me after it finishes, I'll count the missing clips and start the next run.
