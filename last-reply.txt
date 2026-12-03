@@ -1,11 +1,9 @@
-刻: 2026-12-03 09:53:25
+刻: 2026-12-03 09:57:18
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-Step ① of the frame 477 chain is running: 8 subagents, one per dialect, are each rebuilding that dialect's 672 advice lines. None has reported back yet.
+Frame 481 (shelf #35, step ②) is underway. The dialect subagents for step ① are still running, and none of them has reported back yet.
 
-Already done and pushed:
-- **Standard text:** the 672 standard lines now use each persona's words from frame 456 (95–113 words per persona). The 12-type filter finds 0 problems.
-- **Frame 476 check:** all 272 checked dialect lines are merged into the shelf 5 edit drafts, and 80 of them changed wording.
-- Nothing has gone into `koushu-handan.html` yet.
+- **Cloud measurements:** the chanta, iipeikou and pinfu runs started on GitHub Actions. They take about 20 minutes each, and I've registered a cloud wait so the watcher wakes me when they finish.
+- **New scripts:** a separate subagent is writing the measurement scripts for the two remaining cases, one or two yakuhai pairs and a bad starting hand. It will try each with a tiny local run before I commit anything.
 
-When the subagents report, I'll check that no two dialects ended up with the same line for the same persona and slot, fix any that did, and commit. After that I move on to step ② (frame 481, shelf #35).
+When the results come back I'll turn each measurement into a table in `reports/`. In parallel, I'll check the dialect results for any line that came out identical across dialects.
