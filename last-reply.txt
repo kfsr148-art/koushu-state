@@ -1,18 +1,4 @@
-刻: 2026-12-03 23:02:12
+刻: 2026-12-03 23:02:24
 件名: 枠 500：v1567 の声の部品の欠け3件（(予)付き）の訳と同じ訳の欠けの数
 
-I've found why the three voice parts from frame 500 are missing. The full count of others missing for the same reason is running in the cloud, about 20 minutes.
-
-**The three:** none is a piece of the new written advice itself. Each is a dialect version of another part of the same advice. My subagent found them by running the game's own advice-building code against each name.
-
-| Clip | Text | Persona × dialect |
-|---|---|---|
-| `advy-39e9af3f` | 「「端牌が多い手」と言いますさー。1・9の数牌が四枚以上という事ですやさ。」 | Sensei × Okinawa, term line |
-| `advy-5a0109ef` | 「「受け入れ二十枚以上」と言うさー。有効牌の枚数が特に多い手という事だやさ。」 | Strategist × Okinawa, term line |
-| `advy-2bcee71a` | 「攻めて速攻、ごはんにありつくびょん！」 | Ichihime × Aomori, opening line (its standard version is `advy-325331e1`) |
-
-**Why they were missed:** the code that turns a line into dialect picks the sentence ending based on the sentences around it. The new written advice puts lines in new orders, so the dialect step now produces wordings that never appeared before. The voice plan for frames 492/494 only listed the written-advice sentences themselves, not these knock-on changes.
-
-**How many so far:** a 70-second local sample found 2,117 such missing clips, about 39MB. About 70% are term lines. The number was still rising, so that sample isn't the total.
-
-The full count is cloud run 47122014884. I committed and pushed it as `tools/w500-count.js` plus a cloud job file, and I'm not fixing or making any voices. When it finishes I'll put the final number and size on the frame 500 card.
+Frame 500's card is now on hold as well, waiting for the cloud count (expected around 23:25). The watcher will wake me when the run finishes, and then I'll post the card with the final number and size.
