@@ -1,29 +1,8 @@
-刻: 2026-12-03 18:42:29
-件名: 枠 四百七十七 段④：43・5・35・25・26 の文を本体へ（下請け二本が工事と役満の文を書いている）
+刻: 2026-12-03 18:50:05
+件名: 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-Version 1564 is pushed: the new advice is in `koushu-handan.html`, and the cloud is running its checks now (about 30 minutes).
+Version 1564 passed the cloud's quick check: every item passed in 104 seconds, including the two I was most worried about (screen overflow ⑦ and non-Japanese characters ⑬). The full check and deployment is still running, so the public site isn't confirmed on 1564 yet. I've registered a wait for it and will check the public `ver.txt` when it finishes.
 
-I re-ran the subagent's local checks before pushing: the version is 1564 in all three places, the 5 script blocks pass the syntax check, and `serifu.txt` matches `koushu-handan.html`.
+Step ④ is marked done.
 
-**What changed in the game:**
-- **New scenes:** the game now recognises the 14 new scenes and shows the written advice: the standard text plus the 8 dialects, all matched to the measurements.
-- **No voice yet:** the new lines play no voice.
-- **Your earlier decisions are applied:**
-  - the new yakuhai scene replaces the old one
-  - seat-wind yakuhai isn't detected, only dragons
-  - a bad starting hand triggers at 5 or more isolated terminal or honor tiles plus 3 or more tiles from ready (shanten 3+)
-  - the existing yakuman, dora and concealed-kan lines stay
-  - the riichi lines are dropped on the written path
-  - three dragon pairs with no triplet uses the little-three-dragons advice
-
-**Choices the subagent made that you should check:**
-- **Turn targets:** how many turns each line gives to reach 1-away-from-ready. For example, 2 away → by turn 3, 3 away → by turn 6, 4 → turn 7, 5 → turn 8. The yakuman and seven-pairs goals target ready by turn 6 to 12.
-- **Yakuhai vs little three dragons:** the two scenes have identical conditions. Little three dragons wins only when one dragon is a triplet or the third dragon is a single tile; otherwise it's the yakuhai line.
-- **The words line skips** terms that already appear in the advice text.
-- **Shortening:** tanyao keeps its turn line; the bad-hand scene drops its "cut this, keep that" line.
-
-**Problem found in the data:** the Osaka file uses でごわす, which is Kagoshima speech, 160 times; some or all of it is in the lady's lines. That's a wording choice, so I haven't changed it. Tell me if it should be fixed.
-
-**Most likely to fail in the cloud:** the longer advice could push the two end buttons below the screen on the after-verdict screen. `koushu-handan.html` is now 12.9MB.
-
-When the results come back: if anything fails, I'll fix it forward rather than revert. If everything passes, I'll check that the public site serves version 1564. Then I'll ask you how to handle the voices, since making them all would push the site past 1GB.
+Voices are the one thing waiting on you. Making them for the standard text plus all 8 dialects would be about 7,000 clips, taking the public site to about 1,050MB, over the 1GB limit. I recommend voicing only the standard text: about 780 clips, about 870MB, with the dialects shown as text only. I've raised this as question y1203-1849 on the panel. Reply "y1203-1849 にヨシ" to go with standard-only, or tell me another way.
