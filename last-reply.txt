@@ -1,13 +1,16 @@
-刻: 2026-12-03 21:33:53
+刻: 2026-12-03 21:37:22
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-Frame 498 is done: the leftover lock in koushu-state is gone, and a commit there goes through again.
+Version 1567 is pushed but not live yet. It switches on the voices for the new written advice lines, and the cloud check and deploy are running now.
 
-- **Before removing it:** I checked that no git process was running. It was the only lock in that repo, created 11-27 at 07:02.
-- **Removed:** at 21:32:54. I didn't touch any other lock, stash or script.
-- **Test commit:** `7668ca0f2` at 21:33:17 committed and pushed normally, and koushu-state's main matches the remote. It added one small note file, `senko/w498-lock.md`.
-- **Card:** posted on the bridge doc.
+- **Voice run 3** made the last 359 clips. All 11,627 new clips from frames 492 and 494 now exist, with 0 missing.
+- **Voice list:** the rebuilt list has 41,412 clips and the check found none missing on disk. They total 756MB, so the published site should be about 824MB, under the 1GB limit.
+- **The switch:** the voice flag is on and the version is 1567 in all three places. The syntax check passed and the line extract was rerun (0 tone mix-ups).
+- **Commit:** `ab23f5786`, pushed.
 
-The bridge check also lists about 100 frames from 11-22 to 12-03 as received but with no card found. That includes frames 492 and 494, which I'm still finishing, and 495, whose card I haven't written yet. Those three will get cards when the voices go live. I haven't checked the older ones in this pass.
+The watcher will wake me when the cloud check finishes. Then I'll confirm:
+- the public `ver.txt` serves 1567
+- the site is under 1GB
+- no clips are missing (no beeps)
 
-Voice run 3 (the last 359 clips) is still running in the cloud. When it finishes I'll switch the voices on as version 1567.
+Only after that will I post the cards for frames 492, 494, 495 and the end of the 477 chain, and close the shelf issues whose done-conditions are met. If the check fails, I'll fix forward rather than revert.
