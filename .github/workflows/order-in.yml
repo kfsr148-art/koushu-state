@@ -16,7 +16,8 @@ permissions:
   id-token: write
 concurrency:
   # 枠 二百二十九：触る置き場で分ける。commit メッセージに「[読む]」とある枠（読むだけ・koushu-state だけ）は order-in-state、無い枠（本体 koushu-handan を押しうる）は order-in-handan。同じ group の中は queue: max で順のまま。
-  group: order-in-${{ contains(github.event.head_commit.message, '[読む]') && 'state' || 'handan' }}
+  # 枠 503：state の枠は koushu-state の main へ押す雲の走りの共通 group（koushu-state-push）に入れる。handan の枠は今までどおり別（order-in-handan）。
+  group: ${{ contains(github.event.head_commit.message, '[読む]') && 'koushu-state-push' || 'order-in-handan' }}
   cancel-in-progress: false
   queue: max
 jobs:
@@ -96,7 +97,7 @@ jobs:
             git add senko/cards senko/cloud-history.tsv senko/digest.md senko/yoshi-cloud.tsv senko/rules-core.md senko/rules-read.log state.json notices.json
             git commit -q -m "枠の札 ${{ steps.t.outputs.now }}（雲で実行・走りの控えと rl を付けた）" || { echo "押す物が無い"; exit 0; }
             if git push -q origin HEAD:main; then echo "押した"; break; fi
-            echo "押せなかった（$i 回目）→ 最新の main へ載せ直す"; sleep 4
+            echo "押せなかった（$i 回目）→ 最新の main へ載せ直す"; sleep $((2 + RANDOM % 7))   # 枠 503：2〜8秒の揺らぎ
           done
           cp "$f" /tmp/card-final.md 2>/dev/null || true
           gh workflow run deploy.yml --ref main -R "$GITHUB_REPOSITORY" || true

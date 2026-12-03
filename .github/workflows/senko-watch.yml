@@ -12,8 +12,10 @@ on:
   workflow_dispatch:
 permissions: {}
 concurrency:
-  group: senko-watch
+  # 枠 503：koushu-state の main へ押す雲の走りは一つの group で順に（前は senko-watch）。queue: max で待ちを捨てない。
+  group: koushu-state-push
   cancel-in-progress: false
+  queue: max
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -72,7 +74,7 @@ jobs:
             git add senko/watch-ledger.json
             git commit -q -m "見回り：Claude を一回起こす（台帳）"
             if git push -q origin HEAD:main; then go=yes; break; fi
-            sleep $((i * 3))
+            sleep $((2 + RANDOM % 7))   # 枠 503：2〜8秒の揺らぎ
           done
           echo "go=$go" >> "$GITHUB_OUTPUT"
 
@@ -195,7 +197,7 @@ jobs:
             git -C bell add senko/watch-frame.md senko/bell.txt
             git -C bell commit -q -m "見回り：直す枠を一つ書いて鈴を鳴らす"
             if git -C bell push -q origin HEAD:senko; then pushed=yes; break; fi
-            sleep $((i * 3))
+            sleep $((2 + RANDOM % 7))   # 枠 503：2〜8秒の揺らぎ
           done
           echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
           if [ "$frame" = yes ] && [ "$pushed" != yes ]; then echo "鈴の枝へ押せなかった（台帳は reserved のまま）"; cp "$RUNNER_TEMP/ledger.orig" "$RUNNER_TEMP/ledger.json"; fi
@@ -206,7 +208,7 @@ jobs:
             git -C main diff --cached --quiet && break
             git -C main commit -q -m "見回り：結果（台帳）"
             git -C main push -q origin HEAD:main && break
-            sleep $((i * 3))
+            sleep $((2 + RANDOM % 7))   # 枠 503：2〜8秒の揺らぎ
           done
           [ "$frame" != yes ] || [ "$pushed" = yes ]
       - name: 本人に一行（題だけ・手書きの字）

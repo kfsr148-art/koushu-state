@@ -14,8 +14,10 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: hotspots
+  # 枠 503：koushu-state の main へ押す雲の走り（advice-sample・hotspots・senko-watch・order-in の state）は一つの group で順に（前は hotspots）。queue: max で待ちを捨てない。
+  group: koushu-state-push
   cancel-in-progress: false
+  queue: max
 jobs:
   count:
     runs-on: ubuntu-latest
@@ -47,5 +49,5 @@ jobs:
           git add senko/hotspots.md senko/cochange.md senko/hotspot-alerts.json
           git diff --cached --quiet && { echo "変わりなし"; exit 0; }
           git commit -m "senko/hotspots.md・cochange.md：直しの溜まり場と一緒に変わる組"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; done
+          for i in 1 2 3 4 5; do if git push -q origin HEAD:main; then break; fi; git pull --rebase -q origin main || git rebase --abort || true; sleep $((2 + RANDOM % 7)); done   # 枠 503：押す→弾かれたら pull --rebase→落ちたら必ず abort→2〜8秒の揺らぎ→押し直す（5回まで）
           gh workflow run deploy.yml || true
