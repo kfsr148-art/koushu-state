@@ -1,14 +1,16 @@
-刻: 2026-12-03 10:14:12
+刻: 2026-12-03 10:16:16
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-Frame 477 hit its usage budget: it used 11% of the week (29% → 40%) against a 10% cap. I've stopped starting anything new, filed a card saying how far it got, and put up question y1203-1013 asking whether to continue.
+The Okinawa dialect pass is back and committed. I haven't pushed it yet; I'll push it with the next results. Three of the 8 dialects are now in (Osaka, Miyazaki, Okinawa), and the other 5 are still running.
 
-I'm letting work that was already running finish, because stopping it now would throw away usage already spent. That is 6 dialect subagents, 2 script-writing subagents for shelves #25 and #26, and the 5 cloud measurements for shelf #35. I'll only commit what they return. I won't merge, start anything, or touch `koushu-handan.html` until you answer.
+**Okinawa result:**
+- **Lines:** all 672 were rebuilt from the new standard text, and none is identical to it.
+- **Words:** 104 of its 107 words were used.
+- **Checks:** the general filter is down to 0. The Okinawa filter still flags 7 lines, all judged over-detection.
 
-**Step ① (dialects), 2 of 8 back, committed and pushed:**
-- **Osaka:** 660 lines rewritten, all 112 of its words used. Both filters are down to 1 hit each, which the subagent judges as over-detection.
-- **Miyazaki:** 669 lines rewritten, all 100 words used. 2 hits per filter remain, also judged over-detection.
+**Things to check by ear:**
+- **Words left out:** two greetings were left out, because the filter forbids greetings inside the advice. A third word was left out because its own notes say to avoid it in voice.
+- **Style rule:** the Okinawa style rule says to use Okinawan only where there's a source, and not to mix it into a standard sentence. Getting the words in breaks that rule.
+- **Repetition:** to avoid matching the standard text, a few phrases repeat a lot. One opener appears on 85 lines and one phrase on 62, so it may sound repetitive.
 
-To get every Miyazaki word in, about 20 lines end with forms the persona style rules don't list, and the four polite personas use casual dialect words. Both need checking by ear. Miyazaki also dropped the young lady's ごきげんよう, which the style rules exclude for Miyazaki. Osaka's word choices are in my earlier message.
-
-**Your call (y1203-1013):** reply "Yoshi" and I continue with the cross-dialect duplicate check and the shelf #35 tables. Reply "Later" and I stop once the running work's results are committed. My estimate for the rest is about 3.6% of the week on Opus, or about 10% if parts run on Fable.
+I'm still holding at the budget stop: nothing new gets started, and nothing goes into `koushu-handan.html`, until you answer y1203-1013.
