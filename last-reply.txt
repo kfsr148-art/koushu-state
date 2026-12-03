@@ -1,14 +1,15 @@
-刻: 2026-12-03 16:39:38
+刻: 2026-12-03 16:51:45
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The yakuhai result is saved, and the 5th and last shelf #35 measurement, the bad starting hand, is now running in the cloud.
+The rewritten shelf #35 advice for chanta, iipeikou and pinfu is done, and it now matches the measurements: 378 lines across the standard text and the 8 dialects. It's committed and pushed, but not yet put into `koushu-handan.html`.
 
-I didn't run `gh run watch` on 47056122912: it had already finished when your message arrived, and I'd already pulled in its result. For the 5th run I registered a cloud wait, as before, rather than watching it. Watching would hold a foreground command for over 20 minutes, past the 3-minute limit.
+- **Chanta and iipeikou:** the lines now say don't aim for it, because aiming lowers both score and wins. It's a yaku that comes along if the hand forms naturally. Keep the tiles that accept the most and reach one-from-ready by turn N.
+- **Pinfu:** the lines now say that if you aim for it, declare riichi, because staying silent to steer toward it lowers your score.
 
-**Yakuhai pair (one or two pairs of dragon tiles):** normal play scores best. It calls the dragon tile when it comes, and folds when it's in danger.
-- **Never calling:** the worst option, with 18 to 26 points fewer wins and 900 to 1,600 fewer points per hand.
-- **Always calling and pushing to the end:** about as many wins, but it deals in 7 to 8 points more often and scores 800 to 1,200 points less.
+**Checks:**
+- No new line matches its old draft, and no two versions of the same line are identical.
+- Both filters are at 0 except for two groups, which the subagent judged as over-detection:
+  - **Aomori, 6 lines:** the same butler conflict as before. The rule says the butler speaks the standard text, which clashes with no two versions being identical. This needs your decision.
+  - **Toddler, 40 lines:** the filter's word list uses standard spellings, so it misses the toddler's baby-talk spellings and flags lines wrongly.
 
-So the advice is "call it, but fold if it gets dangerous". The table is saved as `reports/y1203-w481-yakuhai.md`, committed and pushed.
-
-The subagent rewriting the chanta, iipeikou and pinfu text is still running. The bad starting hand should be done around 16:58. Then the shelf #25 and #26 measurements run in the cloud, one at a time.
+The last shelf #35 measurement, the bad starting hand, has run about 12 minutes of its roughly 21 in the cloud.
