@@ -1,12 +1,13 @@
-刻: 2026-12-03 21:30:05
+刻: 2026-12-03 21:33:53
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-The background count for frame 493 has finished; its cloud results are already on the bridge-doc card I posted, so there's nothing new to report there.
+Frame 498 is done: the leftover lock in koushu-state is gone, and a commit there goes through again.
 
-Voice run 3 is making the last 359 clips in the cloud and was still running at 21:30. The watcher will wake me when it ends.
+- **Before removing it:** I checked that no git process was running. It was the only lock in that repo, created 11-27 at 07:02.
+- **Removed:** at 21:32:54. I didn't touch any other lock, stash or script.
+- **Test commit:** `7668ca0f2` at 21:33:17 committed and pushed normally, and koushu-state's main matches the remote. It added one small note file, `senko/w498-lock.md`.
+- **Card:** posted on the bridge doc.
 
-After that:
-1. Bring the new clips in.
-2. Check that no clips are missing.
-3. Switch the voices on as version 1567.
-4. Confirm the public site is under 1GB, plays no missing-voice beeps, and serves 1567.
+The bridge check also lists about 100 frames from 11-22 to 12-03 as received but with no card found. That includes frames 492 and 494, which I'm still finishing, and 495, whose card I haven't written yet. Those three will get cards when the voices go live. I haven't checked the older ones in this pass.
+
+Voice run 3 (the last 359 clips) is still running in the cloud. When it finishes I'll switch the voices on as version 1567.
