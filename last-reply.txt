@@ -1,11 +1,17 @@
-刻: 2026-12-03 18:10:36
-件名: 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
+刻: 2026-12-03 18:20:49
+件名: 枠 四百七十七 段④：43・5・35・25・26 の文を本体へ（下請け二本が工事と役満の文を書いている）
 
-Step ④ has started: a subagent is now building the new advice into `koushu-handan.html`. It edits files only; I'll check and push its work. Its job:
-- **Table generator:** write `tools/w477-build-table.js`. It merges the standard text, the 8 dialects and all the measurement-based rewrites into one table inside the game file. It can be rerun later to pick up the yakuman lines.
-- **Scene detection:** detect the 14 new scenes without changing the hand-analysis function.
-- **Version:** raise it to 1564 in all three places.
-- **Voices off for now:** the new lines are silent until the voice question is settled, so no missing-voice warnings fire.
-- **Checks:** run the syntax checks and regenerate `serifu.txt`, the extracted list of all dialogue lines.
+Frame 489 asked why the window looked stopped. I've answered on the bridge doc: it wasn't stopped. Step ④ (putting the advice into `koushu-handan.html`) had gone to two subagents:
+- one building the new advice into `koushu-handan.html`
+- one writing the 756 yakuman lines
 
-The yakuman-text subagent is still running too. When both finish, I'll rerun the table generator so it includes the yakuman lines. Then I push, and the cloud runs its quick check of the game file. Before any voices are made, I'll ask you how to handle going over 1GB.
+I'd closed my turn while waiting for them, and subagent work doesn't appear on screen, so it looked idle.
+
+The panel had gone stale because the work note still showed frame 488, which was finished. I've rewritten it to show step ④ in progress, estimated at 60 minutes. Frame 489's receipt and card are on the bridge doc, and its ledger row is closed.
+
+Next, when both subagents report:
+1. Rebuild the advice table to include the yakuman lines.
+2. Run the syntax check and regenerate `serifu.txt`.
+3. Commit and push version 1564; the cloud then runs its quick check.
+
+Voices stay off until you've decided how to handle going over 1GB.
