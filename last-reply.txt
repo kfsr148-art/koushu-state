@@ -1,21 +1,6 @@
-刻: 2026-12-03 22:13:56
+刻: 2026-12-03 22:30:55
 件名: 枠 477・481・482・487：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-The new voices are live: version 1567 went out at 22:10 and plays voices for the written advice lines.
+A new frame came in, 499: copy, without changing anything, the code that builds the mahjong-term line appended after the advice. It also asks for the per-persona and per-dialect phrasings and the code that decides whether the line follows the new written advice.
 
-- **Voices:** all 11,627 new clips (frames 492 and 494) are on the site, with 0 missing.
-- **Site size:** 841MB of the 1,024MB limit.
-- **Checks:** the cloud check, the deploy and the after-deploy test all passed.
-- **Not yet heard on a phone.** To check on the real device, pick a dialect after a verdict. When written advice appears, a voice should play and no beep.
-
-**Panel v294 (frame 495)** is live and shows the voice-run time estimate by clip count. Its done-condition — the estimate landing within 10 minutes of the real end — is still unchecked. The only run since it went in was the short 359-clip one, and I didn't record estimate vs. actual. The next long voice run will show it.
-
-**Shelf issues still open:** #56, #46, #43, #35, #26, #25 and #5. Their done-conditions need counts I haven't produced, so I'll close each one once its count is shown.
-
-The 477-chain work (measurements → text → body → voices) is finished, the to-do list is empty, and the cards for frames 477 and 492–498 are on the bridge doc.
-
-Still open for you:
-- **Old voices:** the 18,669 clips (318MB) the game never calls are kept. Deleting them is your call.
-- **Bridge backlog:** about 100 older frames (11-22 to 12-03) still show no card; I haven't checked those.
-- **Stashes:** two stashes from today's fixed rebase are kept and not dropped.
-- **Arabic numerals rule:** adding it to CLAUDE.md needs your ヨシ.
+I've logged receiving it on the bridge doc. A subagent is copying the code word for word into `senko/w499-words.md` (koushu-state) and editing nothing else. When it finishes, I'll check the file for anything that shouldn't be public, push it through the locked pusher and post the card.
