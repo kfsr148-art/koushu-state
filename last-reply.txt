@@ -1,15 +1,23 @@
-刻: 2026-12-03 19:58:36
+刻: 2026-12-03 20:22:06
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-I've received frame 495, and a subagent is working on it. The problem it fixes: the panel's estimated finish for voice runs is wrong. It's taken from the median length of past runs, about 4 minutes, while this run takes about 30.
+I'm waiting for the git pull to finish before pushing version 1566 and starting the second voice run.
 
-The new estimate counts clips. It multiplies the clips left by the seconds per clip from earlier voice runs, plus startup time. While a run is going, it re-estimates from the actual speed. When the work spans several runs, the panel will also show when the last one finishes.
+The first voice run finished successfully.
 
-The subagent edits files only. I'll restart the watcher scripts it changes, then commit. Frame 495 counts as done if the next voice run's estimated finish on the panel is within 10 minutes of the actual one.
+Frame 493's count of voices `koushu-handan.html` never calls is in, but only partly final:
 
-Running now:
-- **Cloud:** frame 492's first voice run.
-- **Subagents:**
-  - frame 493: counting the voices `koushu-handan.html` never calls
-  - frame 494: shelves 46, 56 and 36
-  - frame 495: the voice-run estimate
+| | Published | Never called |
+|---|---|---|
+| Standard | 1,918 clips, 32.6MB | 1,021 clips, 15.0MB (final) |
+| Dialect | 28,418 clips, 504MB | about 19,669 clips, about 337MB |
+
+The dialect figure comes from about 8,300 simulated advice calls on this machine. It errs high, because some clips that do get called weren't hit in the simulation. A larger cloud run will settle it.
+
+The public site is 605MB now. That becomes about 763MB with frame 492's voices, or about 411MB if the uncalled clips were removed. Nothing has been removed.
+
+Frame 494's subagent added 4,739 more lines to the voice input list:
+- 1,640 for the substitute-voice parts (shelf 56)
+- 3,099 for wording that changed in frames 396 and 404 (shelf 46)
+
+That's about 74MB more, and no existing clip has to be overwritten. Shelf 36's text had already been fixed in frame 486.
