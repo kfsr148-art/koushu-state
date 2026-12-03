@@ -1,11 +1,10 @@
-刻: 2026-12-03 19:50:12
+刻: 2026-12-03 19:53:09
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-Frame 493 is received, and a subagent is now doing the count. It works out how many published voice clips `koushu-handan.html` never calls, split into standard and dialect, with clip counts and MB. Many of those should be voices for advice lines that have since been rewritten. It will set these side by side:
-- the public site's size now
-- its size after frame 492's voices are added
-- its size if the uncalled clips were removed
+I've received frame 494 and started a subagent on it.
 
-That last figure is only a calculation: frame 493 says delete nothing, and you decide that after seeing the numbers. If the count is too heavy for this machine, it will be written as a cloud job and run there.
+**Shelves 46 and 56:** the subagent is checking whether these voices are already among frame 492's new clips. Those are lines whose wording changed in frames 396 and 404, and 1,651 parts currently playing with a substitute voice. Anything missing gets added to the input list. Frame 492's first voice run is already going, so the missing ones can't join it. They'll go into the next run, which 492 needs anyway, so it all still finishes in this one batch of runs. If a remake would mean overwriting an existing clip, it will report back instead of setting that up, since nothing is to be deleted or replaced.
 
-Frame 492's voice run is still going in the cloud, and frame 493's count runs alongside it.
+**Shelf 36:** it's drafting the new body text: cover the 7 personas × 8 dialects, and drop "recollect 100 words for each of the 56 people". If frame 486 already fixed it, nothing changes. Otherwise I'll put the draft on the issue myself.
+
+Still running: frame 492's first voice run in the cloud, and frame 493's count of voices `koushu-handan.html` never calls.
