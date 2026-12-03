@@ -1,25 +1,12 @@
-刻: 2026-12-03 21:25:07
+刻: 2026-12-03 21:30:05
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-The voice clips aren't finished yet: run 2 skipped 359 clips (probably a time cap per cloud worker), so a third run has started for those.
+The background count for frame 493 has finished; its cloud results are already on the bridge-doc card I posted, so there's nothing new to report there.
 
-**Voices so far:**
-- **Restore:** run 2's 5,922 clip files are back on disk, with 0 left missing.
-- **Voice list:** I've added the 11,627 new names from frames 492 and 494 to it locally. That change isn't committed: the cloud check fails if the list names clips that don't exist yet.
-- **Run 3:** making the missing 359 clips now. When the watcher wakes me, I'll bring them in. If every clip exists, I'll switch the voices on as version 1567 and push.
+Voice run 3 is making the last 359 clips in the cloud and was still running at 21:30. The watcher will wake me when it ends.
 
-**Frame 493 is finished.** The cloud count simulated 9,181 hands and 578,403 advice calls, and found:
-
-| | Published | Never called |
-|---|---|---|
-| Standard | 1,918 clips, 32.6MB | 1,021 clips, 15.0MB (mostly old advice parts) |
-| Dialect | 28,418 clips, 504.0MB | 17,648 clips, 302.9MB |
-
-- **Old voices:** 17,101 of the uncalled dialect clips (296.7MB) have text that appears nowhere in `koushu-handan.html`, so they're voices for old, rewritten advice.
-- **Coverage:** the count is close to complete. Only 67 names first appeared in the last fifth of the simulated hands, so a rarely-used clip could still be counted as uncalled.
-- **Site size:**
-  - 605MB now (from the v1564 deploy record)
-  - about 837MB once frames 492 and 494's voices are in
-  - about 519MB if the uncalled clips were removed
-
-I haven't deleted anything; whether to remove them is your call. The card is on the bridge doc.
+After that:
+1. Bring the new clips in.
+2. Check that no clips are missing.
+3. Switch the voices on as version 1567.
+4. Confirm the public site is under 1GB, plays no missing-voice beeps, and serves 1567.
