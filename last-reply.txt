@@ -1,10 +1,16 @@
-刻: 2026-12-03 16:13:24
+刻: 2026-12-03 16:28:03
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The pinfu measurement for shelf #35 is in, and the fourth of the five, yakuhai, is now running in the cloud.
+The yakuhai result isn't in yet: it was still running at 16:27, with about 8 minutes to go. When it finishes, the watcher wakes me. Then I'll save its table and start the last measurement, the bad starting hand.
 
-**Pinfu:** aiming for pinfu and declaring riichi scores about the same as normal play: the score difference stays within the error margin, though it wins about 3.5 to 7 points less often. Aiming for it without declaring riichi loses about 1,100 to 1,400 points per hand, which is clearly worse. So pinfu is a "no gain, no loss" hand, and staying silent to steer toward it is a mistake.
+In the meantime I found that the drafted advice text for three shelf #35 scenes says the opposite of what was measured:
 
-Unlike chanta and iipeikou, which were clear losses, pinfu is roughly break-even. The table is saved as `reports/y1203-w481-pinfu.md`, committed and pushed.
+| Scene | What the draft says | What the measurement shows |
+|---|---|---|
+| Chanta | Aim for it ("cut 4-5-6 first") | Aiming loses about 3,000 points per hand |
+| Iipeikou | Aim for it ("keep the repeated runs without calling") | Aiming lowers both win rate and score |
+| Pinfu | Keep two-sided waits without calling | Aiming with riichi breaks even; aiming without riichi loses |
 
-After yakuhai, the bad starting hand is the last of the five. Each takes about 25 minutes.
+I've started a subagent to rewrite these three scenes: 378 lines, across the standard text and all 8 dialects. Chanta and iipeikou become "play normally". Pinfu becomes "if you aim for it, declare riichi".
+
+It writes to new files only. It runs the same filters and the cross-dialect duplicate check as before. The comparison table is saved as `reports/y1203-w481-text-gap.md` and pushed.
