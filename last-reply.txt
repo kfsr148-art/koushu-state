@@ -1,10 +1,23 @@
-刻: 2026-12-04 00:20:40
-件名: 枠 503：koushu-state への押し方を揃える（押し直しと雲の bot の concurrency）
+刻: 2026-12-04 00:23:44
+件名: 枠 501：書いた文の道では言葉の行を付けない（本体 v1568）・欠けの数え直し
 
-Three things are running:
+Frame 503 is done, though the "zero push failures overnight" condition can only be checked tomorrow morning. Pushes into koushu-state now all retry the same way.
 
-- **Version 1568** (frame 501) removes the term line after the new written advice. It's pushed, and its cloud check and deploy are running. In a 20-second local sample, term lines no longer appear among the missing voices.
-- **Per-dialect recount** (frame 502): the full count of missing voices now runs as 9 parallel cloud jobs, standard plus 8 dialects (run 47137367950). Frame 501's combined recount is also running in the cloud.
-- **Push retries** (frame 503): a subagent is giving every push into koushu-state the same retry behaviour, and putting the cloud bots that push there into one queue.
+- **This machine (`git-push.ps1`):** before, a rejected push got one rebase and one retry. Now koushu-state pushes get up to 5 tries:
+  1. Rebase onto the remote; if that fails, always abort the rebase.
+  2. Wait a random 2–8 seconds, then push again.
 
-When the counts finish, I'll check that adding the missing voices keeps the site under 950MB. If it does, I'll make them in one cloud run, as frame 502 asks. If it would go over, I'll stop and report instead.
+  The old reset-to-remote step still runs, but only if all 5 tries fail and the last rebase also failed. koushu-handan pushes are unchanged, and nothing on this machine pushes koushu-state any other way. I took a backup, the syntax check passed, and I restarted the watcher so it uses the new code.
+- **Cloud bots (in koushu-state):**
+  - **advice-sample and hotspots:** now use the same 5-try loop.
+  - **senko-watch and order-in:** already tried 5 times; they now wait a random 2–8 seconds between tries.
+  - **One queue:** all four bots that push to koushu-state now take turns, and queued runs aren't dropped. Downside: senko-watch may wait behind a 30-minute advice-sample run.
+  - **Commit:** `cb32eaf47`.
+
+The card is on the bridge doc. I'll count tonight's push failures in the logs tomorrow morning.
+
+**Still running in the cloud:**
+- **Version 1568** (term line removed after written advice): check and deploy. The site still serves 1567.
+- **Missing-voice recount:** both the combined count and the 9-way per-dialect count.
+
+When they finish I'll total the missing voices. If adding them keeps the site under 950MB, I'll make them in one cloud run; if not, I'll stop and report.
