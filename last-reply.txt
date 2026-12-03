@@ -1,19 +1,25 @@
-刻: 2026-12-03 21:15:22
+刻: 2026-12-03 21:25:07
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-Both voice runs are done: the second made 5,922 clips, and the cloud reports 0 missing from the voice list.
+The voice clips aren't finished yet: run 2 skipped 359 clips (probably a time cap per cloud worker), so a third run has started for those.
 
-**Frame 495** (panel v294) is committed and pushed, and I restarted the watcher so the new estimate code is running. The local panel check passed 145 items with one failure. That failure is from Windows line endings in the working copy only: the stored copy has none, so the cloud check should pass.
+**Voices so far:**
+- **Restore:** run 2's 5,922 clip files are back on disk, with 0 left missing.
+- **Voice list:** I've added the 11,627 new names from frames 492 and 494 to it locally. That change isn't committed: the cloud check fails if the list names clips that don't exist yet.
+- **Run 3:** making the missing 359 clips now. When the watcher wakes me, I'll bring them in. If every clip exists, I'll switch the voices on as version 1567 and push.
 
-**Frame 497** is done. The report is in `senko/w497-git.md`, pushed through the watcher's own locked pusher, and its card is on the bridge doc.
-- **Most collisions:** the cloud bots writing to koushu-state × this machine's state pushes. All four rejected pushes came within a minute of a bot write.
-- **Next most:** my own stash and rebase on koushu-handan colliding with the cloud voice bot, between 20:15 and 20:27. My pull, rebase and stash go through no lock at all.
-- **Stale lock:** `next-index-5272.lock`, left over in koushu-state since 11-27, caused two commit failures today. I haven't deleted it; that's your call.
+**Frame 493 is finished.** The cloud count simulated 9,181 hands and 578,403 advice calls, and found:
 
-**Voice run 2:** I merged its clips in git without checking them out and pushed. 5,922 clip files now need restoring to disk, which takes longer than the command limit, so it's running detached and the watcher will wake me when it ends.
+| | Published | Never called |
+|---|---|---|
+| Standard | 1,918 clips, 32.6MB | 1,021 clips, 15.0MB (mostly old advice parts) |
+| Dialect | 28,418 clips, 504.0MB | 17,648 clips, 302.9MB |
 
-After that, the voices get switched on:
-1. Add the new clips to the voice list.
-2. Rebuild the published-voices list and check every clip exists on disk.
-3. Switch the voices on as version 1567.
-4. Push. Once the cloud check passes, confirm the site is under 1GB, has no missing-voice beeps, and serves 1567.
+- **Old voices:** 17,101 of the uncalled dialect clips (296.7MB) have text that appears nowhere in `koushu-handan.html`, so they're voices for old, rewritten advice.
+- **Coverage:** the count is close to complete. Only 67 names first appeared in the last fifth of the simulated hands, so a rarely-used clip could still be counted as uncalled.
+- **Site size:**
+  - 605MB now (from the v1564 deploy record)
+  - about 837MB once frames 492 and 494's voices are in
+  - about 519MB if the uncalled clips were removed
+
+I haven't deleted anything; whether to remove them is your call. The card is on the bridge doc.
