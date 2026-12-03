@@ -1,16 +1,14 @@
-刻: 2026-12-03 16:28:03
+刻: 2026-12-03 16:39:38
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The yakuhai result isn't in yet: it was still running at 16:27, with about 8 minutes to go. When it finishes, the watcher wakes me. Then I'll save its table and start the last measurement, the bad starting hand.
+The yakuhai result is saved, and the 5th and last shelf #35 measurement, the bad starting hand, is now running in the cloud.
 
-In the meantime I found that the drafted advice text for three shelf #35 scenes says the opposite of what was measured:
+I didn't run `gh run watch` on 47056122912: it had already finished when your message arrived, and I'd already pulled in its result. For the 5th run I registered a cloud wait, as before, rather than watching it. Watching would hold a foreground command for over 20 minutes, past the 3-minute limit.
 
-| Scene | What the draft says | What the measurement shows |
-|---|---|---|
-| Chanta | Aim for it ("cut 4-5-6 first") | Aiming loses about 3,000 points per hand |
-| Iipeikou | Aim for it ("keep the repeated runs without calling") | Aiming lowers both win rate and score |
-| Pinfu | Keep two-sided waits without calling | Aiming with riichi breaks even; aiming without riichi loses |
+**Yakuhai pair (one or two pairs of dragon tiles):** normal play scores best. It calls the dragon tile when it comes, and folds when it's in danger.
+- **Never calling:** the worst option, with 18 to 26 points fewer wins and 900 to 1,600 fewer points per hand.
+- **Always calling and pushing to the end:** about as many wins, but it deals in 7 to 8 points more often and scores 800 to 1,200 points less.
 
-I've started a subagent to rewrite these three scenes: 378 lines, across the standard text and all 8 dialects. Chanta and iipeikou become "play normally". Pinfu becomes "if you aim for it, declare riichi".
+So the advice is "call it, but fold if it gets dangerous". The table is saved as `reports/y1203-w481-yakuhai.md`, committed and pushed.
 
-It writes to new files only. It runs the same filters and the cross-dialect duplicate check as before. The comparison table is saved as `reports/y1203-w481-text-gap.md` and pushed.
+The subagent rewriting the chanta, iipeikou and pinfu text is still running. The bad starting hand should be done around 16:58. Then the shelf #25 and #26 measurements run in the cloud, one at a time.
