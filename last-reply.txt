@@ -1,10 +1,9 @@
-刻: 2026-12-03 15:16:55
+刻: 2026-12-03 15:23:52
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The chanta measurement for shelf #35 (frame 481) is back, and the second of the five, iipeikou, is now running in the cloud.
+There were two unread items in the inbox, and both were things I'd already handled. I've marked them done, so the inbox is empty.
 
-**Chanta:** aiming for chanta loses about 3,000 to 3,600 points per hand against normal play in all three starting setups, which is a clear margin. It does produce more chanta wins, but fewer wins and fewer points overall. That puts it in the "just play normally" category for the advice text. The table is saved as `reports/y1203-w481-chantai.md`, committed and pushed.
+- **14:42:18, the watcher's note after the usage-limit reset:** I had already resumed the four subagents the limit cut off (Kyoto, bushi, toddler, and the shelf #26 script). All four have finished.
+- **14:42:36, your panel-button yes (ヨシ) to y1203-1013:** this is what restarted the frame 477 chain, and the work above has been running on it.
 
-The results took some finding: the cloud job doesn't write them to main. It puts them on a separate branch, `cloud-out`, so I'll fetch each result from there.
-
-Pinfu, yakuhai and the bad starting hand come next, one at a time, at about 20 minutes each. Shelves #25 and #26 follow those, then step ④, putting the advice into `koushu-handan.html`.
+The iipeikou measurement for shelf #35 has been running in the cloud for 7 minutes and needs about another 15. The watcher will wake me when it finishes. Then I'll save its table and start pinfu, followed by yakuhai and the bad starting hand.
