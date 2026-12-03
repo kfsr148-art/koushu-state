@@ -1,6 +1,11 @@
-刻: 2026-12-03 07:22:19
+刻: 2026-12-03 09:53:25
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The usage window reset at 07:20, but there's nothing to restart: the only paused work is the frame 477, 481 and 482 chain, which needs your answer to y1203-0350. It stopped because of the frame budget overrun, not the session limit, so the reset doesn't clear it. Your answer to y1203-0350 is still open. I've ticked off the watcher's "continue after reset" line in the inbox.
+Step ① of the frame 477 chain is running: 8 subagents, one per dialect, are each rebuilding that dialect's 672 advice lines. None has reported back yet.
 
-Reply yes (ヨシ) to y1203-0350 and I'll start with step ①, merging the finished check of the doubtful dialect forms. Reply later (後で) and it waits for the weekly reset.
+Already done and pushed:
+- **Standard text:** the 672 standard lines now use each persona's words from frame 456 (95–113 words per persona). The 12-type filter finds 0 problems.
+- **Frame 476 check:** all 272 checked dialect lines are merged into the shelf 5 edit drafts, and 80 of them changed wording.
+- Nothing has gone into `koushu-handan.html` yet.
+
+When the subagents report, I'll check that no two dialects ended up with the same line for the same persona and slot, fix any that did, and commit. After that I move on to step ② (frame 481, shelf #35).
