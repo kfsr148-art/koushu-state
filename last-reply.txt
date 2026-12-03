@@ -1,13 +1,11 @@
-刻: 2026-12-04 05:03:10
+刻: 2026-12-04 05:14:12
 件名: 枠 502：501 に足す（方言ごとに数え、そのまま欠けた声を作る）
 
-The 1,591 missing voices for frames 501 and 502 are made and added to the voice list. They're pushed but not yet live: the cloud check and deploy are running now.
+Frames 501 and 502 are done and live: no voice clips are missing now, and the published site is 872MB. That's under the 950MB line and the 1,024MB limit.
 
-- **Voice run:** succeeded and made all 1,591 clips, with 0 missing.
-- **A restart happened while it ran:** the machine committed its restart report. I merged both without checking out thousands of files and restored the 1,591 clip files to disk.
-- **Voice list:** now 43,003 clips, and the check found none missing on disk. The game version stays 1568 because the game already asks for these names.
-- **Commit:** `3a4a29524`, pushed.
+- **Frame 501:** version 1568 no longer adds the mahjong term line after the new written advice. The public site serves 1568.
+- **Recount:** 9 parallel cloud jobs, one per dialect, ran until the counts stopped rising. That found 1,591 missing clips (about 29MB) and no term lines among them, down from 6,102.
+- **Frame 502:** all 1,591 clips were made in one cloud run in the usual format and added to the voice list, which now has 43,003 clips. The cloud check, the deploy and the after-deploy test all passed. I deleted no old voices and changed no text.
+- **Not heard on a phone yet:** to check, pick a dialect, get written advice, and see that no "(予)" missing-part warning appears.
 
-When the check finishes I'll confirm three things: the published site is under 950MB (expected about 870MB), the after-deploy test passes, and nothing is missing. Then I'll post the cards for frames 501 and 502.
-
-The inbox has no new items.
+The cards for 501 and 502 are on the bridge doc, the to-do list is empty and the inbox has nothing new. Frame 503's overnight check (zero push failures into koushu-state) is the one thing left. I'll count tonight's logs this morning.
