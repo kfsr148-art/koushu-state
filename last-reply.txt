@@ -1,23 +1,20 @@
-刻: 2026-12-03 14:49:24
+刻: 2026-12-03 14:56:14
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-Your yes (ヨシ) to y1203-1013 came in, so the frame 477 chain is moving again.
+Step ① of the frame 477 chain is finished: the shelf #43 advice now exists in all 8 dialects, built on the new standard text.
 
-**Step ① (dialects): 7 of 8 are done and committed.**
-- The latest two are Kyoto (661 lines rewritten) and bushi (669 lines). Both used every one of their words, and both are at 0 hits on both filters.
-- Toddler is still running. It was cut off by the 5-hour usage limit, and I resumed it after the reset.
-- Once toddler is back, I'll check all 8 dialects for any line that came out identical between dialects for the same persona and slot.
+- **Dialects:** all 8 came back with 659 to 672 of their 672 lines rewritten. Each dialect used all or nearly all of its frame 461 words: Okinawa used 104 of 107, and the rest used every word.
+- **Filters:** what's left is cases the subagents judged as over-detection. Aomori is the exception: its 96 butler lines break the Aomori rule that the butler speaks the standard text. That's the open question below.
+- **Duplicates:** 16 lines came out identical between two dialects for the same persona and slot. I changed one copy in each pair to a different ending allowed in that dialect, mostly Kyoto's young cat lady and teacher, plus three bushi lines and one Okinawa line. Across all 8 dialects plus the standard text there are now no duplicates. Kyoto and bushi re-check at 0 hits. Okinawa is back to its earlier 7 over-detections.
+- **Shelf #26:** its script is committed. As with #25, I'm holding back its runner, because pushing a runner starts a cloud run while the #35 measurements are still using the queue.
+- **Pushed:** all of the above is committed and pushed.
 
-**Step ② (frame 481, shelf #35): restarted, one measurement at a time.**
-- Both earlier cloud runs were cancelled: a cloud job is capped at 30 minutes, and they ran three 20-minute measurements in one job.
-- Chanta is running now. Iipeikou, pinfu, yakuhai and the bad starting hand follow, about 20 minutes each. A cloud wait is registered, so the watcher will wake me after each one.
+I also broke and then restored a local file: rewriting the step list garbled it, because PowerShell read it with the wrong encoding and marked every step done. I rewrote it by hand, so step ① is done and steps ② and ③ are waiting on the cloud and subagents again.
 
-**Step ③ (shelves #25 and #26):**
-- The #25 script is committed.
-- Its runner is on hold until the #35 measurements are done, because pushing the runner starts a cloud run.
-- The #26 subagent was also cut off by the usage limit and has been resumed.
+**Now running:** the chanta measurement for shelf #35, the first of five cloud runs done one at a time. After the five come shelves #25 and #26, then step ④ (putting the advice into `koushu-handan.html`) and step ⑤ (voices).
 
-**Choices the subagents made that you may want to undo:**
-- **Madame's French:** Kyoto and Hakata removed the French interjections the new standard text gave her (Osaka swapped them for Osaka things), following earlier decisions. Aomori kept them, so the dialects don't treat Madame the same way.
-- **Aomori butler:** the Aomori rule says the butler speaks exactly the standard text. Aomori's 96 butler lines break that, because every line was also required to differ from the standard. If you'd rather keep the rule, putting those lines back costs 5 Aomori words.
-- **Shelf #25 overlap:** four of its five measured hand shapes were already measured in frame 256. They're re-measured because the playing rules changed, but trimming them is an option.
+**For you to decide, gathered for the final card:**
+- **Madame's French:** the dialects treat Madame's French differently. Osaka, Kyoto and Hakata dropped it; Aomori kept it.
+- **Aomori butler:** keep his 96 lines different from the standard, or put them back to the standard text as the Aomori rule says. Going back costs 5 Aomori words.
+- **Toddler dialect:** it put the toddler sound "ばぶ" into 3 mid-sentence pieces, which frame 463 ruled out. Its spelling hints for the toddler filter exist only in a temporary file.
+- **Bushi:** the bushi dialect also replaced the butler's, Madame's and teacher's modern items with samurai-era things.
