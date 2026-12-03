@@ -1,12 +1,19 @@
-刻: 2026-12-03 15:49:54
+刻: 2026-12-03 16:02:21
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-Nothing new has come in, and the third of the five shelf #35 measurements, pinfu, has about 14 minutes left in the cloud. When it finishes, the watcher wakes me and I'll start yakuhai.
+The plan for putting the shelf #43 advice into `koushu-handan.html` (step ④) is written and pushed as `reports/y1203-w477-step4-plan.md`. It found one blocker: the voices.
 
-Meanwhile a planning agent is working out how to put the shelf #43 advice into `koushu-handan.html` (step ④). It reads files only and changes nothing. It's covering four things:
-- how the 48 scenes map onto the current advice code
-- where to store the 672 lines × 9 versions (standard plus 8 dialects)
-- how voices would be named for whole lines, so I can estimate the voice step
-- an ordered list of small edits
+**Voices would push the site past 1GB.** The new text splits into about 7,000 new voice clips, roughly 13 hours of audio. That adds about 200MB and takes the public site to around 1,050MB, over the 1GB limit. I'll put three ways around it on the final card for you to choose from:
+- **Drop old clips:** remove the old advice clips that the new text replaces. How much that frees can only be measured after building.
+- **Standard voices only:** voice the standard text now and leave the dialects as text only.
+- **Split the work:** make the voices in two separate batches.
 
-Fourteen of the 48 scenes are new and have no trigger in the game yet. These are the shelf #35 hands (chanta, iipeikou and so on) plus the yakuman scenes for shelves #25 and #26. The plan has to detect them without changing `analyze()`.
+**Smaller choices the plan also needs from you:**
+- The old yakuhai scene and the new one have the same trigger, so only one can stay.
+- Seat-wind yakuhai can't be detected, because the hand analysis doesn't track seat wind.
+- The bad-starting-hand scene needs a threshold for how bad counts.
+- Four extra lines (yakuman, dora, concealed kan) need a keep-or-drop decision.
+
+**Text and layout:** the plan stores all 672 lines × 9 versions as one table of about 1.1MB, which grows `koushu-handan.html` by about 10%. The written lines skip the automatic dialect conversion. Fourteen scenes are new, and they can all be detected without changing `analyze()`.
+
+The pinfu measurement for shelf #35 has run 17 minutes and should finish in a few more. Then I'll save its table and start yakuhai.
