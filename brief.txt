@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 四百七十七 段④：43・5・35・25・26 の文を本体へ（下請け二本が工事と役満の文を書いている）
 sNow: ④43・5・35・25・26を本体へ (3/6)
 mikomi: 60分 開始 02:23 書いた 18:20 終わり 19:20
@@ -9,6 +9,6 @@ rl: s 70% sr 19:40 w 51%
 fable: 31% リセット 12/7 19:59（API 18:36）
 card: 12/03 18:36:40 ✅ 終わりました（返事不要） / 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→…
 ura: 下請け動作0／直近 18:39 Implement st… 終、18:23 Rewrite yaku… 終、18:21 Dialect yoji 終／雲 走り0・直近 18:31 公開の後の試し 成功、18:30 自動検査と配信 成功、18:05 公開の後の試し 成功
-reply: 2026-12-03 18:25:12 枠 四百七十七 段④：43・5・35・25・26 の文を本体へ（下請け二本が工事…
-replyBody: The 756 rewritten yakuman lines are finished, committed and pushed, but they're not in `koushu-handan.html` yet. | Yakuman | What the lines now say | |---|---| | All honors, all green | Play normally;
+reply: 2026-12-03 18:42:29 枠 四百七十七 段④：43・5・35・25・26 の文を本体へ（下請け二本が工事…
+replyBody: Version 1564 is pushed: the new advice is in `koushu-handan.html`, and the cloud is running its checks now (about 30 minutes). I re-ran the subagent's local checks before pushing: the version is 1564 
 wait: 0
