@@ -1,10 +1,9 @@
-刻: 2026-12-03 10:09:26
+刻: 2026-12-03 10:09:40
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The yakuhai and bad-starting-hand scripts for frame 481 are pushed. The push started their first run, in the cloud. They couldn't be tried locally first: the project's safety check blocks local runs of measurement scripts, which is the correct rule. So this cloud run is their first real test, and I'll fix and re-push if it fails. Both pass a syntax check, and a cloud wait is registered for them.
+I've marked steps ① and ② as waiting on subagents and the cloud, because both are running and there's nothing for me to do on them until they report.
 
-Still running, and none has reported back yet:
-- **Step ①:** the 8 dialect subagents.
-- **Frame 481:** the cloud measurements for chanta, iipeikou and pinfu.
+- **Step ①:** the 8 dialect subagents are still rewriting their dialect's 672 advice lines.
+- **Step ②, frame 481:** five cloud measurements are running, in two batches. The first batch is chanta, iipeikou and pinfu. The second is yakuhai and the bad starting hand, which is also the first real run of their new scripts.
 
-**Possible bug for you, not fixed:** while writing these scripts, the subagent noticed what looks like a bug in the earlier dora measurement (`reports/dora-aite-20261125.js` line 90). It reads the opponent-danger values the wrong way, so they always come out as 0. If that's right, the dora "fold" arm chose discards by hand shape only, not safety, and the shelf #29 fold results (frame 310) may be off. It comes from reading the code only; nothing was run to confirm it, and I haven't changed that script.
+Step ③ (shelves #25 and #26) waits until step ②'s measurements are back, because the frame put it after 481. I'll continue when the subagents report or the watcher wakes me for the cloud results.
