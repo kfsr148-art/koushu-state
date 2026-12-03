@@ -1,9 +1,9 @@
-stat: ヨシ待ち
+stat: 作業中
 head: ヨシ待ち、、、。
 subj: 枠 491：枠の番号を算用数字で出す（パネル・digest・札・段の台帳）
 sNow: ⑤声を雲で一度だけ (4/6)
 mikomi: 15分 開始 19:08 書いた 19:16 終わり 19:31
-omoteEnd: 19:31 (今の仕事 残り2段（始まり 19:08・見込み 15分（19:16 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 14.3分＝直近24時間の5枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
+omoteEnd: 19:31 (今の仕事 残り2段（始まり 19:08・見込み 15分（19:16 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 14.3分＝直近24時間の5枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24…)
 uraEnd: なし (下請け 0本（1本 1.6分＝直近24時間 87本の中央値）・雲 0本)
 rl: s 77% sr 19:40 w 52%
 fable: 31% リセット 12/7 20:00（API 19:20）
@@ -11,4 +11,4 @@ card: 12/03 19:22:10 ✅ 終わりました（返事不要） / 1、今出てい
 ura: 下請け動作0／直近 18:39 Implement st… 終、18:23 Rewrite yaku… 終、18:21 Dialect yoji 終／雲 走り0・直近 19:06 公開の後の試し 成功、18:45 雲で回す 成功、19:04 自動検査と配信 成功
 reply: 2026-12-03 19:22:41 枠 491：枠の番号を算用数字で出す（パネル・digest・札・段の台帳）
 replyBody: Nothing is left to start until you decide about the voices. The watcher flagged the final card step as untouched, but that card only makes sense after the voices are made, and step ④'s card has alread
-wait: 0
+wait: 1
