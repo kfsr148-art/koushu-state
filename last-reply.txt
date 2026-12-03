@@ -1,4 +1,20 @@
-刻: 2026-12-03 20:35:57
+刻: 2026-12-03 20:46:39
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-The watcher wanted me to start the final card step. That card can't be written until the voice runs finish, so I've marked it as waiting on the cloud, the same as the voice step. Voice run 2 is registered as a cloud wait (expected around 21:05), and the watcher will wake me when it ends.
+The frame 495 subagent is done: the panel will estimate voice runs from clip counts. I haven't committed it yet, because the panel's local check hasn't finished.
+
+**What it changed:**
+- **Progress reporting:** each of the 10 cloud workers in a voice run reports its progress (clips made, clips left) every 60 seconds.
+- **Estimate:** the watcher works out the finish from the slowest worker's remaining clips × its own speed. It starts at 2.2 seconds per clip, measured from a past run. When the work needs several runs, the panel also shows when all of them finish.
+- **Panel:** goes to v294, with the version changed in all 5 places and a new check added for the new display.
+
+**Not committed yet:** the panel's quick local check normally takes seconds, but it hit the 3-minute limit twice on this busy machine. I've started it detached and registered a wait for it.
+- It passed 145 items, with one failure. The subagent says that one comes from the panel file's line endings on this machine, and the committed copy should pass.
+- I'll read the full output to confirm before committing. Then I'll restart the watcher so it picks up the new estimate code.
+
+**The `git stash` warning:** the subagent saw its edits disappear twice and suspected something running `git stash` behind its back. That was my git pull and rebase stashing the work in progress. The edits are back on disk.
+- It suggested dropping the two leftover stashes. I haven't, because that can't be undone.
+
+**Not in effect yet:** voice run 2 started on the old code, so its estimate is still the old one. The new estimate starts with the next voice run.
+
+**Watcher slot:** the wait for the check took the watcher's single wait slot from voice run 2. Once the check is through, I'll register voice run 2 again.
