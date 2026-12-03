@@ -1,4 +1,11 @@
-刻: 2026-12-03 18:08:28
+刻: 2026-12-03 18:10:36
 件名: 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-The yakuman-text subagent sent an early "interim" note instead of its result, so it hasn't finished. I'll wait for its final report before checking and committing the 756 lines.
+Step ④ has started: a subagent is now building the new advice into `koushu-handan.html`. It edits files only; I'll check and push its work. Its job:
+- **Table generator:** write `tools/w477-build-table.js`. It merges the standard text, the 8 dialects and all the measurement-based rewrites into one table inside the game file. It can be rerun later to pick up the yakuman lines.
+- **Scene detection:** detect the 14 new scenes without changing the hand-analysis function.
+- **Version:** raise it to 1564 in all three places.
+- **Voices off for now:** the new lines are silent until the voice question is settled, so no missing-voice warnings fire.
+- **Checks:** run the syntax checks and regenerate `serifu.txt`, the extracted list of all dialogue lines.
+
+The yakuman-text subagent is still running too. When both finish, I'll rerun the table generator so it includes the yakuman lines. Then I push, and the cloud runs its quick check of the game file. Before any voices are made, I'll ask you how to handle going over 1GB.
