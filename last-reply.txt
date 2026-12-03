@@ -1,23 +1,23 @@
-刻: 2026-12-03 17:32:50
+刻: 2026-12-03 17:51:25
 件名: 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-The shelf #25 measurement (the three-dragon hands) is in, and shelf #26, the last measurement, is now running in the cloud.
+The second batch of rewritten advice text is done: 630 lines, across the standard text and the 8 dialects, now matching the measurements. It's committed and pushed, but not yet put into `koushu-handan.html`.
 
-**Shelf #25:** whether to go for the three-dragon hands depends on whether you already hold a dragon triplet.
+| Scene | What the lines now say |
+|---|---|
+| Yakuhai pair (one or two dragon pairs) | Call it, and back off when it gets dangerous |
+| Bad starting hand | Don't fold from the first turn; build normally and fold when someone declares riichi |
+| Little three dragons (two dragons collected, third missing) | Play normally; don't force it (every measured shape scored worse when forced) |
+| Big three dragons (all three dragons present, at least one a triplet) | Go for it, calling the dragons |
 
-| Starting hand | Best play | Score versus normal play |
-|---|---|---|
-| Two dragon pairs, no triplet | Normal play; don't force it | Forcing it loses about 950 to 990 points per hand |
-| One dragon triplet and one pair | Normal play | Forcing it loses about 1,200 points |
-| A triplet plus two pairs, or two triplets plus a pair | Go for it, calling the dragons | +1,000 to +3,300 points; big three dragons wins 3 to 16 points more often |
+The attack lines may not use the words "fold" or "deal in", so "fold when dangerous" is written as "back off when dangerous" (危ない時は引く).
 
-In every shape, holding the dragons without calling them scores worst: 400 to 10,200 points below normal play.
+**Checks:**
+- Both filters are at 0, except for the same two groups as before, which the subagent judged as over-detection.
+  - **Aomori:** 10 butler lines differ from the standard text, which the Aomori butler rule asks for.
+  - **Toddler:** 40 lines are flagged only because the filter's word list doesn't recognise the baby spellings.
+- No two versions of the same line are identical.
 
-The gains in the last row are within the error margin, and these runs were thin, at about 152 hands per shape. The table is saved as `reports/y1203-w483-sangen.md`, committed and pushed.
+**Still to decide:** a big-three-dragons start with three dragon pairs and no triplet was never measured, so its text has no measurement behind it.
 
-Shelf #26 should finish about 18:00.
-
-A subagent is now rewriting another 630 lines across the standard text and the 8 dialects to match the measurements:
-- **Yakuhai pair:** call it, but fold when it gets dangerous.
-- **Bad starting hand:** don't fold from the start; fold when riichi comes.
-- **Three-dragon hands:** go for it only with a triplet.
+The shelf #26 measurement (the remaining yakuman) has run 18 minutes in the cloud and should finish soon. It's the last measurement. After it come step ④, putting the advice into `koushu-handan.html`, and the voice-size question about going over 1GB.
