@@ -1,23 +1,4 @@
-刻: 2026-12-03 20:22:06
+刻: 2026-12-03 20:35:57
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-I'm waiting for the git pull to finish before pushing version 1566 and starting the second voice run.
-
-The first voice run finished successfully.
-
-Frame 493's count of voices `koushu-handan.html` never calls is in, but only partly final:
-
-| | Published | Never called |
-|---|---|---|
-| Standard | 1,918 clips, 32.6MB | 1,021 clips, 15.0MB (final) |
-| Dialect | 28,418 clips, 504MB | about 19,669 clips, about 337MB |
-
-The dialect figure comes from about 8,300 simulated advice calls on this machine. It errs high, because some clips that do get called weren't hit in the simulation. A larger cloud run will settle it.
-
-The public site is 605MB now. That becomes about 763MB with frame 492's voices, or about 411MB if the uncalled clips were removed. Nothing has been removed.
-
-Frame 494's subagent added 4,739 more lines to the voice input list:
-- 1,640 for the substitute-voice parts (shelf 56)
-- 3,099 for wording that changed in frames 396 and 404 (shelf 46)
-
-That's about 74MB more, and no existing clip has to be overwritten. Shelf 36's text had already been fixed in frame 486.
+The watcher wanted me to start the final card step. That card can't be written until the voice runs finish, so I've marked it as waiting on the cloud, the same as the voice step. Voice run 2 is registered as a cloud wait (expected around 21:05), and the watcher will wake me when it ends.
