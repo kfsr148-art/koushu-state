@@ -1,12 +1,14 @@
-刻: 2026-12-03 10:11:23
+刻: 2026-12-03 10:14:12
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-Step ③ has started. Two new subagents are writing the measurement scripts:
-- **Shelf #25:** 小三元 and 大三元 (little and big three dragons).
-- **Shelf #26:** the remaining yakuman, plus a comparison of heading for 国士 versus 字一色 or 四喜和 in honor-heavy hands. A yakuman measurement already ran on 2026-11-24, so I told this subagent to check what that run covered and only add what's new.
+Frame 477 hit its usage budget: it used 11% of the week (29% → 40%) against a 10% cap. I've stopped starting anything new, filed a card saying how far it got, and put up question y1203-1013 asking whether to continue.
 
-Both are only writing and syntax-checking scripts. Nothing runs locally, so the order you set still holds: the #25 and #26 cloud runs come after #35.
+I'm letting work that was already running finish, because stopping it now would throw away usage already spent. That is 6 dialect subagents, 2 script-writing subagents for shelves #25 and #26, and the 5 cloud measurements for shelf #35. I'll only commit what they return. I won't merge, start anything, or touch `koushu-handan.html` until you answer.
 
-Of step ①'s 8 dialect subagents, Osaka is done and 7 are still running. Step ②'s five cloud measurements are also still running.
+**Step ① (dialects), 2 of 8 back, committed and pushed:**
+- **Osaka:** 660 lines rewritten, all 112 of its words used. Both filters are down to 1 hit each, which the subagent judges as over-detection.
+- **Miyazaki:** 669 lines rewritten, all 100 words used. 2 hits per filter remain, also judged over-detection.
 
-Steps ④ (into `koushu-handan.html`) and ⑤ (voices) wait until all of this is back.
+To get every Miyazaki word in, about 20 lines end with forms the persona style rules don't list, and the four polite personas use casual dialect words. Both need checking by ear. Miyazaki also dropped the young lady's ごきげんよう, which the style rules exclude for Miyazaki. Osaka's word choices are in my earlier message.
+
+**Your call (y1203-1013):** reply "Yoshi" and I continue with the cross-dialect duplicate check and the shelf #35 tables. Reply "Later" and I stop once the running work's results are committed. My estimate for the rest is about 3.6% of the week on Opus, or about 10% if parts run on Fable.
