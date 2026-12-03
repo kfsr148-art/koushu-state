@@ -1,16 +1,21 @@
-刻: 2026-12-03 21:37:22
-件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
+刻: 2026-12-03 22:13:56
+件名: 枠 477・481・482・487：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-Version 1567 is pushed but not live yet. It switches on the voices for the new written advice lines, and the cloud check and deploy are running now.
+The new voices are live: version 1567 went out at 22:10 and plays voices for the written advice lines.
 
-- **Voice run 3** made the last 359 clips. All 11,627 new clips from frames 492 and 494 now exist, with 0 missing.
-- **Voice list:** the rebuilt list has 41,412 clips and the check found none missing on disk. They total 756MB, so the published site should be about 824MB, under the 1GB limit.
-- **The switch:** the voice flag is on and the version is 1567 in all three places. The syntax check passed and the line extract was rerun (0 tone mix-ups).
-- **Commit:** `ab23f5786`, pushed.
+- **Voices:** all 11,627 new clips (frames 492 and 494) are on the site, with 0 missing.
+- **Site size:** 841MB of the 1,024MB limit.
+- **Checks:** the cloud check, the deploy and the after-deploy test all passed.
+- **Not yet heard on a phone.** To check on the real device, pick a dialect after a verdict. When written advice appears, a voice should play and no beep.
 
-The watcher will wake me when the cloud check finishes. Then I'll confirm:
-- the public `ver.txt` serves 1567
-- the site is under 1GB
-- no clips are missing (no beeps)
+**Panel v294 (frame 495)** is live and shows the voice-run time estimate by clip count. Its done-condition — the estimate landing within 10 minutes of the real end — is still unchecked. The only run since it went in was the short 359-clip one, and I didn't record estimate vs. actual. The next long voice run will show it.
 
-Only after that will I post the cards for frames 492, 494, 495 and the end of the 477 chain, and close the shelf issues whose done-conditions are met. If the check fails, I'll fix forward rather than revert.
+**Shelf issues still open:** #56, #46, #43, #35, #26, #25 and #5. Their done-conditions need counts I haven't produced, so I'll close each one once its count is shown.
+
+The 477-chain work (measurements → text → body → voices) is finished, the to-do list is empty, and the cards for frames 477 and 492–498 are on the bridge doc.
+
+Still open for you:
+- **Old voices:** the 18,669 clips (318MB) the game never calls are kept. Deleting them is your call.
+- **Bridge backlog:** about 100 older frames (11-22 to 12-03) still show no card; I haven't checked those.
+- **Stashes:** two stashes from today's fixed rebase are kept and not dropped.
+- **Arabic numerals rule:** adding it to CLAUDE.md needs your ヨシ.
