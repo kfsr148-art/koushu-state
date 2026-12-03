@@ -1,16 +1,23 @@
-刻: 2026-12-03 10:16:16
+刻: 2026-12-03 14:49:24
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The Okinawa dialect pass is back and committed. I haven't pushed it yet; I'll push it with the next results. Three of the 8 dialects are now in (Osaka, Miyazaki, Okinawa), and the other 5 are still running.
+Your yes (ヨシ) to y1203-1013 came in, so the frame 477 chain is moving again.
 
-**Okinawa result:**
-- **Lines:** all 672 were rebuilt from the new standard text, and none is identical to it.
-- **Words:** 104 of its 107 words were used.
-- **Checks:** the general filter is down to 0. The Okinawa filter still flags 7 lines, all judged over-detection.
+**Step ① (dialects): 7 of 8 are done and committed.**
+- The latest two are Kyoto (661 lines rewritten) and bushi (669 lines). Both used every one of their words, and both are at 0 hits on both filters.
+- Toddler is still running. It was cut off by the 5-hour usage limit, and I resumed it after the reset.
+- Once toddler is back, I'll check all 8 dialects for any line that came out identical between dialects for the same persona and slot.
 
-**Things to check by ear:**
-- **Words left out:** two greetings were left out, because the filter forbids greetings inside the advice. A third word was left out because its own notes say to avoid it in voice.
-- **Style rule:** the Okinawa style rule says to use Okinawan only where there's a source, and not to mix it into a standard sentence. Getting the words in breaks that rule.
-- **Repetition:** to avoid matching the standard text, a few phrases repeat a lot. One opener appears on 85 lines and one phrase on 62, so it may sound repetitive.
+**Step ② (frame 481, shelf #35): restarted, one measurement at a time.**
+- Both earlier cloud runs were cancelled: a cloud job is capped at 30 minutes, and they ran three 20-minute measurements in one job.
+- Chanta is running now. Iipeikou, pinfu, yakuhai and the bad starting hand follow, about 20 minutes each. A cloud wait is registered, so the watcher will wake me after each one.
 
-I'm still holding at the budget stop: nothing new gets started, and nothing goes into `koushu-handan.html`, until you answer y1203-1013.
+**Step ③ (shelves #25 and #26):**
+- The #25 script is committed.
+- Its runner is on hold until the #35 measurements are done, because pushing the runner starts a cloud run.
+- The #26 subagent was also cut off by the usage limit and has been resumed.
+
+**Choices the subagents made that you may want to undo:**
+- **Madame's French:** Kyoto and Hakata removed the French interjections the new standard text gave her (Osaka swapped them for Osaka things), following earlier decisions. Aomori kept them, so the dialects don't treat Madame the same way.
+- **Aomori butler:** the Aomori rule says the butler speaks exactly the standard text. Aomori's 96 butler lines break that, because every line was also required to differ from the standard. If you'd rather keep the rule, putting those lines back costs 5 Aomori words.
+- **Shelf #25 overlap:** four of its five measured hand shapes were already measured in frame 256. They're re-measured because the playing rules changed, but trimming them is an option.
