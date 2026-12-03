@@ -1,8 +1,11 @@
-刻: 2026-12-03 10:04:53
+刻: 2026-12-03 10:07:22
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-I re-ran the three cloud measurements for frame 481 (chanta, iipeikou, pinfu). The first attempt measured nothing because their runner scripts had never been committed, so the cloud had no scripts to run. I've committed and pushed them, and the push started the runs. They should take about 20 minutes, and a cloud wait is registered so the watcher will wake me when they finish.
+The watcher kept saying frames 481 and 482 were untouched. That's wrong: both are already in progress as part of the frame 477 chain.
 
-These are also still running, and none has reported back yet:
+The cause: when one job takes in several frames, the watcher only looks at the first frame's receive time. That was 477, so 481 and 482 looked untouched. I marked all three ledger rows "in progress (cloud)", the watcher's own status for that, so the false alarm should stop. The bug in the watcher itself is still there, and I haven't changed it.
+
+Still running, and none has reported back yet:
 - **Step ①:** the 8 dialect subagents.
-- **Frame 481:** the subagent writing the scripts for the other two cases (one or two yakuhai pairs, and a bad starting hand).
+- **Frame 481:** the subagent writing the yakuhai and bad-starting-hand scripts.
+- **Frame 481:** the three cloud measurements (chanta, iipeikou, pinfu), with about 20 minutes left. The watcher will wake me when they finish.
