@@ -1,15 +1,14 @@
-刻: 2026-12-03 16:51:45
+刻: 2026-12-03 16:57:54
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The rewritten shelf #35 advice for chanta, iipeikou and pinfu is done, and it now matches the measurements: 378 lines across the standard text and the 8 dialects. It's committed and pushed, but not yet put into `koushu-handan.html`.
+The 5th run, the bad starting hand, is already going, and all four earlier results are pulled in.
 
-- **Chanta and iipeikou:** the lines now say don't aim for it, because aiming lowers both score and wins. It's a yaku that comes along if the hand forms naturally. Keep the tiles that accept the most and reach one-from-ready by turn N.
-- **Pinfu:** the lines now say that if you aim for it, declare riichi, because staying silent to steer toward it lowers your score.
+| Run | Status |
+|---|---|
+| 1 Chanta | Pulled in, table saved |
+| 2 Iipeikou | Pulled in, table saved |
+| 3 Pinfu | Pulled in, table saved |
+| 4 Yakuhai | Pulled in, table saved |
+| 5 Bad starting hand | Running in the cloud (18 of about 21 minutes) |
 
-**Checks:**
-- No new line matches its old draft, and no two versions of the same line are identical.
-- Both filters are at 0 except for two groups, which the subagent judged as over-detection:
-  - **Aomori, 6 lines:** the same butler conflict as before. The rule says the butler speaks the standard text, which clashes with no two versions being identical. This needs your decision.
-  - **Toddler, 40 lines:** the filter's word list uses standard spellings, so it misses the toddler's baby-talk spellings and flags lines wrongly.
-
-The last shelf #35 measurement, the bad starting hand, has run about 12 minutes of its roughly 21 in the cloud.
+It should finish within a few minutes, and the cloud wait is registered, so the watcher will wake me. Then I'll save the table and move on to shelves #25 and #26.
