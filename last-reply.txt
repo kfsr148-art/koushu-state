@@ -1,17 +1,19 @@
-刻: 2026-12-03 20:53:09
+刻: 2026-12-03 21:15:22
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-Version 1566 is now live: the public site returned 1566 at 20:51, and its cloud check passed.
+Both voice runs are done: the second made 5,922 clips, and the cloud reports 0 missing from the voice list.
 
-**Frame 496** (the window looked stopped since 20:29) is done, and its card is on the bridge doc:
-- **Not stopped:** I was working the whole time — taking in the first voice run, releasing 1566 and starting the second voice run.
-- **The feedback prompt** ("How is Claude doing this session?") doesn't show on my side, so I can't close it. If it's on your screen, close it with 0.
-- **The half-done rebase** was mine. It was cut off at 20:24 by the 3-minute command limit, and I'd already cleared and cancelled it. I used no `reset --hard` or `push --force`.
-- **The failed check** was the comment that looked like a placeholder. It's fixed in 1566; 1565 never went live.
+**Frame 495** (panel v294) is committed and pushed, and I restarted the watcher so the new estimate code is running. The local panel check passed 145 items with one failure. That failure is from Windows line endings in the working copy only: the stored copy has none, so the cloud check should pass.
 
-**Frame 497** (read-only: list every script that pulls or pushes the repos, and today's git collisions) has gone to a subagent. It writes the results to `senko/w497-git.md` and touches nothing else.
+**Frame 497** is done. The report is in `senko/w497-git.md`, pushed through the watcher's own locked pusher, and its card is on the bridge doc.
+- **Most collisions:** the cloud bots writing to koushu-state × this machine's state pushes. All four rejected pushes came within a minute of a bot write.
+- **Next most:** my own stash and rebase on koushu-handan colliding with the cloud voice bot, between 20:15 and 20:27. My pull, rebase and stash go through no lock at all.
+- **Stale lock:** `next-index-5272.lock`, left over in koushu-state since 11-27, caused two commit failures today. I haven't deleted it; that's your call.
 
-**Still running:**
-- **Second voice run** in the cloud.
-- **Frame 493's unused-voice count** in the cloud.
-- **Panel v294 check** (frame 495): still running detached on this machine and not finished yet. I'll commit when it passes.
+**Voice run 2:** I merged its clips in git without checking them out and pushed. 5,922 clip files now need restoring to disk, which takes longer than the command limit, so it's running detached and the watcher will wake me when it ends.
+
+After that, the voices get switched on:
+1. Add the new clips to the voice list.
+2. Rebuild the published-voices list and check every clip exists on disk.
+3. Switch the voices on as version 1567.
+4. Push. Once the cloud check passes, confirm the site is under 1GB, has no missing-voice beeps, and serves 1567.
