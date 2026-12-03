@@ -1,11 +1,10 @@
-刻: 2026-12-03 10:07:22
+刻: 2026-12-03 10:09:26
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The watcher kept saying frames 481 and 482 were untouched. That's wrong: both are already in progress as part of the frame 477 chain.
-
-The cause: when one job takes in several frames, the watcher only looks at the first frame's receive time. That was 477, so 481 and 482 looked untouched. I marked all three ledger rows "in progress (cloud)", the watcher's own status for that, so the false alarm should stop. The bug in the watcher itself is still there, and I haven't changed it.
+The yakuhai and bad-starting-hand scripts for frame 481 are pushed. The push started their first run, in the cloud. They couldn't be tried locally first: the project's safety check blocks local runs of measurement scripts, which is the correct rule. So this cloud run is their first real test, and I'll fix and re-push if it fails. Both pass a syntax check, and a cloud wait is registered for them.
 
 Still running, and none has reported back yet:
 - **Step ①:** the 8 dialect subagents.
-- **Frame 481:** the subagent writing the yakuhai and bad-starting-hand scripts.
-- **Frame 481:** the three cloud measurements (chanta, iipeikou, pinfu), with about 20 minutes left. The watcher will wake me when they finish.
+- **Frame 481:** the cloud measurements for chanta, iipeikou and pinfu.
+
+**Possible bug for you, not fixed:** while writing these scripts, the subagent noticed what looks like a bug in the earlier dora measurement (`reports/dora-aite-20261125.js` line 90). It reads the opponent-danger values the wrong way, so they always come out as 0. If that's right, the dora "fold" arm chose discards by hand shape only, not safety, and the shelf #29 fold results (frame 310) may be off. It comes from reading the code only; nothing was run to confirm it, and I haven't changed that script.
