@@ -1,4 +1,8 @@
-刻: 2026-12-03 18:55:20
+刻: 2026-12-03 18:58:54
 件名: 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-Version 1564's full check is still running at 18:55: the main body check and the panel check are both still in progress, and the public site still serves 1563. I've set the wait again for about 19:30. The voices are still waiting on your answer to y1203-1849.
+The full check for version 1564 is still running. The panel check has passed, and the main body check isn't finished yet. The public site still serves 1563.
+
+The watcher kept waking me early because the wait was watching the wrong cloud run, one that had already finished. I've pointed it at the full check run itself, so it should wake me only when that run ends. When it does, I'll confirm the public site serves 1564.
+
+The voices are still waiting on your answer to y1203-1849.
