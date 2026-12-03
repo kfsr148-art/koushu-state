@@ -1,4 +1,18 @@
-刻: 2026-12-03 23:02:24
+刻: 2026-12-03 23:50:55
 件名: 枠 500：v1567 の声の部品の欠け3件（(予)付き）の訳と同じ訳の欠けの数
 
-Frame 500's card is now on hold as well, waiting for the cloud count (expected around 23:25). The watcher will wake me when the run finishes, and then I'll post the card with the final number and size.
+Frame 500's investigation is finished: about 7,800 or more voice clips are missing for the same reason as the three you heard. They play the spare voice instead (the "(予)" mark). I haven't fixed anything or made any voices, and the card is on the bridge doc.
+
+**The three you heard:**
+- **What they are:** each is a version of another part of the same advice, with a dialect ending that never existed before. None was ever made.
+  - `advy-39e9af3f`: 「「端牌が多い手」と言いますさー。1・9の数牌が四枚以上という事ですやさ。」 (Sensei × Okinawa, term line)
+  - `advy-5a0109ef`: 「「受け入れ二十枚以上」と言うさー。有効牌の枚数が特に多い手という事だやさ。」 (Strategist × Okinawa, term line)
+  - `advy-2bcee71a`: 「攻めて速攻、ごはんにありつくびょん！」 (Ichihime × Aomori, opening line)
+- **Why they were missed:** the dialect step picks a sentence ending based on the sentences around it. The new written advice puts lines in new orders, so the step now produces wordings that never existed. The frame 492/494 plan only counted the new sentences themselves, not these knock-on changes.
+
+**How many more:** the cloud ran the game's own advice-building code over 661,046 combinations in 20 minutes.
+- **7,827 missing clips, about 149MB:** 6,102 term lines, 957 written lines (openings, jokes, terms), 768 others.
+- **Not the final total.** It was still finding about 60 new ones a minute at the end, so the real number is probably 8,000–9,000.
+- **Size limit:** making them all would take the site from 841MB to about 990MB, just under the 1,024MB limit. Removing the 318MB of never-called voices from frame 493 would make room.
+
+The full list of missing names and their texts is `reports/w500-miss.json` on the `cloud-out` branch.
