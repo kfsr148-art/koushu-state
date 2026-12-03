@@ -1,12 +1,6 @@
-刻: 2026-12-03 19:18:51
+刻: 2026-12-03 19:22:41
 件名: 枠 491：枠の番号を算用数字で出す（パネル・digest・札・段の台帳）
 
-Frame 491 is done: the panel and the summary file Senko reads now show frame numbers as digits ("枠 477・481" instead of "枠 四百七十七・四百八十一").
+Nothing is left to start until you decide about the voices. The watcher flagged the final card step as untouched, but that card only makes sense after the voices are made, and step ④'s card has already gone out. So I've marked that step as waiting on your decision, like the voice step itself, and cleared the watcher's inbox item.
 
-- **From now on:** subjects, bridge cards, the step list and commit titles are written with digits. The current job's name already reads "枠 477・481・482・487：…", and I've saved this as a standing rule in my memory.
-- **Display:** the watcher and `digest-make.js` (the script that builds that summary) now convert any kanji frame numbers left in a subject to digits before showing them. I tested it on 477・481・482・487, 十二 → 12 and 二百一 → 201. I backed up the watcher first; its syntax check passed with 0 errors, and I restarted it at 19:17. At 19:17, both `state.json` and the summary file showed "枠 491：…".
-- **Not done: `CLAUDE.md`.** The frame asked for its rule to be changed too, but I don't edit `CLAUDE.md` without your own ヨシ. If you send one through Senko, I'll add the line "frame numbers in subjects, cards and records are written as digits".
-
-Frame 491's card is on the bridge doc. In it, the "~" characters at the start of the two file paths were read as strikethrough, so part of that line shows struck through. Rewriting a card needs your ヨシ, so I've left it.
-
-Still waiting on you: question y1203-1849 about the voices. As frame 490's card shows, everything fits under 1GB (about 775MB with all voices), so its premise was wrong.
+What I need is your answer to y1203-1849. It's still worded as a choice to avoid going over 1GB, but all voices fit at about 775MB (frame 490's card). Make all voices, the standard and all 8 dialects, or only the standard ones?
