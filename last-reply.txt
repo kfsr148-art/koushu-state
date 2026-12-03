@@ -1,6 +1,12 @@
-刻: 2026-12-03 19:22:41
-件名: 枠 491：枠の番号を算用数字で出す（パネル・digest・札・段の台帳）
+刻: 2026-12-03 19:27:08
+件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-Nothing is left to start until you decide about the voices. The watcher flagged the final card step as untouched, but that card only makes sense after the voices are made, and step ④'s card has already gone out. So I've marked that step as waiting on your decision, like the voice step itself, and cleared the watcher's inbox item.
+Frame 492 is received: make voices for every new advice line, in the standard text and all 8 dialects, in one cloud run. That's about 8,494 clips, taking the public site to about 775MB. Question y1203-1849 is withdrawn, since frame 492 replaces it.
 
-What I need is your answer to y1203-1849. It's still worded as a choice to avoid going over 1GB, but all voices fit at about 775MB (frame 490's card). Make all voices, the standard and all 8 dialects, or only the standard ones?
+A subagent is preparing the voice job before I start the cloud run. It edits files only; I'll check its work, commit, and start the run. Its job:
+- **Clip names:** match the existing naming scheme, so lines that already have a clip reuse it.
+- **Job input:** write the input list for the cloud voice job, covering only the lines that don't have a clip yet.
+- **Playback code:** add the code in `koushu-handan.html` that plays the new lines' voices. It stays switched off until the clips exist.
+- **Plan:** write down the exact counts, how many cloud runs it takes, and how long that should be.
+
+Once the clips are back, I'll switch the voices on and rebuild the voice list. The end conditions: under 1GB, every new line has a voice, and no missing-voice beeps.
