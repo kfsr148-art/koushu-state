@@ -1,8 +1,21 @@
-刻: 2026-12-03 17:07:57
-件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
+刻: 2026-12-03 17:17:29
+件名: 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-Frame 487 is no longer in the ledger as untouched. I added it to the current frame 477 job and marked its row as in progress in the cloud. Its work is already done:
-- The yakuhai and bad-starting-hand results are pulled in.
-- The shelf #25 measurement is running.
+I've fixed both stale displays from frame 488, on the reply panel and in the bridge digest (`senko/digest.md`), and checked them at 17:15. The shelf #25 cloud measurement was not interrupted.
 
-The shelf #25 cloud wait is registered and due around 17:34. When it ends, I'll save the table and start shelf #26.
+- **VAIO snapshot line:** the digest now builds it from the newest five-minute snapshot. It showed a write time of 17:14:58, under a minute old. Before, it read a file last written on 12-02 at 15:36.
+- **Subject and estimate:**
+  - **Answered question removed:** the subject no longer carries y1203-0350, which you answered this morning.
+  - **Cloud waits:** while a cloud wait is running, the digest shows that wait's title and ETA.
+  - **Panel:** I rewrote the work note and step list to the current task, so the panel no longer counts down from this morning's 240-minute estimate.
+  - **What each one showed at 17:15:**
+    - The digest's subject was the shelf #25 measurement, with an estimate of "cloud wait, ends 17:29".
+    - The panel's subject was frame 488, with a 15-minute estimate counted from 17:14. Neither showed "past the estimate".
+
+The fix is in `~/.claude/digest-make.js`, committed and pushed, with a backup copy. I didn't touch the watcher or wake-up scripts. The card is on the bridge doc.
+
+Two things to flag:
+- **Card command bug:** the card command marked every step of the frame 477 chain done. I put the unfinished steps back by hand.
+- **Old cards not yet archived:** the bridge doc's card list now holds more than five cards. I haven't yet moved the oldest ones to the finished-cards section.
+
+The shelf #25 measurement is due about 17:29, and the watcher will wake me when it finishes.
