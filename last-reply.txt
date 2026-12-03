@@ -1,25 +1,4 @@
-刻: 2026-12-03 17:59:40
+刻: 2026-12-03 18:08:28
 件名: 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-All measurements for shelves #35, #25 and #26 are in: the shelf #26 cloud run finished with no failures.
-
-**Shelf #26 (the remaining yakuman):** aiming for a yakuman wins it 2 to 14 points more often, but wins fewer hands overall. It never scores better than normal play; at best it's about even.
-
-| Yakuman | Result |
-|---|---|
-| All honors, all green | Normal play is better; aiming loses 1,100 to 6,300 points per hand |
-| Four winds, all terminals | With two triplets already, aiming scores about the same as normal play; with only pairs, play normally |
-| Nine gates | Taking any win in the one-suit hand is about even; waiting only for nine gates loses 8,300 to 10,400 points |
-| Choosing between thirteen orphans and honors | With 9 honor tiles, aiming for all honors or four winds is about even (+1,800, within the error margin); aiming for thirteen orphans loses |
-
-The table is saved as `reports/y1203-w483-yakuman.md`, committed and pushed, and the cloud wait is cleared.
-
-A subagent is now rewriting the six yakuman scenes to match: 756 lines across the standard text and the 8 dialects. After that I start step ④, putting all the shelf #43, #5, #35, #25 and #26 advice into `koushu-handan.html`.
-
-For step ④ I'm making the mechanical choices myself:
-- The new yakuhai scene replaces the old one.
-- Seat-wind yakuhai is left out, because it can't be detected.
-- The bad starting hand triggers at 5 or more isolated terminal or honor tiles, the threshold that was measured.
-- The existing yakuman, dora and concealed-kan lines stay.
-
-The one thing I'll ask you before building is the voices, because adding them would push the site past 1GB.
+The yakuman-text subagent sent an early "interim" note instead of its result, so it hasn't finished. I'll wait for its final report before checking and committing the 756 lines.
