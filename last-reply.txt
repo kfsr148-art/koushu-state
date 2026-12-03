@@ -1,8 +1,10 @@
-刻: 2026-12-03 14:56:32
+刻: 2026-12-03 15:16:55
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-Step ④ can't start yet. Frame 485 says the advice for shelves #43, #5, #35, #25 and #26 goes into `koushu-handan.html` in one go, and the #35, #25 and #26 text can only be written once their cloud measurements are back. So I've marked steps ④ and ⑤ as waiting on the cloud.
+The chanta measurement for shelf #35 (frame 481) is back, and the second of the five, iipeikou, is now running in the cloud.
 
-Where things stand:
-- **Shelf #35:** the chanta measurement is running, the first of five done one at a time, each about 20 minutes. I'll queue the next one each time the watcher wakes me.
-- **Shelves #25 and #26:** their scripts are committed. Their cloud runs start once the #35 runs are done.
+**Chanta:** aiming for chanta loses about 3,000 to 3,600 points per hand against normal play in all three starting setups, which is a clear margin. It does produce more chanta wins, but fewer wins and fewer points overall. That puts it in the "just play normally" category for the advice text. The table is saved as `reports/y1203-w481-chantai.md`, committed and pushed.
+
+The results took some finding: the cloud job doesn't write them to main. It puts them on a separate branch, `cloud-out`, so I'll fetch each result from there.
+
+Pinfu, yakuhai and the bad starting hand come next, one at a time, at about 20 minutes each. Shelves #25 and #26 follow those, then step ④, putting the advice into `koushu-handan.html`.
