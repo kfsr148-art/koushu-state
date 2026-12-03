@@ -1,9 +1,8 @@
-刻: 2026-12-03 09:57:18
+刻: 2026-12-03 10:04:53
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-Frame 481 (shelf #35, step ②) is underway. The dialect subagents for step ① are still running, and none of them has reported back yet.
+I re-ran the three cloud measurements for frame 481 (chanta, iipeikou, pinfu). The first attempt measured nothing because their runner scripts had never been committed, so the cloud had no scripts to run. I've committed and pushed them, and the push started the runs. They should take about 20 minutes, and a cloud wait is registered so the watcher will wake me when they finish.
 
-- **Cloud measurements:** the chanta, iipeikou and pinfu runs started on GitHub Actions. They take about 20 minutes each, and I've registered a cloud wait so the watcher wakes me when they finish.
-- **New scripts:** a separate subagent is writing the measurement scripts for the two remaining cases, one or two yakuhai pairs and a bad starting hand. It will try each with a tiny local run before I commit anything.
-
-When the results come back I'll turn each measurement into a table in `reports/`. In parallel, I'll check the dialect results for any line that came out identical across dialects.
+These are also still running, and none has reported back yet:
+- **Step ①:** the 8 dialect subagents.
+- **Frame 481:** the subagent writing the scripts for the other two cases (one or two yakuhai pairs, and a bad starting hand).
