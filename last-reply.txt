@@ -1,8 +1,8 @@
-刻: 2026-12-03 15:43:42
+刻: 2026-12-03 15:47:32
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-The iipeikou result for shelf #35 is in, and the third measurement, pinfu, is now running in the cloud.
+The inbox is empty, and the pinfu measurement still has about 17 minutes to run in the cloud.
 
-**Iipeikou:** aiming for iipeikou does worse than normal play in all four starting setups. The win rate drops by 9 to 17 points and the score by about 1,200 to 4,400 points per hand. Most of those gaps fall outside the error margin. It doesn't even win iipeikou more often. That makes it another "just play normally" case, like chanta, although this run was thinner, at about 177 hands per setup.
+I took a first look at how `koushu-handan.html` builds its advice now. It assembles each line from short pre-recorded pieces, each identified by a key. The new #43 text instead stores one whole line per scene, persona and variant, with placeholders for numbers. So step ④ is more than pasting text in: it changes how the advice is put together, and probably how voices are keyed. I'll design it from `reports/advice-kumitate.md` once all the measurements are back.
 
-The table is saved as `reports/y1203-w481-ipeko.md`, committed and pushed. After pinfu come yakuhai and the bad starting hand, at about 20 minutes each.
+When pinfu finishes, I'll save its table and start yakuhai, then the bad starting hand.
