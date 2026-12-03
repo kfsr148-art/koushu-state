@@ -1,9 +1,15 @@
-刻: 2026-12-03 10:09:40
+刻: 2026-12-03 10:10:24
 件名: 枠 四百七十七・四百八十一・四百八十二：四百七十七の続き（並べ替えた順・問い y1203-0350 の答え待ち）
 
-I've marked steps ① and ② as waiting on subagents and the cloud, because both are running and there's nothing for me to do on them until they report.
+The Osaka subagent for step ① has finished. Seven dialects are still running, and I'll check all eight together, including whether any line came out identical across dialects, once they're all back.
 
-- **Step ①:** the 8 dialect subagents are still rewriting their dialect's 672 advice lines.
-- **Step ②, frame 481:** five cloud measurements are running, in two batches. The first batch is chanta, iipeikou and pinfu. The second is yakuhai and the bad starting hand, which is also the first real run of their new scripts.
+**Osaka result:**
+- **Lines:** 660 of the 672 were rewritten, and none is identical to the standard text.
+- **Words:** all 112 Osaka words from frame 461 were used (the list had 112, not 100).
+- **Checks:** both filters are down to 1 hit each, and the subagent judged both hits to be over-detection.
 
-Step ③ (shelves #25 and #26) waits until step ②'s measurements are back, because the frame put it after 481. I'll continue when the subagents report or the watcher wakes me for the cloud results.
+**Calls the subagent made on its own** (word choices like these are yours to make, so I'll list them in the final card):
+- **Madame:** it rewrote all 96 of Madame's lines. The new standard text gives her French flavour words, but the Osaka Madame is defined as a takoyaki-shop owner. So it swapped in Osaka things (takoyaki, Tsutenkaku, the Tenjin festival) and the Osaka words. If French flavour was intended even in Osaka, only Madame needs redoing.
+- **Butler:** it replaced the butler's new Western items (gloves, cufflinks, dinner party) with things a Senba merchant's clerk would have.
+- **Unconfirmed forms:** some new verb endings and fitted forms have not been checked against real usage on the web. The report gives examples such as 美しゅうごわす and 頼んまっさ.
+- **Proverbs:** in 4 lines, a proverb or flavour phrase was changed to fit a word in. Attack/defend, tiles and turn numbers did not move.
