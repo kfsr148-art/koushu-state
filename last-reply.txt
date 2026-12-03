@@ -1,8 +1,11 @@
-刻: 2026-12-03 19:48:14
+刻: 2026-12-03 19:50:12
 件名: 枠 492：書き文の声を標準＋八方言の全部（8,494本）で雲で一度だけ作る
 
-The watcher was still counting frame 492 as untouched, so I've updated two records to show it's running in the cloud:
-- The voice step in the step list is now marked as a cloud wait.
-- Frame 492's ledger row now says "started (cloud)". It had said "started (subagent preparing the voices)", which the watcher didn't accept.
+Frame 493 is received, and a subagent is now doing the count. It works out how many published voice clips `koushu-handan.html` never calls, split into standard and dialect, with clip counts and MB. Many of those should be voices for advice lines that have since been rewritten. It will set these side by side:
+- the public site's size now
+- its size after frame 492's voices are added
+- its size if the uncalled clips were removed
 
-The first voice run is going. When the watcher wakes me after it finishes, I'll count the missing clips and start the next run.
+That last figure is only a calculation: frame 493 says delete nothing, and you decide that after seeing the numbers. If the count is too heavy for this machine, it will be written as a cloud job and run there.
+
+Frame 492's voice run is still going in the cloud, and frame 493's count runs alongside it.
