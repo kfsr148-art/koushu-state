@@ -1,8 +1,45 @@
-刻: 2026-12-03 18:58:54
+刻: 2026-12-03 19:13:51
 件名: 枠 四百七十七・四百八十一・四百八十二・四百八十七：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
 
-The full check for version 1564 is still running. The panel check has passed, and the main body check isn't finished yet. The public site still serves 1563.
+Version 1564 is live: it passed all the cloud checks and the public site serves 1564. The figures you asked for in frame 490 are on the bridge doc. My earlier 1GB warning was wrong: making every voice keeps the site at about 775MB, well under 1GB.
 
-The watcher kept waking me early because the wait was watching the wrong cloud run, one that had already finished. I've pointed it at the full check run itself, so it should wake me only when that run ends. When it does, I'll confirm the public site serves 1564.
+**1. Voices online now (public site, recorded 19:03):**
 
-The voices are still waiting on your answer to y1203-1849.
+| | Clips | Size | Average per clip |
+|---|---|---|---|
+| Dialect voices | 28,418 | 504MB | 18.2KB |
+| Standard (persona) voices | 1,367 | 22.2MB | 16.6KB |
+
+**2. New voices that would be made:** same format as now (m4a, 24kHz, mono, 48kbps).
+- **How I counted:** I split the new written lines wherever a variable slot (like the tile name) appears, then counted the pieces. The size per clip comes from a measured rate of 0.559KB per character, taken from 4,060 existing dialect clips.
+
+| | Clips | Characters | Size |
+|---|---|---|---|
+| Standard | 938 | 33,237 | about 18MB (about 20KB per clip) |
+| 8 dialects | 7,556 | 277,350 | about 151MB |
+| Total | 8,494 | 310,587 | about 170MB |
+
+So the public site would be about 623MB with standard voices only, or about 775MB with everything.
+
+**Why the earlier figures were wrong:** the "standard only about 870MB, everything about 1,050MB" figures came from a guess of 28.5KB per clip for the existing voices, which put them at about 850MB. They really total 526MB. The clip count was also an old estimate (7,014; it's 8,494 now). So question y1203-1849, which assumed the site would go over 1GB, is based on a mistake.
+
+**3. The 605MB public site, largest first:**
+
+| Part | Files | Size |
+|---|---|---|
+| Dialect voices | 28,418 | 504MB |
+| Other files | 865 | 65.9MB |
+| Standard (persona) voices | 1,367 | 22.2MB |
+| The game and panel pages | 2 | 12.6MB |
+
+Within "other files" (counted on this machine, so slightly different from the server's figure):
+- images (png): 28.5MB
+- old wav voices: 11.0MB
+- old m4a voices: 10.4MB
+- txt files: 5.7MB
+- the `voice-plan/` folder: 4.8MB
+- json: 3.7MB
+- js: 1.7MB
+- the `voice-old-1124/` folder: 1.2MB
+
+As frame 490 asked, I made no voices, deleted nothing and left `koushu-handan.html` unchanged. Voice-making waits for your new decision. Since everything fits, making all voices is now possible.
