@@ -1,14 +1,4 @@
-刻: 2026-12-03 22:37:11
+刻: 2026-12-03 22:37:20
 件名: 枠 500：v1567 の声の部品の欠け3件（(予)付き）の訳と同じ訳の欠けの数
 
-Frames 499 and 500 are both in hand: 499 is finished, and 500 is being investigated.
-
-**Frame 499** (copy, without changing anything, the code that builds the mahjong-term line after the advice) is done. The copy is in `senko/w499-words.md` (koushu-state, commit `9302a806c`), and its card is on the bridge doc.
-- **Verbatim check:** I compared the copied entry function with the game's lines 4443–4473, and it matched exactly.
-- **The answer:** the term line is added after the new written advice too, under two conditions. A term must be left over after removing terms the sentence already uses. And the line must still fit when the advice is trimmed to 30 seconds.
-
-**Frame 500:** on a phone, version 1567 reported 3 missing voice parts, `advy-39e9af3f`, `advy-5a0109ef` and `advy-2bcee71a`. "(予)" means the game couldn't load that clip and played the spare voice instead.
-- **Finding so far:** none of the three is in any voice list or plan, and no clip file exists. They were never made, which points to the game requesting text the voice plan didn't cover.
-- **Next:** a subagent is working out which text each name comes from, why the plan missed it, and how many other clips are missing for the same reason. If the full count is too heavy to run on this machine, it will write a script for the cloud instead.
-
-I'm not fixing or making any voices in this frame.
+Frame 500's first step, finding why the three voice clips are missing, is with the subagent and still running. Its result also covers the next step, counting every other clip missing for the same reason. When it reports back I'll mark both steps done and post the card.
