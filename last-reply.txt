@@ -1,6 +1,4 @@
-刻: 2026-12-03 22:30:55
-件名: 枠 477・481・482・487：棚35 の測り済み→棚25・棚26 の雲の測り→本体へ→声
+刻: 2026-12-03 22:31:28
+件名: 枠 499：助言の後ろの麻雀の言葉の行の組み方を senko/ へ写す（読むだけ）
 
-A new frame came in, 499: copy, without changing anything, the code that builds the mahjong-term line appended after the advice. It also asks for the per-persona and per-dialect phrasings and the code that decides whether the line follows the new written advice.
-
-I've logged receiving it on the bridge doc. A subagent is copying the code word for word into `senko/w499-words.md` (koushu-state) and editing nothing else. When it finishes, I'll check the file for anything that shouldn't be public, push it through the locked pusher and post the card.
+I've logged frame 499 as started (about 20 minutes, three steps: copy, check and push, post the card). The subagent copying the code into `senko/w499-words.md` is still running. When it finishes I'll check the file, push it and post the card.
