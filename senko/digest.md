@@ -7,7 +7,15 @@ VAIOの写し：書いた刻 2026-12-04 15:32:05／番地 senko/snap-ring/202612
 雲の落ちた走り：koushu-handan『自動検査と配信』（自動検査と配信・12-03 20:15）／koushu-state『state.json：いまの様子を更新』（配信・12-04 14:56）
 一番古い待ち：無し
 
-書いた刻：2026-12-04 15:34:06／読み印：2026-12-04 12:23:34／札 2件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-04 15:34:19／読み印：2026-12-04 12:23:34／札 3件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## 👀 見てください（返事不要）｜12-04 15:34
+
+枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
+枠 507：本体が一度も呼ばない方言の声 23811本（421.7MB）を枝 voice-archive に残して公開から外し（公開 928→506MB）、総なめで見つかった前から声の無い33本を作った。台帳の欠け 0・外した声と呼ぶ声の重なり 0。
+ファイル: voice-archived.txt voice-used.txt voice-advice-dial.json voice-advice-dial.txt voice-plan/dial.txt voice-plan/w507-add.json pack-site.js tools/voice-m4a.js tools/w507-reach.js tools/w507-enum.js tools/w507-enumh.js tools/w507-plan.js reports/w507-voice-archive.md
+実測: w507-reach 2本・w507-enum 2本・voice-m4a 47275640668・check.yml 47280863634 success／site 506MB／33本 公開 200
+実機: 青森か沖縄でデレかツンにして助言を何度か出し、ピッが鳴らない
 
 ## ✅ 終わりました（返事不要）｜12-04 14:40
 
