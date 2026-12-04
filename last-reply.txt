@@ -1,4 +1,14 @@
-刻: 2026-12-04 09:56:55
-件名: 枠 504：助言の書いた文の三つの傷（重なり・語尾の二重・喩え）を直す
+刻: 2026-12-04 10:08:30
+件名: 枠 505：504 の続き（声の走りをその場で待って 504 を仕上げる）
 
-I marked the voice step as waiting on the cloud in the step list. Two cloud runs are making the 1,442 voice clips for frame 504, and that will probably take about 30 minutes. When they finish I'll add the voices to the voice list and push version 1569 of the game file. Then I'll check the public site and post the card on the bridge doc.
+I couldn't do frame 505's first item. A local hook (`block-wait.js`) blocks `gh run watch`, because CLAUDE.md rule 38 says the window must not sit and wait. I won't get around a hook. Two cloud runs are making frame 504's voice clips. The cloud wait was registered at the start of the first run, so the watcher will wake this window when they finish.
+
+When they finish I'll go straight to 504's last step:
+- add the 1,442 clips to the voice list, rebuild the used-voice list and run its check;
+- push version 1569 of the game file;
+- confirm the public site serves 1569, with 0 missing clips and 0 beeps;
+- post the 504/505 card.
+
+If a run fails, I'll rerun only what failed. The first run had been going about 14 minutes at 10:07, against roughly 34 minutes last time. The frame 505 receipt is on the bridge doc.
+
+To let me wait inside the turn, rule 38 and that hook would need to change, and that's your call.
