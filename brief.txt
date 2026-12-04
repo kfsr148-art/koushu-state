@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: y1204-1215：枠より前から声の無い部品 847本を作る
-sNow: 台本に足して雲で作る (0/2)
-mikomi: 50分 開始 12:30 書いた 12:31 終わり 13:21
-omoteEnd: 13:21 (今の仕事 残り2段（始まり 12:30・見込み 50分（12:31 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 14.3分＝直近24時間の3枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24…)
+subj: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
+sNow: 847本の済みを待つ (0/4)
+mikomi: 120分 開始 12:35 書いた 12:40 終わり 14:40
+omoteEnd: 14:40 (今の仕事 残り4段（始まり 12:35・見込み 120分（12:40 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 14.3分＝直近24時間の3枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近2…)
 uraEnd: 13:06 (下請け 0本（1本 15分＝直近24時間 71本の中央値）・雲 2本（流れごと：声をm4aで作る 28.2分＝直近24時間 5本の中央値、自動検査と配信 4.4分＝直近7日 5本の中央値）)
 rl: s 8% sr 16:00 w 62%
-fable: 31% リセット 12/7 20:00（API 12:30）
+fable: 31% リセット 12/7 19:59（API 12:40）
 card: 12/04 12:19:38 ✅ 終わりました（返事不要） / 枠 506：504 の続き（声の三本目の止まりの確かめ）
 ura: 下請け動作0／直近 00:21 Unify koushu… 終、12/3 22:58 Find why 3 v… 終、12/3 22:34 Copy term-li… 終／雲 声をm4aで作る 走行中（12:38〜）・自動検査と配信 走行中（12:38〜）・直近 12:12 公開の後の試し 成功、12:06 札と状態の…
-reply: 2026-12-04 12:38:29 y1204-1215：枠より前から声の無い部品 847本を作る
-replyBody: A cloud run is now making the 847 voice clips you okayed (y1204-1215), about 14MB. The after-deploy test for 1569 also came back fine. - **When it finishes** (the watcher will wake me):   - add the cl
+reply: 2026-12-04 12:41:12 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archiv…
+replyBody: Two things are queued: - **y1204-1215:** the 847 voice clips are being made in the cloud. When they land I'll add them to the voice list, push, and check the public site. - **Frame 5
 wait: 1
