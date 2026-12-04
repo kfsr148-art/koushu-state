@@ -1,11 +1,10 @@
-刻: 2026-12-04 12:38:29
-件名: y1204-1215：枠より前から声の無い部品 847本を作る
+刻: 2026-12-04 12:41:12
+件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-A cloud run is now making the 847 voice clips you okayed (y1204-1215), about 14MB. The after-deploy test for 1569 also came back fine.
+Two things are queued:
 
-- **When it finishes** (the watcher will wake me):
-  - add the clips to the voice list and rebuild the used-voice list;
-  - push;
-  - confirm the public site's size stays under 950MB (expected about 927MB);
-  - post the card.
-- **One caveat on the 847:** they come from a full pass over every head line, but with 12 sample scene types following it rather than all of them. A rarely seen line could still be missing a clip after this. A pass over every scene type takes longer than the 3-minute limit for local commands, so it would have to run in the cloud. I'll say in the card that it hasn't been run.
+- **y1204-1215:** the 847 voice clips are being made in the cloud. When they land I'll add them to the voice list, push, and check the public site.
+- **Frame 507** (shelf 38, shrinking the public site): received and registered. It starts after the 847 finish, as the frame asks:
+  1. Count again in the cloud, running every hand, scene, character, dialect and mode, デレ/ツン included, through the game's own composer. I'll build on frame 493's counting job.
+  2. Only voices that never come up in any of those runs get taken off the public site. They move to a `voice-archive` branch so they can be brought back, not deleted.
+  3. Then check that 0 clips are missing and nothing beeps, and post the before/after counts and size on the card.
