@@ -1,6 +1,10 @@
-刻: 2026-12-04 16:31:31
+刻: 2026-12-05 03:48:03
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-The inbox has no unprocessed items, so there was nothing to start. The last open entries in the order ledger are closed bridge-signal rows (no new frame was found), not work.
+I checked the inbox again. There are no unprocessed `[ ]` items, so there is nothing to start.
 
-Frame 507 is already finished: the public site is 506MB, 0 voice clips are missing from the list, and both cards are on the bridge doc. The doubled endings in head lines the game builds as it plays, like 「なさいだべ」, are still waiting on your call. Fixing them means changing the game's ending logic (`advTalk`).
+The last open rows in the order ledger are frames 505, 506 and 507, and all three are marked done (507's closing card went out at 14:14 yesterday). I'm waiting for the next frame.
+
+Two items from frame 507 are still waiting on you:
+- **Doubled dialect endings:** voice lines the game builds as it plays can end up with two endings stacked, like 「なさいだべ」 or 「存じませんだべ」. Fixing this means changing the game's ending logic (`advTalk`).
+- **Shelf issue #38:** I left it open because its title talks about watching the public-size limit, which doesn't match frame 507's goal of making the site smaller. Closing it is your call.
