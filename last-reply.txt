@@ -1,9 +1,16 @@
-刻: 2026-12-04 11:51:13
-件名: 枠 505：504 の続き（声の走りをその場で待って 504 を仕上げる）
+刻: 2026-12-04 12:17:48
+件名: 枠 506：504 の続き（声の三本目の止まりの確かめ）
 
-Version 1569 is pushed, but the public site doesn't have it yet. The cloud check that gates every deploy started 16 seconds ago, and only if it passes does 1569 go live.
+Frames 504, 505 and 506 are done, and the public site now serves version 1569. The deploy check passed and the site is 913MB, under the 950MB line.
 
-- **What's in the push:** 1,432 stacked endings fixed, 49 repeated verdicts collapsed and 37 action metaphors removed. The commit also adds 1,794 new voice clips to the voice list, so the voice list and game text go live together.
-- **Voice coverage of the changed lines:** I re-ran every head line through the game's own composer for all nine dialects, and 0 clips are missing for the lines I changed. The voice list check also reports 0 files missing on disk.
-- **Older gap, not touched:** 847 clips were already missing before this frame, mostly in the デレ and ツン modes, so those lines can still beep. That's outside this frame; should I make them (about 14MB)? I recommend yes.
-- **Next:** the watcher will wake me when the check finishes. I'll then confirm the public site returns 1569, check the site size against the 950MB line, and post the card for 504 and 505.
+- **Frame 504:**
+  - **Doubled endings:** fixed in 1,432 opening lines; the dialect ending wins, as in your model (攻めるのだばい → 攻めるばい).
+  - **Repeated verdict:** 49 lines said 攻める or 引く twice and now say it once.
+  - **Metaphors for the move itself:** 37 sentences had one (薄皮むき and others) and they are gone. ずんだ×博多's チャンタ sentence is your model word for word.
+  - **No two dialects share identical text.** I made 1,794 new voice clips, and no changed line is missing its clip. No old voices were deleted and the advice content is unchanged.
+  - **Lines I left alone:** polite forms like ですばい follow the game's own dialect rules, and forms like のでござる are plain dialect, so I didn't count either as doubled. I also kept 827 written sentences that repeat a mahjong term such as 対子, because the repeat makes them clearer.
+- **Frame 505:** you asked me to wait on the voice runs inside the turn. The local hook (`block-wait.js`) refuses `gh run watch`, so I registered a cloud wait and the watcher woke me when each run finished.
+- **Frame 506:** the third voice run you thought had stalled finished on its own at 11:41 with all 352 clips, so nothing needed rerunning.
+- **Still to check on a phone:** pick ずんだ×博多 and get attacking advice. The opening should end with one ending (攻めるばい), the チャンタ sentence should have no 薄皮むき, and there should be no beep.
+
+**Decision for you (印 y1204-1215):** 847 clips were already missing before this frame, mostly in the デレ/ツン modes, so those lines beep. Making them is outside the frame. Should I make them? I recommend yes; it's about 14MB and would take the site to about 927MB.
