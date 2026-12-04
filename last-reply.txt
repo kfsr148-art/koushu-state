@@ -1,11 +1,19 @@
-刻: 2026-12-04 05:14:12
-件名: 枠 502：501 に足す（方言ごとに数え、そのまま欠けた声を作る）
+刻: 2026-12-04 09:56:26
+件名: 枠 504：助言の書いた文の三つの傷（重なり・語尾の二重・喩え）を直す
 
-Frames 501 and 502 are done and live: no voice clips are missing now, and the published site is 872MB. That's under the 950MB line and the 1,024MB limit.
+Frame 504 is part done: the fixes are written, and two cloud runs are now making 1,442 voice clips. The 1,591 clips last time took about 34 minutes.
 
-- **Frame 501:** version 1568 no longer adds the mahjong term line after the new written advice. The public site serves 1568.
-- **Recount:** 9 parallel cloud jobs, one per dialect, ran until the counts stopped rising. That found 1,591 missing clips (about 29MB) and no term lines among them, down from 6,102.
-- **Frame 502:** all 1,591 clips were made in one cloud run in the usual format and added to the voice list, which now has 43,003 clips. The cloud check, the deploy and the after-deploy test all passed. I deleted no old voices and changed no text.
-- **Not heard on a phone yet:** to check, pick a dialect, get written advice, and see that no "(予)" missing-part warning appears.
+- **What changed** (in my local copy of the game file, now version 1569, not pushed yet):
+  - **Stacked endings:** 1,432 opening judgment lines had a character ending plus a dialect ending. The dialect ending now wins, as in your model: 「攻めるのだばい」→「攻めるばい」, and the same for ですわばい, のだえ, のださー and similar.
+  - **Repeated verdict:** 49 opening lines said 攻める or 引く twice; each now says it once.
+  - **Unclear metaphors:** 37 written sentences described the move itself with a metaphor. 薄皮むき became 「真ん中を外してまでチャンタに寄せると」; the 花鋏, 牛タン, はわく and おきがえ comparisons were removed.
+  - ずんだ×博多's チャンタ sentence is now your model word for word.
+- **Same text across dialects:** 0. Removing はわく made one 執事×博多 sentence identical to standard, so I ended it with 「参りましょうばい」. That needed one extra voice clip, which is the second run.
+- **Order:** I'm holding the game file back so the live site never shows text without its voice. When the voices land I'll add them to the voice list, update the version, push, and check the public site.
+- **Checks so far:** the syntax check passed and the dialogue file was re-extracted with 0 mixed speaking styles.
+- **What I left alone:**
+  - About 650 head lines with forms like のでござる, のじゃ, 始まらねびょん, ますのえ. I read these as ordinary dialect, not double endings.
+  - 827 written sentences that repeat a mahjong term such as 対子, which keeps them clear.
+  - Polite forms like ですばい, which the game's own dialect rules produce.
 
-The cards for 501 and 502 are on the bridge doc, the to-do list is empty and the inbox has nothing new. Frame 503's overnight check (zero push failures into koushu-state) is the one thing left. I'll count tonight's logs this morning.
+**Decision for you:** the デレ and ツン modes were already missing about 900 voice clips before this frame, so those lines beep. The frame 502 count only checked normal mode. Making them is outside this frame. Should I make them? I recommend yes; it's about 20MB.
