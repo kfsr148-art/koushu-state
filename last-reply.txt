@@ -1,4 +1,13 @@
-刻: 2026-12-04 10:13:51
+刻: 2026-12-04 11:06:17
 件名: 枠 505：504 の続き（声の走りをその場で待って 504 を仕上げる）
 
-Frame 504 is waiting on the cloud. The first voice run has made all its clips with no failures and is now pushing them to the repo. The second run, for the one extra clip, starts after that. I've marked the last step, adding the clips to the voice list, publishing and the card, as waiting on the cloud too. The watcher will wake me when both runs finish, and I'll do that step then.
+Frame 504 isn't finished. A third voice run is making 352 more clips; your new text is still not on the public site.
+
+- **First two runs:** all 1,442 clips came back with no failures and are now on disk and in the voice list.
+- **Why 352 more:** I ran every opening line through the game's own composer for each dialect. The voices the game needs are named from the text as finally spoken, after the dialect layer adjusts the ending. So I had planned only part of them, and 352 changed lines would still have beeped. Those are what this run is making (about 8.2MB).
+- **Already missing before this frame:** 850 clips (about 14.2MB) had no voice before I touched anything, mostly in the デレ and ツン modes. I left them out, since that's outside this frame. Should I make them? I recommend yes.
+- **When the run finishes** (the watcher will wake me):
+  - add the 352 clips to the voice list;
+  - push version 1569 of the game file together with the updated voice lists, all in one push;
+  - confirm the public site serves 1569 with 0 clips missing for the changed lines;
+  - post the card.
