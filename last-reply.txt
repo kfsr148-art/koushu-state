@@ -1,19 +1,4 @@
-刻: 2026-12-04 14:02:08
+刻: 2026-12-04 14:19:51
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-The systematic pass is still running. 8 of 9 dialects are done and one is still going. The wait is registered, so I'll pick up from there.
-
-**Counts so far:**
-- **Random hands:** both batches combined dealt 390,159 hands and called the advice 24.6 million times.
-  - 23,829 clips (422MB, all dialect) are never called and their words no longer appear in the game file. The second batch only cut the count by 38, so it has settled.
-- **Systematic pass:** a test on Okinawan found 6 clips the random count missed, all reworded head lines or dere-mode sentences. Those would have caused voice-miss beeps if removed, so a clip only comes off if both counts miss it.
-
-**Prepared, not yet committed:**
-- `pack-site.js`: rebuilding the used-voice list skips names in `voice-archived.txt`.
-- `tools/voice-m4a.js` and `voice-m4a.yml`: the voice-making run skips them too, so they aren't recreated.
-
-**After the systematic pass finishes:**
-1. Make the final list.
-2. Push those clips to a `voice-archive` branch and remove them from main.
-3. Rebuild and verify the used-voice list, deploy, and check the public size (now 928MB, about 520MB expected).
-4. Post the card.
+The commit command is still running in the background; the slow part is the size summary over 23,811 deletions. I'll wait for it to finish rather than start another git command on the same index.
