@@ -1,27 +1,19 @@
-刻: 2026-12-04 13:29:40
+刻: 2026-12-04 14:02:08
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-The second batch of 32 counting jobs (`w507-reach`, with different random seeds) is running in the cloud, and the wait is registered, so I'll resume when it finishes.
+The systematic pass is still running. 8 of 9 dialects are done and one is still going. The wait is registered, so I'll pick up from there.
 
-**First batch:** 183,087 dealt hands across every character × dialect × mode. Of the 46,195 published clips:
+**Counts so far:**
+- **Random hands:** both batches combined dealt 390,159 hands and called the advice 24.6 million times.
+  - 23,829 clips (422MB, all dialect) are never called and their words no longer appear in the game file. The second batch only cut the count by 38, so it has settled.
+- **Systematic pass:** a test on Okinawan found 6 clips the random count missed, all reworded head lines or dere-mode sentences. Those would have caused voice-miss beeps if removed, so a clip only comes off if both counts miss it.
 
-| | Clips | MB |
-|---|---|---|
-| Never called | 25,738 | 448 |
-| …and whose words no longer appear anywhere in the game file | 23,865 (all dialect) | 423 |
+**Prepared, not yet committed:**
+- `pack-site.js`: rebuilding the used-voice list skips names in `voice-archived.txt`.
+- `tools/voice-m4a.js` and `voice-m4a.yml`: the voice-making run skips them too, so they aren't recreated.
 
-- **Why a second batch:** 75 clips turned up for the first time only near the end of the run, so the count hadn't fully settled. Once both batches are merged, the final list is whatever neither batch ever called.
-- **What will come off the site:**
-  - I'll start with clips that are never called and whose words no longer appear in the game file.
-  - The 1,021 standard clips are never called either, but their names still appear in the game file, so they stay.
-- **How they come off:**
-  - Push them to a new `voice-archive` branch, then remove them from main.
-  - Add an exclusion list so rebuilding the used-voice list (`pack-site.js --make-manifest`) doesn't pull them back.
-  - Make the voice-making script skip them so a later voice run doesn't recreate them.
-- **Checks before the card:** 0 missing and 0 beeps across all combinations, with counts, MB, and public size before and after (928MB now).
-
-**847 missing clips (y1204-1215):** done. All 847 are live, 0 are missing from the used-voice list, the deploy check passed, and the public site is 928MB. The card is on the bridge doc.
-
-A command was refused by a safety check because it included `rm -f *` in a scratch folder; I downloaded into a new folder instead, so nothing needs deleting.
-
-Resuming the parked y1204 job brought back the wrong jobs (frame 477, then 343). I backed up `~/.claude/job-stack.json` to `job-stack.json.bak-w507`, moved frame 507 to the end of the list so `resume` picks it, and resumed it. All 11 parked jobs are still there.
+**After the systematic pass finishes:**
+1. Make the final list.
+2. Push those clips to a `voice-archive` branch and remove them from main.
+3. Rebuild and verify the used-voice list, deploy, and check the public size (now 928MB, about 520MB expected).
+4. Post the card.
