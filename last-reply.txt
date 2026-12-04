@@ -1,10 +1,14 @@
-刻: 2026-12-04 12:41:12
+刻: 2026-12-04 12:58:12
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-Two things are queued:
+Two runs are going in the cloud now:
 
-- **y1204-1215:** the 847 voice clips are being made in the cloud. When they land I'll add them to the voice list, push, and check the public site.
-- **Frame 507** (shelf 38, shrinking the public site): received and registered. It starts after the 847 finish, as the frame asks:
-  1. Count again in the cloud, running every hand, scene, character, dialect and mode, デレ/ツン included, through the game's own composer. I'll build on frame 493's counting job.
-  2. Only voices that never come up in any of those runs get taken off the public site. They move to a `voice-archive` branch so they can be brought back, not deleted.
-  3. Then check that 0 clips are missing and nothing beeps, and post the before/after counts and size on the card.
+- **y1204-1215 (the 847 clips):**
+  - All 847 are on disk and in the voice list. 842 came from the new run.
+  - The other 5 had been made earlier but were sitting in `reports/voice-m4a-out/`, so I moved them to the repo root.
+  - The used-voice list check shows 0 files missing.
+  - The deploy check is running now, and I'll confirm the public size when it finishes.
+- **Frame 507:**
+  - The count of voices the game never calls is running as 8 parallel cloud jobs, each about 19 minutes. It deals real hands through the game's own analysis and covers every character, dialect and mode (デレ/ツン included).
+  - A short local test with 36 hands already put about 27,600 published clips in the "never called" group. That number will shrink as the full run covers more hands.
+  - When it finishes I'll check that the count has stopped rising before choosing what to take off the public site. Anything that can't be confirmed as unused stays.
