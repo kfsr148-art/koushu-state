@@ -1,19 +1,4 @@
-刻: 2026-12-04 09:56:26
+刻: 2026-12-04 09:56:55
 件名: 枠 504：助言の書いた文の三つの傷（重なり・語尾の二重・喩え）を直す
 
-Frame 504 is part done: the fixes are written, and two cloud runs are now making 1,442 voice clips. The 1,591 clips last time took about 34 minutes.
-
-- **What changed** (in my local copy of the game file, now version 1569, not pushed yet):
-  - **Stacked endings:** 1,432 opening judgment lines had a character ending plus a dialect ending. The dialect ending now wins, as in your model: 「攻めるのだばい」→「攻めるばい」, and the same for ですわばい, のだえ, のださー and similar.
-  - **Repeated verdict:** 49 opening lines said 攻める or 引く twice; each now says it once.
-  - **Unclear metaphors:** 37 written sentences described the move itself with a metaphor. 薄皮むき became 「真ん中を外してまでチャンタに寄せると」; the 花鋏, 牛タン, はわく and おきがえ comparisons were removed.
-  - ずんだ×博多's チャンタ sentence is now your model word for word.
-- **Same text across dialects:** 0. Removing はわく made one 執事×博多 sentence identical to standard, so I ended it with 「参りましょうばい」. That needed one extra voice clip, which is the second run.
-- **Order:** I'm holding the game file back so the live site never shows text without its voice. When the voices land I'll add them to the voice list, update the version, push, and check the public site.
-- **Checks so far:** the syntax check passed and the dialogue file was re-extracted with 0 mixed speaking styles.
-- **What I left alone:**
-  - About 650 head lines with forms like のでござる, のじゃ, 始まらねびょん, ますのえ. I read these as ordinary dialect, not double endings.
-  - 827 written sentences that repeat a mahjong term such as 対子, which keeps them clear.
-  - Polite forms like ですばい, which the game's own dialect rules produce.
-
-**Decision for you:** the デレ and ツン modes were already missing about 900 voice clips before this frame, so those lines beep. The frame 502 count only checked normal mode. Making them is outside this frame. Should I make them? I recommend yes; it's about 20MB.
+I marked the voice step as waiting on the cloud in the step list. Two cloud runs are making the 1,442 voice clips for frame 504, and that will probably take about 30 minutes. When they finish I'll add the voices to the voice list and push version 1569 of the game file. Then I'll check the public site and post the card on the bridge doc.
