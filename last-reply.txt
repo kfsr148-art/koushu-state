@@ -1,14 +1,4 @@
-刻: 2026-12-04 10:08:30
+刻: 2026-12-04 10:13:23
 件名: 枠 505：504 の続き（声の走りをその場で待って 504 を仕上げる）
 
-I couldn't do frame 505's first item. A local hook (`block-wait.js`) blocks `gh run watch`, because CLAUDE.md rule 38 says the window must not sit and wait. I won't get around a hook. Two cloud runs are making frame 504's voice clips. The cloud wait was registered at the start of the first run, so the watcher will wake this window when they finish.
-
-When they finish I'll go straight to 504's last step:
-- add the 1,442 clips to the voice list, rebuild the used-voice list and run its check;
-- push version 1569 of the game file;
-- confirm the public site serves 1569, with 0 missing clips and 0 beeps;
-- post the 504/505 card.
-
-If a run fails, I'll rerun only what failed. The first run had been going about 14 minutes at 10:07, against roughly 34 minutes last time. The frame 505 receipt is on the bridge doc.
-
-To let me wait inside the turn, rule 38 and that hook would need to change, and that's your call.
+The first voice run has made all its clips with no failures; every shard I checked reported done after about 8.5 minutes. It's now in the step that pushes the clips back to the repo. The second run, the one extra clip, starts after it. The cloud wait for both is still registered, so the watcher will wake me when they finish. Then I'll add the clips to the voice list, push version 1569 and check the public site.
