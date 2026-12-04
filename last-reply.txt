@@ -1,21 +1,10 @@
-刻: 2026-12-04 14:36:32
+刻: 2026-12-04 14:41:07
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-The voice clean-up for frame 507 is live: the public site is down from 928MB to 506MB. I'm still filling about 37 clips the game can call but never had. That pass (recording each missing clip's text across all dialects) is running in the cloud, and the wait is registered.
+The voice run for the last gap in frame 507 is going: 33 old missing clips, about 0.3MB. The wait is registered.
 
-**What came off the site:**
-- 23,811 dialect clips (421.7MB). Neither the random count (390,159 hands) nor the systematic pass over every combination ever called them.
-- They are kept on the `voice-archive` branch, and their names are listed in `voice-archived.txt`.
-- Neither the used-voice list rebuild nor a future voice run will put them back.
-- Standard and character voices were left alone.
+- **How many:** the cloud pass recorded text for every clip in all 8 regional dialects. It found 33 missing clips, not the 37 from the first pass. Each pass found slightly different counts, and these 33 are the full current list.
+- **Removed list:** none of the 33 is on the removed list, so the clean-up didn't remove anything the game calls.
+- **Next:** when the voices finish, I'll merge them, rebuild and check the used-voice list, then push. After the deploy check I'll confirm the public size (about 506MB), close the step, and post the last card.
 
-**Checks:**
-- 0 removed clips are called by either count.
-- The used-voice list has 21,833 entries, 0 missing on disk.
-- On the live site, 120 random used clips all load, and 5 sampled removed clips all return 404.
-- The usual post-deploy checks skipped this push because only voice files changed, so these checks are mine.
-- The bridge card is posted.
-
-**About 37 old gaps:** the systematic pass also found clips that were missing before this frame (none were removed by it). They come from rare reworded head lines and dere/tsun sentences, and can make the voice-miss beep. When the cloud pass returns their text, I'll make them with the usual voice run and then close frame 507.
-
-**Something for you:** several of those runtime-built lines double up persona and dialect endings, e.g. 「わたくしの言う通りになさいだべ」 and 「負けても存じませんだべ」. Frame 504 fixed this in the stored sentences. These come from the step that adds dialect endings to head lines while the game runs, so the stored-text fix doesn't reach them. Fixing it means changing the game file, which is beyond this frame. I'll make the voices exactly as the game says them now and note it on the card; say if you want it fixed.
+The double endings in the runtime-built head lines (e.g. 「なさいだべ」) are still unchanged in the game; I'll note them on that card.
