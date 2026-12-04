@@ -1,5 +1,5 @@
 {
- "at": 1796371212,
+ "at": 1796417841,
  "third": [
   {
    "key": "advice-tone-core.js｜const lastKey｜1796290842",
@@ -54,46 +54,6 @@
    "changed": "voice-used.txt",
    "missing": "voice-advice-dial.json",
    "conf": 83
-  },
-  {
-   "key": "c6fa40128｜panel-check.js",
-   "sha": "c6fa40128",
-   "s": "panel v293：直しの輪の一行を見出しから外し、くわしくの中に「助言の文で、まだ直っていない所」の件数・型ごとの内訳（分かる言葉）・見本を出す（元は雲の見本の篩）（枠 四百五",
-   "changed": "panel-view.js",
-   "missing": "panel-check.js",
-   "conf": 85
-  },
-  {
-   "key": "c6fa40128｜panel-check.js",
-   "sha": "c6fa40128",
-   "s": "panel v293：直しの輪の一行を見出しから外し、くわしくの中に「助言の文で、まだ直っていない所」の件数・型ごとの内訳（分かる言葉）・見本を出す（元は雲の見本の篩）（枠 四百五",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 80
-  },
-  {
-   "key": "46f817412｜panel-check.js",
-   "sha": "46f817412",
-   "s": "panel v292：雲に渡した棚の件が0件の時は棚の釦の「雲 0件・0%」を出さない（枠 四百五十二の決め足し）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 80
-  },
-  {
-   "key": "167182021｜panel-check.js",
-   "sha": "167182021",
-   "s": "panel v291：棚の各件に組（モデル・エフォート・窓か雲か下請けか）・見積もり（週％・Fable％）・元（実測N件か目安）を出し、未見積もりは合計に入れずに数を出す（枠 四百",
-   "changed": "panel-view.js",
-   "missing": "panel-check.js",
-   "conf": 85
-  },
-  {
-   "key": "167182021｜panel-check.js",
-   "sha": "167182021",
-   "s": "panel v291：棚の各件に組（モデル・エフォート・窓か雲か下請けか）・見積もり（週％・Fable％）・元（実測N件か目安）を出し、未見積もりは合計に入れずに数を出す（枠 四百",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 80
   }
  ]
 }
