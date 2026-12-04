@@ -1,4 +1,4 @@
-刻: 2026-12-04 10:13:23
+刻: 2026-12-04 10:13:51
 件名: 枠 505：504 の続き（声の走りをその場で待って 504 を仕上げる）
 
-The first voice run has made all its clips with no failures; every shard I checked reported done after about 8.5 minutes. It's now in the step that pushes the clips back to the repo. The second run, the one extra clip, starts after it. The cloud wait for both is still registered, so the watcher will wake me when they finish. Then I'll add the clips to the voice list, push version 1569 and check the public site.
+Frame 504 is waiting on the cloud. The first voice run has made all its clips with no failures and is now pushing them to the repo. The second run, for the one extra clip, starts after that. I've marked the last step, adding the clips to the voice list, publishing and the card, as waiting on the cloud too. The watcher will wake me when both runs finish, and I'll do that step then.
