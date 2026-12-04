@@ -1,13 +1,9 @@
-刻: 2026-12-04 11:06:17
+刻: 2026-12-04 11:51:13
 件名: 枠 505：504 の続き（声の走りをその場で待って 504 を仕上げる）
 
-Frame 504 isn't finished. A third voice run is making 352 more clips; your new text is still not on the public site.
+Version 1569 is pushed, but the public site doesn't have it yet. The cloud check that gates every deploy started 16 seconds ago, and only if it passes does 1569 go live.
 
-- **First two runs:** all 1,442 clips came back with no failures and are now on disk and in the voice list.
-- **Why 352 more:** I ran every opening line through the game's own composer for each dialect. The voices the game needs are named from the text as finally spoken, after the dialect layer adjusts the ending. So I had planned only part of them, and 352 changed lines would still have beeped. Those are what this run is making (about 8.2MB).
-- **Already missing before this frame:** 850 clips (about 14.2MB) had no voice before I touched anything, mostly in the デレ and ツン modes. I left them out, since that's outside this frame. Should I make them? I recommend yes.
-- **When the run finishes** (the watcher will wake me):
-  - add the 352 clips to the voice list;
-  - push version 1569 of the game file together with the updated voice lists, all in one push;
-  - confirm the public site serves 1569 with 0 clips missing for the changed lines;
-  - post the card.
+- **What's in the push:** 1,432 stacked endings fixed, 49 repeated verdicts collapsed and 37 action metaphors removed. The commit also adds 1,794 new voice clips to the voice list, so the voice list and game text go live together.
+- **Voice coverage of the changed lines:** I re-ran every head line through the game's own composer for all nine dialects, and 0 clips are missing for the lines I changed. The voice list check also reports 0 files missing on disk.
+- **Older gap, not touched:** 847 clips were already missing before this frame, mostly in the デレ and ツン modes, so those lines can still beep. That's outside this frame; should I make them (about 14MB)? I recommend yes.
+- **Next:** the watcher will wake me when the check finishes. I'll then confirm the public site returns 1569, check the site size against the 950MB line, and post the card for 504 and 505.
