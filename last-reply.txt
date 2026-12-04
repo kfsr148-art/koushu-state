@@ -1,22 +1,6 @@
-刻: 2026-12-04 15:32:40
+刻: 2026-12-04 16:31:31
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-Frame 507 is finished: the public site is down from 928MB to 506MB, with 0 missing and no clip the game calls removed.
+The inbox has no unprocessed items, so there was nothing to start. The last open entries in the order ledger are closed bridge-signal rows (no new frame was found), not work.
 
-- **What came off:** 23,811 dialect clips (421.7MB). Neither the random-hand count nor the full combination sweep ever called them, and their words no longer appear in the game file.
-  - All are kept on the `voice-archive` branch.
-  - `voice-archived.txt` lists them, and both the voice-list rebuild and future voice runs skip those names.
-- **Old gaps filled:** the sweep found 33 clips the game can call that had never been made. I made them, and all 33 load on the live site.
-- **Checks:**
-  - The voice list is 21,866 entries with 0 missing files.
-  - 120 random used clips all load on the live site, and the sampled removed clips return 404.
-  - The deploy check passed. The usual post-deploy test skipped these voice-only pushes, so the beep check is the sweep plus these live samples, not a played run.
-- **Cards and ledger:** the frame 504/y1204 card and two frame 507 cards are on the bridge doc, the job is closed, and the wait is cleared.
-
-**Decision for you:** some head lines the game builds while it runs still double up character and dialect endings, e.g. 「わたくしの言う通りになさいだべ。」 and 「負けても存じませんだべ。」.
-- Frame 504 fixed this only in the stored sentences.
-- Fixing it would mean changing the game's ending logic (`advTalk`), which is outside this frame. I made the voices as the game says them now. Tell me if you want that fixed.
-
-I left shelf issue koushu-ops #38 open. Its title is about a warning before the size limit, not this clean-up, so it doesn't look like the issue frame 507 was named after. Say if it should be closed.
-
-The inbox has no unprocessed items and nothing is queued.
+Frame 507 is already finished: the public site is 506MB, 0 voice clips are missing from the list, and both cards are on the bridge doc. The doubled endings in head lines the game builds as it plays, like 「なさいだべ」, are still waiting on your call. Fixing them means changing the game's ending logic (`advTalk`).
