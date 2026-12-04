@@ -1,15 +1,21 @@
-刻: 2026-12-04 14:22:38
+刻: 2026-12-04 14:36:32
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-I've taken 23,811 dialect voice clips (421.7MB) off the public site and pushed it. The deploy check (`check.yml`) is running now, and the wait is registered. The size drop and 0 beeps are only confirmed once it passes.
+The voice clean-up for frame 507 is live: the public site is down from 928MB to 506MB. I'm still filling about 37 clips the game can call but never had. That pass (recording each missing clip's text across all dialects) is running in the cloud, and the wait is registered.
 
-- **What came off:** clips that neither count ever called, and whose words no longer appear anywhere in the game file.
-  - The random count dealt 390,159 hands across all characters, dialects and modes (デレ/ツン included).
-  - The systematic pass went through every character × mode × head-line candidate × written-sentence key for the 8 regional dialects, and saved 18 clips the random count had missed.
-  - Its standard-Japanese run did 0 combinations, but no standard clips were on the list (all are still named in the game file), so that changes nothing.
-- **Size:** the public package should go from 928MB to about 508MB. That's the local estimate; I'll confirm it after the deploy.
-- **Kept:** all standard and character voices, the 18 clips the systematic pass saved, and anything still named in the game file. The used-voice list (`voice-used.txt`) has 21,833 entries, 0 missing on disk.
-- **Restoring:** every removed clip is still on the `voice-archive` branch (commit `b7da45324`). To bring one back, delete its name from `voice-archived.txt`, run `git checkout voice-archive -- <name>.m4a`, then `node pack-site.js --make-manifest`.
-- **No regeneration:** rebuilding the used-voice list and the voice-making run both skip names in `voice-archived.txt`, so they won't pull the clips back or recreate them.
+**What came off the site:**
+- 23,811 dialect clips (421.7MB). Neither the random count (390,159 hands) nor the systematic pass over every combination ever called them.
+- They are kept on the `voice-archive` branch, and their names are listed in `voice-archived.txt`.
+- Neither the used-voice list rebuild nor a future voice run will put them back.
+- Standard and character voices were left alone.
 
-There's a small chance a very rare combination calls one of the removed clips; if so it would show up as a voice-miss report (the beep) and can be restored as above. When the deploy check passes I'll confirm the public size and post the card. The full counts are in `reports/w507-voice-archive.md`.
+**Checks:**
+- 0 removed clips are called by either count.
+- The used-voice list has 21,833 entries, 0 missing on disk.
+- On the live site, 120 random used clips all load, and 5 sampled removed clips all return 404.
+- The usual post-deploy checks skipped this push because only voice files changed, so these checks are mine.
+- The bridge card is posted.
+
+**About 37 old gaps:** the systematic pass also found clips that were missing before this frame (none were removed by it). They come from rare reworded head lines and dere/tsun sentences, and can make the voice-miss beep. When the cloud pass returns their text, I'll make them with the usual voice run and then close frame 507.
+
+**Something for you:** several of those runtime-built lines double up persona and dialect endings, e.g. 「わたくしの言う通りになさいだべ」 and 「負けても存じませんだべ」. Frame 504 fixed this in the stored sentences. These come from the step that adds dialect endings to head lines while the game runs, so the stored-text fix doesn't reach them. Fixing it means changing the game file, which is beyond this frame. I'll make the voices exactly as the game says them now and note it on the card; say if you want it fixed.
