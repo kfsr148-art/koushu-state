@@ -1,4 +1,15 @@
-刻: 2026-12-04 14:19:51
+刻: 2026-12-04 14:22:38
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-The commit command is still running in the background; the slow part is the size summary over 23,811 deletions. I'll wait for it to finish rather than start another git command on the same index.
+I've taken 23,811 dialect voice clips (421.7MB) off the public site and pushed it. The deploy check (`check.yml`) is running now, and the wait is registered. The size drop and 0 beeps are only confirmed once it passes.
+
+- **What came off:** clips that neither count ever called, and whose words no longer appear anywhere in the game file.
+  - The random count dealt 390,159 hands across all characters, dialects and modes (デレ/ツン included).
+  - The systematic pass went through every character × mode × head-line candidate × written-sentence key for the 8 regional dialects, and saved 18 clips the random count had missed.
+  - Its standard-Japanese run did 0 combinations, but no standard clips were on the list (all are still named in the game file), so that changes nothing.
+- **Size:** the public package should go from 928MB to about 508MB. That's the local estimate; I'll confirm it after the deploy.
+- **Kept:** all standard and character voices, the 18 clips the systematic pass saved, and anything still named in the game file. The used-voice list (`voice-used.txt`) has 21,833 entries, 0 missing on disk.
+- **Restoring:** every removed clip is still on the `voice-archive` branch (commit `b7da45324`). To bring one back, delete its name from `voice-archived.txt`, run `git checkout voice-archive -- <name>.m4a`, then `node pack-site.js --make-manifest`.
+- **No regeneration:** rebuilding the used-voice list and the voice-making run both skip names in `voice-archived.txt`, so they won't pull the clips back or recreate them.
+
+There's a small chance a very rare combination calls one of the removed clips; if so it would show up as a voice-miss report (the beep) and can be restored as above. When the deploy check passes I'll confirm the public size and post the card. The full counts are in `reports/w507-voice-archive.md`.
