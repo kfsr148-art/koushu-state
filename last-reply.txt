@@ -1,10 +1,13 @@
-刻: 2026-12-04 14:41:07
+刻: 2026-12-04 15:23:09
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-The voice run for the last gap in frame 507 is going: 33 old missing clips, about 0.3MB. The wait is registered.
+The 33 missing clips for frame 507 are made, added to the voice lists, and pushed. They aren't live yet: the deploy check (`check.yml`) is running, and the wait is registered.
 
-- **How many:** the cloud pass recorded text for every clip in all 8 regional dialects. It found 33 missing clips, not the 37 from the first pass. Each pass found slightly different counts, and these 33 are the full current list.
-- **Removed list:** none of the 33 is on the removed list, so the clean-up didn't remove anything the game calls.
-- **Next:** when the voices finish, I'll merge them, rebuild and check the used-voice list, then push. After the deploy check I'll confirm the public size (about 506MB), close the step, and post the last card.
+- **Voice run:** finished in about 39 minutes with 0 missing.
+- **Voice lists:** `voice-advice-dial.json` now has 44,310 entries. The used-voice list (`voice-used.txt`) has 21,866, with 0 missing on disk.
 
-The double endings in the runtime-built head lines (e.g. 「なさいだべ」) are still unchanged in the game; I'll note them on that card.
+Once the deploy check passes, I'll:
+1. Confirm the public size is still about 506MB and that the 33 clips load on the live site.
+2. Close the last step, post the final card, and clear the wait.
+
+The card will note that the head lines built while the game runs still double up endings (e.g. 「なさいだべ」); the game file is unchanged.
