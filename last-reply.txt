@@ -1,13 +1,22 @@
-刻: 2026-12-04 15:23:09
+刻: 2026-12-04 15:32:40
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-The 33 missing clips for frame 507 are made, added to the voice lists, and pushed. They aren't live yet: the deploy check (`check.yml`) is running, and the wait is registered.
+Frame 507 is finished: the public site is down from 928MB to 506MB, with 0 missing and no clip the game calls removed.
 
-- **Voice run:** finished in about 39 minutes with 0 missing.
-- **Voice lists:** `voice-advice-dial.json` now has 44,310 entries. The used-voice list (`voice-used.txt`) has 21,866, with 0 missing on disk.
+- **What came off:** 23,811 dialect clips (421.7MB). Neither the random-hand count nor the full combination sweep ever called them, and their words no longer appear in the game file.
+  - All are kept on the `voice-archive` branch.
+  - `voice-archived.txt` lists them, and both the voice-list rebuild and future voice runs skip those names.
+- **Old gaps filled:** the sweep found 33 clips the game can call that had never been made. I made them, and all 33 load on the live site.
+- **Checks:**
+  - The voice list is 21,866 entries with 0 missing files.
+  - 120 random used clips all load on the live site, and the sampled removed clips return 404.
+  - The deploy check passed. The usual post-deploy test skipped these voice-only pushes, so the beep check is the sweep plus these live samples, not a played run.
+- **Cards and ledger:** the frame 504/y1204 card and two frame 507 cards are on the bridge doc, the job is closed, and the wait is cleared.
 
-Once the deploy check passes, I'll:
-1. Confirm the public size is still about 506MB and that the 33 clips load on the live site.
-2. Close the last step, post the final card, and clear the wait.
+**Decision for you:** some head lines the game builds while it runs still double up character and dialect endings, e.g. 「わたくしの言う通りになさいだべ。」 and 「負けても存じませんだべ。」.
+- Frame 504 fixed this only in the stored sentences.
+- Fixing it would mean changing the game's ending logic (`advTalk`), which is outside this frame. I made the voices as the game says them now. Tell me if you want that fixed.
 
-The card will note that the head lines built while the game runs still double up endings (e.g. 「なさいだべ」); the game file is unchanged.
+I left shelf issue koushu-ops #38 open. Its title is about a warning before the size limit, not this clean-up, so it doesn't look like the issue frame 507 was named after. Say if it should be closed.
+
+The inbox has no unprocessed items and nothing is queued.
