@@ -1,27 +1,12 @@
-刻: 2026-12-06 01:46:59
+刻: 2026-12-06 03:44:35
 件名: 枠 510：格言の型「〜と申します」の重なりを直す
 
-Frames 510 and 511 are both done. The public site now serves v1571 (`ver.txt` returns 1571), the new voices are live, and the cloud check passed.
+The inbox has no open items. Its newest entries are the 00:08 and 00:22 bridge signals (frames 510 and 511), the 00:41 watchdog stop and your 01:13 ヨシ, and all of them were handled before this.
 
-**Frame 510 (the repeated 「〜と申します」):**
-- **Before:** I went through all 136,206 possible line combinations for one card. 72,739 repeated an ending and 41,023 had three or more proverbs.
-- **Where it came from:** not the advice-tone-core.js lines the frame named. Since frame 501 those don't appear on current cards; the repetition was in the written advice sentences in the main page.
-- **Fix:** each card now keeps at most 2 proverbs and never repeats an ending. I also rewrote 1,575 proverb sentences so each persona has its own phrasings, including some woven into the sentence.
-- **After:** 0 cards repeat an ending, 0 have three or more proverbs, and identical dialect text is 0 (it was 0 before too). The 1,482 new voices were made in the cloud and none are missing.
-- **Changed wording:** in some places I dropped a proverb or swapped it for plain words, e.g. 負けるが勝ち → 無理せず降りる.
-- **Still left:** a few proverbs written without 「」 aren't counted by the checker, e.g. 「待てば海路の日和あり」.
+Frames 510 and 511 are still done:
+- **Public site:** serves v1571 (`ver.txt` returns 1571).
+- **Bridge:** both cards are written there.
+- **Waits:** the cloud wait is cleared and the work note shows 待ち: なし.
+- **Not done:** neither frame is checked on a real device yet. That means checking for no ピッ, at most two proverbs per card, and that 「打ちゅ」 sounds as うちゅ.
 
-**Frame 511 (幼児の「打ちゅ」):**
-- **Before:** 15 published voices read 打 as ダ (e.g. 打ちゅ → ダチュ); the rest already read it as ウ.
-- **After:** all 1,485 remade voices read it as ウ, with ダチュ/ダツ at 0 and no failures.
-
-I paused once when the watchdog flagged that usage was rising with no visible progress, and continued after your panel ヨシ at 01:13. Cards for both frames are on the panel and the bridge.
-
-**To check on the iPhone:**
-- With the lady or butler persona on a defensive hand, a card shows at most two proverbs and no repeated ending, and the version reads v1571.
-- In 幼児の言葉, 「打ちゅ」 sounds as うちゅ.
-- No ピッ in either.
-
-Neither is checked on a real device yet.
-
-残り0件です。
+残り0件です。I'll pick up the next inbox item or bridge signal when it arrives.
