@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 510：格言の型「〜と申します」の重なりを直す
-sNow: 文を直す（全人格×方言＋標準） (1/6)
-mikomi: 90分 開始 00:08 書いた 00:15 終わり 01:45
-omoteEnd: 01:45 (今の仕事 残り5段（始まり 00:08・見込み 90分（00:15 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 45.4分＝直近24時間の2枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
-uraEnd: 00:38 (下請け 4本（1本 15分＝直近24時間 13本の中央値）・雲 0本)
+subj: 枠 511：幼児の「打ちゅ」の声の読みを直す
+sNow: 声に渡す読みの決め（say） (0/4)
+mikomi: 60分 開始 00:22 書いた 00:36 終わり 01:36
+omoteEnd: 01:36 (今の仕事 残り4段（始まり 00:22・見込み 60分（00:36 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 45.4分＝直近24時間の2枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
+uraEnd: 00:38 (下請け 3本（1本 15分＝直近24時間 14本の中央値）・雲 0本)
 rl: s 35% sr 01:40 w 72%
 fable: 31% リセット 12/7 19:59（API 00:28）
 card: 12/05 22:40:16 👀 見てください（返事不要） / 枠 509：声の「残」をかなにして読み違いを直す（全人格×全方言）
-ura: 下請け4本動作中（Rewrite prover…・Rewrite prover…・Rewrite prover…・Rewrite prover…）／直近 00:33 Rewrite prov… 終、00:32 Rewrite prov… 終、00:31 Rewrite prov… 終／雲 走り0・直近 12/5 22:…
-reply: 2026-12-06 00:28:04 枠 510：格言の型「〜と申します」の重なりを直す
-replyBody: The guard is in the main page: it re-picks each line's variant so a card has at most 2 proverbs and no repeated ending, and it drops the extra one-liner if it would clash. The syntax check passes. Now
+ura: 下請け3本動作中（Rewrite prover…・Rewrite prover…・Rewrite prover…）／直近 00:35 Rewrite prov… 終、00:33 Rewrite prov… 終、00:32 Rewrite prov… 終／雲 走り0・直近 12/5 22:42 札と状態の配信 成功、12…
+reply: 2026-12-06 00:35:44 枠 510：格言の型「〜と申します」の重なりを直す
+replyBody: The 打 rule works as intended (打点 and 第一打牌 keep だ). I'm waiting on butler, strategist and french before merging.
 wait: 1
