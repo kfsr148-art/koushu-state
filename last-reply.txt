@@ -1,31 +1,4 @@
-刻: 2026-12-06 00:48:29
+刻: 2026-12-06 01:17:14
 件名: 枠 511：幼児の「打ちゅ」の声の読みを直す
 
-I've stopped where the watchdog asked, put up a card, and need your OK to continue frames 510 and 511.
-
-**Why it looked stuck:** from 00:25 to 00:40 I had 7 helpers rewriting the proverb sentences in parallel, one per persona. They don't update my step list, so steps, version and cards stood still while usage rose 31.4% → 36.9%. Work was moving, and all 8 helpers together used about 1.07M tokens.
-
-**Frame 510** (the repeated 「〜と申します」):
-- **Before:** 72,739 of 136,206 possible cards repeated an ending, and 41,023 had three or more proverbs. The example is lady in standard Japanese, where four proverbs on one card all end in 申します.
-- **Text:** 1,512 sentences were rewritten so each persona uses its own styles (e.g. 兵法に曰く for the strategist, ってやつなのだ for blunt) and some proverbs are worked into the sentence. Another 63 were fixed afterwards.
-- **Guard in the main page:** each card now keeps at most 2 proverbs, never with the same ending, and drops the extra one-liner if it would clash.
-- **Checked on this machine:** across all card combinations, repeated endings are 0 and cards with three or more proverbs are 0. Identical text across dialects is still 0, and the syntax check passes.
-- **Not pushed yet:** v1571 of the main page is still uncommitted, waiting for the new voices.
-- **Changed wording:**
-  - In some places where both variants had a proverb, one proverb was dropped or swapped for plain words (e.g. 負けるが勝ち → 無理せず降りる).
-  - A few proverbs still written without 「」 aren't counted by the checker (e.g. 待てば海路の日和あり, 「戦わずして勝つ、と孫子は言う」 in sen|1, and some 「〜、や」 sayings in kyoto/osaka).
-- **Not rewritten:** the 「…という事でございます」 lines in advice-tone-core.js that the frame named. The current cards don't show them (since frame 501); the repetition came from the written advice sentences in the main page. On the older fallback path where they do appear, the guard still limits them.
-
-**Frame 511** (幼児の「打ちゅ」 read as だちゅ):
-- The voice reading now uses kana for 打つ・打ち・打ちゅ; 打点 and 第一打牌 keep だ.
-- The list of 1,485 published voices to remake is pushed. The before/after kana counts will come from this cloud run.
-
-**Cloud:** the voice run for 2,967 voices (1,482 new for 510 plus 1,485 remakes for 511) started at 00:46 and should take about 25 minutes. I left it running.
-
-Neither frame is checked on a real device yet: whether the new voices play without ピッ.
-
-残り2件：枠 510（声が揃った後に本体 v1571 を押す・札）、枠 511（カナの前後を数える・札）。
-
-If you say go, I'll finish both once the voices land (pushing v1571 and the voice scripts, counting the kana, writing the cards), which uses little more. If you say stop, I'll keep the cloud voices and leave the main-page change unpushed.
-
-Continue frames 510 and 511?
+The pull with about 3,000 voice files is still running, so I'll wait for it to finish.
