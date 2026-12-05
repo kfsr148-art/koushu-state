@@ -1,4 +1,9 @@
-刻: 2026-12-06 01:17:14
+刻: 2026-12-06 01:26:49
 件名: 枠 511：幼児の「打ちゅ」の声の読みを直す
 
-The pull with about 3,000 voice files is still running, so I'll wait for it to finish.
+I pushed v1571 for frame 510. The cloud check and deploy are running now (about 35 minutes), and I'll be woken when they finish.
+
+- **Frame 510:** the main page, the voice scripts and the voice list went up together in one commit, and all 1,482 new voices are in place (0 missing). It isn't confirmed on the public site yet; that waits on the check.
+- **Frame 511:** before the fix, 15 published voices read 打ちゅ as ダチュ. After the remake, 0 do, and all 1,485 remade voices have 0 failures. 329 of them came out identical to the old file, so they aren't in the new commit.
+
+When the check passes, I'll confirm the public `ver.txt` returns 1571, then put up the cards for both frames on the panel and on the bridge.
