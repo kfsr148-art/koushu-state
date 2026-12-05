@@ -1,10 +1,6 @@
-刻: 2026-12-05 03:48:03
+刻: 2026-12-05 15:32:52
 件名: 枠 507：棚38 公開の大きさを削る（呼ばれない声を voice-archive へ）
 
-I checked the inbox again. There are no unprocessed `[ ]` items, so there is nothing to start.
+受信箱（`~/.claude/inbox.txt`）に未処理の `[ ]` の行はありませんでした。807行すべてに `[x]`（済み）が付いています。最後の行は 2026-12-04 12:36 のものです。印の無い行が1行だけ見えますが、これは頭の BOM のせいで、中身は済んだ8月の試しの行です。
 
-The last open rows in the order ledger are frames 505, 506 and 507, and all three are marked done (507's closing card went out at 14:14 yesterday). I'm waiting for the next frame.
-
-Two items from frame 507 are still waiting on you:
-- **Doubled dialect endings:** voice lines the game builds as it plays can end up with two endings stacked, like 「なさいだべ」 or 「存じませんだべ」. Fixing this means changing the game's ending logic (`advTalk`).
-- **Shelf issue #38:** I left it open because its title talks about watching the public-size limit, which doesn't match frame 507's goal of making the site smaller. Closing it is your call.
+なので、今回は何も着手していません。
