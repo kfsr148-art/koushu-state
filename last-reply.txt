@@ -1,4 +1,4 @@
-刻: 2026-12-06 00:28:04
+刻: 2026-12-06 00:35:44
 件名: 枠 510：格言の型「〜と申します」の重なりを直す
 
-The guard is in the main page: it re-picks each line's variant so a card has at most 2 proverbs and no repeated ending, and it drops the extra one-liner if it would clash. The syntax check passes. Now I'm waiting for the 7 rewrite helpers to finish.
+The 打 rule works as intended (打点 and 第一打牌 keep だ). I'm waiting on butler, strategist and french before merging.
