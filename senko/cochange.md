@@ -1,12 +1,12 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-12-06 16:43（日本時間）
-見る範囲：直近90日の commit 384 件・ファイル 16 本
+書いた刻：2026-12-07 05:38（日本時間）
+見る範囲：直近90日の commit 380 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
-- panel-ver.txt → panel.html｜100%（174／174）
+- panel-ver.txt → panel.html｜100%（172／172）
 - serifu-adv.txt → serifu.txt｜100%（115／115）
 - serifu.txt → serifu-adv.txt｜100%（115／115）
 - panel-core.js → panel-ver.txt｜100%（85／85）
@@ -17,12 +17,12 @@
 - serifu-adv.txt → ver.txt｜97%（112／115）
 - serifu.txt → ver.txt｜97%（112／115）
 - koushu-handan.html → ver.txt｜97%（135／139）
-- panel.html → panel-ver.txt｜95%（174／183）
+- panel.html → panel-ver.txt｜95%（172／181）
 - panel-view.js → panel-ver.txt｜90%（36／40）
 - panel-view.js → panel.html｜90%（36／40）
-- panel-check.js → panel.html｜88%（112／128）
+- panel-check.js → panel.html｜87%（111／127）
 - advice-tone-core.js → koushu-handan.html｜87%（41／47）
-- panel-check.js → panel-ver.txt｜86%（110／128）
+- panel-check.js → panel-ver.txt｜86%（109／127）
 - panel-view.js → panel-check.js｜85%（34／40）
 - voice-used.txt → voice-advice-dial.json｜84%（26／31）
 - ver.txt → serifu-adv.txt｜82%（112／137）
