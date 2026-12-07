@@ -1,10 +1,11 @@
-刻: 2026-12-07 19:49:13
+刻: 2026-12-07 20:01:50
 件名: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
 
-At 19:48 the new watchdog caught `watch-notify` after it had stopped for 7 minutes and restarted it (frame 529, working live). I've marked that inbox line done, and the inbox is now empty.
+v1573 is pushed but not public yet: its check is still running, and the public `ver.txt` still says 1572.
 
-Your usage limit has been reached, so I'm stopping here. Still to do:
-- Confirm the public `ver.txt` shows 1573, then post the 519 and 520 cards.
-- Post the final 533 card. The shelf 43/35/25/26/36 sieve helper was stopped before it finished, so its results still need a rerun.
-- Approve ヨシ y1207‑1939 (the CLAUDE.md rule 50 draft) on the panel.
-- Fix the open holes listed in `reports/w533-stalls.md`.
+The 5-hour usage window is at 100% until 21:49, so I'm stopping until then. The watcher will wake me when the v1573 check finishes.
+
+**When I resume:**
+1. If the check passes and the public `ver.txt` shows 1573, post the 519 and 520 cards with how to undo each. If it fails, read why and fix forward.
+2. Post the final 533 card and rerun the sieve helper for shelves 43, 35, 25, 26 and 36.
+3. Your ヨシ y1207‑1939 for CLAUDE.md rule 50 is on the panel; the draft is in `reports/w532-claude-md-draft.md`.
