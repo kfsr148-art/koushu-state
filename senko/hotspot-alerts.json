@@ -1,5 +1,5 @@
 {
- "at": 1796589529,
+ "at": 1796631987,
  "third": [
   {
    "key": "koushu-handan.html｜const ADV_TEXT｜1796472382",
@@ -15,12 +15,52 @@
  ],
  "oneSided": [
   {
-   "key": "a860d97dc｜voice-advice-dial.json",
-   "sha": "a860d97dc",
-   "s": "枠 507：本体が一度も呼ばない方言の声 23811本（421.7MB）を公開から外し枝 voice-archive に残した（公開 928→508MB・台帳の欠け 0）",
-   "changed": "voice-used.txt",
-   "missing": "voice-advice-dial.json",
-   "conf": 84
+   "key": "8db84a68b｜serifu.txt",
+   "sha": "8db84a68b",
+   "s": "v1572 枠 517：serifu-adv.txt の版表記を v1572 に（再抽出の続き）",
+   "changed": "serifu-adv.txt",
+   "missing": "serifu.txt",
+   "conf": 99
+  },
+  {
+   "key": "8db84a68b｜koushu-handan.html",
+   "sha": "8db84a68b",
+   "s": "v1572 枠 517：serifu-adv.txt の版表記を v1572 に（再抽出の続き）",
+   "changed": "serifu-adv.txt",
+   "missing": "koushu-handan.html",
+   "conf": 97
+  },
+  {
+   "key": "8db84a68b｜ver.txt",
+   "sha": "8db84a68b",
+   "s": "v1572 枠 517：serifu-adv.txt の版表記を v1572 に（再抽出の続き）",
+   "changed": "serifu-adv.txt",
+   "missing": "ver.txt",
+   "conf": 97
+  },
+  {
+   "key": "359276c60｜serifu-adv.txt",
+   "sha": "359276c60",
+   "s": "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
+   "changed": "serifu.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 99
+  },
+  {
+   "key": "359276c60｜serifu-adv.txt",
+   "sha": "359276c60",
+   "s": "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
+   "changed": "ver.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 81
+  },
+  {
+   "key": "359276c60｜serifu-adv.txt",
+   "sha": "359276c60",
+   "s": "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
+   "changed": "koushu-handan.html",
+   "missing": "serifu-adv.txt",
+   "conf": 81
   }
  ]
 }
