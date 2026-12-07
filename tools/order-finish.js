@@ -83,14 +83,9 @@ if (Array.isArray(nt)) {
   const text = card.replace(/^﻿/, '').trim(), first = text.split('\n')[0] || '枠の札';
   const eid = 'cloud-' + (cardFile.split('/').pop() || '').replace(/\.md$/, '');
   if (!nt.some(r => r && r.eid === eid)) {
-    const denMsg = denials.length ? ('\n\n【許しが断られた操作 ' + denials.length + '件】' + denials.slice(0, 5).join(' ／ ') + '\n（--allowedTools に足すかをヨシ待ちに出した：足すなら order-in.yml の許しに『Bash(npm ci)』のような狭い形で。広い許しは使わない）') : '';
+    const denMsg = denials.length ? ('\n\n【許しが断られた操作 ' + denials.length + '件】' + denials.slice(0, 5).join(' ／ ') + '\n（やり直さず・許しは足していない・枠 541）') : '';
     nt.push({ title: '✅ 終わりました（返事不要）', time: NOW, message: first + '\n' + text.split('\n').slice(1).join('\n') + denMsg, eid: eid, pushedAt: 0 });
-    if (denials.length) {
-      const d0 = new Date((NOW + 9 * 3600) * 1000), p2 = n => String(n).padStart(2, '0'), mark = 'y' + p2(d0.getUTCMonth() + 1) + p2(d0.getUTCDate()) + '-' + p2(d0.getUTCHours()) + p2(d0.getUTCMinutes()) + '-c', TAB = String.fromCharCode(9);
-      const q = '雲の走り（' + eid.replace(/^cloud-/, '') + '）で許しが断られた操作がありました：' + denials.slice(0, 3).join(' ／ ') + '。--allowedTools に狭い形で足して同じ枠を回し直すか。足してよければ『ヨシ』（広い許しは使いません）。';
-      try { fs.appendFileSync('senko/yoshi-cloud.tsv', [mark, NOW, first.slice(0, 60), q].join(TAB) + '\n'); } catch (e) { }
-      nt.push({ title: '🙋 ヨシしてください', time: NOW + 1, message: first + '\n印: ' + mark + '\n問い: ' + q + '\n返し方：「' + mark + ' にヨシ」', eid: eid + '-ask', pushedAt: 0 });
-    }
+    /* 枠 541（2026-12-07・本人の決め）：断られた操作はヨシ待ちにしない。札の一行（denMsg）だけ残し、許しは足さず・やり直さない。 */
     fs.writeFileSync('notices.json', JSON.stringify(nt));
     console.log('notices.json に札を一行足した（' + eid + '）');
   } else { console.log('notices.json に同じ札があるので足さない'); }
