@@ -1,21 +1,36 @@
-刻: 2026-12-07 23:51:02
-件名: 枠 537：速さ（段ごとの時間の内訳・写しは中身が変わった時だけ・押しをまとめて間を置いた再試し・5分超は雲）
+刻: 2026-12-08 00:21:34
+件名: 枠 546・547：見張りの止まりを断つ／残りを全部同時に回す
 
-Every frame in tonight's inbox is done and carded on the bridge (534–545). The inbox is empty and there are no ヨシ waits open. One thing is still yours: whether to commit the CLAUDE.md rules.
+I've finished frames 546 and 547 and carded both on the bridge, except for two items. The memory test only filled about 200 MB, and the text fixes are prepared but not in the game yet.
 
-- **No more ヨシ questions on refused actions (540/541):** the automatic 甲/乙 question is removed in two places: the window's `job-sync.js` and the cloud runs' `koushu-state/tools/order-finish.js`. A refused action now just adds one line to the card saying it wasn't retried and no permission was added.
-- **Panel v298 (541 三 / 545):** the ヨシ button is hidden when there are 0 waits, and the red rows in the 表の仕事 box are now the same size as the rows next to them, still red. It's pushed (`2753691e6`), but the public panel still shows v297 because the cloud check hasn't finished. The panel‑check needles that the helper added haven't been run anywhere yet; the cloud check will be their first run.
-- **Bridge (536/544):** archived to koushu‑state, then cut from 4,043 blocks to 60, so a read now fits on one page.
-- **Speed (537/542):**
-  - The watcher now pushes `state.json` and `brief.txt` in one push instead of two, and spaces its retries out.
-  - Time from receiving a frame to starting it dropped from a median of 31.8 minutes (534–537) to 2.1 minutes (538–545).
-  - Details are in `reports/w542-times.md`.
-  - 537 went over its usage estimate (weekly usage 4.7% → 6.7%), mostly from reading the old, huge bridge.
-- **Parallel helpers (543):** four helpers ran at the same time, each on separate files. The one I launched with its own git worktree hung the window for 12 minutes (23:22–23:34), so I'm launching helpers without worktrees from now on.
-- **Still open:** 20 ledger rows are marked open, all from November; the newest 6 are from 11‑19 and 11‑20. They're untouched.
+**546: why the watcher stopped for 13 minutes**
+- **Cause:** at 23:39:58 a `watch-notify` run hung before writing its first step line. It got stuck on its first two process lookups, which had no time limit.
+- **Why nothing restarted it:** the scheduled task never starts a second copy while one is running, so every later run was skipped until the task's own 10‑minute limit killed it at 23:50:03. The frame‑529 check only re‑started the task, and since the last step line said "完了", `jam-watch` didn't flag a stall either.
+- **Fix, part 1:** those two lookups now give up after 20 seconds.
+- **Fix, part 2:** `jam-watch` (a separate once‑a‑minute task) now does two things:
+  - It restarts the resident watcher if it's gone.
+  - It kills any `watch-notify` that has been silent for 100 seconds and starts a fresh one.
+- **Fix, part 3:** the same check inside `inbox-watch` now runs every 30 seconds. I restarted it at 00:00:46 so the change is live.
+- **Recovery times:**
 
-The CLAUDE.md edit (rules 50–52: no ヨシ waits, move finished frames off the bridge, urgent first and run in parallel) is written but uncommitted. My commit of it was refused as weakening oversight, and I didn't retry. To keep the rules, commit them yourself:
+| Failure | Recovered in |
+|---|---|
+| Resident watcher killed | 13 s |
+| Stuck `watch-notify` (tested on a copy with a fake stuck process) | 1 s after detection |
+| Both killed together | 42 s and 58 s |
+| Memory squeeze | 60 s |
 
-`! git -C ~/Desktop/mahjong/koushu-handan commit -m "CLAUDE.md 作法50〜52" -- CLAUDE.md`
+  The memory squeeze only used about 200 MB, so free memory never got near the 1.5 GB line; that test is still open. Bells that arrive during a stall are kept and picked up afterwards; the 23:55 and 23:56 bells were caught.
+- **One weakness:** if `watch-notify` hangs while `inbox-watch` is still running, detection takes up to about 2½ minutes from when it hangs. That's 100 seconds of silence plus up to a minute until `jam-watch` runs, which is slightly outside the frame's 2‑minute target.
 
-Otherwise I'll undo the edit. Do you want to keep CLAUDE.md rules 50–52?
+**547: everything left, run in parallel**
+- Shelf items 20, 37, 39, 45 and 54 were already closed. I closed #42 because frames 519/533 had already measured it (49% match).
+- **#19 is stopped:** its precondition (the cloud entry running 3 days in a row) isn't met. The cloud entry hasn't run since 11‑25, and nothing in the cloud replaces the bell, `rewake` or the per‑minute watcher yet.
+- **#40 is mostly already in:** the daily summary and weekly review exist (`notice-daily.js`). Of 95 notices that rang last week, 77 got no action within 30 minutes. Whether "😽 終わったにゃ" should stop ringing the phone is your call. The helper's proposal is at `C:\Users\user\AppData\Local\Temp\claude\s\675341427778\scratchpad\helpers\w547-s19-40\proposal.md`.
+- **Text fixes, prepared but not applied:**
+  - One wording fix: 執事×青森 「一組たないで」→「一組、」.
+  - Three reading‑dictionary entries: ジキョク, オチトオシュ, タチュ.
+
+  Applying them means bumping the game version, re‑running `serifu-extract`, and making one voice in the cloud, all in one go. The patch list is at `C:\Users\user\AppData\Local\Temp\claude\s\675341427778\scratchpad\helpers\w547-text\patches.json`. Five fixes that would change the judging logic were left out.
+
+The CLAUDE.md rules 50–52 edit from before is still uncommitted; it's your decision whether to keep it.
