@@ -1,11 +1,8 @@
-刻: 2026-12-07 20:01:50
+刻: 2026-12-07 20:08:38
 件名: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
 
-v1573 is pushed but not public yet: its check is still running, and the public `ver.txt` still says 1572.
+v1573 passed its check and the deploy reported success, but the public site still serves 1572. A second deploy that started at 20:04 was still running when I last checked, so the site may update when it lands.
 
-The 5-hour usage window is at 100% until 21:49, so I'm stopping until then. The watcher will wake me when the v1573 check finishes.
+I've set a 10‑minute timer, and the watcher will wake me then. If the site shows 1573, I'll post the 519 and 520 cards. If it still shows 1572, I'll find which deploy published the older version and fix it.
 
-**When I resume:**
-1. If the check passes and the public `ver.txt` shows 1573, post the 519 and 520 cards with how to undo each. If it fails, read why and fix forward.
-2. Post the final 533 card and rerun the sieve helper for shelves 43, 35, 25, 26 and 36.
-3. Your ヨシ y1207‑1939 for CLAUDE.md rule 50 is on the panel; the draft is in `reports/w532-claude-md-draft.md`.
+The 5‑hour usage window is at 100% until 21:49, so I'm doing only this until it resets.
