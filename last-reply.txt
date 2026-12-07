@@ -1,9 +1,8 @@
-刻: 2026-12-08 00:52:38
+刻: 2026-12-08 03:42:55
 件名: 枠 546・547：見張りの止まりを断つ／残りを全部同時に回す
 
-The text‑fix helper has now finished completely. It left nothing new beyond `patches.json`, plus `mk.js`, the small script it used to build that file. The inbox is empty, and there's nothing else to do for tonight's frames.
+受信箱（`~/.claude/inbox.txt`）に未処理の `[ ]` はありませんでした。879件すべて `[x]` で、いちばん新しいのは 2026-12-08 00:23 の「手伝いが済んだ：枠 547」です。
 
-Still open:
-- **Text fixes:** one wording fix and three reading‑dictionary entries are prepared but not in the game. They're in `C:\Users\user\AppData\Local\Temp\claude\s\675341427778\scratchpad\helpers\w547-text\patches.json`. Putting them in also means a version bump, re‑running `serifu-extract`, and one voice made in the cloud.
-- **Memory test (frame 546):** only about 200 MB was filled, so recovery with free memory under 1.5 GB is untested.
-- **CLAUDE.md rules 50–52:** still uncommitted; whether to keep them is your call.
+台帳（`orders-open.tsv`）には、11-19〜11-20 の「未了」の行が古いまま残っています。11-20 の枠「ヨシ待ちを解け」で、1日を超えた未了の行は照し合わせないと決まっているので、手は付けていません。
+
+新しく受けた仕事は無いので、札も控えも変えていません。次の合図か枠を待ちます。
