@@ -1,14 +1,16 @@
-刻: 2026-12-07 16:05:43
-件名: 枠 516 の16時の確かめ（15時台の再起動なし・起こしは 03:00 だけ）
+刻: 2026-12-07 16:11:54
+件名: 枠 522・523：パネルの絵の読み込み失敗を調べる（522）・失敗の訳を知らせに残す仕掛け（523）
 
-The 15:00 reboot didn't happen, and only the 03:00 nightly reboot remains.
+You've hit your usage limit: the 5-hour window was at 99% at 16:10 and resets at 16:50. Weekly usage is 85%. I've stopped.
 
-- **Boot time:** the machine last started at 2026-12-07 03:02:17, which is the nightly reboot. It hasn't restarted since.
-- **`~/.claude/reboot.log`:** today's only reboot lines are the 03:00 shutdown and the 03:40 back-up card. There's nothing in the 15:00 hour; the last line is 04:30.
-- **Scheduled reboot:** ClaudeDailyReboot has a single 03:00 trigger, next run 2026-12-08 03:00. ClaudeAfterReboot's next run is 12-08 03:10.
+**Done this turn:**
+- **516 check:** no reboot happened in the 15:00 hour. The machine last booted at 03:02:17, and the reboot task now runs only at 03:00 (next on 12-08). The confirmation card is on the bridge.
+- **New frames received:** 521, 522 and 523 are marked received on the bridge and logged.
+- **522/523 queued:** card-out had marked their steps done and auto-closed their ledger row. I reset the steps to not started and the row to open ("未了") by hand.
 
-I posted the 516 confirmation card to the bridge. In it, the two `~/.claude/…` paths show with strikethrough because the `~` was read as formatting. The text is all still there, and I haven't rewritten it because bridge cards need your OK to change.
-
-516's ledger row had already closed itself at 14:13. To keep card-out from closing 517's row by mistake, I opened the check under 516's own stamp (13:29:55), marked the step done and ran card-out there.
-
-517 is still paused on the usage budget, waiting for your answer to y1207-1602. The 16:00 bridge signal is still unread.
+**Left:**
+- **517:** still waiting for your answer on y1207-1602. The 1,203 edits are uncommitted in my working copy of the main page, and the cloud should have finished the 2,566 voices. The remaining steps are v1572, the lines file, the voice list, and one push that closes #5.
+- **520, then 519:** 520's dialect edits are dry-run only. 519 hasn't started.
+- **522 and 523:** these start after 16:50.
+  - 522 is investigation only: find which cause it is, with evidence, count the failures since 12-01, and check the one-report-per-hour limit.
+  - 523 adds a failure reason to the panel's image-error reports, then a test with a missing image.
