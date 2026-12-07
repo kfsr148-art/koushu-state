@@ -1,43 +1,20 @@
-刻: 2026-12-07 14:13:58
-件名: 枠 516：15時の再起動を止める（夜の分は残す）
+刻: 2026-12-07 14:26:12
+件名: 枠 512：声の漢字の読み違いをまとめて洗い出して直す（棚 #60・鶴翼など）
 
-I did frame 516 (the urgent one) first, finished 514 and 515, and frame 512's remake still has 422 voices running in the cloud.
+The frame 512 remake is done and its card is posted; shelf 60 closes when the deploy picks up the final commit.
 
-**Frame 516 — stop the 15:00 reboot (in place at 14:1x, before 15:00):**
-- Only one scheduled task reboots the VAIO: `ClaudeDailyReboot`, which fired at 03:00 and 15:00. I removed the 15:00 trigger, plus the 15:10 health check paired with it (in `ClaudeAfterReboot`).
-- The night reboot stays; the next one is 12-08 03:00.
-- `ClaudeUpdate` (14:40) only updates Claude Code and doesn't reboot or stop the window, so I left it.
-- The report's "毎週土曜の起こし" line came from an outdated sentence in `weekly-reboot-after.ps1`; it now says the daily 03:00 reboot.
-- To undo, re-import the two task backups in `~/.claude/ta【伏せ】/`.
-- A one-shot check is set for 16:03 to confirm no reboot happened in the 15:00 hour, then post the confirmation card. It only lives in this session, so it won't fire if this window restarts first.
+- **Frame 512:** of the 4,087 voices that needed fixing, 4,035 now read correctly, including 鶴翼 = カクヨク.
+  - About 30 of the other 52 only look wrong to my check: same sound, different kana spelling (ヂ/ヅ).
+  - About 20 still sound wrong: 次局 comes out as ジキヨク and 落ち通す as オチトオシユ. If you want those fixed, they go into the same reading table and get remade by the same cloud run.
+  - On-screen text didn't change. Nobody has listened on the device yet for silent voices (ピッ).
+- **Frame 513:** the missing voice `advy-f41134dc` is public. Counting the way the device requests voices, nothing is missing except the 281 voices that frame 507 archived.
+  - The card asks you (mark y1207-1423) whether to remake those 281. I recommend yes: about 6 MB, and without them those lines play the standard-voice fallback (予).
+  - Shelves 46 and 56 stay open until that's settled.
+- **Frame 516:** the 15:00 reboot was stopped before 15:00. A one-shot check at 16:03 will confirm no reboot happened in the 15:00 hour and post the confirmation card. It only runs if this window is still open then.
 
-**Frame 515 — seven shelves: four done, three held:**
-- **39, key-expiry watcher:** done and closed. There's a ledger of 13 keys (names and expiry only), and a daily check that warns 30/14/7/3/1 days ahead.
-  - One key needs you: `HANDAN_PUSH_TOKEN` in koushu-state has no known expiry. If it was created with GitHub's 30-day default, it expires around 12-23 and the cloud can no longer push to the main repo. Check its Expires date under GitHub's Fine-grained tokens and write it into `~/.claude/key-ledger.md`.
-- **45, per-frame usage on the panel:** pushed as panel v295. It shows "この枠で使った分 N%" under the job gauge and handles 5-hour resets.
-  - The local quick check can't finish within 3 minutes: an existing brute-force section takes about 8 minutes, the same before my change. A reduced run passed except for one failure that also happens without my change.
-  - The full check runs in the cloud. I haven't confirmed the public panel version yet.
-- **54, 推し white frame:** already fixed by earlier frames (386/438/443), so I closed it. A fake run confirmed a question without 推し raises no mark.
-- **40, too many notifications:** ringing only for hand-needed items already existed in `push-plan.ps1`. I added a daily non-ringing summary card after 21:00, plus a Monday count of notices nobody acted on. The issue stays open until the daily card has shown up for a few days.
-- **19, retire VAIO watchers:** held, nothing stopped. Its precondition isn't met: the cloud entry (`order-in.yml`) hasn't run since 11-25.
-- **20 and 37:** held for your choice.
-  - 20 needs a name for the new toggle button and a decision on ドラ handling.
-  - 37 needs a place to keep the correction log, and its photo test overlaps the parked shelf 53.
+Still waiting on you:
+- **Shelf 20 (sample hands in the watch-tower):** a name for the new toggle button and how ドラ should be handled.
+- **Shelf 37 (photo-import correction log):** where the log should be kept. It also overlaps the parked shelf 53.
+- **`HANDAN_PUSH_TOKEN` in koushu-state:** if it was made with GitHub's 30-day default, it expires around 12-23 and the cloud can no longer push to the main repo. Check its expiry date and add it to `~/.claude/key-ledger.md`.
 
-**Frame 514 — three shelf items:**
-- **44, wake after a usage-limit stop:** done and closed. It's tested with fake times only; a real reset hasn't happened yet.
-- **38, public-size watcher:** done and closed. The site is at 547 MB, 3 deploys in the last hour, 2.6 minutes each.
-- **Cleanup (43, 5, 35, 25, 26, 36):** none closed, because none fully meets its done conditions. The main gaps:
-  - leftover sentence-check hits;
-  - 35, 25 and 26's advice never states the measured numbers;
-  - shelf 5's ~2,900 tone edits aren't in the main page yet;
-  - shelf 36 has no repeat-avoidance for the colour words.
-- 46 and 56 stay open until 513's card.
-
-**Frame 513:** the missing voice `advy-f41134dc` is now public (HTTP 200), and all 4,068 new voices are in the manifest. The card is still to come, and it will ask whether to restore the 281 archived voices.
-
-**Frame 512:** the first cloud run remade 4,738 of 5,160 voices.
-- Of the remade voices I could check, 3,705 now read correctly, including 鶴翼 = カクヨク.
-- 47 still read oddly, for example 次局 read as ジキヨク and 落ち通す split apart.
-- The remaining 422 were cut by the run's time limit and are running again now.
-- Once that run finishes, I'll check the readings, remove the remake list, close shelf 60, and post the 512 and 513 cards.
+Not done: the bridge's card section has built up well past five cards (back to frame 502), and I haven't moved the old ones to 済んだ札. It's a large, multi-step edit with a hash check per card, so I left it for a separate pass.
