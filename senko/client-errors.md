@@ -1,17 +1,17 @@
 # 本物の iPhone のエラー（センコ用・VAIO が数える）
 
-書いた刻：2026-12-07 23:01:07（本体 v1538〜・パネル v269〜が送る・同じエラーは1端末から1時間に1通）
-記録した送り：245 通
+書いた刻：2026-12-07 23:03:43（本体 v1538〜・パネル v269〜が送る・同じエラーは1端末から1時間に1通）
+記録した送り：247 通
 
 ## エラーの文ごと × 版ごとの数
 
-- 【panel】読み込み失敗：IMG cat3-w.png（resource・画面 main）— v273：1／v279：39／v293：1／v296：3／v?：1／初 11-26 14:43・最後 12-07 22:52
+- 【panel】読み込み失敗：IMG cat3-w.png（resource・画面 main）— v273：1／v279：39／v293：1／v296：4／v?：1／初 11-26 14:43・最後 12-07 22:52
 - 【panel】読み込み失敗：IMG cat2-w.png（resource・画面 main）— v279：39／v281：1／v296：2／初 11-27 12:52・最後 12-07 22:52
 - 【panel】読み込み失敗：IMG yoshi-machi2-t-240.png（resource・画面 main）— v277：1／v278：25／初 11-27 06:30・最後 11-27 10:51
 - 【panel】読み込み失敗：IMG yoshi-machi-t-240.png（resource・画面 main）— v278：24／初 11-27 10:51・最後 11-27 10:51
 - 【panel】読み込み失敗：IMG cat0-w.png（resource・画面 main）— v279：20／v290：1／v295：1／v296：1／初 11-27 12:52・最後 12-07 22:52
 - 【panel】読み込み失敗：IMG cat4-w.png（resource・画面 main）— v279：20／v288：1／v296：1／初 11-27 12:52・最後 12-07 22:52
-- 【panel】読み込み失敗：IMG cat1-w.png（resource・画面 main）— v282：1／v284：1／v292：1／v296：2／初 11-27 15:44・最後 12-07 22:52
+- 【panel】読み込み失敗：IMG cat1-w.png（resource・画面 main）— v282：1／v284：1／v292：1／v296：3／初 11-27 15:44・最後 12-07 22:52
 - 【本体】声の部品が欠けた：2本 advy-4ac83ccd(予) advy-8f3b0929(予)（voice・画面 -）— v1552：1／v1561：1／v1562：1／初 11-27 19:32・最後 11-28 14:11
 - 【本体】声の部品が欠けた：2本 advy-249c5b04(予) advy-1a9f219e(予)（voice・画面 -）— v1552：1／v1555：1／初 11-27 19:13・最後 11-27 21:13
 - 【本体】声の部品が欠けた：2本 advy-8f3b0929(予) advy-4ac83ccd(予)（voice・画面 -）— v1552：1／v1562：1／初 11-27 19:33・最後 11-28 14:10
@@ -75,6 +75,8 @@
 - 12-07 22:52　v296　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=296 pubver=net lazy=0
 - 12-07 22:52　v296　読み込み失敗：IMG cat3-w.png　http=net refetch=ng online=1 sw=0 pagever=296 pubver=net lazy=0
 - 12-07 22:52　v296　読み込み失敗：IMG cat2-w.png　http=net refetch=ng online=1 sw=0 pagever=296 pubver=net lazy=0
+- 12-07 22:52　v296　読み込み失敗：IMG cat3-w.png　http=net refetch=ng online=1 sw=0 pagever=296 pubver=net lazy=0
+- 12-07 22:52　v296　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=296 pubver=net lazy=0
 - 12-07 22:52　v296　読み込み失敗：IMG cat4-w.png　http=net refetch=ng online=1 sw=0 pagever=296 pubver=net lazy=0
 - 12-07 22:52　v296　読み込み失敗：IMG cat0-w.png　http=net refetch=ng online=1 sw=0 pagever=296 pubver=net lazy=0
 
