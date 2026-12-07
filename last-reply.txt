@@ -1,16 +1,37 @@
-刻: 2026-12-07 16:11:54
-件名: 枠 522・523：パネルの絵の読み込み失敗を調べる（522）・失敗の訳を知らせに残す仕掛け（523）
+刻: 2026-12-07 17:31:40
+件名: 枠 519・520：文の段（棚43→35・25・26→36）・読みの残り・声を一度で・棚42、520 の声と札
 
-You've hit your usage limit: the 5-hour window was at 99% at 16:10 and resets at 16:50. Weekly usage is 85%. I've stopped.
+I'm partway through frames 519 and 520. Since last time, 517 is published (v1572) and you can stop waiting on it.
 
-**Done this turn:**
-- **516 check:** no reboot happened in the 15:00 hour. The machine last booted at 03:02:17, and the reboot task now runs only at 03:00 (next on 12-08). The confirmation card is on the bridge.
-- **New frames received:** 521, 522 and 523 are marked received on the bridge and logged.
-- **522/523 queued:** card-out had marked their steps done and auto-closed their ledger row. I reset the steps to not started and the row to open ("未了") by hand.
+**517, done:**
+- v1572 is live; the public `ver.txt` returns 1572.
+- 1,203 edits went in and 2,566 new voices were made; counted the way the device requests voices, none of 11,910 are missing.
+- No two dialects end up with identical lines.
+- The commit closes shelf 5. The card is on the panel and the bridge.
 
-**Left:**
-- **517:** still waiting for your answer on y1207-1602. The 1,203 edits are uncommitted in my working copy of the main page, and the cloud should have finished the 2,566 voices. The remaining steps are v1572, the lines file, the voice list, and one push that closes #5.
-- **520, then 519:** 520's dialect edits are dry-run only. 519 hasn't started.
-- **522 and 523:** these start after 16:50.
-  - 522 is investigation only: find which cause it is, with evidence, count the failures since 12-01, and check the one-report-per-hour limit.
-  - 523 adds a failure reason to the panel's image-error reports, then a test with a missing image.
+**520, text done in my working copy, not published:**
+- **Aomori, Okinawa and Kyoto-え edits:** 722 are in. Held back:
+  - 81 butler-Aomori edits, because your table says butler stays standard polite.
+  - 8 wording changes with no cited source.
+  - 410 whose old text is gone from the page or matches more than once.
+- **Identical dialect lines:** still 0. The edits need 1,605 new voices, queued for one cloud run.
+- **Shelf 20:** the watchtower has a new "標本の手：OFF/ON" toggle. When on, it deals hands from the specimen box and shows their dora line (ドラ X→Y), and the answer counts that dora.
+- **Shelf 37 ①:** after a photo import, if you correct tiles before judging, the device keeps a versioned record of what was read and what you changed it to. It stays in this device's localStorage only (last 100 records), and the photo reader itself is untouched.
+- The recording logic works in a sandbox test.
+- Both shelves 20 and 37 still need checking on a real device.
+
+**519 so far:**
+- **The ~20 "remaining misreadings" from 512:** these were judged from stale kana. `say()` and the stored readings are already correct, and 5,159 of the 5,160 voices on the redo list were remade after the fix. The one that wasn't (`advy-0a95101b`) is queued for remake.
+- **Dictionary hole:** confirmed. Every cloud voice job logs that `voice-user-dict.json` can't be found, because the workflow's checkout list left it out. I've added it.
+- **Shelf 42:** stopped. There are still no legitimate Mortal weights (frame 127's decision). If you're OK using majiang-ai, the engine the game is already calibrated against, as the "strong player", I can measure the 130 sample hands with it. That's your call.
+- **Shelves 43, 35/25/26 and 36:** not started. A subagent is rebuilding the 篩 checker's flag counts on the current page so I can work out how to bring them to 0.
+
+**522 (photo-import image failures), investigation only, nothing changed:**
+- Not a service worker (甲), not image renames (乙), not lazy loading (丙). The panel has no service worker and no lazy loading, and every failing image still exists and returns 200.
+- Both 11-27 bursts came from a page one version behind, right after a new version went out. Each burst arrived at ntfy within a single second, which looks like queued reports being delivered together.
+- Since 12-01 there have been only 6 failures, about one per new version, so it looks like a one-off at each version switch rather than an ongoing problem.
+- The hourly limit was bypassed in the 11-27 burst (39 reports for one image); the cause is unconfirmed. 523's logging is meant to show it on the next failure.
+
+**523 hasn't started yet.**
+
+Weekly usage is 85% this week (cap 100%), resetting at 20:00. The new page edits stay unpublished until the combined voice run (519 + 520) finishes.
