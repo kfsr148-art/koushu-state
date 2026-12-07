@@ -1,34 +1,10 @@
-刻: 2026-12-07 19:48:44
+刻: 2026-12-07 19:49:13
 件名: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
 
-Your usage limit was reached, so I stopped here. v1573 is pushed but not yet confirmed public; the 519/520 cards and the final 533 card are still to post.
+At 19:48 the new watchdog caught `watch-notify` after it had stopped for 7 minutes and restarted it (frame 529, working live). I've marked that inbox line done, and the inbox is now empty.
 
-**Done:**
-- **v1573 pushed (ed69b8333):**
-  - The 263 line fixes, which bring the line checker to 0 flags for standard and the 7 adult dialects, plus one hakata fix.
-  - 520's 722 Aomori/Okinawa/Kyoto rewrites.
-  - The sample-hands button and the photo-correction record.
-  - All 1,836 new voices. Nothing is missing, no two dialects have identical text, and the published voice list now holds 32,179 voices.
-  - The commit closes shelves 20 and 37.
-  - Syntax check and line extraction passed. The cloud check runs on this push, and the site only updates if it passes.
-- **528–532 (cards out):**
-  - New bridge signals now reach me mid-task. Tested live: the line showed up seconds after it was added.
-  - The budget watcher no longer presses Esc (your ヨシ via 532).
-  - The wakers press Enter on leftover input-box text instead of backing off.
-  - The watcher scheduled tasks restart on failure, and `watch-notify` is restarted if it goes quiet for 6 minutes.
-  - If a step is waiting on your decision but no question card exists, I now get an inbox reminder. That gap is why the panel showed 「ヨシ待ち なし」.
-- **533:**
-  - Three helpers started at 19:26, and an interim card is on the bridge.
-  - Shelf‑42 review (`reports/w533-s42-review.md`): most attack mismatches come down to which honor tile to cut first. The game always cuts 東 first. Seven advice sentences look wrong.
-  - Stall report (`reports/w533-stalls.md`): 18 stalls today, and 10 holes still open, each with a proposed fix.
-  - I stopped the third helper (shelves 43/35/25/26/36) to save usage.
-
-**Left:**
-1. Confirm the public `ver.txt` shows 1573, then post the 519 and 520 cards.
-2. Post the final 533 card. The third helper's results (shelves 43/35/25/26/36) weren't collected; rerun it.
-3. The CLAUDE.md rules from 528–531 (rule 50): the permission check blocked my edit. The draft is in `reports/w532-claude-md-draft.md`, and it's waiting as ヨシ y1207‑1939 on the panel.
-4. Not built: frame 528's 「止め」 restart, which would close and reopen the window. Urgent frames now reach me mid-task instead.
-5. Open holes from the stall report. The worst are:
-   - Helper activity looks like window activity, so nothing wakes a stopped window.
-   - An Esc doesn't start the waker.
-   - Watchers writing tracked files break my rebases.
+Your usage limit has been reached, so I'm stopping here. Still to do:
+- Confirm the public `ver.txt` shows 1573, then post the 519 and 520 cards.
+- Post the final 533 card. The shelf 43/35/25/26/36 sieve helper was stopped before it finished, so its results still need a rerun.
+- Approve ヨシ y1207‑1939 (the CLAUDE.md rule 50 draft) on the panel.
+- Fix the open holes listed in `reports/w533-stalls.md`.
