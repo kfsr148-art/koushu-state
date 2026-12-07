@@ -1,32 +1,29 @@
-刻: 2026-12-07 17:58:33
-件名: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
+刻: 2026-12-07 18:47:34
+件名: 枠 528〜531：受け取り口と起こし係の作り直し（止まらない・並べる・最後までやり切る）
 
-I've posted the 517 card. Frame 523 is built and pushed but not yet public, and 519 is waiting on a subagent's draft edits; nothing new is published since v1572.
+I've carded 523 and made one of the 531 fixes live. The other 531 fix was blocked by the permission check and needs your decision, and the 528 worker design needs one too.
 
-**523 (why panel images fail to load):**
-- When the panel fails to load an image, it now fetches the same URL once more, bypassing the cache, and adds a reason line to the error report:
-  - the HTTP code of that retry, or `net` if the network failed;
-  - whether the retry succeeded;
-  - whether the phone was online;
-  - whether a service worker was in control;
-  - the page's version compared with the published version;
-  - whether the image was set to load lazily.
-- This only happens on reports the hourly limit already lets through, so the limit is unchanged.
-- `~/.claude/client-errors.js` now saves that line and adds a "reasons" section (newest 20) to `client-errors.md`.
-- Test against a local copy, not the real topic: a missing image produced `http=404 refetch=ng online=1 sw=0 pagever=296 pubver=296 lazy=0`. The fake-message test of the counter also passed.
-- Five new watch checks are in `panel-check.js`. Syntax plus section ⑰ pass (60 checks); the full static run times out locally in a long section I didn't change.
-- Panel v296 is pushed (77caf39ac) but not public yet: the public `panel-ver.txt` still says 295. The card goes out once it shows 296.
+**What went through:**
+- **523:** panel v296 is public and its card is out. When a panel image fails to load, the error report now says why (retry status, online, service worker, page vs. published version, lazy loading).
+- **Why frames 524–531 waited (529‑一):**
+  - 17:42–17:58: I was mid-task, so the signals queued as designed. The waker woke me the moment I stopped.
+  - 18:03: the budget watcher pressed Esc because 523 went over its frame budget. An Esc interrupt doesn't trigger the waker.
+  - 18:05 and 18:09: the backup waker saw text in the input box and backed off.
+  - Nothing restarted me until your 「続けて」 at 18:10.
+  - Not the cause: removing the 15:00 reboot, the usage limits, or a dead watcher.
+- **First 531 fix (live):** the wakers no longer back off when the input box has text. They press Enter to send it, and send `next` on the next round if I'm still idle. The resident watcher was restarted (18:46) so the change took effect.
+- **Snapshot age (530‑三):** the snapshot and the digest now open with "写した刻 …". The digest marks a snapshot older than 5 minutes as 「古い（N分前）」.
+- **Publishing at 17:00 (528‑四):** there were no competing pushers. GitHub cancels a waiting deploy when a newer one queues; v1572 still went public. The real damage was local: the watchers write tracked files, and when I rebased onto them my uncommitted page edits dropped out twice. I restored them both times.
+- **524:**
+  - The 16:07 check failure came from a voice commit that landed before the voice list was updated. Later runs passed and v1572 is public; nothing to fix.
+  - The shelf‑42 agreement run is in the cloud. It compares the advice's discard with the open majiang‑ai engine on the 130 sample hands. On the 3‑hand test, 2 of 3 agreed.
+- **519:** all 263 line fixes are in the page. The checker now flags 0 lines for standard and the 7 adult dialects, and the dialect checker's counts only went down. Not committed yet; it goes out as v1573 with the combined voice run.
+  - Three of those 263 are Aomori lines that the checker misread (it took dialect words as この). I only reordered words there; you may want to reject them.
+- **Usage:** the week is at 89%.
 
-**521:** closed as replaced by 522. 522's card went out earlier; its bridge card goes out with 523's.
+**Decisions for you:**
+1. **Budget watcher (531):** it presses Esc on me when a frame goes over budget or seems to spin. 531 allows only three stops: waiting for your ヨシ, the weekly cap, and a permission screen. The permission check blocked my change, so it needs your OK or your own edit. While it stays as is, a budget overrun can still freeze me for up to 26 minutes like today.
+2. **Workers (528):** a worker launcher already exists in `inbox-watch.ps1`, switched off since 11‑19. It runs `claude -p --dangerously-skip-permissions`, so I won't switch it on as is. I'd rebuild it with read-only tools (Read, Grep, Glob), as `shadow-run.js` already does, with the watcher writing the results. This probably needs your OK as well.
+3. **百語 (shelf 43, still open):** reattach the word line so all 98 words show, or count what's already in the written lines?
 
-**519:**
-- **Sieve:** the flag counts are reproduced on the current page: standard 29, dialects 24–46, toddler 224.
-- **Real fixes:** standard plus the 7 adult dialects have 263 flags, mostly repeated sentence endings and pronouns like それ/あれ. A subagent is drafting the fixes and re-checking them on a copy. I'll review and apply them; no file in the repo has been edited.
-- **Over-detection:**
-  - The toddler flags come from checkers that expect standard spelling.
-  - The 96 butler-Aomori flags come from a rule that's out of date since frame 477.
-- **Dictionary fix:** the workflow fix that lets cloud voice jobs read `voice-user-dict.json` is committed, along with 520's 1,605 queued voices and the one remake.
-
-**Decision for you (百語):** frame 501 deliberately stopped attaching the separate mahjong-word line, so each persona×dialect only shows about 22 of its 98 words on screen. All 98 would show if that line came back. Should I reattach it, or count shelf 43 as meeting "百語" by what's in the written lines?
-
-**Working copy:** the page edits for 520 (722 dialect edits, the sample-hands toggle, the photo-correction record) are still uncommitted. Pushing other files dropped them from the working tree twice; I restored them from git's stash both times and keep a backup copy before each rebase. They go out as v1573 together with the combined voice run once 519's text fixes are done.
+Should I edit the budget watcher to stop pressing Esc, and rebuild the inbox-watch worker launcher with read-only tools?
