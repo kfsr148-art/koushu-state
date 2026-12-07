@@ -1,19 +1,24 @@
-刻: 2026-12-07 15:50:26
+刻: 2026-12-07 16:01:58
 件名: 枠 517：棚5 の判定の一言の直し案（7人格）を本体へ入れ、変わった文の声を雲で作り直す
 
-Frame 517 is waiting on the cloud and the main page isn't published yet.
+I've received frames 519 and 520, and frame 517's main page still isn't published. 517's voices are being made in the cloud: 1,440 of 2,566 were done at 15:59, and the run should finish around 16:08.
 
-- **518:** done. This week only (until the 20:00 weekly reset), the 95% weekly stop is lifted and I'll go up to 100%; next week it returns to 95%. Weekly usage was 80% at 15:28.
-- **513 continuation:** done. All 281 voices you approved are live; the sample `advy-09417b60` now returns 200. Counted the way the device requests voices, 0 of 11,436 are missing. Shelf 56 is closed. Shelf 46 stays open until I've checked the device error log for new missing-voice errors.
-- **517:** shelf 5's edits are applied to the main page in my working copy, not committed yet.
-  - **Edits:** 1,203 applied; `analyze()` and `bestShapeOneSuit` are untouched, and the syntax check passes.
-  - **Held back as you asked:** 469 Aomori, 481 Okinawa and 271 Kyoto-え edits.
-  - **Skipped:** 349 edits whose "before" text is no longer on the page, 117 whose text appears more than once, and 28 that were already in.
-  - **Identical dialect lines:** 0 before and after.
-  - **Voices:** the edits need 2,566 new voices (about 54MB). That takes the public bundle to roughly 900MB, still under the 1GB cap. They're queued in the voice script and pushed, and the cloud is making them now (run 47766849163).
-  - **Order:** I'm holding the page back until the voices exist, so players don't hit missing voices in the gap.
-  - **Next, when the voices arrive:** move them in, confirm 0 missing, bump to v1572, re-extract the lines file (`serifu.txt`), rebuild the voice list, and push once with "Closes #5". Then I'll check the public `ver.txt` and post the card.
+**Next, once the voices arrive:**
+1. Commit 517 as v1572 (with "Closes #5") and confirm the public `ver.txt`.
+2. Start 520 by applying the held-back Aomori, Okinawa and Kyoto-え edits.
+3. Do 519's text and reading fixes.
+4. Make all the new voices in one cloud run.
+5. Do 520's shelf 20 (sample-hand button) and shelf 37 (photo-import log).
 
-The card will include 2–3 before/after samples per persona of the held-back Aomori, Okinawa and Kyoto-え edits for you to judge. They're drafted in `C:\Users\user\AppData\Local\Temp\claude\s\675341427778\scratchpad\w517-samples.txt`.
+**520's dialect edits, from a dry run on the current copy:** 722 would go in.
+- **81 butler-Aomori edits held back:** they turn butler's lines into ごえし, but your table says butler stays standard polite in Aomori, and 520 only lists お嬢様, マダム and 先生 for Aomori.
+- **8 edits held back:** they change wording with no cited source.
+- **410 skipped:** 327 have "before" text no longer on the page, and 83 match more than once.
+- **On the page:** お嬢様 keeps どすえ in Kyoto, and 先生 and 軍師 don't get it.
 
-The old voices for the replaced lines still ship. Removing them wasn't part of 517, so I've left them.
+The card will include 2–3 samples per persona and how to undo.
+
+**Other updates:**
+- The 518 card is now on the bridge.
+- Weekly usage is 81% (15:49), with the cap at 100% this week.
+- `bridge-pick` also lists many old frames (back to 142) as received with no card. Those are from November and I haven't gone back to post cards for them.
