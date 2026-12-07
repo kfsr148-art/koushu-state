@@ -1,6 +1,19 @@
-刻: 2026-12-07 15:25:51
-件名: 枠 513 の続き：片付けた声 281本を雲で作り直して戻す（y1207-1423 にヨシ）
+刻: 2026-12-07 15:50:26
+件名: 枠 517：棚5 の判定の一言の直し案（7人格）を本体へ入れ、変わった文の声を雲で作り直す
 
-All 281 voices you approved are made and added to the public voice list. Counted the way the device requests voices, none of the 11,436 are missing now. The deploy that publishes them is still running: a sample voice (`advy-09417b60`) still returns 404 on the public site.
+Frame 517 is waiting on the cloud and the main page isn't published yet.
 
-A cloud wait is registered on that deploy. When it finishes I'll confirm the sample voice is live, post the card, and close shelves 46 and 56.
+- **518:** done. This week only (until the 20:00 weekly reset), the 95% weekly stop is lifted and I'll go up to 100%; next week it returns to 95%. Weekly usage was 80% at 15:28.
+- **513 continuation:** done. All 281 voices you approved are live; the sample `advy-09417b60` now returns 200. Counted the way the device requests voices, 0 of 11,436 are missing. Shelf 56 is closed. Shelf 46 stays open until I've checked the device error log for new missing-voice errors.
+- **517:** shelf 5's edits are applied to the main page in my working copy, not committed yet.
+  - **Edits:** 1,203 applied; `analyze()` and `bestShapeOneSuit` are untouched, and the syntax check passes.
+  - **Held back as you asked:** 469 Aomori, 481 Okinawa and 271 Kyoto-え edits.
+  - **Skipped:** 349 edits whose "before" text is no longer on the page, 117 whose text appears more than once, and 28 that were already in.
+  - **Identical dialect lines:** 0 before and after.
+  - **Voices:** the edits need 2,566 new voices (about 54MB). That takes the public bundle to roughly 900MB, still under the 1GB cap. They're queued in the voice script and pushed, and the cloud is making them now (run 47766849163).
+  - **Order:** I'm holding the page back until the voices exist, so players don't hit missing voices in the gap.
+  - **Next, when the voices arrive:** move them in, confirm 0 missing, bump to v1572, re-extract the lines file (`serifu.txt`), rebuild the voice list, and push once with "Closes #5". Then I'll check the public `ver.txt` and post the card.
+
+The card will include 2–3 before/after samples per persona of the held-back Aomori, Okinawa and Kyoto-え edits for you to judge. They're drafted in `C:\Users\user\AppData\Local\Temp\claude\s\675341427778\scratchpad\w517-samples.txt`.
+
+The old voices for the replaced lines still ship. Removing them wasn't part of 517, so I've left them.
