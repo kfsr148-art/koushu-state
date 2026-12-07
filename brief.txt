@@ -1,4 +1,4 @@
-stat: 作業中
+stat: 待ち
 head: ヨシ待ち、、、。
 subj: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
 sNow: 無い絵の試しで欄を確かめ・札 (3/4)
@@ -9,6 +9,6 @@ rl: s 99% sr 21:50 w 95%
 fable: 43% リセット 20:00（API 19:41）
 card: 12/07 19:47:53 ✅ 終わりました（返事不要） / 途中の札（20:00 の戻りの前）。三本は 19:26 に同時に走り出した。
 ura: 下請け1本動作中（533-1 sieve li…）／直近 19:41 533-3 today'… 終、19:35 533-2 shelf … 終、18:50 Draft shelve… 終／雲 自動検査と配信 走行中（19:44〜）・直近 19:47 自動検査と配信＝速い版（node check…で落ちた、19:23 …
-reply: 2026-12-07 19:18:05 枠 528〜531：受け取り口と起こし係の作り直し（止まらない・並べる・最後まで…
-replyBody: I started the combined 519/520 voice run in the cloud: 1,836 voices, about 35 minutes. The page itself (v1573) goes out once the voices are back. - **What's in the run:**   - 520's 1,605 rewrites.   -
+reply: 2026-12-07 19:49:13 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
+replyBody: At 19:48 the new watchdog caught `watch-notify` after it had stopped for 7 minutes and restarted it (frame 529, working live). I've marked that inbox line done, and the inbox is now empty. Your usage 
 wait: 1
