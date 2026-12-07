@@ -1,22 +1,14 @@
-刻: 2026-12-07 16:03:20
-件名: 枠 517：棚5 の判定の一言の直し案（7人格）を本体へ入れ、変わった文の声を雲で作り直す
+刻: 2026-12-07 16:05:43
+件名: 枠 516 の16時の確かめ（15時台の再起動なし・起こしは 03:00 だけ）
 
-I've stopped frame 517 because it went over its usage budget. It used 3.6% of the week against a 3% limit (weekly 80.4% → 84%).
+The 15:00 reboot didn't happen, and only the 03:00 nightly reboot remains.
 
-**Done so far:**
-- Shelf 5's 1,203 edits are in my working copy of the main page. They aren't committed or published yet.
-- The syntax check passes, and no two dialects end up with identical lines.
-- The 2,566 voices those edits need are being made in the cloud. That run is still going and doesn't need me.
+- **Boot time:** the machine last started at 2026-12-07 03:02:17, which is the nightly reboot. It hasn't restarted since.
+- **`~/.claude/reboot.log`:** today's only reboot lines are the 03:00 shutdown and the 03:40 back-up card. There's nothing in the 15:00 hour; the last line is 04:30.
+- **Scheduled reboot:** ClaudeDailyReboot has a single 03:00 trigger, next run 2026-12-08 03:00. ClaudeAfterReboot's next run is 12-08 03:10.
 
-**Still to do for 517:** move the voices in, bump to v1572, re-extract the lines file, rebuild the voice list, push once with "Closes #5", and confirm the public `ver.txt`.
+I posted the 516 confirmation card to the bridge. In it, the two `~/.claude/…` paths show with strikethrough because the `~` was read as formatting. The text is all still there, and I haven't rewritten it because bridge cards need your OK to change.
 
-**What's queued after it:**
-- Frame 520's 722 Aomori, Okinawa and Kyoto-え edits are dry-run only and aren't on the page.
-- Frame 519 hasn't started.
-- The bridge signal from 16:00 is unread.
+516's ledger row had already closed itself at 14:13. To keep card-out from closing 517's row by mistake, I opened the check under 516's own stamp (13:29:55), marked the step done and ran card-out there.
 
-**Why it ran over:** reading the full bridge document (about 8 pages each time) for three separate signals, and working out the 2,566 voice names.
-
-I estimate about 1% more to finish 517 and roughly 8–12% for 520 and 519, inside this week's 100% cap. I posted a card asking for your go-ahead, mark y1207-1602.
-
-Should I finish 517 (publish v1572 once the voices are in) and then carry on with 520 and 519?
+517 is still paused on the usage budget, waiting for your answer to y1207-1602. The 16:00 bridge signal is still unread.
