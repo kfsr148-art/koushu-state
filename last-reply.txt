@@ -1,8 +1,14 @@
-刻: 2026-12-07 20:08:38
-件名: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
+刻: 2026-12-07 21:51:39
+件名: 枠 533：急ぎ・読むだけの下請け三本（篩の一覧と直し案・棚42 のずれた局・今日の止まり）
 
-v1573 passed its check and the deploy reported success, but the public site still serves 1572. A second deploy that started at 20:04 was still running when I last checked, so the site may update when it lands.
+v1573 is public and its cards are out. The re-started 533 helper is still running, so 533 isn't finished.
 
-I've set a 10‑minute timer, and the watcher will wake me then. If the site shows 1573, I'll post the 519 and 520 cards. If it still shows 1572, I'll find which deploy published the older version and fix it.
+**Done since the reset:**
+- **v1573 is public.** The check and deploy both passed, and the public `ver.txt` returned 1573 at 20:16. The 519 and 520 cards are on the bridge and the panel. Each has one line per item, how to undo it, and what to check on the device.
+- **To check on the device:** a 「標本の手：OFF」 button should appear on the watch screen. Pressing it should switch it to ON and show the sample-box hand and the dora.
 
-The 5‑hour usage window is at 100% until 21:49, so I'm doing only this until it resets.
+**In progress (533‑一):** the helper is reading shelves 43, 35, 25, 26 and 36 and will write `reports/w533-sieve-list.md` and `reports/w533-sieve-proposals.json`. When it reports back, I'll commit those and post the final 533 card. 533‑二 (shelf 42) and 533‑三 (today's stalls) are already done and committed.
+
+**Still waiting on you:**
+- ヨシ y1207‑1939, to add rule 50 to CLAUDE.md (draft in `reports/w532-claude-md-draft.md`).
+- The 10 open holes in `reports/w533-stalls.md` are proposals only; none are fixed yet.
