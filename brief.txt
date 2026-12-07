@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待機中
+head: ヨシ待ち、、、。
 subj: 枠 512：声の漢字の読み違いをまとめて洗い出して直す（棚 #60・鶴翼など）
 sNow:  (4/4)
 mikomi: 90分 開始 12:20 書いた 14:24 終わり 15:54
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 43.1分＝直近24時間の3枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
 uraEnd: 14:37 (下請け 0本（1本 2.9分＝直近24時間 16本の中央値）・雲 2本（流れごと：自動検査と配信 15.6分＝直近7日 5本の中央値、自動検査と配信 15.6分＝直近7日 5本の中央値）)
 rl: s 39% sr 16:50 w 79%
-fable: 31% リセット 19:59（API 14:14）
-card: 12/07 14:22:43 ✅ 終わりました（返事不要） / 済み（15時の止めは 14:1x に入れた・夜の分は残した）。
+fable: 31% リセット 19:59（API 14:26）
+card: 12/07 14:26:47 ✅ 終わりました（返事不要） / この間にまとまった知らせ 4本
 ura: 下請け動作0／直近 13:53 Shelf 45 pan… 終、13:49 Shelf 39 key… 終、13:49 Shelf 19 rea… 終／雲 自動検査と配信 走行中（14:22〜）・自動検査と配信 走行中（14:18〜）・直近 14:21 公開の後の試し 成功、14:23 札と状態の配信 成功、14:13…
-reply: 2026-12-07 14:13:58 枠 516：15時の再起動を止める（夜の分は残す）
-replyBody: I did frame 516 (the urgent one) first, finished 514 and 515, and frame 512's remake still has 422 voices running in the cloud. **Frame 516 — stop the 15:00 reboot (in place at 14:1x, before 15:00):**
+reply: 2026-12-07 14:26:12 枠 512：声の漢字の読み違いをまとめて洗い出して直す（棚 #60・鶴翼など）
+replyBody: The frame 512 remake is done and its card is posted; shelf 60 closes when the deploy picks up the final commit. - **Frame 512:** of the 4,087 voices that needed fixing, 4,035 now read correctly, inclu
 wait: 0
