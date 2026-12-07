@@ -1,8 +1,20 @@
-刻: 2026-12-07 18:58:30
+刻: 2026-12-07 19:18:05
 件名: 枠 528〜531：受け取り口と起こし係の作り直し（止まらない・並べる・最後までやり切る）
 
-No steps are left that I can run without your answer, and the inbox is empty.
+I started the combined 519/520 voice run in the cloud: 1,836 voices, about 35 minutes. The page itself (v1573) goes out once the voices are back.
 
-I've recorded the snapshot-time work as done. The panel rows (window, workers, watcher count, red alerts) are marked as waiting on your decision, and so is the final step (the CLAUDE.md rule plus the three tests). They both depend on how the workers and the 「止め」 restart are built, so they'll go out as one panel release once you decide.
+- **What's in the run:**
+  - 520's 1,605 rewrites.
+  - 230 sentence pieces from today's 264 line fixes. My first count found none; a full check of the table, splitting lines where the game fills in the tile or turn, found them.
+  - The one remake (和了 read as あがれば).
+- **Queue:** pushed as 35b41ff81. The page edits are not in that commit; they're still uncommitted and backed up.
+- **Wait:** registered, so the watcher wakes me when the run finishes.
+- **Then:**
+  - Pull the voices in.
+  - Confirm nothing is missing and no two dialects share identical text.
+  - Bump to v1573, run the checks and line extraction, and rebuild the voice list.
+  - Commit once, closing shelves 20 and 37, and post the 519 and 520 cards once the public site shows 1573.
+
+The four questions from my last message are still open. 528's workers, its panel rows and the CLAUDE.md rule stay on hold until you answer.
 
 Should I edit `~/.claude/budget-watch.js` so it no longer presses Esc, and rebuild the worker launcher in `inbox-watch.ps1` with read-only tools?
