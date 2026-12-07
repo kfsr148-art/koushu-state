@@ -1,8 +1,21 @@
-刻: 2026-12-07 23:40:59
+刻: 2026-12-07 23:51:02
 件名: 枠 537：速さ（段ごとの時間の内訳・写しは中身が変わった時だけ・押しをまとめて間を置いた再試し・5分超は雲）
 
-In 537 I've finished parts 一, 二 and 三; part 四 (anything over 5 minutes goes to the cloud) and the timing test are still to do. I've noted that in the work note so the panel doesn't show the job as stalled.
+Every frame in tonight's inbox is done and carded on the bridge (534–545). The inbox is empty and there are no ヨシ waits open. One thing is still yours: whether to commit the CLAUDE.md rules.
 
-Three helpers are still running: the panel change for 541 and 545, tracing where a refused action creates a ヨシ question, and timing tonight's frames. When they report back, I'll merge, push, and finish the 537 test run.
+- **No more ヨシ questions on refused actions (540/541):** the automatic 甲/乙 question is removed in two places: the window's `job-sync.js` and the cloud runs' `koushu-state/tools/order-finish.js`. A refused action now just adds one line to the card saying it wasn't retried and no permission was added.
+- **Panel v298 (541 三 / 545):** the ヨシ button is hidden when there are 0 waits, and the red rows in the 表の仕事 box are now the same size as the rows next to them, still red. It's pushed (`2753691e6`), but the public panel still shows v297 because the cloud check hasn't finished. The panel‑check needles that the helper added haven't been run anywhere yet; the cloud check will be their first run.
+- **Bridge (536/544):** archived to koushu‑state, then cut from 4,043 blocks to 60, so a read now fits on one page.
+- **Speed (537/542):**
+  - The watcher now pushes `state.json` and `brief.txt` in one push instead of two, and spaces its retries out.
+  - Time from receiving a frame to starting it dropped from a median of 31.8 minutes (534–537) to 2.1 minutes (538–545).
+  - Details are in `reports/w542-times.md`.
+  - 537 went over its usage estimate (weekly usage 4.7% → 6.7%), mostly from reading the old, huge bridge.
+- **Parallel helpers (543):** four helpers ran at the same time, each on separate files. The one I launched with its own git worktree hung the window for 12 minutes (23:22–23:34), so I'm launching helpers without worktrees from now on.
+- **Still open:** 20 ledger rows are marked open, all from November; the newest 6 are from 11‑19 and 11‑20. They're untouched.
 
-The CLAUDE.md rules 50–52 are still uncommitted in your working copy, because the permission check refused my commit. Should they go in? If yes, run `! git -C ~/Desktop/mahjong/koushu-handan commit -m "CLAUDE.md 作法50〜52" -- CLAUDE.md` yourself; if not, I'll undo the edit.
+The CLAUDE.md edit (rules 50–52: no ヨシ waits, move finished frames off the bridge, urgent first and run in parallel) is written but uncommitted. My commit of it was refused as weakening oversight, and I didn't retry. To keep the rules, commit them yourself:
+
+`! git -C ~/Desktop/mahjong/koushu-handan commit -m "CLAUDE.md 作法50〜52" -- CLAUDE.md`
+
+Otherwise I'll undo the edit. Do you want to keep CLAUDE.md rules 50–52?
