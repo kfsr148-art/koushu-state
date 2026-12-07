@@ -1,4 +1,6 @@
-刻: 2026-12-07 15:15:49
+刻: 2026-12-07 15:25:51
 件名: 枠 513 の続き：片付けた声 281本を雲で作り直して戻す（y1207-1423 にヨシ）
 
-The watcher's wake-up line was stale: the 281 voices were already off the archived list. The step ledger now marks the voice-making step as waiting on the cloud run. I'll add the 281 to the public voice list and write the card when that run finishes.
+All 281 voices you approved are made and added to the public voice list. Counted the way the device requests voices, none of the 11,436 are missing now. The deploy that publishes them is still running: a sample voice (`advy-09417b60`) still returns 404 on the public site.
+
+A cloud wait is registered on that deploy. When it finishes I'll confirm the sample voice is live, post the card, and close shelves 46 and 56.
