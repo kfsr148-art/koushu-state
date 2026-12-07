@@ -1,6 +1,12 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1796198180,
+        "message":  "枠 四百六十八：四百六十三の残り8件を senko 枝へ写す\n四百六十三の方言の段で検査の当たりが残った 8 件（幼児 7・博多 1）を、文・当たった検査の名・当たった訳のまま、koushu-state の senko 枝の senko/w463-nokori.md に写して押した（commit be371c0）。\n元：VAIO の reports/y1202-w463-yoji.json・y1202-w463-hakata.json に、四百六十三の篩（tools/w463-yoji-check.js・w463-hakata-check.js）を当て直した結果。訳は各 .md の「拾いすぎと判じた物」から。\n内訳：幼児 ら行 5（お嬢様・先生 toitoi、マダム tanyao・churen、軍師 ryuiso）・語尾の持ち主 1（一姫 ikk）・語尾の表 1（ずんだ shosangen）／博多 語尾 1（軍師 nito）。\n直していない（文・声・本体・パネルは触っていない）。\nファイル: koushu-state senko 枝 senko/w463-nokori.md",
+        "eid":  "e1796198177"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1796198063,
         "message":  "四百六十三の方言の段で検査の当たりが残った 8 件（幼児 7・博多 1）を、文・当たった検査の名・当たった訳のまま、koushu-state の senko 枝の senko/w463-nokori.md に写して押した（commit be371c0）。\n元：VAIO の reports/y1202-w463-yoji.json・y1202-w463-hakata.json に、四百六十三の篩（tools/w463-yoji-check.js・w463-hakata-check.js）を当て直した結果。訳は各 .md の「拾いすぎと判じた物」から。\n内訳：幼児 ら行 5（お嬢様・先生 toitoi、マダム tanyao・churen、軍師 ryuiso）・語尾の持ち主 1（一姫 ikk）・語尾の表 1（ずんだ shosangen）／博多 語尾 1（軍師 nito）。\n直していない（文・声・本体・パネルは触っていない）。\n",
         "eid":  ""
@@ -249,10 +255,5 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1794959901,
         "message":  "写せます（4件）"
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1794959773,
-        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n声をAACで作る：今の声のAAC化（convert）の雲の走りを待っている（v1506）\n（札が立たないまま次の仕事へ移っていた分）\n種類: 外待ち\n完了: 部品の声（y1118-0500）の走りは成功・974本が reports/voice-m4a-out に入った（34MB）。窓が塞がっていた訳＝私が長い手番の中で待っていた（268分起こせず）。再発防止：kumo-wait.ps1 に「15分起こせなければ Esc で一打止め＋受信箱へ入れ直し（5分おき・3回まで・3回目後に🪟）」を入れ構文OK・常駐を起こし直し。CLAUDE.md に作法38（長く待たない・立ち直り・不要確認は待たない・ヨシ条件内は止まらない）を追記。convert を起こして雲待ち登録。\nファイル: CLAUDE.md ~/.claude/kumo-wait.ps1 (bak-20261118m)\n\n［✅ 終わりました（返事不要）］\n37 から雲待ち y1118-0500（声をAACで作る・部品）が ready\n何をしたかの控えがありません（止まる側の書き忘れです）。"
     }
 ]
