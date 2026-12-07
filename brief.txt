@@ -1,14 +1,14 @@
-stat: 待ち
+stat: 検査中
 head: ヨシ待ち、、、。
 subj: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
 sNow: 無い絵の試しで欄を確かめ・札 (3/4)
 mikomi: 35分 開始 16:07 書いた 19:45 終わり 20:20
 omoteEnd: 20:20 (今の仕事 残り1段（始まり 16:07・見込み 35分（19:45 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 44.5分＝直近24時間の7枠の中央値）・見込みと実測の比 0.06（直近24時間 1組・参…)
 uraEnd: 20:03 (下請け 0本（1本 3.3分＝直近24時間 27本の中央値）・雲 1本（流れごと：自動検査と配信 15.4分＝直近7日 5本の中央値）)
-rl: s 99% sr 21:50 w 95%
+rl: s 99% sr 21:50 w 0%
 fable: 46% リセット 19:59（API 19:52）
 card: 12/07 19:52:34 ✅ 終わりました（返事不要） / 枠 528〜531：受け取り口と起こし係の作り直し（止まらない・並べる・最後までやり切る）
 ura: 下請け動作0／直近 19:47 533-1 sieve … 終（止めた）、19:41 533-3 today'… 終、19:35 533-2 shelf … 終／雲 自動検査と配信 走行中（19:48〜）・直近 19:57 公開の後の試し 成功、19:51 雲で回す 成功、19:50 自動検査と配信 成功
-reply: 2026-12-07 19:49:13 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
-replyBody: At 19:48 the new watchdog caught `watch-notify` after it had stopped for 7 minutes and restarted it (frame 529, working live). I've marked that inbox line done, and the inbox is now empty. Your 
+reply: 2026-12-07 20:01:50 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
+replyBody: v1573 is pushed but not public yet: its check is still running, and the public `ver.txt` still says 1572. The 5-hour usage window is at 100% until 21:49, so I'm stopping until then. The watche
 wait: 1
