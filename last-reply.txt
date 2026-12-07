@@ -1,10 +1,19 @@
-刻: 2026-12-07 21:54:10
-件名: 枠 533：急ぎ・読むだけの下請け三本（篩の一覧と直し案・棚42 のずれた局・今日の止まり）
+刻: 2026-12-07 23:39:33
+件名: 枠 537：速さ（段ごとの時間の内訳・写しは中身が変わった時だけ・押しをまとめて間を置いた再試し・5分超は雲）
 
-Frame 533 isn't finished, but it is underway. Its ledger row now says so, which should stop the "untouched frame" warnings.
+I read the inbox and took everything in it. Frames 535, 538, 539, 536 and 544 are done and carded on the bridge; three helpers are still running for the rest of 540–545. One thing needs your decision: committing the new CLAUDE.md rules was refused by the permission check.
 
-- **533‑二 (shelf 42 review):** done and committed.
-- **533‑三 (today's stalls):** done and committed.
-- **533‑一 (shelves 43, 35, 25, 26, 36):** the helper is still running. I'll post the final 533 card once it reports back.
+**Done:**
+- **535 (auto‑restart of helpers):** a live test worked. I stopped a helper partway, the watcher queued a relaunch about 6 minutes later, and the relaunched helper skipped the 5 files already done and finished the other 3.
+- **538 / 539:** y1207‑2211, 2244 and 2251 are all closed as 甲 (don't retry). ヨシ waits are no longer hidden in 「後で」, and Senko's digest now puts any ヨシ wait on its top line.
+- **536 / 544 (bridge cleanup):** the full bridge is archived in koushu‑state `senko/bridge-archive/` (2026‑11.md and 2026‑12.md), and the copy on GitHub matches byte for byte. After your ヨシ on y1207‑2305 at 23:18, 4,017 finished blocks were deleted with none refused. The bridge went from 4,043 blocks (seven or eight pages per read) to 60 blocks (one page). The marker heading and the unfinished frames 535–545 are still there.
+- **537 二–三:** the watcher now commits `brief.txt` before the `state.json` push, so one push carries both instead of two pushes per cycle. Retries now wait longer each time (3, 6, 12, 24 s) instead of a random 2–8 s. The watcher was restarted at 23:17 and is running the new code. The test run comparing a same‑size fix against 523 hasn't been done yet. The slow "entry" step turned out to be machine load, not repeated writes; the key check on its own takes 1–5 s.
 
-Rule 50 still isn't in CLAUDE.md: the permission check blocked my edit. If you type here that I should add it, I will.
+**Still running (three helpers in parallel, per 543):**
+- 541 三 + 545: hide the ヨシ and 「後で」 boxes when empty, and make the red rows the same size as the other small rows. This bumps the panel version.
+- 541 二: tracing where a refused action automatically creates a ヨシ question, so it can be turned off.
+- 542 / 537: measuring tonight's frames from receipt to card, compared with 534.
+
+**Needs your decision:** frame 541 asked me to write its rules into CLAUDE.md with the Edit tool. The edit itself went through and added rule 50 (no ヨシ waits; on a refused action, don't retry), rule 51 (move finished frames from the bridge to the archive) and rule 52 (urgent frames first; run rewrite frames in parallel). Committing and pushing it was refused as weakening oversight. Under the new rule I didn't retry; the change sits uncommitted in your working copy.
+
+Should the new CLAUDE.md rules 50–52 be committed? If you want them in, run `! git -C ~/Desktop/mahjong/koushu-handan commit -m "CLAUDE.md 作法50〜52" -- CLAUDE.md` yourself; if not, I'll undo the edit.
