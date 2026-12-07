@@ -1,14 +1,12 @@
-刻: 2026-12-07 21:51:39
+刻: 2026-12-07 21:53:46
 件名: 枠 533：急ぎ・読むだけの下請け三本（篩の一覧と直し案・棚42 のずれた局・今日の止まり）
 
-v1573 is public and its cards are out. The re-started 533 helper is still running, so 533 isn't finished.
+CLAUDE.md is still unchanged: your ヨシ y1207‑1939 from the panel arrived, but the permission check blocked my edit again. It treats a panel button relayed through the inbox the same as the bridge, not as an instruction typed here, so I haven't retried.
 
-**Done since the reset:**
-- **v1573 is public.** The check and deploy both passed, and the public `ver.txt` returned 1573 at 20:16. The 519 and 520 cards are on the bridge and the panel. Each has one line per item, how to undo it, and what to check on the device.
-- **To check on the device:** a 「標本の手：OFF」 button should appear on the watch screen. Pressing it should switch it to ON and show the sample-box hand and the dora.
+The text to add is everything from line 3 to the end of `reports/w532-claude-md-draft.md`. It's titled 「## 50. 受け取り口と二本の線・最後までやり切る」. Either of these works:
+- Paste that text at the end of CLAUDE.md yourself.
+- Type the instruction to add it in this window, not via the panel or the bridge, and I'll add it.
 
-**In progress (533‑一):** the helper is reading shelves 43, 35, 25, 26 and 36 and will write `reports/w533-sieve-list.md` and `reports/w533-sieve-proposals.json`. When it reports back, I'll commit those and post the final 533 card. 533‑二 (shelf 42) and 533‑三 (today's stalls) are already done and committed.
+The 533‑一 helper (shelves 43, 35, 25, 26, 36) is still running. When it reports back I'll commit its files and post the final 533 card.
 
-**Still waiting on you:**
-- ヨシ y1207‑1939, to add rule 50 to CLAUDE.md (draft in `reports/w532-claude-md-draft.md`).
-- The 10 open holes in `reports/w533-stalls.md` are proposals only; none are fixed yet.
+Should I add rule 50 from `reports/w532-claude-md-draft.md` to the end of CLAUDE.md?
