@@ -1,20 +1,34 @@
-刻: 2026-12-07 19:18:05
-件名: 枠 528〜531：受け取り口と起こし係の作り直し（止まらない・並べる・最後までやり切る）
+刻: 2026-12-07 19:48:44
+件名: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
 
-I started the combined 519/520 voice run in the cloud: 1,836 voices, about 35 minutes. The page itself (v1573) goes out once the voices are back.
+Your usage limit was reached, so I stopped here. v1573 is pushed but not yet confirmed public; the 519/520 cards and the final 533 card are still to post.
 
-- **What's in the run:**
-  - 520's 1,605 rewrites.
-  - 230 sentence pieces from today's 264 line fixes. My first count found none; a full check of the table, splitting lines where the game fills in the tile or turn, found them.
-  - The one remake (和了 read as あがれば).
-- **Queue:** pushed as 35b41ff81. The page edits are not in that commit; they're still uncommitted and backed up.
-- **Wait:** registered, so the watcher wakes me when the run finishes.
-- **Then:**
-  - Pull the voices in.
-  - Confirm nothing is missing and no two dialects share identical text.
-  - Bump to v1573, run the checks and line extraction, and rebuild the voice list.
-  - Commit once, closing shelves 20 and 37, and post the 519 and 520 cards once the public site shows 1573.
+**Done:**
+- **v1573 pushed (ed69b8333):**
+  - The 263 line fixes, which bring the line checker to 0 flags for standard and the 7 adult dialects, plus one hakata fix.
+  - 520's 722 Aomori/Okinawa/Kyoto rewrites.
+  - The sample-hands button and the photo-correction record.
+  - All 1,836 new voices. Nothing is missing, no two dialects have identical text, and the published voice list now holds 32,179 voices.
+  - The commit closes shelves 20 and 37.
+  - Syntax check and line extraction passed. The cloud check runs on this push, and the site only updates if it passes.
+- **528–532 (cards out):**
+  - New bridge signals now reach me mid-task. Tested live: the line showed up seconds after it was added.
+  - The budget watcher no longer presses Esc (your ヨシ via 532).
+  - The wakers press Enter on leftover input-box text instead of backing off.
+  - The watcher scheduled tasks restart on failure, and `watch-notify` is restarted if it goes quiet for 6 minutes.
+  - If a step is waiting on your decision but no question card exists, I now get an inbox reminder. That gap is why the panel showed 「ヨシ待ち なし」.
+- **533:**
+  - Three helpers started at 19:26, and an interim card is on the bridge.
+  - Shelf‑42 review (`reports/w533-s42-review.md`): most attack mismatches come down to which honor tile to cut first. The game always cuts 東 first. Seven advice sentences look wrong.
+  - Stall report (`reports/w533-stalls.md`): 18 stalls today, and 10 holes still open, each with a proposed fix.
+  - I stopped the third helper (shelves 43/35/25/26/36) to save usage.
 
-The four questions from my last message are still open. 528's workers, its panel rows and the CLAUDE.md rule stay on hold until you answer.
-
-Should I edit `~/.claude/budget-watch.js` so it no longer presses Esc, and rebuild the worker launcher in `inbox-watch.ps1` with read-only tools?
+**Left:**
+1. Confirm the public `ver.txt` shows 1573, then post the 519 and 520 cards.
+2. Post the final 533 card. The third helper's results (shelves 43/35/25/26/36) weren't collected; rerun it.
+3. The CLAUDE.md rules from 528–531 (rule 50): the permission check blocked my edit. The draft is in `reports/w532-claude-md-draft.md`, and it's waiting as ヨシ y1207‑1939 on the panel.
+4. Not built: frame 528's 「止め」 restart, which would close and reopen the window. Urgent frames now reach me mid-task instead.
+5. Open holes from the stall report. The worst are:
+   - Helper activity looks like window activity, so nothing wakes a stopped window.
+   - An Esc doesn't start the waker.
+   - Watchers writing tracked files break my rebases.
