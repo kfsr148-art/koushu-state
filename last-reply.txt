@@ -1,35 +1,6 @@
-刻: 2026-12-09 04:58:18
+刻: 2026-12-09 04:59:36
 件名: 枠 564：詰まり番を一つにまとめる
 
-I've posted cards for frames 557 through 561. Two pieces of work are still running: the cloud rebuild of the 125 misread voices (556) and hataraki-1's 詰まり番 (564). I'm stopping here until one of them finishes.
+I cleared the inbox. One of the items said the 557 watcher was found stalled for 11 minutes and restarted at 04:53, after the 04:47 fix. I'll add that to the 564 card, since 564 deals with stalls.
 
-**556 (misread voices)**
-- The 305 voices that had no text in the voice list are now in the voice-reading list. Across all 32,841 entries, the check finds 0 misreads.
-- One of my fixed spellings (ぷリュダンシュ) still produced a misread in the cloud kana run, so I changed it to ぷリュだんしゅ. A rerun of the kana for that voice is still to come.
-- The rebuild of the 125 voices is still running in the cloud. Once it's done I'll remove the temporary exceptions, check the published result, and post the card.
-
-**557 (the watcher stalls)**
-- The 17:42 watcher stall happened because Windows' WMI service froze for several minutes at a time.
-- I removed WMI from the watcher's critical path. I also restarted the resident watcher at 04:47 so the fix takes effect.
-- Some WMI calls are still left inside `inbox-watch.ps1`'s loop. While WMI is frozen, that loop can still run late.
-
-**558 (fewer notifications)**
-- "🪟 手伝いが長い" no longer rings. It still shows on the panel and is counted in the morning digest.
-- The three stall notices ring only after two restarts five minutes apart fail. They come as one notice headed with what you need to do, and the same reason rings at most once per 30 minutes.
-- I tested both with a fake sender; real ntfy did not ring.
-
-**559 and 560 (commander and worker models)**
-- Light frames no longer call the commander. The card head says whether it was called and why, and the panel shows "司令塔（呼ばない）".
-- Workers now default to sonnet, and the commander picks model and effort per task.
-- The test ran haiku (low), sonnet (medium) and opus (high), and the run records confirm each one actually ran.
-
-**561 (shorter CLAUDE.md)**
-- I made a cut-down `CLAUDE.md.new`: 1,100 lines down to 216, roughly halving what's loaded each turn.
-- The history moved to `docs/sahou-keii.md` with nothing deleted. A mapping table lists every rule and shows none were dropped.
-- Swapping it in for `CLAUDE.md` is your call; I didn't replace it.
-- The worker who wrote it flagged two places:
-  - 作法47's temporary suspension has passed its date but was left in.
-  - 作法46 ロ ("stop and ask") conflicts with 作法50 ("no yoshi waits"), so the new version follows 50.
-
-**564 (one stall checker)**
-- In progress. One step in its task list got marked done by mistake when I recorded the workers' results; job-sync has no undo, so I left it and will note it on the card.
+I'm stopping here. When the 125-voice cloud rebuild or hataraki-1's 564 work finishes, a notification will wake me.
