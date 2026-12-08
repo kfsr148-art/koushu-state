@@ -1,5 +1,12 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1796739136,
+        "message":  "枠 555：判定の言葉の声の読み違いを探して直す\n割った形：2本：物差し（hataraki-1）と声の道への組み込み＋512残り（hataraki-2）／順：雲の kana→突き合わせ→表→雲で声一度→check.yml（急ぎの後）（割り直し 21:27・前は 司令塔待ち：割り方は司令塔の返しで書き直す）。枠 555：判定の言葉の声の読み違いを、雲の kana 全件 32536本と新しい物差し tools/voice-yomi-gate.js で拾い（本物 524本）、表に12件足して 473本を作り直した（失敗0・欠け0・公開と一致）。声づくりの関門と check.yml の読みの段（台帳 reports/voice-kana.tsv）を入れ、雲で違い0・配信済み、わざと外すと落ちる。残り：小さいャュョ64本は既知の残りで通す・名簿に字が無い305本は未確かめ・片仮名の語は物差しが見ない。司令塔（fable）2本割り・働き手 opus 2人\nファイル: tools/voice-yomi-gate.js tools/voice-kana-merge.js tools/w555-plan.js tools/voice-m4a.js .github/workflows/voice-m4a.yml .github/workflows/check.yml voice-yomi-fix.json voice-yomi-allow.txt reports/voice-kana.tsv reports/w555-yomi-kouho.tsv reports/w555-512-nokori.tsv\n実測: 雲 check.yml 48073754119 全部 success・読みの段 32536行 違い0（既知の残り64）・わざと外した台帳で終了1・作り直し 399＋73＋1 失敗0",
+        "eid":  "e1796739130",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 雲待ちに登録できません（走りが拾えない・w555-dial）",
         "time":  1796735170,
         "message":  "件名: 枠 555 読み違いの声 399本の作り直し\n走りの一覧を引いても、workflow=voice-m4a.yml・repo=koushu-handan・sha=55b87dbab の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
@@ -326,13 +333,6 @@
         "time":  1796621297,
         "message":  "枠 512：声の漢字の読み違いをまとめて洗い出して直す（棚 #60・鶴翼など）\n枠 512（棚60）：今使う声 23,124本のカナを雲で総なめにし、漢字の続き 2,511種を読み合わせて読み違い 279語（447件）を見つけた（例 鶴翼→カクヨク・和了→ホーラ・么九→ヤオチュー・浮き→ウキ）。声に渡す読みだけを直す表 274件を say() に掛け、公開の声 4,087本と 513 の新しい声 1,073本＝5,160本を雲で作り直した。新しいカナで正しい読み 4,035/4,087（鶴翼＝カクヨク）、音の違う読み違いが約20本残る（次局→ジキヨク・落ち通す→オチトオシユ）。画面の字は替えていない。ピッ 0 は実機で未確認。棚60 は最後の押しで閉じる。\nファイル: voice-yomi-fix.json voice-advice-persona.js voice-plan/dial.txt voice-plan/parts.txt voice-advice-dial.txt voice-advice.txt voice-plan/redo.txt（外した） tools/voice-m4a.js .github/workflows/voice-m4a.yml\n実測: 言葉 2,511種／5,966通り・読み違い 279語・表 274件・作り直し 5,160本・正しい読み 4,035/4,087・残り約20本",
         "eid":  "e1796621295",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1796621207,
-        "message":  "この間にまとまった知らせ 4本\n\n［✅ 終わりました（返事不要）］\n枠 515：棚 39・45・54・40・20・37 を採用へ・19 から順に回す\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n完了: 枠 515：一、棚19 止めた（雲の入口 order-in.yml が 11-25 から走っておらず三日の条件が揃わない・何も止めていない）。二、棚39 済み・閉じた（鍵の台帳13本と期限の見張り・HANDAN_PUSH_TOKEN は期限不明で 12-23 ごろ切れる恐れ）。三、棚45 済み（panel v295・この枠で使った5時間枠の%・公開は確かめ中）。四、棚54 もう済んでいた・閉じた（三つの道とも推しが無ければ印を立てない）。五、棚40 作った・開けたまま（毎日21時の後のまとめ一枚・月曜に動かなかった数）。六、棚20 と 七、棚37 は本人の決め待ちで止めた（20＝切替の釦の名とドラの扱い／37＝直しの控えの置き場と棚53 との重なり。橋の札に書いた）。\nファイル: ~/.claude/key-watch.js ~/.claude/key-ledger.md ~/.claude/notice-daily.js ~/.claude/push-plan.ps1 ~/.claude/idle-wake.js ~/.claude/job-sync.js panel.html panel-view.js panel-check.js panel-core.js panel-ver.txt\n実測: 鍵の作り値 31/29/29二度目/13日 → 0/1/0/1枚・知らせのまとめの作り値 20:30 なし/21:05 一枚/22:00 なし・panel-check 組を減らして ✓219 ✗1（HEAD と同じ）\n実機: パネルの表の仕事の箱：ゲージのすぐ下に灰色の小さい字で「この枠で使った分 N%（見始めN%→今N%）」が出て、右で切れずに折り返す。版の字が panel v295\n\n［✅ 終わりました（返事不要）］\n枠 516：15時の再起動を止める（夜の分は残す）\n枠 516（急ぎ）：15時の再起動を 14:1x に止めた。再起動の仕掛けは予定表 ClaudeDailyReboot（03:00 と 15:00）だけで、15:00 の起こしと、それに付いた点検 ClaudeAfterReboot の 15:10 を外した（03:00・03:10 は残した・次は 12-08 03:00）。ClaudeUpdate（02:40・14:40）は更新だけで再起動しないので触っていない。報告の「毎週土曜の起こし」は weekly-reboot-after.ps1 の古い文で、「定時の再起動（毎日 03:00）」に直した。今日15時台に再起動が無い事は16時に札で確かめる。\nファイル: 予定表 ClaudeDailyReboot・ClaudeAfterReboot（写し ~/.claude/task-bak-20261207-516/）・~/.claude/weekly-reboot-after.ps1\n実測: 止めを入れた刻 14:1x（15:00 の前）・次の再起動 2026-12-08 03:00\n\n［✅ 終わりました（返事不要）］\n写せます（9件）\n\n［✅ 終わりました（返事不要）］\n枠 515：棚 39・45・54・40・20・37 を採用へ・19 から順に回す\n\n完了: 枠 515：一、棚19 止めた（雲の入口 order-in.yml が 11-25 から走っておらず三日の条件が揃わない・何も止めていない）。二、棚39 済み・閉じた（鍵の台帳13本と期限の見張り・HANDAN_PUSH_TOKEN は期限不明で 12-23 ごろ切れる恐れ）。三、棚45 済み（panel v295・この枠で使った5時間枠の%・公開は確かめ中）。四、棚54 もう済んでいた・閉じた（三つの道とも推しが無ければ印を立てない）。五、棚40 作った・開けたまま（毎日21時の後のまとめ一枚・月曜に動かなかった数）。六、棚20 と 七、棚37 は本人の決め待ちで止めた（20＝切替の釦の名とドラの扱い／37＝直しの控えの置き場と棚53 との重なり。橋の札に書いた）。\nファイル: ~/.claude/key-watch.js ~/.claude/key-ledger.md ~/.claude/notice-daily.js ~/.claude/push-plan.ps1 ~/.claude/idle-wake.js ~/.claude/job-sync.js panel.html panel-view.js panel-check.js panel-core.js panel-ver.txt\n実測: 鍵の作り値 31/29/29二度目/13日 → 0/1/0/1枚・知らせのまとめの作り値 20:30 なし/21:05 一枚/22:00 なし・panel-check 組を減らして ✓219 ✗1（HEAD と同じ）\n実機: パネルの表の仕事の箱：ゲージのすぐ下に灰色の小さい字で「この枠で使った分 N%（見始めN%→今N%）」が出て、右で切れずに折り返す。版の字が panel v295",
-        "eid":  "e1796621203",
         "pushedAt":  0
     }
 ]
