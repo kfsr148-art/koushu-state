@@ -1,6 +1,16 @@
-刻: 2026-12-09 05:15:59
-件名: 枠 562：settings.json の許し（autoMode）の下書き
+刻: 2026-12-09 05:22:03
+件名: 枠 556：枠555の残りを仕上げる（305本・片仮名の語・小さいャュョ64本・鈴だけで枠なし）
 
-Frame 562 is now closed in the ledger as "not done": I won't draft `settings.json` changes that widen my own permissions (作法50). If you want that autoMode rule, it needs to be added by you. Every frame from 556 to 564 has now been taken up; nothing is waiting untouched.
+Frames 556 through 564 are all closed, with their cards on the bridge. The inbox and the queue are empty.
 
-The only open item is 556: the cloud deploy of the 125 rebuilt voices is still running. I've registered it as a cloud wait, so the watcher will wake me when it finishes. Then I'll confirm the published version on the site and post the 556 card.
+The last open piece was 556: the 125 rebuilt voices are now live as version 1574. Two of them, downloaded from the public site, are byte-for-byte the same as the rebuilt files. The reading check finds no misreads across all 32,841 voices, with no exceptions left in the list.
+
+Earlier frames, in short:
+- **557/558:** The watcher stalls are fixed. The three "it's stuck" notices now ring only after two restarts fail.
+- **559/560/561:** Light frames no longer call the commander. Workers default to sonnet, with model and effort chosen per task.
+- **562:** I didn't draft the `settings.json` permission change; adding permissions is something you'd do yourself (作法50).
+- **564:** One stall watcher, `tsumari-ban.js`, has been checking every minute since 05:06.
+
+One thing waits on you: `CLAUDE.md.new` is ready (1,100 lines cut to 216). Swapping it in for `CLAUDE.md` is your call. Two places in it were flagged when it was drafted:
+- **作法47:** its temporary suspension has passed its end date, but I left the text in.
+- **作法46 vs 作法50:** 46 says to stop and ask, 50 says never wait for a yoshi. The new file follows 50.
