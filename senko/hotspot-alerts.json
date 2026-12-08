@@ -1,19 +1,54 @@
 {
- "at": 1796631987,
+ "at": 1796695983,
  "third": [
   {
    "key": "koushu-handan.html｜const ADV_TEXT｜1796472382",
    "file": "koushu-handan.html",
    "part": "const ADV_TEXT",
-   "n": 4,
+   "n": 6,
    "why": [
     "v1564 枠 四百七十七 段④：43・5・35・25・26 の書き文の助言を本体へ（標準＋八方言・14場面の見分け・測りに合わせた文・声は切ったまま ADV_W477_VOICE",
     "v1569 枠 504：判定の一言の語尾の二重 1,432件・言い直し 49件・動きの喩え 37件を直し、変わった文の声 1,794本を台帳へ",
     "v1570 枠 508：助言の切る牌の言い方 79か所を「〜から」から捨てる意味の言い回しへ（全人格×全方言・声 81本）"
    ]
+  },
+  {
+   "key": "koushu-handan.html｜const savedHand｜1796640469",
+   "file": "koushu-handan.html",
+   "part": "const savedHand",
+   "n": 3,
+   "why": [
+    "v1471 席を丸ごと外す：攻守の線を子に揃え、場風・自風の役牌を外し、場×席の格子と二段式・席の一行と親子の台詞・虎の親補正を除く。判定後の二択を「配牌攻守判定」「読取」に差し替",
+    "v1518：見張り台のクイズに審判の決め直しを通す（大1）・中ぶくれの条件を真ん中が重なる形に（大4）（枠 百四十一）",
+    "v1573 枠 519・520：篩の直し 263件＋博多1件・青森沖縄京都の言い替え 722件・標本の手の釦・写真取込の直しの控え・声 1836本を公開の台帳へ"
+   ]
   }
  ],
  "oneSided": [
+  {
+   "key": "94179689e｜panel-ver.txt",
+   "sha": "94179689e",
+   "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 88
+  },
+  {
+   "key": "94179689e｜panel.html",
+   "sha": "94179689e",
+   "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 88
+  },
+  {
+   "key": "94179689e｜panel-check.js",
+   "sha": "94179689e",
+   "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
+   "changed": "panel-view.js",
+   "missing": "panel-check.js",
+   "conf": 84
+  },
   {
    "key": "8db84a68b｜serifu.txt",
    "sha": "8db84a68b",
@@ -28,7 +63,7 @@
    "s": "v1572 枠 517：serifu-adv.txt の版表記を v1572 に（再抽出の続き）",
    "changed": "serifu-adv.txt",
    "missing": "koushu-handan.html",
-   "conf": 97
+   "conf": 98
   },
   {
    "key": "8db84a68b｜ver.txt",
