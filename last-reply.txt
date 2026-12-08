@@ -1,29 +1,6 @@
-刻: 2026-12-09 05:15:16
-件名: 枠 564：詰まり番を一つにまとめる
+刻: 2026-12-09 05:15:59
+件名: 枠 562：settings.json の許し（autoMode）の下書き
 
-The 125 misread voices are rebuilt, and the reading check now passes all 32,841 voices with no misreads and no exceptions left. The deploy that publishes them is still running in the cloud, so 556 isn't finished yet.
+Frame 562 is now closed in the ledger as "not done": I won't draft `settings.json` changes that widen my own permissions (作法50). If you want that autoMode rule, it needs to be added by you. Every frame from 556 to 564 has now been taken up; nothing is waiting untouched.
 
-**556 (misread voices)**
-- The cloud rebuilt all 125 voices, with 0 missing.
-- The reading check finds 0 misreads even without the exceptions list, so I deleted all three temporary exception blocks: the original 64 small-ャュョ voices, the 21 スーシー voices and the 40 found later.
-- The rebuild list is empty again.
-- I've registered the deploy (commit `65a24cb77`) as a cloud wait. When the check run returns, I'll confirm the published version on the site and post the 556 card.
-
-**564 (one stall watcher)**
-- I added a new watcher, `tsumari-ban.js`. It runs every minute, checks for the five stall patterns in one place and acts on its own. It only rings you if acting didn't fix things, and it doesn't use WMI.
-- It was tested on fake data with a fake sender:
-  - bell with no new frame: cleared in 240 s
-  - urgent frame stuck behind current work: 420 s
-  - spinning with no step progress: 60 s
-  - frame not picked up within 3 minutes: 420 s
-  - watcher stall: shown on the panel straight away
-- A window with workers running, or one that was actively working, was never stopped.
-- It has been running for real since 05:06. Real ntfy didn't ring in any test.
-- The panel's red lines now take this watcher's reading, so the same stall isn't checked in two places. The old spinning check in `budget-watch.js` is switched off.
-- The local `panel-check --static` would take about 70 minutes on the VAIO, so I left it to the cloud check.
-- One step of 564 in the task list was marked done too early by mistake; job-sync has no undo, so it's noted on the card.
-
-**558 (fewer notifications)**
-- "🪟 手伝いが長い" turned out to come from `idle-wake.js`, not where the worker looked. I changed it there: it no longer rings and is logged for the morning digest instead.
-
-Cards for 557/558, 559–561 and 564 are on the bridge. The one item from earlier that needs you: `CLAUDE.md.new` (1,100 lines cut to 216) is ready, and swapping it in for `CLAUDE.md` is your call.
+The only open item is 556: the cloud deploy of the 125 rebuilt voices is still running. I've registered it as a cloud wait, so the watcher will wake me when it finishes. Then I'll confirm the published version on the site and post the 556 card.
