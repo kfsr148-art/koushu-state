@@ -1,15 +1,28 @@
-刻: 2026-12-10 06:28:47
+刻: 2026-12-10 06:39:58
 件名: 枠 597・598：配る用の声のピーと小ささ（記録・前後の音・断りを言葉の声に・大きさをそろえる）
 
-Frames 597 and 598 are working on your PC, and the kit and zip are pushed (3be46858e). Only the card is left. I'm holding it until the three new voice clips are on the public site.
+Frames 597 and 598 are finished and live, and the card is on the bridge. No frames are waiting.
 
-- **Error messages are now spoken:** each of the three cases returns its own voice clip instead of beeps. I tested all three on your PC's gate:
-  - wrong password → 「合言葉が違うのじゃ」
-  - a non-雀魂 screen → 「雀魂の画面ではないようじゃ」
-  - no hand found → 「牌が読めんかった」
-- **Loudness:** every reply, including these, is now raised so its loudest point is −1 dB. A normal advice reply went from −8.4 dB to −1 dB at its loudest.
-- **Kit:** the distributed kit's gate and README have the same changes, and I rebuilt the zip and pushed it.
+- **The ピー:** it's not in the audio the gate sends. Each reply is just the joined speech clips plus 0.15 s of silence. The most likely source is the iPhone itself, and the first thing to try is Settings → Notifications → Shortcuts, where you can turn the sound off. Whether your original shortcut makes the same beep is still unchecked.
+- **Quiet voice:** every reply is now raised so its loudest point is −1 dB, up from −5 to −8 dB. Four replies measured before and after:
 
-**Not live yet:** the kit's gate downloads the clips from the public site, where they still return 404. Until the site updates, kit users get the beeps instead of the spoken messages. Your own gate reads the clips straight from this PC, so it already speaks them. The site check for this push is running, and I'm registered to be woken when it finishes. Then I'll confirm the clips are public and write the card.
+| Reply | Loudest point (before → after) | Average loudness (before → after) |
+|---|---|---|
+| 1 | −8.4 → −1 dB | −28.7 → −21.2 dB |
+| 2 | −5.2 → −1 dB | −27.9 → −23.8 dB |
+| 3 | −6.2 → −1 dB | −27.8 → −22.6 dB |
+| 4 | −8.4 → −1 dB | −27.8 → −20.5 dB |
 
-The ピー itself is still unexplained. The gate adds no chime, so it most likely comes from the iPhone side, and I haven't checked there yet.
+  Your original shortcut and the 配る用 one go through the same voice code in the gate, so they now come out at the same level.
+- **Spoken errors:** instead of beeps, each failure now says why:
+  - wrong password: 【伏せ】
+  - no hand found: 「牌が読めんかった」
+  - not a 雀魂 screen: 「雀魂の画面ではないようじゃ」
+
+  I played each one through the gate on your PC and all three came back.
+- **Spotting non-雀魂 screens:** the gate now checks how bright the area just above the hand row is. Your four real game screens all read exactly as before. The other screens that used to "read" 13 tiles (a social-media feed, the share sheet) are now refused instead.
+- **Public:** the kit (`phone-gate.js`, README, zip) and the three voice clips are on the public site and load correctly.
+
+The cards for 593 and 595/596 were already on the bridge (posted 05:06 and 05:44), and I noted that in this card.
+
+Your one step after 13:00 is unchanged: in a real 雀魂 hand, press the round button once. The advice should now be noticeably louder.
