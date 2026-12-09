@@ -1,26 +1,17 @@
-刻: 2026-12-09 14:45:44
-件名: 枠 574・575：何が一番使用量を食っているか（572 の台帳と既存の報告を読むだけ）
+刻: 2026-12-09 14:56:01
+件名: 枠 570・571：パネルと札の数を算用数字にそろえる（頭・番号・数え）
 
-Frames 574・575 are done, and the card went on the bridge at 14:44. I only read the existing reports and the 572 ledger. Nothing was re-measured, changed or stopped.
+Panel v304 is live: the cloud check passed and the public panel reads 304. I've posted the cards for 570・571 and 572・573 on the bridge, and every frame received today is now closed. The inbox and the waiting list are both empty.
 
-**Where the usage went** in the last 7 days (12-02 to 12-09), top 5:
-
-| # | What | Calls | Share | If stopped | Verdict |
-|---|---|---|---|---|---|
-| 1 | My own replies here (Opus); each reads about 230k tokens of context | 3,815 | 45% | Work stops | Can't stop |
-| 2 | General-purpose helpers on Opus; heavy on 12-07 | 1,602 | about 23% | Nothing in the trouble log | Unclear |
-| 3 | General-purpose helpers on Fable | 622 | 27% | — | Already shrunk |
-| 4 | Helper start-ups, each re-reading CLAUDE.md and memory | 144 | about 11% | Nothing in the trouble log | Can cut |
-| 5 | Forks, workers and the commander | — | about 11% | — | Workers stay |
-
-- **Fable (#3):** 97% of it came on 12-02 and 12-03, with frame 477 alone accounting for over half. It's small now.
-- **Start-ups (#4):** these are part of 227 large cache-write calls (15% of the total). The other cache-write calls by me are either compactions or re-reads; the ledger can't tell which.
-- **Workers (#5):** they are already cheap on Sonnet, so they stay.
-
-**If only one thing goes, cut #4, the helper start-ups.** Stopping them loses nothing on record. Sending helpers out in batches would cut how often that same reading is repeated.
-
-**The ledger doesn't match the panel's weekly %.** It explains only 30–55% of the rise: from the morning of 12-08 to now, the ledger shows 14.6% while the panel went from 1% to 27%. Close to half of the usage seems to come from outside these transcripts: other windows, chat, or calls the watchers make.
-
-**The ledger can't break down by content type.** It doesn't separate start-up reads, compactions, calls the watchers make, waits during checks, or retries after refusals.
-
-Still pending: panel v304's cloud check. When it passes and the public panel shows 304, I'll post the cards for 570・571 and 572・573.
+- **Frames 570・571 (Arabic numerals):**
+  - The panel shows card titles, card bodies and the top heading with Arabic numerals.
+  - New cards, the digest, the current-state page and the trouble log are also written that way. Earlier cards were left as they were, and the copy button still copies the original text.
+  - Testing on today's cards and frames, no fixed phrase like "一人で" or "一度に" was changed.
+  - Rule added to CLAUDE.md under 作法32.
+- **Frames 572・573 (usage ledger):** a one-line usage band now sits under the panel's top heading. Right now it reads `週：今27.3%・リセット時の見込み100%（12/14 07:21頃に100%）／今日の内訳 Opus10.5 Sonnet0.5 Haiku0 Fable0.2／セッション：今46%`.
+  - The ledger updates every 10 minutes and at the end of each frame.
+  - The commander now checks the ledger's table before choosing a worker's model.
+  - If the ledger and the panel's weekly % drift apart three days running, an entry goes into the trouble log. It only starts checking once there are six days of data.
+- **Two findings worth knowing:**
+  - **Sonnet saves almost nothing.** Measured against how the weekly % actually moved, a Sonnet token costs nearly as much as an Opus token (3.41 vs 3.83).
+  - **About half the usage isn't in the transcripts.** The ledger accounts for only 30–55% of the weekly % rise. The rest seems to come from outside these transcripts, such as other windows, chat or calls made by the watchers.
