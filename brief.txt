@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 581：読み込みの釦を外し、「麻雀の助言」（iPhone の丸い釦→ショートカット→受け口→声）を誰でも使えるよう受け口の公開と設定欄の…
 sNow: 札 (6/7)
 mikomi: 120分 開始 19:53 書いた 20:04 終わり 22:04
 omoteEnd: 22:04 (今の仕事 残り1段（始まり 19:53・見込み 120分（20:04 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 65.9分＝直近24時間の7枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: 20:34 (下請け 0本（1本 15分＝直近24時間 85本の中央値）・雲 1本（流れごと：自動検査と配信 15.9分＝直近7日 5本の中央値）)
-rl: s 6% sr 12/10 01:00 w 33%
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 85本の中央値）・雲 0本)
+rl: s 7% sr 12/10 01:00 w 33%
 fable: 3% リセット 12/14 20:00（API 20:24）
 card: 12/09 18:49:44 🪟 雲待ちに登録できません（走りが拾えない・） / 件名: 枠 577：v1575 の check（⑮を直した後）
-ura: 下請け動作0／直近 20:10 hataraki-1：5… 終、20:01 hataraki-3：5… 終、19:59 hataraki-2：5… 終／雲 自動検査と配信 走行中（20:19〜）・直近 20:21 雲で回す 成功、19:58 公開の後の試し 成功、19:56 自動検査と配信 成功
-reply: 2026-12-09 20:22:42 枠 581：読み込みの釦を外し、「麻雀の助言」（iPhone の丸い釦→ショート…
-replyBody: Frames 583–585 are queued as one job with all three frames attached, right behind 582. Frame 581 is current again and waits only on v1
+ura: 下請け動作0／直近 20:10 hataraki-1：5… 終、20:01 hataraki-3：5… 終、19:59 hataraki-2：5… 終／雲 走り0・直近 20:26 公開の後の試し 飛ばし、20:21 雲で回す 成功、20:25 自動検査と配信＝速い版（node check…で落ちた
+reply: 2026-12-09 20:28:57 枠 581：読み込みの釦を外し、「麻雀の助言」（iPhone の丸い釦→ショート…
+replyBody: v1577 failed the game check, so nothing was published and the site still serves 1576. I pushed v1578 with both fixes, and its check is running now. - **Dead-code check (⑤):** removing the paste screen
 wait: 0
