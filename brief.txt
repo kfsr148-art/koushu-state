@@ -9,6 +9,6 @@ rl: s 29% sr 15:00 w 25%
 fable: 3% リセット 12/14 19:59（API 12:50）
 card: 12/09 12:08:39 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
 ura: 下請け1本動作中（hataraki-1：569…）／直近 13:04 hataraki-2：5… 終、11:48 hataraki-3：5… 終、11:20 hataraki-3：5… 終／雲 較正の対局 走行中（11:25〜）・直近 12:13 公開の後の試し 成功、12:12 自動検査と配信 成功、11:59 公開…
-reply: 2026-12-09 12:07:17 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
-replyBody: The fix-bag hook is now registered in the project's `.claude/settings.json` and pushed (`d81fc3eb1`). Before any Edit or Write, it shows up to 30 lines of that file's pa
+reply: 2026-12-09 13:16:12 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・…
+replyBody: Frame 569 is three-quarters done. The one step left is making `state.json` and the digest stop re-uploading identical copies; the worker on it is still running. - **F
 wait: 0
