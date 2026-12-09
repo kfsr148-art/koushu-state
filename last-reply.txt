@@ -1,6 +1,9 @@
-刻: 2026-12-09 20:54:44
+刻: 2026-12-09 20:57:31
 件名: 枠 582：雀魂の外のゲームでも「麻雀の助言」が読めるよう、使う人が自分で見本と切り抜く位置（組）を作れる仕組みと確かめ
 
-Frame 581 is done: v1578 is live (the game check passed) and `phone-gate-kit.zip` downloads from the site. The 581 card is on the bridge, including the iPhone steps from my last message. When you paste the shared shortcut link here, I'll add it to the guide in settings and publish a new version.
+Frame 582 is underway with three workers, all using the same card-set format:
+- **hataraki-1:** finding where Jantama is hard-coded, then making the gateway choose a card set. Jantama stays the default set, and the worker checks that its reads don't change by a single character.
+- **hataraki-2:** the new page, `kumi.html`, where a user circles the hand row and the dora tile and names each tile.
+- **hataraki-3:** a script that rebuilds a Jantama set from scratch and re-reads earlier screens to count how many match, plus a draft of the 「他のゲームで使う」 section.
 
-Frame 582 has started: the commander is deciding how to split it.
+Your own gateway is read-only for all three, and your screenshots stay on this PC, not in the cloud. When they report back I'll check their work, add the section to the guide and publish.
