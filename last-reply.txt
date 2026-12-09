@@ -1,6 +1,8 @@
-刻: 2026-12-09 13:16:45
+刻: 2026-12-09 13:31:36
 件名: 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・--static の測り）と後回しが置き去りにならない作り
 
-At 13:12 the watchdog found the notifier (`watch-notify`) had been stuck for 6 minutes, and restarted it successfully. Around the same time, two of my commands each hit the 2-minute limit and had to be stopped. That window overlaps the 88-second `--static` run (13:02–13:04), so the machine was likely just under load. I'll mention this on the 569 card.
+Frames 570 and 571 came in: convert kanji numerals on the panel and on cards to Arabic numerals. Both are received. I've given the conversion function and its tests to a worker.
 
-Frame 569 is still waiting on its last step: `state.json` and the digest should only be written and pushed when their contents actually change. The worker for that hasn't reported back yet.
+- **The rule in CLAUDE.md:** I've added it under 作法32 (local only, not committed yet). Item numbers, item heads and counts use Arabic numerals ("565 の 2", "残り3つ", "2本"). Fixed phrases like "一人で", "一手" and "一度" stay as they are.
+- **Hooking it in:** the conversion doesn't run anywhere yet. Once the step-two worker on 569 reports back, I'll wire it into the panel, the card writer and the digest. I'm holding off because that worker is editing the panel and digest code.
+- **Frame 569:** the step-two worker (making `state.json` and the digest write only when the content changes) hasn't reported back yet.
