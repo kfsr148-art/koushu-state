@@ -1,19 +1,30 @@
-刻: 2026-12-10 04:04:31
-件名: 枠 592：PHONE GATE を自動で出す（今起こす・スタートアップに置く・白枠に本人の手）
+刻: 2026-12-10 05:23:16
+件名: 枠 595・596：タイトルの画面から 584 で足した2行を外し、要る物の一行を設定の説明書の頭へ
 
-枠 592 の仕事は終わりました。いま PHONE GATE が動いていて、次に VAIO に入った時からは自動で立ち上がります。残っているのは、あなたに一回だけ押してもらう所です。
+Frames 592, 593 and 594 are finished and their cards are on the bridge. Frames 595 and 596 are pushed as v1585 but not live yet: the cloud check is still running and the public version is still v1584. I've registered a cloud wait, so I'll be woken to confirm the release and post their card.
 
-1. **今すぐ PHONE GATE を起こす：済。** `start-phone-gate-setup` を起こしたので、黒い窓があなたの画面に出ています。受け口は手元からも、外からつなぐ道からも答えました（`/ping` が 200、`x-gate=1`）。
-2. **スタートアップに置く：済。** `shell:startup` に `PHONE GATE.lnk` を置きました。行き先は `%LOCALAPPDATA%\uxplay-extra\start-phone-gate-setup.cmd` で、タスク スケジューラは使っていません。
-   - 二つ目は立ちません。見張り役をもう一つ起こしてみたら、すぐに終わりました。見張り役も受け口も一つずつのままです。
-   - 前からあった、窓を出さずに起こす `MahjongPhoneGate.vbs` はそのまま残しました。二つが同時に動いても、受け口は一つしか立ちません。
-   - 入るたびに、家の中だけで見られる設定の頁も 30 分開きます。
-3. **白枠（あなたの手）：** iPhone の丸い釦の割り当てを「麻雀の助言（配る用） 2」に替えて、雀魂で一回押してください。助言が返ってくれば合格です。
+**592 – PHONE GATE starts on its own**
+- I opened the PHONE GATE window now, and the gate answered both from this PC and from outside.
+- `PHONE GATE.lnk` is in the Windows Startup folder, so it opens each time you log in to the VAIO.
+- A second copy can't start: I tried starting another one, and it closed straight away.
 
-受け口の中身・合言葉・gist・許しには触っていません。
+**593 – why you only heard ピコリ**
+- **Cause:** your two presses at 04:38 arrived with the right password, and all 13 tiles were read correctly (3346788m 126p 2s 南西). But the 配る用 2 shortcut doesn't ask for voice (it sends no `X-Voice` header), so the gate replied with text. The shortcut's "play sound" step can't play text, so all you got was ピコリ.
+- **Fix:** the gate now answers with voice unless the request asks for text (`X-Voice: 0`). A missing or wrong password, or a hand it can't read, now gives three low "ブッ" beeps instead of ピコリ.
+- **Photo-app screens:** a screen opened in the Photos app (black bands above and below) used to fail with "手牌が見つかりません". It now reads the same 13 tiles. This only kicks in when the normal read finds no hand. I re-ran all 13 of your past screens and every reading is identical.
+- I updated the distributed kit (`phone-gate.js`, README, zip) to match and pushed it.
+- **Not done:** saying the reason in words ("合言葉が違うのじゃ" and so on). That needs new voice clips made in the cloud, so for now it's the beeps.
+- **New problem found:** a screen that isn't 雀魂 at all (I tried your share-sheet screenshot) still "reads" 13 tiles. Nothing rejects non-jantama screens yet.
 
-済みの条件の「写し」は、画面写しを撮っていません。代わりに、窓の番号・置いたファイルの場所・受け口の答えを文で札に書きました。白枠の写しは、あなたが押した後に揃います。
+**594 – the white frame that wouldn't go away**
+- I removed the old "press the round button" line and logged why.
+- White-frame lines can now carry a start time, so 593's check (press the round button once in a real 雀魂 hand) stays hidden until 13:00.
+- If a later frame re-issues the same check, it replaces the old line instead of adding a second one.
+- I tested both with fake times, without sending anything.
+- 589 was already done (panel v305, public). Its iPhone-width check had never run, so I ran it in the cloud: it passed, and the full text wraps inside the box without being cut. The cloud machine has no Japanese font, so the screenshot's characters show as boxes; the measurements are what confirm it.
 
-橋には受領の行と札を書きました。古い札を「済んだ札」へ移すのと、`reports/` への報告の控えは、この回はしていません。
+**595 + 596 – title screen**
+- I removed both lines that 584 had added, so the title screen is back to how it was before 584.
+- The "what you need" line is now at the top of the guide in ⚙️ 設定 → 「麻雀の助言（iPhone の丸い釦）」, word for word. It still ends with "the setup steps are in ⚙️ 設定", which reads oddly now that it sits inside 設定. I didn't reword it; tell me if you want it changed.
 
-残り0件。
+**Your one thing to do, after 13:00:** in a real 雀魂 hand, press the round button once and check the advice comes back as voice.
