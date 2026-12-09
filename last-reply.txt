@@ -1,14 +1,25 @@
-刻: 2026-12-10 07:54:26
+刻: 2026-12-10 08:21:06
 件名: 枠 603：ピーは受け口が欠けた声の所に挟む BEEP。今朝の欠けの書き出し・欠けた訳を直す・BEEP をやめる・雲で全長を確かめる・白枠
 
-v1586 hasn't gone public yet. The cloud check rejected it, so the published page is still 1585. The page fix is in `main` but not live, and frame 603's card isn't on the bridge yet.
+I found where the ピー came from and fixed it (frame 603). The fix is live on the public page as v1586, and the card is on the bridge.
 
-The check failed on the three spoken error clips I added for the phone gate in frame 597 (wrong password, tiles unreadable, not a 雀魂 screen). It flagged them as unused audio because only the gate loads them; the page never does. They were in an earlier commit, but this was the first page push since, so it only showed now.
+**Cause:** the beep was not from the iPhone. Your gate inserts an 880 Hz beep wherever a voice part fails to load. This morning one part failed every time: 「萬子（マンズ）」, in all 11 presses.
+- The voice file was never missing. When the voices were moved into folders (frame 586), the page started looking for it in the wrong folder.
+- That is also why it only happened with the round button. Only advice voices are built from parts; a single-clip reply like 「牌が読めません」 never hit the missing part.
+- What I wrote in frames 601 and 602, that there was no way to stop it, was wrong. My earlier check only looked at the first and last half-second of the voice.
 
-I fixed the check in `check.js` rather than reverting:
-- It now counts a clip in `voice/gate/` as used when its name is on the gate's list of error kinds.
-- I tested it locally: the three real clips count as used, and a made-up extra clip would still be flagged.
+**Fixes:**
+- The page now looks for that kind of voice file in the right folder. The same fix covers 筒子 and 索子.
+- Your gate and the 配る用 kit no longer insert a beep when a part is missing. Missing parts are still written to the gate log.
+- Your gate has been restarted and the kit zip rebuilt.
+- The first publish was blocked by a check that counted the gate's three spoken error clips (added in frame 597) as unused files. I fixed that check in `check.js`, and the second run passed.
 
-That fix is pushed (`be75f3f34`). The second cloud wait is registered as `w603-pub2`. When it finishes I'll confirm the public `ver.txt` shows 1586, then write the frame 603 card.
+**Test:** I sent this morning's game screenshots through your gate on the PC.
+- 24 sends: 16 came back as advice, all with 萬子 in them, and no voice part was missing.
+- The other 8 were SNS screens and were correctly rejected as not 雀魂.
+- I scanned the full length of every returned voice and found no beep.
+- I didn't run the larger test in the cloud the frame asked for. That would have meant putting your screenshots in the public repo.
 
-The beep removal is already running on your PC's gate, which serves the page from your local copy of the repo. So the round-button test in the white frame (one press on a 雀魂 screenshot, voice only, no ピー) doesn't need to wait for this.
+**For you (in the white frame):** open a 雀魂 screenshot and press the round button once. If you hear only the voice and no ピー, it's fixed.
+
+Nothing else is waiting in the inbox.
