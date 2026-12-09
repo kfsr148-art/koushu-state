@@ -1,15 +1,4 @@
-刻: 2026-12-09 19:41:13
+刻: 2026-12-09 19:41:26
 件名: 枠 580：579 取り消し・578 の 2・3 を替える——審判が数えている物の一つ一つを牌の数だけで細かく点にして、真ん中を割らずに全員 48〜52%（急ぎ）
 
-v1576 is committed and pushed. The cloud game check is running, so it isn't live yet.
-
-What's in it:
-- **11 of 12 judges** can now decide alone at an even split. Each lands at 48–52% attack on the held-back check games of the 2,706.
-- **Four more judges** can now decide alone: ずんだ, マダム, 一姫 and 兎. Each one's counted items are scored only by tile counts: tiles left, accepted tiles, how they connect to sets, and edge versus middle. There is no personality input and no hand-number or random split.
-- **No hand lost its attack verdict.** For all 12 judges, 0 hands that attack under today's line flipped to defend.
-- **Defaults unchanged.** With every judge at 5, verdicts match today's: 0 mismatches.
-- **The game's numbers match the cloud script.** I compared all 12 judges on 400 hands.
-
-**先生 is still unfinished.** It reaches 50.0% on the games used to set its line, but 47.6% on the check games. The gap isn't an ordering problem: the check half happens to have fewer hands with 6+ tiles in one suit (26.2% against 27.5%). Closing it would mean changing how the line is drawn or widening the 48–52% range, and frame 578 sets both, so I haven't changed either. Until then, 先生 alone falls back to the ordinary vote.
-
-When the check passes, I'll confirm 1576 is live, look at the screenshots, and post the cards for 577–580, listing 先生 as the one item left.
+The card step is now marked as waiting on the cloud too: it waits for v1576's game check to pass and the site to show 1576.
