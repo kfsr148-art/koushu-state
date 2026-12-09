@@ -1,8 +1,12 @@
-刻: 2026-12-09 13:31:36
-件名: 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・--static の測り）と後回しが置き去りにならない作り
+刻: 2026-12-09 13:33:14
+件名: 枠 570・571：パネルと札の数を算用数字にそろえる（頭・番号・数え）
 
-Frames 570 and 571 came in: convert kanji numerals on the panel and on cards to Arabic numerals. Both are received. I've given the conversion function and its tests to a worker.
+Frame 570・571 is now opened as its own job, which puts 569 aside until I resume it.
 
-- **The rule in CLAUDE.md:** I've added it under 作法32 (local only, not committed yet). Item numbers, item heads and counts use Arabic numerals ("565 の 2", "残り3つ", "2本"). Fixed phrases like "一人で", "一手" and "一度" stay as they are.
-- **Hooking it in:** the conversion doesn't run anywhere yet. Once the step-two worker on 569 reports back, I'll wire it into the panel, the card writer and the digest. I'm holding off because that worker is editing the panel and digest code.
-- **Frame 569:** the step-two worker (making `state.json` and the digest write only when the content changes) hasn't reported back yet.
+The watchdog flagged frame 569's step-two worker as failed after 30 minutes with no finish notice, and asked me to restart it. It hasn't failed. It's still running and last reported checking how the panel decides a copy is stale. Restarting it would put two workers on the same files, so I marked that inbox item done without restarting.
+
+Both workers are still running:
+- **Frame 569 step two:** write `state.json` and the digest only when their content changes.
+- **Frame 570・571 step one:** the numeral converter and its tests.
+
+When they report back, I'll wire the converter into the panel and cards and put out panel v303. After that I'll close 569 and 570・571 and post their cards.
