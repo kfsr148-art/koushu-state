@@ -1,28 +1,17 @@
-刻: 2026-12-10 06:39:58
-件名: 枠 597・598：配る用の声のピーと小ささ（記録・前後の音・断りを言葉の声に・大きさをそろえる）
+刻: 2026-12-10 06:48:07
+件名: 枠 599：ピーの元を一つに決めて消す手を出す（配る用の中身の書き出し・元との違い・白枠）
 
-Frames 597 and 598 are finished and live, and the card is on the bridge. No frames are waiting.
+I couldn't pin down where the ピー comes from. Neither the 配る用 shortcut nor the gate's audio contains it, so I've put one test for you in the white frame. Frame 599 is done and its card is on the bridge.
 
-- **The ピー:** it's not in the audio the gate sends. Each reply is just the joined speech clips plus 0.15 s of silence. The most likely source is the iPhone itself, and the first thing to try is Settings → Notifications → Shortcuts, where you can turn the sound off. Whether your original shortcut makes the same beep is still unchecked.
-- **Quiet voice:** every reply is now raised so its loudest point is −1 dB, up from −5 to −8 dB. Four replies measured before and after:
+- **The shared shortcut:** I downloaded the 配る用 link from iCloud and listed every step and setting. It has five steps: screenshot, convert image, fetch the address, send to the gate, play sound. None of them makes a notification or any other sound.
+- **Compared with your original 麻雀の助言** (from `reports/y1129-w428.md` and the gate's log), the differences are:
+  - Your original asks for voice and dialect in the request; 配る用 doesn't. Since 593 the gate replies with voice either way, so it gets the same audio back.
+  - Your original sets JPEG explicitly; 配る用 doesn't, but it still arrives as JPEG.
+  - 配る用 also sends the password when it fetches the address, which can't make a sound.
+- **The gate's audio:** I decoded a returned m4a on the PC and checked the first and last half-second. It's only the speech, with no steady tone. The error clips have silence before and after.
 
-| Reply | Loudest point (before → after) | Average loudness (before → after) |
-|---|---|---|
-| 1 | −8.4 → −1 dB | −28.7 → −21.2 dB |
-| 2 | −5.2 → −1 dB | −27.9 → −23.8 dB |
-| 3 | −6.2 → −1 dB | −27.8 → −22.6 dB |
-| 4 | −8.4 → −1 dB | −27.8 → −20.5 dB |
+**One thing for you to try (in the white frame now):** show a 雀魂 screen (a photo is fine) and run your original 麻雀の助言 once, not 配る用. Then tell me whether you hear the ピー.
+- **No ピー:** the cause is one of 配る用's two differences, and I'll rule them out one at a time.
+- **Still ピー:** the next thing to turn off is the Shortcuts sound in iPhone Settings → Notifications → Shortcuts.
 
-  Your original shortcut and the 配る用 one go through the same voice code in the gate, so they now come out at the same level.
-- **Spoken errors:** instead of beeps, each failure now says why:
-  - wrong password: 【伏せ】
-  - no hand found: 「牌が読めんかった」
-  - not a 雀魂 screen: 「雀魂の画面ではないようじゃ」
-
-  I played each one through the gate on your PC and all three came back.
-- **Spotting non-雀魂 screens:** the gate now checks how bright the area just above the hand row is. Your four real game screens all read exactly as before. The other screens that used to "read" 13 tiles (a social-media feed, the share sheet) are now refused instead.
-- **Public:** the kit (`phone-gate.js`, README, zip) and the three voice clips are on the public site and load correctly.
-
-The cards for 593 and 595/596 were already on the bridge (posted 05:06 and 05:44), and I noted that in this card.
-
-Your one step after 13:00 is unchanged: in a real 雀魂 hand, press the round button once. The advice should now be noticeably louder.
+The 13:00 round-button check is still waiting in the white frame as well. Nothing else is queued.
