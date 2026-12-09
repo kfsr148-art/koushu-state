@@ -1,12 +1,4 @@
-刻: 2026-12-10 01:57:06
+刻: 2026-12-10 01:58:21
 件名: 枠 591：配る一式を雲のまっさらな機械で説明書どおり通して確かめる（新しい合言葉と gist・/advice の返りと断り・組の頁・白枠に本人の手）
 
-Both 591 cloud tests are pushed. The set-maker test has already finished in the cloud; I'll read its results together with the kit test's.
-
-The kit test has just started, with a 9-minute cap. It will:
-- download the published kit and follow the guide step by step;
-- make a new passphrase (the gist write goes to a local stand-in);
-- send a synthetic Mahjong Soul (雀魂) screen to `/advice` and check that text and voice come back;
-- confirm that a blank or wrong passphrase is refused.
-
-When it reports back, I'll fix the guide wherever it got stuck, then add the iPhone step for you.
+The fix is in place: screenshots are now saved as `stepNN.png`. I'll push it once the kit test run finishes, so that two cloud runs don't overlap. The cloud wait is still registered for the kit test, and after that comes reading both results and fixing the guide.
