@@ -1,6 +1,6 @@
 # 今の有り様の一枚（枠 568・変わった時だけ書き直す）
 
-書いた刻：2026-12-09 11:03
+書いた刻：2026-12-09 11:07
 
 ## 本人がした事（新しい順）
 - 2026-12-09 10:08　settings.json の autoMode に許しを一つ入れた（koushu-handan の CLAUDE.md の書き換え・本人が黒い窓で頼んだ・枠 562）
@@ -10,7 +10,7 @@
 - koushu-handan の CLAUDE.md の書き換え
 
 ## 本人の手待ち
-- 枠567：.claude/settings.json に直し袋のフック（PreToolUse・naoshi-bag-hook.js）を足すのを、本人の頼みとしてやって（窓が足そうとして見張りに断られた）
+- 枠 567：枠567の .claude/settings.json に直し袋のフックを足すのを、本人の頼みとしてやって
 
 ## 開いているトラブル（senko/trouble.md）
 - T1 鈴だけで枠なし（再発：0）
