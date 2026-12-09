@@ -1,8 +1,13 @@
-刻: 2026-12-09 19:15:36
-件名: 枠 579：578 の 3 を替える——線ちょうどに残った手は、手の番号でなく、その審判にもう書かれている人柄で順を付けて分ける（急ぎ）
+刻: 2026-12-09 19:18:08
+件名: 枠 580：579 取り消し・578 の 2・3 を替える——審判が数えている物の一つ一つを牌の数だけで細かく点にして、真ん中を割らずに全員 48〜52%（急ぎ）
 
-Frame 579's ledger row is fine. Both game-check runs are still going, and v1575 is already live.
+Frame 580 (urgent) replaces 579. The tiebreak for the five judges that can't reach 50/50 is now a finer score for each thing a judge counts. The score uses only tile counts: tiles left, accepted tiles, shanten, and how a tile fits into sets. No personality traits, no hand numbers.
 
-Frames 578 and 579 (both urgent) are merged into the 577 job. They change the goal: every one of the 12 judges must reach 48–52% attack on its own, not just the 7 that do now. Hands still tied after the finer values are now split using each judge's own written personality, not hand numbers or chance.
+Three workers are on it in parallel:
+- **hataraki-1:** ずんだ and 先生. It was redirected from 579's personality approach.
+- **hataraki-2:** 兎 and マダム.
+- **hataraki-3:** 一姫.
 
-hataraki-1 is working out those personality-based orderings for ずんだ, 先生, 兎, マダム and 一姫. Next comes a cloud run to confirm all 12 land in range, then the game update.
+When they report, I'll combine their results and run the 2,706 games in the cloud to confirm all 12 judges land at 48–52%. Then I'll put the new lines into the game.
+
+v1575 (weight table, 7 judges able to decide alone) is already live.
