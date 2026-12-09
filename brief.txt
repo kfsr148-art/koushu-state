@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待機中
+head: 札まとめ中、、、。
 subj: 枠 556：枠555の残りを仕上げる（305本・片仮名の語・小さいャュョ64本・鈴だけで枠なし）
 sNow:  (7/7)
 mikomi: 80分 開始 03:54 書いた 05:21 終わり 06:41
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 49.8分＝直近24時間の6枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 0.2分＝直近24時間 57本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 0.2分＝直近24時間 58本の中央値）・雲 0本)
 rl: s 3% sr 15:00 w 22%
 fable: 3% リセット 12/14 19:59（API 10:06）
 card: 12/09 05:27:02 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 05:10 hataraki-1：5… 終、04:54 hataraki-2：5… 終、04:51 hataraki-3：5… 終／雲 走り0・直近 05:22 札と状態の配信 成功、05:19 公開の後の試し 成功、05:18 公開の後の試し 成功
-reply: 2026-12-09 05:22:03 枠 556：枠555の残りを仕上げる（305本・片仮名の語・小さいャュョ64本・…
-replyBody: Frames 556 through 564 are all closed, with their cards on the bridge. The inbox and the queue are empty. The last open piece was 556: the 125 rebuilt voices are now live as version 1574. Two of them,
+reply: 2026-12-09 10:09:46 枠 556：枠555の残りを仕上げる（305本・片仮名の語・小さいャュョ64本・…
+replyBody: I added the rule. `~/.claude/settings.json` now has an `autoMode.allow` list with `$defaults` plus frame 562's line allowing CLAUDE.md edits in this repository. I checked with `claude auto-mode config
 wait: 0
