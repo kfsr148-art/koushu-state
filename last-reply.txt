@@ -1,28 +1,4 @@
-刻: 2026-12-09 20:21:55
+刻: 2026-12-09 20:22:42
 件名: 枠 581：読み込みの釦を外し、「麻雀の助言」（iPhone の丸い釦→ショートカット→受け口→声）を誰でも使えるよう受け口の公開と設定欄の説明書を作る
 
-v1577 is pushed, but not live yet: the site still serves 1576 while the cloud check runs. The 577–580 card is on the bridge.
-
-**What v1577 changes:**
-- **Removed** the 「読取」 buttons on the judge screen, plus photo picking, pasting, manual frame alignment and template registration.
-- **Kept** the reading core your gateway calls (`ssTakeHandoff`, the dora picker, `ssRecognize`), so your current setup keeps working:
-  - your running gateway returned advice for a screenshot;
-  - the edited game, run through the new kit, gave advice for two screenshots;
-  - all 12 of the gateway's anchor points into the game still match.
-- **Added** a settings button, 「麻雀の助言（iPhone の丸い釦）」. It opens the guide: phone and PC steps, 16 diagrams, common snags, and that it's free.
-- **Added** the public kit, `phone-gate-kit/` and `phone-gate-kit.zip`:
-  - each user's gateway writes its address to that user's own secret gist, and their shortcut reads it from there, so nothing reaches your address;
-  - a sweep against your actual key, address and gist id found 0 matches.
-- **Closed** shelf issues #50–53 and #55. #48 and #49 were already closed.
-
-**Corrections:**
-- **Attack hands dropping to defend (577–580).** I said 0 hands dropped from attack to defend. That holds against today's verdict line. Against 576 ②'s even-split line, six judges drop some (ずんだ, for example, 980). The card states both.
-- **先生 set alone.** I said it falls back to the ordinary vote; it actually shows 「審判不在・猫の気まぐれ」, because 先生 has no vote rule. That's on the card too.
-
-**Left over:**
-- Shelf #37 (the photo-correction log) stays open; the frame didn't list it for closing.
-- The shortcut can only be shared from your iPhone, so I put a line in the panel's white box. It's written directly to the box's list file, since this action matches none of its trigger words.
-
-**Waiting on you:** on your iPhone, duplicate 麻雀の助言, change the address field to "ask for input", remove the passphrase, then share it and send me the link to add to the guide.
-
-When the check passes I'll confirm 1577 is live and that the zip downloads, then post the 581 card. Next come frame 582 (custom tile sets for other games) and 583–585 (rewriting the help text), which I'll run together as one job.
+Frames 583–585 are queued as one job with all three frames attached, right behind 582. Frame 581 is current again and waits only on v1577's game check before its card goes out.
