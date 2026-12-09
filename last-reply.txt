@@ -1,4 +1,9 @@
-刻: 2026-12-09 20:22:42
+刻: 2026-12-09 20:28:57
 件名: 枠 581：読み込みの釦を外し、「麻雀の助言」（iPhone の丸い釦→ショートカット→受け口→声）を誰でも使えるよう受け口の公開と設定欄の説明書を作る
 
-Frames 583–585 are queued as one job with all three frames attached, right behind 582. Frame 581 is current again and waits only on v1577's game check before its card goes out.
+v1577 failed the game check, so nothing was published and the site still serves 1576. I pushed v1578 with both fixes, and its check is running now.
+
+- **Dead-code check (⑤):** removing the paste screen left one display function (`ssShowMsg`) that nothing called any more. I removed it; your gateway and the kit don't use it.
+- **Small-screen overflow (⑦):** at 568×320 the settings panel spilled past the bottom of the screen. The new guide button was taking a full-width row of its own, so I put it in the same row as 審判の重み instead.
+
+When the check passes, I'll confirm the site shows 1578 and that `phone-gate-kit.zip` downloads, then post the 581 card. After that I start 582.
