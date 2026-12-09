@@ -1,4 +1,18 @@
-刻: 2026-12-10 01:59:15
+刻: 2026-12-10 02:09:25
 件名: 枠 591：配る一式を雲のまっさらな機械で説明書どおり通して確かめる（新しい合言葉と gist・/advice の返りと断り・組の頁・白枠に本人の手）
 
-The inbox item was the kit-test script, which is already pushed, so I've marked it done. The kit test is still running in the cloud. When it finishes, I'll push the fixed set-maker test and read both results.
+The first cloud run of the kit test failed early, but it found real bugs. I've fixed them in v1584 and pushed it. It isn't live yet, and the fixes haven't been retested.
+
+What the test found:
+- **Broken download zip.** It was built from the Windows working copy, so its scripts had Windows line endings and its paths used backslashes. The Mac/Linux start file therefore failed with a bash syntax error, and the gateway never started. The zip also held an old `README.md` and `phone-gate.js`.
+- **Guide gaps.** The in-game guide never said the kit needs GitHub access to write the gist. Step 4 also gave the start file's name as `phone-gate-kit.zip`.
+
+What changed in v1584:
+- **The zip is rebuilt from what git stores**, which brings in the current `README.md` and `phone-gate.js`. A new `.gitattributes` keeps the Mac `.command` files on Unix line endings and the Windows `.cmd` files on CRLF, since their `goto` labels need it. The Mac start files are now executable, and paths use `/`. `bash -n` passes.
+- **New guide step 3:** create a GitHub account, install GitHub CLI, and run `gh auth login` once. The later steps are renumbered 4–7.
+- **Step 5 now names the right start file:** `start-gate-setup.cmd` the first time, then `start-gate.cmd`.
+- **kumi.html test:** its screenshots now have plain ASCII names, so the results can reach the results branch.
+
+Neither the GitHub step nor the Windows `.cmd` files have been run for real. The cloud has no account to log in to `gh`, and the test machine is Linux.
+
+Once v1584 is live, I'll rerun the kit test against the new zip, then read both results.
