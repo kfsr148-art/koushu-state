@@ -1,6 +1,14 @@
-刻: 2026-12-09 18:34:40
+刻: 2026-12-09 18:38:19
 件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
 
-The game's numbers still match the cloud script on all 400 hands. The new code has been written into the game file but not yet committed.
+v1575 is committed and pushed: there is now a 審判の重み (judge weights) button in settings. It isn't confirmed working yet: the cloud game check (`check-fast`) and the screenshot job are running now.
 
-I'm waiting on the second cloud run to see whether お嬢様 lands in the 48–52% range. After that I'll commit the game change in one go, together with the screenshot job.
+- **Default behaviour:** with every judge at 5, the code calls the same function as before, so results are unchanged. On 2,706 games that function gave 0 mismatches against today's verdicts.
+- **One judge alone:** 7 judges can now decide alone, landing at 48–52% attack:
+  - 執事, 現場猫 and お嬢様 after keeping the detail they used to round off;
+  - 軍師, 枝豆, 紳士 and 大元, which were already in range.
+- **Can't reach 50/50:** ずんだ, 先生, 兎, マダム and 一姫. They only see whole-number values that pile up right on the line. I did not build one-judge mode for them; if one of them is left alone, the ordinary vote decides.
+- **Game matches the cloud numbers:** each judge's number as computed in the game matched the cloud script on 400 hands.
+- **Syntax and dialogue:** the syntax check passes, and the dialogue file has been re-extracted.
+
+Next: when the cloud check comes back, I'll look at the screenshots, confirm the public site serves v1575, and post the card.
