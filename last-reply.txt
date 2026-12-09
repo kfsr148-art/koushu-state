@@ -1,30 +1,6 @@
-刻: 2026-12-10 05:23:16
-件名: 枠 595・596：タイトルの画面から 584 で足した2行を外し、要る物の一行を設定の説明書の頭へ
+刻: 2026-12-10 05:24:07
+件名: 枠 596：595 に足す（タイトルの画面の2行とも外す）
 
-Frames 592, 593 and 594 are finished and their cards are on the bridge. Frames 595 and 596 are pushed as v1585 but not live yet: the cloud check is still running and the public version is still v1584. I've registered a cloud wait, so I'll be woken to confirm the release and post their card.
+Frame 596 is now in the job ledger with 595, so the hook should no longer count it as untouched. The job record had also picked up old frame times again; I cut it back to just 595 and 596.
 
-**592 – PHONE GATE starts on its own**
-- I opened the PHONE GATE window now, and the gate answered both from this PC and from outside.
-- `PHONE GATE.lnk` is in the Windows Startup folder, so it opens each time you log in to the VAIO.
-- A second copy can't start: I tried starting another one, and it closed straight away.
-
-**593 – why you only heard ピコリ**
-- **Cause:** your two presses at 04:38 arrived with the right password, and all 13 tiles were read correctly (3346788m 126p 2s 南西). But the 配る用 2 shortcut doesn't ask for voice (it sends no `X-Voice` header), so the gate replied with text. The shortcut's "play sound" step can't play text, so all you got was ピコリ.
-- **Fix:** the gate now answers with voice unless the request asks for text (`X-Voice: 0`). A missing or wrong password, or a hand it can't read, now gives three low "ブッ" beeps instead of ピコリ.
-- **Photo-app screens:** a screen opened in the Photos app (black bands above and below) used to fail with "手牌が見つかりません". It now reads the same 13 tiles. This only kicks in when the normal read finds no hand. I re-ran all 13 of your past screens and every reading is identical.
-- I updated the distributed kit (`phone-gate.js`, README, zip) to match and pushed it.
-- **Not done:** saying the reason in words ("合言葉が違うのじゃ" and so on). That needs new voice clips made in the cloud, so for now it's the beeps.
-- **New problem found:** a screen that isn't 雀魂 at all (I tried your share-sheet screenshot) still "reads" 13 tiles. Nothing rejects non-jantama screens yet.
-
-**594 – the white frame that wouldn't go away**
-- I removed the old "press the round button" line and logged why.
-- White-frame lines can now carry a start time, so 593's check (press the round button once in a real 雀魂 hand) stays hidden until 13:00.
-- If a later frame re-issues the same check, it replaces the old line instead of adding a second one.
-- I tested both with fake times, without sending anything.
-- 589 was already done (panel v305, public). Its iPhone-width check had never run, so I ran it in the cloud: it passed, and the full text wraps inside the box without being cut. The cloud machine has no Japanese font, so the screenshot's characters show as boxes; the measurements are what confirm it.
-
-**595 + 596 – title screen**
-- I removed both lines that 584 had added, so the title screen is back to how it was before 584.
-- The "what you need" line is now at the top of the guide in ⚙️ 設定 → 「麻雀の助言（iPhone の丸い釦）」, word for word. It still ends with "the setup steps are in ⚙️ 設定", which reads oddly now that it sits inside 設定. I didn't reword it; tell me if you want it changed.
-
-**Your one thing to do, after 13:00:** in a real 雀魂 hand, press the round button once and check the advice comes back as voice.
+Both frames' changes are pushed as v1585, but they aren't live yet. The cloud check is still running, and the public `ver.txt` still says 1584. I'm registered to be woken when it finishes. Then I'll confirm the public version reads 1585, read the check result, and post the 595 and 596 card to the bridge.
