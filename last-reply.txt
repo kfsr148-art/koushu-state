@@ -1,8 +1,4 @@
-刻: 2026-12-10 01:00:50
+刻: 2026-12-10 01:04:39
 件名: 枠 589：返事パネルの白枠の字を iPhone の幅で切れずに収まる大きさに・全文を折り返す・声も全文
 
-588 (shortcut guide) is live as v1582, and its card is on the bridge.
-
-589 (white-box text on iPhone) is fixed, but panel v305 is still waiting in the publish queue. The cloud capture at 390px shows the change: 13px text, five lines per entry, the full text showing and nothing cut off. I'll post the 589 card once v305 is live.
-
-590 (sensei's line) has started. hataraki-1 is preparing the finer sensei scoring from the 580 scripts and the existing report, plus a cloud run comparing before and after.
+The public panel is still v304 even though every check run passed. The deploy from the latest commit published a snapshot that still had panel 304; the game files (ver 1582) went out correctly. I've re-run just the deploy step of the latest run, which now points at the commit with v305. When the panel shows 305 I'll post the 589 card, then close out 586 and 588 in the job tracker and continue with 590.
