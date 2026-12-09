@@ -1,17 +1,17 @@
-刻: 2026-12-09 18:20:43
+刻: 2026-12-09 18:22:10
 件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
 
-hataraki-3 is done. There's no setting called 猫配率. The closest is 猫牌率 (the cat-tile rate). The new weight button can go right after it in the settings screen.
+hataraki-2 is done, and 大元 can now be split evenly. It uses only values `analyze` already returns:
+- 大元's own verdict comes first.
+- Then the step inside that verdict, under the rules `analyze` already has.
+- Then good shapes minus shapes needed, accepted tiles, dora, and shanten, in that order.
 
-The existing buttons there are only about 28px tall, under the 44px minimum, so the new button will be built 44px tall.
+On a 20-game local trial (80 hands):
+- **Attack share:** 50.0% on both the set used to draw the line and the set used to check it.
+- **Hands sitting exactly on the line:** down from 12 to 1.
+- **Attack hands that dropped to defend:** 0.
+- **All judges at 5:** 0 mismatches.
 
-When one judge is left alone, here is what's missing:
-- 一姫 and 先生 have no rule for voting defend.
-- 枝豆, 紳士, 兎 and 現場猫 have no voices.
-- Several judges stay silent on some hands.
+The cloud check script `judge-fine-run.js` passes the syntax check.
 
-For the 審判不在 case, the smallest change is to `revoteVerdict` and `MASCOT_WORDS`.
-
-The worker also reported that something it read contained an instruction to read the bridge and pass work on. It did not follow it.
-
-hataraki-1 and hataraki-2 are still running.
+I'll copy hataraki-1's fine-value file in once it reports, then send the full 2,706-game check to the cloud.
