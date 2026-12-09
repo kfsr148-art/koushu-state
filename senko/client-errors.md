@@ -1,13 +1,13 @@
 # 本物の iPhone のエラー（センコ用・VAIO が数える）
 
-書いた刻：2026-12-10 01:52:23（本体 v1538〜・パネル v269〜が送る・同じエラーは1端末から1時間に1通）
-記録した送り：806 通
+書いた刻：2026-12-10 01:55:06（本体 v1538〜・パネル v269〜が送る・同じエラーは1端末から1時間に1通）
+記録した送り：807 通
 
 ## エラーの文ごと × 版ごとの数
 
 - 【panel】読み込み失敗：IMG cat3-w.png（resource・画面 main）— v273：1／v279：39／v293：1／v296：273／v?：1／初 11-26 14:43・最後 12-07 22:52
 - 【panel】読み込み失敗：IMG cat2-w.png（resource・画面 main）— v279：39／v281：1／v296：137／v304：10／初 11-27 12:52・最後 12-10 01:08
-- 【panel】読み込み失敗：IMG cat1-w.png（resource・画面 main）— v282：1／v284：1／v292：1／v296：137／v302：1／v304：9／初 11-27 15:44・最後 12-10 01:08
+- 【panel】読み込み失敗：IMG cat1-w.png（resource・画面 main）— v282：1／v284：1／v292：1／v296：137／v302：1／v304：10／初 11-27 15:44・最後 12-10 01:08
 - 【panel】読み込み失敗：IMG yoshi-machi2-t-240.png（resource・画面 main）— v277：1／v278：25／初 11-27 06:30・最後 11-27 10:51
 - 【panel】読み込み失敗：IMG yoshi-machi-t-240.png（resource・画面 main）— v278：24／初 11-27 10:51・最後 11-27 10:51
 - 【panel】読み込み失敗：IMG cat0-w.png（resource・画面 main）— v279：20／v290：1／v295：1／v296：1／初 11-27 12:52・最後 12-07 22:52
@@ -87,7 +87,7 @@
 - 12-10 01:08　v304　読み込み失敗：IMG cat2-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
 - 12-10 01:08　v304　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
 - 12-10 01:08　v304　読み込み失敗：IMG cat2-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
-- 12-09 14:04　v302　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=302 pubver=net lazy=0
+- 12-10 01:08　v304　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
 
 ## 新しい版（v1571）で初めて出たエラー
 
