@@ -1,26 +1,21 @@
-刻: 2026-12-10 06:56:37
-件名: 枠 600：ピーは元の麻雀の助言でも鳴る。丸い釦か両方の手かを分ける白枠と、両方の場合の消し方
+刻: 2026-12-10 07:25:38
+件名: 枠 601・602：ピーは丸い釦の時だけ。丸い釦のままピーを止める手を探す
 
-Frame 600 is done and its card is on the bridge. The ピー still isn't solved; the next step needs one test on your phone.
+I couldn't find a way to stop the ピー while keeping the round button, so this time there's nothing for you to do on the iPhone. Frames 601 and 602 are done and the card is on the bridge.
 
-- **Recorded:** I logged that your original 麻雀の助言 also beeps when started from the round button. I removed the frame-599 test from the white frame.
-- **The new test (in the white frame now):** open the Shortcuts app and tap 麻雀の助言 directly with your finger, without the round button. Then tell me whether it beeps.
+- **Recorded:** the ピー only happens when you start the shortcut from the round button. Tapping it directly in the Shortcuts app doesn't make it.
+- **The previous test is gone from the white frame.** The only thing left there is the 13:00 round-button check from frame 593.
+- **What I searched:** Apple's AssistiveTouch guide has no setting for a sound when a shortcut runs from it. The only sound-related setting there, "Sound Actions", is about controlling the phone with sounds, not about this. I also searched in Japanese and English and found nothing.
+- **Old tricks don't apply:** the only tips I found were iOS 10 tricks for muting the camera shutter through AssistiveTouch. Those pages themselves say it stopped working in iOS 10.1.
+- **Other ways of starting the shortcut:** as frame 602 asks, I haven't suggested any, either in the white frame or in the card.
+- **My guess (unconfirmed):** the beep is either the screenshot step behaving differently when run from AssistiveTouch, or a system sound AssistiveTouch plays when it starts a shortcut.
 
-What to do depends on your answer. I searched the web, but couldn't find a clear statement from Apple about any of these:
-
-- **No beep when tapped directly** (the round button is the cause):
-  - First, check Settings → Accessibility → Touch → AssistiveTouch → Sound Actions, and turn it off if it's on.
-  - If it still beeps, set the round button's action to "None" and then assign the shortcut again.
-  - I don't know a guaranteed fix for this case.
-- **Still beeps when tapped directly** (a step inside the shortcut is the cause):
-  - One description of the Play Sound step says it plays the default alert tone when what it's given isn't an audio file.
-  - In 配る用, the step that sends the screenshot has "Show Headers" turned on, which might make it play that tone as well as the voice. That's a guess I haven't tested, and I haven't checked whether your original has it on.
-  - Next test: make a copy of 配る用 with Show Headers turned off and run that.
-- **Neither of the above:** turn off the sound in Settings → Notifications → Shortcuts.
-
-The 13:00 round-button check is still scheduled separately. Nothing else is queued.
+Frame 602's signal had left a second ledger row open. I closed it with a note that 602 was received together with 601. Nothing else is queued.
 
 Sources:
 - [Apple: Use AssistiveTouch on iPhone](https://support.apple.com/guide/iphone/use-assistivetouch-iph96b21954/26/ios)
+- [Apple Community: disabling AssistiveTouch](https://discussions.apple.com/thread/256008359)
+- [digimaga: AssistiveTouch mute trick (iOS 10)](https://digimaga.jp/40/)
+- [dream-seed: shutter sound, no longer works from iOS 10.1](http://www.dream-seed.com/weblog/note/iphone-7-shutter-sound-off)
+- [apptopi: iOS 10 AssistiveTouch mute](https://apptopi.jp/2016/10/19/ios10-silent/)
 - [Play Sound action (Matthew Cassinelli)](https://matthewcassinelli.com/?p=30273)
-- [Apple Community: personal automation screenshot](https://discussions.apple.com/thread/254390485)
