@@ -1,6 +1,14 @@
-刻: 2026-12-09 11:25:04
-件名: 枠 566：パネルの表の仕事の箱を一つの行の一覧から描く（見た目は変えない）／溜まり場の数えを足した・直したに分ける
+刻: 2026-12-09 11:37:40
+件名: 枠 565：本人の手が要る所で止まらない（許しの確かめ・CLAUDE.md の入れ替え・受け取りで本人の操作を見つけて白枠と一行）
 
-The inbox asked me to post a yoshi-wait question card for 567's hook step. I didn't, because 作法50 says the window doesn't raise yoshi waits. That step is closed on my side: the hook script is finished, and your one line to register it is at the top of the panel's red rows.
+Frames 566 and 567 are done and on the bridge. The new panel version (301) passed the cloud check and is live.
 
-Still waiting on the cloud check for panel v301. When it comes back, I'll confirm the panel's public version reads 301 and post the cards for frames 566 and 567.
+- **566:** The panel's current-work box now builds its rows from one list. Across 291 test cases it looks exactly as before, and adding a row is now a one-line change. The "same spot fixed a third time" warning now counts only actual repairs, so the old false warnings on two spots are gone.
+- **567:**
+  - The fix ledger holds 1,408 past fixes.
+  - The "fix bag" script works: before an edit it shows up to 30 lines of that file's fix history.
+  - Cards now say how many bags were read.
+- **One step is still yours:** turning the fix-bag hook on. Registering it in `.claude/settings.json` was blocked when I tried, and I didn't retry. If you want it, type this into this window:
+  `枠567の .claude/settings.json に直し袋のフックを足すのを、本人の頼みとしてやって`
+
+The last piece of 565 is with a worker. When a step needs you, the line you'd type will show in the panel's white box itself, not only in the red rows. When it comes back I'll release it as panel v302.
