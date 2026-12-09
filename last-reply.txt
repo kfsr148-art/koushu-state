@@ -1,11 +1,4 @@
-刻: 2026-12-09 18:17:50
+刻: 2026-12-09 18:18:16
 件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
 
-I've read the game's skill file. The key constraint for this frame is that `analyze()` is read-only; the judge (大元) will be reordered only by values `analyze` already computes, without changing `analyze` itself.
-
-Three workers are running in parallel:
-- **hataraki-1:** finds where the five judges that fall short of 50/50 round or cap their values.
-- **hataraki-2:** reorders 大元 and writes the cloud check script.
-- **hataraki-3:** looks into where the new settings button goes and which judges lack art, lines or voices.
-
-When they're done I'll run the cloud check, then build the button in the game.
+Step 1 is marked as waiting on the three workers. I'll pick it back up when they report.
