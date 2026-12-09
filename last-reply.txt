@@ -1,10 +1,15 @@
-刻: 2026-12-09 13:47:07
+刻: 2026-12-09 13:55:37
 件名: 枠 572：モデルごとの使用量の台帳と週・セッションの見込み
 
-Frame 572's first two steps (building the usage ledger and the per-model cost breakdown) are marked as waiting on the worker. Step 3 can't start yet: it feeds the ledger's model-choice table into the commander, and that table comes out of the worker's step 2.
+Frame 569 is published as panel v303 (`033d75e11`). The cloud check on it is still running, and the public panel still reads 302.
 
-Also still running:
-- **Frame 569:** the panel v303 check, running in the background.
-- **Frames 570・571:** the numeral converter.
-
-When each one comes back I'll commit, publish and post its card.
+- **Frame 569:**
+  - The local static check gave 237 ✓, plus the one existing ✗ ("送りと読みの口が違う").
+  - Once the cloud check passes and the public panel shows 303, I'll restart the watcher so its new write-only-when-changed rule takes effect. Then I'll post the 569 card.
+- **Frames 570・571:** the numeral conversion is wired in.
+  - Cards, the digest, the current-state page (`senko/genjou.md`) and the trouble log now write Arabic numerals. Examples: "565 二" becomes "565 2" and "残り三つ" becomes "残り3つ". Fixed phrases like "一人で", "一度に" and "一手" are left alone.
+  - The panel will show card titles and bodies, the top heading and the remaining-items text in Arabic numerals as panel v304. The copy button still copies the original text.
+  - Panel-check got a test for this. Converting the worker's samples (today's cards, frames 565–569 and the headings) changed 58 spots, 17 of them counts, and no fixed phrase was changed.
+  - Some one-count words were left as they are because they could go either way: 一つ, 一本, 一件, 一か所, 一人, 一回.
+  - v304 isn't committed yet. It goes out after v303 is public, so the two versions don't stack.
+- **Frame 572:** the usage-ledger worker is still running.
