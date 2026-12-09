@@ -1,6 +1,6 @@
-刻: 2026-12-09 15:28:15
+刻: 2026-12-09 15:29:58
 件名: 枠 576：審判の重みの釦を作る前に、中の数を確かめる（読むだけ・2,706局は雲）
 
-Frame 576's cloud results never arrived. The run that the push started finished successfully, but no report file came back from it: it apparently didn't run my script.
+That notice was the frame 576 worker shutting down. Its report came in earlier and I've already used it, so nothing new there.
 
-I've now started the script directly in the cloud (judge-solo-run.js on job.yml; nothing else was running) and registered the wait. When the report arrives, I'll combine it with the read-only part and post the 576 card.
+The cloud run of the per-judge script is still going. When its report arrives I'll post the 576 card.
