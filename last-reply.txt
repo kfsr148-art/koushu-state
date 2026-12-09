@@ -1,6 +1,6 @@
-刻: 2026-12-09 19:23:25
+刻: 2026-12-09 19:24:37
 件名: 枠 580：579 取り消し・578 の 2・3 を替える——審判が数えている物の一つ一つを牌の数だけで細かく点にして、真ん中を割らずに全員 48〜52%（急ぎ）
 
-hataraki-1 is done with ずんだ and 先生. Both now sit right at the even-split line: 50.0–50.1% attack on the games used to set it, from a local run of the first 600 games. The other half of those games, used to check, gives 48.6–48.8%, still inside the 48–52% target. Ties left on the line dropped from 448 to 4 for ずんだ and from 425 to 1 for 先生. The full 2,706-game check is still to run in the cloud.
+Both game-check runs for v1575 passed. That closes step 4: with every judge at 5, the 2,706-game check found 0 verdicts that differ from today's.
 
-Still waiting on hataraki-2 (兎 and マダム) and hataraki-3 (一姫). When they're back I'll merge all five into the cloud script.
+The card step can't happen yet, so I moved it to the end. It waits on hataraki-2 (兎 and マダム) and hataraki-3 (一姫), then the cloud run for all 12 judges and the game update.
