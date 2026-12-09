@@ -1,11 +1,43 @@
-刻: 2026-12-09 15:12:02
+刻: 2026-12-09 15:23:25
 件名: 枠 576：審判の重みの釦を作る前に、中の数を確かめる（読むだけ・2,706局は雲）
 
-Frame 576 came in and is received: check the numbers inside the judging before building the 1–10 weight buttons for every judge. It's read-only, so it won't touch the game, the voices or the weights.
+The read-only part of frame 576 is done. The 2,706-game solo runs are going in the cloud now: the push started the run, and I've registered the wait.
 
-A worker (Opus) is on it and will do three things:
-- **Existing numbers:** read v1473, v1523 and the 11-14 measurement, and reuse those figures without re-measuring.
-- **Each judge:** check whether their current weight matches v1523. Also check whether they vote on every hand or only close ones, and whether their attack and defend art and lines are all there.
-- **Solo runs:** write a cloud script that plays the same 2,706 games with each judge alone. For each judge it gets the attack share, and the hit rate after redrawing that judge's line so attack and defend split about evenly.
+Read from the game and the existing reports, nothing re-measured:
+- **Weights:** all 11 judges match v1523 exactly. They don't match v1473: for example the gentleman (紳士) was .147/.113 in v1473 and is .508/.176 now.
+  - "AI" is the gentleman (紳士) under another name, so there's no separate AI judge.
+  - The judging beast (判定獣) and the base scoring (大元) have no weights.
+- **Who votes when:** votes only change the result on close hands, or hands one good shape short. On other hands they just show in the vote bar.
+  - **Always vote:** the butler (執事), strategist (軍師), young lady (お嬢様) and Edamame (枝豆).
+  - **Sometimes stay silent:**
 
-When the worker reports back, I'll commit the script and run it in the cloud. Then I'll write the table and the one spot most likely to break, and post the card.
+    | Judge | Votes on |
+    |---|---|
+    | Usagi (兎) | about 60% of hands |
+    | The gentleman (紳士) | about 1/3 |
+    | Zunda (ずんだ), Madame (マダム) | about 30% |
+    | Genba-neko (現場猫) | about 1/4 |
+    | Teacher (先生) | about 30%, attack only |
+    | Ichihime (一姫) | about 15%, attack only |
+
+  - **No vote:** the judging beast; it's only the face of the verdict.
+- **Art and lines:**
+  - **The seven personalities:** each has one face image used for both verdicts, and a full set of lines and voices.
+  - **Ichihime and the teacher:** have no rule for voting defend at all.
+  - **Edamame and the gentleman:** no art, only the 🫛 and 🎩 emoji.
+  - **The four switch characters (現場猫・枝豆・紳士・兎):** no voices.
+  - **The base scoring:** no art or lines of its own.
+- **Turning the base scoring off would break several things:**
+  - how close hands and ties get decided;
+  - the overrides for thirteen orphans, nine-terminals and near-yakuman hands;
+  - the close-hand lines;
+  - the judging beast's words;
+  - the default reason given for defend.
+
+  They all assume it is there.
+
+The likeliest thing to break when the buttons get built is the "even split" line itself:
+- Judges whose number moves in coarse steps (the butler counts dora, Edamame counts pair types) can't land exactly on 50/50.
+- Ichihime, the teacher and the base scoring have no number to draw a line on yet; the cloud script uses a provisional one.
+
+The cloud run is still going. It will return each judge's attack share on their own, the hit rate with an even-split line, and how far the hit rate drops. Once those are in, I'll post the full table on the 576 card. Run on 20 sample games, the even-split lines cost 0–30 points of hit rate, but 20 games is too few to mean much.
