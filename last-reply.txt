@@ -1,10 +1,16 @@
-刻: 2026-12-10 00:29:51
+刻: 2026-12-10 00:50:14
 件名: 枠 589：返事パネルの白枠の字を iPhone の幅で切れずに収まる大きさに・全文を折り返す・声も全文
 
-v1582 is pushed with the 588 guide change; it isn't live yet.
-- **What changed:** the guide's "install the shortcut" step now has a 44px button for your new shared link, and the old link appears nowhere in the game. Step 8 lists the three questions you'll be asked (gist address, passphrase, passphrase again), with a figure. The "how to share your own copy" section now says to empty `X-Key` in both web requests.
-- **White box:** the 581/587 item is cleared and logged.
+Three things are pushed and waiting on the cloud. None of them is confirmed live yet; the site still served 1581 at the last check.
 
-586: the first cloud voice-play test returned nothing, because the game's own timers used up the browser's simulated time before the voices finished downloading. I switched it to wait 45 real seconds and pushed it again. The public paths already check out: the new ones return 200 and the old ones 404.
+- **586 (voice folders):** the cloud voice test, third version, is running now. Running it here on Edge:
+  - All 8 sample voices loaded as valid MP4 files from the paths the game now builds.
+  - All 8 old top-level addresses return 404.
+  - Edge decoded only 2 of the 8 within 5 seconds, and the `.wav.wav` voices timed out. That looks like a limit of Edge's headless mode rather than a path problem, so the cloud Chrome result will settle it.
+- **588 (shortcut guide):** v1582, waiting for check.yml.
+- **589 (white-box text on iPhone):** panel v305. The real cause wasn't the CSS: `panel-view.js` cut every white-box line at 80 characters, which is why your iPhone showed lines ending mid-word.
+  - I raised that cap to 1,000 characters, dropped the text from 14px to 13px, let the box grow with its content, and added a check to panel-check.
+  - The local panel check (`panel-check --static`) passed 146 tests and failed none before the 3-minute cap cut it off; the full run happens in the cloud.
+  - The panel itself doesn't read anything aloud, so there was no voice-side truncation to fix.
 
-589: hataraki-2 is finding why the white box's text is cut off on iPhone. It will fix the panel and add a before/after capture at 390px.
+When the cloud results come back I'll post the 586, 588 and 589 cards, then move on to 590 and 591.
