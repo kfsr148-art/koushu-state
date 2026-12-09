@@ -1,9 +1,4 @@
-刻: 2026-12-10 01:53:29
+刻: 2026-12-10 01:54:46
 件名: 枠 591：配る一式を雲のまっさらな機械で説明書どおり通して確かめる（新しい合言葉と gist・/advice の返りと断り・組の頁・白枠に本人の手）
 
-The set-maker test for kumi.html is ready. hataraki-2 ran it locally in Edge at iPhone width, and every step from loading screens to exporting the set files completed:
-- Buttons: none under 44px, no pairs closer than 8px, nothing spilling sideways.
-- Accuracy: the set it produced sits within 2.4 pixels of where the tiles were placed.
-- Possible problem on a real phone: the dora box you trace is only about 11×14 px on screen, which may be hard to trace with a finger. The test itself didn't get stuck there.
-
-I'm waiting for the kit test from hataraki-1. Then both go to the cloud in one push.
+The set-maker test is pushed and now running in the cloud. Steps 1 and 2 (the kit test and the `/advice` checks) are still waiting on hataraki-1's script.
