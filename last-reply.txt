@@ -1,12 +1,16 @@
-刻: 2026-12-09 13:56:57
-件名: 枠 572：モデルごとの使用量の台帳と週・セッションの見込み
+刻: 2026-12-09 14:07:21
+件名: 枠 573：572 に足す・セッション％は時間帯の箱で合わせる
 
-Frame 572 step 3 is written: before choosing a worker's model, the commander now looks up the ledger's table. If a cheap model has to redo a type of job 30% of the time or more, it sends that type to the next model up. Until the ledger worker finishes, that table isn't there yet; while it's missing, or a type has fewer than 3 jobs, it keeps choosing as before.
+Frame 569 is closed. The card went on the bridge at 14:02, frame 537 is closed with it, and panel v303 is public.
 
-The rest of 572 is waiting on that worker: the forecast line at the top of the panel, and wiring the ledger into the frame-end and the stall checker's 10-minute run.
+- **Frame 569:** the watcher was restarted at 14:01 and is running the new code. `state.json` now carries the 18-minute allowance (`aliveSec` 1080) that the panel uses when judging staleness.
+- **Frame 573 (new):** time-of-day handling, which belongs with 572.
+  - Session % will be fitted separately for three time bands: weekday 22:00–04:00 Japan time, other weekday hours, and weekends.
+  - If the bands don't actually differ, they get merged and the card will say so.
+  - I folded it into the 572 job and passed the extra instructions to the ledger worker.
+- **Wrong job resumed:** after closing 569, resume pulled in an old parked job (519・520 from 12-07). I reordered the parked list (backup kept), switched back to 572, and put 519・520 back on the list.
+- **Notifier stalls:** `watch-notify` stalled for a third time today at 14:06 (6 minutes) and the watchdog restarted it. All three stalls came while a local check and workers were running at the same time, so the machine looks overloaded. It isn't in the trouble log yet; I'll note it on the next card.
 
-The notifier (`watch-notify`) stalled again, this time for 8 minutes, and the watchdog restarted it at 13:49. That's the second time today (the first was 13:12). Both times the local static check and workers were running, so the machine looks overloaded. I'll put that on the 569 card.
-
-Also still waiting:
-- **Panel v303:** the cloud check is still running. After it passes and the public panel shows 303, I'll restart the watcher and post the 569 card.
-- **Panel v304 (570・571):** ready locally. It goes out after v303.
+Still waiting on two things:
+- the background check for panel v304 (frames 570・571);
+- the 572 ledger worker.
