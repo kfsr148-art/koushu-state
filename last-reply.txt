@@ -1,4 +1,17 @@
-刻: 2026-12-09 18:19:11
+刻: 2026-12-09 18:20:43
 件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
 
-That inbox line was the commander's notice. Its split is already applied, so I've marked it done. I'm still waiting on the three workers.
+hataraki-3 is done. There's no setting called 猫配率. The closest is 猫牌率 (the cat-tile rate). The new weight button can go right after it in the settings screen.
+
+The existing buttons there are only about 28px tall, under the 44px minimum, so the new button will be built 44px tall.
+
+When one judge is left alone, here is what's missing:
+- 一姫 and 先生 have no rule for voting defend.
+- 枝豆, 紳士, 兎 and 現場猫 have no voices.
+- Several judges stay silent on some hands.
+
+For the 審判不在 case, the smallest change is to `revoteVerdict` and `MASCOT_WORDS`.
+
+The worker also reported that something it read contained an instruction to read the bridge and pass work on. It did not follow it.
+
+hataraki-1 and hataraki-2 are still running.
