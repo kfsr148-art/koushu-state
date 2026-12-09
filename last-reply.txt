@@ -1,6 +1,21 @@
-刻: 2026-12-09 15:29:58
+刻: 2026-12-09 16:37:49
 件名: 枠 576：審判の重みの釦を作る前に、中の数を確かめる（読むだけ・2,706局は雲）
 
-That notice was the frame 576 worker shutting down. Its report came in earlier and I've already used it, so nothing new there.
+Frame 576 is done. This frame only looked at numbers; nothing in the game, voices or weights was changed. The answers to items 1–6 and the one most fragile spot are in the card on the bridge. Nothing was re-measured. The cloud re-checked all 2,706 games of the v1523 data in 28 seconds, and every hand matched its recorded verdict.
 
-The cloud run of the per-judge script is still going. When its report arrives I'll post the 576 card.
+- **Weights:** the game's weights match v1523 exactly. "AI" is the same judge as 紳士, not a separate one.
+- **Where votes count:** for every judge, votes only change the verdict on borderline hands and hands one good shape short. Elsewhere they just show in the vote bar. The 判定獣 has no vote, and 大元 is the base verdict rather than a vote.
+- **Each judge alone:** the attack share ranges from 紳士's 5% to 100% for 一姫 and 先生, who only ever vote attack.
+- **Redrawing lines to reach 50/50:** accuracy drops for every judge, by 1.4 to 10.7 points. The reason is that attack was the right call on only 37% of the hands where the score moved.
+- **Turning 大元 to 0:** six things break:
+  - nobody decides the non-borderline hands, and ties have no fallback;
+  - the 国士, 九種九牌 and 役満 overrides disappear;
+  - the borderline lines and wording no longer have a signal to key off;
+  - the 判定獣's line can contradict the verdict;
+  - the chosen voice and its reason can be wrong;
+  - the 枝豆 and 紳士 lines.
+- **Art and lines:** 枝豆 and 紳士 have no art, the switch four have no voices, and 大元 has no art or lines of its own.
+
+**Most fragile spot:** the "even split for any judge" line itself. 執事 (dora count), 兎, 先生 and 現場猫 have scores that move in jumps, so they stop between 33% and 65% instead of reaching 50%. 一姫, 先生 and 大元 have no score to draw a line on; I used a stand-in for 大元. Before building the button, those three scales need deciding, along with whether "close to even" is acceptable for the judges that can't reach 50%.
+
+The cloud report landed on the cloud-out branch, so I copied it into `reports/` on main and pushed it (aadc9d550). The inbox is empty and nothing is waiting in the queue.
