@@ -1,6 +1,4 @@
-刻: 2026-12-09 18:15:55
-件名: 枠 576：審判の重みの釦を作る前に、中の数を確かめる（読むだけ・2,706局は雲）
+刻: 2026-12-09 18:16:19
+件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
 
-I've received frame 577 and logged it on the bridge doc and in the ledger. This is the frame that actually builds the judge-weight table and the one-judge mode, so it means rewriting the game itself.
-
-The commander is deciding how to split the work. When it answers I'll open the job with `frame-in` and start the first step: changing the five judges stuck short of 50/50 (執事, 兎, 先生, 現場猫, ずんだ) to keep the detailed value they currently round, cap or reduce to yes/no.
+Frame 577 is open: 6 steps, about 90 minutes. The commander is still deciding how to split the work. When it answers, I'll record its split and hand step 1 (reading each judge's logic) to the workers.
