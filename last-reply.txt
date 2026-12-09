@@ -1,8 +1,19 @@
-刻: 2026-12-10 02:46:19
-件名: 枠 591：配る一式を雲のまっさらな機械で説明書どおり通して確かめる（新しい合言葉と gist・/advice の返りと断り・組の頁・白枠に本人の手）
+刻: 2026-12-10 04:04:31
+件名: 枠 592：PHONE GATE を自動で出す（今起こす・スタートアップに置く・白枠に本人の手）
 
-That last inbox item was the set-maker test result, which is already on the 591 card, so I've closed it.
+枠 592 の仕事は終わりました。いま PHONE GATE が動いていて、次に VAIO に入った時からは自動で立ち上がります。残っているのは、あなたに一回だけ押してもらう所です。
 
-The inbox is empty and frames 586 and 588–591 are all done.
+1. **今すぐ PHONE GATE を起こす：済。** `start-phone-gate-setup` を起こしたので、黒い窓があなたの画面に出ています。受け口は手元からも、外からつなぐ道からも答えました（`/ping` が 200、`x-gate=1`）。
+2. **スタートアップに置く：済。** `shell:startup` に `PHONE GATE.lnk` を置きました。行き先は `%LOCALAPPDATA%\uxplay-extra\start-phone-gate-setup.cmd` で、タスク スケジューラは使っていません。
+   - 二つ目は立ちません。見張り役をもう一つ起こしてみたら、すぐに終わりました。見張り役も受け口も一つずつのままです。
+   - 前からあった、窓を出さずに起こす `MahjongPhoneGate.vbs` はそのまま残しました。二つが同時に動いても、受け口は一つしか立ちません。
+   - 入るたびに、家の中だけで見られる設定の頁も 30 分開きます。
+3. **白枠（あなたの手）：** iPhone の丸い釦の割り当てを「麻雀の助言（配る用） 2」に替えて、雀魂で一回押してください。助言が返ってくれば合格です。
 
-Older jobs (517, 522/523 and earlier) are still parked in the stack, and I haven't picked any back up. I'm stopping here until a new frame arrives.
+受け口の中身・合言葉・gist・許しには触っていません。
+
+済みの条件の「写し」は、画面写しを撮っていません。代わりに、窓の番号・置いたファイルの場所・受け口の答えを文で札に書きました。白枠の写しは、あなたが押した後に揃います。
+
+橋には受領の行と札を書きました。古い札を「済んだ札」へ移すのと、`reports/` への報告の控えは、この回はしていません。
+
+残り0件。
