@@ -1,4 +1,31 @@
-刻: 2026-12-09 21:34:23
+刻: 2026-12-09 21:44:43
 件名: 枠 585：583・584 に足す
 
-The watcher flagged step 1 as not started, but hataraki-1 is already working on steps 1–3. I've cleared the nudge. Step 4, putting the text into the game, waits for the draft.
+The help-text rewrite for frames 583–585 is pushed as v1580. It isn't live yet: the cloud game check is running, and the site still serves 1579.
+
+**New top line:** the help text and the title screen now open with your sentence: 「麻雀を打ちながら丸い釦を一回押すだけで、その配牌で攻めるか守るかを声で教えてくれる」. Under it is one line on what you need: the iPhone round button and your own PC, free, with setup steps in settings.
+
+**Shorter:** 10,484 characters down to 5,265, with 67 fewer sentences. Four sentences are still over 40 characters, including the top line itself and the 点棒 sentence you asked to keep.
+
+**Six sections:**
+- **1.** What the tool is, in three lines.
+- **2.** How to use it, two ways: enter the tiles by hand, or press the round button while playing.
+- **3.** Can you trust it.
+- **4–6.** Extras: what the judges look at, the three gauges, and the 見張り台.
+
+**What changed in the content:**
+- The camera and photo-reading passages are gone.
+- The judge-weight button and the other-games set are now described.
+- "八人" is now "11 judges plus 大元".
+- The 見張り台 drills are corrected from four to five.
+- Accuracy percentages and detailed number tables are removed.
+
+**Word swaps (585):** 判定 → 答え, 物差し → 目安, and 票 → 手を挙げる. 判定 now appears only in on-screen button names (5 places). The answers to "why" are folded into collapsible sections.
+
+**Kept:** the question headings, the talking-to-you voice, the 厨房と台所 comparison, and the 点棒 sentence.
+
+**Fixed a contradiction:** two old sections disagreed about whether 5+ cat tiles lean toward defense. Both now follow the newer 50,000-hand measurement.
+
+**Possible check failure:** the title screen was already full at 568×320, and two new lines there could trip the overflow check. If it fails, I'll tighten that block and push again.
+
+When the check passes I'll confirm 1580 is live and post the 583–585 card. Frame 586, sorting the 33,600 top-folder files, is next.
