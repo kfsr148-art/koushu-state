@@ -1,17 +1,14 @@
-刻: 2026-12-10 01:13:56
+刻: 2026-12-10 01:20:51
 件名: 枠 590：先生の一色6枚以上を牌の数だけの細かい点に割り、先生一人の確かめる用を 48〜52% に
 
-Frames 586, 588 and 589 are done and their cards are on the bridge. 590 is running in the cloud.
+I've pushed game v1583, which puts the finer sensei scoring into the game. The publish check is running in the cloud and the live site doesn't show 1583 yet.
 
-- **589 (white-box text on iPhone):** the panel is now v305 on the live site.
-  - A white-box line used to be cut at 80 characters; it now shows in full, wrapped, at 13px.
-  - The cloud capture at iPhone width (390px) confirmed both long test lines show to the last character with nothing spilling sideways.
-  - The first deploy published an old panel (304). I re-ran just that deploy step; for a few minutes some files returned 404, and all are back to 200 now.
-- **588 (shortcut guide):** v1582 is live.
-- **586 (voice folders):** the voice files are sorted into folders. One check needs you on a real device: press 判定 in the live game and confirm the advice voice plays. The cloud test proved the voices download from the new paths, but its headless browser couldn't decode them.
-- **590 (sensei's line):** hataraki-1 built the finer sensei scoring. It ranks hands in the dominant suit by four tie-breakers: whether calls are involved, isolated tiles, tiles that would still help, and distance from ready.
-  - There are six candidate orderings. The script keeps the first one that lands both the tuning set and the check set in 48–52% without changing any current verdict.
-  - It is now running on all 2,706 hands in the cloud.
-  - If an ordering qualifies, I'll add it to the game, bump the version and run the line-by-line comparison against the script. If none fits, I'll leave the game unchanged and say so on the card.
+- **Ordering chosen:** A, the first candidate. It breaks ties in the dominant suit by four things, in this order: whether calls are involved, isolated tiles, tiles that would still help, then distance from ready.
+- **Sensei alone:** attacks on 50.0% of the tuning hands and 49.3% of the check hands. Before this change the check set sat at 47.6%, outside the 48–52% target.
+- **Nothing else moved:**
+  - The other ten judges and the base verdict kept exactly the lines the game already had.
+  - With all judges on, no hand changed verdict.
+  - Comparing the game's new code against the script over 400 hands found no differences.
+- **One visible change:** when sensei is the only judge switched on, the status line now shows the normal "今：先生だけ" instead of saying sensei can't draw a 50/50 line.
 
-After 590 comes 591, the clean-machine test of the kit.
+When the check passes and the site serves 1583, I'll post the 590 card and move on to 591, the clean-machine test of the kit.
