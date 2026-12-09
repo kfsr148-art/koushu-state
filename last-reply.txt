@@ -1,6 +1,11 @@
-刻: 2026-12-09 15:04:20
-件名: 枠 570・571：パネルと札の数を算用数字にそろえる（頭・番号・数え）
+刻: 2026-12-09 15:12:02
+件名: 枠 576：審判の重みの釦を作る前に、中の数を確かめる（読むだけ・2,706局は雲）
 
-The watchdog flagged the frame 572 ledger worker as having failed and asked for a restart. That was a false alarm: the worker had already finished, I'd used its report, and the 572・573 card went up at 14:52. I closed the inbox item without restarting it. Nothing else is in the inbox or waiting.
+Frame 576 came in and is received: check the numbers inside the judging before building the 1–10 weight buttons for every judge. It's read-only, so it won't touch the game, the voices or the weights.
 
-The same false "worker failed" alarm went off earlier for the 569 worker. It seems to fire when a worker's finish isn't registered under the job it was started under. I haven't changed the watchdog.
+A worker (Opus) is on it and will do three things:
+- **Existing numbers:** read v1473, v1523 and the 11-14 measurement, and reuse those figures without re-measuring.
+- **Each judge:** check whether their current weight matches v1523. Also check whether they vote on every hand or only close ones, and whether their attack and defend art and lines are all there.
+- **Solo runs:** write a cloud script that plays the same 2,706 games with each judge alone. For each judge it gets the attack share, and the hit rate after redrawing that judge's line so attack and defend split about evenly.
+
+When the worker reports back, I'll commit the script and run it in the cloud. Then I'll write the table and the one spot most likely to break, and post the card.
