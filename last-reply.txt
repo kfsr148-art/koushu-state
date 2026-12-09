@@ -1,8 +1,13 @@
-刻: 2026-12-09 18:53:54
+刻: 2026-12-09 19:10:08
 件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
 
-I've pushed a fix for the one-judge display:
-- **When the judge alone is 現場猫, 枝豆, 紳士 or 大元, or when every judge is at 0:** the card no longer shows any personality's advice line or plays its voice. Only the plain attack/defend voice plays.
-- **When the judge alone is a personality:** the advice now comes from that judge.
+v1575 isn't live yet; the public site still serves 1574. I've started two cloud runs:
+- **Game check:** re-running on my last commit (the cancelled one). It's queued. If it passes, it publishes v1575. The earlier fix for the cat-tile rule copy (check ⑮) already passed.
+- **Screenshots (third run):** the last two runs produced no usable images. The probe's result marker covered the screen, so the verdict card never appeared. I've changed the script so the screenshot pass doesn't add the marker, and so it only records lines that are actually visible.
 
-v1575 is not on the public site yet; it still serves 1574. The game check (`check.yml`) and a second screenshot run are going now. When they come back I'll look at the screenshots, confirm the public site shows 1575, and post the card.
+The text the screenshot job read back looks right:
+- **Every judge at 5:** today's verdicts.
+- **Every judge at 0:** 「審判不在・猫の気まぐれ」 appears.
+- **One judge alone:** the card shows that judge's own art or emoji.
+
+When both runs finish, I'll open the images, confirm 1575 is live, and post the card.
