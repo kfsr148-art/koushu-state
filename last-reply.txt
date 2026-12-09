@@ -1,13 +1,8 @@
-刻: 2026-12-09 19:10:08
-件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
+刻: 2026-12-09 19:15:36
+件名: 枠 579：578 の 3 を替える——線ちょうどに残った手は、手の番号でなく、その審判にもう書かれている人柄で順を付けて分ける（急ぎ）
 
-v1575 isn't live yet; the public site still serves 1574. I've started two cloud runs:
-- **Game check:** re-running on my last commit (the cancelled one). It's queued. If it passes, it publishes v1575. The earlier fix for the cat-tile rule copy (check ⑮) already passed.
-- **Screenshots (third run):** the last two runs produced no usable images. The probe's result marker covered the screen, so the verdict card never appeared. I've changed the script so the screenshot pass doesn't add the marker, and so it only records lines that are actually visible.
+Frame 579's ledger row is fine. Both game-check runs are still going, and v1575 is already live.
 
-The text the screenshot job read back looks right:
-- **Every judge at 5:** today's verdicts.
-- **Every judge at 0:** 「審判不在・猫の気まぐれ」 appears.
-- **One judge alone:** the card shows that judge's own art or emoji.
+Frames 578 and 579 (both urgent) are merged into the 577 job. They change the goal: every one of the 12 judges must reach 48–52% attack on its own, not just the 7 that do now. Hands still tied after the finer values are now split using each judge's own written personality, not hand numbers or chance.
 
-When both runs finish, I'll open the images, confirm 1575 is live, and post the card.
+hataraki-1 is working out those personality-based orderings for ずんだ, 先生, 兎, マダム and 一姫. Next comes a cloud run to confirm all 12 land in range, then the game update.
