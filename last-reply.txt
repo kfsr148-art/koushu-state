@@ -1,20 +1,10 @@
-刻: 2026-12-09 13:46:46
+刻: 2026-12-09 13:47:07
 件名: 枠 572：モデルごとの使用量の台帳と週・セッションの見込み
 
-Three things are in flight now, and nothing is published or committed yet:
+Frame 572's first two steps (building the usage ledger and the per-model cost breakdown) are marked as waiting on the worker. Step 3 can't start yet: it feeds the ledger's model-choice table into the commander, and that table comes out of the worker's step 2.
 
-**Frame 569:** the change is in place but not released.
-- The watcher (`inbox-watch.ps1`) now writes and pushes `state.json` only when its content changes. It still refreshes it once every 15 minutes so it doesn't look stale.
-- The digest builder (`digest-make.js`) follows the same rule. It sits out a rewrite only when the content hasn't changed and it last wrote less than 840 seconds ago.
-- The panel's staleness check now allows for that 15-minute gap, plus 3 minutes for delivery. I updated the panel check's expected text to match and bumped the panel to v303.
-- Replaying the last hour's history with the new comparison, pushes drop from 12 to 6 during 12:20–12:57, and from 15 to 6 in an idle hour.
-- **Trade-off:** a watcher that has genuinely stopped now shows up after about 23 minutes instead of 5.
-- **Check not passed yet:** the panel static check only got through 145 of about 237 items before hitting the time limit, because the machine was busy. It found no new failures; the one ✗ is the existing "送りと読みの口が違う" mismatch. I've restarted it in the background without the cap.
-- **After the check:** if nothing new fails, I'll commit and push. Once the public panel shows 303, I'll restart the watcher. In that order, the panel won't wrongly show "checking" in the meantime.
+Also still running:
+- **Frame 569:** the panel v303 check, running in the background.
+- **Frames 570・571:** the numeral converter.
 
-**Frames 570・571:** the numeral converter and its tests are still with a worker.
-
-**Frame 572 (new):** a per-model usage ledger.
-- It will record usage for Opus, Sonnet and Haiku separately, for me and for each worker.
-- It will match that against the panel's session and weekly percentages, show each frame's cost by model, and add a weekly forecast line to the top of the panel.
-- I've received it and started a worker on the ledger and the cost breakdown. Wiring it into the panel and the commander comes after 570.
+When each one comes back I'll commit, publish and post its card.
