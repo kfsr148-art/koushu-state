@@ -1,13 +1,6 @@
-刻: 2026-12-09 19:18:08
+刻: 2026-12-09 19:23:25
 件名: 枠 580：579 取り消し・578 の 2・3 を替える——審判が数えている物の一つ一つを牌の数だけで細かく点にして、真ん中を割らずに全員 48〜52%（急ぎ）
 
-Frame 580 (urgent) replaces 579. The tiebreak for the five judges that can't reach 50/50 is now a finer score for each thing a judge counts. The score uses only tile counts: tiles left, accepted tiles, shanten, and how a tile fits into sets. No personality traits, no hand numbers.
+hataraki-1 is done with ずんだ and 先生. Both now sit right at the even-split line: 50.0–50.1% attack on the games used to set it, from a local run of the first 600 games. The other half of those games, used to check, gives 48.6–48.8%, still inside the 48–52% target. Ties left on the line dropped from 448 to 4 for ずんだ and from 425 to 1 for 先生. The full 2,706-game check is still to run in the cloud.
 
-Three workers are on it in parallel:
-- **hataraki-1:** ずんだ and 先生. It was redirected from 579's personality approach.
-- **hataraki-2:** 兎 and マダム.
-- **hataraki-3:** 一姫.
-
-When they report, I'll combine their results and run the 2,706 games in the cloud to confirm all 12 judges land at 48–52%. Then I'll put the new lines into the game.
-
-v1575 (weight table, 7 judges able to decide alone) is already live.
+Still waiting on hataraki-2 (兎 and マダム) and hataraki-3 (一姫). When they're back I'll merge all five into the cloud script.
