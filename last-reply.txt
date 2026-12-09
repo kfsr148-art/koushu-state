@@ -1,11 +1,4 @@
-刻: 2026-12-09 19:34:23
+刻: 2026-12-09 19:34:53
 件名: 枠 580：579 取り消し・578 の 2・3 を替える——審判が数えている物の一つ一つを牌の数だけで細かく点にして、真ん中を割らずに全員 48〜52%（急ぎ）
 
-The full 2,706-game cloud run put 11 of the 12 judges in the 48–52% range on the held-back check games. 先生 is the one miss: 50.0% on the games used to set its line, 47.6% on the check games. hataraki-1 is reworking 先生's score. I told it not to tune the line by looking at the check games.
-
-Results from that run:
-- **Hands left exactly on the line:** ずんだ 2060→24, マダム 1431→4, 一姫 1589→2, 兎 1858→2, 先生 2052→13.
-- **Hands on the attack side of today's line that dropped to defend:** 0 for every judge.
-- **Every judge at 5:** 0 mismatches against today's verdicts.
-
-The five new orderings are already written into the game. Each judge's number matches the cloud script on 400 hands for all 12 judges. Once 先生 is fixed I'll put the line values in, bump to v1576 and commit once.
+The game now has even-split lines for 11 of the 12 judges, but that change is not committed yet. Only 先生's line is missing; hataraki-1 is still reworking its score, since it reached 47.6% on the check games, just outside 48–52%. When that comes back I'll re-run the cloud check, add 先生's line, and commit and push v1576 in one go. Until 先生 has its own line, setting it alone uses the ordinary vote.
