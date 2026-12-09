@@ -1,12 +1,20 @@
-刻: 2026-12-09 13:33:14
-件名: 枠 570・571：パネルと札の数を算用数字にそろえる（頭・番号・数え）
+刻: 2026-12-09 13:46:46
+件名: 枠 572：モデルごとの使用量の台帳と週・セッションの見込み
 
-Frame 570・571 is now opened as its own job, which puts 569 aside until I resume it.
+Three things are in flight now, and nothing is published or committed yet:
 
-The watchdog flagged frame 569's step-two worker as failed after 30 minutes with no finish notice, and asked me to restart it. It hasn't failed. It's still running and last reported checking how the panel decides a copy is stale. Restarting it would put two workers on the same files, so I marked that inbox item done without restarting.
+**Frame 569:** the change is in place but not released.
+- The watcher (`inbox-watch.ps1`) now writes and pushes `state.json` only when its content changes. It still refreshes it once every 15 minutes so it doesn't look stale.
+- The digest builder (`digest-make.js`) follows the same rule. It sits out a rewrite only when the content hasn't changed and it last wrote less than 840 seconds ago.
+- The panel's staleness check now allows for that 15-minute gap, plus 3 minutes for delivery. I updated the panel check's expected text to match and bumped the panel to v303.
+- Replaying the last hour's history with the new comparison, pushes drop from 12 to 6 during 12:20–12:57, and from 15 to 6 in an idle hour.
+- **Trade-off:** a watcher that has genuinely stopped now shows up after about 23 minutes instead of 5.
+- **Check not passed yet:** the panel static check only got through 145 of about 237 items before hitting the time limit, because the machine was busy. It found no new failures; the one ✗ is the existing "送りと読みの口が違う" mismatch. I've restarted it in the background without the cap.
+- **After the check:** if nothing new fails, I'll commit and push. Once the public panel shows 303, I'll restart the watcher. In that order, the panel won't wrongly show "checking" in the meantime.
 
-Both workers are still running:
-- **Frame 569 step two:** write `state.json` and the digest only when their content changes.
-- **Frame 570・571 step one:** the numeral converter and its tests.
+**Frames 570・571:** the numeral converter and its tests are still with a worker.
 
-When they report back, I'll wire the converter into the panel and cards and put out panel v303. After that I'll close 569 and 570・571 and post their cards.
+**Frame 572 (new):** a per-model usage ledger.
+- It will record usage for Opus, Sonnet and Haiku separately, for me and for each worker.
+- It will match that against the panel's session and weekly percentages, show each frame's cost by model, and add a weekly forecast line to the top of the panel.
+- I've received it and started a worker on the ledger and the cost breakdown. Wiring it into the panel and the commander comes after 570.
