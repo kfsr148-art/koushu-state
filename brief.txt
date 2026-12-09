@@ -9,6 +9,6 @@ rl: s 42% sr 15:00 w 27%
 fable: 3% リセット 12/14 20:00（API 14:19）
 card: 12/09 14:20:26 ✅ 終わりました（返事不要） / 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・--static の…
 ura: 下請け動作0／直近 14:17 hataraki-3：5… 終、13:47 hataraki-2：5… 終、13:38 hataraki-1：5… 終／雲 走り0・直近 14:00 公開の後の試し 成功、13:59 自動検査と配信 成功、13:57 雲で回す 成功
-reply: 2026-12-09 14:07:21 枠 573：572 に足す・セッション％は時間帯の箱で合わせる
-replyBody: Frame 569 is closed. The card went on the bridge at 14:02, frame 537 is closed with it, and panel v303 is public. - **Frame 569:** the watcher was restarted at 14:01 and is running the new code. `stat
+reply: 2026-12-09 14:22:50 枠 573：572 に足す・セッション％は時間帯の箱で合わせる
+replyBody: The ledger worker finished frames 572 and 573. I've wired the ledger into the panel, the frame-end and the stall checker, and that will go out together with 570・571 as panel v304. The panel check is r
 wait: 0
