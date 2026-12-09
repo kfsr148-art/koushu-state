@@ -1,15 +1,4 @@
-刻: 2026-12-09 10:40:41
+刻: 2026-12-09 10:42:56
 件名: 枠 566：パネルの表の仕事の箱を一つの行の一覧から描く（見た目は変えない）／溜まり場の数えを足した・直したに分ける
 
-Status:
-
-- **Frame 537 (12-07, slow work):** closed, with its card on the bridge. Its ledger entry had been closed by mistake against another frame's card, so 537 never got a card of its own.
-  - That earlier small panel fix took about 115 minutes from start to published.
-  - A fix of the same size on 12-08 took about 43 minutes.
-  - Batching pushes and retrying them with growing gaps is already in place.
-  - Two items are left until frame 565's worker finishes with the watcher scripts:
-    - writing `state.json` only when its contents change;
-    - re-timing `panel-check --static`, which has logs of both 170 seconds and about 70 minutes.
-- **Frame 565:** a worker is still building the "operations only you can do" white-box line. It's partly working already: when I read the bridge just now, it flagged frame 567, which asks to add a hook to `.claude/settings.json`.
-- **Frame 566:** started. A worker is reworking the panel's current-work box so new rows come from one list, with no visible change.
-- **Frame 567 (the "fix bag"):** received and queued; the frame says to do it after 566.
+Both workers are now on the combined 566/567 job: hataraki-3 on the panel box, hataraki-2 on the fix ledger. Step 二 of 567, the pre-edit hook, needs the ledger's lookup command first. I'll write it once hataraki-2 finishes. I'm waiting for the workers to report back.
