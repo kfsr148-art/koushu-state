@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・--static の測り）と後回しが置き去りにならない作り
 sNow: 二 state.json と digest は変わった時だけ（hataraki-1） (4/6)
 mikomi: 60分 開始 12:58 書いた 13:00 終わり 14:00
-omoteEnd: 14:00 (今の仕事 残り2段（始まり 12:58・見込み 60分（13:00 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 50.5分＝直近24時間の3枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24…)
-uraEnd: 13:33 (下請け 0本（1本 0.1分＝直近24時間 68本の中央値）・雲 1本（流れごと：較正の対局 127.9分＝直近7日 5本の中央値）)
+omoteEnd: 14:00 (今の仕事 残り5段（始まり 12:58・見込み 60分（13:00 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 50.5分＝直近24時間の3枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
+uraEnd: 13:33 (下請け 1本（1本 0.1分＝直近24時間 68本の中央値）・雲 1本（流れごと：較正の対局 127.9分＝直近7日 5本の中央値）)
 rl: s 33% sr 15:00 w 26%
 fable: 3% リセット 12/14 20:00（API 13:18）
 card: 12/09 12:08:39 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
-ura: 下請け動作0／直近 13:30 hataraki-1：5… 打ち切り、13:04 hataraki-2：5… 終、11:48 hataraki-3：5… 終／雲 較正の対局 走行中（11:25〜）・直近 13:21 公開の後の試し 成功、13:19 自動検査と配信 成功、12:13 公開の後の試し 成功
-reply: 2026-12-09 13:16:45 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・…
-replyBody: At 13:12 the watchdog found the notifier (`watch-notify`) had been stuck for 6 minutes, and restarted it successfully. Around the same time, two of my commands each hi
+ura: 下請け1本動作中（hataraki-2：570…）／直近 13:30 hataraki-1：5… 打ち切り、13:04 hataraki-2：5… 終、11:48 hataraki-3：5… 終／雲 較正の対局 走行中（11:25〜）・直近 13:21 公開の後の試し 成功、13:19 自動検査と配信 成功、12:13…
+reply: 2026-12-09 13:31:36 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・…
+replyBody: Frames 570 and 571 came in: convert kanji numerals on the panel and on cards to Arabic numerals. Both are received. I've given the conversion function and its tests
 wait: 1
