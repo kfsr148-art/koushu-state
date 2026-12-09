@@ -1,29 +1,14 @@
-刻: 2026-12-10 07:49:09
+刻: 2026-12-10 07:54:26
 件名: 枠 603：ピーは受け口が欠けた声の所に挟む BEEP。今朝の欠けの書き出し・欠けた訳を直す・BEEP をやめる・雲で全長を確かめる・白枠
 
-Frame 603 is fixed, but the card isn't on the bridge yet: v1586 is still being checked and published. I'll write the card once the public `ver.txt` returns 1586; the cloud wait `w603-pub` is registered for that.
+v1586 hasn't gone public yet. The cloud check rejected it, so the published page is still 1585. The page fix is in `main` but not live, and frame 603's card isn't on the bridge yet.
 
-**This morning's missing parts (05:40–07:36):** 11 presses had a voice-mix line in the gate log. Every one of them was missing the same part, `color-man` (萬子（マンズ）), skipped once or twice per press. That's where the ピー went in.
+The check failed on the three spoken error clips I added for the phone gate in frame 597 (wrong password, tiles unreadable, not a 雀魂 screen). It flagged them as unused audio because only the gate loads them; the page never does. They were in an earlier commit, but this was the first page push since, so it only showed now.
 
-**Why it was missing:** the file was never actually gone. It's in the repo as `voice/wav/color-man.wav.wav`.
-- When the voices moved under `voice/` (frame 586), the page's copy of the path rule sent every name with a "-" to a folder named after its prefix. So the page looked for `voice/color/color-man…`.
-- `tools/voice-path.js` keeps parts that exist only as `.wav.wav` in `voice/wav/`. The two rules disagreed, so the part was never found.
-- The fix is one line in `advFetchVoice` in `koushu-handan.html`: a `.wav.wav` part is now read from `voice/wav/` unless it's an `advy` part. No new voice clips were needed.
+I fixed the check in `check.js` rather than reverting:
+- It now counts a clip in `voice/gate/` as used when its name is on the gate's list of error kinds.
+- I tested it locally: the three real clips count as used, and a made-up extra clip would still be flagged.
 
-**What was pushed:**
-- v1586, with the version bumped in all three places and `serifu.txt` / `serifu-adv.txt` re-extracted.
-- Both gate copies (yours and the distributed kit) no longer insert the 880 Hz BEEP where a part is missing. Missing parts are still written to the gate log, with no sound.
-- The kit zip is rebuilt, and your gate has been restarted.
+That fix is pushed (`be75f3f34`). The second cloud wait is registered as `w603-pub2`. When it finishes I'll confirm the public `ver.txt` shows 1586, then write the frame 603 card.
 
-**Check:** I ran this on your PC through the restarted gate, not in the cloud. Your game screenshots aren't public, and putting them in the public repo would publish them.
-- 12 of this morning's screens, 2 presses each: 24 sends.
-- 16 gave advice; every one included 萬子, and 0 parts were missing.
-- The other 8 correctly came back as "not a 雀魂 screen". Those were the SNS feed screens I had sent earlier while testing frame 597.
-- I scanned the full length of every returned voice (267.9 s in all), in 50 ms windows.
-  - A real BEEP would be close to a pure 880 Hz tone (strength near 1.0) for 0.2 s straight.
-  - The strongest window anywhere was 0.72, a single window; I read that as speech, not a beep.
-- "Many more watch-tower hands in the cloud" was not run, for the same reason: no public game screens to feed it.
-
-**One test for you (in the white frame now):** show a 雀魂 screenshot and press the round button once. Tell me whether you hear only the voice, with no ピー.
-
-The ピー only happened when you used the round button because only the advice voice is pieced together from parts. A single-clip reply like "牌が読めません" never hit a missing part. My earlier conclusion (frames 601 and 602) that there was no way to stop it was wrong; I had only checked the first and last half-second of the voice. Nothing else is queued.
+The beep removal is already running on your PC's gate, which serves the page from your local copy of the repo. So the round-button test in the white frame (one press on a 雀魂 screenshot, voice only, no ピー) doesn't need to wait for this.
