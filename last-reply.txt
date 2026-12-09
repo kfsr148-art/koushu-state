@@ -1,14 +1,13 @@
-刻: 2026-12-10 01:20:51
+刻: 2026-12-10 01:41:33
 件名: 枠 590：先生の一色6枚以上を牌の数だけの細かい点に割り、先生一人の確かめる用を 48〜52% に
 
-I've pushed game v1583, which puts the finer sensei scoring into the game. The publish check is running in the cloud and the live site doesn't show 1583 yet.
+v1583 (sensei's finer scoring) passed its checks, but the live site still serves 1582.
 
-- **Ordering chosen:** A, the first candidate. It breaks ties in the dominant suit by four things, in this order: whether calls are involved, isolated tiles, tiles that would still help, then distance from ready.
-- **Sensei alone:** attacks on 50.0% of the tuning hands and 49.3% of the check hands. Before this change the check set sat at 47.6%, outside the 48–52% target.
-- **Nothing else moved:**
-  - The other ten judges and the base verdict kept exactly the lines the game already had.
-  - With all judges on, no hand changed verdict.
-  - Comparing the game's new code against the script over 400 hands found no differences.
-- **One visible change:** when sensei is the only judge switched on, the status line now shows the normal "今：先生だけ" instead of saying sensei can't draw a 50/50 line.
+The cause is a timing race between two deploys:
+- The deploy for cards and status re-publishes the last checked version of the game.
+- This time it ran a moment before the tag marking the last checked version moved to v1583, so it pushed 1582 back up.
+- Panel v305 was overwritten the same way earlier tonight.
 
-When the check passes and the site serves 1583, I'll post the 590 card and move on to 591, the clean-machine test of the kit.
+The tag now points at v1583, so I re-ran the main deploy. Once the live site shows 1583, I'll post the 590 card and note the race on it.
+
+The race can happen again on any release. I haven't changed the deploy workflows, because that is outside what this job asked for. Changing them needs a separate request from you.
