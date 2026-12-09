@@ -1,8 +1,12 @@
-刻: 2026-12-09 12:07:17
-件名: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
+刻: 2026-12-09 13:16:12
+件名: 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・--static の測り）と後回しが置き去りにならない作り
 
-The fix-bag hook is now registered in the project's `.claude/settings.json` and pushed (`d81fc3eb1`). Before any Edit or Write, it shows up to 30 lines of that file's past fixes, and repeats for the same file at most once per 30 minutes.
+Frame 569 is three-quarters done. The one step left is making `state.json` and the digest stop re-uploading identical copies; the worker on it is still running.
 
-- **Not yet seen firing here:** the hook script works when I run it by hand, but I haven't seen it fire inside Claude Code. It may only start working once settings reload; if it doesn't show up, opening `/hooks` once or restarting the session should load it.
-- **Records:** the white box on the panel is now clear. The change is logged as something you did, so the digest and `senko/genjou.md` show it.
-- **Frame 567:** with this, it's fully finished.
+- **Fix-bag hook:** it now fires before edits in this session. When I wrote the timing script it reported "no past fixes".
+- **Step times on cards:** card-out now adds a line giving start time, first edit, commits and card time. That splits thinking time from writing time. A trial run on this frame gave "started 12:58, first edit 13:07 (10 min thinking)".
+- **Deferred work:** if a card says "the rest after N", a waiting row is now recorded. Once N is closed, the stall checker puts the leftover in the inbox once. In a sandbox test it was picked up correctly and not added twice. I also added T6 "deferred work not picked up (537)" to the trouble log.
+  - The full chain has not run against the real ledger yet. That needs a real card with "after N", once N closes.
+- **`--static` re-measure:** 88 seconds on this machine at v302. The one FAIL is the existing "送りと読みの口が違う" mismatch. There is no record behind the "70 minutes" figure, so I removed it from the 537 report and pushed (`8642e6d66`).
+
+When the last worker reports back, I'll check its results and restart the watcher. Then I'll count how many pushes the change saves over an hour, close 537 and post the card.
