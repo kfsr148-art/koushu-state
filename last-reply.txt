@@ -1,17 +1,31 @@
-刻: 2026-12-10 05:45:26
-件名: 枠 596：595 に足す（タイトルの画面の2行とも外す）
+刻: 2026-12-10 06:04:23
+件名: 枠 597・598：配る用の声のピーと小ささ（記録・前後の音・断りを言葉の声に・大きさをそろえる）
 
-Frames 595 and 596 are done and live as v1585. Every frame received this session (592 to 596) now has its card on the bridge. Nothing is left in the ledger.
+I'm partway through frames 597 and 598 and waiting on the cloud job that makes the three spoken error clips. I'm registered to be woken when it finishes. Everything below is in the gate running on this PC and in the kit's copy; the kit isn't committed or re-zipped yet.
 
-- **Checked on the public page:** it shows v1585. The two lines are gone from the title screen. The "what you need" line sits at the top of ⚙️ 設定 → 「麻雀の助言（iPhone の丸い釦）」.
-- **Cloud results:** the fast check passed, and every check step succeeded. The deploy step was reported as cancelled, but the page went live at 1585 anyway, so nothing is blocked.
-- **Card correction:** the card script filled in that the planner (司令塔) had been called for this frame. It hadn't, so I fixed that line before posting.
-- **On your phone:** the title screen should have no text above the buttons. The settings guide should show the "what you need" line right under its title.
+**The ピー (597):** the gate isn't adding it. Your two presses at 05:48 and 05:49 both got a voice reply, and the tiles were read correctly. The reply is only the speech clips joined together plus 0.15 seconds of silence; the gate adds no chime. That points to the iPhone side as the source, not the gate. I haven't checked that yet:
+- the Shortcuts app's own notification sound,
+- the screenshot step,
+- the step that plays the sound.
 
-The moved sentence is unchanged. Inside 設定 it still ends with "the setup steps are in ⚙️ 設定", which now points at the page it's on. A wording like "the setup steps are below" would fit better; that's your call.
+**Quiet voice (598):** the voice clips are made at a fixed, low level, so a full reply peaked only around −5 to −8 dB. The gate now raises every reply, including the error sounds, so its loudest point is −1 dB.
 
-Not done:
-- **Bridge tidy-up:** I added several cards today but didn't move the older ones down to the 「済んだ札」 section.
-- **Frame splitting:** I didn't call the planner (司令塔) for 593 or 594, though both ran past 20 minutes.
+| One reply | Loudest point (before → after) | Average (before → after) |
+|---|---|---|
+| 1 | −8.4 → −1 dB | −28.7 → −21.2 dB |
+| 2 | −5.2 → −1 dB | −27.9 → −23.8 dB |
+| 3 | −6.2 → −1 dB | −27.8 → −22.6 dB |
 
-Your one step is unchanged: after 13:00, press the round button once in a real 雀魂 hand. The reminder will appear in the white frame at 13:00.
+You didn't ask for one other measurement: the same lines through your own original shortcut. That path hasn't been measured yet.
+
+**Spoken error messages (597):**
+- Three clips, worded as in the frame's examples: 「合言葉が違うのじゃ」, 「牌が読めんかった」 and 「雀魂の画面ではないようじゃ」. The script is pushed and the cloud is making them now. Until they arrive, errors still give the three beeps.
+- The "not a 雀魂 screen" check is new. Real game screens are almost all dark just above the hand (0.01). Everything else I measured is bright there (0.46–0.99). The cut-off is 0.4.
+- Your four real game screens (plus the test copy with black bands) all read exactly as before. Four older screenshots are now refused as "not a 雀魂 screen". I looked at two: a social-media feed and the share-sheet screenshot. Both had been "reading" nonsense hands, so this only replaces garbage reads.
+
+**Cards for 593 and 595/596:** these are already on the bridge (posted 05:06 and 05:44). Frame 597 says they're missing, so it may have been written before they appeared.
+
+Still to do once the clips arrive:
+- Check the gate picks them up, and play each error message once to confirm.
+- Rebuild and push the kit zip.
+- Write the 597/598 card.
