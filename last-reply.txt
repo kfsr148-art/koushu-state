@@ -1,21 +1,29 @@
-刻: 2026-12-10 07:25:38
-件名: 枠 601・602：ピーは丸い釦の時だけ。丸い釦のままピーを止める手を探す
+刻: 2026-12-10 07:49:09
+件名: 枠 603：ピーは受け口が欠けた声の所に挟む BEEP。今朝の欠けの書き出し・欠けた訳を直す・BEEP をやめる・雲で全長を確かめる・白枠
 
-I couldn't find a way to stop the ピー while keeping the round button, so this time there's nothing for you to do on the iPhone. Frames 601 and 602 are done and the card is on the bridge.
+Frame 603 is fixed, but the card isn't on the bridge yet: v1586 is still being checked and published. I'll write the card once the public `ver.txt` returns 1586; the cloud wait `w603-pub` is registered for that.
 
-- **Recorded:** the ピー only happens when you start the shortcut from the round button. Tapping it directly in the Shortcuts app doesn't make it.
-- **The previous test is gone from the white frame.** The only thing left there is the 13:00 round-button check from frame 593.
-- **What I searched:** Apple's AssistiveTouch guide has no setting for a sound when a shortcut runs from it. The only sound-related setting there, "Sound Actions", is about controlling the phone with sounds, not about this. I also searched in Japanese and English and found nothing.
-- **Old tricks don't apply:** the only tips I found were iOS 10 tricks for muting the camera shutter through AssistiveTouch. Those pages themselves say it stopped working in iOS 10.1.
-- **Other ways of starting the shortcut:** as frame 602 asks, I haven't suggested any, either in the white frame or in the card.
-- **My guess (unconfirmed):** the beep is either the screenshot step behaving differently when run from AssistiveTouch, or a system sound AssistiveTouch plays when it starts a shortcut.
+**This morning's missing parts (05:40–07:36):** 11 presses had a voice-mix line in the gate log. Every one of them was missing the same part, `color-man` (萬子（マンズ）), skipped once or twice per press. That's where the ピー went in.
 
-Frame 602's signal had left a second ledger row open. I closed it with a note that 602 was received together with 601. Nothing else is queued.
+**Why it was missing:** the file was never actually gone. It's in the repo as `voice/wav/color-man.wav.wav`.
+- When the voices moved under `voice/` (frame 586), the page's copy of the path rule sent every name with a "-" to a folder named after its prefix. So the page looked for `voice/color/color-man…`.
+- `tools/voice-path.js` keeps parts that exist only as `.wav.wav` in `voice/wav/`. The two rules disagreed, so the part was never found.
+- The fix is one line in `advFetchVoice` in `koushu-handan.html`: a `.wav.wav` part is now read from `voice/wav/` unless it's an `advy` part. No new voice clips were needed.
 
-Sources:
-- [Apple: Use AssistiveTouch on iPhone](https://support.apple.com/guide/iphone/use-assistivetouch-iph96b21954/26/ios)
-- [Apple Community: disabling AssistiveTouch](https://discussions.apple.com/thread/256008359)
-- [digimaga: AssistiveTouch mute trick (iOS 10)](https://digimaga.jp/40/)
-- [dream-seed: shutter sound, no longer works from iOS 10.1](http://www.dream-seed.com/weblog/note/iphone-7-shutter-sound-off)
-- [apptopi: iOS 10 AssistiveTouch mute](https://apptopi.jp/2016/10/19/ios10-silent/)
-- [Play Sound action (Matthew Cassinelli)](https://matthewcassinelli.com/?p=30273)
+**What was pushed:**
+- v1586, with the version bumped in all three places and `serifu.txt` / `serifu-adv.txt` re-extracted.
+- Both gate copies (yours and the distributed kit) no longer insert the 880 Hz BEEP where a part is missing. Missing parts are still written to the gate log, with no sound.
+- The kit zip is rebuilt, and your gate has been restarted.
+
+**Check:** I ran this on your PC through the restarted gate, not in the cloud. Your game screenshots aren't public, and putting them in the public repo would publish them.
+- 12 of this morning's screens, 2 presses each: 24 sends.
+- 16 gave advice; every one included 萬子, and 0 parts were missing.
+- The other 8 correctly came back as "not a 雀魂 screen". Those were the SNS feed screens I had sent earlier while testing frame 597.
+- I scanned the full length of every returned voice (267.9 s in all), in 50 ms windows.
+  - A real BEEP would be close to a pure 880 Hz tone (strength near 1.0) for 0.2 s straight.
+  - The strongest window anywhere was 0.72, a single window; I read that as speech, not a beep.
+- "Many more watch-tower hands in the cloud" was not run, for the same reason: no public game screens to feed it.
+
+**One test for you (in the white frame now):** show a 雀魂 screenshot and press the round button once. Tell me whether you hear only the voice, with no ピー.
+
+The ピー only happened when you used the round button because only the advice voice is pieced together from parts. A single-clip reply like "牌が読めません" never hit a missing part. My earlier conclusion (frames 601 and 602) that there was no way to stop it was wrong; I had only checked the first and last half-second of the voice. Nothing else is queued.
