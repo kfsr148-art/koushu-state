@@ -1,6 +1,17 @@
-刻: 2026-12-10 05:24:07
+刻: 2026-12-10 05:45:26
 件名: 枠 596：595 に足す（タイトルの画面の2行とも外す）
 
-Frame 596 is now in the job ledger with 595, so the hook should no longer count it as untouched. The job record had also picked up old frame times again; I cut it back to just 595 and 596.
+Frames 595 and 596 are done and live as v1585. Every frame received this session (592 to 596) now has its card on the bridge. Nothing is left in the ledger.
 
-Both frames' changes are pushed as v1585, but they aren't live yet. The cloud check is still running, and the public `ver.txt` still says 1584. I'm registered to be woken when it finishes. Then I'll confirm the public version reads 1585, read the check result, and post the 595 and 596 card to the bridge.
+- **Checked on the public page:** it shows v1585. The two lines are gone from the title screen. The "what you need" line sits at the top of ⚙️ 設定 → 「麻雀の助言（iPhone の丸い釦）」.
+- **Cloud results:** the fast check passed, and every check step succeeded. The deploy step was reported as cancelled, but the page went live at 1585 anyway, so nothing is blocked.
+- **Card correction:** the card script filled in that the planner (司令塔) had been called for this frame. It hadn't, so I fixed that line before posting.
+- **On your phone:** the title screen should have no text above the buttons. The settings guide should show the "what you need" line right under its title.
+
+The moved sentence is unchanged. Inside 設定 it still ends with "the setup steps are in ⚙️ 設定", which now points at the page it's on. A wording like "the setup steps are below" would fit better; that's your call.
+
+Not done:
+- **Bridge tidy-up:** I added several cards today but didn't move the older ones down to the 「済んだ札」 section.
+- **Frame splitting:** I didn't call the planner (司令塔) for 593 or 594, though both ran past 20 minutes.
+
+Your one step is unchanged: after 13:00, press the round button once in a real 雀魂 hand. The reminder will appear in the white frame at 13:00.
