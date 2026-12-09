@@ -1,12 +1,18 @@
-刻: 2026-12-09 10:09:46
-件名: 枠 556：枠555の残りを仕上げる（305本・片仮名の語・小さいャュョ64本・鈴だけで枠なし）
+刻: 2026-12-09 10:29:26
+件名: 枠 537：作業の遅さを削る（12-07 に 535 の札で取り違えて閉じた・札が出ていない）
 
-I added the rule. `~/.claude/settings.json` now has an `autoMode.allow` list with `$defaults` plus frame 562's line allowing CLAUDE.md edits in this repository. I checked with `claude auto-mode config`, and the rule is loaded.
+The `CLAUDE.md` swap is done, and two follow-up pieces are still running.
 
-- Everything already in the file was kept, and the file still reads as valid JSON.
-- A backup of the original is at `~/.claude/settings.json.bak-20261209-562`. To undo, copy it back over `settings.json`.
-- I didn't print or copy the file's contents anywhere.
+**Frame 565, step 一 (done)**
+- Your rule is in `settings.json` and loaded.
+- `CLAUDE.md` is now the shortened 216-line version, down from 1,100. It's pushed as `ea01fac35`.
+- Before swapping, I confirmed `CLAUDE.md` hadn't changed since the shortened copy was made. The mapping table shows all 266 rule items carried over.
 
-Frame 562 also says that, once the rule is in, I should redo frame 561's CLAUDE.md step. That means replacing `CLAUDE.md` with the shortened `CLAUDE.md.new` (1,100 lines → 216, history moved to `docs/sahou-keii.md`). You only asked for the settings change, so I haven't done it.
+**Frame 565, steps 二 and 三 (running)**
+- A worker is building the fix for frames that need something only you can do, like adding a permission or logging in.
+- When a frame arrives, the system will spot that and put a ready-to-type line for you at the top of the panel's white box. It will ring once and carry on with the rest of the frame.
+- Once you've typed the line, the white box clears.
 
-Shall I replace CLAUDE.md with the shortened CLAUDE.md.new, then commit and push it?
+**Frame 537 (re-queued)**
+- I found a frame from 12-07 that never got a card. Its ledger entry had been closed by mistake against frame 535's card. 537 is about speeding up slow work.
+- I've put it back in the queue. A second worker is measuring where the time went on two earlier panel fixes, and checking which of 537's fixes are already in place.
