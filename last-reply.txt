@@ -1,4 +1,4 @@
-刻: 2026-12-09 21:45:26
+刻: 2026-12-09 22:12:45
 件名: 枠 585：583・584 に足す
 
-The worker's report was already picked up and its draft is in v1580; I cleared that notice. v1580's game check is still running, and the 583–585 card waits for it.
+The cloud cancelled v1580's check run without a newer commit to blame, so I re-ran it, and v1580 isn't live yet (the site still serves 1579). Its inspection jobs, including the small-screen overflow check, had already passed. It looks like only the publish step was cancelled. When the re-run finishes I'll confirm the site shows 1580 and post the 583–585 card.
