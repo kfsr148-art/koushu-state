@@ -1,17 +1,26 @@
-刻: 2026-12-10 06:48:07
-件名: 枠 599：ピーの元を一つに決めて消す手を出す（配る用の中身の書き出し・元との違い・白枠）
+刻: 2026-12-10 06:56:37
+件名: 枠 600：ピーは元の麻雀の助言でも鳴る。丸い釦か両方の手かを分ける白枠と、両方の場合の消し方
 
-I couldn't pin down where the ピー comes from. Neither the 配る用 shortcut nor the gate's audio contains it, so I've put one test for you in the white frame. Frame 599 is done and its card is on the bridge.
+Frame 600 is done and its card is on the bridge. The ピー still isn't solved; the next step needs one test on your phone.
 
-- **The shared shortcut:** I downloaded the 配る用 link from iCloud and listed every step and setting. It has five steps: screenshot, convert image, fetch the address, send to the gate, play sound. None of them makes a notification or any other sound.
-- **Compared with your original 麻雀の助言** (from `reports/y1129-w428.md` and the gate's log), the differences are:
-  - Your original asks for voice and dialect in the request; 配る用 doesn't. Since 593 the gate replies with voice either way, so it gets the same audio back.
-  - Your original sets JPEG explicitly; 配る用 doesn't, but it still arrives as JPEG.
-  - 配る用 also sends the password when it fetches the address, which can't make a sound.
-- **The gate's audio:** I decoded a returned m4a on the PC and checked the first and last half-second. It's only the speech, with no steady tone. The error clips have silence before and after.
+- **Recorded:** I logged that your original 麻雀の助言 also beeps when started from the round button. I removed the frame-599 test from the white frame.
+- **The new test (in the white frame now):** open the Shortcuts app and tap 麻雀の助言 directly with your finger, without the round button. Then tell me whether it beeps.
 
-**One thing for you to try (in the white frame now):** show a 雀魂 screen (a photo is fine) and run your original 麻雀の助言 once, not 配る用. Then tell me whether you hear the ピー.
-- **No ピー:** the cause is one of 配る用's two differences, and I'll rule them out one at a time.
-- **Still ピー:** the next thing to turn off is the Shortcuts sound in iPhone Settings → Notifications → Shortcuts.
+What to do depends on your answer. I searched the web, but couldn't find a clear statement from Apple about any of these:
 
-The 13:00 round-button check is still waiting in the white frame as well. Nothing else is queued.
+- **No beep when tapped directly** (the round button is the cause):
+  - First, check Settings → Accessibility → Touch → AssistiveTouch → Sound Actions, and turn it off if it's on.
+  - If it still beeps, set the round button's action to "None" and then assign the shortcut again.
+  - I don't know a guaranteed fix for this case.
+- **Still beeps when tapped directly** (a step inside the shortcut is the cause):
+  - One description of the Play Sound step says it plays the default alert tone when what it's given isn't an audio file.
+  - In 配る用, the step that sends the screenshot has "Show Headers" turned on, which might make it play that tone as well as the voice. That's a guess I haven't tested, and I haven't checked whether your original has it on.
+  - Next test: make a copy of 配る用 with Show Headers turned off and run that.
+- **Neither of the above:** turn off the sound in Settings → Notifications → Shortcuts.
+
+The 13:00 round-button check is still scheduled separately. Nothing else is queued.
+
+Sources:
+- [Apple: Use AssistiveTouch on iPhone](https://support.apple.com/guide/iphone/use-assistivetouch-iph96b21954/26/ios)
+- [Play Sound action (Matthew Cassinelli)](https://matthewcassinelli.com/?p=30273)
+- [Apple Community: personal automation screenshot](https://discussions.apple.com/thread/254390485)
