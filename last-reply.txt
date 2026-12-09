@@ -1,17 +1,6 @@
-刻: 2026-12-09 18:22:10
+刻: 2026-12-09 18:34:40
 件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
 
-hataraki-2 is done, and 大元 can now be split evenly. It uses only values `analyze` already returns:
-- 大元's own verdict comes first.
-- Then the step inside that verdict, under the rules `analyze` already has.
-- Then good shapes minus shapes needed, accepted tiles, dora, and shanten, in that order.
+The game's numbers still match the cloud script on all 400 hands. The new code has been written into the game file but not yet committed.
 
-On a 20-game local trial (80 hands):
-- **Attack share:** 50.0% on both the set used to draw the line and the set used to check it.
-- **Hands sitting exactly on the line:** down from 12 to 1.
-- **Attack hands that dropped to defend:** 0.
-- **All judges at 5:** 0 mismatches.
-
-The cloud check script `judge-fine-run.js` passes the syntax check.
-
-I'll copy hataraki-1's fine-value file in once it reports, then send the full 2,706-game check to the cloud.
+I'm waiting on the second cloud run to see whether お嬢様 lands in the 48–52% range. After that I'll commit the game change in one go, together with the screenshot job.
