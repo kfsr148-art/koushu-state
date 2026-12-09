@@ -1,4 +1,28 @@
-刻: 2026-12-10 02:39:56
+刻: 2026-12-10 02:44:36
 件名: 枠 591：配る一式を雲のまっさらな機械で説明書どおり通して確かめる（新しい合言葉と gist・/advice の返りと断り・組の頁・白枠に本人の手）
 
-v1584 is live, and the public zip is confirmed fixed (forward-slash paths). I've started the kit test again against it. It checks that the gateway starts, that `/advice` returns text and voice, and that a blank or wrong passphrase is refused.
+591 is finished and the card is on the bridge. The kit now works end to end on a clean cloud machine, with one gap: the gist read and write went to a local stand-in, because the cloud has no key that can write gists and the job didn't allow adding one.
+
+The first run found two real problems, both now fixed in v1584 and live:
+- **Broken zip:** the download zip had Windows line endings and backslash paths, so the Mac/Linux start script failed and the gateway never started. I rebuilt it from what git stores; the Mac script now passes a syntax check and the Windows start files keep their CRLF.
+- **Guide gaps:** the in-game guide had no step for the GitHub login the gist needs, and it named the wrong start file. It now has a new step 3 (install GitHub CLI, run `gh auth login`), and step 5 names `start-gate-setup.cmd` the first time, `start-gate.cmd` after that.
+
+The second run passed:
+- **Text:** a screenshot sent with the passphrase got the full advice text back in 1.5 seconds.
+- **Voice:** the voice request got a 723KB WAV clip.
+- **Refusals:** a blank or wrong passphrase got a 403.
+- **kumi.html:** all 9 steps work at iPhone width with no undersized buttons. The set it produced lands within 2.4 pixels of where the tiles were placed.
+
+Still open:
+- **Not run for real:** the GitHub step and the Windows `.cmd` files, because the cloud runs Linux with no account to log in.
+- **Tunnel:** the public tunnel opened but couldn't be reached from the cloud, so the test sent to the gateway directly.
+- **Tile reading:** on the synthetic test screen only 1 of 13 tiles was read correctly. That screen isn't a real Mahjong Soul screen, so whether real reading is broken is unknown; your real screen will settle it.
+- **Voice format:** without ffmpeg installed, the voice comes back as WAV rather than m4a. The guide doesn't mention this.
+- **Dora box:** in kumi.html it is only about 11×14px on a phone screen, which may be hard to trace with a finger.
+
+One thing for you, now in the white box:
+1. On your iPhone, open 設定 → 麻雀の助言 and reinstall the shortcut from the blue button.
+2. Answer the three questions using the address source and passphrase from the setup page.
+3. With the gateway running on your PC, open Mahjong Soul and press the round button once. Tell me whether the voice comes back, and if not, what text appeared.
+
+Separately, the cards-and-status deploy overwrote the site with the previous version on three releases tonight (panel v305, v1583, v1584). It runs before the "checked" tag catches up, and each time I had to re-run the deploy by hand. Fixing that workflow would need its own request.
