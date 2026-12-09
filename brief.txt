@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 570・571：パネルと札の数を算用数字にそろえる（頭・番号・数え）
+subj: 枠 572：モデルごとの使用量の台帳と週・セッションの見込み
 sNow: 1 usage-ledger.js（写しから続きだけ読む・数え方の試し）（hataraki-3） (0/6)
-mikomi: 45分 開始 13:29 書いた 13:32 終わり 14:17
-omoteEnd: 14:17 (今の仕事 残り6段（始まり 13:29・見込み 45分（13:32 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 50.5分＝直近24時間の3枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
-uraEnd: 13:50 (下請け 1本（1本 0.1分＝直近24時間 70本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
-rl: s 36% sr 15:00 w 26%
+mikomi: 70分 開始 13:40 書いた 13:45 終わり 14:55
+omoteEnd: 14:55 (今の仕事 残り6段（始まり 13:29・見込みを 13:45 に 70分へ書き替え）・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 50.5分＝直近24時間の3枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考…)
+uraEnd: 14:01 (下請け 2本（1本 15分＝直近24時間 71本の中央値）・雲 0本)
+rl: s 37% sr 15:00 w 26%
 fable: 3% リセット 12/14 19:59（API 13:35）
 card: 12/09 12:08:39 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
 ura: 下請け2本動作中（hataraki-2：570…・hataraki-3：572…）／直近 13:38 hataraki-1：5… 終、13:04 hataraki-2：5… 終、11:48 hataraki-3：5… 終／雲 走り0・直近 13:21 公開の後の試し 成功、13:19 自動検査と配信 成功、12:13 …
-reply: 2026-12-09 13:33:14 枠 570・571：パネルと札の数を算用数字にそろえる（頭・番号・数え）
-replyBody: Frame 570・571 is now opened as its own job, which puts 569 aside until I resume it. The watchdog flagged frame 569's step-two worker as failed after 30 minutes with no finish notice, and asked me to r
+reply: 2026-12-09 13:47:07 枠 572：モデルごとの使用量の台帳と週・セッションの見込み
+replyBody: Frame 572's first two steps (building the usage ledger and the per-model cost breakdown) are marked as waiting on the worker. Step 3 can't start yet: it feeds the ledger's model-choice table into the 
 wait: 0
