@@ -1,19 +1,12 @@
-刻: 2026-12-09 23:12:27
+刻: 2026-12-09 23:23:49
 件名: 枠 586：一番上の約33,600個のファイル（声など）を種類ごとのフォルダへ分け、指し先を全部直す
 
-The voice move for frame 586 is running in the cloud on the `w586-fix` branch. Nothing on main or the live site has changed yet.
+The move is merged into main as v1581 (merge commit `1d78b1e7`); it isn't live yet, because the deploy check is still running.
 
-- **Path fixes (committed as v1581 on `w586-fix`):** the game, `reader.html`, `pack-site`, `check.js`, the voice-making scripts, the old count scripts, the phone-gate kit and the workflow files now look in the new `voice/` folders first, then the old top-level spot.
-- **What moves:** 33,442 voice files go into 35 folders, the largest holding 2,076 (all under 3,000). About 190 files stay at the top.
-- **Images stay at the top:** the `*_src.png` originals must stay there by project rule (作法21), and the panel loads its pictures by fixed names.
-- **`0.wav.wav`–`13.wav.wav`:** the game uses them (they are the number voices), so they move with the other voices. `IMG_8974.png` is referenced nowhere and goes to `old/`.
-- **Your phone gateway:** it serves the whole repo over HTTP, so it keeps working after the move. The only exception is a test script.
+Checked on the move branch before merging:
+- **Top folder:** 190 files left, and none of them are voices.
+- **Voices:** all 33,442 are in `voice/`, spread over 35 folders. The largest folder holds 2,076.
+- **Missing references:** none. All 32,841 voices in the manifest are present, and so are the game's fixed voices (attack, defend, numbers 0–13 and the rest).
+- **`IMG_8974.png`:** moved to `old/`.
 
-When the cloud run finishes, I'll check the file counts and missing references. Then I'll merge into main on GitHub, which avoids shuffling the files locally first. Last, I'll confirm 1581 is live and play a few voices in a cloud browser.
-
-**587 — your shared shortcut:** the shortcut you shared contains your real passphrase. The second web request (the one that sends the screen to `/advice`) has it as a fixed `X-Key`; only the first request asks for it. I didn't add the link to the guide. Instead I put the fix in the white box as a step for you:
-1. Stop sharing the link.
-2. Make that `X-Key` empty, or have it use the answer to the 合言葉 question.
-3. Re-share the shortcut.
-
-The link could be opened by anyone, so whether to change the passphrase is your decision.
+The cloud browser test is written but not yet run. It loads the live game page and fetches a dozen voices through the game's own loading code, decoding them to confirm they play. It also checks that the old top-level addresses now return 404 and that the `.wav.wav` voices load from `voice/wav/`. I'll push it once the deploy check passes and 1581 is live, then bring this PC's copy up to date with main.
