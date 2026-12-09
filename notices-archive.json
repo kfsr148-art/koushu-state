@@ -1,5 +1,11 @@
 [
     {
+        "title":  "👀 見てください（返事不要）",
+        "time":  1796328897,
+        "message":  "枠 502：501 に足す（方言ごとに数え、そのまま欠けた声を作る）\n枠 501：書いた文の道では言葉の行を付けない（v1568 公開）。枠 502：欠けを方言ごとに9本同時で頭打ちまで数え 1,591本・約29MB、雲で一度で作って台帳へ。公開 872MB・欠け 0・公開の後の試し ok\nファイル: koushu-handan.html ver.txt tools/w500-count.js tools/w502-plan.js .github/workflows/w502-count.yml voice-plan/* voice-advice-dial.* voice-used.txt\n実測: w502-count 9本・各18分で頭打ち・voice-m4a 1,591本・site-size 872MB\n実機: 方言を選んで書いた文の助言を出し「声の部品が欠けた (予)」が出ない事",
+        "eid":  "e1796328893"
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1796316855,
         "message":  "枠 503：koushu-state への押し方を揃える（押し直しと雲の bot の concurrency）\n\n完了: 枠 503：koushu-state への押しを、押す→pull --rebase→落ちたら abort→2〜8秒の揺らぎ→押し直す（5回まで）に揃えた（VAIO の git-push.ps1 と雲の bot 4つ）。雲の bot は一つの concurrency にまとめた。一晩の失敗0は明日の朝に数える\nファイル: ~/.claude/git-push.ps1 koushu-state の workflows 4つ\n実測: 構文の検査 0件・commit cb32eaf47・常駐 00:22 起こし直し",
@@ -291,12 +297,6 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1796198063,
         "message":  "四百六十三の方言の段で検査の当たりが残った 8 件（幼児 7・博多 1）を、文・当たった検査の名・当たった訳のまま、koushu-state の senko 枝の senko/w463-nokori.md に写して押した（commit be371c0）。\n元：VAIO の reports/y1202-w463-yoji.json・y1202-w463-hakata.json に、四百六十三の篩（tools/w463-yoji-check.js・w463-hakata-check.js）を当て直した結果。訳は各 .md の「拾いすぎと判じた物」から。\n内訳：幼児 ら行 5（お嬢様・先生 toitoi、マダム tanyao・churen、軍師 ryuiso）・語尾の持ち主 1（一姫 ikk）・語尾の表 1（ずんだ shosangen）／博多 語尾 1（軍師 nito）。\n直していない（文・声・本体・パネルは触っていない）。\n",
-        "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1796197019,
-        "message":  "止めた：四百六十五の一〜四（白枠を一つの元から出す作り直し・パネルの検査の決まり足し・写しの確かめ）。\n戻した（commit・push は一度もしていない）：panel.html・panel-check.js・panel-view.js・panel-core.js・panel-ver.txt を git で戻し、新しく作った yoshi-ask.js を消した。~/.claude の job-sync.js・watch-notify.ps1・yoshi-shown.js を受けた直後の写しから戻し、yoshi-asks.json を消した。\n戻した後のパネル：公開の panel-ver.txt は 293 で、受ける前と同じ（押していないので公開は一度も変わっていない）。\n四百六十三が止まった訳：仕事は 11:35 に済んでいて（橋の札も 11:36）、パネルの済みの札だけが出なかった。見張りが出し直す前に「頭の一行が出した札にもう在るか」を見る所で、10:55 の財布の知らせが四百六十三の題をそのまま引いていたため「もう出した」と取り違え、11:42 に出さずに済みにした。見張りの比べ方は直していない。\n方言ごとの文の数（672から変えた数）と検査（方言ごとの篩 初→終）：宮崎 562・23→0｜博多 525・94→1｜大阪 603・28→0｜京都 637・5→0｜青森 433・2→0｜沖縄 277・39→0｜武士 603・72→0｜幼児 660・7→7。\n次：四百六十六に取りかかる。\n詳しく：reports/y1202-w465-467.md\n",
         "eid":  ""
     }
 ]
