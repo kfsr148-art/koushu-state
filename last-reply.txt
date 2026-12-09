@@ -1,10 +1,4 @@
-刻: 2026-12-09 11:49:58
+刻: 2026-12-09 11:52:12
 件名: 枠 565：本人の手が要る所で止まらない（許しの確かめ・CLAUDE.md の入れ替え・受け取りで本人の操作を見つけて白枠と一行）
 
-The last piece of frame 565 is pushed as panel v302 (`b7750956b`). Its cloud check is still running; I've registered the wait and will close 565 once the check passes.
-
-- **What changes:** when a step needs you, the line you'd type now appears in a white box just above the yoshi buttons, one box per item. Tapping it copies the line. While it's in the white box, it's taken out of the red rows so it doesn't appear twice.
-- **When nothing needs you:** the panel is unchanged. In six test cases, the HTML with no pending items matched the previous version exactly.
-- **Checks:** the new panel check passes (69 of 69). One check in the wider set still fails, "送りと読みの口が違う", and it failed on the previous `panel.html` too.
-
-Once it's public, you'll see the 567 fix-bag line in that white box. When the check passes I'll confirm the public version reads 302, post the 565 card, and close it.
+I've cleared that inbox item: it was the worker's finished report for the 565 white-box change, which I've already handled. The panel v302 cloud check is still running. When it finishes, I'll check that the public version reads 302, post the 565 card, and close the frame.
