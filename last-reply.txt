@@ -1,4 +1,4 @@
-刻: 2026-12-10 02:29:53
+刻: 2026-12-10 02:39:56
 件名: 枠 591：配る一式を雲のまっさらな機械で説明書どおり通して確かめる（新しい合言葉と gist・/advice の返りと断り・組の頁・白枠に本人の手）
 
-The v1584 deploy is re-running. A cards-and-status deploy ran 56 seconds after it and put 1583 back up, the same race as the last two releases. When the site serves 1584 and the zip has `/` paths, I'll rerun the kit test against the new zip.
+v1584 is live, and the public zip is confirmed fixed (forward-slash paths). I've started the kit test again against it. It checks that the gateway starts, that `/advice` returns text and voice, and that a blank or wrong passphrase is refused.
