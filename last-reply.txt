@@ -1,4 +1,10 @@
-刻: 2026-12-10 00:15:26
-件名: 枠 589：返事パネルの白枠の字を iPhone の幅で切れずに収まる大きさに
+刻: 2026-12-10 00:29:51
+件名: 枠 589：返事パネルの白枠の字を iPhone の幅で切れずに収まる大きさに・全文を折り返す・声も全文
 
-That reminder was stale: frames 589–591 were already received on the bridge and are in the ledger. I've cleared it. The sync of this PC's copy is still running, and I'll continue when it finishes.
+v1582 is pushed with the 588 guide change; it isn't live yet.
+- **What changed:** the guide's "install the shortcut" step now has a 44px button for your new shared link, and the old link appears nowhere in the game. Step 8 lists the three questions you'll be asked (gist address, passphrase, passphrase again), with a figure. The "how to share your own copy" section now says to empty `X-Key` in both web requests.
+- **White box:** the 581/587 item is cleared and logged.
+
+586: the first cloud voice-play test returned nothing, because the game's own timers used up the browser's simulated time before the voices finished downloading. I switched it to wait 45 real seconds and pushed it again. The public paths already check out: the new ones return 200 and the old ones 404.
+
+589: hataraki-2 is finding why the white box's text is cut off on iPhone. It will fix the panel and add a before/after capture at 390px.
