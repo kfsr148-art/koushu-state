@@ -1,4 +1,15 @@
-刻: 2026-12-09 11:52:12
-件名: 枠 565：本人の手が要る所で止まらない（許しの確かめ・CLAUDE.md の入れ替え・受け取りで本人の操作を見つけて白枠と一行）
+刻: 2026-12-09 12:02:28
+件名: 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
 
-I've cleared that inbox item: it was the worker's finished report for the 565 white-box change, which I've already handled. The panel v302 cloud check is still running. When it finishes, I'll check that the public version reads 302, post the 565 card, and close the frame.
+Every frame from today is closed and has its card on the bridge, through to 565. Nothing is in the inbox or the queue.
+
+**Frame 565 is finished.** Panel v302 passed the cloud check, and the public panel now reports version 302.
+- When a step needs you, the line you type now shows in a white box just above the yoshi buttons. Tapping the box copies the line.
+- While that box is up, the same line is taken out of the red rows, so it doesn't appear twice.
+
+**Old jobs that came back.** Closing 565 pulled two old copies off the parked-jobs list: a duplicate of 565 and one of 523 from 12-07. Both had already been carded, so I closed them.
+- 15 more jobs are still parked, dating from 11-23 to 12-07. Several of them probably finished long ago.
+- I left them alone, since none were part of today's frames. If you want them checked one by one and cleared, tell me.
+
+**The white box now shows one line for you.** It's for 567's fix-bag hook. If you want the hook on, type:
+`枠567の .claude/settings.json に直し袋のフックを足すのを、本人の頼みとしてやって`
