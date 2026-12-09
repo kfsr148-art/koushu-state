@@ -1,13 +1,9 @@
-刻: 2026-12-10 01:41:33
-件名: 枠 590：先生の一色6枚以上を牌の数だけの細かい点に割り、先生一人の確かめる用を 48〜52% に
+刻: 2026-12-10 01:46:40
+件名: 枠 591：配る一式を雲のまっさらな機械で説明書どおり通して確かめる（新しい合言葉と gist・/advice の返りと断り・組の頁・白枠に本人の手）
 
-v1583 (sensei's finer scoring) passed its checks, but the live site still serves 1582.
+590 is finished and live. Game v1583 is on the site with sensei's new line, and its card is on the bridge. Frames 586, 588, 589 and 590 are now all closed in the job tracker.
 
-The cause is a timing race between two deploys:
-- The deploy for cards and status re-publishes the last checked version of the game.
-- This time it ran a moment before the tag marking the last checked version moved to v1583, so it pushed 1582 back up.
-- Panel v305 was overwritten the same way earlier tonight.
-
-The tag now points at v1583, so I re-ran the main deploy. Once the live site shows 1583, I'll post the 590 card and note the race on it.
-
-The race can happen again on any release. I haven't changed the deploy workflows, because that is outside what this job asked for. Changing them needs a separate request from you.
+I've started 591, the end-to-end test of the kit on a clean cloud machine:
+- **Gist step:** the kit writes its address to a secret gist, which needs a GitHub token that can write gists. The cloud machines don't have one, and adding one would be adding a permission, which the frame rules out. So on the cloud run, only that gist write goes to a local stand-in. Everything else follows the guide as written, and the card will say this plainly.
+- **Split:** the coordinator is deciding how to divide the work: the end-to-end run with the `/advice` reply and refusal checks, the kumi.html walkthrough at iPhone width, then the guide fixes. I'll hand out the parts when it answers.
+- **Your step:** the white-box step for you (install from the new link, answer the three questions, press the round button and listen for the voice) comes only after the cloud tests pass.
