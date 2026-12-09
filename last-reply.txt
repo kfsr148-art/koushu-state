@@ -1,16 +1,12 @@
-刻: 2026-12-09 05:22:03
+刻: 2026-12-09 10:09:46
 件名: 枠 556：枠555の残りを仕上げる（305本・片仮名の語・小さいャュョ64本・鈴だけで枠なし）
 
-Frames 556 through 564 are all closed, with their cards on the bridge. The inbox and the queue are empty.
+I added the rule. `~/.claude/settings.json` now has an `autoMode.allow` list with `$defaults` plus frame 562's line allowing CLAUDE.md edits in this repository. I checked with `claude auto-mode config`, and the rule is loaded.
 
-The last open piece was 556: the 125 rebuilt voices are now live as version 1574. Two of them, downloaded from the public site, are byte-for-byte the same as the rebuilt files. The reading check finds no misreads across all 32,841 voices, with no exceptions left in the list.
+- Everything already in the file was kept, and the file still reads as valid JSON.
+- A backup of the original is at `~/.claude/settings.json.bak-20261209-562`. To undo, copy it back over `settings.json`.
+- I didn't print or copy the file's contents anywhere.
 
-Earlier frames, in short:
-- **557/558:** The watcher stalls are fixed. The three "it's stuck" notices now ring only after two restarts fail.
-- **559/560/561:** Light frames no longer call the commander. Workers default to sonnet, with model and effort chosen per task.
-- **562:** I didn't draft the `settings.json` permission change; adding permissions is something you'd do yourself (作法50).
-- **564:** One stall watcher, `tsumari-ban.js`, has been checking every minute since 05:06.
+Frame 562 also says that, once the rule is in, I should redo frame 561's CLAUDE.md step. That means replacing `CLAUDE.md` with the shortened `CLAUDE.md.new` (1,100 lines → 216, history moved to `docs/sahou-keii.md`). You only asked for the settings change, so I haven't done it.
 
-One thing waits on you: `CLAUDE.md.new` is ready (1,100 lines cut to 216). Swapping it in for `CLAUDE.md` is your call. Two places in it were flagged when it was drafted:
-- **作法47:** its temporary suspension has passed its end date, but I left the text in.
-- **作法46 vs 作法50:** 46 says to stop and ask, 50 says never wait for a yoshi. The new file follows 50.
+Shall I replace CLAUDE.md with the shortened CLAUDE.md.new, then commit and push it?
