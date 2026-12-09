@@ -1,4 +1,8 @@
-刻: 2026-12-09 18:38:41
+刻: 2026-12-09 18:53:54
 件名: 枠 577：審判の重みの釦と、一人だけに任せる遊び（半々に届かない審判の元を直す・大元も）
 
-That "stalled step" alert is out of date: step 2 finished and is marked done, so no re-split is needed. The cloud checks for v1575 (game check, screenshots, deploy) are still running.
+I've pushed a fix for the one-judge display:
+- **When the judge alone is 現場猫, 枝豆, 紳士 or 大元, or when every judge is at 0:** the card no longer shows any personality's advice line or plays its voice. Only the plain attack/defend voice plays.
+- **When the judge alone is a personality:** the advice now comes from that judge.
+
+v1575 is not on the public site yet; it still serves 1574. The game check (`check.yml`) and a second screenshot run are going now. When they come back I'll look at the screenshots, confirm the public site shows 1575, and post the card.
