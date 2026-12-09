@@ -1,16 +1,18 @@
-刻: 2026-12-09 14:07:21
+刻: 2026-12-09 14:22:50
 件名: 枠 573：572 に足す・セッション％は時間帯の箱で合わせる
 
-Frame 569 is closed. The card went on the bridge at 14:02, frame 537 is closed with it, and panel v303 is public.
+The ledger worker finished frames 572 and 573. I've wired the ledger into the panel, the frame-end and the stall checker, and that will go out together with 570・571 as panel v304. The panel check is running again in the background, because the first v304 run crashed.
 
-- **Frame 569:** the watcher was restarted at 14:01 and is running the new code. `state.json` now carries the 18-minute allowance (`aliveSec` 1080) that the panel uses when judging staleness.
-- **Frame 573 (new):** time-of-day handling, which belongs with 572.
-  - Session % will be fitted separately for three time bands: weekday 22:00–04:00 Japan time, other weekday hours, and weekends.
-  - If the bands don't actually differ, they get merged and the card will say so.
-  - I folded it into the 572 job and passed the extra instructions to the ledger worker.
-- **Wrong job resumed:** after closing 569, resume pulled in an old parked job (519・520 from 12-07). I reordered the parked list (backup kept), switched back to 572, and put 519・520 back on the list.
-- **Notifier stalls:** `watch-notify` stalled for a third time today at 14:06 (6 minutes) and the watchdog restarted it. All three stalls came while a local check and workers were running at the same time, so the machine looks overloaded. It isn't in the trouble log yet; I'll note it on the next card.
+**What the ledger found** (11-22 to today, 7,079 rows):
+- **Opus vs Sonnet:** fitted against how the weekly % actually moved, Sonnet costs nearly as much as Opus (3.41 vs 3.83 per token). So switching workers from Opus to Sonnet saves almost nothing: about 0.73% per frame either way.
+- **Fable:** about 12 times Haiku's cost per token.
+- **Time of day:** it matters. Session % rises faster on weekday nights in Japan time (22:00–04:00): 9.2 times the weekly rise, against 5.9 on other weekdays and 7.1 at weekends. The difference is bigger than the noise, so I kept the three bands separate.
+- **Today's 12:54–13:53 hour:** the weekly rise is explained (predicted 1.9%, actual 2%). The session rise is not: predicted 11%, actual 17%. Either some usage isn't in the local transcripts, or the rate was higher today.
+- **Weekly forecast:** at the current pace the week hits 100% around 09:40 on 12/14, a few hours before the reset.
+- **Redo rates:** the commander's new table can't tell much yet. Most frames have no type label and no worker has failed, so redo rates show 0%.
 
-Still waiting on two things:
-- the background check for panel v304 (frames 570・571);
-- the 572 ledger worker.
+**The panel line** will sit under the top heading, for example: `週：今26.9%・リセット時の見込み100%／今日の内訳 Opus10.1 Sonnet0.5 Haiku0 Fable0.2／セッション：今41%`.
+
+**Why the first v304 check crashed:** the panel check tests the heading function in isolation, where the new numeral helper doesn't exist. I made the panel fall back to the plain text when the helper is missing, and adjusted the check.
+
+If the check finds nothing new, I'll commit and push v304. Once it's public I'll post the cards for 570・571 and 572・573.
