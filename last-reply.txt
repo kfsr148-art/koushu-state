@@ -1,29 +1,11 @@
-刻: 2026-12-09 11:12:25
-件名: 枠 568：トラブル帳と再発の確かめ・今の有り様の一枚
+刻: 2026-12-09 11:23:14
+件名: 枠 566：パネルの表の仕事の箱を一つの行の一覧から描く（見た目は変えない）／溜まり場の数えを足した・直したに分ける
 
-Frames 565 and 568 are done, with cards on the bridge. The only open work is frame 566, plus registering the 567 hook, which needs you.
+Frame 566 is pushed as panel v301 (`4eaaaa491`), and its cloud check is running. I've registered a cloud wait.
 
-**One step needs you:** the auto-mode check blocked me from adding the fix-bag hook to the project's `.claude/settings.json`, and I haven't retried. If you want it, type this into this window:
+- **The panel's current-work box** now draws all of its rows from one list. Adding a row from now on means adding one line to that list, without touching the drawing code.
+- **No visible change:** across 291 combinations (helpers present or not, split or not, commander called or not, red rows and so on), the box came out identical before and after.
+- **Repeat-fix counting:** the "third time the same spot was fixed" count now counts only actual repairs. Frames 534, 541/545, 551 and 553 now count as additions, so the old warnings on `imgWhy` and `rcLastLoad` no longer appear.
+- **Not run locally:** the local `panel-check --static` couldn't finish within 170 seconds, and it couldn't finish on the code before the change either. Only the two sections that cover this change were run, and they pass: 72/72 and 31/31. The full check is left to the cloud.
 
-`枠567の .claude/settings.json に直し袋のフックを足すのを、本人の頼みとしてやって`
-
-The panel also shows that line at the top of its red rows.
-
-**Frame 565: flagging what only you can do (done)**
-- Frames are now checked on arrival for steps only you can do (adding a permission, changing a setting, logging in). If one is found, the panel shows the line for you to type and ntfy rings once. In tests that took about 15–30 seconds.
-- **Two false alarms went out:** the first version wrongly fired on frames 567 and 568 and sent two real ntfy notices (10:38 and 10:46). After narrowing it, it flags nothing across the current frames and 1,425 past hand-pasted frames, and only frame 562 among the last 32 bridge frames.
-- For now the line sits at the top of the red rows, not in the panel's white box. Moving it there needs a `panel.html` change, which waits until 566 is finished.
-
-**Frame 567: fix ledger and fix bag (all but one step done)**
-- The ledger holds 1,408 past fixes: 588 additions and 820 repairs.
-- The hook script works. Before an edit it shows that file's last five fixes, up to 30 lines. The same file isn't shown again within 30 minutes, and the panel.html bag came to 10 lines.
-- Each card's header now also says how many bags were read.
-- Only the registration above is left.
-
-**Frame 568: trouble log (done)**
-- `senko/trouble.md` in koushu-state has today's five problems. One has already recurred: at 10:47, frames 566 and 567 arrived at the same moment and one overwrote the other's step list. I merged them into one job.
-- A checker runs every minute. When a problem recurs it bumps the count, and on the second recurrence it drafts a frame to fix the cause.
-- A current-state page, `senko/genjou.md`, lists what you've done (your 10:08 permission), which permissions are active (headings only, no contents) and what's waiting on you. The digest's top line now carries the same summary; it showed up on koushu-state at 11:10.
-
-**Frame 566: panel box rework (still running)**
-- The watcher reported the worker as possibly stalled, but it is probably still running its checks, so I haven't restarted it.
+When the check passes, I'll confirm that the public `panel-ver.txt` reads 301 and post the cards for 566 and 567. Then I'll move frame 565's ready-to-type line into the panel's white box, as one new row in the list. One step is still yours: the fix-bag hook for frame 567. If you want it, type the line I gave earlier.
