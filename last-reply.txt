@@ -1,10 +1,12 @@
-刻: 2026-12-09 20:30:49
+刻: 2026-12-09 20:34:32
 件名: 枠 581：読み込みの釦を外し、「麻雀の助言」（iPhone の丸い釦→ショートカット→受け口→声）を誰でも使えるよう受け口の公開と設定欄の説明書を作る
 
-I've logged frame 586 and queued it after 583–585, since it touches the same game file. It asks for the roughly 33,600 files in the top folder to be sorted into subfolders.
+これはオヌシの iPhone でしかできない作業なので、窓からは代わりにできませぬ。手順はこうです：
 
-The queue, in order:
-1. 581: its card waits for v1578's game check, which is still running.
-2. 582: card sets for other games.
-3. 583–585: the help-text rewrite, as one job.
-4. 586: sorting the top-folder files.
+1. ショートカットのアプリで「麻雀の助言」を長押し →「複製」。以下は、複製したほうで行います。
+2. 番地（trycloudflare の道、または gist の raw の道）が入っている欄を消し、「入力を求める」の動作に置き換えます。問いの文は例えば「番地の取り先」。
+3. 見出しの X-Key（合言葉）の値も消して、同じく「入力を求める」にします。使う人は自分の合言葉を入れるので、オヌシの合言葉は残しません。
+4. 名前を「麻雀の助言（配る用）」などに変え、共有 →「iCloud リンクをコピー」。
+5. そのリンク（`https://www.icloud.com/shortcuts/…`）をこの窓に貼ってください。設定の説明書にリンクを置いて、版を上げて出します。
+
+オヌシの今の「麻雀の助言」は触らずにそのまま使えます。
