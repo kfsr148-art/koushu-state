@@ -1,11 +1,11 @@
-刻: 2026-12-09 11:23:14
+刻: 2026-12-09 11:23:50
 件名: 枠 566：パネルの表の仕事の箱を一つの行の一覧から描く（見た目は変えない）／溜まり場の数えを足した・直したに分ける
 
-Frame 566 is pushed as panel v301 (`4eaaaa491`), and its cloud check is running. I've registered a cloud wait.
+The remaining steps of 566 and 567 are each waiting on something outside my hands, so I'm stopping until one of them moves.
 
-- **The panel's current-work box** now draws all of its rows from one list. Adding a row from now on means adding one line to that list, without touching the drawing code.
-- **No visible change:** across 291 combinations (helpers present or not, split or not, commander called or not, red rows and so on), the box came out identical before and after.
-- **Repeat-fix counting:** the "third time the same spot was fixed" count now counts only actual repairs. Frames 534, 541/545, 551 and 553 now count as additions, so the old warnings on `imgWhy` and `rcLastLoad` no longer appear.
-- **Not run locally:** the local `panel-check --static` couldn't finish within 170 seconds, and it couldn't finish on the code before the change either. Only the two sections that cover this change were run, and they pass: 72/72 and 31/31. The full check is left to the cloud.
+- **566:** waiting on the cloud check for panel v301. I've registered the wait.
+- **567:**
+  - The fix ledger, the card-header count, and the "third repair" warning are done.
+  - Registering the hook needs you. If you want it, type: `枠567の .claude/settings.json に直し袋のフックを足すのを、本人の頼みとしてやって`
 
-When the check passes, I'll confirm that the public `panel-ver.txt` reads 301 and post the cards for 566 and 567. Then I'll move frame 565's ready-to-type line into the panel's white box, as one new row in the list. One step is still yours: the fix-bag hook for frame 567. If you want it, type the line I gave earlier.
+When the check returns, I'll confirm the panel's public version reads 301 and post the cards for 566 and 567.
