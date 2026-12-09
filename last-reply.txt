@@ -1,4 +1,6 @@
-刻: 2026-12-09 21:02:26
-件名: 枠 582：雀魂の外のゲームでも「麻雀の助言」が読めるよう、使う人が自分で見本と切り抜く位置（組）を作れる仕組みと確かめ
+刻: 2026-12-09 21:33:43
+件名: 枠 585：583・584 に足す
 
-hataraki-2 has delivered the new set-making page, `phone-gate-kit/kumi.html`. It passes the syntax check, and its tile-feature code gave identical results to the game's on the test inputs. Nobody has opened it in a browser yet. Still waiting on hataraki-1 (the gateway choosing a card set) and hataraki-3 (the re-read check and the guide section).
+Frame 582 is live as v1579 (game check passed), and its card is on the bridge. The new set-making page (`kumi.html`) and the kit zip both load from the site.
+
+Frames 583–585 have started. hataraki-1 is drafting the rewrite of the help text and the first screen. The help text keeps the six sections and the "talking to you" voice, and the 「この判定、信用できるの？」-style question headings stay. The camera and photo-import passages come out. Everyday mahjong words replace terms like 判定 and 受け口. The top line becomes the one-sentence pitch you asked for. The judge-weight button and the other-games set get mentioned, and the judge names and counts get fixed. When the draft is back I'll check it, put it into the game and publish.
