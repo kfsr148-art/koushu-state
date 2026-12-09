@@ -1,4 +1,11 @@
-刻: 2026-12-09 10:46:04
+刻: 2026-12-09 10:47:50
 件名: 枠 566：パネルの表の仕事の箱を一つの行の一覧から描く（見た目は変えない）／溜まり場の数えを足した・直したに分ける
 
-The frame pick for the 10:43 bell is taking unusually long (the machine is busy with three workers). I'll pick up the result when it finishes.
+I've received frame 568 (a "trouble log" plus a check that catches the same trouble recurring) and logged it. The frame says to do it after 567, so it's queued behind the current 566/567 job.
+
+The new detector for things only you can do flagged 568 by mistake. 568 only reads which permissions are active; it doesn't need you to do anything. I've told the worker building that detector to narrow how it decides.
+
+Three workers are still running:
+- frame 565: the white-box line for things only you can do
+- frame 566: the panel's current-work box
+- frame 567: the fix ledger
