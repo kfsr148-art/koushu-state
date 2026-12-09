@@ -4,11 +4,11 @@ subj: 枠 569：537 の残り三つ（段の刻・state.json は変わった時�
 sNow: 一 段の台帳に刻（窓・job-sync） (0/6)
 mikomi: 60分 開始 12:58 書いた 13:00 終わり 14:00
 omoteEnd: 14:00 (今の仕事 残り6段（始まり 12:58・見込み 60分（13:00 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 50.5分＝直近24時間の3枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
-uraEnd: 13:33 (下請け 2本（1本 15分＝直近24時間 67本の中央値）・雲 1本（流れごと：較正の対局 127.9分＝直近7日 5本の中央値）)
+uraEnd: 13:33 (下請け 1本（1本 0.1分＝直近24時間 68本の中央値）・雲 1本（流れごと：較正の対局 127.9分＝直近7日 5本の中央値）)
 rl: s 26% sr 15:00 w 25%
 fable: 3% リセット 12/14 19:59（API 12:50）
 card: 12/09 12:08:39 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
-ura: 下請け2本動作中（hataraki-2：569…・hataraki-1：569…）／直近 11:48 hataraki-3：5… 終、11:20 hataraki-3：5… 終、11:08 hataraki-2：5… 終／雲 較正の対局 走行中（11:25〜）・直近 12:13 公開の後の試し 成功、12:12 自動検…
+ura: 下請け1本動作中（hataraki-1：569…）／直近 13:04 hataraki-2：5… 終、11:48 hataraki-3：5… 終、11:20 hataraki-3：5… 終／雲 較正の対局 走行中（11:25〜）・直近 12:13 公開の後の試し 成功、12:12 自動検査と配信 成功、11:59 公開…
 reply: 2026-12-09 12:07:17 枠 523：パネルの絵の読み込み失敗の知らせに失敗の訳を残す
-replyBody: The fix-bag hook is now registered in the project's `.claude/settings.json` and pushed (`d81fc3eb1`). Before any Edit or Write, it shows up to 30 lines of that file's past fixes, and repeats for the s
+replyBody: The fix-bag hook is now registered in the project's `.claude/settings.json` and pushed (`d81fc3eb1`). Before any Edit or Write, it shows up to 30 lines of that file's past fixes, and repeats fo
 wait: 0
