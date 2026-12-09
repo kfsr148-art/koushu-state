@@ -1,11 +1,4 @@
-刻: 2026-12-09 22:41:50
+刻: 2026-12-09 22:49:12
 件名: 枠 586：一番上の約33,600個のファイル（声など）を種類ごとのフォルダへ分け、指し先を全部直す
 
-Nothing has moved yet in frame 586 (the top-folder clean-up). I've counted the top folder. 33,633 files sit there, 33,392 of them voice clips (.m4a), most named `advy-<8 hex chars>`.
-
-The commander (shireitou) is now deciding how to split the work. Three questions are open:
-- How to do the move in the cloud and bring it into main, since the cloud isn't allowed to write to main directly.
-- How to avoid breaking your own phone gateway, which may serve voices from the repo folder and which I don't touch.
-- How to subfolder the voices so no folder holds more than 3,000 files.
-
-A search of the gateway folder for voice paths is still running; its answer decides how careful the move has to be. Once the split comes back I'll hand the reference survey and the move to workers.
+Marked step 2 as waiting: hataraki-1 is still building the reference list and hataraki-3 is still fixing the other scripts. I'll carry on when they report back.
