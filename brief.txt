@@ -1,14 +1,15 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 570・571：パネルと札の数を算用数字にそろえる（頭・番号・数え）
-sNow: 4 panel-check --static・版を上げて公開 (3/5)
-mikomi: 45分 開始 13:29 書いた 14:03 終わり 14:48
-omoteEnd: 14:48 (今の仕事 残り2段（始まり 13:29・見込み 45分（14:03 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 50.5分＝直近24時間の3枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
-uraEnd: 14:05 (下請け 1本（1本 15分＝直近24時間 72本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+subj: 枠 569：537 の残り三つ（段の刻・state.json は変わった時だけ・--static の測り）と後回しが置き去りにならない作り
+sNow:  (6/6)
+mikomi: 60分 開始 12:58 書いた 14:04 終わり 15:04
+omoteEnd: なし (今の仕事なし・順番待ち 2件はまだ始めていないので見込みに入れない（参考：一件 58.2分＝直近24時間の4枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
+uraEnd: 14:10 (下請け 1本（1本 15分＝直近24時間 71本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
 rl: s 40% sr 15:00 w 26%
 fable: 3% リセット 12/14 20:00（API 13:57）
 card: 12/09 12:08:39 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
 ura: 下請け1本動作中（hataraki-3：572…）／直近 13:47 hataraki-2：5… 終、13:38 hataraki-1：5… 終、13:04 hataraki-2：5… 終／雲 走り0・直近 14:00 公開の後の試し 成功、13:59 自動検査と配信 成功、13:57 雲で回す 成功
+temoto: 手元：枠 570・571：panel v304 の --static・見込み 14:15
 reply: 2026-12-09 13:56:57 枠 572：モデルごとの使用量の台帳と週・セッションの見込み
-replyBody: Frame 572 step 3 is written: before choosing a worker's model, the commander now looks up the ledger's table. If a cheap model has to redo a type of job 30% of the time or more, it sends that type to 
-wait: 0
+replyBody: Frame 572 step 3 is written: before choosing a worker's model, the commander now looks up the ledger's table. If a cheap model has to redo a type of job 30% of the time or more, i
+wait: 3
