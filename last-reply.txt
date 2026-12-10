@@ -1,14 +1,22 @@
-刻: 2026-12-10 18:38:34
-件名: 枠 627：ダウンロードの GIF（直か zip・(1) 付きも）を拾う
+刻: 2026-12-10 18:56:12
+件名: 枠 629：本人の VAIO の受け口をマスコットの試し（w625）に差し替える
 
-Frames 618, 620–622, 624 and 625–627 are all done, with cards on the bridge. Nothing is left in the inbox.
+Frames 628 and 629 are done, with cards on the bridge, and nothing is left in the inbox.
 
-- **618 and 624:** live as version 1595. The public `ver.txt` returns 1595 and the cloud's fast check passed 21 of 21.
-- **620–622:** live in the same version. The public zip is byte-for-byte the new one.
-- **625–627 (mascot mini-window):** test only, kept off the public kit and off your receiver. The cloud Windows test passed all 28 checks on the second run; the first run failed one check because of a bug in the test script, which I fixed.
-  - In the cloud, the window switched to 攻め 2.6 seconds after the POST started. On an iPhone, Safari's playback delay adds to that, so I expect 3–5 seconds, unconfirmed.
-  - Extra load on the PC: 3.6% of one CPU core.
+**628:** the worker rule is in CLAUDE.md (作法53 四の2の2) and in all three worker definitions: write document text with the file tools, and if bash is unavoidable, quote the heredoc delimiter as `<<'EOF'`. Pushed as c711e514c.
 
-Two things need you:
-- **Trying the mascot window on your iPhone:** your PC's receiver first has to be swapped for the test version. I haven't done that, because it means replacing the receiver you use. If you want to try it, send a frame saying 「受け口を w625 に」. The five iPhone steps are at the top of the 625 card, and switching back means putting the old `phone-gate.js` back.
-- **Shared shortcut (620):** it still needs rebuilding on your iPhone; the 8 steps are at the top of the 620 card. Your own shortcut keeps working until then.
+**629:** your PC's receiver is now the mascot test version.
+- **Backup:** the old receiver's files are copied to `uxplay-extra\backup-w629`. The originals weren't modified, only stopped. The new one runs from its own folder, `uxplay-extra\gate-w625`, using your existing 合言葉 and gist.
+- **Gist filename fix:** the new version would have written the address to a different gist file than the `addr.txt` your shortcut reads, which would have broken your shortcut. I changed it to write to `addr.txt`.
+- **Checked from this side:** I sent a test screen to the address in your gist, with the 合言葉, just as your shortcut does. Voice came back (200, 7.9 s on the first request), the mascot playlist switched to 攻め, and the `/mascot` page opens.
+- **Mode:** 「声＋マスコット」 is set as the default.
+- **Your iPhone steps:**
+  1. Open your gist's `addr.txt` in Safari, add `/mascot` to the end of the address, and open that.
+  2. Tap 「小窓にする」 under the small video.
+  3. Go to 雀魂.
+  4. Press the round button.
+  5. Watch whether the small window switches to 攻め or 守り, and how many seconds it takes.
+  
+  I didn't write the address itself in the card: it changes on every restart, and addresses are kept out of cards.
+- **Not self-restarting:** the new receiver has no keeper. If it crashes or the PC restarts, it won't come back by itself.
+- **To switch back:** put a `stop.txt` in `gate-w625\data`, delete `uxplay-extra\phone-gate-off.txt`, then open `start-phone-gate.cmd`.
