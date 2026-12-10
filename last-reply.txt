@@ -1,6 +1,11 @@
-刻: 2026-12-10 15:55:16
+刻: 2026-12-10 16:02:12
 件名: 枠 618：最強・強いを10束の一番弱い束で選び直し・入れ子で確かめ・線を40000手で引き直す
 
-No new work came in: the inbox notice was just the worker-finished alert for the frame 618 script, which I'd already handled. I've marked it done, and the inbox is empty.
+Stage 1 of frame 618 passed, and stage 2 is now running in the cloud.
 
-Stage 1 of frame 618 (rebuilding the table and the 100-point line on all 40,000 hands) is still running in the cloud. The wait is registered, so I pick up stage 2 when it finishes. Version 1592 is still the live page.
+- **Table:** 40,000 hands merged into 16,755 entries (about 316 KB). The 10 folds are by round with 4,000 hands each; together they match the full table, and the original verdicts agree with 0 mismatches.
+- **100-point line:** a difference of 1075.29, the top 1-in-50,000 of 1,000,000 random combinations. On a different seed, 8 of 200,000 scored 100, inside the 1–10 target.
+- **Scores bunch up near the top:** on this scale three-quarters of random combinations land at 90 or above (14% at 95+). So 90+ will be common and a gap of a few points means little.
+- **Speed:** one scoring pass takes about 35 ms median and 78 ms at most in node. I'll measure it again in the page before publishing.
+
+Stage 2 (the weakest-fold search) should take about 3–8 minutes. Then come the three nested-check runs and the explanations; I start each when the previous one finishes.
