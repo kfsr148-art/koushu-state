@@ -1,12 +1,16 @@
-刻: 2026-12-10 12:28:36
-件名: 枠 611：609 の採点で 100点が出過ぎる・表を B 全部に・100点の線を同じ表の上の一番に置き直す
+刻: 2026-12-10 12:31:47
+件名: 枠 614：最強を最強1・2・3の釦に（形の違う上位3組・どれも5万組に1組の線以上）
 
-Frame 611 is in: 609's scoring gives out 100 points far too easily. 本人 saw it in the app, and センコ measured it: 44% of random weight combinations score 100, and 69% score 95 or more.
+Three more frames came in, all changing 611. I've received them, added them to the 611 job, and passed them to the worker writing the cloud script:
 
-The cause is that the scoring table has only 2000 hands. Their random spread is larger than the real differences between combinations. Meanwhile the 100-point line was set from a different half of the data, so about half of all combinations clear it.
+- **612: much stricter 100 points.** 100 should come up only about once in tens of thousands of combinations.
+  - The line goes at the top 1-in-50,000 point of at least 1,000,000 random weight combinations, run in the cloud.
+  - Check: 200,000 combinations on a different seed must give 1 to 10 scores of 100.
+- **613: re-search 最強.** Search for the strongest combination again on the 20000-hand table, with more starting points.
+  - It must clear 612's line and score 100. If it doesn't, nothing gets published and I stop and report.
+  - It's also checked on the other 20000 hands not used in the search.
+- **614: three 最強 buttons.** The single 最強 button becomes 最強1・2・3: the top three combinations that differ in shape.
+  - I defined "different" as differing in at least two of the 12 weights, so 607's 1st and 2nd places, which differ only in ずんだ, count as one.
+  - All three must clear 612's line.
 
-The fix has two parts:
-1. **Cloud (started):** a worker is writing a script that rebuilds the table from all 20000 held-out hands. Hands that would be judged identically get merged into one entry with their count and total points. The verdicts and differences stay exactly the same, so scoring should still fit the 0.5-second limit. The script then searches that same table for the strongest combination and puts the 100-point line there. It also measures how many of 2000 random combinations score 100; the frame requires 1% or fewer.
-2. **Page:** after the cloud results come back, swap the new table and line into the page and confirm 610's score above the verdict animal still matches.
-
-`bridge-pick` also listed older frames (535–541 and later) as received but with no card on the bridge. I haven't checked those yet.
+Nothing has changed on the page yet. Once the worker's script is done, it runs in the cloud; then the new table, the 100-point line and the three buttons go into the page.
