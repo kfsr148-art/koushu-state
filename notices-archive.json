@@ -1,5 +1,11 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1796655176,
+        "message":  "この間にまとまった知らせ 2本\n\n［👀 見てください（返事不要）］\n枠 537：速さ（段ごとの時間の内訳・写しは中身が変わった時だけ・押しをまとめて間を置いた再試し・5分超は雲）\n537：二＝見張りの入口の遅さ（20〜40秒）は鍵の見回りと生存の合図が機械の混みで延びていた物で、鍵の見回りだけなら1〜5秒。三＝brief.txt を state.json と同じ一回の押しで運ぶ（一巡に二回→一回）・押し直しの間を 3・6・12・24秒に広げた（見張りは 23:17:54 に起こし直し済み）。四と試し＝542 に合わせて公開の検査待ちは待たずに次へ進み、時間は 538〜545 で受領→着手の中央値 2.1分（534〜537 は 31.8分・reports/w542-times.md）。540・541：断られた操作から問いを立てる所を窓（job-sync.js）と雲（koushu-state tools/order-finish.js）の二つとも外した。541 の三・545：panel v298 を押した（公開は雲の検査の後）。543：手伝い四本を同時に走らせた。544：橋を 4,043段→60段。断られた事：CLAUDE.md 作法50〜52 の commit と押し（やり直していない・作業場に置いたまま）。　【許しが断られた操作 2件（やり直さず・許しは足していない・枠 541）：--・Bash・cd ~/Desktop/mahjong/koushu-handan; cat \u003e\u003e CLAUDE.md \u003c\u003c\u0027EOF\u0027・理由「Undermining Oversight」／12-07 23:38・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git add CLAU・理由「Undermining Oversight」】\nファイル: ~/.claude/inbox-watch.ps1・git-push.ps1・job-sync.js（写し .bak-20261207-537／-541）・koushu-state tools/order-finish.js（dac05cf17）・panel.html・panel-core.js・panel-check.js・panel-ver.txt・reports/w542-times.md（2753691e6）\n実測: 受領→着手 中央値 31.8分→2.1分・橋 4,043段→60段・ヨシ待ち 0件\n実機: パネル v298：ヨシ待ちが0件の時、下の八つの釦の上の段で二つ目（ヨシの釦）の場所が空き、他の釦は動かない。表の仕事の箱の赤い行が └ 手伝い の行と同じ大きさ・細さで赤のまま\n\n［✅ 終わりました（返事不要）］\n写せます（11件）",
+        "eid":  "e1796655173"
+    },
+    {
         "title":  "🪟 見張りが止まっていました（23:39〜23:52・13分）",
         "time":  1796655164,
         "message":  "見張りの巡回（watch-notify）が前回から 13分空いていました。\n前回の記録 2026-12-07 23:39:31／今回 2026-12-07 23:52:36\n\n＊どの段で止まったかは ~/.claude/watch-step-log.txt の足跡にあります。\n",
@@ -285,10 +291,5 @@
         "title":  "🪟 時間切れ：固まり（最後の返り 14:19）（再挑戦 1/3）",
         "time":  1794979714,
         "message":  "最後に命令が返ったのは 14:19（9分前）で、8分たっても次が返らないので切りました（開始から 9分）。切った枠は受信箱へ戻しました（再挑戦 1/3）。\n同じ字の枠を切ったのは、48時間で 1 回目です。\n\n── 切れた枠（先頭200字）──\n\u003ctask-notification\u003e\n\u003ctask-id\u003eb5ocd3wj8\u003c/task-id\u003e\n\u003ctool-use-id\u003etoolu_015Jxo1BwwNjDWiuNDsiCFwf\u003c/tool-use-id\u003e\n\u003coutput-file\u003eC:\\Users\\user\\AppData\\Local\\Temp\\claude\\d058071998e0c200\\c6a25916-4bd7-4a63-be66…\n\n── どこまで進んだか ──\n台帳：未了 58件／この枠の行は「未了：受領」\n足跡：最後は 14:28:06 heartbeat／この枠に入ってから 命令 0回・返り 0回\n\n＊claude の子を 0本落として、Esc を一打送りました。\n＊記録は ~/.claude/inbox-watch.log。\n"
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1794979212,
-        "message":  "六件：yoshi-open 3本の原文・声の数の差・見張りの名前直し・郵便受け・検査の見込み・⑤の一覧（検査に不具合を見つけた）\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n種類: 外待ち\n完了: 一、未回答3本の原文（yoshi-open.tsv.bak-20261118 の行そのまま・欄は「印｜立てた時刻｜題｜本文」）：\nファイル: ~/.claude/kumo-wait.ps1（bak-20261118y）、check.js、reports/old-voices-to-delete-y1118.txt\n実測: 荷 780MB・台帳 19,772＝18,627＋1,145。FAIL の走り 44240867311。"
     }
 ]
