@@ -1,4 +1,14 @@
-刻: 2026-12-10 11:11:40
+刻: 2026-12-10 11:23:01
 件名: 枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）
 
-I've marked 608's card step as waiting on the cloud, so it won't be posted until the public site shows v1589 or later. That depends on the cloud run making 604's 609 voice clips, which is still going. The 610 worker is still running too.
+All four page changes are pushed as v1591 but not deployed yet. The check that gates the deploy is running now, and the public site stays on v1587 until it passes.
+
+- **604:** the cloud made all 609 voice clips for the rewritten lines and committed them. The published-voice list has no gaps, so the voice check that blocked v1588 should now pass.
+- **610:** v1591 shows 「◯点」 (e.g. 95点) just above the verdict animal.
+  - The worker checked landscape (844x390) for both 攻 and 守: no overlap with the animal, the judge panels or the version label, and no sideways overflow.
+  - Portrait couldn't be checked, because the app only shows "rotate your phone" there.
+  - The score matches the settings line (95 for all-5s, 44 for 石橋組).
+- **Text size:** the label is 8 px, quite small. 1 px larger overlapped the animal in the worker's first try. Size is your call; I'll list options in the card (e.g. a bigger font with the label raised).
+- **Stash:** the autostash from the earlier rebase (watcher status files) is still there. I haven't deleted it.
+
+When the check finishes: if it passes and the public `ver.txt` shows 1591, I post the 604, 608, 609 and 610 cards. If it fails, I fix forward.
