@@ -1,15 +1,19 @@
-刻: 2026-12-10 16:06:13
-件名: 枠 618：最強・強いを10束の一番弱い束で選び直し・入れ子で確かめ・線を40000手で引き直す
+刻: 2026-12-10 16:26:50
+件名: 枠 619：丸い釦の説明書の題を「麻雀の助言の設定の仕方」に・何ができるか・使える機種
 
-I re-ran stage 2 of frame 618 with ten times more search, and it's running in the cloud now.
+I'm doing frames 619–622 one after another. Version 1593 (frame 619) is pushed but not live yet: its cloud check is still running, so the public `ver.txt` still says 1592.
 
-**Why:** the first stage 2 ran only 2,000 climbs, against about 60,000 in 613, and finished in 23 seconds. I raised both the search and the nested check to 20,000 climbs; the frame asks to gather candidates the same way as 613, and the two must use the same count. Stage 2 should now take about 4 minutes, and each nested run still fits within its time limit.
+**Frame 619 (pushed, awaiting deploy):**
+- The guide and the settings button that opens it are now titled 「麻雀の助言の設定の仕方」.
+- A six-line intro now sits before the steps, followed by the iPhone and PC versions it supports.
+- 「用意する物」 now reads 「Windows か Mac」, and since the steps are Windows-only, the guide says so.
+- **Timing figure:** only the PC side is measured: about 2 seconds (1.9 s median over today's 76 presses on this PC). The guide says the iPhone's sending time comes on top. Nobody has measured the full time from press to voice; that needs a stopwatch on the phone.
+- **Not renamed:** two code comments still use the old name. The help text in two other places pointed to the button by its old name, so I updated those too.
+- **Layout:** checked at 390x844 and 844x390, with no text running off the screen. The headless browser can't render narrower than about 477 px, so a look on the real iPhone is still worth doing.
 
-**First run's picks, for comparison:**
-- The six combinations scored 97–99 overall.
-- Each beat all-5s in only 5 to 8 of the 10 folds.
-- Ranked by its weakest fold, every pick (about +944) beat all-5s (+820). On the overall difference, all six were above all-5s (+1011).
+**Frame 618 (scoring re-pick):** the 20,000-climb search is running in the cloud. The cloud wait list holds only one entry, so registering 619's deploy check replaced this wait; I'll read its result by hand.
 
-**Status files:** after the push, the dashboard and status files came back from my stash, except `state.json`, where I kept the newer copy the watcher had just written. My stash entry is still there.
-
-**Next:** the three nested-check runs and then the explanations, started one at a time. The live page stays at 1592 until the final stage says whether to publish.
+**Frames 620–622 (round-button kit without GitHub):**
+- Per 622, stage 1 only proves the new flow in a fresh cloud Windows test machine; the guide, README and zip are untouched until it fully passes.
+- A worker is writing the ntfy address hand-off, the start file that downloads Node and cloudflared itself, the QR code, and the new Windows test workflow.
+- Your running receiver and your current gist-based shortcut are not being touched.
