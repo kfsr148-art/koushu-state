@@ -1,5 +1,12 @@
 [
     {
+        "title":  "👀 見てください（返事不要）",
+        "time":  1796929591,
+        "message":  "枠 631：再起動の後の受け口を確かめ、/mascot の URL を送り直す\n司令塔：記録なし。刻：着手 03:48／最初の書き込み 04:03（考え 14分）／commit 03:56（書き込み 0分）／札 04:04。袋：2件読んだ（w631-test.js・card631.txt）。割った形：割らない：急ぎ・同じ受け口に触る段が続くので窓が一本で。631 済み：再起動の後は元の受け口（マスコットなし）が起きていた。元を止め、スタートアップを gate-w625 へ向け替え（前の2つは backup-w631 へ）。今の番地へ POST→200 audio/mp4 199103B 6.0秒・/mascot 200・ntfy に 04:03:13 の URL が届いた。札は橋 04:04\nファイル: %LOCALAPPDATA%\\uxplay-extra\\backup-w631\\・Startup\\MahjongPhoneGateW625.vbs・phone-gate-off.txt\n実測: POST 200 6.0秒・/mascot 200・ntfy 1通\n実機: iPhone：04:03 の知らせを押す→Safari で /mascot→小窓→雀魂→丸い釦で小窓の子が替われば合格（人手待ち）",
+        "eid":  "e1796929588",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 窓が止まっています（打ち込んでも進まない・受信箱の一番古い行 12-11 03:52）。Codeタブに一言打ってください",
         "time":  1796929195,
         "message":  "🪟 窓が止まっています（打ち込んでも進まない・受信箱の一番古い行 12-11 03:52）。Codeタブに一言打ってください",
@@ -270,13 +277,6 @@
         "time":  1796843186,
         "message":  "この間にまとまった知らせ 2本\n\n［👀 見てください（返事不要）］\n枠 592：PHONE GATE を自動で出す（今起こす・スタートアップに置く・白枠に本人の手）\n司令塔：記録なし。刻：着手 03:57／札 04:03。袋：0件読んだ。枠 592：PHONE GATE を今起こし（/ping 200・抜け道も200）、スタートアップに PHONE GATE.lnk を置いた（錠で二重起動なしを実測）。白枠：丸い釦を「麻雀の助言（配る用） 2」に替えて雀魂で一回押す\nファイル: Startup/PHONE GATE.lnk\n実測: C:/Program Files/Git/ping 200 x-gate=1（手元・抜け道）／見張り役1・受け口1\n実機: iPhone の丸い釦を押すと雀魂の画面で助言が返れば合格（人手待ち）\n\n［✅ 終わりました（返事不要）］\n写せます（1件）",
         "eid":  "e1796843183",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🔗 新しい線",
-        "time":  1796842786,
-        "message":  "https://claude.ai/code/session_012aGgAG2Lo6ia6k4oWoY5X5\n\nCode タブ：引き継ぎは試していない（claude-loop は新しい会話で立てた。pick-resume.log を見る）\n\n窓の claude（pid 8468,9284）の remote-control の宛先です。\n＊記録は ~/.claude/inbox-watch.log。",
-        "eid":  "",
         "pushedAt":  0
     },
     {
