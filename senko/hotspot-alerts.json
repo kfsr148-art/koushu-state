@@ -1,5 +1,5 @@
 {
- "at": 1796816160,
+ "at": 1796872504,
  "third": [
   {
    "key": "panel.html｜function paintStateLine｜1796782922",
@@ -15,12 +15,25 @@
    ]
   },
   {
+   "key": "koushu-handan.html｜window.toriClose｜1796836113",
+   "file": "koushu-handan.html",
+   "part": "window.toriClose",
+   "n": 4,
+   "nAll": 8,
+   "nAdd": 4,
+   "why": [
+    "v1579 枠 582：受け口がゲームごとの組（切り抜く割合＋見本）を選べる作り（雀魂を一つ目・既定・読みは前と一字も変わらない）・組を作る頁 kumi.html・設定の説明書に「",
+    "v1582 枠 588：説明書の「ショートカットを入れる」に直した配る用のリンクの釦（44px）・入れる時の三つの質問（番地の取り先・合言葉を二度）を図付きで・配る用の作り方に二つ",
+    "v1584 枠 591：配る一式の zip を git の中身から組み直す（.command は LF と実行の印・.cmd は CRLF・道は /・古かった README と p"
+   ]
+  },
+  {
    "key": "koushu-handan.html｜const ADV_TEXT｜1796640469",
    "file": "koushu-handan.html",
    "part": "const ADV_TEXT",
    "n": 4,
-   "nAll": 6,
-   "nAdd": 2,
+   "nAll": 7,
+   "nAdd": 3,
    "why": [
     "v1569 枠 504：判定の一言の語尾の二重 1,432件・言い直し 49件・動きの喩え 37件を直し、変わった文の声 1,794本を台帳へ",
     "v1571 枠 510：判定の一枚の格言を「二つまで・同じ結びは一度だけ」に（書いた文の案を選び直す見張り advProvGuard・面白みの一言も重なれば付けない）。格言の文 1",
@@ -41,7 +54,7 @@
    "key": "a6e4def67｜ver.txt",
    "sha": "a6e4def67",
    "s": "v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた",
-   "changed": "koushu-handan.html",
+   "changed": "serifu-adv.txt",
    "missing": "ver.txt",
    "conf": 96
   },
@@ -49,7 +62,7 @@
    "key": "a6e4def67｜ver.txt",
    "sha": "a6e4def67",
    "s": "v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた",
-   "changed": "serifu-adv.txt",
+   "changed": "koushu-handan.html",
    "missing": "ver.txt",
    "conf": 96
   },
@@ -65,7 +78,7 @@
    "key": "8c30b7bd0｜ver.txt",
    "sha": "8c30b7bd0",
    "s": "v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ",
-   "changed": "koushu-handan.html",
+   "changed": "serifu-adv.txt",
    "missing": "ver.txt",
    "conf": 96
   },
@@ -73,7 +86,7 @@
    "key": "8c30b7bd0｜ver.txt",
    "sha": "8c30b7bd0",
    "s": "v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ",
-   "changed": "serifu-adv.txt",
+   "changed": "koushu-handan.html",
    "missing": "ver.txt",
    "conf": 96
   },
@@ -83,7 +96,7 @@
    "s": "枠 565 二：本人の手が要る操作を受け取りで見つけ、パネルの赤い行の一番上に本人が打つ一行（panelView.humanOp）／枠 568：senko-genjou.md は ",
    "changed": "panel-view.js",
    "missing": "panel-ver.txt",
-   "conf": 83
+   "conf": 84
   },
   {
    "key": "be3fc3edc｜panel.html",
@@ -91,7 +104,7 @@
    "s": "枠 565 二：本人の手が要る操作を受け取りで見つけ、パネルの赤い行の一番上に本人が打つ一行（panelView.humanOp）／枠 568：senko-genjou.md は ",
    "changed": "panel-view.js",
    "missing": "panel.html",
-   "conf": 83
+   "conf": 84
   },
   {
    "key": "be3fc3edc｜panel-check.js",
@@ -99,7 +112,7 @@
    "s": "枠 565 二：本人の手が要る操作を受け取りで見つけ、パネルの赤い行の一番上に本人が打つ一行（panelView.humanOp）／枠 568：senko-genjou.md は ",
    "changed": "panel-view.js",
    "missing": "panel-check.js",
-   "conf": 81
+   "conf": 82
   },
   {
    "key": "e0fdae040｜panel-ver.txt",
@@ -107,7 +120,7 @@
    "s": "枠 564：パネルの赤い行に詰まり番の行（tsumari-now.json が5分以内の時は詰まり番の見立てを出し、受け取り3分超・鈴だけで枠なしは二か所で見ない）",
    "changed": "panel-view.js",
    "missing": "panel-ver.txt",
-   "conf": 83
+   "conf": 84
   },
   {
    "key": "e0fdae040｜panel.html",
@@ -115,7 +128,7 @@
    "s": "枠 564：パネルの赤い行に詰まり番の行（tsumari-now.json が5分以内の時は詰まり番の見立てを出し、受け取り3分超・鈴だけで枠なしは二か所で見ない）",
    "changed": "panel-view.js",
    "missing": "panel.html",
-   "conf": 83
+   "conf": 84
   },
   {
    "key": "e0fdae040｜panel-check.js",
@@ -123,7 +136,7 @@
    "s": "枠 564：パネルの赤い行に詰まり番の行（tsumari-now.json が5分以内の時は詰まり番の見立てを出し、受け取り3分超・鈴だけで枠なしは二か所で見ない）",
    "changed": "panel-view.js",
    "missing": "panel-check.js",
-   "conf": 81
+   "conf": 82
   },
   {
    "key": "6579dd6bf｜panel.html",
@@ -147,7 +160,7 @@
    "s": "枠 556・557・559：読みの物差しが片仮名の語も見る（スーシー→スウスィイ 21本）／小さいャュョ 64本と待ちゅ・流しゅの追い 40本の読みの直し（表 286→305件・作",
    "changed": "panel-view.js",
    "missing": "panel-ver.txt",
-   "conf": 83
+   "conf": 84
   },
   {
    "key": "6579dd6bf｜panel.html",
@@ -155,7 +168,7 @@
    "s": "枠 556・557・559：読みの物差しが片仮名の語も見る（スーシー→スウスィイ 21本）／小さいャュョ 64本と待ちゅ・流しゅの追い 40本の読みの直し（表 286→305件・作",
    "changed": "panel-view.js",
    "missing": "panel.html",
-   "conf": 83
+   "conf": 84
   },
   {
    "key": "94179689e｜panel-ver.txt",
@@ -163,7 +176,7 @@
    "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
    "changed": "panel-view.js",
    "missing": "panel-ver.txt",
-   "conf": 83
+   "conf": 84
   },
   {
    "key": "94179689e｜panel.html",
@@ -171,7 +184,7 @@
    "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
    "changed": "panel-view.js",
    "missing": "panel.html",
-   "conf": 83
+   "conf": 84
   },
   {
    "key": "94179689e｜panel-check.js",
@@ -179,7 +192,7 @@
    "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
    "changed": "panel-view.js",
    "missing": "panel-check.js",
-   "conf": 81
+   "conf": 82
   },
   {
    "key": "8db84a68b｜serifu.txt",
@@ -195,7 +208,7 @@
    "s": "v1572 枠 517：serifu-adv.txt の版表記を v1572 に（再抽出の続き）",
    "changed": "serifu-adv.txt",
    "missing": "koushu-handan.html",
-   "conf": 98
+   "conf": 99
   },
   {
    "key": "8db84a68b｜ver.txt",
@@ -219,7 +232,7 @@
    "s": "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
    "changed": "ver.txt",
    "missing": "serifu-adv.txt",
-   "conf": 82
+   "conf": 83
   },
   {
    "key": "359276c60｜serifu-adv.txt",
@@ -227,7 +240,7 @@
    "s": "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
    "changed": "koushu-handan.html",
    "missing": "serifu-adv.txt",
-   "conf": 82
+   "conf": 83
   }
  ]
 }
