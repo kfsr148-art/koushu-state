@@ -1,16 +1,18 @@
-刻: 2026-12-10 13:09:36
+刻: 2026-12-10 13:29:33
 件名: 枠 616：608 の釦に「ずんだと現場猫組」（ずんだ10・現場猫10・他0）を足す
 
-Stage 2 found 最強1–3 but no 強い1–3, so I fixed the bug and started it again in the cloud (about 17 minutes).
+Stage 2 is done after the bug fix and re-run. All six buttons are filled:
 
-- **Results that count:**
-  - The search ran 59,516 climbs (607 ran 6,739).
-  - 最強1 = ずんだ5・紳士4・大元7, everyone else 0. It reaches +1118 against the 100-point line of 1061.
-  - 最強2 and 最強3 both reach about +1103.
-  - All three score 100.
-  - The proof did not finish: the true best is somewhere between +1118 and +1986, so 最強1 will be labelled "証しは未" (not proven).
-- **What 最強1 implies:** it says 攻め only 24% of the time (all-5s says it 43%). Part of its strength probably comes from defending much more often. The explanation text in stage 3 should show that.
-- **The bug:** the climbs that ended below the line kept only their top few hundred results, and all of those rounded to 100 points. So none qualified as "99 or below". Now only results that score 99 or below are kept for 強い.
-- **The page:** I pushed differently this time, setting the page aside myself instead of letting the rebase stash it. It came through unchanged.
+| Button | Weights (non-zero only) | Difference | Score | Says 攻め |
+|---|---|---|---|---|
+| 最強1 | ずんだ1・紳士1・大元1 | +1118 | 100 | 24% |
+| 最強2 | 執事6・軍師1・お嬢様2・マダム8・現場猫4・紳士2・兎3・大元2 | +1103 | 100 | 39% |
+| 最強3 | 執事8・軍師1・お嬢様2・マダム10・現場猫9・紳士10・兎2 | +1103 | 100 | 32% |
+| 強い1 | 執事8・軍師6・ずんだ8・お嬢様9・マダム9・現場猫6・枝豆9・紳士5・大元1 | +1056 | 99 | 39% |
+| 強い2 | 執事10・軍師5・ずんだ8・お嬢様4・マダム9・一姫1・先生1・現場猫2・紳士8・兎1・大元8 | +1056 | 99 | 40% |
+| 強い3 | 執事6・軍師2・ずんだ10・お嬢様6・マダム9・現場猫2・枝豆9・紳士1・大元6 | +1056 | 99 | 41% |
 
-When the re-run finishes: if it finds three 強い, I start stage 3 (the explanations). If not, I stop and report.
+- **最強1 is still not proven.** The search ran out of time again, so the true best is somewhere between +1118 and about +2008. Its button explanation will say 「証しは未」.
+- **強い1–3 come out level.** All three score just under 100 (99 points), so they rank by tiny differences.
+
+Stage 3 is now running in the cloud (about 10 minutes). It writes each button's explanation and the full score list, including the check on the 20,000 hands not used in the search. When it finishes, I'll swap the new table into the page's one marked line, bump the version and publish. The page edits came through this push unchanged.
