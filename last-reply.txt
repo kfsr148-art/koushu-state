@@ -1,13 +1,6 @@
-刻: 2026-12-10 15:54:05
+刻: 2026-12-10 15:54:30
 件名: 枠 618：最強・強いを10束の一番弱い束で選び直し・入れ子で確かめ・線を40000手で引き直す
 
-Frame 618's cloud script is written, and stage 1 is now running in the cloud. That stage rebuilds the table and the 100-point line from all 40,000 hands (about 15 minutes).
+I've marked the page step for frame 618 as waiting on the cloud. The new table only exists once stage 6 finishes, so the page can't be updated before then.
 
-The remaining stages need roughly another 45 minutes. I start each one only after the previous one's results are back:
-- **Stage 2:** the search.
-- **Stages 3–5:** the 10-fold nested check, split across three runs.
-- **Stage 6:** the explanations and the go/no-go decision.
-
-One thing I'm watching: the worker capped the search at 2,000 climbs per run so each stage fits the cloud's time limit. That is far fewer than the 59,516 climbs in 611–616, so it may miss stronger combinations; if the results look thin, I'll raise it.
-
-The live page is still version 1592 and doesn't change until stage 6 decides whether to publish.
+Stage 1 is still running in the cloud, and the wait is registered, so I'll pick it back up when it finishes. The live page stays at version 1592 until then.
