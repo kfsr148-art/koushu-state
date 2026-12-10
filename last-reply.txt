@@ -1,4 +1,9 @@
-刻: 2026-12-10 16:52:20
+刻: 2026-12-10 17:07:04
 件名: 枠 624：審判の重みの釦に「誤診記録組」（cat・ai・eda・oomoto を10）
 
-Creating the worktree means checking out the whole repo, about 850 MB of voice files, so it's still running; I'll pick it up when it finishes.
+Nested-check part 2 is committed but not running yet: the push is still going, probably slowed by the worktree checkout running at the same time. Only part 1 is back so far.
+
+- **Frame 618, part 1:** each run picks combinations on 9 folds and tests them on the one left out. Over the 4 left-out folds so far (0–3), the 最強1 picked each time beat all-5s twice, on folds 1 and 3. On fold 2, all six picks lost to all-5s by 67–235 points.
+- **Frame 618, publish rule:** if no combination beats all-5s in at least 6 of 10 folds, I don't publish and say so on the card. Parts 2 and 3 (folds 4–9) decide it.
+- **Version 1594 (frame 623):** its check passed, but the public `ver.txt` still read 1593 last time I checked. I'll confirm before writing its card.
+- **Frame 620's two fixes** (stopping now sends 「off」 and confirms it; the report step no longer trips on a Windows path) go onto the `w620` branch once the worktree is ready. Then I re-run the Windows test.
