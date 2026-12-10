@@ -1,23 +1,9 @@
-刻: 2026-12-10 13:58:50
-件名: 枠 616：608 の釦に「ずんだと現場猫組」（ずんだ10・現場猫10・他0）を足す
+刻: 2026-12-10 15:45:29
+件名: 枠 618：最強・強いを10束の一番弱い束で選び直し・入れ子で確かめ・線を40000手で引き直す
 
-Frames 611–616 are done and live: the public `ver.txt` returns 1592, and the cloud check passed. The card is at the top of the bridge.
+Two new frames came in:
 
-- **The new 100-point line:** a combination scores 100 if it reaches the top 1-in-50,000 of 1,000,000 random weight combinations, measured on all 20,000 hands of the held-out half. On a separate run of 200,000 random combinations, 7 scored 100, inside the 1–10 target.
-- **New buttons:**
-  - 最強1, 最強2 and 最強3 all score 100; 最強1 is ずんだ・紳士・大元 at 1 and everyone else at 0.
-  - 強い1, 強い2 and 強い3 all score 99.
-  - ずんだと現場猫組 scores 47.
-- **Other groups on the new scale:** all-5s scores 89 (it was 95 before). The others are 人間だけ 81, お茶会 65, AI 63, 石橋 58, ヨシ 43, 動物園 42 and イケイケ 30.
-- **Explanations:** pressing any of the six new buttons shows a short explanation under the score.
-- **Speed and layout:** one press takes 14–85 ms, inside the 0.5 s limit. Every button is 44 px and nothing overflows at iPhone width.
-- **Score above the verdict animal:** it uses the same function as the score in the settings, so the two always match.
+- **Frame 617** (the round button worked in a live 雀魂 game) needed no change. The 593 phone test was already cleared at 15:38, when you pressed 済んだ in the panel, and the panel and `genjou` both show no tasks waiting on you. Its card is on the bridge.
+- **Frame 618** is received, and a worker is writing its cloud script now. It re-picks 最強1–3 and 強い1–3 on all 40,000 hands, ranks each combination by its weakest of 10 folds, and checks the pick on folds left out. If no combination beats all-5s on more than half of those checks, I don't publish and say so on the card instead.
 
-Things to know:
-- **最強1 is not proven best.** The proof ran out of time; the true best combination is somewhere between +1118 and +2008. Its explanation ends with 「証しは未」.
-- **Only 強い2 beat all-5s on the other half of hands,** the half the search never saw. The 100s are partly fitted to the search hands.
-- **最強1's explanation wording:** it says 「効いているのは軍師とお嬢様の重み」, but both are 0 in that combination. It means "keeping those two at 0 is what matters". I left the cloud's wording; tell me if you want it changed.
-
-To check on a phone: open settings → 審判の重み and press 最強1. It should show 「この組、100点」 with the explanation underneath; pressing ヨシ！組 should clear the explanation.
-
-Left open: older frames from 535 onward have receipts but no cards on the bridge, and two automatic stash entries from the earlier rebases are still kept, not deleted.
+The heavy runs are all in the cloud. Version 1592 stays live until that's done.
