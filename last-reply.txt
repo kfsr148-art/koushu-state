@@ -1,11 +1,8 @@
-刻: 2026-12-10 18:26:54
+刻: 2026-12-10 18:31:39
 件名: 枠 627：ダウンロードの GIF（直か zip・(1) 付きも）を拾う
 
-Version 1595 is live with frames 618, 624 and 620–622: the public `ver.txt` shows 1595 and the cloud's fast check passed 21 of 21. Both cards are on the bridge.
+The mascot window's first cloud test failed on 1 of 21 checks, and the cause was a bug in the test script, not the receiver. I fixed the script and the re-run is going now; I'll write the 625–627 card when it finishes.
 
-- **Frame 618:** the six 最強/強い buttons now use weights picked from 40,000 hands. Only 最強3 is clearly stronger than all-5s: on hands not used to pick it, it came out ahead 6 times out of 10. The other five managed 4–5 out of 10, and their button text says so.
-- **Frame 624:** the 誤診記録組 button is in and scores 74 points (all-5s scores 94).
-- **Frames 620–622:** the setup guide no longer uses GitHub. On the PC you open one start file and scan the QR code it shows. Setup went from 15 steps to 12. The public zip is identical to the rebuilt one, and the public page shows 「アカウント登録は要りません」.
-  - **One mishap:** while editing the README, a worker accidentally ran the Mac start file once on this PC. It was stopped and cleaned up; I checked that nothing is left running. Your receiver kept running and wasn't touched.
-- **What you'll need to do on your iPhone:** rebuild the shared shortcut so it reads the address from ntfy instead of the gist. The 8 steps are at the top of the 620 card. I wrote them from the receiver's code without seeing your current shortcut, so check them as you go. Your own shortcut keeps working, so there's no rush. The guide keeps the current link until you send the new one.
-- **Frames 625–627:** your two GIFs were directly in Downloads under their own names, not in a zip. The cloud turned them into nine 1-second clips at 240x272, which are on the `w625` branch, kept out of the public kit. The cloud test of the receiver's `/mascot` page has started; its card comes when that finishes.
+- **The bug:** after the 攻め switch check, the script looked up the playlist text under the wrong name and crashed. The checks it never reached will run in the re-run.
+- **What passed:** the default (「声だけ」), the playlist adding a 1-second clip each second, 「マスコットだけ」 returning a silent 0.5 s m4a, and the switch to 攻め.
+- **Switch timing in the cloud:** 攻め showed up in the playlist 1.0 s after the receiver replied, or 2.7 s from the start of the POST. On an iPhone, Safari's playback delay adds to this, so I still expect roughly 3–5 seconds in practice; that part needs your phone to confirm.
