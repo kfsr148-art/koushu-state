@@ -1,6 +1,12 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1796640473,
+        "message":  "途中の札（20:00 の戻りの前）。三本は 19:26 に同時に走り出した。\n・二（棚42 のずれた局）：済み。reports/w533-s42-review.md。攻めの揃わない32局＝同じ値打ち10・本体が良い10・相手がやや良い10・不明2。32局のうち30局は切った後の向聴と受け入れが同じで、ほぼ全部が字牌の切る順。相手が良い10局は全部が風牌どうし（本体は手の並び順で東を先に切る＝pickCutTile が字牌を同じ順位にし、最後の決めが並び順）。直し案：北・西→南・東→三元牌の順に切る（案だけ・本体は触っていない）。助言の文が怪しい局7つ（中の刻子を「対子」と言う・染めを言いながら字牌を切る・東の対子があるのに役無しと言う・七対子を早く言う・「一組たないで」の崩れ）に直し案。守りの0%は物差しの違い（本体は字牌を盾に残す）。\n・一（棚43・35・25・26・36 の篩の一覧と直し案）：走っている。std と大人の方言7つの w458 は今日の直し 263件で0（本体の写し・まだ押していない）。35・25・26 は「測った数の一文」だけが未達。\n・三（今日の止まりと残る穴）：走っている。\n・使った週%：受けた時 90%（19:18）→ 今 下の行。\n・週の実測：週枠 90%（19:35）\n",
+        "eid":  ""
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1796640171,
         "message":  "続けて\n（札を書かずに止まった手番。窓の返事をそのまま札にした）\nI started the combined 519/520 voice run in the cloud: 1,836 voices, about 35 minutes. The page itself (v1573) goes out once the voices are back.\n\n- **What\u0027s in the run:**\n  - 520\u0027s 1,605 rewrites.\n  - 230 sentence pieces from today\u0027s 264 line fixes. My first count found none; a full check of the table, splitting lines where the game fills in the tile or turn, found them.\n  - The one remake (和了 read as あがれば).\n- **Queue:** pushed as 35b41ff81. The page edits are not in that commit; they\u0027re still uncommitted and backed up.\n- **Wait:** registered, so the watcher wakes me when the run finishes.\n- **Then:**\n  - Pull the voices in.\n  - Confirm nothing is missing and no two dialects share identical text.\n  - Bump to v1573, run the checks and line extraction, and rebuild the voice list.\n  - Commit once, closing shelves 20 and 37, and post the 519 and 520 cards once the public site shows 1573.\n\nThe four questions from my last message are still open. 528\u0027s workers, its panel rows and the CLAUDE.md rule stay on hold until you answer.\n\nShould I edit `~/.claude/budget-watch.js` so it no longer presses Esc, and rebuild the worker launcher in `inbox-watch.ps1` with read-only tools?",
         "eid":  "e1796640167"
@@ -270,10 +276,5 @@
         "title":  "🪟 止まっとるかも：前に送った「過去の札を消す」二枠と、その確かめの枠は取り下げ・始まり 10:26・見込み 10:51・過ぎた 18分",
         "time":  1794967779,
         "message":  "止まっとるかも：前に送った「過去の札を消す」二枠と、その確かめの枠は取り下げ・始まり 10:26・見込み 10:51・過ぎた 18分\n手を入れて直すまで消えません（パネルの赤い行に残ります）。"
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1794967572,
-        "message":  "「過去の札を消す」二枠は手を付けず止めた：確かめた結果（dial 2回目は雲待ち中）\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n種類: 外待ち\n完了: 札は何も消さず、読むだけで三件を確かめた（11:00 時点の notices.json／notices-archive.json／yoshi-open.tsv）。\n実測: notices 36枚・archive 50枚・yoshi-open 未回答の v1506 系 3本（y1118-0230・0245・0400）。"
     }
 ]
