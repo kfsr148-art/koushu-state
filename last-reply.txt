@@ -1,18 +1,34 @@
-刻: 2026-12-10 13:29:33
+刻: 2026-12-10 13:36:45
 件名: 枠 616：608 の釦に「ずんだと現場猫組」（ずんだ10・現場猫10・他0）を足す
 
-Stage 2 is done after the bug fix and re-run. All six buttons are filled:
+Version 1592 is pushed. The cloud check and deploy are running, so it is not live yet; I'll confirm the public `ver.txt` reads 1592 before writing the card.
 
-| Button | Weights (non-zero only) | Difference | Score | Says 攻め |
-|---|---|---|---|---|
-| 最強1 | ずんだ1・紳士1・大元1 | +1118 | 100 | 24% |
-| 最強2 | 執事6・軍師1・お嬢様2・マダム8・現場猫4・紳士2・兎3・大元2 | +1103 | 100 | 39% |
-| 最強3 | 執事8・軍師1・お嬢様2・マダム10・現場猫9・紳士10・兎2 | +1103 | 100 | 32% |
-| 強い1 | 執事8・軍師6・ずんだ8・お嬢様9・マダム9・現場猫6・枝豆9・紳士5・大元1 | +1056 | 99 | 39% |
-| 強い2 | 執事10・軍師5・ずんだ8・お嬢様4・マダム9・一姫1・先生1・現場猫2・紳士8・兎1・大元8 | +1056 | 99 | 40% |
-| 強い3 | 執事6・軍師2・ずんだ10・お嬢様6・マダム9・現場猫2・枝豆9・紳士1・大元6 | +1056 | 99 | 41% |
+What changed in the weights panel:
+- **New scale:** 100 points now means the top 1-in-50,000 of 1,000,000 random weight combinations. On this scale all-5s scores 89 instead of 95.
+- **Buttons:** 最強 and 強い are replaced by 最強1–3 and 強い1–3, and ずんだと現場猫組 (ずんだ10・現場猫10) is added.
 
-- **最強1 is still not proven.** The search ran out of time again, so the true best is somewhere between +1118 and about +2008. Its button explanation will say 「証しは未」.
-- **強い1–3 come out level.** All three score just under 100 (99 points), so they rank by tiny differences.
+| Button | Score |
+|---|---|
+| 最強1, 最強2, 最強3 | 100 |
+| 強い1, 強い2, 強い3 | 99 |
+| ずんだと現場猫組 | 47 |
+| 人間だけ組 | 81 |
+| お茶会組 | 65 |
+| AIに丸投げ組 | 63 |
+| 石橋組 | 58 |
+| ヨシ！組 | 43 |
+| 動物園組 | 42 |
+| イケイケ組 | 30 |
 
-Stage 3 is now running in the cloud (about 10 minutes). It writes each button's explanation and the full score list, including the check on the 20,000 hands not used in the search. When it finishes, I'll swap the new table into the page's one marked line, bump the version and publish. The page edits came through this push unchanged.
+- **Checks in a headless browser:** every score matches the cloud table, and each press takes 14–85 ms against the 0.5 s limit. The explanation appears only on the six new buttons, every button is 44 px, and nothing spills past an iPhone-width screen.
+- **Only 強い2 beats all-5s on hands the search never saw:**
+
+  | Button | Held-out hands | All-5s |
+  |---|---|---|
+  | 強い2 | +1087 | +1075 |
+  | 最強1 | +1059 | +1075 |
+  | 最強3 | +1014 | +1075 |
+
+  The 100s are partly fitted to the hands used in the search, and each button's explanation says so.
+- **最強1:** the proof did not finish (the true best lies between +1118 and +2008), so its explanation ends with 「証しは未」.
+- **Wording to check:** 最強1's explanation says 「効いているのは軍師とお嬢様の重み」 even though both are 0 in that combination. The cloud script names a judge as effective by resetting its weight to 5. So the sentence really means "setting 軍師 and お嬢様 to 0 is what matters". I left the wording as the cloud wrote it; tell me if you want it rephrased.
