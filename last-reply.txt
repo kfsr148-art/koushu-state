@@ -1,9 +1,13 @@
-刻: 2026-12-10 15:45:29
+刻: 2026-12-10 15:54:05
 件名: 枠 618：最強・強いを10束の一番弱い束で選び直し・入れ子で確かめ・線を40000手で引き直す
 
-Two new frames came in:
+Frame 618's cloud script is written, and stage 1 is now running in the cloud. That stage rebuilds the table and the 100-point line from all 40,000 hands (about 15 minutes).
 
-- **Frame 617** (the round button worked in a live 雀魂 game) needed no change. The 593 phone test was already cleared at 15:38, when you pressed 済んだ in the panel, and the panel and `genjou` both show no tasks waiting on you. Its card is on the bridge.
-- **Frame 618** is received, and a worker is writing its cloud script now. It re-picks 最強1–3 and 強い1–3 on all 40,000 hands, ranks each combination by its weakest of 10 folds, and checks the pick on folds left out. If no combination beats all-5s on more than half of those checks, I don't publish and say so on the card instead.
+The remaining stages need roughly another 45 minutes. I start each one only after the previous one's results are back:
+- **Stage 2:** the search.
+- **Stages 3–5:** the 10-fold nested check, split across three runs.
+- **Stage 6:** the explanations and the go/no-go decision.
 
-The heavy runs are all in the cloud. Version 1592 stays live until that's done.
+One thing I'm watching: the worker capped the search at 2,000 climbs per run so each stage fits the cloud's time limit. That is far fewer than the 59,516 climbs in 611–616, so it may miss stronger combinations; if the results look thin, I'll raise it.
+
+The live page is still version 1592 and doesn't change until stage 6 decides whether to publish.
