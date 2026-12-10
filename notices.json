@@ -1,5 +1,12 @@
 [
     {
+        "title":  "⚠ 新しい版で初めて出たエラー（実機）",
+        "time":  1796861609,
+        "message":  "新しい版 v1586 で、前の版では出ていないエラーが 1 件、実機から届いた。\n・【本体】TypeError: window.closeTitleScreen is not a function. (In \u0027window.closeTitleScreen()\u0027, \u0027window.closeTitleScreen\u0027 is undefined)（koushu-handan.html:1440:24）1通\n数と版の一覧は senko/client-errors.md。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1796858655,
         "message":  "この間にまとまった知らせ 2本\n\n［👀 見てください（返事不要）］\n枠 603：ピーは受け口が欠けた声の所に挟む BEEP。今朝の欠けの書き出し・欠けた訳を直す・BEEP をやめる・雲で全長を確かめる・白枠\n司令塔：記録なし。刻：着手 07:38／最初の書き込み 07:43（考え 5分）／commit 07:44〜07:53（書き込み 10分）／札 08:20。袋：2件読んだ（koushu-handan.html・check.js）。割った形：割らない：全部が同じ受け口の声の道と声の部品を触るので順に回す。雲の確かめは直した後に一度。枠 603：欠けは毎回 color-man の省（11回）。本体の .wav.wav の道を voice/wav/ に直し（v1586 公開）、受け口と配る一式から BEEP を外した。手元で24回通して欠け0・880Hz 0本。白枠に丸い釦の確かめ\nファイル: koushu-handan.html, ver.txt, serifu.txt, serifu-adv.txt, check.js, phone-gate-kit/phone-gate.js, phone-gate-kit.zip, uxplay-extra/phone-gate.js\n実測: 24回通した・助言16回・__ADVLACK 0・880Hz の声 0本・声の長さ 267.9秒・公開 ver.txt 1586\n実機: 丸い釦で雀魂の画面を押して、声だけでピーが鳴らなければ合格\n\n［✅ 終わりました（返事不要）］\n写せます（1件）",
