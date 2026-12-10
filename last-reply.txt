@@ -1,11 +1,15 @@
-刻: 2026-12-10 16:02:12
+刻: 2026-12-10 16:06:13
 件名: 枠 618：最強・強いを10束の一番弱い束で選び直し・入れ子で確かめ・線を40000手で引き直す
 
-Stage 1 of frame 618 passed, and stage 2 is now running in the cloud.
+I re-ran stage 2 of frame 618 with ten times more search, and it's running in the cloud now.
 
-- **Table:** 40,000 hands merged into 16,755 entries (about 316 KB). The 10 folds are by round with 4,000 hands each; together they match the full table, and the original verdicts agree with 0 mismatches.
-- **100-point line:** a difference of 1075.29, the top 1-in-50,000 of 1,000,000 random combinations. On a different seed, 8 of 200,000 scored 100, inside the 1–10 target.
-- **Scores bunch up near the top:** on this scale three-quarters of random combinations land at 90 or above (14% at 95+). So 90+ will be common and a gap of a few points means little.
-- **Speed:** one scoring pass takes about 35 ms median and 78 ms at most in node. I'll measure it again in the page before publishing.
+**Why:** the first stage 2 ran only 2,000 climbs, against about 60,000 in 613, and finished in 23 seconds. I raised both the search and the nested check to 20,000 climbs; the frame asks to gather candidates the same way as 613, and the two must use the same count. Stage 2 should now take about 4 minutes, and each nested run still fits within its time limit.
 
-Stage 2 (the weakest-fold search) should take about 3–8 minutes. Then come the three nested-check runs and the explanations; I start each when the previous one finishes.
+**First run's picks, for comparison:**
+- The six combinations scored 97–99 overall.
+- Each beat all-5s in only 5 to 8 of the 10 folds.
+- Ranked by its weakest fold, every pick (about +944) beat all-5s (+820). On the overall difference, all six were above all-5s (+1011).
+
+**Status files:** after the push, the dashboard and status files came back from my stash, except `state.json`, where I kept the newer copy the watcher had just written. My stash entry is still there.
+
+**Next:** the three nested-check runs and then the explanations, started one at a time. The live page stays at 1592 until the final stage says whether to publish.
