@@ -1,19 +1,11 @@
-刻: 2026-12-10 09:50:28
-件名: 枠 604：攻めの判定の助言から、攻めと言った後のためらいを全部消す（全人格×全方言×ノーマル・デレ・ツン）・直した文の声を作り直して公開
+刻: 2026-12-10 09:53:49
+件名: 枠 606：返事パネルの白枠を押すと「済んだ／まだ」・済んだで消えて VAIO で落ちる
 
-Frame 605 is done; v1587 is live and the card is on the bridge.
+I've received and queued frame 610 (show the judge-weight score as "◯点" just above the verdict animal). It can't start yet: it uses frame 609's score, and 609 depends on 607's result.
 
-- **605 (title buttons crashing while the page loads):** all six title buttons now go through one small handler. If you press one before loading finishes, it waits, then opens what you pressed once loading is done.
-  - While loading, the buttons are dimmed and 「読み込み中…」 shows under the title.
-  - In a cloud test on a throttled connection, at iPhone landscape size, I pressed each button half a second after the page appeared. With the fix, all six opened with no errors; the old version reproduced the exact `closeTitleScreen is not a function` error from your iPhone.
-  - The iPhone error log has that error only once, from v1586. v1587 has only just gone live, so I'll keep an eye on it.
-  - I also removed the frame-603 test from the white frame; you confirmed no ピー with either shortcut.
+606 stays the current job. Nothing finished in this step; I'm waiting on the three workers and the cloud run:
 
-Still in progress:
-
-- **604 (hesitant wording after 攻め):** I listed every attack advice text across 9 dialects × 7 personas × normal/デレ/ツン: about 850,000 composed texts. About 1,336 distinct sentences contain hesitation-type words, but many are false hits like 「…でも、普通に打ちます」. Two workers are sorting the real hesitations and drafting rewrites; nothing in the page has changed yet.
-- **606 (panel white frame: 「済んだ」/「まだ」 buttons instead of copy):** a worker is building it.
-- **607 (strongest judge-weight combination):** the search script is running in the cloud now (about 25 minutes).
-- **608 (preset weight buttons) and 609 (0–100 score):** queued. Both need 607's result first.
-
-The 13:00 round-button check from frame 593 is still in the white frame.
+- **606 (panel white-frame buttons):** a worker is building it.
+- **604 (hesitant wording after 攻め):** two workers are drafting rewrites. No wording in the page has changed yet.
+- **607 (strongest judge-weight combination):** the search is still running in the cloud.
+- **Queued:** 608, 609 and 610.
