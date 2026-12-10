@@ -1,12 +1,14 @@
-刻: 2026-12-10 17:40:44
+刻: 2026-12-10 17:54:01
 件名: 枠 627：ダウンロードの GIF（直か zip・(1) 付きも）を拾う
 
-Status by frame:
+Version 1595 is pushed but not live yet: the cloud checks and deploy are still running, and I haven't seen the public `ver.txt` change.
 
-- **Frame 618 (re-picking the strongest weight combinations):** the final check found one combination that is reliably stronger: 最強3, weights 1 2 1 2 10 0 3 0 2 2 0 6. It beat all-5s on the held-out fold 6 times out of 10, which meets the frame's bar. The other five picks managed 4–5 out of 10.
-  - Since one passed, this goes to publishing. I'll replace the page's table with the new one and bump the version together with frame 624's 誤診記録組 button.
-  - I'm holding that edit until the guide rewrite for 620–622 is back, because both change `koushu-handan.html`.
-- **Frames 625–627 (mascot clips):** the cloud is now turning your two GIFs into 1-second clips. After that, the receiver's `/mascot` page gets its own cloud test on a separate branch, kept out of the public kit.
-- **Frames 620–622, stage 2:** a worker is still rewriting the guide, the README and the zip.
-
-Nothing is published yet in this round. The public `ver.txt` gets checked after the next push.
+- **Frame 618:** the 審判の重み table is now picked from 40,000 hands.
+  - **Only 最強3 is clearly stronger** than all-5s: on hands that weren't used to pick it, it came out ahead in 6 of 10 tries.
+  - **The other five picks made it 4–5 times out of 10**, and each one's explanation now says it is not clearly stronger.
+  - **Button speed** stayed within the 0.5 s limit in the second browser run, at 146 ms or less. The first run had one slow press at 561 ms, which didn't repeat.
+- **Frame 624:** the 誤診記録組 button scores 74 points (all-5s scores 94). The settings score and the score above the verdict animal come from the same calculation, so they match.
+- **Frames 620–622:** the setup guide and README no longer use GitHub. Setup is now one start file plus one 設定の字 string, and the count went from 15 steps to 12. The distributed zip has been rebuilt with 30 files.
+  - **One mishap:** while editing the README, the worker accidentally ran the Mac start file on this PC. It stopped it, and I checked that nothing was left running. That run made its own random address in a throwaway folder, which was deleted. Your receiver was never touched and is still running.
+  - **You'll need to rebuild the shared shortcut on your iPhone** (8 steps). The link stays as it is until then. I'll put the steps at the top of the card.
+- **Frames 625–627:** the cloud run that makes the mascot clips from your GIFs has finished. I'll read its output next, then run the `/mascot` test.
