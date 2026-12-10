@@ -1,11 +1,11 @@
-刻: 2026-12-10 12:44:57
+刻: 2026-12-10 12:45:40
 件名: 枠 616：608 の釦に「ずんだと現場猫組」（ずんだ10・現場猫10・他0）を足す
 
-Stage 1 is running in the cloud. It rebuilds the table from all 20000 held-out hands, runs 1,000,000 random combinations to place the new 100-point line, and checks the 1-to-10-in-200,000 target on a different seed. It should take 10–15 minutes.
+I've started a worker on the page side of 611–616 while cloud stage 1 runs. It works against a temporary table, so the real table and button weights can be dropped in later as a one-line swap. It will:
 
-After that come two more stages:
-- **Stage 2, search and proof (about 17 minutes):** finds 最強1–3 and 強い1–3.
-  - The proof that 最強1 is the true best probably won't finish. On the worker's small local test, the proof's upper bound was far above the best found (+4265 vs +1618). If so, 最強1 goes in marked "証しは未" (not proven).
-- **Stage 3, explanations (1–2 minutes):** writes the button explanations and every combination's score.
+- switch the score shown in the settings and above the verdict animal to the new grouped table;
+- replace 最強 and 強い with six buttons (最強1–3, 強い1–3) and add ずんだと現場猫組;
+- show each new button's explanation below 「この組、N点」, cleared when another button is pressed;
+- update the help text: 100 points becomes "about 1 in 50,000 random combinations" instead of "607's 最強".
 
-I start each stage once the previous one's results are back. Nothing on the page changes until all three are done.
+Nothing is committed to the page yet.
