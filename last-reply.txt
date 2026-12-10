@@ -1,6 +1,13 @@
-刻: 2026-12-10 10:51:23
+刻: 2026-12-10 11:04:32
 件名: 枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）
 
-Nothing has changed since the last update. The wait for the job counting 604's missing voice clips fired early: the cloud run is still going, and the file on cloud-out is the old one from 8 December. I re-registered the wait against this run.
+Nothing new has deployed since my last update: the public page is still v1587, with v1588–v1590 held back until the voice clips exist.
 
-It may fire early again, because an earlier, finished run is on the same commit. When it wakes me I'll check the run itself is finished before reading the list. The 609 worker is still adding the score line to the page.
+- **604:** the voice script now lists the 609 missing clips (about 15.9 MB), and the clip-making run has started in the cloud. When it puts the clips back into the repo, the voice-gap check should pass. That would let v1588 (604's text), v1589 (608's buttons) and v1590 (609's score) deploy together.
+- **609:** v1590 adds 「この組、◯◯点（全員5は95点）」 to the weight settings, using the same judging logic as the real verdicts. Its worker checked it against the real verdicts: 0 mismatches over 126,000 checks, and the first score appears in about 25 ms.
+- **Incident:** a rebase stashed the 610 worker's in-progress page edit (5 lines) and couldn't put it back.
+  - I restored that edit, and the watcher's status files, from the stash.
+  - board.json and state.json kept their newer copies.
+  - The worker has been told to re-read the page before continuing.
+  - The stash itself is still there; I haven't deleted it.
+- **610:** a worker is adding 「◯点」 above the verdict animal.
