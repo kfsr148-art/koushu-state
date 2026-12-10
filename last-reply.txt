@@ -1,6 +1,19 @@
-刻: 2026-12-10 11:32:03
-件名: 枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）
+刻: 2026-12-10 11:58:46
+件名: 枠 610：判定獣の上に 609 の採点を「◯点」で出す（609 の後）
 
-The deploy check for v1591 failed again, so the public site is still on v1587. The 609 new voice clips were in the repo but missing from the published-voice list (`voice-used.txt`), so the live site wouldn't have played them.
+Today's frames 604 through 610 are finished, and their cards are on the bridge. v1591 is live: the public `ver.txt` returns 1591, and one of 604's new voice clips loads from the public site.
 
-I rebuilt that list (now 33,450 clips) and pushed the fix as commit cc8425efe, still v1591. The check is running again. If it passes and the public `ver.txt` shows 1591, I'll post the cards for 604, 608, 609 and 610.
+- **604 (hesitation after 攻め):** 500 lines rewritten across all personas and dialects, plus 609 new voice clips made in the cloud.
+  - The rewritten lines contain no hesitation patterns and no text duplicated across dialects.
+  - Not changed, written up in the card for you to decide: opening lines like 「き、際どいけど……ボク、引きたくないのだ……！」, which come before 攻め is said.
+  - The text in your six screenshots is not in the card: I don't have those screens. Send them and I'll copy the current text for each.
+- **608 (preset weight buttons):** all 10 buttons are in. 強い follows the frame exactly (607's 2nd place), which differs from 最強 only in ずんだ and also scores 100. Say if you want a different combination for it.
+- **609 (0–100 score):** 「この組、N点（全員5はM点）」 appears in the weight settings.
+  - All-5s scores 95, 最強 100, ヨシ！組 39, 人間だけ組 77.
+  - Checked against the real verdicts: 0 mismatches.
+- **610 (score above the verdict animal):** shows 「95点」 etc., with no overlaps in landscape. Portrait can't show the verdict card, so it wasn't checked.
+  - The label is 8 px, which is very small. The card lists options for you to pick: larger and raised, the animal moved down, or as is.
+
+During the work, the deploy check failed twice: first because the voice clips didn't exist yet, then because they were missing from the published-voice list. Both were fixed forward.
+
+Today's order ledger has nothing left open (0 remaining). These cards go to the bridge only; I haven't refreshed `report-latest.md` or `reports/` for this batch.
