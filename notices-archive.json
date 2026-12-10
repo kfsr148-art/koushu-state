@@ -1,5 +1,11 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1796640171,
+        "message":  "続けて\n（札を書かずに止まった手番。窓の返事をそのまま札にした）\nI started the combined 519/520 voice run in the cloud: 1,836 voices, about 35 minutes. The page itself (v1573) goes out once the voices are back.\n\n- **What\u0027s in the run:**\n  - 520\u0027s 1,605 rewrites.\n  - 230 sentence pieces from today\u0027s 264 line fixes. My first count found none; a full check of the table, splitting lines where the game fills in the tile or turn, found them.\n  - The one remake (和了 read as あがれば).\n- **Queue:** pushed as 35b41ff81. The page edits are not in that commit; they\u0027re still uncommitted and backed up.\n- **Wait:** registered, so the watcher wakes me when the run finishes.\n- **Then:**\n  - Pull the voices in.\n  - Confirm nothing is missing and no two dialects share identical text.\n  - Bump to v1573, run the checks and line extraction, and rebuild the voice list.\n  - Commit once, closing shelves 20 and 37, and post the 519 and 520 cards once the public site shows 1573.\n\nThe four questions from my last message are still open. 528\u0027s workers, its panel rows and the CLAUDE.md rule stay on hold until you answer.\n\nShould I edit `~/.claude/budget-watch.js` so it no longer presses Esc, and rebuild the worker launcher in `inbox-watch.ps1` with read-only tools?",
+        "eid":  "e1796640167"
+    },
+    {
         "title":  "🙋 ヨシしてください",
         "time":  1796640138,
         "message":  "枠 528〜531：受け取り口と起こし係の作り直し（止まらない・並べる・最後までやり切る）\n印: y1207-1939\n問い：CLAUDE.md に作法50（受け取り口・二本の線・止まってよいのは三つだけ・訊く事は card-out --ask）を、reports/w532-claude-md-draft.md の案のまま足してよいですか。\n推し：ヨシを送る\n推しの訳：窓が書こうとしたら権限の見張りが止めた。本人のヨシで書ける\n使用量の見込み：Fable・低 週0.1%・Fable 0.3%（実測6件）／Fable・中 週0.1%・Fable 0.4%（目安）／Opus・中 週0.1%・Fable 0%（実測38件）\n返し方：「y1207-1939 にヨシ」と送れば、その問いへのヨシとして通る（別の指示で答えてもよい）",
@@ -269,10 +275,5 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1794967572,
         "message":  "「過去の札を消す」二枠は手を付けず止めた：確かめた結果（dial 2回目は雲待ち中）\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n種類: 外待ち\n完了: 札は何も消さず、読むだけで三件を確かめた（11:00 時点の notices.json／notices-archive.json／yoshi-open.tsv）。\n実測: notices 36枚・archive 50枚・yoshi-open 未回答の v1506 系 3本（y1118-0230・0245・0400）。"
-    },
-    {
-        "title":  "🪟 止まっとるかも：dial 2回目（44215875427）の今の状態を見た（11:04：9/10 完了）・始まり 10:26・見込み 10:51・過ぎた 13分",
-        "time":  1794967464,
-        "message":  "止まっとるかも：dial 2回目（44215875427）の今の状態を見た（11:04：9/10 完了）・始まり 10:26・見込み 10:51・過ぎた 13分\n手を入れて直すまで消えません（パネルの赤い行に残ります）。"
     }
 ]
