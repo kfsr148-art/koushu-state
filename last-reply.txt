@@ -1,19 +1,8 @@
-刻: 2026-12-10 16:26:50
-件名: 枠 619：丸い釦の説明書の題を「麻雀の助言の設定の仕方」に・何ができるか・使える機種
+刻: 2026-12-10 16:27:28
+件名: 枠 622：620・621 の順の決め
 
-I'm doing frames 619–622 one after another. Version 1593 (frame 619) is pushed but not live yet: its cloud check is still running, so the public `ver.txt` still says 1592.
+Frames 620, 621 and 622 are now on my task list as one job, so nothing is left unstarted. A worker is writing the stage-1 code: the ntfy hand-off, the single start file, the QR code, and the Windows test in the cloud.
 
-**Frame 619 (pushed, awaiting deploy):**
-- The guide and the settings button that opens it are now titled 「麻雀の助言の設定の仕方」.
-- A six-line intro now sits before the steps, followed by the iPhone and PC versions it supports.
-- 「用意する物」 now reads 「Windows か Mac」, and since the steps are Windows-only, the guide says so.
-- **Timing figure:** only the PC side is measured: about 2 seconds (1.9 s median over today's 76 presses on this PC). The guide says the iPhone's sending time comes on top. Nobody has measured the full time from press to voice; that needs a stopwatch on the phone.
-- **Not renamed:** two code comments still use the old name. The help text in two other places pointed to the button by its old name, so I updated those too.
-- **Layout:** checked at 390x844 and 844x390, with no text running off the screen. The headless browser can't render narrower than about 477 px, so a look on the real iPhone is still worth doing.
+Frame 619's job is parked behind it. Its update is pushed, but it isn't live yet: I still have to confirm the public `ver.txt` says 1593, then write its card.
 
-**Frame 618 (scoring re-pick):** the 20,000-climb search is running in the cloud. The cloud wait list holds only one entry, so registering 619's deploy check replaced this wait; I'll read its result by hand.
-
-**Frames 620–622 (round-button kit without GitHub):**
-- Per 622, stage 1 only proves the new flow in a fresh cloud Windows test machine; the guide, README and zip are untouched until it fully passes.
-- A worker is writing the ntfy address hand-off, the start file that downloads Node and cloudflared itself, the QR code, and the new Windows test workflow.
-- Your running receiver and your current gist-based shortcut are not being touched.
+Next I start the cloud Windows test once the worker's code is back. Per frame 622, the guide, README and zip stay untouched unless that test passes every step.
