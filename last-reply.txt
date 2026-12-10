@@ -1,4 +1,18 @@
-刻: 2026-12-10 10:07:10
-件名: 枠 606：返事パネルの白枠を押すと「済んだ／まだ」・済んだで消えて VAIO で落ちる
+刻: 2026-12-10 10:25:47
+件名: 枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）
 
-606's first step is marked done; it's now on step 2 of 4, the panel static check. That check is still running in the background with no results yet, and I'll go through them when it finishes.
+606 and 607 are finished and their cards are on the bridge; 604, 608, 609 and 610 are still open.
+
+- **606:** the white-frame 済んだ／まだ buttons are live in panel v306 (the public `panel-ver.txt` returns 306).
+  - The five failure cases were only tested with simulated sends, not the real notification service.
+  - The panel's static check hit the 171-second limit with one FAIL. That FAIL comes only from this PC's CRLF line endings; the cloud check passed.
+  - No iPhone-width screenshot yet, because a real pending item is needed to show the buttons.
+- **607:** there is a stronger combination than all-5s. On the held-out half it scores +82 points over all-5s (+1028 against +947).
+  - It shifts the verdict mix from 44% 攻め to 39%, so part of the gain may just come from saying 攻め less often.
+  - The weights: 執事10・軍師5・ずんだ10・お嬢様1・マダム5・一姫0・先生0・現場猫2・枝豆0・紳士9・兎7・大元10.
+- **604:** the rewritten text is pushed as v1588 (about 500 lines), and the deploy is still running.
+  - The re-sweep found none of the hesitation phrases left, and only one new sentence, already judged a false hit.
+  - The voice clips for the changed lines aren't made yet, so for now those lines will play the old audio. A worker is listing the clips to make in the cloud.
+  - The 「際どいけど……」 opening lines (e.g. ずんだ's 「引きたくないのだ」) are unchanged because they come before 攻め is said. I'll note that in the 604 card.
+- **608:** a worker is adding the preset buttons to the page. 最強 is 607's 1st-place combination. Per the frame, 強い is its 2nd place, which differs only in ずんだ (1 instead of 10) and scores about the same. I'll flag that in the card.
+- **609 and 610:** still queued.
