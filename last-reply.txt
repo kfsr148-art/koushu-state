@@ -1,11 +1,11 @@
-刻: 2026-12-10 17:28:53
+刻: 2026-12-10 17:38:03
 件名: 枠 627：ダウンロードの GIF（直か zip・(1) 付きも）を拾う
 
-A second worker is now writing frame 625's receiver side in `phone-gate.js`. This covers the `/mascot` page, the live playlist that swaps 攻め, 守り and waiting segments, the voice / mascot / both choice, and a cloud test script.
+Here's where each frame stands.
 
-Three pieces of work are running in parallel:
-- **Frame 618:** the last nested-check run (folds 8–9) in the cloud.
-- **Frames 620–622, stage 2:** a worker rewriting the guide and README and rebuilding the zip.
-- **Frame 625:** the receiver work above.
-
-The mascot segments from your GIFs go to the cloud as soon as the cloud runner is free.
+- **Frame 618 (re-picking the strongest combinations):** the last nested run is back. The 最強1 picked each time beat all-5s on the held-out fold in only 4 of 10 folds (1, 3, 8 and 9), short of the 6 the frame requires. The final stage is now running in the cloud. It checks every rank, then either publishes or reports "確かに強い組 0" and stops. If it stops, I'll publish frame 624's button on its own.
+- **Frames 620–622 (round-button kit without GitHub):** the stage-2 worker is rewriting the guide, the README and the zip. The kit code is merged on my local main but not pushed yet. It goes out together with the new guide.
+- **Frame 625 (mascot window):** the receiver's `/mascot` page, the playlist and the three-way voice/mascot choice are written. Its unit checks passed, but it has not run on a real receiver yet; that test is in the cloud, after the mascot clips exist.
+  - **Kept off main:** this worker had edited the kit's `phone-gate.js` on main, which would have gone public with the 620–622 push. Frame 625 says this trial must stay off the published kit and your receiver, so I moved it to a local branch `w625` and put main back on the tested 620–622 version.
+  - **Defaults:** the choice defaults to 「声だけ」, so nothing changes until you pick another option. The estimated time from pressing the button to the mascot switching is 3–5 seconds.
+- **Frames 626–627:** your two GIFs are in; the cloud run that turns them into 1-second mascot clips starts next.
