@@ -1,9 +1,11 @@
-刻: 2026-12-10 10:42:55
+刻: 2026-12-10 10:46:45
 件名: 枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）
 
-I marked 608's publish step as waiting on the cloud, since v1589 can't deploy until 604's voice clips exist.
+Nothing new is live: v1588 (604's text) and v1589 (608's buttons) still can't deploy until 604's voice clips exist.
 
-Three things are queued in order:
-1. When the 609 table job finishes, I'll read its table.
-2. Then I'll start the job that counts 604's missing clips.
-3. Then I'll make the clips, after which v1588 and v1589 (604's text and 608's buttons) can deploy together.
+- **609:** the cloud built the scoring table from 2000 of 607's held-out hands (32 KB). Its verdicts match the real judging exactly, with 0 mismatches.
+  - On this table, all-5s scores 95 and 最強 scores 100.
+  - The preset groups land between 39 (ヨシ！組) and 77 (人間だけ組). All-0s gets 17.
+  - The summary's "強い" row came out as 0 points because the script zeroed everyone except ずんだ instead of using 最強 with ずんだ at 1. That row is only a summary; the page will score 強い correctly itself.
+  - A worker is now adding 「この組、◯◯点」 to the weight settings, with the all-5s score shown alongside.
+- **604:** the cloud job counting the missing voice clips is running, about 25 minutes. When it finishes I'll turn the list into a clip script, make the clips in the cloud, and then v1588 and v1589 can deploy together.
