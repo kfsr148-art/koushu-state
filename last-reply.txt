@@ -1,8 +1,14 @@
-刻: 2026-12-10 18:31:39
+刻: 2026-12-10 18:38:34
 件名: 枠 627：ダウンロードの GIF（直か zip・(1) 付きも）を拾う
 
-The mascot window's first cloud test failed on 1 of 21 checks, and the cause was a bug in the test script, not the receiver. I fixed the script and the re-run is going now; I'll write the 625–627 card when it finishes.
+Frames 618, 620–622, 624 and 625–627 are all done, with cards on the bridge. Nothing is left in the inbox.
 
-- **The bug:** after the 攻め switch check, the script looked up the playlist text under the wrong name and crashed. The checks it never reached will run in the re-run.
-- **What passed:** the default (「声だけ」), the playlist adding a 1-second clip each second, 「マスコットだけ」 returning a silent 0.5 s m4a, and the switch to 攻め.
-- **Switch timing in the cloud:** 攻め showed up in the playlist 1.0 s after the receiver replied, or 2.7 s from the start of the POST. On an iPhone, Safari's playback delay adds to this, so I still expect roughly 3–5 seconds in practice; that part needs your phone to confirm.
+- **618 and 624:** live as version 1595. The public `ver.txt` returns 1595 and the cloud's fast check passed 21 of 21.
+- **620–622:** live in the same version. The public zip is byte-for-byte the new one.
+- **625–627 (mascot mini-window):** test only, kept off the public kit and off your receiver. The cloud Windows test passed all 28 checks on the second run; the first run failed one check because of a bug in the test script, which I fixed.
+  - In the cloud, the window switched to 攻め 2.6 seconds after the POST started. On an iPhone, Safari's playback delay adds to that, so I expect 3–5 seconds, unconfirmed.
+  - Extra load on the PC: 3.6% of one CPU core.
+
+Two things need you:
+- **Trying the mascot window on your iPhone:** your PC's receiver first has to be swapped for the test version. I haven't done that, because it means replacing the receiver you use. If you want to try it, send a frame saying 「受け口を w625 に」. The five iPhone steps are at the top of the 625 card, and switching back means putting the old `phone-gate.js` back.
+- **Shared shortcut (620):** it still needs rebuilding on your iPhone; the 8 steps are at the top of the 620 card. Your own shortcut keeps working until then.
