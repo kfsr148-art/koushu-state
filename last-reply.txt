@@ -1,4 +1,21 @@
-刻: 2026-12-10 09:54:58
+刻: 2026-12-10 09:56:57
 件名: 枠 606：返事パネルの白枠を押すと「済んだ／まだ」・済んだで消えて VAIO で落ちる
 
-The second-half worker's draft is in: 287 source strings to rewrite across the four personas. The first-half draft touches the same files, so I'll apply both together once it arrives.
+Both 604 drafts are back. I've sent them back for one more pass so that no rewritten line comes out identical in two dialects, which the frame forbids. Nothing has been written to the page yet.
+
+- **First half (執事・軍師・ずんだ plus the judgment cards):**
+  - Round-button advice: 56 real hesitations, coming from 12 source strings.
+  - Judgment cards: 87 lines, in 11 patterns such as 「今のは忘れて」「焦りは禁物」「慢心は禁物」.
+- **Second half (お嬢様・マダム・一姫・先生):** 120 real hesitations, coming from 287 source strings.
+  - The biggest group (144) is 「危ない時は引く」 in the 役牌 advice. It becomes "push through to turn N", with the turn numbers unchanged.
+- **Problem found:** some デレ close-call lines were already identical across 7 dialects, and the draft rewrote them all to one shared line. That would break the frame's "no identical text across dialects" rule, so each dialect needs its own wording.
+
+After the second pass I'll apply both, re-run the full sweep to confirm zero hesitations and zero cross-dialect duplicates, then make the new voice clips in the cloud.
+
+Not changing these; each goes in the 604 card:
+- Close-call lines that say they're scared but end on 攻め (e.g. 「こわいけど……攻めさせて」). The hesitation comes before 攻め, not after it, so they fall outside the frame's pattern.
+- Closing lines shared between attack and defence advice (e.g. 「無理に進まんのが陰陽の習い」). Changing them would also change the defence text.
+- One broken line: 青森 軍師 デレ ends in a truncated 「…軍師は迷。」. That's a dialect-conversion bug, separate from this frame.
+- The second-half worker also changed 64 「リーチが来たら降りる」 lines to 「リーチが来るまでは押し切る」. The keyword search didn't catch them, but it's the frame's own "keep the turn limit, phrase it as pushing through" rule, so I'll include them.
+
+Elsewhere: 606 (panel buttons) is still with its worker, and 607's weight search is still running in the cloud. 608, 609 and 610 are queued behind 607.
