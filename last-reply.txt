@@ -1,8 +1,22 @@
-刻: 2026-12-10 16:27:28
-件名: 枠 622：620・621 の順の決め
+刻: 2026-12-10 16:48:40
+件名: 枠 619：丸い釦の説明書の題を「麻雀の助言の設定の仕方」に・何ができるか・使える機種
 
-Frames 620, 621 and 622 are now on my task list as one job, so nothing is left unstarted. A worker is writing the stage-1 code: the ntfy hand-off, the single start file, the QR code, and the Windows test in the cloud.
+Progress across the open frames:
 
-Frame 619's job is parked behind it. Its update is pushed, but it isn't live yet: I still have to confirm the public `ver.txt` says 1593, then write its card.
-
-Next I start the cloud Windows test once the worker's code is back. Per frame 622, the guide, README and zip stay untouched unless that test passes every step.
+- **619 (guide title, intro, supported devices):** done and live as version 1593, and its card is on the bridge.
+  - The guide's timing claim uses the only measured figure: the PC side, about 2 seconds (1.9 s median over today's 76 presses).
+  - The full time from pressing the button to hearing the voice can't be measured from here, because the iPhone side isn't logged. It needs a stopwatch on the phone.
+- **623 (枝豆 instead of ずんだもん in the misdiagnosis log):**
+  - Version 1594 is pushed and its check is running.
+  - I reopened the log 53 times across all three groups that include 枝豆; ずんだ appeared 0 times.
+  - These lines have no voice clips, so nothing needed recording.
+  - The log only opens upright, so the screenshot is 390x844, not the 844x390 the frame named.
+- **618 (re-picking 最強/強い):** the search now runs 20,000 climbs.
+  - The new 最強1 scores weakest-fold +956 (all-5s: +820) and beats all-5s in 7 of 10 folds.
+  - The nested check (part 1 of 3) is now running in the cloud.
+- **620–622 (kit without GitHub), stage 1:** 22 of 23 checks passed on a clean cloud Windows machine.
+  - It fetched Node and cloudflared, showed the QR, put the address on ntfy, and returned a voice clip.
+  - The one failure: after stopping, the ntfy topic didn't read 「off」.
+  - Separately, the step that saves the report broke on a Windows path. The worker is fixing both.
+  - This code lives on a separate branch, because the kit folder is published with the site. Nothing public has changed.
+- **624 (誤診記録組 button):** waits until 618 has rebuilt the buttons.
