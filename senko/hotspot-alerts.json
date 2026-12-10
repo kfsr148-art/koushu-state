@@ -1,5 +1,5 @@
 {
- "at": 1796872504,
+ "at": 1796943458,
  "third": [
   {
    "key": "panel.html｜function paintStateLine｜1796782922",
@@ -18,26 +18,13 @@
    "key": "koushu-handan.html｜window.toriClose｜1796836113",
    "file": "koushu-handan.html",
    "part": "window.toriClose",
-   "n": 4,
-   "nAll": 8,
-   "nAdd": 4,
+   "n": 5,
+   "nAll": 10,
+   "nAdd": 5,
    "why": [
     "v1579 枠 582：受け口がゲームごとの組（切り抜く割合＋見本）を選べる作り（雀魂を一つ目・既定・読みは前と一字も変わらない）・組を作る頁 kumi.html・設定の説明書に「",
     "v1582 枠 588：説明書の「ショートカットを入れる」に直した配る用のリンクの釦（44px）・入れる時の三つの質問（番地の取り先・合言葉を二度）を図付きで・配る用の作り方に二つ",
     "v1584 枠 591：配る一式の zip を git の中身から組み直す（.command は LF と実行の印・.cmd は CRLF・道は /・古かった README と p"
-   ]
-  },
-  {
-   "key": "koushu-handan.html｜const ADV_TEXT｜1796640469",
-   "file": "koushu-handan.html",
-   "part": "const ADV_TEXT",
-   "n": 4,
-   "nAll": 7,
-   "nAdd": 3,
-   "why": [
-    "v1569 枠 504：判定の一言の語尾の二重 1,432件・言い直し 49件・動きの喩え 37件を直し、変わった文の声 1,794本を台帳へ",
-    "v1571 枠 510：判定の一枚の格言を「二つまで・同じ結びは一度だけ」に（書いた文の案を選び直す見張り advProvGuard・面白みの一言も重なれば付けない）。格言の文 1",
-    "v1573 枠 519・520：篩の直し 263件＋博多1件・青森沖縄京都の言い替え 722件・標本の手の釦・写真取込の直しの控え・声 1836本を公開の台帳へ"
    ]
   }
  ],
@@ -169,78 +156,6 @@
    "changed": "panel-view.js",
    "missing": "panel.html",
    "conf": 84
-  },
-  {
-   "key": "94179689e｜panel-ver.txt",
-   "sha": "94179689e",
-   "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
-   "changed": "panel-view.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
-  },
-  {
-   "key": "94179689e｜panel.html",
-   "sha": "94179689e",
-   "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
-   "changed": "panel-view.js",
-   "missing": "panel.html",
-   "conf": 84
-  },
-  {
-   "key": "94179689e｜panel-check.js",
-   "sha": "94179689e",
-   "s": "枠 535：同じ手伝いが二度落ちたら赤（panel-view）・枠 534 の確かめと 537 の時間の内訳（reports）",
-   "changed": "panel-view.js",
-   "missing": "panel-check.js",
-   "conf": 82
-  },
-  {
-   "key": "8db84a68b｜serifu.txt",
-   "sha": "8db84a68b",
-   "s": "v1572 枠 517：serifu-adv.txt の版表記を v1572 に（再抽出の続き）",
-   "changed": "serifu-adv.txt",
-   "missing": "serifu.txt",
-   "conf": 99
-  },
-  {
-   "key": "8db84a68b｜koushu-handan.html",
-   "sha": "8db84a68b",
-   "s": "v1572 枠 517：serifu-adv.txt の版表記を v1572 に（再抽出の続き）",
-   "changed": "serifu-adv.txt",
-   "missing": "koushu-handan.html",
-   "conf": 99
-  },
-  {
-   "key": "8db84a68b｜ver.txt",
-   "sha": "8db84a68b",
-   "s": "v1572 枠 517：serifu-adv.txt の版表記を v1572 に（再抽出の続き）",
-   "changed": "serifu-adv.txt",
-   "missing": "ver.txt",
-   "conf": 96
-  },
-  {
-   "key": "359276c60｜serifu-adv.txt",
-   "sha": "359276c60",
-   "s": "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
-   "changed": "serifu.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 99
-  },
-  {
-   "key": "359276c60｜serifu-adv.txt",
-   "sha": "359276c60",
-   "s": "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "359276c60｜serifu-adv.txt",
-   "sha": "359276c60",
-   "s": "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
   }
  ]
 }
