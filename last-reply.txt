@@ -1,8 +1,4 @@
-刻: 2026-12-10 11:11:08
+刻: 2026-12-10 11:11:40
 件名: 枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）
 
-The earlier 604 voice-planning worker has finished, and nothing on my side needs fixing. It wrote only one new file, `tools/w604-voice-plan.js`. I'm leaving that uncommitted because I used the existing 549 tools to plan the voices instead. The voice script and plan files are as I committed them.
-
-Still waiting on two things:
-- The cloud is making 604's 609 missing voice clips. Once they're in, the public page can move from v1587 to v1590, which carries 604, 608 and 609.
-- A worker is still putting 610's score above the verdict animal.
+I've marked 608's card step as waiting on the cloud, so it won't be posted until the public site shows v1589 or later. That depends on the cloud run making 604's 609 voice clips, which is still going. The 610 worker is still running too.
