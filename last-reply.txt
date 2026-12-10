@@ -1,6 +1,11 @@
-刻: 2026-12-10 12:37:36
+刻: 2026-12-10 12:44:57
 件名: 枠 616：608 の釦に「ずんだと現場猫組」（ずんだ10・現場猫10・他0）を足す
 
-Frame 616 is in: add a 「ずんだと現場猫組」 button, with ずんだ and 現場猫 at 10 and everyone else at 0. I've folded it into the 611–616 job and asked the worker to include this combination's score.
+Stage 1 is running in the cloud. It rebuilds the table from all 20000 held-out hands, runs 1,000,000 random combinations to place the new 100-point line, and checks the 1-to-10-in-200,000 target on a different seed. It should take 10–15 minutes.
 
-The button itself goes into the page together with the new scoring, once the cloud results are back. Nothing has changed on the page yet.
+After that come two more stages:
+- **Stage 2, search and proof (about 17 minutes):** finds 最強1–3 and 強い1–3.
+  - The proof that 最強1 is the true best probably won't finish. On the worker's small local test, the proof's upper bound was far above the best found (+4265 vs +1618). If so, 最強1 goes in marked "証しは未" (not proven).
+- **Stage 3, explanations (1–2 minutes):** writes the button explanations and every combination's score.
+
+I start each stage once the previous one's results are back. Nothing on the page changes until all three are done.
