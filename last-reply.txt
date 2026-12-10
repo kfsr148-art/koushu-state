@@ -1,20 +1,9 @@
-刻: 2026-12-10 10:41:34
+刻: 2026-12-10 10:42:55
 件名: 枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）
 
-The voice-gap check failed, so v1588 (604's rewritten text) never deployed, and v1589 (608's buttons) is held behind it. The public site is still on v1587.
+I marked 608's publish step as waiting on the cloud, since v1589 can't deploy until 604's voice clips exist.
 
-The check found that the new text points to voice clips that don't exist yet: 62–75 per dialect, about 630 in total. Nothing reaches the site until those clips are made.
-
-- **604:** the text is in v1588 and the voice clips still need making.
-  - I'll first count the missing clips with the job that did this for 549, then turn the list into a clip script and make the clips in the cloud.
-  - That count job waits for the 609 table job to finish, because only one cloud job runs at a time.
-  - The worker's own planning script won't be used. It takes about 40 minutes, and the 549 job covers what we need.
-- **608:** the 10 preset buttons are in v1589. The worker checked three things in headless Edge:
-  - every button sets the weights exactly as listed in the frame;
-  - 50 presses of ランダム never gave all zeros;
-  - 全員5に戻す still sets all to 5, and the judging code is untouched.
-  - The 390px-wide screenshot shows the buttons wrapping onto two rows without overflow.
-  - The landscape screenshot didn't capture the buttons, so that's still unchecked.
-  - Moving a slider by hand clears the 「いま：」 line instead of showing 「手で決めた組」.
-- **609:** the scoring-table job is running in the cloud. On a small local sample it matched the real verdicts exactly (0 mismatches in 1440 checks), and scoring about 2000 hands took around 50 ms.
-- **610:** queued behind 609.
+Three things are queued in order:
+1. When the 609 table job finishes, I'll read its table.
+2. Then I'll start the job that counts 604's missing clips.
+3. Then I'll make the clips, after which v1588 and v1589 (604's text and 608's buttons) can deploy together.
