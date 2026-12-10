@@ -1,11 +1,12 @@
-刻: 2026-12-10 12:45:40
+刻: 2026-12-10 12:51:14
 件名: 枠 616：608 の釦に「ずんだと現場猫組」（ずんだ10・現場猫10・他0）を足す
 
-I've started a worker on the page side of 611–616 while cloud stage 1 runs. It works against a temporary table, so the real table and button weights can be dropped in later as a one-line swap. It will:
+Stage 1 passed, and stage 2 (search and proof) is now running in the cloud.
 
-- switch the score shown in the settings and above the verdict animal to the new grouped table;
-- replace 最強 and 強い with six buttons (最強1–3, 強い1–3) and add ずんだと現場猫組;
-- show each new button's explanation below 「この組、N点」, cleared when another button is pressed;
-- update the help text: 100 points becomes "about 1 in 50,000 random combinations" instead of "607's 最強".
-
-Nothing is committed to the page yet.
+- **Stage 1 result:** the 100-point line is a difference of 1061.27, the top 1-in-50,000 point of 1,000,000 random combinations.
+  - On a different seed, 7 of 200,000 random combinations scored 100, within the required 1–10 (99+: 0.013%, 95+: 1.7%, 90+: 38%).
+  - The table holds all 20,000 hands merged into 10,821 entries (about 200 KB), and one scoring pass takes about 10 ms.
+  - Merged and hand-by-hand scoring agree on all 73 checked combinations, and the separate check against the original verdicts found 0 mismatches.
+  - Most random combinations now land between 80 and 99. 100 is rare, but 90+ is still common.
+- **Page:** the page-side code is ready and waits only for the real table: one marked line to swap. It stays uncommitted until stages 2 and 3 are back.
+- **Stash again:** pushing to start stage 2 stashed the page once more. I restored it from my backup, along with the watcher's status files, and will compare against the backup after every push.
