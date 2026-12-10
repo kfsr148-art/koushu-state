@@ -1,25 +1,4 @@
-刻: 2026-12-10 08:21:06
-件名: 枠 603：ピーは受け口が欠けた声の所に挟む BEEP。今朝の欠けの書き出し・欠けた訳を直す・BEEP をやめる・雲で全長を確かめる・白枠
+刻: 2026-12-10 09:18:16
+件名: 枠 604：攻めの判定の助言から、攻めと言った後のためらいを全部消す（全人格×全方言×ノーマル・デレ・ツン）・直した文の声を作り直して公開
 
-I found where the ピー came from and fixed it (frame 603). The fix is live on the public page as v1586, and the card is on the bridge.
-
-**Cause:** the beep was not from the iPhone. Your gate inserts an 880 Hz beep wherever a voice part fails to load. This morning one part failed every time: 「萬子（マンズ）」, in all 11 presses.
-- The voice file was never missing. When the voices were moved into folders (frame 586), the page started looking for it in the wrong folder.
-- That is also why it only happened with the round button. Only advice voices are built from parts; a single-clip reply like 「牌が読めません」 never hit the missing part.
-- What I wrote in frames 601 and 602, that there was no way to stop it, was wrong. My earlier check only looked at the first and last half-second of the voice.
-
-**Fixes:**
-- The page now looks for that kind of voice file in the right folder. The same fix covers 筒子 and 索子.
-- Your gate and the 配る用 kit no longer insert a beep when a part is missing. Missing parts are still written to the gate log.
-- Your gate has been restarted and the kit zip rebuilt.
-- The first publish was blocked by a check that counted the gate's three spoken error clips (added in frame 597) as unused files. I fixed that check in `check.js`, and the second run passed.
-
-**Test:** I sent this morning's game screenshots through your gate on the PC.
-- 24 sends: 16 came back as advice, all with 萬子 in them, and no voice part was missing.
-- The other 8 were SNS screens and were correctly rejected as not 雀魂.
-- I scanned the full length of every returned voice and found no beep.
-- I didn't run the larger test in the cloud the frame asked for. That would have meant putting your screenshots in the public repo.
-
-**For you (in the white frame):** open a 雀魂 screenshot and press the round button once. If you hear only the voice and no ピー, it's fixed.
-
-Nothing else is waiting in the inbox.
+I'm on frame 604: removing the hesitant wording that follows "攻め" in the attack advice, across all 7 personas × 8 dialects plus standard × normal/デレ/ツン. It's registered (estimate 120 min), and the planner agent is deciding how to split it; I'll continue when it returns.
