@@ -1,19 +1,12 @@
-刻: 2026-12-10 11:58:46
-件名: 枠 610：判定獣の上に 609 の採点を「◯点」で出す（609 の後）
+刻: 2026-12-10 12:28:36
+件名: 枠 611：609 の採点で 100点が出過ぎる・表を B 全部に・100点の線を同じ表の上の一番に置き直す
 
-Today's frames 604 through 610 are finished, and their cards are on the bridge. v1591 is live: the public `ver.txt` returns 1591, and one of 604's new voice clips loads from the public site.
+Frame 611 is in: 609's scoring gives out 100 points far too easily. 本人 saw it in the app, and センコ measured it: 44% of random weight combinations score 100, and 69% score 95 or more.
 
-- **604 (hesitation after 攻め):** 500 lines rewritten across all personas and dialects, plus 609 new voice clips made in the cloud.
-  - The rewritten lines contain no hesitation patterns and no text duplicated across dialects.
-  - Not changed, written up in the card for you to decide: opening lines like 「き、際どいけど……ボク、引きたくないのだ……！」, which come before 攻め is said.
-  - The text in your six screenshots is not in the card: I don't have those screens. Send them and I'll copy the current text for each.
-- **608 (preset weight buttons):** all 10 buttons are in. 強い follows the frame exactly (607's 2nd place), which differs from 最強 only in ずんだ and also scores 100. Say if you want a different combination for it.
-- **609 (0–100 score):** 「この組、N点（全員5はM点）」 appears in the weight settings.
-  - All-5s scores 95, 最強 100, ヨシ！組 39, 人間だけ組 77.
-  - Checked against the real verdicts: 0 mismatches.
-- **610 (score above the verdict animal):** shows 「95点」 etc., with no overlaps in landscape. Portrait can't show the verdict card, so it wasn't checked.
-  - The label is 8 px, which is very small. The card lists options for you to pick: larger and raised, the animal moved down, or as is.
+The cause is that the scoring table has only 2000 hands. Their random spread is larger than the real differences between combinations. Meanwhile the 100-point line was set from a different half of the data, so about half of all combinations clear it.
 
-During the work, the deploy check failed twice: first because the voice clips didn't exist yet, then because they were missing from the published-voice list. Both were fixed forward.
+The fix has two parts:
+1. **Cloud (started):** a worker is writing a script that rebuilds the table from all 20000 held-out hands. Hands that would be judged identically get merged into one entry with their count and total points. The verdicts and differences stay exactly the same, so scoring should still fit the 0.5-second limit. The script then searches that same table for the strongest combination and puts the 100-point line there. It also measures how many of 2000 random combinations score 100; the frame requires 1% or fewer.
+2. **Page:** after the cloud results come back, swap the new table and line into the page and confirm 610's score above the verdict animal still matches.
 
-Today's order ledger has nothing left open (0 remaining). These cards go to the bridge only; I haven't refreshed `report-latest.md` or `reports/` for this batch.
+`bridge-pick` also listed older frames (535–541 and later) as received but with no card on the bridge. I haven't checked those yet.
