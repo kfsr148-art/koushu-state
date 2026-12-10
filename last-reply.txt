@@ -1,9 +1,14 @@
-刻: 2026-12-10 17:07:04
-件名: 枠 624：審判の重みの釦に「誤診記録組」（cat・ai・eda・oomoto を10）
+刻: 2026-12-10 17:27:55
+件名: 枠 627：ダウンロードの GIF（直か zip・(1) 付きも）を拾う
 
-Nested-check part 2 is committed but not running yet: the push is still going, probably slowed by the worktree checkout running at the same time. Only part 1 is back so far.
+Several things are running at once:
 
-- **Frame 618, part 1:** each run picks combinations on 9 folds and tests them on the one left out. Over the 4 left-out folds so far (0–3), the 最強1 picked each time beat all-5s twice, on folds 1 and 3. On fold 2, all six picks lost to all-5s by 67–235 points.
-- **Frame 618, publish rule:** if no combination beats all-5s in at least 6 of 10 folds, I don't publish and say so on the card. Parts 2 and 3 (folds 4–9) decide it.
-- **Version 1594 (frame 623):** its check passed, but the public `ver.txt` still read 1593 last time I checked. I'll confirm before writing its card.
-- **Frame 620's two fixes** (stopping now sends 「off」 and confirms it; the report step no longer trips on a Windows path) go onto the `w620` branch once the worktree is ready. Then I re-run the Windows test.
+- **Frame 618 (re-picking 最強/強い):** the last nested-check run (folds 8–9) is running in the cloud. So far the 最強1 picked each time beat all-5s on its left-out fold only 2 times in 8. Since the frame requires 6 of 10, I expect stage 6 to find no combination that is reliably stronger, which means 618 doesn't publish. Stage 6 will check every rank, so this isn't final yet.
+- **Frames 620–622 (round-button kit without GitHub):** stage 1 passed all 23 checks; its card is on the bridge. A worker is now doing stage 2: rewriting the guide and README without GitHub, adding the 「アカウント登録は要らない」 line, reordering the iPhone steps, and rebuilding the zip.
+  - The stage-1 code is merged into main locally but not pushed. The kit folder is published as raw files, so I'll push it together with the new guide.
+  - Your iPhone steps for re-creating the shared shortcut will go at the top of the final card.
+- **Frames 625–627 (mascot in the iPhone mini-window):** your two GIFs (攻め and 守り) were directly in Downloads under their own names, not in a zip. I copied them to `scratchpad/w625-src/`, which isn't published.
+  - The segments will be 240x272, close to the GIFs' portrait shape.
+  - The cloud run that makes them starts once the cloud runner is free.
+  - The receiver's `/mascot` page waits until the 620–622 changes to `phone-gate.js` are in.
+- **Frame 624 (誤診記録組 button):** the edit is in the page but held back to ship with 618's result.
