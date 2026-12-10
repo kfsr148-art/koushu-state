@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-10 09:19:35（札や枠が動くたびに作り直す）
+書いた刻：2026-12-10 09:48:18（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -10,11 +10,7 @@
 
 - 枠 百十五の②：Mortal を雲で試す。使える正当な重みが無い（配布元の元は Akagi 側の重み・作者の許可なし）ので雲では回さず止めた／台帳：取下（本人の決め・枠 百三十二：正当と言える重みが無い＝配布の重みは Akagi
 
-今の仕事：枠 605：603 の白枠を落とす・タイトルの釦が読み終わる前に押されると落ちる（closeTitleScreen is not a function）を受け口で直す（段 1/5）
-  [ ] タイトルの釦と後で定義される onclick を受け口で直す
-  [ ] 雲で網を遅くして釦ごとに確かめる[雲]
-  [ ] 公開と client-errors
-  [ ] 札
+今の仕事：枠 605：603 の白枠を落とす・タイトルの釦が読み終わる前に押されると落ちる（closeTitleScreen is not a function）を受け口で直す（段 5/5）
 
 預けた仕事 17 件：
 - 枠 四百七十七：棚43の文に456・461の語を織り込み、43と5を本体に入れ、声を雲で一度に作る（残りの段 6）
@@ -32,11 +28,11 @@
 
 ## ③ 今の公開の版
 
-本体 ver.txt：1586／パネル panel-ver.txt：305（state.json の pubVer：305）／stable：v1516（commit c53acc71e）
+本体 ver.txt：1587／パネル panel-ver.txt：305（state.json の pubVer：305）／stable：v1516（commit c53acc71e）
 
 ## ④ senko 枝のファイルの今の sha（git の blob）
 
-- senko/bell.txt：ff029517a6fa
+- senko/bell.txt：001dd1fe1922
 - senko/snap-ask.txt：211d5d27b608
 - senko/shelf-in.md：ce1481bc827f
 
