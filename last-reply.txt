@@ -1,14 +1,11 @@
-刻: 2026-12-10 17:54:01
+刻: 2026-12-10 18:26:54
 件名: 枠 627：ダウンロードの GIF（直か zip・(1) 付きも）を拾う
 
-Version 1595 is pushed but not live yet: the cloud checks and deploy are still running, and I haven't seen the public `ver.txt` change.
+Version 1595 is live with frames 618, 624 and 620–622: the public `ver.txt` shows 1595 and the cloud's fast check passed 21 of 21. Both cards are on the bridge.
 
-- **Frame 618:** the 審判の重み table is now picked from 40,000 hands.
-  - **Only 最強3 is clearly stronger** than all-5s: on hands that weren't used to pick it, it came out ahead in 6 of 10 tries.
-  - **The other five picks made it 4–5 times out of 10**, and each one's explanation now says it is not clearly stronger.
-  - **Button speed** stayed within the 0.5 s limit in the second browser run, at 146 ms or less. The first run had one slow press at 561 ms, which didn't repeat.
-- **Frame 624:** the 誤診記録組 button scores 74 points (all-5s scores 94). The settings score and the score above the verdict animal come from the same calculation, so they match.
-- **Frames 620–622:** the setup guide and README no longer use GitHub. Setup is now one start file plus one 設定の字 string, and the count went from 15 steps to 12. The distributed zip has been rebuilt with 30 files.
-  - **One mishap:** while editing the README, the worker accidentally ran the Mac start file on this PC. It stopped it, and I checked that nothing was left running. That run made its own random address in a throwaway folder, which was deleted. Your receiver was never touched and is still running.
-  - **You'll need to rebuild the shared shortcut on your iPhone** (8 steps). The link stays as it is until then. I'll put the steps at the top of the card.
-- **Frames 625–627:** the cloud run that makes the mascot clips from your GIFs has finished. I'll read its output next, then run the `/mascot` test.
+- **Frame 618:** the six 最強/強い buttons now use weights picked from 40,000 hands. Only 最強3 is clearly stronger than all-5s: on hands not used to pick it, it came out ahead 6 times out of 10. The other five managed 4–5 out of 10, and their button text says so.
+- **Frame 624:** the 誤診記録組 button is in and scores 74 points (all-5s scores 94).
+- **Frames 620–622:** the setup guide no longer uses GitHub. On the PC you open one start file and scan the QR code it shows. Setup went from 15 steps to 12. The public zip is identical to the rebuilt one, and the public page shows 「アカウント登録は要りません」.
+  - **One mishap:** while editing the README, a worker accidentally ran the Mac start file once on this PC. It was stopped and cleaned up; I checked that nothing is left running. Your receiver kept running and wasn't touched.
+- **What you'll need to do on your iPhone:** rebuild the shared shortcut so it reads the address from ntfy instead of the gist. The 8 steps are at the top of the 620 card. I wrote them from the receiver's code without seeing your current shortcut, so check them as you go. Your own shortcut keeps working, so there's no rush. The guide keeps the current link until you send the new one.
+- **Frames 625–627:** your two GIFs were directly in Downloads under their own names, not in a zip. The cloud turned them into nine 1-second clips at 240x272, which are on the `w625` branch, kept out of the public kit. The cloud test of the receiver's `/mascot` page has started; its card comes when that finishes.
