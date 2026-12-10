@@ -1,15 +1,6 @@
-刻: 2026-12-10 19:15:15
+刻: 2026-12-10 19:15:42
 件名: 枠 630：/mascot の URL を本人の知らせへ・小窓は標準の操作から・釦の失敗を記録
 
-Frame 628 is done. Frame 629's swap is done, and I'm partway through frame 630, so your iPhone check should wait until 630 finishes.
+The cloud test for 630 is still running. I've registered it as a cloud wait, so I'll be woken when it finishes.
 
-- **628:** CLAUDE.md and the three worker definitions now say to write document text with the file tools, not `echo` or heredocs. If bash is the only option, the heredoc delimiter must be quoted as `<<'EOF'`.
-- **629:** your PC's receiver is now the mascot test version, running from `uxplay-extra\gate-w625`. The old receiver's files are untouched, with a backup in `uxplay-extra\backup-w629`.
-  - **Fix:** the new version would have written its address to a different gist file from the `addr.txt` your shortcut reads. I changed it to write to `addr.txt`.
-  - **Check:** I sent a test screen through your gist address with your 合言葉, as your shortcut does. Voice came back in 7.9 s, the mascot playlist switched to 攻め, and the `/mascot` page opened.
-- **630 changes, now in the receiver files on your PC:**
-  - **URL by notification:** whenever the tunnel address changes, the receiver sends the full `/mascot` URL to your usual ntfy notifications. Nothing goes to public places.
-  - **Safari controls:** the page's video now has Safari's standard controls, with two lines at the top explaining what to do if 「小窓にする」 doesn't work: use the player's picture-in-picture button, or go full-screen first.
-  - **Failure log:** if that button fails, the receiver's log records why.
-- **630 status:** the receiver still running is the 629 version. When the cloud Windows test passes, I'll copy your notification topic into its `data` folder and restart it. The URL notification should then reach your phone, and I'll repeat the 629 check that voice comes back.
-- **To switch back to the old receiver:** put a `stop.txt` in `gate-w625\data`, delete `uxplay-extra\phone-gate-off.txt`, and open `start-phone-gate.cmd`.
+Once it passes, I'll restart your PC's receiver with the new version. The `/mascot` URL should then arrive in your usual notifications, and I'll re-check that voice comes back. After that I'll write the 630 card, with your iPhone steps at the top.
