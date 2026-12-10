@@ -1,7 +1,16 @@
-刻: 2026-12-10 12:51:46
+刻: 2026-12-10 13:09:36
 件名: 枠 616：608 の釦に「ずんだと現場猫組」（ずんだ10・現場猫10・他0）を足す
 
-I've brought the 611–616 step list up to date, and the page swap is now waiting on the cloud:
+Stage 2 found 最強1–3 but no 強い1–3, so I fixed the bug and started it again in the cloud (about 17 minutes).
 
-- **Done:** stage 1 (new table and 100-point line), plus the page code for the six buttons, the explanation lines and ずんだと現場猫組.
-- **Next:** swap the page's table for the real one in a single line. That waits for stage 2 (the search for 最強1–3 and 強い1–3, now running, about 17 minutes) and stage 3 (the explanation text).
+- **Results that count:**
+  - The search ran 59,516 climbs (607 ran 6,739).
+  - 最強1 = ずんだ5・紳士4・大元7, everyone else 0. It reaches +1118 against the 100-point line of 1061.
+  - 最強2 and 最強3 both reach about +1103.
+  - All three score 100.
+  - The proof did not finish: the true best is somewhere between +1118 and +1986, so 最強1 will be labelled "証しは未" (not proven).
+- **What 最強1 implies:** it says 攻め only 24% of the time (all-5s says it 43%). Part of its strength probably comes from defending much more often. The explanation text in stage 3 should show that.
+- **The bug:** the climbs that ended below the line kept only their top few hundred results, and all of those rounded to 100 points. So none qualified as "99 or below". Now only results that score 99 or below are kept for 強い.
+- **The page:** I pushed differently this time, setting the page aside myself instead of letting the rebase stash it. It came through unchanged.
+
+When the re-run finishes: if it finds three 強い, I start stage 3 (the explanations). If not, I stop and report.
