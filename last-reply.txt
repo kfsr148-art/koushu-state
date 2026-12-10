@@ -1,20 +1,11 @@
-刻: 2026-12-10 19:25:07
-件名: 枠 630：/mascot の URL を本人の知らせへ・小窓は標準の操作から・釦の失敗を記録
+刻: 2026-12-11 04:05:31
+件名: 枠 631：再起動の後の受け口を確かめ、/mascot の URL を送り直す
 
-Frame 630 is done and your receiver is running the new version, so you can check the mascot window on your iPhone now. The full `/mascot` URL went to your usual notifications at 19:23 under the title 「マスコットの頁（番地が替わった）」; tap it to open the page in Safari. The cloud Windows test passed all 33 checks.
+終わり（残り0件）— 04:04
 
-- **Notifications:** whenever the receiver's address changes, it sends the new `/mascot` URL to you again. The notification topic is stored only on your PC; it isn't logged or put anywhere public.
-- **Page:** the video now has Safari's standard controls, with two lines at the top. If 「小窓にする」 does nothing, use the player's own picture-in-picture button, or go full-screen first and use it there.
-- **Button failures:** if the button fails, the reason is recorded in the receiver's log (`gate-w625\data\gate.log`).
-- **Restart:** the first attempt failed with 「判定の窓が開けない」, probably because the previous receiver's Edge hadn't finished closing. I waited until no old process was left, and the second start worked.
-- **Check after restart:** a test screen sent through your gist address with your 合言葉 got voice back in 5.0 s. The playlist showed 攻め, and the page has the controls and the two lines.
-
-What to do on your iPhone:
-1. Tap the notification to open the page.
-2. Make sure 「声＋マスコット」 is selected.
-3. Tap 「小窓にする」. If no small window appears, use the player's picture-in-picture button, or go full-screen first.
-4. Switch to 雀魂.
-5. Press the round button.
-6. Watch whether the small window switches to 攻め or 守り, and how many seconds it takes.
-
-The receiver still runs without a keeper, so it won't come back by itself if it crashes or the PC restarts. Switching back to the old receiver works the same way as in the 629 card.
+- **枠 631**：済みです。夜の再起動のあと動いていたのは元の受け口で、マスコットの頁はありませんでした。gate-w625 は 03:00 の再起動で止まり、自動で立ち上がる設定が無かったので起きませんでした。元の受け口を立ち上げていたのは、ログオン時に動く二つの起動ファイル（`MahjongPhoneGate.vbs` と `PHONE GATE.lnk`）でした。
+- **直したこと**：元の受け口を止め、その二つは `%LOCALAPPDATA%\uxplay-extra\backup-w631\` に写してから外しました。かわりに、ログオン時に gate-w625 を窓なしで立ち上げる `MahjongPhoneGateW625.vbs` を入れました。gate-w625 は落ちても20秒後に自分で立ち上がり直します。元に戻す手順は橋の札に一行で書きました。
+- **確かめた結果**：今の番地へ、今のショートカットと同じ形で雀魂の画面を送ると、声が 200・199KB・6.0秒で返りました。`/mascot` も 200 で開きます。新しい `/mascot` の URL は 04:03:13 に ntfy へ一通届いたのを確かめました。
+- **iPhone でやること**：04:03 に届いた知らせを押す → Safari で開く → 小窓にする → 雀魂へ → 丸い釦。19:23 の URL はもう使えません。
+- **まだ確かめていないこと**：次の夜の再起動のあと gate-w625 が自分で立ち上がるかは、まだ見ていません。小窓が iPhone で動くかは、実機で見てもらう必要があります。ログオン時に開いた古い設定用の窓（`start-phone-gate-setup.cmd`）が一つ残っていますが、受け口には影響しません。私が開いたものではないので閉じていません。
+- 合図にあった「受領はあるのに札が無い枠」10件（612〜616・621・622・624・626・627）は、どれもまとめた札（618・620・625）に書かれていたので、札は出し直していません。
