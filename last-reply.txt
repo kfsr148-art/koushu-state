@@ -1,15 +1,8 @@
-刻: 2026-12-11 19:20:25
+刻: 2026-12-11 19:24:13
 件名: 枠 665（664 の写しの続き・急ぎ）：/mascot の絵が出ない元を https の番地から順に当てて直す
 
-Frame 665 isn't fixed yet. Your gate checks out end to end, so the fault looks to be in how iPhone Safari plays the stream.
+The real-Safari test is now running in the cloud on macOS. The first launch was refused because GitHub hadn't picked up the new workflow yet; the retry started.
 
-**What passed on your gate,** probed through the same https address your iPhone uses:
-- The mascot page and the playlist load (200).
-- All six segments in the playlist load and are valid video, and all nine picture files are present.
-- Sending attack with your paste key returned 200, and the newest segment switched to `seme` within 1.5 s.
+It plays the gate's own mascot page and video files on a stand-in gate, then tries two cut-down versions of the stream, to narrow down where Safari stops. If the stripped-down versions play and the real page doesn't, the cause is in how the page starts the video. If they fail too, it's in the stream format.
 
-**Why I think it's Safari:** the PiP error at 17:46 ("InvalidStateError") is what Safari raises when the video hasn't loaded anything yet. The waiting-picture segments are smaller (12 KB), but only because they show a still image; all three picture types contain the same video and audio tracks.
-
-**Next:** a helper is building a cloud test with real Safari on macOS, since Playwright's WebKit can't play this stream format. It will run the gate's own page and video files on a stand-in gate, so your real address stays out of the cloud. It also tries two cut-down versions of the stream, to find the part Safari can't handle. Then I'll fix that and rerun the full sequence (open the page, picture appears, switches between attack and defend).
-
-**On your phone:** my probe's attack switched your gate to the attack picture. It stays there until the next verdict.
+When the result comes back I'll fix whatever part fails and rerun it in the cloud. Then I'll install the fix on your gate and run it end to end over your real address: page opens, picture appears, and it switches between attack and defend.
