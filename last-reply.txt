@@ -1,16 +1,28 @@
-刻: 2026-12-11 16:57:35
+刻: 2026-12-11 17:02:04
 件名: 枠 656：655 に足す。「マスコット」の釦を確かに Safari で開く
 
-The new gate is installed in your gate folder and running, but its tunnel isn't up yet, so your phone can't reach it right now.
+Frames 655 and 656 are built and tested, and your gate is running the new version. The card is on the bridge (17:00). Public publishing of v1603 is still pending.
 
-- **Installed:** I backed up the old files to `backup-w655`, copied in the new `phone-gate.js`, `lib/mascot.js` and `README.md`, and restarted the gate at 16:55.
-- **Checked locally:**
-  - The paste string holds the address location and the picture key, not your passphrase.
-  - The picture endpoint answered 200 and switched the mascot to defend at 16:55:57.
-- **Tunnel blocked:** Cloudflare is refusing new quick tunnels with 429 (rate limit). This is on Cloudflare's side, not the new code. The gate retries every 20 s. When the tunnel opens, the gate sends you the new mascot page link itself.
-- **Cloud test results:**
-  - The first run confirmed the attack-to-defend switch. Through your shortcut button, the newest segment turns defend in 0.76 s (the whole playlist in 5.79 s). Through the app's picture endpoint it takes 1.01 s.
-  - That run's 655(b) failure was a wrong test expectation, not a gate fault: with a wrong key, the gate answers 200 with a spoken refusal (frame 593 design). The second run (48740236359) checks the refusal in the log instead, and it's still running.
-- **App:** v1603 is pushed, but the public site still shows 1601 while the cloud check runs.
+**What changed in the app:**
+- The 「声」 and 「マスコット」 buttons are gone from ⚙️. Two new buttons sit under the tile board, in the bottom-left space in landscape:
+  - 「声：ON／OFF」: ON is voice plus mascot, OFF is mascot only. It still hands the setting to your shortcut through the clipboard.
+  - 「マスコット」: opens the mascot page in Safari, using `x-safari-https:` when the app runs from the home screen.
+- After each judgement, including the app's own 判定 button, the app tells the gate to switch the picture to attack or defend.
 
-When I'm woken I'll check the second run, the tunnel, and the public version, then post the 655/656 card. Its draft is in `C:\Users\user\AppData\Local\Temp\claude\s\234122996498\scratchpad\card655.txt`.
+**What changed in the gate:**
+- A new picture-only endpoint. Its key is derived from your passphrase but can't judge, produce voice or change the notify mode.
+- The setup page shows the one-time paste string with a copy button. The string doesn't contain your passphrase.
+- Tapping anywhere on the mascot page starts PiP; close it with the PiP ✕.
+
+**You need to do one thing, once:** open the gate's setup page (`--setup`), copy 「本体へ一度だけ貼る字」, then press 「マスコット」 in the app and paste it.
+
+**On "場面":** I read 「場面の下」 as 「盤面の下」, since nothing in the app is called "場面". If you meant somewhere else, it's an easy move.
+
+**What was checked:**
+- The second cloud gate run passed everything. Attack to defend took 0.76 s for the newest segment and 5.79 s for the whole playlist via your shortcut button, and 1.01 s via the app's picture endpoint.
+- The 651 cause was the test screen: gaps between tiles broke hand detection. My earlier 「読みは正しい」 was wrong.
+- **Your gate:** I swapped in the new files at 16:55, keeping the old ones in `backup-w655`, and confirmed the picture endpoint locally. Cloudflare refused the tunnel twice (429 rate limit). It opened at 16:57:04, and the gate sent you the new mascot link at 16:57:06.
+
+**Ledger:** 650 and 652 are closed, since 655 built what they asked for. 651 is closed now that the switch time is measured. 657 is done (digest top section).
+
+**Still open:** the public site showed 1601 at 17:00, so I can't say v1603 is live yet. I've registered a wait on the publish run and will add a line to the card once it is.
