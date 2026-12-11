@@ -1,23 +1,10 @@
-刻: 2026-12-11 18:02:53
-件名: 枠 662：本体に貼る字を貼り直せるようにする（急ぎ・658〜661 より先）
+刻: 2026-12-11 18:09:33
+件名: 枠 663：説明書「◆ 判定後のマスコット（小窓）」を 662 と揃える
 
-Frames 658, 659, 660, 662 and the 661/663 app changes are all committed and pushed. Your gate is running the new code. The public site still shows v1604, and the 661 overflow test is still being written, so I haven't posted the cards yet.
+Frame 663 is now registered as started and folded into the 662 job; its two help-text fixes already went out in v1606. Its card will go up with the others.
 
-- **662 (urgent, pasted the wrong string), v1605:** if 「マスコット」 can't find the address, the key is refused, or it can't connect, it now says what went wrong in one line and shows the paste box again. Long-pressing 「マスコット」 also opens it, and a string it can't read isn't saved. Once v1605 is live, your next press of 「マスコット」 will ask you to paste again. I haven't run this flow in a browser yet, only the syntax check.
-- **658, paste string sent to your phone:** your gate sent the notice at 17:37:36 (200). After the 17:58 restart it didn't send it again, as intended, because the string hadn't changed.
-- **659, 写す works on iPhone over http:** passed the cloud test on iPhone-type WebKit. 「写した」 appears only after a real copy, and the pasted text matched the setting exactly.
-- **660, the QR route on your own PC:** opening `start-gate-setup` while the gate is running no longer starts a second gate. It asks the running gate to open its setup page and shows the QR in its own window. Tried on your gate:
-  - the page returned 200 and holds the correct string;
-  - the QR printed;
-  - your gate kept running.
+Still waiting on two things:
+- the cloud overflow test for the 661 guide;
+- the public site showing v1607.
 
-  The first try failed: a variable from my edit script had leaked into the message line, so the QR didn't print. That's fixed. To paste: open `start-gate-setup`, scan the QR, press 写す, then paste into 「マスコット」.
-- **661 and 663, v1606:**
-  - ⚙️ has a new 「マスコットの使い方」 button that opens the guide: your six steps plus a 「貼り直す」 button.
-  - The 小窓 section of the in-app help now has a "pasted the wrong string" paragraph worded the same as 662.
-  - Its "reopen" line now says to press 「マスコット」 again instead of opening the notification link.
-- **Word choice:** 661 says 場面の下; I wrote 盤面の下 to match the existing help. Say if you meant a different place.
-
-Your gate's log at 17:46 shows PiP failed twice on your phone ("InvalidStateError", then "NotAllowedError"). That was probably because of the wrong string. Tell me if it keeps happening after you paste the correct one.
-
-The cards for 658–663 go up once v1606 is live and the 661 test has run.
+When both are in, I'll post the cards for 658–663. If the overflow test fails, I'll fix the app first.
