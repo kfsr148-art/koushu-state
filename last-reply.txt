@@ -1,11 +1,20 @@
-刻: 2026-12-11 20:33:25
-件名: 枠 670（668・669 の後）：standalone の「マスコット」はショートカット「マスコットを浮かせる」を開く・取説に作り方の三段
+刻: 2026-12-11 20:41:05
+件名: 枠 669（668 の直し・急ぎ）：説明書の直しを外し元に戻す
 
-The cloud test for 670 has passed almost everything, but one check failed and I'm re-running it. The public site still shows v1608.
+Frames 668, 669 and 670 are all live (v1611) and their cards are on the bridge. Nothing has been tried on your iPhone yet.
 
-- **Passed:**
-  - In the home-screen app, 「マスコット」 goes to the 「マスコットを浮かせる」 shortcut with your gate's mascot address. It opens no new window and doesn't use x-safari.
-  - In Safari, it still opens the page in a new window, as before.
-  - 「マスコットの使い方」 shows the three shortcut steps.
-- **Failed:** the check that the three numbered steps appear in order. The test was finding an earlier ① higher up in the guide instead of the shortcut's ①. That's a test bug, not an app bug, so I fixed the test and started a new run.
-- **Publishing:** one publish check has passed; the other three are still running. The 668, 669 and 670 cards go out once v1611 is live and the re-run passes.
+- **668:** the PiP button on your gate's mascot page now reads 「押して画面の上に浮かせる」. Your gate was restarted at 20:14 and serves the new label. The 「マスコットの使い方」 guide uses the same wording.
+- **669:** the help text and its picture of the button are back to exactly what they were before 668; I checked this on the live site.
+- **670:** in the home-screen app, 「マスコット」 now runs the shortcut 「マスコットを浮かせる」 and passes it your gate's mascot address. In Safari it still opens the page as before. The guide now has the three steps for building that shortcut. The cloud test passed (19 checks, none failed).
+  - One limit: the test browser (WebKit) can't actually follow a shortcuts link. The test confirmed the button press and the absence of other navigation, but took the link itself from the app's code.
+
+**For you to do on the iPhone:** in the Shortcuts app, make a shortcut named 「マスコットを浮かせる」 with three actions:
+1. Open the shortcut's input URL in Safari.
+2. Wait 6 seconds.
+3. Open the app 配牌攻守判定 (the home-screen app).
+
+Then press 「マスコット」 in the home-screen app. Safari should open the mascot page and you should be back in the app after 6 seconds.
+
+The guide's line 「押すと Safari で小窓の頁が開きます」 now roughly fits, since the shortcut opens Safari. I've left it unchanged.
+
+残り0件.
