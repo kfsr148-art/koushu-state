@@ -1,6 +1,19 @@
-刻: 2026-12-11 21:07:53
-件名: 枠 671（670 の取り消しと直し）：standalone は x-safari で 番地/mascot?from=app・取説からショートカットを外す・小窓が出た時だけ戻る矢印
+刻: 2026-12-11 21:17:00
+件名: 枠 672（671 の続き）：from=app で小窓が出た時の案内を下の線を右へなぞる動く絵と大きな字に・左上の矢印は小さく添える
 
-That inbox item was the helper finishing frame 671's cloud test script. I had already committed it and started the run, so I've marked the item done and nothing new is left in the inbox.
+Frame 672 is on your gate now, but its cloud test is still running. Frame 671 is mostly confirmed, and v1612 still isn't on the public site (it shows v1611).
 
-Still waiting on two things before I post the 671 card: that test's result, and v1612 showing on the public site.
+**671 (the test result):**
+- **What passed:** the home-screen app opens Safari with the `from=app` address. The guide no longer mentions the shortcut. In real Safari, PiP actually opened and the arrow appeared, and it was hidden before that.
+- **What failed:** the last part, checking the page opened without `from=app`, crashed. This was the test, not the page: once Safari had a PiP window open, its automation stopped responding on the next page. I've made that part run first in the new test.
+
+**672 (the new guide on the mascot page):** when the page was opened from the app and PiP starts, it now shows:
+- the large line 「下の線を右へなぞると配牌攻守判定に戻る」;
+- a page-size animated finger that slides left to right along a white line at the bottom, on repeat;
+- a small 「↖ 左上の◀を押しても戻る」 in the top-left.
+
+Before PiP starts it shows nothing. I checked screenshots in a narrow window and in landscape; the text wraps and the finger sits on the line. Your gate restarted at 21:15 with this page, and a full check over https passed. That check also set your mascot to attack.
+
+The new cloud test re-checks 671's app link and 672's guide. I'll post the 671 and 672 cards once it passes and v1612 is live.
+
+**For you on the iPhone:** in the home-screen app, press 「マスコット」. Safari opens the page; tap it for PiP, and the swipe guide should fill the page.
