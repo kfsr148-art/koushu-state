@@ -1,4 +1,9 @@
-刻: 2026-12-11 22:13:19
+刻: 2026-12-11 22:16:45
 件名: 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさない（絵の口へは送る）
 
-That inbox note was the helper's 675 test, which I'd already committed and started, so I marked it done. Nothing else is waiting. The 675 card goes out once the test passes and the public site shows v1613.
+Frame 675's cloud test passed all 14 checks: with 声：OFF a verdict plays no voice but still switches your mascot picture, and with 声：ON it plays as before. Publishing v1613 is still running (the public site shows v1612), so the 675 card goes out once v1613 is live.
+
+- **Mascot only (声：OFF):** no verdict voice played, and the picture update was sent to the gate once.
+- **Nothing (声：OFF):** no verdict voice played.
+- **声：ON, or never set:** the advice voice started playing as before.
+- **Code check:** both voice calls sit behind the off-switch, and the picture update is sent outside it.
