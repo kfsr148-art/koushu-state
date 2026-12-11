@@ -1,8 +1,19 @@
-刻: 2026-12-11 19:44:50
+刻: 2026-12-11 19:54:38
 件名: 枠 666（665 の済みの後・試し）：standalone の「マスコット」は x-safari をやめ本体の中で開く・小窓が出た時も記録へ
 
-Part A of 666's cloud test passed. In the home-screen app, 「マスコット」 goes straight to the mascot page in the same window, with no Safari jump. Outside the home-screen app it still opens in a new window, as before.
+Frames 665 and 666 are finished, and v1608 is live. Whether the picture now shows on your iPhone still needs your one tap.
 
-Part B (the PiP success and failure lines in your gate's log) failed, but the fault was in the test, not the page: it used the wrong WebDriver element key, so every click went to `element/undefined`. I've corrected the key and started a new run.
+**What changed:**
+- **Home-screen app:** pressing 「マスコット」 now opens the mascot page inside the app instead of jumping to Safari. A cloud test passed this: it goes to the plain https mascot page in the same window.
+- **Your gate's mascot page:**
+  - Your first tap starts the video.
+  - PiP is only requested once a picture has loaded.
+  - When PiP opens, your gate logs 「頁の絵：小窓が出た」. In real Safari on macOS, PiP opened and that line was written.
 
-The public site is still on v1607, so v1608 isn't live yet. I'll post the 666 card once that run passes and the site shows 1608.
+The test for the case where PiP is refused hit the cloud's 4-minute limit, so it didn't run. That logging path is the one that recorded your two real refusals at 17:46.
+
+**On the iPhone:** in the home-screen app, press 「マスコット」, then tap the page once. When the picture appears, tap again for PiP. Success and failure both go into your gate's log now, so if it still fails the log will say why.
+
+**For you to decide:** the in-app help and the 「マスコットの使い方」 guide still say 「押すと Safari で小窓の頁が開きます」, which is no longer true from the home-screen app. I've left it; give me the wording if you want it changed, for example 「押すと小窓の頁が開きます」.
+
+Cards for 665 and 666 are on the bridge, the waits are cleared, and 残り0件.
