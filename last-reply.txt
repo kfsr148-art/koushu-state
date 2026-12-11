@@ -1,20 +1,19 @@
-刻: 2026-12-11 20:41:05
-件名: 枠 669（668 の直し・急ぎ）：説明書の直しを外し元に戻す
+刻: 2026-12-11 21:03:48
+件名: 枠 671（670 の取り消しと直し）：standalone は x-safari で 番地/mascot?from=app・取説からショートカットを外す・小窓が出た時だけ戻る矢印
 
-Frames 668, 669 and 670 are all live (v1611) and their cards are on the bridge. Nothing has been tried on your iPhone yet.
+Frame 671 is v1612, pushed but not live yet (the public site still shows v1611). Your gate already serves the new page.
 
-- **668:** the PiP button on your gate's mascot page now reads 「押して画面の上に浮かせる」. Your gate was restarted at 20:14 and serves the new label. The 「マスコットの使い方」 guide uses the same wording.
-- **669:** the help text and its picture of the button are back to exactly what they were before 668; I checked this on the live site.
-- **670:** in the home-screen app, 「マスコット」 now runs the shortcut 「マスコットを浮かせる」 and passes it your gate's mascot address. In Safari it still opens the page as before. The guide now has the three steps for building that shortcut. The cloud test passed (19 checks, none failed).
-  - One limit: the test browser (WebKit) can't actually follow a shortcuts link. The test confirmed the button press and the absence of other navigation, but took the link itself from the app's code.
+**Changes:**
+- **Home-screen app:** 「マスコット」 is back to the 656 way: it opens the mascot page in Safari through x-safari, now with `?from=app` added. In Safari and on the PC it behaves as before.
+- **Guide:** I took the shortcut instructions out of 「マスコットの使い方」.
+- **Gate's mascot page:** when it was opened with `from=app` and PiP actually starts, a large ↖ arrow with 「ここを押すと配牌攻守判定に戻る」 appears across the top-left. Opened any other way, it never shows.
+- **Your gate:** restarted at 21:02. The first checks over https failed for about 30 s while the tunnel came up. At 21:03 the full run passed, and the page now contains the arrow block.
+  - That check set your mascot to attack.
 
-**For you to do on the iPhone:** in the Shortcuts app, make a shortcut named 「マスコットを浮かせる」 with three actions:
-1. Open the shortcut's input URL in Safari.
-2. Wait 6 seconds.
-3. Open the app 配牌攻守判定 (the home-screen app).
+**Checked so far:** the app's syntax, the gate page's script, and the local unit test for the new link all pass.
 
-Then press 「マスコット」 in the home-screen app. Safari should open the mascot page and you should be back in the app after 6 seconds.
+**Still to do:**
+- A helper is writing the cloud test. It covers the app link, the arrow appearing only after PiP with `from=app`, and staying hidden without it.
+- I'll commit and run that test, confirm v1612 is live, then post the 671 card.
 
-The guide's line 「押すと Safari で小窓の頁が開きます」 now roughly fits, since the shortcut opens Safari. I've left it unchanged.
-
-残り0件.
+**For you to try on the iPhone:** press 「マスコット」 in the home-screen app; Safari opens the page. Tap for PiP. The arrow should then point at the 「◀ 配牌攻守判定」 back link in Safari's top-left corner.
