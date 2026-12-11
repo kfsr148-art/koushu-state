@@ -1,5 +1,12 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1796970736,
+        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n枠 649：648 を取り消す（急ぎ）\n司令塔：記録なし。刻：着手 15:19／最初の書き込み 15:22（考え 3分）／札 15:22。袋：1件読んだ（card649.txt）。割った形：2本：受け口＋試し＋README（phone-gate-kit・tools）／本体の説明書（koushu-handan.html）／順：版・zip・押す・本人の受け口は窓。枠 648・649：648（/mascot/now.gif と通知の段）は 649 で取り消し。手を付ける前に止めたので main（v1601）・本人の受け口とも 648 の無い状態のまま。打ち消しの commit と受け口の戻しは要らなかった。\nファイル: （書き替え無し）\n\n［✅ 終わりました（返事不要）］\n枠 650：声の入切とマスコットの小窓の釦を、場面の下へ移す（急ぎ）\n司令塔：記録なし。刻：着手 15:28／最初の書き込み 15:30（考え 1分）／札 15:30。袋：1件読んだ（card650.txt）。割った形：1本：本体の下書き（scratchpad）＝働き手／順：番地の道の決め・本体へ入れる・版・押すは窓。枠 650 未了：本体が今の番地を知る道が、枠の縛り（手間を増やさない・合言葉や題を公開しない）を破らずには無いので、作らずに止まった。候補 甲（一度だけ gist の道を貼る）／乙（ショートカットに段を足しクリップボードで番地）／丙（釦は知らせから開く案内だけ）／丁（番地を公開の所に置く）を札に。本体・受け口・ショートカットは触っていない。\nファイル: （書き替え無し）",
+        "eid":  "e1796970734",
+        "pushedAt":  0
+    },
+    {
         "title":  "👀 見てください（返事不要）",
         "time":  1796969425,
         "message":  "枠 647：声は止まったがマスコットの小窓が出ない元を受け口の記録で突き止めて直す（急ぎ）\n司令塔：呼んだ（呼んでいない（急ぎで窓の決め・前の記録の fable は誤り））。刻：着手 15:06／最初の書き込み 15:08（考え 2分）／札 15:09。袋：2件読んだ（w647-resend.js・card647.txt）。割った形：窓が一本（記録の読み→目録の番号で見る人の有無→送り直し）（割り直し 15:08・前は 窓が一本（記録の読み→目録の番号で見る人の有無→送り直し、が前の答えで決まる））。枠 647：受け口は mascot の印を受けて「マスコットだけ」に替わり目録も seme になっていた。小窓の頁は今の番地で開いていなかった（目録の番号が 14:04 から合わせて100秒ほどしか進まず、10秒置いて取り直すと +6 だけ）。今の /mascot の URL を受け口と同じ形で本人の知らせへ 15:08:24 に送り直した（200）。受け口は直していない。\nファイル: （書き替え無し）\n実測: 目録の番号 106→112（10秒）・送り直し 200・/mascot 抜け道越し 200\n実機: 15:08 の知らせから頁を開き小窓に→丸い釦で攻めの絵（人手待ち：本人の iPhone）",
@@ -273,13 +280,6 @@
         "pushedAt":  0
     },
     {
-        "title":  "🪟 止まっとるかも：枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）・始まり 09:31・窓が出した見込み 11:13 を 3分過ぎた",
-        "time":  1796868995,
-        "message":  "止まっとるかも：枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）・始まり 09:31・窓が出した見込み 11:13 を 3分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1796866191,
         "message":  "司令塔：記録なし\n割らない：panel と human-op は一本の流れ（釦→郵便受け→drop）。手伝い一本（hataraki-1・opus）が書き、窓が確かめて押した。\n606：返事パネル v306 を公開した（公開の panel-ver.txt が 306 を返すのを確かめた・check.yml 通過・commit ff35551fd）。\n・白枠を押すと、写さずにその行のすぐ下へ「済んだ」（青）と「まだ」（枠だけ）が並ぶ（高さ 44px・間 8px）。「まだ」で元に戻る。\n・「済んだ」で行がすぐ消え、郵便受け（ヨシの釦と同じ宛先）へ hop-done \u003ckey\u003e を送る。VAIO は yoshi-btn-recv.js が受けて human-op.js drop を呼び、human-op-log.tsv に「drop \u003ckey\u003e 本人がパネルで済んだを押した・\u003c刻\u003e：\u003c一行\u003e」を一行残す。\n・落ち方5つ（作り値で試し・本物の ntfy と ~/.claude は叩いていない）：電波なし／断られた → 行が戻り「送れていない」。詰まり・VAIO が寝ている → 9分は隠したまま、10分で戻して「送れていない」。二度押し → パネルは一度しか送らず、VAIO 側の二度目は dropped 0 で記録は一行だけ。古い写し → 10分は隠したまま。足して試した3つ（宛先なし・key の無い古い写し・読み直した直後）も合格。\n・検査：panel-check ⑰ ✓81・✗0（新しい16通りを含む）。--static は手元で171秒の上限で切れた（✓145・✗1）。✗1「送りと読みの口が違う」は、この機械の koushu-handan.html が CRLF なだけで、改行を揃えると一致する（雲の LF の取り出しでは通る・今回の直しと関わりなし）。残りは雲の check.yml が通した。\n・iPhone の幅の写しは撮っていない（白枠の行は本物の待ちが要るため）。実機で見る所は下に書いた。\n・常駐の起こし直しは要らない（受け手は呼ばれるたびに新しい node で走る）。写し：human-op.js.bak-606・yoshi-btn-recv.js.bak-606。",
@@ -347,13 +347,6 @@
         "time":  1796838619,
         "message":  "枠 591：配る一式を雲のまっさらな機械で説明書どおり通して確かめる（新しい合言葉と gist・/advice の返りと断り・組の頁・白枠に本人の手）\n見えていた画面が 2 枚から 1 枚になりました。claude のプロセスも 2 本から 1 本へ、同じだけ終わっています。\n閉じられたか、こちらで止めたものです。残っている物は無いので、手は要りません。",
         "eid":  "e1796838616",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（控えから起こした札）",
-        "time":  1796830770,
-        "message":  "この間にまとまった知らせ 5本\n\n［✅ 終わりました（返事不要）］\n枠 582：雀魂の外のゲームでも「麻雀の助言」が読めるよう、使う人が自分で見本と切り抜く位置（組）を作れる仕組みと確かめ\n\n完了: 司令塔：呼んだ（fable）。刻：着手 19:59／最初の書き込み 19:59（考え 0分）／commit 20:18〜21:09（書き込み 70分）／札 21:31。袋：14件読んだ（w581-setsumei.html・pieces.js・phone-gate.js・start-gate.command）。割った形：3本：受け口の組えらび（hataraki-1）／組を作る頁 kumi.html（hataraki-2）／確かめの台本と説明書の下書き（hataraki-3）。本体への節の差し込み・版・確かめの回しは窓が一本で（割り直し 20:56・前は 割らない：581 の受け口一式と説明書の上に足すので、581 が済むまで預ける（）。枠 582：受け口がゲームごとの組（切り抜く割合＋見本）を選べる作り（雀魂が一つ目・既定・読みは前と一字も変わらない）、組を作る頁 kumi.html、説明書に他のゲームで使う節。見本を作り直して 379/379 一致。v1579 公開\nファイル: koushu-handan.html ver.txt serifu.txt serifu-adv.txt phone-gate-kit/ phone-gate-kit.zip tools/w582-kumi-check.js reports/w582-setsu-shitagaki.md\n実測: 公開 ver.txt 1579・check.yml 通過／kumi.html 200・zip 200 211,813B／作り直しの組 379/379・今の見本 415/416／前後6枚の読み 0字違い／総なめ 20ファイル 0件\n実機: 設定→麻雀の助言の一番下に他のゲームで使う節と図・公開の kumi.html で写真を選び指で囲むと黄色の四角と13等分の線\n\n［✅ 終わりました（返事不要）］\n枠 585：583・584 に足す\n\n完了: 司令塔：呼んだ（fable）。刻：着手 20:08／最初の書き込み 21:00（考え 52分）／commit 20:18〜21:43（書き込み 44分）／札 22:36。袋：9件読んだ（w582-core.md・w582-drive.js・kumi.json・phone-gate.js）。割った形：割らない：同じ説明欄の字を一本で書き替える（582 の後・同じ本体）。枠 583・584・585：説明欄を6節で書き替え（頭にすごい所の一言・打つ人の言葉・写真読取の話を外す・審判11人と大元・重みの釦・他のゲームの組・字数 10,484→5,265）、最初の画面に一言と要る物。v1580 公開\nファイル: koushu-handan.html ver.txt serifu.txt serifu-adv.txt reports/w583-help-new.html\n実測: 公開 ver.txt 1580・check.yml 通過（取り消しを回し直し）／字数 10,484→5,265・文 309→242／残った判定等 0（釦の名 5）\n実機: 最初の画面のタイトルの下に太字の一言と要る物の一行・説明を開くと頭が一言、1〜6 の見出し、写真やカメラの話が無い\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 586：一番上の約33,600個のファイル（声など）を種類ごとのフォルダへ分け、指し先を全部直す\n触ったファイル（15）：tools/w555-plan.js・tools/voice-yomi-gate.js・tools/voice-kana-merge.js・.github/workflows/voice-m4a.yml・.github/workflows/check.yml・C:/Users/user/.claude/job-sync.js・C:/Users/user/.claude/bridge-card.js・.claude/agents/shireitou.md・.claude/settings.json・C:/Users/user/AppData/Local/Temp/claude/s/203009048323/scratchpad/static569.sh・C:/Users/user/AppData/Local/Temp/claude/s/203009048323/scratchpad/js569.js・CLAUDE.md ほか3件\n押した sha：（記録に無い）\n操作の数：483\n最後の言葉：Frame 587 has arrived on the bridge (the shared iCloud shortcut link goes into the guide). Logging receipt now and queuing it behind 586.\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 586：一番上の約33,600個のファイル（声など）を種類ごとのフォルダへ分け、指し先を全部直す\n触ったファイル（15）：tools/voice-kana-merge.js・.github/workflows/voice-m4a.yml・.github/workflows/check.yml・C:/Users/user/.claude/job-sync.js・C:/Users/user/.claude/bridge-card.js・.claude/agents/shireitou.md・.claude/settings.json・C:/Users/user/AppData/Local/Temp/claude/s/203009048323/scratchpad/static569.sh・C:/Users/user/AppData/Local/Temp/claude/s/203009048323/scratchpad/js569.js・CLAUDE.md・panel-check.js・C:/Users/user/AppData/Local/Temp/claude/s/203009048323/scratchpad/card570.md ほか3件\n押した sha：（記録に無い）\n操作の数：591\n最後の言葉：Frame 586 is live as v1581: check.yml passed and the site serves 1581. A voice now loads from its new address, e.g. `voice/advy/0/advy-00002d06.m4a`, while the old top-level address returns 404. The same holds for `voice/wav/attack.wav.wav` versus `attack.wav.wav`. A detached job is now bringing this PC\u0027s copy up to date with main, which renames the 33k files locally. It then pushes the cloud voic\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 588：直した配る用のショートカットのリンクを説明書に置く（中身の確かめ・三つの質問の図・白枠の 581・587 を落とす）\n触ったファイル（15）：tools/voice-kana-merge.js・.github/workflows/voice-m4a.yml・.github/workflows/check.yml・C:/Users/user/.claude/job-sync.js・C:/Users/user/.claude/bridge-card.js・.claude/agents/shireitou.md・.claude/settings.json・C:/Users/user/AppData/Local/Temp/claude/s/203009048323/scratchpad/static569.sh・C:/Users/user/AppData/Local/Temp/claude/s/203009048323/scratchpad/js569.js・CLAUDE.md・panel-check.js・C:/Users/user/AppData/Local/Temp/claude/s/203009048323/scratchpad/card570.md ほか3件\n押した sha：（記録に無い）\n操作の数：449\n最後の言葉：The PC copy is still applying the 33k-file move (started 23:40). While it runs, I\u0027m drafting the 588 guide change in a scratch file and will apply it once the sync is done.",
-        "eid":  "e1796830765",
         "pushedAt":  0
     }
 ]
