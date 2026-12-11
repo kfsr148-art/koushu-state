@@ -1,8 +1,4 @@
-刻: 2026-12-11 19:24:13
+刻: 2026-12-11 19:24:26
 件名: 枠 665（664 の写しの続き・急ぎ）：/mascot の絵が出ない元を https の番地から順に当てて直す
 
-The real-Safari test is now running in the cloud on macOS. The first launch was refused because GitHub hadn't picked up the new workflow yet; the retry started.
-
-It plays the gate's own mascot page and video files on a stand-in gate, then tries two cut-down versions of the stream, to narrow down where Safari stops. If the stripped-down versions play and the real page doesn't, the cause is in how the page starts the video. If they fail too, it's in the stream format.
-
-When the result comes back I'll fix whatever part fails and rerun it in the cloud. Then I'll install the fix on your gate and run it end to end over your real address: page opens, picture appears, and it switches between attack and defend.
+I've marked the "fix the failing step" item as waiting on the cloud. It can't start until the real-Safari test shows which part Safari stalls on: the mascot page itself or the video stream. I'll fix that part when the result arrives.
