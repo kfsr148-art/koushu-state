@@ -1,19 +1,9 @@
-刻: 2026-12-11 21:03:48
+刻: 2026-12-11 21:06:16
 件名: 枠 671（670 の取り消しと直し）：standalone は x-safari で 番地/mascot?from=app・取説からショートカットを外す・小窓が出た時だけ戻る矢印
 
-Frame 671 is v1612, pushed but not live yet (the public site still shows v1611). Your gate already serves the new page.
+Frame 671 isn't finished yet: its cloud test is now running, and v1612 isn't live (the site still shows v1611). The test covers:
+- the home-screen button opening Safari with `from=app`;
+- the arrow appearing in real Safari only after PiP starts with `from=app`;
+- the arrow staying hidden without it.
 
-**Changes:**
-- **Home-screen app:** 「マスコット」 is back to the 656 way: it opens the mascot page in Safari through x-safari, now with `?from=app` added. In Safari and on the PC it behaves as before.
-- **Guide:** I took the shortcut instructions out of 「マスコットの使い方」.
-- **Gate's mascot page:** when it was opened with `from=app` and PiP actually starts, a large ↖ arrow with 「ここを押すと配牌攻守判定に戻る」 appears across the top-left. Opened any other way, it never shows.
-- **Your gate:** restarted at 21:02. The first checks over https failed for about 30 s while the tunnel came up. At 21:03 the full run passed, and the page now contains the arrow block.
-  - That check set your mascot to attack.
-
-**Checked so far:** the app's syntax, the gate page's script, and the local unit test for the new link all pass.
-
-**Still to do:**
-- A helper is writing the cloud test. It covers the app link, the arrow appearing only after PiP with `from=app`, and staying hidden without it.
-- I'll commit and run that test, confirm v1612 is live, then post the 671 card.
-
-**For you to try on the iPhone:** press 「マスコット」 in the home-screen app; Safari opens the page. Tap for PiP. The arrow should then point at the 「◀ 配牌攻守判定」 back link in Safari's top-left corner.
+Your gate already has the new page. Once the test passes and the site shows v1612, I'll post the 671 card.
