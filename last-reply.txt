@@ -1,24 +1,11 @@
-刻: 2026-12-11 21:34:59
-件名: 枠 671（670 の取り消しと直し）：standalone は x-safari で 番地/mascot?from=app・取説からショートカットを外す・小窓が出た時だけ戻る矢印
+刻: 2026-12-11 21:52:54
+件名: 枠 673：/mascot の頁の上の案内の二行目と三行目を消す
 
-Frames 671 and 672 are finished: the cloud test passed (21 checks, none failed), and both cards are on the bridge. The app (v1612) and your gate's new mascot page are both live.
+Frame 673 is still in progress: the two lines are gone from your gate's mascot page, but the cloud test is still running. The lines removed are 「小窓が出ない時は、動画の操作の小窓の印を押す。」 and 「それでも出ない時は、動画を全画面にしてから小窓の印を押す。」
 
-**How it works now:**
-- **Home-screen app:** 「マスコット」 opens the mascot page in Safari, marked as coming from the app.
-- **When PiP starts on that page:** a page-sized guide appears.
-  - An animated finger slides left to right along a white line at the bottom of the screen.
-  - The large text reads 「下の線を右へなぞると配牌攻守判定に戻る」.
-  - A small 「↖ 左上の◀を押しても戻る」 sits in the top-left.
-- **Otherwise:** before PiP starts, or if the page was opened any other way, the guide stays hidden.
+- **What's left on the page:** only the first line, 「頁のどこを触っても小窓になります。」. The button, video and swipe guide are unchanged, and I haven't touched the help or the guide.
+- **Your gate:** it restarted with this page and was back up at 21:52, about a minute later. I confirmed the two lines are gone on the copy it serves locally.
+- **Over https:** not checked yet. The gist your address is read from still contained the 3-character "off" the gate writes when it stops, most likely a cached copy. I'll retry when the cloud test finishes.
+- **Cloud test:** it opens the page in iPhone portrait and landscape and checks the two lines are absent. It also checks that the first line, the button, the video picture and the hidden guide are all still right.
 
-**What was checked:**
-- In real Safari in the cloud, PiP actually opened and the guide appeared, and it was hidden before that.
-- A page not opened from the app showed no guide, even with PiP open.
-- The same run re-checked the app's button and the 「マスコットの使い方」 guide.
-- Your gate restarted at 21:15 with this page, and a full check over https passed.
-
-Nothing has been tried on your iPhone yet. To try it: in the home-screen app press 「マスコット」, tap the page for PiP, then swipe right along the bottom line to get back to the app.
-
-The finger is the 👆 emoji and the line is a plain white bar. If you want a different drawing, tell me.
-
-残り0件.
+The 673 card goes out once that test passes.
