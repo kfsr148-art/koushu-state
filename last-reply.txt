@@ -1,10 +1,8 @@
-刻: 2026-12-11 23:03:52
+刻: 2026-12-11 23:09:23
 件名: 枠 676・677：攻めの絵の女の子だけを 30 コマ全部で左右反転（字はそのまま）・seme の切れを作り直し・受け口を起こし直す
 
-Frames 676 and 677 (flip the girl in the attack picture to face the same way as in the defend picture) are with the cloud now. Nothing has changed on your gate yet.
+Frames 676/677 aren't done yet. The first cloud run failed straight away because ffmpeg wasn't installed on the cloud machine, and my script didn't catch that. I've fixed it, and the rerun should report back in about 6 minutes.
 
-- **What the job does:** it flips only the girl, in all 30 frames of the attack GIF. The 攻め and 判定エンジン text and the frame border stay exactly where they are. It then rebuilds the three attack video segments (seme-0〜2.ts) the same way as before.
-- **How it checks itself:** for every frame, it confirms the area outside the girl matches the original and the girl matches a mirror image of the original. It also lays out the start, middle and last frames, plus one frame from each new segment, next to the defend picture in one image.
-- **After the result comes back:** I'll look at that image myself. If the girl faces the same way as in the defend picture and the text isn't mirrored, I'll back up the current segments and swap in the new ones. Then I'll rebuild the gate kit zip, restart your gate and post the card. The gate's address may change when it restarts.
+Once it's back, I'll check the comparison image myself. If it's right, I'll back up the current attack segments, swap in the new ones, rebuild the kit zip, restart the gate and post the card.
 
-I expect the cloud result in about 8 minutes, and I'll pick it up automatically.
+**Frame 678 has arrived and is queued after 676/677.** It adds a 2-second shutter before every verdict: it closes showing 判定中, then opens on the attack or defend girl. The frame says not to restart the gate for this one until you say 「やってよい」. So when 678 is built, I'll post a card and wait for that before restarting.
