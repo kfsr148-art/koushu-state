@@ -1,8 +1,16 @@
-刻: 2026-12-11 14:08:21
-件名: 枠 643：本人の受け口へ 642 を入れる（急ぎ）
+刻: 2026-12-11 14:24:23
+件名: 枠 644：本人のショートカットが番地を拾う gist を今の番地にする（急ぎ）
 
-I closed the inbox item that asked me to open a new job for the finding: that your shortcut's taps since 642 never reached the phone gate. I didn't start a job for it. It's already on the 643 card as found but not fixed. Finding the cause would go past what frame 643 asked for, and the next useful step needs you.
+Frame 644 (urgent) is done. The gist your shortcut reads already held the gate's current address, so nothing needed restoring or restarting. The card is on the bridge.
 
-What to do: tap the rebuilt shortcut once. If the gate's log then shows 「受けた（外）」, requests are getting through. If it shows nothing, the shortcut is probably sending to an old address. I haven't confirmed that, and fixing it would need a new frame.
+- **Gist:** what your shortcut reads, the gist itself, and the address the gate posted to ntfy all match. The gate updated the gist at 14:05:52, when 643 restarted it, and its gist setting is still in place.
+- **Test:** I looked up the address from the gist and sent a request shaped like the shortcut's to it at 14:22:51. It came back 200 with a voice reply.
+- **Your taps are arriving:** the gate received four outside requests since the 643 restart.
+  - 14:12:42 and 14:12:51: refused with 「手牌が見つかりません」, meaning the gate couldn't see a hand in the screenshot.
+  - 14:13:13 and 14:15:48: judged and answered by voice.
+
+None of those four taps changed the mode; it's still 「声＋マスコット」 (both). The gate only switches and logs when the incoming value differs from the current one. So the log can't tell whether the shortcut sent no `X-Notify-Mode` header or sent `both`.
+
+To tell which, turn 「声」 off in ⚙️ settings (that copies `mascot`), then tap the shortcut. If the gate log then shows 「知らせ方を替えた（ショートカットから）」, it works. If not, check two things in the shortcut: that the 「もし」 tests whether the clipboard starts with 「麻雀助言の知らせ方:」, and that the header name on 「URL の内容を取得」 is exactly `X-Notify-Mode`.
 
 Nothing else is waiting.
