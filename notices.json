@@ -1,6 +1,13 @@
 [
     {
         "title":  "👀 見てください（返事不要）",
+        "time":  1796958733,
+        "message":  "枠 640：知らせ方を ⚙️ 設定の「声」「マスコット」二つのオンオフに（急ぎ）\n司令塔：呼んだ（fable）。刻：着手 10:57／最初の書き込み 11:04（考え 7分）／commit 11:08〜11:39（書き込み 35分）／札 12:09。袋：8件読んだ（phone-gate.js・mascot.js・addr-ntfy.js・w625-gate-test.js）。割った形：2本：本体の下書き＝hataraki-1（scratchpad だけ）／受け口の none＋試し＝hataraki-2（phone-gate-kit・tools/w625-gate-test.js）／順：本体への入れ・版・zip・押すは窓（割り直し 11:03・前は 2本：本体の下書き（hataraki-1）／受け口の none＋試し（hatar）。枠 639・640・641：v1600 で ⚙️ 設定の効果音の隣に「声：ON／OFF」「マスコット：ON／OFF」（両方 OFF＝none で文だけ返す）・説明書の頁の三択を外した。雲の Windows の試し 61 PASS／0 FAIL・速い検査とフル版が通り、公開の ver.txt 1600。途中 v1598・v1599 は設定の画面のはみ出しで検査が落ち、v1600 で背の低い横長の時だけ3列に詰めて直した。\nファイル: koushu-handan.html・ver.txt・serifu.txt・serifu-adv.txt・phone-gate-kit/phone-gate.js・phone-gate-kit/lib/mascot.js・phone-gate-kit/lib/addr-ntfy.js・tools/w625-gate-test.js・phone-gate-kit.zip\n実測: 雲の Windows 61 PASS／0 FAIL・速い検査 rc0（83秒）・フル版 success・公開 ver.txt 1600・zip 383882B\n実機: ⚙️ 設定の BGM・効果音の下の段に「声：ON」「マスコット：OFF」。押すと字が替わり /mascot の頁の値も替わる。両方 OFF でショートカットは文を返す。説明書の頁の一番上に三択が無い（人手待ち：本人の iPhone）",
+        "eid":  "e1796958729",
+        "pushedAt":  0
+    },
+    {
+        "title":  "👀 見てください（返事不要）",
         "time":  1796953105,
         "message":  "枠 637・638：知らせ方の三択を本体の設定へ（ntfy で受け口へ届ける）・公開\n司令塔：呼んだ（fable）。刻：着手 09:49／最初の書き込み 09:50（考え 1分）／commit 09:52〜10:04（書き込み 14分）／札 10:36。袋：7件読んだ（mascot.js・w638-js.js・w638-app.md・addr-ntfy.js）。割った形：2本：受け口と試し＝hataraki-1（phone-gate-kit・tools/w625-gate-test.js）／本体の下書き＝hataraki-2（scratchpad だけ）／順：本体への入れ・版・zip・札は同じ書き物なので窓が順に（割り直し 09:56・前は 2本：受け口と試し（hataraki-1）／本体の下書き（hataraki-2））。637 済み：636 を打ち消し 2351c48a で取り消し（差 0）・634 は v1596 で公開済み。638 済み：v1597 で知らせ方の三択を本体の「麻雀の助言の設定の仕方」の頁の頭へ。ntfy の \u003c題\u003e-mode に合言葉で署名して送り、受け口が当てて今の値を返す。/mascot の三択は外した。雲の Windows 52 PASS・速い検査 0・公開 ver.txt 1597・zip 383717B。受け口を入れ直し POST 声 200・/mascot 200・今の値 both を返した。\nファイル: koushu-handan.html・ver.txt・serifu.txt・serifu-adv.txt・phone-gate-kit/phone-gate.js・lib/mascot.js・lib/addr-ntfy.js・tools/w625-gate-test.js・phone-gate-kit.zip・gate-w625（backup-w638）\n実測: Windows 52 PASS 0 FAIL・check-fast rc0 91s・ver.txt 1597・zip 383717B・POST 200 194217B 4.0s\n実機: ⚙️ 設定→「麻雀の助言の設定の仕方」の頁の一番上に「◆ 知らせ方（声・マスコット）」の枠・3つの釦・今の値（声＋マスコット）・設定の字を貼る欄が出て、貼って三択を押すと数秒で今の値が替われば合格（人手待ち）",
         "eid":  "e1796953101",
@@ -270,13 +277,6 @@
         "time":  1796855295,
         "message":  "枠 601・602：ピーは丸い釦の時だけ。丸い釦のままピーを止める手を探す\n司令塔：記録なし。刻：着手 07:23／札 07:24。袋：0件読んだ。枠 601・602：ピーは丸い釦の時だけと記録し 600 の白枠を落とした。丸い釦のままピーを止める手は見つからなかった（白枠には出さない・調べた元を札に）\nファイル: ~/.claude/human-op-open.json, ~/.claude/human-op-log.tsv",
         "eid":  "e1796855291",
-        "pushedAt":  0
-    },
-    {
-        "title":  "👀 見てください（返事不要）",
-        "time":  1796853516,
-        "message":  "枠 600：ピーは元の麻雀の助言でも鳴る。丸い釦か両方の手かを分ける白枠と、両方の場合の消し方\n司令塔：記録なし。刻：着手 06:54／札 06:55。袋：0件読んだ。枠 600：記録に一行・599 の白枠を落とし、指で直に押す試しを白枠に。両方の場合の消し方を書き置いた（ヘッダを表示が既定の音を鳴らしている見込み・見当）\nファイル: ~/.claude/human-op-open.json, ~/.claude/human-op-log.tsv\n実機: パネルの白枠に「ショートカットのアプリで麻雀の助言を指で直に押す」の一行が一つだけ出ていれば合格",
-        "eid":  "e1796853512",
         "pushedAt":  0
     },
     {
