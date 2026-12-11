@@ -1,12 +1,19 @@
-刻: 2026-12-11 21:57:45
+刻: 2026-12-11 21:58:47
 件名: 枠 673：/mascot の頁の上の案内の二行目と三行目を消す
 
-Frame 674 is done (card at 21:58): your gate is running, its new address is posted to the gist and ntfy, and the mascot page opens from outside. I changed nothing for this frame.
+Frame 673 is done and its card is on the bridge. The mascot page on your gate now has only the first guide line, 「頁のどこを触っても小窓になります。」.
 
-- **Gate running:** the 673 restart stopped the gate at 21:50:54 and it was back with its tunnel open at 21:52:14. That's about a minute longer than usual. If you pressed 「マスコット」 in those 80 seconds, there was nothing to load.
-- **New address posted:** the gate wrote the new address to the gist and to ntfy at 21:52:16–17 and sent you the mascot page link. Until about 21:56 the gist still returned the "off" the gate writes when it stops. The likely cause is GitHub's raw cache, which can hold an old copy for up to 5 minutes.
-- **Opens from outside:** at 21:57 I read the address from the gist and loaded the mascot page, the video playlist and all 6 video segments over https. All 21 checks passed. That check set your mascot to attack.
+- **Removed lines:**
+  - 「小窓が出ない時は、動画の操作の小窓の印を押す。」
+  - 「それでも出ない時は、動画を全画面にしてから小窓の印を押す。」
+- **Unchanged:** the button, the video and everything else on the page. I didn't touch the help, the guide or the app.
+- **Cloud test:** the page was opened as iPhone 13 in portrait and landscape, with and without `from=app`. All 27 checks passed:
+  - the two lines are gone and only the first line is shown;
+  - the button 「押して画面の上に浮かせる」 shows and is at least 44px tall;
+  - the video shows and its picture loads;
+  - the back-to-app guide stays hidden until PiP starts.
+- **Your gate:** it has been running this page since 21:52, and the full check over https passed at 21:57.
 
-Your iPhone did get PiP at 21:53:15 (the gate logged 「小窓が出た」). Your three taps after that, at 21:53:35–42, were refused with "NotAllowedError".
+The inbox reminder to restart the gate was about a step already done at 21:52, so I marked it complete.
 
-Frame 673's cloud test is still running. Your gate already serves the 673 page; I'll post that card once the test passes.
+残り0件. Nothing is waiting.
