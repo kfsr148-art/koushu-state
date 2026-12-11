@@ -1,12 +1,9 @@
-刻: 2026-12-11 23:38:15
+刻: 2026-12-11 23:44:45
 件名: 枠 681（本体だけ）：⚙️ の BGM・効果音の後に「数の声：ON／OFF」（countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない
 
-Frames 676–679 are built and checked; nothing on your gate has changed yet.
+The gate test's setup is fixed and the full test is rerunning, about 12 minutes. Your gate is still untouched.
 
-- **Cloud checks:** the flip now passes every check. The girl is a true mirror in all 30 frames, and the text is unchanged. The shutter segments pass as well.
-- **Gate kit:** the new segments are in the kit with a rebuilt zip, committed and pushed:
-  - three attack segments using the flipped girl
-  - eight shutter segments: closing to 判定中 over each girl or from 準備中, opening on each answer, closing to 準備中 after each answer, and the resting 準備中
-- **Now running:** the full gate test in the cloud, about 12 minutes. It starts a fake gate with the new playlist and segments.
-- **After it passes:** I'll back up your gate and swap in the new mascot code and segments. Then I'll restart it once and confirm from outside that `/mascot` opens on 準備中. The 676–680 card goes up after that.
-- **681 (数の声 button):** v1614 passed the publish checks, but the public site still shows v1613. The 681 card goes up once it shows v1614.
+- **Why it failed:** the test builds its own fake gate and only gave it fake copies of the old segments. When it asked for the new 準備中 segment, it got a 404. It also still expected the two guide lines that frame 673 removed. Both were test problems, not gate problems.
+- **What I changed:** the test now also writes fakes for the eight shutter and 準備中 segments. The guide check now looks for the single remaining line, 頁のどこを触っても小窓になります.
+- **681 (数の声 button):** the v1614 publish finished at 14:35 UTC, but GitHub Pages is still serving v1613. That's the same lag v1613 had, so I'll check again on the next wake.
+- **When the gate test passes:** I'll back up your gate, swap in the new code and segments, and restart it once. Then I'll check from outside that `/mascot` opens on 準備中 and post the 676–680 card.
