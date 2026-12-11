@@ -1,4 +1,8 @@
-刻: 2026-12-11 22:30:31
+刻: 2026-12-11 22:36:22
 件名: 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさない（絵の口へは送る）
 
-Frame 675's card is still not posted, because v1613 isn't live yet: the public site still serves v1612. Its publish run is still in progress, so I've marked the card step as waiting on it too. As soon as the site shows v1613, I'll post the card and close the frame.
+Frame 675 (v1613) has passed every publish check, but the public site still serves v1612, so its card is still waiting.
+
+The cloud's after-publish check reported "v1613 ok", yet three fresh reads of the public site in a row returned 1612. The live app also doesn't contain the fix yet. It's probably GitHub Pages being slow to switch over, as happened with v1611.
+
+I'll check again in about 8 minutes. If it's still 1612 then, I'll find out what that after-publish check actually looked at.
