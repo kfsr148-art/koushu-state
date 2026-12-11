@@ -1,6 +1,18 @@
-刻: 2026-12-11 14:30:38
-件名: 枠 645：644 を最後まで（急ぎ）
+刻: 2026-12-11 14:45:13
+件名: 枠 646：本人が「声 OFF」にしても声が出続ける元を受け口の記録で突き止めて直す（急ぎ）
 
-Frame 645 asked me to finish 644, but 644 was already finished, so I redid nothing. Its card went up at 14:23, a few minutes before 645 was written; 645 was probably written before that card was seen.
+Frame 646 (urgent) is done, and the gate didn't need a fix. Your taps reach the gate, but the shortcut isn't sending an `X-Notify-Mode` the gate can use. The card is on the bridge.
 
-I posted a 645 card pointing to the 644 card, with a short summary of what 644 found. I didn't call the coordinator for this one because there was nothing to split. Your shortcut test from the 644 card still stands. Nothing else is waiting.
+- **Your taps:** there were five, at 14:12:42, 14:12:51, 14:13:13, 14:15:48 and 14:37:20. All reached the gate, none changed the mode (still `both`), and every one got a voice reply. The 14:37:20 tap came after you turned 声 off. A valid `mascot` or `none` would have switched the gate and been logged, and it wasn't.
+- **The gate and tunnel work:** I sent requests through the same outside address with the header. `mascot` switched the mode and returned the silent 684-byte file. `both` switched back and returned voice. Both switches are in the log.
+- **Why I didn't fix anything:** the log doesn't record the header itself. So I can't tell whether it was missing or malformed, for example still carrying the 「麻雀助言の知らせ方:」 prefix. The frame said not to fix in that case.
+- **Table:** a row per request since 14:10 is in the state repo at `senko/w646-gate-requests.md` (commit 0c13ccd51). It has no addresses, key or topic names.
+
+Not done: a one-line gate change that logs the first few characters of any `X-Notify-Mode` it receives. Your next tap would then show whether the header is missing or malformed. It's outside what 646 allowed, so it needs a frame if you want it.
+
+Things to check on the iPhone:
+1. Turn 声 off in ⚙️ settings and paste into Notes. It should read 「麻雀助言の知らせ方:mascot」.
+2. In the shortcut, 「もし」 should be "begins with" plus 「麻雀助言の知らせ方:」, with a half-width colon.
+3. 「URL の内容を取得」 should have a header named `X-Notify-Mode` whose value is the result of 「テキストを置き換える」.
+
+Nothing else is waiting.
