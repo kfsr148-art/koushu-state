@@ -1,13 +1,15 @@
-刻: 2026-12-11 19:17:27
-件名: 枠 664（手を付けず写すだけ・急ぎ）：マスコットの頁に絵が出ない訳を当てる写し
+刻: 2026-12-11 19:20:25
+件名: 枠 665（664 の写しの続き・急ぎ）：/mascot の絵が出ない元を https の番地から順に当てて直す
 
-Frame 664 is done. I collected the record without touching the gate or the app, and put it in `senko/w664-mascot.md` on the `senko` branch, with addresses and keys left out. The card is on the bridge (19:17).
+Frame 665 isn't fixed yet. Your gate checks out end to end, so the fault looks to be in how iPhone Safari plays the stream.
 
-What the record shows, for working out why the mascot page shows no picture:
+**What passed on your gate,** probed through the same https address your iPhone uses:
+- The mascot page and the playlist load (200).
+- All six segments in the playlist load and are valid video, and all nine picture files are present.
+- Sending attack with your paste key returned 200, and the newest segment switched to `seme` within 1.5 s.
 
-- **The gate can't tell us whether the page was opened.** It doesn't log loads of the mascot page or its picture stream. Since 18:00 it logged only four lines, none of them about the mascot page, the picture stream, picture changes, PiP or notify mode.
-- **Two outside requests to an unknown path,** at 19:00:59 and 19:01:56. The gate doesn't record which path, so they could be Safari asking for the page icon when the page loaded, but that's a guess.
-- **No verdicts since 18:00,** from either your shortcut or the app. So the gate had no reason to change the picture. The last picture change was at 16:55:57 (defend).
-- **Settings:** the notify mode is `mascot`. The gate has been running since 17:57:49 on an https address.
+**Why I think it's Safari:** the PiP error at 17:46 ("InvalidStateError") is what Safari raises when the video hasn't loaded anything yet. The waiting-picture segments are smaller (12 KB), but only because they show a still image; all three picture types contain the same video and audio tracks.
 
-The push changed the `senko` branch, so a bell will fire for it; I'll close it as "no new frame". 残り0件.
+**Next:** a helper is building a cloud test with real Safari on macOS, since Playwright's WebKit can't play this stream format. It will run the gate's own page and video files on a stand-in gate, so your real address stays out of the cloud. It also tries two cut-down versions of the stream, to find the part Safari can't handle. Then I'll fix that and rerun the full sequence (open the page, picture appears, switches between attack and defend).
+
+**On your phone:** my probe's attack switched your gate to the attack picture. It stays there until the next verdict.
