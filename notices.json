@@ -1,6 +1,13 @@
 [
     {
         "title":  "👀 見てください（返事不要）",
+        "time":  1796966895,
+        "message":  "枠 644：本人のショートカットが番地を拾う gist を今の番地にする（急ぎ）\n司令塔：呼んだ（fable）。刻：着手 14:20／最初の書き込み 14:22（考え 2分）／札 14:24。袋：3件読んだ（w644-cmp.js・w644-post.js・card644.txt）。割った形：割らない：見込み15分・書き物は gate-w625 だけ・前の出来に頼る順の一本道。枠 644：gist の addr.txt は受け口の今の番地と同じだった（raw・API・ntfy の3つが一致・14:05:52 更新）。data/gist.json は残っていて GIST_ON の道は生きている。戻す物は無く起こし直していない。gist の番地へショートカットと同じ形で POST して 200（声 243532B）。見つけた事：643 の後の本人の押し（14:12〜14:15 の4回）は届いているが、知らせ方は替わっていない（ヘッダ無しか both かは記録から分からない）。\nファイル: （書き替え無し）gate-w625 を読んだだけ\n実測: POST 200・3.4秒\n実機: 設定で声を OFF にしてから丸い釦→記録に「知らせ方を替えた（ショートカットから）」（人手待ち：本人の iPhone）",
+        "eid":  "e1796966892",
+        "pushedAt":  0
+    },
+    {
+        "title":  "👀 見てください（返事不要）",
         "time":  1796965818,
         "message":  "枠 643：本人の受け口へ 642 を入れる（急ぎ）\n司令塔：呼んだ（fable）。刻：着手 13:59／最初の書き込み 14:05（考え 6分）／札 14:07。袋：2件読んだ（w643-post.js・card643.txt）。割った形：割らない：同じ一つの受け口（gate-w625 の同じフォルダ・同じプロセス）に順に触る段だけで、切れる独り立ちの段が無い。枠 643：本人の受け口 gate-w625 を 642 の版にした（backup-w643 へ写し→phone-gate.js・lib の2つ・README を main と差 0 で入れ→14:04:57 に起こし直し→番地が替わり /mascot の URL は受け口が 14:05:52 に知らせへ送った→手元の POST で X-Notify-Mode: mascot に替わるのを記録で見て 14:06:08 に both へ戻した）。見つけた事：外からの頼みは 10:26 が最後で、642 の後の本人の分は受け口に届いていない。\nファイル: gate-w625（phone-gate.js・lib/mascot.js・lib/addr-ntfy.js・README.md）・backup-w643\n実測: mascot 200・5.0秒／both 200・声 206826B・3.0秒\n実機: 作り直したショートカットで丸い釦→/mascot の頁の今の値が設定の選びと同じに替わる（人手待ち：本人の iPhone）",
         "eid":  "e1796965814",
@@ -269,13 +276,6 @@
         "title":  "🪟 雲待ちに登録できません（走りが拾えない・w605-tap）",
         "time":  1796862283,
         "message":  "件名: 枠 605：雲の試し（読み終わる前に釦）と公開 v1587\n走りの一覧を引いても、workflow=job.yml・repo=koushu-handan・sha=f607031a7 の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "⚠ 新しい版で初めて出たエラー（実機）",
-        "time":  1796861609,
-        "message":  "新しい版 v1586 で、前の版では出ていないエラーが 1 件、実機から届いた。\n・【本体】TypeError: window.closeTitleScreen is not a function. (In \u0027window.closeTitleScreen()\u0027, \u0027window.closeTitleScreen\u0027 is undefined)（koushu-handan.html:1440:24）1通\n数と版の一覧は senko/client-errors.md。",
         "eid":  "",
         "pushedAt":  0
     },
