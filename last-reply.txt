@@ -1,4 +1,4 @@
-刻: 2026-12-11 12:40:47
+刻: 2026-12-11 12:41:14
 件名: 枠 642：声・マスコットの入り切りをコピーした物で受け口へ渡す（設定の字を本体から無くす）
 
-Frame 642 isn't finished yet. v1601 is pushed, but the Windows test of the phone gate and the check-and-deploy run are still going in the cloud. I've marked the card step as waiting on them, and once both are back and the public site shows 1601, I'll write the card.
+That notice was about the worker that already finished its part (the phone-gate change, tests and README); its result is already in v1601, so I marked it handled. Frame 642 is still waiting on the cloud: the Windows test and the check-and-deploy run haven't come back yet. When they do, I'll confirm the public site shows 1601 and write the card.
