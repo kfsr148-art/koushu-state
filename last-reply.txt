@@ -1,13 +1,12 @@
-刻: 2026-12-11 23:32:06
+刻: 2026-12-11 23:38:15
 件名: 枠 681（本体だけ）：⚙️ の BGM・効果音の後に「数の声：ON／OFF」（countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない
 
-Nothing is live yet, and your gate hasn't been touched. Both pieces are waiting on cloud runs, about 8 minutes.
+Frames 676–679 are built and checked; nothing on your gate has changed yet.
 
-- **681 (数の声：ON／OFF):** the cloud browser test passed all 23 checks:
-  - With OFF, tile taps play no count voice, but the cat tile's ヨシ still plays.
-  - With ON, or never set, the count plays.
-  - The ⚙️ button sits right after 効果音 and toggles silently.
-
-  The public site still shows v1613, so the card waits until v1614 is up.
-- **676/677 (flipped attack girl):** the strict check caught a real fault. The flipped girl sat one pixel higher than a true mirror, because ffmpeg moved the cut-out to an even row and pasted it back one row lower. I've fixed the box to start on an even row and rerun the flip. The shutter segments are being rebuilt in the same run, since they use this GIF.
-- **Next, if those checks pass:** I'll put the new segments into the gate kit and run the full gate test in the cloud. Then I'll back up your gate, swap them in, restart it once and post the 676–680 card. The gate's address may change when it restarts.
+- **Cloud checks:** the flip now passes every check. The girl is a true mirror in all 30 frames, and the text is unchanged. The shutter segments pass as well.
+- **Gate kit:** the new segments are in the kit with a rebuilt zip, committed and pushed:
+  - three attack segments using the flipped girl
+  - eight shutter segments: closing to 判定中 over each girl or from 準備中, opening on each answer, closing to 準備中 after each answer, and the resting 準備中
+- **Now running:** the full gate test in the cloud, about 12 minutes. It starts a fake gate with the new playlist and segments.
+- **After it passes:** I'll back up your gate and swap in the new mascot code and segments. Then I'll restart it once and confirm from outside that `/mascot` opens on 準備中. The 676–680 card goes up after that.
+- **681 (数の声 button):** v1614 passed the publish checks, but the public site still shows v1613. The 681 card goes up once it shows v1614.
