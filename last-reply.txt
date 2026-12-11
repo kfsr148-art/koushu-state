@@ -1,4 +1,11 @@
-刻: 2026-12-11 20:22:39
+刻: 2026-12-11 20:33:25
 件名: 枠 670（668・669 の後）：standalone の「マスコット」はショートカット「マスコットを浮かせる」を開く・取説に作り方の三段
 
-I've cleared the inbox note about the helper finishing; I'd already committed its test and started it in the cloud. Its result isn't back yet, and the public site still shows v1608. The cards for 668–670 go out once that test passes and the site shows v1611.
+The cloud test for 670 has passed almost everything, but one check failed and I'm re-running it. The public site still shows v1608.
+
+- **Passed:**
+  - In the home-screen app, 「マスコット」 goes to the 「マスコットを浮かせる」 shortcut with your gate's mascot address. It opens no new window and doesn't use x-safari.
+  - In Safari, it still opens the page in a new window, as before.
+  - 「マスコットの使い方」 shows the three shortcut steps.
+- **Failed:** the check that the three numbered steps appear in order. The test was finding an earlier ① higher up in the guide instead of the shortcut's ①. That's a test bug, not an app bug, so I fixed the test and started a new run.
+- **Publishing:** one publish check has passed; the other three are still running. The 668, 669 and 670 cards go out once v1611 is live and the re-run passes.
