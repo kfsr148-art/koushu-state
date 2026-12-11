@@ -1,6 +1,6 @@
-刻: 2026-12-11 15:43:18
+刻: 2026-12-11 15:49:05
 件名: 枠 652：本体の「判定」の釦でもマスコットの絵を替える（650・651 と一緒に）
 
-I closed two inbox items. They're the finished notices for the two 651 helpers. Their results are already in hand: the cause of the mascot reset, and the new test scripts in commit b87381b67.
+The first cloud run failed for a test reason, not a gate fault. The new "defend" test hand came out as attack, so the test never got to time the attack-to-defend switch. Everything else passed: 67 checks, including the attack hand switching the mascot to `seme`.
 
-The 651 cloud test (run 48730294023) is still running. I'll post the 651 card once its results are back.
+I swapped in a hand your gate actually judged defend on 11-29 (`m1 m2 m6 m9 s1 s3 s4 s6 s7 s8 E W P`) and pushed it as e44f18072. A second cloud run (48731266342) is now going, with the wait registered. When it finishes I'll put the measured switch time on the 651 card. The gate code and your running gate are untouched.
