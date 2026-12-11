@@ -1,4 +1,10 @@
-刻: 2026-12-11 17:19:26
-件名: 枠 656：655 に足す。「マスコット」の釦を確かに Safari で開く
+刻: 2026-12-11 17:48:45
+件名: 枠 659・660：控えの頁の「写す」を iPhone で確かに写す・本人の VAIO でも QR の道で貼れる（658 と一緒に）
 
-hataraki-2, the cloud-test helper, has fully finished. Its results were already in the 655/656 cards, so there's nothing new to act on. Every job is done and published. 残り0件.
+Still in progress: frames 658–661 are all received, and nothing new is published or verified yet.
+
+- **658 (paste string sent to your phone):** v1604 is committed and pushed. It includes the gate change, the README and the app's help wording. Your gate was restarted with the new code at 17:36:50, but I haven't yet confirmed in its log that the paste-string notice went out. The cloud gate test is running, and I'll check that log line and the public version when it finishes.
+- **659 (a 写す button that really copies on iPhone):** a helper is building it. On plain http, iPhone Safari has no clipboard access, so the button will fall back to a select-and-copy, and it will only say 「写した」 if the copy actually worked; otherwise it shows 「長押しでコピー」 with the text selected. It also adds a cloud test using iPhone-type WebKit.
+- **660 (the QR route on your own PC):** running `start-gate-setup` while your gate is already up would start a second gate. That one can't get the ports, so it would restart every 20 s forever. I changed both start files so that a second launch hands off instead: it asks the running gate to open its setup page and shows the QR in its own window. The running gate keeps going. The matching part of `phone-gate.js` waits until the helper's change is in, to avoid both of us editing that file at once.
+- **README:** now shows one route for both you and handed-out gates (open `start-gate-setup`, scan the QR, press 写す, paste into 「マスコット」). The notification is listed as an alternative.
+- **661 (「マスコットの使い方」 in ⚙️):** received and queued after these.
