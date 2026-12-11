@@ -1,10 +1,23 @@
-刻: 2026-12-11 17:48:45
-件名: 枠 659・660：控えの頁の「写す」を iPhone で確かに写す・本人の VAIO でも QR の道で貼れる（658 と一緒に）
+刻: 2026-12-11 18:02:53
+件名: 枠 662：本体に貼る字を貼り直せるようにする（急ぎ・658〜661 より先）
 
-Still in progress: frames 658–661 are all received, and nothing new is published or verified yet.
+Frames 658, 659, 660, 662 and the 661/663 app changes are all committed and pushed. Your gate is running the new code. The public site still shows v1604, and the 661 overflow test is still being written, so I haven't posted the cards yet.
 
-- **658 (paste string sent to your phone):** v1604 is committed and pushed. It includes the gate change, the README and the app's help wording. Your gate was restarted with the new code at 17:36:50, but I haven't yet confirmed in its log that the paste-string notice went out. The cloud gate test is running, and I'll check that log line and the public version when it finishes.
-- **659 (a 写す button that really copies on iPhone):** a helper is building it. On plain http, iPhone Safari has no clipboard access, so the button will fall back to a select-and-copy, and it will only say 「写した」 if the copy actually worked; otherwise it shows 「長押しでコピー」 with the text selected. It also adds a cloud test using iPhone-type WebKit.
-- **660 (the QR route on your own PC):** running `start-gate-setup` while your gate is already up would start a second gate. That one can't get the ports, so it would restart every 20 s forever. I changed both start files so that a second launch hands off instead: it asks the running gate to open its setup page and shows the QR in its own window. The running gate keeps going. The matching part of `phone-gate.js` waits until the helper's change is in, to avoid both of us editing that file at once.
-- **README:** now shows one route for both you and handed-out gates (open `start-gate-setup`, scan the QR, press 写す, paste into 「マスコット」). The notification is listed as an alternative.
-- **661 (「マスコットの使い方」 in ⚙️):** received and queued after these.
+- **662 (urgent, pasted the wrong string), v1605:** if 「マスコット」 can't find the address, the key is refused, or it can't connect, it now says what went wrong in one line and shows the paste box again. Long-pressing 「マスコット」 also opens it, and a string it can't read isn't saved. Once v1605 is live, your next press of 「マスコット」 will ask you to paste again. I haven't run this flow in a browser yet, only the syntax check.
+- **658, paste string sent to your phone:** your gate sent the notice at 17:37:36 (200). After the 17:58 restart it didn't send it again, as intended, because the string hadn't changed.
+- **659, 写す works on iPhone over http:** passed the cloud test on iPhone-type WebKit. 「写した」 appears only after a real copy, and the pasted text matched the setting exactly.
+- **660, the QR route on your own PC:** opening `start-gate-setup` while the gate is running no longer starts a second gate. It asks the running gate to open its setup page and shows the QR in its own window. Tried on your gate:
+  - the page returned 200 and holds the correct string;
+  - the QR printed;
+  - your gate kept running.
+
+  The first try failed: a variable from my edit script had leaked into the message line, so the QR didn't print. That's fixed. To paste: open `start-gate-setup`, scan the QR, press 写す, then paste into 「マスコット」.
+- **661 and 663, v1606:**
+  - ⚙️ has a new 「マスコットの使い方」 button that opens the guide: your six steps plus a 「貼り直す」 button.
+  - The 小窓 section of the in-app help now has a "pasted the wrong string" paragraph worded the same as 662.
+  - Its "reopen" line now says to press 「マスコット」 again instead of opening the notification link.
+- **Word choice:** 661 says 場面の下; I wrote 盤面の下 to match the existing help. Say if you meant a different place.
+
+Your gate's log at 17:46 shows PiP failed twice on your phone ("InvalidStateError", then "NotAllowedError"). That was probably because of the wrong string. Tell me if it keeps happening after you paste the correct one.
+
+The cards for 658–663 go up once v1606 is live and the 661 test has run.
