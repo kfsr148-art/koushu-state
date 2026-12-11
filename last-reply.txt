@@ -1,16 +1,8 @@
-刻: 2026-12-11 15:09:31
-件名: 枠 647：声は止まったがマスコットの小窓が出ない元を受け口の記録で突き止めて直す（急ぎ）
+刻: 2026-12-11 15:22:56
+件名: 枠 649：648 を取り消す（急ぎ）
 
-Frame 647 (urgent) is done. The gate was right; the mascot page just wasn't open at the gate's current address. I resent its link to your notifications at 15:08:24 and didn't change the gate. The card is on the bridge.
+Frames 648 and 649 are closed. 649 cancelled 648, the notification-picture idea, and you're keeping the existing mascot window. 649 arrived before I'd changed anything (I had only read code), so there was nothing to revert.
 
-- **Your 15:04:54 tap:** it carried `mascot`, so the gate switched to 「マスコットだけ」. It judged attack and returned the silent file, and the mascot playlist now serves the attack (`seme`) animation.
-- **Why no picture:** the gate doesn't log mascot page requests, so I checked the playlist's sequence number instead. It started at 0 with the 14:04 restart and only advances while a page is watching. It stood at 106, so about 100 seconds of watching in an hour. Ten seconds later it had moved by exactly 6, the jump it makes when nobody else fetched in between. So no mascot page was open.
-- **Resend:** before sending, I confirmed the gist and ntfy show the same address and that `/mascot` loads through the tunnel. I sent the same message the gate sends itself, titled 「マスコットの頁（番地が替わった）」. The gate wasn't restarted, so the address hasn't changed.
+main is still at v1601 and your phone gate still matches it, with no `now.gif` endpoint and no GIFs added. The gate stays in 「マスコットだけ」 mode. The mascot page link is the one I resent in your notifications at 15:08.
 
-Not done: a one-line gate change to log mascot page visits, so this could be read straight from the log next time. Resending the link was enough here, so it needs a new frame if you want it.
-
-**Your step:** open the 15:08 notification, switch the page to the small window, then tap the shortcut. An attack verdict should show the attack picture.
-
-One correction: for this frame I first recorded a coordinator split as "fable" without calling the coordinator. I fixed the ledger entry, and the card says I ran it alone.
-
-Nothing else is waiting.
+One card covering both frames is on the bridge, and nothing else is waiting.
