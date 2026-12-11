@@ -1,8 +1,10 @@
-刻: 2026-12-12 00:13:28
-件名: 枠 682（本体だけ）：「数の声：ON／OFF」を⚙️から外し、盤面の下の「声」「マスコット」の釦の隣へ同じ形で置き直す
+刻: 2026-12-12 00:17:45
+件名: 枠 683：準備中のシャッターの絵に貼り紙の二行（端へ寄せておけます／配牌のとき引き出してね）・切れを作り直し受け口を一度起こし直す
 
-Frame 682 is ready but not live yet: the public site still shows v1614 while the v1615 publish runs.
+Frame 683's note is drawn and the cloud is rebuilding the shutter segments, about 7 minutes; nothing on your gate has changed yet.
 
-The cloud test passed every check. Under the board the row now reads 声：ON | マスコット | 数の声：ON, with the new button matching the other two in height, font, padding and corner rounding. It's gone from ⚙️, and pressing it toggles ON/OFF without making a sound. With OFF, tile taps make no count voice while the cat tile still says ヨシ. With ON, or before you've ever set it, the count plays. I also checked the screenshot.
-
-I'll post the 682 card once the public site shows v1615, expected in about 12 minutes.
+- **The note:** a small cream paper strip with a thin border sits just below 準備中, which keeps its size. It holds two lines in dark text: 端へ寄せておけます and 配牌のとき引き出してね. It doesn't move.
+- **Where it shows:** wherever the shutter rests on 準備中, both when the mascot first opens and after it closes following an answer. The 判定中 picture and the girls are unchanged.
+- **The cloud check:** it confirms the paper is there with readable text and doesn't touch 準備中. It also confirms 判定中 has no paper, and that the closed frame after an answer matches the resting picture. I'll also look at the comparison image myself.
+- **After it passes:** I'll back up your gate, swap in the new 準備中 segments, restart it once and check from outside that `/mascot` opens. The gate's address may change on restart.
+- **Frame 682:** the 数の声 button under the board has passed its cloud check, but the public site still shows v1614 instead of v1615. Its card goes up once v1615 is live.
