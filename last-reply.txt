@@ -1,11 +1,12 @@
-刻: 2026-12-11 21:52:54
+刻: 2026-12-11 21:57:45
 件名: 枠 673：/mascot の頁の上の案内の二行目と三行目を消す
 
-Frame 673 is still in progress: the two lines are gone from your gate's mascot page, but the cloud test is still running. The lines removed are 「小窓が出ない時は、動画の操作の小窓の印を押す。」 and 「それでも出ない時は、動画を全画面にしてから小窓の印を押す。」
+Frame 674 is done (card at 21:58): your gate is running, its new address is posted to the gist and ntfy, and the mascot page opens from outside. I changed nothing for this frame.
 
-- **What's left on the page:** only the first line, 「頁のどこを触っても小窓になります。」. The button, video and swipe guide are unchanged, and I haven't touched the help or the guide.
-- **Your gate:** it restarted with this page and was back up at 21:52, about a minute later. I confirmed the two lines are gone on the copy it serves locally.
-- **Over https:** not checked yet. The gist your address is read from still contained the 3-character "off" the gate writes when it stops, most likely a cached copy. I'll retry when the cloud test finishes.
-- **Cloud test:** it opens the page in iPhone portrait and landscape and checks the two lines are absent. It also checks that the first line, the button, the video picture and the hidden guide are all still right.
+- **Gate running:** the 673 restart stopped the gate at 21:50:54 and it was back with its tunnel open at 21:52:14. That's about a minute longer than usual. If you pressed 「マスコット」 in those 80 seconds, there was nothing to load.
+- **New address posted:** the gate wrote the new address to the gist and to ntfy at 21:52:16–17 and sent you the mascot page link. Until about 21:56 the gist still returned the "off" the gate writes when it stops. The likely cause is GitHub's raw cache, which can hold an old copy for up to 5 minutes.
+- **Opens from outside:** at 21:57 I read the address from the gist and loaded the mascot page, the video playlist and all 6 video segments over https. All 21 checks passed. That check set your mascot to attack.
 
-The 673 card goes out once that test passes.
+Your iPhone did get PiP at 21:53:15 (the gate logged 「小窓が出た」). Your three taps after that, at 21:53:35–42, were refused with "NotAllowedError".
+
+Frame 673's cloud test is still running. Your gate already serves the 673 page; I'll post that card once the test passes.
