@@ -1,4 +1,15 @@
-刻: 2026-12-11 19:25:05
+刻: 2026-12-11 19:30:34
 件名: 枠 665（664 の写しの続き・急ぎ）：/mascot の絵が出ない元を https の番地から順に当てて直す
 
-That inbox item was the helper's report, which I've already used: its test is the one now running in the cloud. The run is still going, and my wait on it is still registered.
+I've changed how the mascot page starts on iPhone, but it isn't confirmed yet. The new page is on your gate, which restarted at 19:30, and a real-Safari test of it is running in the cloud.
+
+**What the first Safari test showed:** desktop Safari (version 27.2) plays the page correctly in all three versions. The picture appeared, ran for 10 s with no errors, and switched to attack within a few seconds. So the gate's stream and page are sound, and the problem looks iPhone-specific. The test also confirmed that your iPhone opened the page at 19:00 and 19:01: the "unknown path" lines in your gate's log match Safari requesting the page icon.
+
+**Likely cause:** your iPhone probably didn't start the muted video by itself (Low Power Mode blocks that), so nothing had loaded. Asking for PiP with nothing loaded gives exactly the error from 17:46 ("InvalidStateError"). This is a reading of the evidence, not a confirmed diagnosis; I can't test on an iPhone from here.
+
+**The change (gate's mascot page):**
+- The page now preloads the video.
+- Any tap starts the video first, and only asks for PiP once something has loaded. Until then the page says 「絵を読み込んでいます。読み込めたらもう一度触ってください」.
+- If no picture has loaded after 8 s, or the video errors, the page writes the video's state to your gate's log, so we'll see what the iPhone saw.
+
+**Next:** when the cloud test is back, I'll rerun the full probe over your real address and post the 665 card. Then I'll start 666. The final check still needs you: open the page on the iPhone and tap it, maybe twice.
