@@ -1,8 +1,4 @@
-刻: 2026-12-12 00:07:37
+刻: 2026-12-12 00:10:26
 件名: 枠 682（本体だけ）：「数の声：ON／OFF」を⚙️から外し、盤面の下の「声」「マスコット」の釦の隣へ同じ形で置き直す
 
-Frame 682 is in as v1615, committed and pushed: 数の声：ON／OFF is no longer in ⚙️ and now sits under the board, right after マスコット. It uses the same button style as 声 and マスコット, and it still only switches off the tile-count voice.
-
-I put it after マスコット rather than between the two; "next to them" didn't say which side, and it can move if you prefer.
-
-A helper is writing the cloud check for the new spot. It confirms the button lines up with マスコット at the same size and is gone from ⚙️, and that pressing it toggles ON/OFF silently. With OFF, tiles stay quiet but ヨシ still plays. It also takes a screenshot of the row. I'll run it once it's back, check the screenshot, confirm the public site shows v1615, then post the card.
+The frame 682 card can't be posted yet. It's waiting on the cloud test, which includes a screenshot of the row under the board, and on the public site showing v1615. Both should be back in about 8 minutes.
