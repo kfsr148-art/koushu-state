@@ -1,9 +1,17 @@
-刻: 2026-12-11 18:15:56
+刻: 2026-12-11 18:23:05
 件名: 枠 663：説明書「◆ 判定後のマスコット（小窓）」を 662 と揃える
 
-Most of the 661 guide check passed, but one test was wrong, so I've corrected it and started a new run.
+Frames 658–663 are built and tested, and the card is posted on the bridge (18:21). Not live yet: the public site still shows v1604, and the publish run for v1605–v1607 is still going.
 
-- **What passed:** 29 checks. These covered the 800×381 screen and an iPhone held sideways. The new ⚙️ button is visible and at least 44px tall, nothing spills off the screen or overlaps, and the guide opens and closes.
-- **What failed:** only the upright iPhone case, which timed out. The app only works sideways and shows 「画面を横向きにしてください」 when upright, so ⚙️ can't be reached that way. That case now checks that the "turn sideways" screen appears instead.
+**What you can do now:** open `start-gate-setup` on your PC. It no longer starts a second gate; it shows a QR in its own window while your gate keeps running. Scan the QR with your iPhone, press 写す on the setup page, then paste into 「マスコット」. Pressing the notification 「配牌攻守判定のマスコットに貼る字」 also copies the string.
 
-The public site still shows v1604. The publish checks for v1605–v1607 are queued or still running, so the cards wait until v1607 is live and the new run finishes.
+**Once v1605 is live**, your next press of 「マスコット」 will notice the wrong string and show the paste box again. Long-pressing the button opens it too. The wrong-to-correct path itself hasn't been run in a browser yet; it has only passed the syntax check.
+
+**Tests:**
+- Gate test: the notice is sent once, isn't resent after a restart, and the string never appears in the log.
+- iPhone-type copy test: 10 PASS, 0 FAIL. 「写した」 appears only after a real copy.
+- ⚙️ guide: 30 PASS, 0 FAIL at 800×381 and iPhone landscape.
+
+**On your gate:** the paste-string notice went out at 17:37:36 (200). The QR hand-off returned the setup page with the correct string, and the gate kept running.
+
+When the site shows 1607 I'll add a publish line to the card and close the job.
