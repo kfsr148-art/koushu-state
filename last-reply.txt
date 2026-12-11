@@ -1,22 +1,4 @@
-刻: 2026-12-11 19:36:17
+刻: 2026-12-11 19:37:21
 件名: 枠 666（665 の済みの後・試し）：standalone の「マスコット」は x-safari をやめ本体の中で開く・小窓が出た時も記録へ
 
-Frame 665 is done on the gate side; nothing is confirmed on the iPhone yet. Frame 666's cloud test is running.
-
-**665 (no picture on the mascot page):**
-- I probed your gate over your real https address twice, at 19:18 and again after the fix went in. Both times everything passed: page, playlist, segments, the nine picture files, and switching to attack.
-- Real Safari on macOS (version 27.2) shows the picture in all three tests and keeps playing after switching to attack.
-- The "unknown path" lines at 19:00 and 19:01 match Safari asking for the page icon, so your iPhone did open the page.
-- The most likely cause is that the iPhone never started the video, so asking for PiP raised "InvalidStateError". This is a reasoned guess, not tested on an iPhone.
-- **Fix on your gate (restarted 19:30 and 19:33):** a tap now starts the video first, and the page only asks for PiP once something has loaded. If the picture still hasn't loaded after 8 s, the page writes the reason to your gate's log as 「頁の絵：…」.
-
-**666:**
-- v1608 is pushed. From the home-screen app, 「マスコット」 now opens the page inside the app instead of jumping to Safari.
-- The page now also logs when PiP actually opens, with the display mode.
-- The test checks both things: the button opens an ordinary https address in the same page, and both the "PiP opened" and "PiP refused" lines reach the log.
-
-I'll post the 666 card once that test passes and the public site shows 1608.
-
-**What only you can test:** open 「マスコット」 on the iPhone and tap the page once. When the picture appears, tap again for PiP. If no picture appears, your gate's log will now say why.
-
-The in-app help and the 661 guide still say 「Safari で開きます」. From the home-screen app that's no longer true. I've left it as is; tell me what wording you want.
+That inbox item was the helper's report for 666's cloud test, which I've already committed and started, so I've marked it done. The test is still running and I'm still waiting on it. Once it passes and the public site shows v1608, I'll post the 666 card.
