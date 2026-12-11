@@ -1,5 +1,11 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1796720420,
+        "message":  "この間にまとまった知らせ 2本\n\n［👀 見てください（返事不要）］\n枠 553：Fable の司令塔と Opus の働き手3人を組み込む\n枠 553 済み：司令塔（fable）と働き手3人（opus）を .claude/agents/ に置き、job-sync の shirei／hataraki と shirei-ledger.tsv、パネル v300 の行、CLAUDE.md 作法53 四を入れた。試し T2（24組）は司令塔の割りで三本14分（一本なら18.5分）・漏れ0。S1 は「割らない」。使った分 セッション4→9%・Fable 0→1%。橋の札 17:57。\nファイル: C:/Users/user/.claude/job-sync.js・inbox-watch.ps1・use-snap.js・shirei-ledger.tsv／.claude/agents/*.md・panel.html・panel-core.js・panel-check.js・panel-ver.txt・CLAUDE.md（b00ce525a）\n実測: 公開 panel-ver 300／panel-check --static ✓235 ✗0 91秒／T2 17:41:51〜17:55:42\n実機: パネルの今の仕事の箱で、割りの一行の下に「司令塔（fable）：…」と「hataraki-N（opus）：何を・N分・済」の行が、隣の小さい字と同じ大きさで出ていれば合格。版は panel v300\n\n［✅ 終わりました（返事不要）］\n写せます（4件）",
+        "eid":  "e1796720418"
+    },
+    {
         "title":  "🪟 見張りが止まっています（最後の記録 17:42・12分前）",
         "time":  1796720066,
         "message":  "見張り（watch-notify）の記録が 12分 途切れています。\n最後の記録 2026-12-08 17:42:04\n\n＊居座っていた回は落としました。次の分の回から戻るはずです。\n＊どの段で止まったかは ~/.claude/watch-step-log.txt にあります。\n",
@@ -292,11 +298,5 @@
         "time":  1796626862,
         "message":  "件名: 枠 517：判定の一言の方言の声 2566本を雲で作る\n走りの一覧を引いても、workflow=voice-m4a.yml・repo=koushu-handan・sha=36b16ed23 の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
         "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1796625544,
-        "message":  "枠 513 の続き：片付けた声 281本を雲で作り直して戻す（y1207-1423 にヨシ）\n\n完了: 枠 513 の続き（y1207-1423 にヨシ）：枠 507 が片付けた声のうち端末が今も頼む 281本を片付けの名簿から外し、雲で作って公開の台帳に載せた（公開で advy-09417b60 が 200）。端末の頼み方で数えた欠けは 11,436 の名のうち 0。棚56 を閉じた。棚46 は実機のエラーの記録を見てから閉じる。\nファイル: voice-archived.txt voice-used.txt\n実測: 281本 作った・欠け 0/11,436・公開 200",
-        "eid":  "e1796625540"
     }
 ]
