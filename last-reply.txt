@@ -1,9 +1,9 @@
-刻: 2026-12-11 23:23:49
+刻: 2026-12-11 23:26:05
 件名: 枠 681（本体だけ）：⚙️ の BGM・効果音の後に「数の声：ON／OFF」（countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない
 
-Nothing has gone to your gate yet: the cloud is rerunning the flip and the shutter segments together. The 681 count-voice button is in the app as v1614, and a helper is writing its cloud test.
+The helper has written the 681 cloud test (tile taps and the ⚙️ button in a real browser). Its source checks pass locally, but it couldn't do the browser part here (no Playwright on this machine), so that runs for the first time in the cloud now. I committed and pushed it; results are due in about 8 minutes.
 
-- **676/677, flipping the attack girl:** the comparison image shows all 30 frames mirrored, with 攻め and 判定エンジン left where they were. One automated check was stricter than the GIF colour handling allows, so I've made the flip use a colour palette per frame, like the original, and it's rerunning.
-- **678/679, the shutter:** that run passed every check. Every verdict, including a repeated one, shows 判定中 → opens on the girl → 9 s → closes on 準備中. The mascot also opens on 準備中 before any verdict. The gate-side playlist change is committed, but it's not on your gate yet.
-- **680, restarting the gate:** once the rerun passes, I'll copy the new segments into the gate kit and rebuild its zip. After that the full gate test runs in the cloud. Then I'll back up your gate, swap the files in, and restart it once. Its address may change on restart.
-- **681, 数の声：ON／OFF:** committed and pushed as v1614. I'll confirm it's live on the public site after the cloud test is back.
+- **Waiting on:** the 681 test, the cloud rerun of the 676 flip and the 678/679 shutter segments, and the public site showing v1614.
+- **After that:** I'll post the 681 card. If the rerun is clean, I'll put the new segments into the gate kit and run the full gate test in the cloud. Then I'll back up your gate, swap the files in, restart it once and post the 676–680 card.
+
+Nothing on your gate has changed yet.
