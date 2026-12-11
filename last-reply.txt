@@ -1,17 +1,13 @@
-刻: 2026-12-11 16:01:11
-件名: 枠 652：本体の「判定」の釦でもマスコットの絵を替える（650・651 と一緒に）
+刻: 2026-12-11 16:15:28
+件名: 枠 654：653 を止める（急ぎ）
 
-651 is only partly done: I found why the mascot reverted, but couldn't measure how long it takes to switch from attack to defend. The card is on the bridge (16:00).
+Nothing needed undoing for 654: frame 654 cancelled 653 before I started on it, and I've posted a card saying so (16:14).
 
-- **Why the mascot went back to waiting at 15:33:** when a voice request fails to read the hand, the gate deliberately resets the mascot to "waiting" (`matsu`). This has been the design since frames 625–627. Your two taps at 15:30 both came back 「手牌が見つかりません」 and triggered it.
-- **Why defend never showed:** your 15:3x defend came from the app's own 判定 button, which doesn't go through the gate. The gate recorded no verdict at all after the 15:04:56 attack.
-- **A change I undid:** hataraki-1 removed that reset line. Since 651 didn't ask for it, I put it back, so the gate code and your running gate are unchanged. If you'd rather a failed read leave the last picture up, it's a one-line change, but it needs a frame.
-- **What the cloud tests measured (3 runs):** after an attack verdict, the mascot switched to attack 1.0 s after the gate's reply (2.65 s from the start of the request).
-- **Not measured: attack to defend.** I tried two defend hands, including one your own gate judged defend on 11-29. The cloud gate read both correctly but judged them attack, so there was no defend to time. Finding out why means running the app's judgement in a test copy, which is a separate investigation. The second run also failed partway when a local request to the test gate didn't connect; the third got past that.
-
-I only changed the two test scripts (commits b87381b67 and e44f18072); the app and the gate are untouched. I didn't resend the mascot link, because the gate's address hasn't changed since 14:05.
+- **What 653 left behind:** only the bridge receipt and a ledger line. I closed that line as cancelled by 654.
+- **What stayed unchanged:** main is still 651's test commit (e44f18072) and the app is v1601. I didn't touch the gate code or your running gate, which is still the 14:04 copy and hasn't been restarted. Nothing was published.
+- **Ledger fix:** card-out had marked 650 and 651 as done again, so I set both back to 未了.
 
 残り3件:
-1. 650 waits on your choice of 甲, 乙, 丙 or 丁 on the 15:30 card (how the app learns the gate's address).
+1. 650 waits on your choice of 甲, 乙, 丙 or 丁 (15:30 card).
 2. 652 waits on the same choice, plus a key that only lets the app change the mascot picture.
-3. 651's attack-to-defend timing is 未了 in the ledger.
+3. 651's attack-to-defend switch time isn't measured: the cloud gate judges both defend test hands as attack.
