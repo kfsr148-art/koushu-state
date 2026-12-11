@@ -1,9 +1,8 @@
-刻: 2026-12-11 17:04:13
+刻: 2026-12-11 17:14:18
 件名: 枠 656：655 に足す。「マスコット」の釦を確かに Safari で開く
 
-v1603 isn't live yet, so I haven't added the publish line to the 655/656 card.
+v1603 is live, so frames 655 and 656 are fully done. At 17:13 the public `ver.txt` and the app page itself both returned 1603, and the page includes the new Safari-link code. I added that confirmation to the bridge as a short card under the 17:00 one.
 
-- **Published:** the public site showed v1602 at 17:03. That release has the two new buttons, the paste-once setup and the picture switching.
-- **Not yet published:** v1603 (the Safari link from the home-screen app) passed its check and its deploy step reported success. The public `ver.txt` and the app page itself both still say 1602.
+Earlier, at 17:03, v1602 was already public and v1603 had passed its check, but the site still showed 1602; the next publish caught it up.
 
-I've registered a wait on the next publish run (commit a42be3b1b). It publishes the current main, which includes v1603. When it finishes I'll check the public version again and add one line to the card.
+All waits are cleared. 残り0件.
