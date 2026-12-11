@@ -1,8 +1,16 @@
-刻: 2026-12-11 15:22:56
-件名: 枠 649：648 を取り消す（急ぎ）
+刻: 2026-12-11 15:31:21
+件名: 枠 650：声の入切とマスコットの小窓の釦を、場面の下へ移す（急ぎ）
 
-Frames 648 and 649 are closed. 649 cancelled 648, the notification-picture idea, and you're keeping the existing mascot window. 649 arrived before I'd changed anything (I had only read code), so there was nothing to revert.
+I didn't build frame 650, and it stays open. Nothing in the app, the phone gate or your shortcut changed; the app is still v1601.
 
-main is still at v1601 and your phone gate still matches it, with no `now.gif` endpoint and no GIFs added. The gate stays in 「マスコットだけ」 mode. The mascot page link is the one I resent in your notifications at 15:08.
+**Why I stopped:** the new マスコット button would need the gate's current address. The app has no way to get it. Since 642 it no longer holds the ntfy topic, the key or the gist link. The home-screen app also can't see anything opened in Safari. Every way to get the address adds work for you or puts something secret in public, and the frame rules out both. It said to stop with a card in that case. I didn't move the 声 button on its own either, since the two buttons are one layout decision.
 
-One card covering both frames is on the bridge, and nothing else is waiting.
+**Options, also on the card (rev 1656):**
+- **甲:** the gate's setup page shows the gist link (no key), and you paste it into the app once. The button then reads the current address from the gist and opens `/mascot` in Safari. The only extra work is that one paste.
+- **乙:** add a step to the shortcut that copies the address to the clipboard after each judgement, and the button reads it from there. iPhone asks to confirm 「ペースト」 every time the page reads the clipboard.
+- **丙:** the button just shows one line telling you to open the mascot page from the notification. No extra work, but it doesn't open the page itself.
+- **丁:** publish the address somewhere public, such as a page on github.io. `/mascot` needs no key and shows no verdict details, but the address has been treated as secret until now.
+
+Once you pick one, I'll do the whole frame in one go: both buttons under the scene, removing them from ⚙️, and rewriting the manual's mascot-window section.
+
+I also fixed the order ledger: closing the job had automatically marked 650 as done (済), and it now shows unfinished (未了) with the reason. 650 is the only open item.
