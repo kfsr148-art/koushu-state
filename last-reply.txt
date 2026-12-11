@@ -1,13 +1,8 @@
-刻: 2026-12-11 16:15:28
-件名: 枠 654：653 を止める（急ぎ）
+刻: 2026-12-11 16:33:14
+件名: 枠 655：場面の下の声の入切とマスコットの釦（本人と決めた形・654 の後に）
 
-Nothing needed undoing for 654: frame 654 cancelled 653 before I started on it, and I've posted a card saying so (16:14).
+Frame 655 is received and started. The bridge has its receipt and the ledger has its line. The job has 8 steps, estimated at 90 minutes.
 
-- **What 653 left behind:** only the bridge receipt and a ledger line. I closed that line as cancelled by 654.
-- **What stayed unchanged:** main is still 651's test commit (e44f18072) and the app is v1601. I didn't touch the gate code or your running gate, which is still the 14:04 copy and hasn't been restarted. Nothing was published.
-- **Ledger fix:** card-out had marked 650 and 651 as done again, so I set both back to 未了.
+I've read the app's editing rules (SKILL.md), which I need before changing the app. The coordinator is still working out how to split 655; I'll hand out the parts when it reports.
 
-残り3件:
-1. 650 waits on your choice of 甲, 乙, 丙 or 丁 (15:30 card).
-2. 652 waits on the same choice, plus a key that only lets the app change the mascot picture.
-3. 651's attack-to-defend switch time isn't measured: the cloud gate judges both defend test hands as attack.
+So far I've changed nothing in the app, the gate code or your running gate. Usage at 16:32 was 30% of the session and 68% of the week.
