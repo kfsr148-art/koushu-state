@@ -1,25 +1,16 @@
-刻: 2026-12-11 16:50:33
+刻: 2026-12-11 16:57:35
 件名: 枠 656：655 に足す。「マスコット」の釦を確かに Safari で開く
 
-657 is done and its card is on the bridge (16:48). Senko's digest now opens with a 「むだ帳の学んだ事」 section, taken from `senko/muda-*.md` (newest first, up to 10 lines). If the notebook can't be read, it shows 「むだ帳：読めなかった」 instead; I tested that case too.
+The new gate is installed in your gate folder and running, but its tunnel isn't up yet, so your phone can't reach it right now.
 
-**655 and 656 are waiting on one cloud gate test run** (48739613128), with the wait registered.
+- **Installed:** I backed up the old files to `backup-w655`, copied in the new `phone-gate.js`, `lib/mascot.js` and `README.md`, and restarted the gate at 16:55.
+- **Checked locally:**
+  - The paste string holds the address location and the picture key, not your passphrase.
+  - The picture endpoint answered 200 and switched the mascot to defend at 16:55:57.
+- **Tunnel blocked:** Cloudflare is refusing new quick tunnels with 429 (rate limit). This is on Cloudflare's side, not the new code. The gate retries every 20 s. When the tunnel opens, the gate sends you the new mascot page link itself.
+- **Cloud test results:**
+  - The first run confirmed the attack-to-defend switch. Through your shortcut button, the newest segment turns defend in 0.76 s (the whole playlist in 5.79 s). Through the app's picture endpoint it takes 1.01 s.
+  - That run's 655(b) failure was a wrong test expectation, not a gate fault: with a wrong key, the gate answers 200 with a spoken refusal (frame 593 design). The second run (48740236359) checks the refusal in the log instead, and it's still running.
+- **App:** v1603 is pushed, but the public site still shows 1601 while the cloud check runs.
 
-The app is v1603. The cloud check finished for both pushes, but the publish step was still running when I last looked. Nothing is confirmed live yet.
-
-**Correction to my 651 card:** I wrote that the gate read the defend hand correctly. It didn't. The test screen left small gaps between tiles, which broke the app's hand detection, so the gate read garbage that judged attack. hataraki-2 removed the gaps, and the test now compares what the gate actually read with the tiles placed. Your real gate wasn't affected, since real screenshots have no such gaps.
-
-**Also noticed, not changed:** a single isolated dora counts as 0.5, which falls into the "else" branch and needs only 2 good shapes. That's in the app's judgement code, so I left it alone; it needs a frame.
-
-New tests in this run:
-- the attack-to-defend switch time through both your shortcut button and the app's 判定 button;
-- the picture-only key: it's refused by the voice and judge paths, and only the picture endpoint answers the app's site;
-- the paste string, which must not contain the passphrase;
-- tapping anywhere on the mascot page starts PiP;
-- the Safari link (`x-safari-https:`) from the home-screen app.
-
-If the run passes:
-1. I back up your gate folder, copy in the new gate files, and restart the gate.
-2. I send you the new mascot page link if the address changes.
-3. I confirm the public version reads 1603.
-4. I post the 655/656 card.
+When I'm woken I'll check the second run, the tunnel, and the public version, then post the 655/656 card. Its draft is in `C:\Users\user\AppData\Local\Temp\claude\s\234122996498\scratchpad\card655.txt`.
