@@ -1,4 +1,8 @@
-刻: 2026-12-12 00:10:26
+刻: 2026-12-12 00:13:28
 件名: 枠 682（本体だけ）：「数の声：ON／OFF」を⚙️から外し、盤面の下の「声」「マスコット」の釦の隣へ同じ形で置き直す
 
-The frame 682 card can't be posted yet. It's waiting on the cloud test, which includes a screenshot of the row under the board, and on the public site showing v1615. Both should be back in about 8 minutes.
+Frame 682 is ready but not live yet: the public site still shows v1614 while the v1615 publish runs.
+
+The cloud test passed every check. Under the board the row now reads 声：ON | マスコット | 数の声：ON, with the new button matching the other two in height, font, padding and corner rounding. It's gone from ⚙️, and pressing it toggles ON/OFF without making a sound. With OFF, tile taps make no count voice while the cat tile still says ヨシ. With ON, or before you've ever set it, the count plays. I also checked the screenshot.
+
+I'll post the 682 card once the public site shows v1615, expected in about 12 minutes.
