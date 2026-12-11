@@ -1,19 +1,12 @@
-刻: 2026-12-11 21:17:00
+刻: 2026-12-11 21:25:46
 件名: 枠 672（671 の続き）：from=app で小窓が出た時の案内を下の線を右へなぞる動く絵と大きな字に・左上の矢印は小さく添える
 
-Frame 672 is on your gate now, but its cloud test is still running. Frame 671 is mostly confirmed, and v1612 still isn't on the public site (it shows v1611).
+Frame 671 is done and its card is on the bridge. Frame 672 is on your gate, but its cloud test is being re-run.
 
-**671 (the test result):**
-- **What passed:** the home-screen app opens Safari with the `from=app` address. The guide no longer mentions the shortcut. In real Safari, PiP actually opened and the arrow appeared, and it was hidden before that.
-- **What failed:** the last part, checking the page opened without `from=app`, crashed. This was the test, not the page: once Safari had a PiP window open, its automation stopped responding on the next page. I've made that part run first in the new test.
+- **671:** v1612 is live on the public site. The cloud tests passed every part of 671, using two runs between them.
+  - In the home-screen app, 「マスコット」 opens Safari at the mascot page with `?from=app`.
+  - The shortcut is gone from the guide.
+  - In real Safari, PiP opened and the arrow showed only for a page opened from the app.
+- **672:** the first test run already passed the "no guide without `from=app`" check, even with PiP open. It crashed on the other half: once PiP is open, Safari's automation can't move to a second page in the same session. I changed the test to check the `from=app` page first, then close Safari and start a fresh session before the second check. That run is going now.
 
-**672 (the new guide on the mascot page):** when the page was opened from the app and PiP starts, it now shows:
-- the large line 「下の線を右へなぞると配牌攻守判定に戻る」;
-- a page-size animated finger that slides left to right along a white line at the bottom, on repeat;
-- a small 「↖ 左上の◀を押しても戻る」 in the top-left.
-
-Before PiP starts it shows nothing. I checked screenshots in a narrow window and in landscape; the text wraps and the finger sits on the line. Your gate restarted at 21:15 with this page, and a full check over https passed. That check also set your mascot to attack.
-
-The new cloud test re-checks 671's app link and 672's guide. I'll post the 671 and 672 cards once it passes and v1612 is live.
-
-**For you on the iPhone:** in the home-screen app, press 「マスコット」. Safari opens the page; tap it for PiP, and the swipe guide should fill the page.
+The 672 card goes out once it passes.
