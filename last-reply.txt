@@ -1,4 +1,8 @@
-刻: 2026-12-11 19:37:21
+刻: 2026-12-11 19:44:50
 件名: 枠 666（665 の済みの後・試し）：standalone の「マスコット」は x-safari をやめ本体の中で開く・小窓が出た時も記録へ
 
-That inbox item was the helper's report for 666's cloud test, which I've already committed and started, so I've marked it done. The test is still running and I'm still waiting on it. Once it passes and the public site shows v1608, I'll post the 666 card.
+Part A of 666's cloud test passed. In the home-screen app, 「マスコット」 goes straight to the mascot page in the same window, with no Safari jump. Outside the home-screen app it still opens in a new window, as before.
+
+Part B (the PiP success and failure lines in your gate's log) failed, but the fault was in the test, not the page: it used the wrong WebDriver element key, so every click went to `element/undefined`. I've corrected the key and started a new run.
+
+The public site is still on v1607, so v1608 isn't live yet. I'll post the 666 card once that run passes and the site shows 1608.
