@@ -1,17 +1,13 @@
-刻: 2026-12-11 18:23:05
-件名: 枠 663：説明書「◆ 判定後のマスコット（小窓）」を 662 と揃える
+刻: 2026-12-11 19:17:27
+件名: 枠 664（手を付けず写すだけ・急ぎ）：マスコットの頁に絵が出ない訳を当てる写し
 
-Frames 658–663 are built and tested, and the card is posted on the bridge (18:21). Not live yet: the public site still shows v1604, and the publish run for v1605–v1607 is still going.
+Frame 664 is done. I collected the record without touching the gate or the app, and put it in `senko/w664-mascot.md` on the `senko` branch, with addresses and keys left out. The card is on the bridge (19:17).
 
-**What you can do now:** open `start-gate-setup` on your PC. It no longer starts a second gate; it shows a QR in its own window while your gate keeps running. Scan the QR with your iPhone, press 写す on the setup page, then paste into 「マスコット」. Pressing the notification 「配牌攻守判定のマスコットに貼る字」 also copies the string.
+What the record shows, for working out why the mascot page shows no picture:
 
-**Once v1605 is live**, your next press of 「マスコット」 will notice the wrong string and show the paste box again. Long-pressing the button opens it too. The wrong-to-correct path itself hasn't been run in a browser yet; it has only passed the syntax check.
+- **The gate can't tell us whether the page was opened.** It doesn't log loads of the mascot page or its picture stream. Since 18:00 it logged only four lines, none of them about the mascot page, the picture stream, picture changes, PiP or notify mode.
+- **Two outside requests to an unknown path,** at 19:00:59 and 19:01:56. The gate doesn't record which path, so they could be Safari asking for the page icon when the page loaded, but that's a guess.
+- **No verdicts since 18:00,** from either your shortcut or the app. So the gate had no reason to change the picture. The last picture change was at 16:55:57 (defend).
+- **Settings:** the notify mode is `mascot`. The gate has been running since 17:57:49 on an https address.
 
-**Tests:**
-- Gate test: the notice is sent once, isn't resent after a restart, and the string never appears in the log.
-- iPhone-type copy test: 10 PASS, 0 FAIL. 「写した」 appears only after a real copy.
-- ⚙️ guide: 30 PASS, 0 FAIL at 800×381 and iPhone landscape.
-
-**On your gate:** the paste-string notice went out at 17:37:36 (200). The QR hand-off returned the setup page with the correct string, and the gate kept running.
-
-When the site shows 1607 I'll add a publish line to the card and close the job.
+The push changed the `senko` branch, so a bell will fire for it; I'll close it as "no new frame". 残り0件.
