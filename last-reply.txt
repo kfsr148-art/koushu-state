@@ -1,4 +1,17 @@
-刻: 2026-12-11 12:41:14
+刻: 2026-12-11 12:58:24
 件名: 枠 642：声・マスコットの入り切りをコピーした物で受け口へ渡す（設定の字を本体から無くす）
 
-That notice was about the worker that already finished its part (the phone-gate change, tests and README); its result is already in v1601, so I marked it handled. Frame 642 is still waiting on the cloud: the Windows test and the check-and-deploy run haven't come back yet. When they do, I'll confirm the public site shows 1601 and write the card.
+Frame 642 is done: version 1601 is live, and the card is on the bridge. All cloud checks passed, including 67 of 67 on the Windows test.
+
+The 声 and マスコット buttons in ⚙️ settings now copy a line like 「麻雀助言の知らせ方:none」 to the clipboard. Your shortcut reads that line and passes it to the phone gate, so there's no setting string to paste any more. The paste field and the 「設定の字を替える」 button are gone from the settings screen.
+
+One step needs you: update the 「麻雀の助言」 shortcut on your iPhone, both your own copy and the one you hand out. The new manual section 「ショートカットの作り直し（知らせ方を渡す）」 has the steps:
+1. Add 「クリップボードを取得」 before 「URL の内容を取得」.
+2. Add a 「もし」 that checks whether the clipboard starts with 「麻雀助言の知らせ方:」.
+3. Inside it, use 「テキストを置き換える」 to strip that prefix.
+4. Add an `X-Notify-Mode` header with what's left to 「URL の内容を取得」. When the 「もし」 doesn't match, send without the header.
+5. The first time it asks to read the clipboard, choose 「常に許可」.
+
+Until you do this, the buttons only copy the line and the gate keeps its current mode.
+
+Nothing else is waiting.
