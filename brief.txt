@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 652：本体の「判定」の釦でもマスコットの絵を替える（650・651 と一緒に）
 sNow: 雲で回す (3/5)
 mikomi: 40分 開始 15:32 書いた 15:36 終わり 16:16
@@ -9,6 +9,6 @@ rl: s 21% sr 19:00 w 67%
 fable: 6% リセット 12/14 20:00（API 15:38）
 card: 12/11 15:43:58 ✅ 終わりました（返事不要） / 司令塔：呼んでいない（650 と同じ所で作らずに止まる枠のため）
 ura: 下請け動作0／直近 15:39 Defend scree… 終、15:39 Trace mascot… 終、15:37 Split frame … 終／雲 走り0・直近 15:46 公開の後の試し 成功、15:44 w625 マスコットの小窓の試し＝受け口を起こして /masc…で落ちた、15:44 自動検査と配信 成…
-reply: 2026-12-11 15:43:18 枠 652：本体の「判定」の釦でもマスコットの絵を替える（650・651 と一緒…
-replyBody: I closed two inbox items. They're the finished notices for the two 651 helpers. Their results are already in hand: the cause of the mascot reset, and the new test scripts in commit b87381b67. The 651 
+reply: 2026-12-11 15:49:05 枠 652：本体の「判定」の釦でもマスコットの絵を替える（650・651 と一緒…
+replyBody: The first cloud run failed for a test reason, not a gate fault. The new "defend" test hand came out as attack, so the test never got to time the attack-to-defend switch. Everything else passed: 67 che
 wait: 0
