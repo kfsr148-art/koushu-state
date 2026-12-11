@@ -1,7 +1,16 @@
-刻: 2026-12-12 00:29:55
-件名: 枠 683：準備中のシャッターの絵に貼り紙の二行（端へ寄せておけます／配牌のとき引き出してね）・切れを作り直し受け口を一度起こし直す
+刻: 2026-12-12 00:33:12
+件名: 枠 682（本体だけ）：「数の声：ON／OFF」を⚙️から外し、盤面の下の「声」「マスコット」の釦の隣へ同じ形で置き直す
 
-Frame 683's note is on your gate, but the gate isn't reachable from outside yet. When it restarted at 00:28:58, the first tunnel attempt closed straight away. The gate retries automatically after 20 seconds; I'll check in about 5 minutes.
+Frame 683 is done and its card is on the bridge. Frame 682 still isn't on the public site.
 
-- **683 (note under 準備中):** the cloud rebuild passed every check. In the comparison image both lines of the note read clearly under 準備中 and don't touch it, and 判定中 has no note. The three 準備中 segments are in your gate (the old ones are in `backup-w683`), and the kit zip is updated and pushed. Next I need to see the tunnel come back and your address published, then check `/mascot` from outside before posting the 683 card.
-- **682 (数の声 under the board):** checks passed at 00:25, but GitHub Pages still serves v1614. Its card goes up once v1615 is live.
+**683, note under 準備中:** the gate is serving the new segment.
+- From outside, `/mascot` opens on the 準備中 shutter with the paper strip underneath it: 端へ寄せておけます / 配牌のとき引き出してね.
+- The tunnel closed once right after the 00:28:58 restart and reopened at 00:29:48 with a new address, which went out to your notifications as usual.
+- This time I didn't send a test verdict, so your mascot stayed on 準備中.
+- The external check script ended with one error, from a leftover line I didn't trim from the old check script. It's not a gate problem.
+
+**682, 数の声 button under the board:** the cloud check passed and the screenshot looks right. The public site still serves v1614, because three pushes in a row queued up the publish runs and the one carrying v1615 is still waiting. I'll post the card once `ver.txt` shows 1615, probably within about 12 minutes.
+
+**To try on the iPhone:**
+- **Mascot page:** reopen it. You should see 準備中 with the two-line paper strip under it, both on first open and after the shutter closes following a verdict. 判定中 shouldn't show the strip.
+- **App, once v1615 is live:** the row under the board should read 声 | マスコット | 数の声, and ⚙️ should no longer have it.
