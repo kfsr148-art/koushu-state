@@ -1,4 +1,9 @@
-刻: 2026-12-11 18:11:22
+刻: 2026-12-11 18:15:56
 件名: 枠 663：説明書「◆ 判定後のマスコット（小窓）」を 662 と揃える
 
-The inbox item was just the helper's report, which I've already acted on. The guide test is still running, and the public site still shows 1604, so I'm leaving the wait in place until both finish.
+Most of the 661 guide check passed, but one test was wrong, so I've corrected it and started a new run.
+
+- **What passed:** 29 checks. These covered the 800×381 screen and an iPhone held sideways. The new ⚙️ button is visible and at least 44px tall, nothing spills off the screen or overlaps, and the guide opens and closes.
+- **What failed:** only the upright iPhone case, which timed out. The app only works sideways and shows 「画面を横向きにしてください」 when upright, so ⚙️ can't be reached that way. That case now checks that the "turn sideways" screen appears instead.
+
+The public site still shows v1604. The publish checks for v1605–v1607 are queued or still running, so the cards wait until v1607 is live and the new run finishes.
