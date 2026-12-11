@@ -1,18 +1,12 @@
-刻: 2026-12-11 11:09:18
+刻: 2026-12-11 11:16:50
 件名: 枠 640：知らせ方を ⚙️ 設定の「声」「マスコット」二つのオンオフに（急ぎ）
 
-v1598 is built and pushed, but the cloud checks haven't finished, so frames 639, 640 and 641 aren't done yet. The Windows test of the phone gate has started, and I've set a watcher to bring me back when it finishes.
+v1599 is pushed. The cloud fast check is running on it now, and I've set a watcher to bring me back when it finishes. Frames 639, 640 and 641 stay open until the settings screen passes that check and the public site shows 1599.
 
-- **Settings screen:** in the app's ⚙️ settings, two new buttons, 「声：ON／OFF」 and 「マスコット：ON／OFF」, now sit next to 効果音, styled like the BGM and 効果音 buttons. Pressing one sends the new setting to the phone gate straight away, using the same signed message as 638.
-- **The four settings:** both on, voice only, mascot only, and both off. Both off is the new `none` from 641: the gate makes no voice, returns the advice as text with 200 (refusals come back as text too), and leaves the mascot as it was.
-- **Setting string:** the paste field only appears when a button is pressed and no setting string is stored. A small 「設定の字を替える」 button under the two toggles opens it again, so the string can be replaced or deleted.
-- **Manual page:** the three-way choice at the top of the 麻雀の助言の設定の仕方 page is gone, and the manual text now describes the two buttons.
-- **Tests:** the local unit tests pass for all four combinations, including that the gate accepts the app's own signature for each.
+v1598 failed the fast check on the settings screen at 568x320. The bottom of the right column reached 343px, 23px past the 320px bottom. The new 声・マスコット row and the separate 「設定の字を替える」 button below the grid made the column too tall. v1598 never went live; the public site still shows 1597.
 
-Still to do:
-1. Read the Windows test results, which flip all four settings from the app's code and check that both-off returns text with 200.
-2. Read the result of the fast check.
-3. Confirm the public ver.txt reads 1598.
-4. Post one card covering 639, 640 and 641.
+The Windows test of the phone gate passed on v1598, 61 PASS and 0 FAIL. That includes switching between all four settings, and that turning both off returns the advice as text with 200.
 
-Checking the new buttons on a real iPhone is your step, as before; the frame says not to wait for it.
+In v1599 I moved 「設定の字を替える」 into the grid's last row, next to ✕ 閉じる, so it adds no height. Close now takes one column instead of the full width. That is a placement choice, so the card will offer two alternatives:
+- put 「設定の字を替える」 inside the paste field, so it only appears when that field is open;
+- keep it below the grid as its own row and shrink the button spacing to fit.
