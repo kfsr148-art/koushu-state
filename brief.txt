@@ -4,11 +4,11 @@ subj: 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさな
 sNow: OFF で鳴らず絵の口へ送る・ON で鳴るを当てる (1/4)
 mikomi: 30分 開始 22:04 書いた 22:04 終わり 22:34
 omoteEnd: 22:34 (今の仕事 残り3段（始まり 22:04・見込み 30分（22:04 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 6.3分＝直近24時間の22枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
-uraEnd: 22:21 (下請け 1本（1本 15分＝直近24時間 65本の中央値）・雲 0本)
+uraEnd: 22:21 (下請け 1本（1本 15分＝直近24時間 65本の中央値）・雲 2本（流れごと：雲で回す 2.5分＝直近24時間 5本の中央値、自動検査と配信 3.4分＝直近24時間 5本の中央値）)
 rl: s 47% sr 12/12 00:00 w 77%
 fable: 6% リセット 12/14 20:00（API 22:00）
 card: 12/11 22:01:54 📦 公開の配りが1時間に 8回 / 直近1時間の公開の配りが 8回になりました（緩い上限は1時間に10回）。
-ura: 下請け1本動作中（675: cloud tes…）／直近 21:05 671: cloud t… 終、20:21 670: cloud t… 終、19:35 666: cloud t… 終／雲 走り0・直近 21:57 公開の後の試し 成功、21:54 w673 マスコットの頁の上の案内は一行目だけ 成功、21:56 …
+ura: 下請け1本動作中（675: cloud tes…）／直近 21:05 671: cloud t… 終、20:21 670: cloud t… 終、19:35 666: cloud t… 終／雲 雲で回す 走行中（22:05〜）・自動検査と配信 走行中（22:05〜）・直近 21:57 公開の後の試し 成功、21:54 …
 reply: 2026-12-11 22:06:22 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさない（絵の口へは送る）
-replyBody: Frame 675's fix is pushed as v1613 but not live yet, and it isn't tested yet. With 声：OFF (mascot only, or nothing), a verdict no longer plays the voice, but the mascot picture on your gate still switc
+replyBody: Frame 675's fix is pushed as v1613 but not live yet, and it isn't tested yet. With 
 wait: 0
