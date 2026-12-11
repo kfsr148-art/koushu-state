@@ -1,10 +1,6 @@
-刻: 2026-12-11 15:37:44
+刻: 2026-12-11 15:38:03
 件名: 枠 652：本体の「判定」の釦でもマスコットの絵を替える（650・651 と一緒に）
 
-Both workers are running:
-- **hataraki-1** is tracing why the mascot's state reverted to `matsu` (waiting) with no verdict logged. It will fix the gate only if it finds the cause in the code.
-- **hataraki-2** is building a defend test screen and a cloud test that times the switch from attack to defend.
+I've listed the gate's log from 15:00 onward and saved it for the card. There was one verdict, attack at 15:04:56, and nothing after it except two failed reads at 15:30 (「手牌が見つかりません」) and two unmatched GETs. So no defend verdict ever reached the gate.
 
-When they report back, I'll check their changes, run the cloud test once, and post the 651 card with the measured switch time. Your phone gate and the app are untouched so far.
-
-650 and 652 are on hold: both need the gate's address in the app, and 652 also needs a key. They wait on your choice among 甲, 乙, 丙 and 丁 on the 650 card.
+The next steps belong to the two workers, so I'm waiting for their reports.
