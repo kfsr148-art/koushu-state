@@ -1,22 +1,8 @@
-刻: 2026-12-11 23:53:30
-件名: 枠 676・677：攻めの絵の女の子だけを 30 コマ全部で左右反転（字はそのまま）・seme の切れを作り直し・受け口を起こし直す
+刻: 2026-12-12 00:07:37
+件名: 枠 682（本体だけ）：「数の声：ON／OFF」を⚙️から外し、盤面の下の「声」「マスコット」の釦の隣へ同じ形で置き直す
 
-Frames 676–681 are all done, with cards on the bridge. Your gate was restarted once, at 23:50, and is running the new mascot.
+Frame 682 is in as v1615, committed and pushed: 数の声：ON／OFF is no longer in ⚙️ and now sits under the board, right after マスコット. It uses the same button style as 声 and マスコット, and it still only switches off the tile-count voice.
 
-- **676/677, flipped attack girl:** only the girl is mirrored, in all 30 frames, so she now faces the same way as the defend girl. 攻め, 判定エンジン and the frame are unchanged. The cloud's pixel check also caught her sitting one pixel too high, and that's fixed.
-- **678, shutter:** every verdict, including one that repeats the last answer, now shows the shutter closing with 判定中 and then opening on the answer girl. It works for verdicts arriving through `/advice` and through `/mascot/pic`. If the same verdict arrives through both within 3 seconds, the shutter runs only once.
-- **679, 準備中:** after 9 seconds of the girl (three 3-second loops), the shutter closes on 準備中 and stays closed until the next verdict. Opening the mascot before any verdict also starts on 準備中, so the old 待つ picture isn't used any more.
-- **680, gate restart:** I checked it from outside over https:
-  - `/mascot` and the playlist open, and all 17 segments are served.
-  - The playlist starts on 準備中.
-  - A test attack verdict ran 判定中 → open → attack girl. That probe switched your mascot to the attack girl once; it has since closed back to 準備中.
-  - The old mascot code and segments are kept in `backup-w676` inside the gate folder.
-- **681, 数の声：ON／OFF:** v1614 is live on the public site. The new button sits right after 効果音 in ⚙️.
-  - With it OFF, tapping tiles doesn't read the count aloud, but the cat tile still says ヨシ.
-  - Pressing the button itself makes no sound.
+I put it after マスコット rather than between the two; "next to them" didn't say which side, and it can move if you prefer.
 
-**To try on the iPhone:**
-- **Mascot:** reopen it. It should show the shutter with 準備中. After a verdict you should get 判定中 → it opens → the girl → it closes on 準備中 after 9 seconds. The attack girl should face the other way from before.
-- **App:** reopen it so it loads v1614. Turn 数の声 to OFF and tap a few tiles: they should stay silent.
-
-Nothing is left on the queue.
+A helper is writing the cloud check for the new spot. It confirms the button lines up with マスコット at the same size and is gone from ⚙️, and that pressing it toggles ON/OFF silently. With OFF, tiles stay quiet but ヨシ still plays. It also takes a screenshot of the row. I'll run it once it's back, check the screenshot, confirm the public site shows v1615, then post the card.
