@@ -1,8 +1,9 @@
-刻: 2026-12-11 23:09:23
-件名: 枠 676・677：攻めの絵の女の子だけを 30 コマ全部で左右反転（字はそのまま）・seme の切れを作り直し・受け口を起こし直す
+刻: 2026-12-11 23:23:49
+件名: 枠 681（本体だけ）：⚙️ の BGM・効果音の後に「数の声：ON／OFF」（countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない
 
-Frames 676/677 aren't done yet. The first cloud run failed straight away because ffmpeg wasn't installed on the cloud machine, and my script didn't catch that. I've fixed it, and the rerun should report back in about 6 minutes.
+Nothing has gone to your gate yet: the cloud is rerunning the flip and the shutter segments together. The 681 count-voice button is in the app as v1614, and a helper is writing its cloud test.
 
-Once it's back, I'll check the comparison image myself. If it's right, I'll back up the current attack segments, swap in the new ones, rebuild the kit zip, restart the gate and post the card.
-
-**Frame 678 has arrived and is queued after 676/677.** It adds a 2-second shutter before every verdict: it closes showing 判定中, then opens on the attack or defend girl. The frame says not to restart the gate for this one until you say 「やってよい」. So when 678 is built, I'll post a card and wait for that before restarting.
+- **676/677, flipping the attack girl:** the comparison image shows all 30 frames mirrored, with 攻め and 判定エンジン left where they were. One automated check was stricter than the GIF colour handling allows, so I've made the flip use a colour palette per frame, like the original, and it's rerunning.
+- **678/679, the shutter:** that run passed every check. Every verdict, including a repeated one, shows 判定中 → opens on the girl → 9 s → closes on 準備中. The mascot also opens on 準備中 before any verdict. The gate-side playlist change is committed, but it's not on your gate yet.
+- **680, restarting the gate:** once the rerun passes, I'll copy the new segments into the gate kit and rebuild its zip. After that the full gate test runs in the cloud. Then I'll back up your gate, swap the files in, and restart it once. Its address may change on restart.
+- **681, 数の声：ON／OFF:** committed and pushed as v1614. I'll confirm it's live on the public site after the cloud test is back.
