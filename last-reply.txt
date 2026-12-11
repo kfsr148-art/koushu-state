@@ -1,15 +1,13 @@
-刻: 2026-12-11 20:19:49
+刻: 2026-12-11 20:22:09
 件名: 枠 670（668・669 の後）：standalone の「マスコット」はショートカット「マスコットを浮かせる」を開く・取説に作り方の三段
 
-Frames 668 and 669 are pushed but not live yet. The public site still shows v1608; publishing of the newer versions is in progress.
+None of 668–670 is live yet. The public site still shows v1608. Four publish checks are queued behind each other, one for each push from v1609 onward.
 
-- **668:** the PiP button on your gate's mascot page now reads 「押して画面の上に浮かせる」. I restarted your gate at 20:14, and it now serves the new label. The 「マスコットの使い方」 guide says it too. In the 868 work I also changed the help, but you then asked to leave the help alone.
-- **669:** the help text and its picture of the button are back to exactly what they were before 668. That's v1610.
+**Where each frame stands:**
+- **668 (button label):** your gate is restarted and already shows 「押して画面の上に浮かせる」. In the app, only the guide has the new label; that part is waiting on publishing.
+- **669:** in v1610 the help text and its picture of the button are back to exactly what they were before 668, as you asked.
+- **670 (shortcut):** v1611 is pushed with the shortcut button and the three build steps in 「マスコットを浮かせる」's guide entry.
 
-**670** is v1611, pushed, and its local test passes:
-- **Button:** in the home-screen app, 「マスコット」 now runs a shortcut named 「マスコットを浮かせる」 and passes it the gate's mascot address. In Safari and on the PC it opens the page as before.
-- **Guide:** 「マスコットの使い方」 now tells you how to build that shortcut once, in three steps: open the input URL in Safari, wait 6 seconds, open 配牌攻守判定.
+The helper's cloud test for 670 is committed and running now. It checks that the home-screen button opens the 「マスコットを浮かせる」 shortcut with your gate's address, that Safari still opens the page in a new window, and that the guide shows the three steps.
 
-A helper is writing the cloud test that confirms the button and those three steps. Once v1611 is live and that test passes, I'll post the cards for 668–670.
-
-For you to do: build the shortcut on the iPhone, then press 「マスコット」 in the home-screen app.
+Once that test passes and the public site shows 1611, I'll post one card each for 668, 669 and 670.
