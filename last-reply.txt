@@ -1,10 +1,7 @@
-刻: 2026-12-12 00:17:45
+刻: 2026-12-12 00:29:55
 件名: 枠 683：準備中のシャッターの絵に貼り紙の二行（端へ寄せておけます／配牌のとき引き出してね）・切れを作り直し受け口を一度起こし直す
 
-Frame 683's note is drawn and the cloud is rebuilding the shutter segments, about 7 minutes; nothing on your gate has changed yet.
+Frame 683's note is on your gate, but the gate isn't reachable from outside yet. When it restarted at 00:28:58, the first tunnel attempt closed straight away. The gate retries automatically after 20 seconds; I'll check in about 5 minutes.
 
-- **The note:** a small cream paper strip with a thin border sits just below 準備中, which keeps its size. It holds two lines in dark text: 端へ寄せておけます and 配牌のとき引き出してね. It doesn't move.
-- **Where it shows:** wherever the shutter rests on 準備中, both when the mascot first opens and after it closes following an answer. The 判定中 picture and the girls are unchanged.
-- **The cloud check:** it confirms the paper is there with readable text and doesn't touch 準備中. It also confirms 判定中 has no paper, and that the closed frame after an answer matches the resting picture. I'll also look at the comparison image myself.
-- **After it passes:** I'll back up your gate, swap in the new 準備中 segments, restart it once and check from outside that `/mascot` opens. The gate's address may change on restart.
-- **Frame 682:** the 数の声 button under the board has passed its cloud check, but the public site still shows v1614 instead of v1615. Its card goes up once v1615 is live.
+- **683 (note under 準備中):** the cloud rebuild passed every check. In the comparison image both lines of the note read clearly under 準備中 and don't touch it, and 判定中 has no note. The three 準備中 segments are in your gate (the old ones are in `backup-w683`), and the kit zip is updated and pushed. Next I need to see the tunnel come back and your address published, then check `/mascot` from outside before posting the 683 card.
+- **682 (数の声 under the board):** checks passed at 00:25, but GitHub Pages still serves v1614. Its card goes up once v1615 is live.
