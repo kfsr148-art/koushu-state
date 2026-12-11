@@ -1,14 +1,15 @@
-刻: 2026-12-11 20:07:19
-件名: 枠 667（手を付けず写すだけ・急ぎ）：小窓にならなかった時の受け口の記録の写し
+刻: 2026-12-11 20:19:49
+件名: 枠 670（668・669 の後）：standalone の「マスコット」はショートカット「マスコットを浮かせる」を開く・取説に作り方の三段
 
-Frame 667 is done. I copied your gate's log from 19:55 onward to `senko/w667-pip.md` on the `senko` branch, with addresses and keys left out, and changed nothing else. The card is on the bridge (20:08).
+Frames 668 and 669 are pushed but not live yet. The public site still shows v1608; publishing of the newer versions is in progress.
 
-**What the log shows:**
-- **The picture now works:** in all 10 PiP attempts (20:03:54–20:04:31) the video had loaded and was playing (`rs=4`, no errors). So the 665 fix did its job.
-- **PiP was refused every time:** 6 times with "NotSupportedError" and 4 times with "NotAllowedError". Every attempt came from a page opened inside the home-screen app (`display-mode=standalone`) on iOS 18.7.
+- **668:** the PiP button on your gate's mascot page now reads 「押して画面の上に浮かせる」. I restarted your gate at 20:14, and it now serves the new label. The 「マスコットの使い方」 guide says it too. In the 868 work I also changed the help, but you then asked to leave the help alone.
+- **669:** the help text and its picture of the button are back to exactly what they were before 668. That's v1610.
 
-**Likely reason:** iOS doesn't appear to allow video PiP for a page opened inside a home-screen app. My 666 change, opening the page in the app instead of in Safari, is what put it there. The 656 behaviour, opening in Safari via `x-safari-https:`, should have PiP available. That's inferred from the log, not tested on an iPhone.
+**670** is v1611, pushed, and its local test passes:
+- **Button:** in the home-screen app, 「マスコット」 now runs a shortcut named 「マスコットを浮かせる」 and passes it the gate's mascot address. In Safari and on the PC it opens the page as before.
+- **Guide:** 「マスコットの使い方」 now tells you how to build that shortcut once, in three steps: open the input URL in Safari, wait 6 seconds, open 配牌攻守判定.
 
-**Your decision:** go back to opening the mascot page in Safari? I haven't changed anything yet, because 666 asked for the in-app version. If you say go back, it's a one-line change to the app plus a publish. Your gate's page can stay as it is.
+A helper is writing the cloud test that confirms the button and those three steps. Once v1611 is live and that test passes, I'll post the cards for 668–670.
 
-The push to `senko` will fire one bell, which I'll close as "no new frame". 残り0件.
+For you to do: build the shortcut on the iPhone, then press 「マスコット」 in the home-screen app.
