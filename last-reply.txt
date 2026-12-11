@@ -1,8 +1,21 @@
-刻: 2026-12-11 16:33:14
-件名: 枠 655：場面の下の声の入切とマスコットの釦（本人と決めた形・654 の後に）
+刻: 2026-12-11 16:43:32
+件名: 枠 656：655 に足す。「マスコット」の釦を確かに Safari で開く
 
-Frame 655 is received and started. The bridge has its receipt and the ledger has its line. The job has 8 steps, estimated at 90 minutes.
+The app is pushed: v1602 (aca6496cc) for 655, then v1603 (fde892b87) for 656. The cloud check of the app runs on each push.
 
-I've read the app's editing rules (SKILL.md), which I need before changing the app. The coordinator is still working out how to split 655; I'll hand out the parts when it reports.
+- **655, app:** the voice and mascot buttons are gone from ⚙️. Under the tile board there are now two buttons:
+  - 「声：ON／OFF」: ON is voice plus mascot, OFF is mascot only. It still sends the setting through the clipboard, as before.
+  - 「マスコット」: the first time, it asks you to paste a one-time string, which holds no passphrase. After that it finds the gate's current address and opens the mascot page.
+- **After each judgement**, the app sends attack or defend to the gate's new picture-only endpoint, so the mascot changes on the app's own 判定 button too.
+- **655, gate:** I added that endpoint. Its key is derived from the passphrase but works only for changing the picture, and it's the only endpoint that accepts requests from the app's site (CORS).
+- **Paste string and PiP:** the setup page now shows the string to paste with a copy button. On the mascot page, tapping anywhere starts PiP (the floating window).
+- **Manual and in-app help:** both describe the new buttons.
+- **656:** from the home-screen app, 「マスコット」 opens the page in Safari via `x-safari-https:`; elsewhere it stays plain https.
 
-So far I've changed nothing in the app, the gate code or your running gate. Usage at 16:32 was 30% of the session and 68% of the week.
+One thing to check on the card: I read 「場面の下」 as 「盤面の下」 (likely misheard), the empty cell under the board in landscape. If you meant somewhere else, it's a small move.
+
+Still to do:
+- hataraki-2 is finishing the cloud tests: the defend hand from 651, the new endpoint, and the 656 Safari link.
+- Then one gate cloud run.
+- Then I copy the new gate into your gate folder, keeping a backup, and restart it.
+- Then the card.
