@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 678：判定のたびにマスコットへ2秒のシャッター演出（閉まって「判定中」→開いて答えの子）・受け口の起こし直しは本人の「やってよい」まで…
+subj: 枠 679（678 に足す）：答えの子を9秒流したらシャッターが閉まり「準備中」で次の判定まで止める・開いた直後も準備中から
 sNow: 受け口の目録の流れを読む (0/6)
-mikomi: 60分 開始 23:07 書いた 23:09 終わり 12/12 00:09
-omoteEnd: 00:09 (今の仕事 残り6段（始まり 23:07・見込み 60分（23:09 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 7.2分＝直近24時間の23枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24…)
+mikomi: 30分 開始 23:07 書いた 23:15 終わり 23:45
+omoteEnd: 23:45 (今の仕事 残り6段（始まり 23:07・見込み 30分（23:15 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 7.2分＝直近24時間の23枠の中央値・合図2件は数えない）・見込みと実測の比 1（直近24…)
 uraEnd: 23:16 (下請け 0本（1本 15分＝直近24時間 67本の中央値）・雲 1本（流れごと：自動検査と配信 7.4分＝直近24時間 5本の中央値）)
 rl: s 61% sr 12/12 00:00 w 78%
 fable: 6% リセット 12/14 20:00（API 23:04）
 card: 12/11 22:40:14 👀 見てください（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 22:29 675: cloud t… 終、21:05 671: cloud t… 終、20:21 670: cloud t… 終／雲 自動検査と配信 走行中（23:08〜）・直近 23:12 公開の後の試し 成功、23:10 雲で回す 成功、23:04 雲で回す 成功
 reply: 2026-12-11 23:09:23 枠 676・677：攻めの絵の女の子だけを 30 コマ全部で左右反転（字はそのま…
-replyBody: Frames 676/677 aren't done yet. The first cloud run failed straight away because ffmpeg wasn't installed on the cloud machine, and my sc
-wait: 1
+replyBody: Frames 676/677 aren't done yet. The first cloud run failed straight away because ffmpeg wasn't installed on the cloud machine, and my script didn't catch that. I've fixed it, an
+wait: 2
