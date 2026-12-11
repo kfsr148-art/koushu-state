@@ -1,8 +1,12 @@
-刻: 2026-12-11 22:36:22
+刻: 2026-12-11 22:39:21
 件名: 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさない（絵の口へは送る）
 
-Frame 675 (v1613) has passed every publish check, but the public site still serves v1612, so its card is still waiting.
+Frame 675 is done: v1613 is live, the live page contains the fix, and the card is on the bridge.
 
-The cloud's after-publish check reported "v1613 ok", yet three fresh reads of the public site in a row returned 1612. The live app also doesn't contain the fix yet. It's probably GitHub Pages being slow to switch over, as happened with v1611.
+When 声：OFF is set, a verdict no longer plays a voice, but the mascot picture still changes. 声：ON (or never having pressed it) works as before. Music, sound effects, your gate, the help and the guide are unchanged.
 
-I'll check again in about 8 minutes. If it's still 1612 then, I'll find out what that after-publish check actually looked at.
+The cloud test passed all 14 checks, including the four cases where it actually ran a verdict.
+
+To try it on the iPhone: reopen the app so it loads v1613, set 声：OFF and judge a hand. It should stay silent while the mascot picture changes.
+
+残り0件.
