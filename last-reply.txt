@@ -1,12 +1,10 @@
-刻: 2026-12-11 22:39:21
-件名: 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさない（絵の口へは送る）
+刻: 2026-12-11 23:03:52
+件名: 枠 676・677：攻めの絵の女の子だけを 30 コマ全部で左右反転（字はそのまま）・seme の切れを作り直し・受け口を起こし直す
 
-Frame 675 is done: v1613 is live, the live page contains the fix, and the card is on the bridge.
+Frames 676 and 677 (flip the girl in the attack picture to face the same way as in the defend picture) are with the cloud now. Nothing has changed on your gate yet.
 
-When 声：OFF is set, a verdict no longer plays a voice, but the mascot picture still changes. 声：ON (or never having pressed it) works as before. Music, sound effects, your gate, the help and the guide are unchanged.
+- **What the job does:** it flips only the girl, in all 30 frames of the attack GIF. The 攻め and 判定エンジン text and the frame border stay exactly where they are. It then rebuilds the three attack video segments (seme-0〜2.ts) the same way as before.
+- **How it checks itself:** for every frame, it confirms the area outside the girl matches the original and the girl matches a mirror image of the original. It also lays out the start, middle and last frames, plus one frame from each new segment, next to the defend picture in one image.
+- **After the result comes back:** I'll look at that image myself. If the girl faces the same way as in the defend picture and the text isn't mirrored, I'll back up the current segments and swap in the new ones. Then I'll rebuild the gate kit zip, restart your gate and post the card. The gate's address may change when it restarts.
 
-The cloud test passed all 14 checks, including the four cases where it actually ran a verdict.
-
-To try it on the iPhone: reopen the app so it loads v1613, set 声：OFF and judge a hand. It should stay silent while the mascot picture changes.
-
-残り0件.
+I expect the cloud result in about 8 minutes, and I'll pick it up automatically.
