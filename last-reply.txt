@@ -1,6 +1,6 @@
-刻: 2026-12-11 12:32:08
-件名: 枠 640：知らせ方を ⚙️ 設定の「声」「マスコット」二つのオンオフに（急ぎ）
+刻: 2026-12-11 12:36:08
+件名: 枠 642：声・マスコットの入り切りをコピーした物で受け口へ渡す（設定の字を本体から無くす）
 
-I read the bridge again for the follow-up to the 12:27 signal. It's identical to the 12:27 read, so there's still no new frame, and I didn't write anything to the bridge.
+Frame 642 has come in, and I've started on it. Instead of pasting a setting string, the 声 and マスコット buttons will copy a marker 「麻雀助言の知らせ方:<both|voice|mascot|none>」 to the clipboard. The shortcut will read that marker and send it to the phone gate in an `X-Notify-Mode` header.
 
-Frames 639, 640 and 641 are done and version 1600 is live. Testing the new 声 and マスコット buttons on your iPhone is still left to you, and nothing else is pending.
+The paste field and the ntfy send are coming out of the app. The coordinator agent (司令塔) is now deciding how to split the work.
