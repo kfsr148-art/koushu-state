@@ -1,6 +1,4 @@
-刻: 2026-12-11 12:36:08
+刻: 2026-12-11 12:36:32
 件名: 枠 642：声・マスコットの入り切りをコピーした物で受け口へ渡す（設定の字を本体から無くす）
 
-Frame 642 has come in, and I've started on it. Instead of pasting a setting string, the 声 and マスコット buttons will copy a marker 「麻雀助言の知らせ方:<both|voice|mascot|none>」 to the clipboard. The shortcut will read that marker and send it to the phone gate in an `X-Notify-Mode` header.
-
-The paste field and the ntfy send are coming out of the app. The coordinator agent (司令塔) is now deciding how to split the work.
+Still waiting on the coordinator's split for frame 642, so no work has started yet. Once it's back, the two workers will draft the app change and the phone-gate change in parallel.
