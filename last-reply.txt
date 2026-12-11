@@ -1,12 +1,4 @@
-刻: 2026-12-11 12:40:32
+刻: 2026-12-11 12:40:47
 件名: 枠 642：声・マスコットの入り切りをコピーした物で受け口へ渡す（設定の字を本体から無くす）
 
-Frame 642 isn't finished: the code is in v1601 and pushed, but the cloud tests and publishing haven't come back yet. I've started the Windows test of the phone gate and set a watcher on the check-and-deploy run.
-
-What changed:
-- **App:** the 声 and マスコット buttons now copy a line like 「麻雀助言の知らせ方:none」 to the clipboard when pressed. The paste field, the setting string, and the ntfy send are gone. A message appears only if the copy fails, so the settings screen doesn't grow taller.
-- **Phone gate:** it switches the voice/mascot mode when a request with the right passphrase carries an `X-Notify-Mode` header. Without the header, or with an unknown value, it keeps the current mode. The ntfy-based switching is still there, since the frame didn't ask to remove it.
-- **Manual and README:** both have a new section on updating the shortcut: read the clipboard, and only when it starts with the marker, add the header; choose 「常に許可」 the first time it asks.
-- **Tests:** the three new app-side unit tests pass locally. The new phone-gate tests run only in the cloud: the four modes switching, and no switch with no header, an unknown value, or a wrong passphrase.
-
-You'll need to update the shortcut on your iPhone yourself, both your own copy and the one you hand out. That's the one step I can't do from here.
+Frame 642 isn't finished yet. v1601 is pushed, but the Windows test of the phone gate and the check-and-deploy run are still going in the cloud. I've marked the card step as waiting on them, and once both are back and the public site shows 1601, I'll write the card.
