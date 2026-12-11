@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待機中
+head: 札まとめ中、、、。
 subj: 枠 667（手を付けず写すだけ・急ぎ）：小窓にならなかった時の受け口の記録の写し
-sNow: 記録の 19:55 以降を伏せ字で写す (0/3)
+sNow:  (3/3)
 mikomi: 8分 開始 20:05 書いた 20:06 終わり 20:14
-omoteEnd: 20:14 (今の仕事 残り3段（始まり 20:05・見込み 8分（20:06 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 5.4分＝直近24時間の19枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時…)
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 5.2分＝直近24時間の20枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
 uraEnd: なし (下請け 0本（1本 15分＝直近24時間 64本の中央値）・雲 0本)
-rl: s 21% sr 12/12 00:00 w 75%
+rl: s 22% sr 12/12 00:00 w 75%
 fable: 6% リセット 12/14 20:00（API 20:06）
 card: 12/11 20:05:41 📦 公開の配りが1時間に 8回 / 直近1時間の公開の配りが 8回になりました（緩い上限は1時間に10回）。
 ura: 下請け動作0／直近 19:35 666: cloud t… 終、19:23 665: real Sa… 終、18:07 661: cloud o… 終／雲 走り0・直近 20:01 公開の後の試し 成功、20:02 札と状態の配信 成功、19:55 公開の後の試し 成功
-reply: 2026-12-11 19:54:38 枠 666（665 の済みの後・試し）：standalone の「マスコット」は…
-replyBody: Frames 665 and 666 are finished, and v1608 is live. Whether the picture now shows on your iPhone still needs your one tap. **What changed:** - **Home-screen app:** pressing 「マスコット」 now opens the masco
-wait: 1
+reply: 2026-12-11 20:07:19 枠 667（手を付けず写すだけ・急ぎ）：小窓にならなかった時の受け口の記録の写し
+replyBody: Frame 667 is done. I copied your gate's log from 19:55 onward to `senko/w667-pip.md` on the `senko` branch, with addresses and keys left out, and changed nothing else. The card is on the bridge (20:08
+wait: 0
