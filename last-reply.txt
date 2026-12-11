@@ -1,12 +1,6 @@
-刻: 2026-12-11 15:42:00
+刻: 2026-12-11 15:43:18
 件名: 枠 652：本体の「判定」の釦でもマスコットの絵を替える（650・651 と一緒に）
 
-Frame 651 is waiting on the cloud test (run 48730294023, due about 15:56).
+I closed two inbox items. They're the finished notices for the two 651 helpers. Their results are already in hand: the cause of the mascot reset, and the new test scripts in commit b87381b67.
 
-**Why the mascot went back to waiting:** after a failed voice request, the gate sets the mascot to `matsu` (waiting); that line has been there since frames 625–627. Your two failed reads at 15:30 (「手牌が見つかりません」) triggered it, and this is why the state was `matsu` at 15:33. Your defend verdict at 15:3x came from the app's own 判定 button, which never reaches the gate.
-
-**One thing I undid:** hataraki-1 deleted the line that resets the mascot to `matsu`. That changes behaviour 651 didn't ask for, so I reverted it, and the gate code is unchanged. If you'd rather a failed read leave the last picture up, it's a one-line change, but it needs a frame.
-
-**Test now in the cloud:** hataraki-2 added a defend hand to the test screens, plus a test that sends attack then defend. It checks the log reads attack→defend, that the playlist switches `seme`→`mamori`, and how many seconds the switch takes (it must be within 10). Only the two test scripts changed, in commit b87381b67, now pushed. The defend hand hasn't been judged yet; the run will confirm it actually comes out defend.
-
-I've registered the cloud wait, so the watcher will wake me when the run finishes. I'll then put the measured seconds on the 651 card.
+The 651 cloud test (run 48730294023) is still running. I'll post the 651 card once its results are back.
