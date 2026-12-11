@@ -1,8 +1,4 @@
-刻: 2026-12-11 11:04:16
+刻: 2026-12-11 11:05:41
 件名: 枠 640：知らせ方を ⚙️ 設定の「声」「マスコット」二つのオンオフに（急ぎ）
 
-Both workers are running:
-- hataraki-1 drafts the app's 声 and マスコット toggles.
-- hataraki-2 adds the `none` mode to the gate, along with its tests.
-
-The inbox is clear. I'll put both into the app and the kit when they return.
+The gate change is small and clean: in `none` mode the gate skips voice (`wantVoice` false), returns the text with 200 (refusals as text too), and leaves the mascot unchanged. Waiting for hataraki-1's app draft.
