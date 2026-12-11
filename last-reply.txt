@@ -1,9 +1,22 @@
-刻: 2026-12-11 23:44:45
-件名: 枠 681（本体だけ）：⚙️ の BGM・効果音の後に「数の声：ON／OFF」（countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない
+刻: 2026-12-11 23:53:30
+件名: 枠 676・677：攻めの絵の女の子だけを 30 コマ全部で左右反転（字はそのまま）・seme の切れを作り直し・受け口を起こし直す
 
-The gate test's setup is fixed and the full test is rerunning, about 12 minutes. Your gate is still untouched.
+Frames 676–681 are all done, with cards on the bridge. Your gate was restarted once, at 23:50, and is running the new mascot.
 
-- **Why it failed:** the test builds its own fake gate and only gave it fake copies of the old segments. When it asked for the new 準備中 segment, it got a 404. It also still expected the two guide lines that frame 673 removed. Both were test problems, not gate problems.
-- **What I changed:** the test now also writes fakes for the eight shutter and 準備中 segments. The guide check now looks for the single remaining line, 頁のどこを触っても小窓になります.
-- **681 (数の声 button):** the v1614 publish finished at 14:35 UTC, but GitHub Pages is still serving v1613. That's the same lag v1613 had, so I'll check again on the next wake.
-- **When the gate test passes:** I'll back up your gate, swap in the new code and segments, and restart it once. Then I'll check from outside that `/mascot` opens on 準備中 and post the 676–680 card.
+- **676/677, flipped attack girl:** only the girl is mirrored, in all 30 frames, so she now faces the same way as the defend girl. 攻め, 判定エンジン and the frame are unchanged. The cloud's pixel check also caught her sitting one pixel too high, and that's fixed.
+- **678, shutter:** every verdict, including one that repeats the last answer, now shows the shutter closing with 判定中 and then opening on the answer girl. It works for verdicts arriving through `/advice` and through `/mascot/pic`. If the same verdict arrives through both within 3 seconds, the shutter runs only once.
+- **679, 準備中:** after 9 seconds of the girl (three 3-second loops), the shutter closes on 準備中 and stays closed until the next verdict. Opening the mascot before any verdict also starts on 準備中, so the old 待つ picture isn't used any more.
+- **680, gate restart:** I checked it from outside over https:
+  - `/mascot` and the playlist open, and all 17 segments are served.
+  - The playlist starts on 準備中.
+  - A test attack verdict ran 判定中 → open → attack girl. That probe switched your mascot to the attack girl once; it has since closed back to 準備中.
+  - The old mascot code and segments are kept in `backup-w676` inside the gate folder.
+- **681, 数の声：ON／OFF:** v1614 is live on the public site. The new button sits right after 効果音 in ⚙️.
+  - With it OFF, tapping tiles doesn't read the count aloud, but the cat tile still says ヨシ.
+  - Pressing the button itself makes no sound.
+
+**To try on the iPhone:**
+- **Mascot:** reopen it. It should show the shutter with 準備中. After a verdict you should get 判定中 → it opens → the girl → it closes on 準備中 after 9 seconds. The attack girl should face the other way from before.
+- **App:** reopen it so it loads v1614. Turn 数の声 to OFF and tap a few tiles: they should stay silent.
+
+Nothing is left on the queue.
