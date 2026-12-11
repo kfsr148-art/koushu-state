@@ -1,6 +1,4 @@
-刻: 2026-12-11 22:23:07
+刻: 2026-12-11 22:30:13
 件名: 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさない（絵の口へは送る）
 
-v1613 passed the publish checks, but the public site still shows v1612, so frame 675 isn't live yet. A second publish run started by the later test commit is still in progress, and the new version usually appears a few minutes after the checks finish.
-
-I'll post the 675 card as soon as the public site shows v1613 and the live page contains the fix. Its cloud test already passed: with 声：OFF a verdict makes no sound but the mascot picture still changes.
+The helper's final notice was just its 675 test finishing again, and I've already recorded that result. v1613 still isn't on the public site (it shows v1612), so the frame 675 card is still waiting. I'll check again when the current publish run finishes.
