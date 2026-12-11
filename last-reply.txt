@@ -1,19 +1,6 @@
-刻: 2026-12-11 21:58:47
-件名: 枠 673：/mascot の頁の上の案内の二行目と三行目を消す
+刻: 2026-12-11 22:06:22
+件名: 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさない（絵の口へは送る）
 
-Frame 673 is done and its card is on the bridge. The mascot page on your gate now has only the first guide line, 「頁のどこを触っても小窓になります。」.
+Frame 675's fix is pushed as v1613 but not live yet, and it isn't tested yet. With 声：OFF (mascot only, or nothing), a verdict no longer plays the voice, but the mascot picture on your gate still switches. With 声：ON (or never set) it works as before. Music, sound effects, your gate, the help and the guide are untouched.
 
-- **Removed lines:**
-  - 「小窓が出ない時は、動画の操作の小窓の印を押す。」
-  - 「それでも出ない時は、動画を全画面にしてから小窓の印を押す。」
-- **Unchanged:** the button, the video and everything else on the page. I didn't touch the help, the guide or the app.
-- **Cloud test:** the page was opened as iPhone 13 in portrait and landscape, with and without `from=app`. All 27 checks passed:
-  - the two lines are gone and only the first line is shown;
-  - the button 「押して画面の上に浮かせる」 shows and is at least 44px tall;
-  - the video shows and its picture loads;
-  - the back-to-app guide stays hidden until PiP starts.
-- **Your gate:** it has been running this page since 21:52, and the full check over https passed at 21:57.
-
-The inbox reminder to restart the gate was about a step already done at 21:52, so I marked it complete.
-
-残り0件. Nothing is waiting.
+A helper is writing the cloud test that plays a verdict with each setting. Once it's back and has run, and the public site shows v1613, I'll post the 675 card.
