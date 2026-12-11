@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🧪 試しの知らせ（週一）",
+        "time":  1796963378,
+        "message":  "知らせの道が生きているかの試しです。鳴れば届いています。押す物はありません。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "👀 見てください（返事不要）",
         "time":  1796961620,
         "message":  "枠 642：声・マスコットの入り切りをコピーした物で受け口へ渡す（設定の字を本体から無くす）\n司令塔：呼んだ（fable）。刻：着手 12:34／最初の書き込み 12:37（考え 3分）／commit 12:39（書き込み 2分）／札 12:58。袋：7件読んだ（phone-gate.js・unit642.txt・apply642.js・w625-gate-test.js）。割った形：1本：受け口と試しと README＝hataraki-1／順：本体は窓が並べて回す（継ぎ目は印の字・見出し X-Notify-Mode・本体の modeMark と modeFromSwitches）（割り直し 12:37・前は 1本：受け口（phone-gate.js・試し・README）＝hataraki）。枠 642：v1601 で ⚙️ 設定の「声」「マスコット」がクリップボードへ「麻雀助言の知らせ方:\u003c値\u003e」を書く形に（貼る欄・設定の字・ntfy の送りを本体から外した）。受け口は合言葉の通った頼みの X-Notify-Mode で替えて覚える。説明書と README にショートカットの作り直しの手順。雲の Windows 67 PASS／0 FAIL・速い検査とフル版が通り、公開の ver.txt 1601。\nファイル: koushu-handan.html・ver.txt・serifu.txt・serifu-adv.txt・phone-gate-kit/phone-gate.js・phone-gate-kit/README.md・tools/w625-gate-test.js・phone-gate-kit.zip\n実測: 雲の Windows 67 PASS／0 FAIL・速い検査 rc0（94秒）・フル版 success・公開 ver.txt 1601・zip 384777B\n実機: ⚙️ 設定で声かマスコットを押すとクリップボードに「麻雀助言の知らせ方:…」。作り直したショートカットで丸い釦を押すと /mascot の頁の値が替わる。貼る欄と「設定の字を替える」が無い（人手待ち：本人の iPhone でショートカットの作り直し）",
@@ -270,13 +277,6 @@
         "time":  1796858655,
         "message":  "この間にまとまった知らせ 2本\n\n［👀 見てください（返事不要）］\n枠 603：ピーは受け口が欠けた声の所に挟む BEEP。今朝の欠けの書き出し・欠けた訳を直す・BEEP をやめる・雲で全長を確かめる・白枠\n司令塔：記録なし。刻：着手 07:38／最初の書き込み 07:43（考え 5分）／commit 07:44〜07:53（書き込み 10分）／札 08:20。袋：2件読んだ（koushu-handan.html・check.js）。割った形：割らない：全部が同じ受け口の声の道と声の部品を触るので順に回す。雲の確かめは直した後に一度。枠 603：欠けは毎回 color-man の省（11回）。本体の .wav.wav の道を voice/wav/ に直し（v1586 公開）、受け口と配る一式から BEEP を外した。手元で24回通して欠け0・880Hz 0本。白枠に丸い釦の確かめ\nファイル: koushu-handan.html, ver.txt, serifu.txt, serifu-adv.txt, check.js, phone-gate-kit/phone-gate.js, phone-gate-kit.zip, uxplay-extra/phone-gate.js\n実測: 24回通した・助言16回・__ADVLACK 0・880Hz の声 0本・声の長さ 267.9秒・公開 ver.txt 1586\n実機: 丸い釦で雀魂の画面を押して、声だけでピーが鳴らなければ合格\n\n［✅ 終わりました（返事不要）］\n写せます（1件）",
         "eid":  "e1796858653",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 見張りが止まっています（最後の記録 07:58・11分前）",
-        "time":  1796857755,
-        "message":  "見張り（watch-notify）の記録が 11分 途切れています。\n最後の記録 2026-12-10 07:58:36\n\n＊居座っていた回は落としました。次の分の回から戻るはずです。\n＊どの段で止まったかは ~/.claude/watch-step-log.txt にあります。",
-        "eid":  "",
         "pushedAt":  0
     },
     {
