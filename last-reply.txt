@@ -1,12 +1,4 @@
-刻: 2026-12-11 11:16:50
+刻: 2026-12-11 11:20:03
 件名: 枠 640：知らせ方を ⚙️ 設定の「声」「マスコット」二つのオンオフに（急ぎ）
 
-v1599 is pushed. The cloud fast check is running on it now, and I've set a watcher to bring me back when it finishes. Frames 639, 640 and 641 stay open until the settings screen passes that check and the public site shows 1599.
-
-v1598 failed the fast check on the settings screen at 568x320. The bottom of the right column reached 343px, 23px past the 320px bottom. The new 声・マスコット row and the separate 「設定の字を替える」 button below the grid made the column too tall. v1598 never went live; the public site still shows 1597.
-
-The Windows test of the phone gate passed on v1598, 61 PASS and 0 FAIL. That includes switching between all four settings, and that turning both off returns the advice as text with 200.
-
-In v1599 I moved 「設定の字を替える」 into the grid's last row, next to ✕ 閉じる, so it adds no height. Close now takes one column instead of the full width. That is a placement choice, so the card will offer two alternatives:
-- put 「設定の字を替える」 inside the paste field, so it only appears when that field is open;
-- keep it below the grid as its own row and shrink the button spacing to fit.
+The fast check now passes on v1599, so the settings-screen overflow is fixed (exit code 0, 83s). The full check and deploy are still running and the public site still shows 1597. I've set a watcher on that run; frames 639, 640 and 641 stay open until the site shows 1599, then I'll post their card.
