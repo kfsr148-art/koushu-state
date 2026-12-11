@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待機中
+head: 札まとめ中、、、。
 subj: 枠 647：声は止まったがマスコットの小窓が出ない元を受け口の記録で突き止めて直す（急ぎ）
-sNow: 司令塔を呼ぶ (0/5)
+sNow:  (5/5)
 mikomi: 20分 開始 15:06 書いた 15:06 終わり 15:26
-omoteEnd: 15:26 (今の仕事 残り5段（始まり 15:06・見込み 20分（15:06 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 8.5分＝直近24時間の18枠の中央値）・見込みと実測の比 0.16（直近24時間 1組・参…)
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 8分＝直近24時間の19枠の中央値）・見込みと実測の比 0.16（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
 uraEnd: なし (下請け 0本（1本 15分＝直近24時間 54本の中央値）・雲 0本)
-rl: s 11% sr 19:00 w 66%
+rl: s 12% sr 19:00 w 66%
 fable: 6% リセット 12/14 20:00（API 15:08）
 card: 12/11 14:46:16 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 14:40 Split frame … 終、14:22 Split frame … 終、14:02 Split frame … 終／雲 走り0・直近 12:56 公開の後の試し 成功、12:43 w625 マスコットの小窓の試し 成功、12:54 自動検査と配信 成功
-reply: 2026-12-11 14:45:13 枠 646：本人が「声 OFF」にしても声が出続ける元を受け口の記録で突き止めて…
-replyBody: Frame 646 (urgent) is done, and the gate didn't need a fix. Your taps reach the gate, but the shortcut isn't sending an `X-Notify-Mode` the gate can use. The card is on the bridge. - **Your taps:** th
+reply: 2026-12-11 15:09:31 枠 647：声は止まったがマスコットの小窓が出ない元を受け口の記録で突き止めて直…
+replyBody: Frame 647 (urgent) is done. The gate was right; the mascot page just wasn't open at the gate's current address. I resent its link to your notifications at 15:08:24 and didn't change the gate. The card
 wait: 0
