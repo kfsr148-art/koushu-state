@@ -1,5 +1,12 @@
 [
     {
+        "title":  "👀 見てください（返事不要）",
+        "time":  1796994028,
+        "message":  "枠 673：/mascot の頁の上の案内の二行目と三行目を消す\n司令塔：記録なし。刻：着手 21:47／最初の書き込み 21:49（考え 2分）／commit 21:50（書き込み 1分）／札 21:58。袋：2件読んだ（w673-test.js・mk673yml.js）。枠 673：/mascot の頁の上の案内は一行目だけ（2行目・3行目を消した）。雲 w673 PASS 27・受け口 21:52 に 673 の頁で起きた\nファイル: phone-gate-kit/lib/mascot.js・tools/w673-test.js・.github/workflows/w673.yml\n実測: w673 PASS 27・FAIL 0\n実機: マスコットの頁の上の案内が「頁のどこを触っても小窓になります。」の一行だけ",
+        "eid":  "e1796994025",
+        "pushedAt":  0
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1796993330,
         "message":  "枠 672（671 の続き）：from=app で小窓が出た時の案内を下の線を右へなぞる動く絵と大きな字に・左上の矢印は小さく添える\n\n完了: 司令塔：記録なし。刻：着手 21:10／commit 21:14〜21:24／札 21:34。袋：0件読んだ。割った形：割らない：頁一つの直し。雲の試しは 671 の試しを手直し。枠 672：from=app で小窓が出た時だけ、下の線を右へなぞる指の動く絵と大きな字・左上の◀は小さく（受け口の頁）。雲 w672 PASS 21・受け口 21:15 起こし直し。枠 671 の札も 21:24 に出した（v1612・x-safari＋from=app・取説のショートカットを外す）\nファイル: phone-gate-kit/lib/mascot.js・koushu-handan.html v1612・tools/w671-test.js・w672-test.js・.github/workflows/w671.yml・w672.yml\n実測: w672 PASS 21・FAIL 0・公開 1612\n実機: ホーム画面の本体の「マスコット」→Safari で頁→触って小窓→頁いっぱいに指が下の線を右へなぞる絵と大きな字・左上に小さな◀の添え",
@@ -269,13 +276,6 @@
         "title":  "🪟 窓が止まっています（打ち込んでも進まない・受信箱の一番古い行 12-11 03:52）。Codeタブに一言打ってください",
         "time":  1796929195,
         "message":  "🪟 窓が止まっています（打ち込んでも進まない・受信箱の一番古い行 12-11 03:52）。Codeタブに一言打ってください",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🔗 新しい線",
-        "time":  1796928923,
-        "message":  "https://claude.ai/code/session_012aGgAFKiJDuD5pxQswZTt1\n\nCode タブ：引き継ぎは試していない（claude-loop は新しい会話で立てた。pick-resume.log を見る）\n\n窓の claude（pid 11400）の remote-control の宛先です。\n＊記録は ~/.claude/inbox-watch.log。",
         "eid":  "",
         "pushedAt":  0
     },
