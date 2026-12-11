@@ -1,17 +1,15 @@
-刻: 2026-12-11 12:58:24
-件名: 枠 642：声・マスコットの入り切りをコピーした物で受け口へ渡す（設定の字を本体から無くす）
+刻: 2026-12-11 14:07:46
+件名: 枠 643：本人の受け口へ 642 を入れる（急ぎ）
 
-Frame 642 is done: version 1601 is live, and the card is on the bridge. All cloud checks passed, including 67 of 67 on the Windows test.
+Frame 643 (urgent) is done: your phone gate on the VAIO now runs the 642 version. I didn't touch the app or your shortcut. The card is on the bridge.
 
-The 声 and マスコット buttons in ⚙️ settings now copy a line like 「麻雀助言の知らせ方:none」 to the clipboard. Your shortcut reads that line and passes it to the phone gate, so there's no setting string to paste any more. The paste field and the 「設定の字を替える」 button are gone from the settings screen.
+- **Backup:** I copied the gate's program files to `backup-w643` first. To undo, copy `phone-gate.js` and the two `lib` files back from there and put `stop.txt` in `data`; the gate restarts itself.
+- **Install and restart:** I copied in the 642 gate files from main and they match exactly. The gate restarted with the new code at 14:04:57; I didn't change how it starts up.
+- **Address:** the address changed with the restart. The gate sent the new `/mascot` URL to your notifications itself at 14:05:52.
+- **Test:** I sent a request shaped like your shortcut's, with `X-Notify-Mode: mascot`. It returned 200 and the log shows the mode switched to 「マスコットだけ」. I then sent `both` at 14:06:08, and the log confirms it's back to 「声＋マスコット」.
 
-One step needs you: update the 「麻雀の助言」 shortcut on your iPhone, both your own copy and the one you hand out. The new manual section 「ショートカットの作り直し（知らせ方を渡す）」 has the steps:
-1. Add 「クリップボードを取得」 before 「URL の内容を取得」.
-2. Add a 「もし」 that checks whether the clipboard starts with 「麻雀助言の知らせ方:」.
-3. Inside it, use 「テキストを置き換える」 to strip that prefix.
-4. Add an `X-Notify-Mode` header with what's left to 「URL の内容を取得」. When the 「もし」 doesn't match, send without the header.
-5. The first time it asks to read the clipboard, choose 「常に許可」.
+The new version wasn't the whole reason the mascot didn't show. The gate's log has no outside request after 10:26, and even the old gate logged every request it received. So your taps after 642 never reached the gate. The likely cause is that the shortcut is sending to an old address, but I haven't confirmed that.
 
-Until you do this, the buttons only copy the line and the gate keeps its current mode.
+To check: tap the rebuilt shortcut once and see whether the mode on the `/mascot` page changes. If you turn the mascot on, reopen that page from the new URL in your notifications.
 
 Nothing else is waiting.
