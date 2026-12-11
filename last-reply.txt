@@ -1,6 +1,12 @@
-刻: 2026-12-11 22:06:22
+刻: 2026-12-11 22:12:29
 件名: 枠 675（本体だけ）：声：OFF の時は判定の声を鳴らさない（絵の口へは送る）
 
-Frame 675's fix is pushed as v1613 but not live yet, and it isn't tested yet. With 声：OFF (mascot only, or nothing), a verdict no longer plays the voice, but the mascot picture on your gate still switches. With 声：ON (or never set) it works as before. Music, sound effects, your gate, the help and the guide are untouched.
+Frame 675's fix (v1613) is pushed and its cloud test is now running; the public site still shows v1612.
 
-A helper is writing the cloud test that plays a verdict with each setting. Once it's back and has run, and the public site shows v1613, I'll post the 675 card.
+The test plays one verdict four ways: 声：OFF set to mascot only, 声：OFF set to nothing, 声：ON, and never set.
+- **Pass with 声：OFF:** no verdict voice plays. With mascot only, the picture update must still be sent to your gate.
+- **Pass with 声：ON or never set:** a voice plays as before.
+
+One limit: the per-character advice voices aren't in the cloud copy. In the 声：ON cases the test therefore hears the plain attack/defend voice the app falls back to.
+
+The 675 card goes out once the test passes and the site shows v1613.
