@@ -1,22 +1,6 @@
-刻: 2026-12-11 12:10:07
+刻: 2026-12-11 12:28:56
 件名: 枠 640：知らせ方を ⚙️ 設定の「声」「マスコット」二つのオンオフに（急ぎ）
 
-Frames 639, 640 and 641 are done and published: the public site shows version 1600, and the card is on the bridge.
+I read the bridge for the 12:27 signal, and there's no new frame. The signal file itself says frame 642 was cancelled and never sent. The only other change since the last read was my own 639–641 card, plus one older block whose text is unchanged. I closed it in the ledger as 該当せず (no frame) and the inbox is empty.
 
-- **Settings screen:** 「声：ON／OFF」 and 「マスコット：ON／OFF」 now sit in the ⚙️ settings, in the row under BGM and 効果音. Each press immediately sends the new setting to your phone gate (the program on the PC that your iPhone shortcut talks to). The first press asks you to paste the setting string, and only if none is stored yet.
-- **Both off (641):** the gate makes no voice and the shortcut gets the advice back as text. The mascot stays as it was.
-- **Manual page:** the three-way choice at the top of 「麻雀の助言の設定の仕方」 is gone, and the manual now describes the two buttons.
-- **Tests:** the cloud Windows test passed 61 of 61. It covered all four combinations, and that both off returns the text.
-
-Getting there took two extra versions, because the settings screen didn't fit on short screens:
-- **v1598:** the new row pushed the buttons 23px past the bottom at 568x320.
-- **v1599:** I moved 「設定の字を替える」 next to ✕ 閉じる, but 900x300 still overflowed by 8px.
-- **v1600:** only on screens under 340px high and at least 700px wide, the settings buttons now use 3 columns instead of 2. No button got smaller, and every other screen keeps 2 columns.
-
-Placements I didn't decide for you (alternatives are on the card):
-- **「設定の字を替える」:** it's next to ✕ 閉じる now. It could instead go inside the paste field only, or on its own row below the buttons.
-- **Short wide screens:** they use 3 columns now. The alternative is staying at 2 columns with smaller buttons.
-
-I also noticed, but didn't fix, an older problem: when the settings screen is taller than the window, a strip at the top is cut off and you can't scroll up to it. The layout check never measures the top edge, so it didn't show up before.
-
-Left for you on the iPhone: open the settings, press both buttons and check the /mascot page changes with them, then try both off and check the shortcut returns text. Nothing else from these frames is left.
+Frames 639, 640 and 641 are done: version 1600 is live on the public site. What's left is for you to try the new 声 and マスコット buttons on your iPhone.
