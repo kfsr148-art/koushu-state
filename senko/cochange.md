@@ -1,32 +1,32 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-12-11 07:57（日本時間）
-見る範囲：直近90日の commit 429 件・ファイル 16 本
+書いた刻：2026-12-12 00:17（日本時間）
+見る範囲：直近90日の commit 440 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
-- panel-ver.txt → panel.html｜100%（179／179）
+- ver.txt → koushu-handan.html｜100%（177／177）
+- panel-ver.txt → panel.html｜100%（174／174）
 - panel-core.js → panel-ver.txt｜100%（97／97）
 - panel-core.js → panel.html｜100%（97／97）
-- serifu-adv.txt → serifu.txt｜99%（138／139）
-- serifu.txt → koushu-handan.html｜99%（138／139）
-- serifu.txt → serifu-adv.txt｜99%（138／139）
-- ver.txt → koushu-handan.html｜99%（158／160）
-- serifu-adv.txt → koushu-handan.html｜99%（137／139）
-- serifu.txt → ver.txt｜97%（135／139）
-- serifu-adv.txt → ver.txt｜96%（134／139）
-- koushu-handan.html → ver.txt｜96%（158／164）
-- panel.html → panel-ver.txt｜95%（179／188）
-- panel-check.js → panel.html｜88%（122／139）
+- serifu-adv.txt → serifu.txt｜99%（157／158）
+- serifu.txt → koushu-handan.html｜99%（157／158）
+- serifu.txt → serifu-adv.txt｜99%（157／158）
+- serifu-adv.txt → koushu-handan.html｜99%（156／158）
+- serifu.txt → ver.txt｜97%（154／158）
+- serifu-adv.txt → ver.txt｜97%（153／158）
+- koushu-handan.html → ver.txt｜97%（177／183）
+- panel.html → panel-ver.txt｜96%（174／182）
+- panel-check.js → panel.html｜88%（121／138）
 - advice-tone-core.js → koushu-handan.html｜88%（42／48）
-- panel-check.js → panel-ver.txt｜86%（120／139）
-- ver.txt → serifu.txt｜84%（135／160）
-- koushu-handan.html → serifu.txt｜84%（138／164）
-- ver.txt → serifu-adv.txt｜84%（134／160）
+- ver.txt → serifu.txt｜87%（154／177）
+- ver.txt → serifu-adv.txt｜86%（153／177）
+- panel-check.js → panel-ver.txt｜86%（119／138）
+- koushu-handan.html → serifu.txt｜86%（157／183）
+- koushu-handan.html → serifu-adv.txt｜85%（156／183）
 - panel-view.js → panel-ver.txt｜84%（41／49）
 - panel-view.js → panel.html｜84%（41／49）
-- koushu-handan.html → serifu-adv.txt｜84%（137／164）
 - panel-core.js → panel-check.js｜82%（80／97）
 - panel-view.js → panel-check.js｜82%（40／49）
 - advice-tone-core.js → serifu-adv.txt｜81%（39／48）
@@ -36,11 +36,11 @@
 ## 直近3日の直しで、片方だけ変わった物（A→B が8割以上の組で、A だけ変わった commit）
 
 - 12/9 18:53 a6e4def67 v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた｜serifu.txt は変わったが ver.txt は変わっていない（いつもは 97% で一緒）
-- 12/9 18:53 a6e4def67 v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた｜serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 96% で一緒）
-- 12/9 18:53 a6e4def67 v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた｜koushu-handan.html は変わったが ver.txt は変わっていない（いつもは 96% で一緒）
+- 12/9 18:53 a6e4def67 v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた｜serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 97% で一緒）
+- 12/9 18:53 a6e4def67 v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた｜koushu-handan.html は変わったが ver.txt は変わっていない（いつもは 97% で一緒）
 - 12/9 18:50 8c30b7bd0 v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ｜serifu.txt は変わったが ver.txt は変わっていない（いつもは 97% で一緒）
-- 12/9 18:50 8c30b7bd0 v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ｜serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 96% で一緒）
-- 12/9 18:50 8c30b7bd0 v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ｜koushu-handan.html は変わったが ver.txt は変わっていない（いつもは 96% で一緒）
+- 12/9 18:50 8c30b7bd0 v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ｜serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 97% で一緒）
+- 12/9 18:50 8c30b7bd0 v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ｜koushu-handan.html は変わったが ver.txt は変わっていない（いつもは 97% で一緒）
 - 12/9 11:05 be3fc3edc 枠 565 二：本人の手が要る操作を受け取りで見つけ、パネルの赤い行の一番上に本人が打つ一行（panelView.humanOp）／枠 568：senko-genjou.md は ｜panel-view.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
 - 12/9 11:05 be3fc3edc 枠 565 二：本人の手が要る操作を受け取りで見つけ、パネルの赤い行の一番上に本人が打つ一行（panelView.humanOp）／枠 568：senko-genjou.md は ｜panel-view.js は変わったが panel.html は変わっていない（いつもは 84% で一緒）
 - 12/9 11:05 be3fc3edc 枠 565 二：本人の手が要る操作を受け取りで見つけ、パネルの赤い行の一番上に本人が打つ一行（panelView.humanOp）／枠 568：senko-genjou.md は ｜panel-view.js は変わったが panel-check.js は変わっていない（いつもは 82% で一緒）

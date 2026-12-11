@@ -1,5 +1,5 @@
 {
- "at": 1796943458,
+ "at": 1797002277,
  "third": [
   {
    "key": "panel.html｜function paintStateLine｜1796782922",
@@ -15,16 +15,42 @@
    ]
   },
   {
+   "key": "koushu-handan.html｜function fin｜1796948835",
+   "file": "koushu-handan.html",
+   "part": "function fin",
+   "n": 10,
+   "nAll": 28,
+   "nAdd": 18,
+   "why": [
+    "v1594 枠 623：誤診記録の枝豆（eda）の話し手の名・見出し・組の名・台詞の自分の呼び名を「ずんだもん／ずんだ」から「枝豆」に",
+    "v1595 枠 618・624・620〜622：審判の重みの表を40000手で選び直し（確かに強い組は最強3のみ）・誤診記録組の釦・説明書から GitHub を外し始めのファイル一",
+    "v1596 枠 634：マスコットの小窓（知らせ方の三択・番地の知らせ）を配る一式へ・説明書に「判定後のマスコット（小窓）」の節・配る zip を組み直し（切れ9本・既定は声だけ）"
+   ]
+  },
+  {
    "key": "koushu-handan.html｜window.toriClose｜1796836113",
    "file": "koushu-handan.html",
    "part": "window.toriClose",
-   "n": 5,
-   "nAll": 10,
-   "nAdd": 5,
+   "n": 10,
+   "nAll": 21,
+   "nAdd": 11,
    "why": [
     "v1579 枠 582：受け口がゲームごとの組（切り抜く割合＋見本）を選べる作り（雀魂を一つ目・既定・読みは前と一字も変わらない）・組を作る頁 kumi.html・設定の説明書に「",
     "v1582 枠 588：説明書の「ショートカットを入れる」に直した配る用のリンクの釦（44px）・入れる時の三つの質問（番地の取り先・合言葉を二度）を図付きで・配る用の作り方に二つ",
     "v1584 枠 591：配る一式の zip を git の中身から組み直す（.command は LF と実行の印・.cmd は CRLF・道は /・古かった README と p"
+   ]
+  },
+  {
+   "key": "koushu-handan.html｜const jibakuBtn｜1796960386",
+   "file": "koushu-handan.html",
+   "part": "const jibakuBtn",
+   "n": 5,
+   "nAll": 12,
+   "nAdd": 7,
+   "why": [
+    "v1578 枠 581：v1577 の検査落ちを前へ直す（呼ばれなくなった ssShowMsg を外す・説明書の釦を審判の重みと並べて設定の画面を一段低く）",
+    "v1599 枠 640：⚙️ 設定の「設定の字を替える」を閉じるの隣へ（v1598 は列の下に一段足して 568x320 で下が 23px はみ出し、速い検査の ⑦ が落ちた）",
+    "v1601 枠 642：声・マスコットの入り切りをクリップボードの印「麻雀助言の知らせ方:<値>」で渡す（貼る欄・設定の字・ntfy の送りを本体から外す）・受け口は合言葉の通った"
    ]
   }
  ],
@@ -43,7 +69,7 @@
    "s": "v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた",
    "changed": "serifu-adv.txt",
    "missing": "ver.txt",
-   "conf": 96
+   "conf": 97
   },
   {
    "key": "a6e4def67｜ver.txt",
@@ -51,7 +77,7 @@
    "s": "v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた",
    "changed": "koushu-handan.html",
    "missing": "ver.txt",
-   "conf": 96
+   "conf": 97
   },
   {
    "key": "8c30b7bd0｜ver.txt",
@@ -67,7 +93,7 @@
    "s": "v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ",
    "changed": "serifu-adv.txt",
    "missing": "ver.txt",
-   "conf": 96
+   "conf": 97
   },
   {
    "key": "8c30b7bd0｜ver.txt",
@@ -75,7 +101,7 @@
    "s": "v1575 枠 577：一人だけの現場猫の数の写しを countIsolatedRealTiles と同じ字面に（check.js ⑮ が落ちて配信が止まった分を前へ直す・数は変わ",
    "changed": "koushu-handan.html",
    "missing": "ver.txt",
-   "conf": 96
+   "conf": 97
   },
   {
    "key": "be3fc3edc｜panel-ver.txt",
