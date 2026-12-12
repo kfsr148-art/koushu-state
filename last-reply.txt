@@ -1,25 +1,18 @@
-刻: 2026-12-12 12:31:05
+刻: 2026-12-12 12:36:30
 件名: 枠 693：「マスコット」と判定の釦を押すたびに今の知らせ方の印を貼り付けへ写し直す（本体だけ）
 
-Frame 693 is pushed as body v1621, but it isn't checked or public yet. The cloud test w693 and the publish check are still running.
+Frame 693 isn't finished yet: the cloud test w693 passed all 24 checks, but v1621 isn't public yet.
 
-**What changed:** pressing マスコット or 判定する now copies your current voice setting's mark (麻雀助言の知らせ方:…) to the clipboard. That means "声：ON" takes effect without pressing the 声 button off and on again.
-- **マスコット:** if there's no setting string yet, the mark is copied after you paste it in, so it doesn't overwrite what you're pasting. It is always copied before the new page opens, so it stays within your tap.
-- **判定する:** the mark is copied at the start of the button press.
-- **If the copy is refused:** the mascot page still opens, and the message line under the board says 「声の設定を写せませんでした。声の釦を押し直してください。」. Judging carries on as normal.
-- **Unchanged:** the 声 button works exactly as before. The receiver, the shortcut, the voices and the manual are untouched.
+The test confirmed:
+- **Correct mark:** pressing マスコット copies the voice-ON mark (`both`) or the voice-OFF mark (`mascot`), inside the tap and before the page opens.
+- **Copy refused:** the mascot page still opens, and the message line shows 「声の設定を写せませんでした。声の釦を押し直してください。」.
+- **Pasting the setting:** when the setting string has to be pasted first, the mark is copied after the paste, so the pasted string isn't overwritten. It's also copied after a long-press re-paste.
+- **Home-screen app:** the mark is copied there too.
+- **判定する:** pressing it copies the mark and judging completes, even when the copy is refused.
+- **声 button:** works as before.
 
-**Cloud test w693** checks 13 cases with a recording fake clipboard and real clicks:
-- voice ON → `both` mark; voice OFF → `mascot` mark;
-- the copy happens inside your tap;
-- when the copy is refused, the page still opens and the message shows;
-- the first-time paste case and the case after a long-press re-paste;
-- the home-screen app;
-- judging, including when the copy is refused;
-- the 声 button still behaving as before.
+The publish check for v1621 is still running, and the public `ver.txt` still reads 1620. I've set a cloud wait. When it passes I'll confirm 1621 is live and post the card. If it fails, I'll fix forward.
 
-When it finishes I'll read the results and fix forward if anything fails. Then I'll confirm the public version shows 1621 and post the card.
+**To check on the iPhone afterwards:** leave the body on 声：ON and don't re-press anything. Tap マスコット, then the round button in 雀魂. The voice should play.
 
-**Check on the iPhone afterwards:** with 声：ON in the body and nothing re-pressed, tap マスコット, then press the round button in 雀魂. You should hear the voice.
-
-1 item left: 693, waiting on the cloud.
+1 item left: 693, waiting on the publish.
