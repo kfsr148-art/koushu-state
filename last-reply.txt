@@ -1,26 +1,28 @@
-刻: 2026-12-12 11:00:04
-件名: 枠 690：689 の元をその場で直す（受け口・起こし直しは本人の許し）
+刻: 2026-12-12 11:15:21
+件名: 枠 691：690 の乙（ショートカットの押す順を札に）と丙（小窓の頁が止まりから自分で動かし直す・起こし直しは本人の許し）
 
-I looked into 689 and found the likely cause. 690, which asked me to fix it, is stopped: the cause isn't one of the three cases it listed, and I made no changes.
+Frame 691 is done up to the receiver restart, which needs your OK. 乙 (option B) is your tap-by-tap shortcut instructions; 丙 (option C) is the mini-window page restarting itself.
 
-**Frame 689: what happened.** The receiver did respond to all 10 requests from 10:44:59 to 10:48:34. They all came in from outside, so the tunnel was working.
-- 7 screens were read and judged "defend". The notify mode has been "mascot only" since 12-11 15:04, and in that mode the receiver sends back a short silent sound. That is why no voice played; nothing is broken there.
-- The other 3 were refused, and the receiver sent back the refusal voice: twice "not a mahjong screen", once "hand not found".
-- For every judgement, the receiver switched the mascot's video to the defend animation.
-- The address didn't change. `/ping`, `/mascot` and the video playlist all answer from outside.
+**丙: the page restarts itself.** I changed the receiver's mascot page (`phone-gate-kit/lib/mascot.js`), committed as 37b68ef6d.
+- **When it acts:** if the floating mini-window's video pauses, or freezes for 4 seconds or more, the page starts it again. It only does this while the mini-window is showing, and the video stays muted.
+- **Log:** each restart writes one line to the receiver's log, saying why it restarted.
+- **If iOS refuses:** it tries again after a growing gap (2, 4, 8 … up to 60 seconds). If it stalls more than 5 times in a minute, it waits 30 seconds.
+- **Tests:** a new test runs the page's script against a fake video and clock. All 17 checks pass, including the refused, repeated-stall, window-closed and voice-only cases.
+- **Not yet tested:** I haven't tried it in real Safari picture-in-picture, because this PC's browser can't play the stream or float the window.
 
-So the likely cause is that the mascot mini-window on the iPhone was paused and never loaded the new animation. My guess, not confirmed: when the shortcut plays the returned silent sound, iOS pauses other playback, including the mini-window. That is the same mechanism as in 687, where the body's voice paused it. The receiver doesn't log who loaded the video or when, so the logs can't prove this.
+**Not live yet.** The running receiver only picks this up after a restart. A restart changes its address and cuts the mascot window you have floating now, so you'd need to open the mascot page again. I haven't restarted it.
 
-I copied the receiver's log from 10:30 on, with the address masked, to `senko/w689-gate.md` in koushu-state.
+**乙: change the shortcut on your iPhone.** In mascot-only mode, a judgement comes back as a silent clip of 684 bytes. The smallest refusal voice is 5,517 bytes. So the shortcut can skip playing anything 2 KB or smaller:
+1. Open the shortcut 麻雀の助言 and find 「サウンドを再生」 at the bottom.
+2. Just above it, add 「ファイルの詳細を取得」. Set the file to the second 「URL の内容」 and the detail to 「ファイルサイズ」.
+3. Below that, add 「もし」 with: ファイルサイズ, 「次より大きい」, 2 KB.
+4. Drag 「サウンドを再生」 inside that 「もし」, and leave 「その他」 empty.
+5. Tap the round button to test. In mascot-only mode nothing should play; refusals and voices should play as before.
 
-**Frame 690: stopped.** It listed three possible causes: the mode had become "none", the requests weren't arriving, or the receiver went silent. The logs rule out all three. As 690 instructs, I posted the cause and evidence and stopped. I changed nothing, so no receiver restart is needed. Any fix would be a new rule, so I haven't built one:
+I haven't checked whether 「もし」 can compare in KB. If it can't, use 2000.
 
-- **甲 (option A):** in "mascot only" mode, send back the verdict voice instead of silence.
-- **乙 (option B):** rebuild the shortcut so it doesn't play the returned sound. You would have to do this on the iPhone.
-- **丙 (option C):** make the mini-window page notice when it's paused and start playing again. This means changing the receiver and restarting it, which changes the address.
+The card is on the bridge.
 
-Cards for both are on the bridge. 690 stays open in the ledger.
+1 item left: the receiver restart for 691.
 
-1 item left: 690, waiting for you to pick a fix.
-
-Which fix should I build for 690: A (voice in mascot-only mode), B (you rebuild the shortcut), or C (change and restart the receiver)?
+Should I restart the receiver now to load the mini-window fix? Its address will change, so you'd reopen the mascot page and float it again.
