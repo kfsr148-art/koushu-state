@@ -1,5 +1,11 @@
 [
     {
+        "title":  "🔗 新しい線",
+        "time":  1796842786,
+        "message":  "https://claude.ai/code/session_012aGgAG2Lo6ia6k4oWoY5X5\n\nCode タブ：引き継ぎは試していない（claude-loop は新しい会話で立てた。pick-resume.log を見る）\n\n窓の claude（pid 8468,9284）の remote-control の宛先です。\n＊記録は ~/.claude/inbox-watch.log。\n",
+        "eid":  ""
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1796839227,
         "message":  "写せます（3件）",
@@ -273,10 +279,5 @@
         "title":  "🕒 延びています",
         "time":  1794969131,
         "message":  "yoshi-open 未回答3本の中身・赤い行の名前直し・dial 3回目の見込み（11:27）\n終了予定11:29を過ぎています（経過8分）"
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1794968651,
-        "message":  "ヨシ待ちの札を過去の札へ落とさない直し（panel v160）＋dial 3回目を待っている\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n種類: 外待ち\n完了: 過去の札を消す二枠は取り下げ（何も消していない）。直す所は一つだけ行った。\n実測: dial 2回目 起動 10:26:50・成功・5,340本。残り1,402本。\nファイル: ~/.claude/notify-record.ps1（bak-20261118t）git-push.ps1（bak-20261118u）yoshi-open.tsv panel.html panel-ver.txt"
     }
 ]
