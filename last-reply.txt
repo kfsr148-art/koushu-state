@@ -1,19 +1,19 @@
-刻: 2026-12-12 15:54:31
-件名: 枠 694：スキル imozuru を中身を読んでから VAIO の窓に入れる
+刻: 2026-12-12 16:02:04
+件名: 枠 696：本人が「調べて」と言った調べも /imozuru で、と作法54 に足す
 
-The imozuru skill is installed and shows in my skill list, but its tools can't run yet because this PC has no real Python. When you type `python` here, you only get the Microsoft Store placeholder, and the skill's scripts need Python 3.10 or later. Whether to install it is your call, for example 3.12 from python.org. I haven't installed it.
+Frames 695 and 696 are both done: CLAUDE.md now has a rule 54 telling me when to use `/imozuru` for research. Both commits are pushed, the cards are on the bridge, and nothing is left in the ledger or inbox.
 
-**What I installed:** I copied `skills/imozuru/` into `~/.claude/skills/imozuru/`, following the README's manual method, and the copy matches the source exactly. I didn't install the companion skill imogui, which the frame didn't ask for, and I didn't run anything.
+The rule says to use `/imozuru` in two cases:
+- **Things we build:** when deciding whether something can be done, whether it will fix a problem, or why it behaves the way it does, for koushu-handan, the receiver or the shortcut.
+- **Your words:** when you say 「調べて」 or 「調べろ」, or a frame says to use `/imozuru`, even if it isn't about something we build.
 
-**What I checked first:** I read SKILL.md in full. The 20 scripts total about 1.3 MB, so I searched every line for network, delete, write, run and permission patterns and read the lines that matched, rather than reading them all.
-- **Permissions:** nothing changes settings, permissions or hooks, and nothing runs at install.
-- **Network (only when used):** it fetches the URLs you ask for (it refuses local and private addresses). It also reads RSS feeds from Qiita, Zenn, note and arXiv, and uses the OpenAlex API (no key needed), web.archive.org and doi.org. The HTML reports it generates load Google Fonts. Its own SKILL.md warns that your search terms go out to these services, so don't use it for private topics.
-- **Writes and deletes:** it writes under `~/research/<topic>/` and only deletes its own temporary files and re-fetched copies.
-- **Programs it runs:** PDF and video helpers, an outside reviewing program only if you configure one, and a restricted sandbox for running calculations at its deepest research level.
-- **Verdict:** nothing serious enough to stop the install. Keep in mind that using it sends searches outside, and the sandbox runs calculation code it generates.
+It is not used for usage forecasts, plain re-reads, or research you call 「軽く」 or 「ざっと」.
 
-**Optional tools:** `pdftotext` is already present (it came with Git). `pdftoppm`, `tesseract`, `yt-dlp`, `ax` and `pdfminer.six` are not, and I didn't install any of them.
+The rule also says:
+- Each claim in a card must cite its source file and line, and nothing is written as "can do" until two independent sources agree.
+- No addresses, keys, passwords, the ntfy topic, paste strings or tokens go into search terms, because those terms are sent to outside services.
+- If one piece of research looks like it will take more than 20 minutes, I split it across helpers or stop and ask you.
 
-The card is on the bridge, the ledger row is done, and I deleted the temporary review copy.
+imozuru is installed, but its scripts can't run until real Python 3.10 or later is on the VAIO, so for now any `/imozuru` research will stop when it reaches them. I added no `docs/sahou-keii.md` background entry for the rule because the frames didn't ask for one.
 
 残り0件.
