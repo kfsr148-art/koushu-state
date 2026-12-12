@@ -1,19 +1,19 @@
-刻: 2026-12-12 09:52:52
-件名: 枠 688：棚 koushu-ops#58（一局を通して付き添う参謀）を作らずに閉じる
+刻: 2026-12-12 10:09:29
+件名: 枠 687：本体の声が鳴ると浮いたマスコットの小窓が止まる→navigator.audioSession.type を ambient に（本体だけ）
 
-Two frames from the bridge (687 and 688). 688 is done; 687 is waiting on the cloud publish check.
+Frame 687 is done and v1620 is live. The body's voice now plays as iOS "ambient" audio, which should stop it from pausing the floating mascot's mini-window. That last part still needs checking on the iPhone.
 
-**Frame 688: done.** I closed shelf item #58 (the advisor that stays with you through a whole hand from one button) as not planned, with your 09:46 words added as the closing comment.
-- 9 shelf items are still open: 19, 25, 26, 34, 35, 36, 40, 43, 46.
-- The shelf table only lists open items, so #58 no longer shows there.
-- #58 was never in the panel's shelf box, which counts only items not yet started.
+- **What changed:** the body sets `navigator.audioSession.type = 'ambient'` at startup.
+  - It sets it again right before each voice plays: the advice voice and the verdict voice.
+  - If the phone doesn't have the feature, or refuses the setting, the page carries on silently.
+  - Background music, sound effects, the manual and the receiver were not touched.
+- **Checks:** the cloud test w687 passed all 9 checks.
+  - After startup the audio type is ambient.
+  - It is set to ambient again before the verdict voice.
+  - Judging still completes with no page errors when the feature is missing, and when setting it throws.
+  - The publish check (check.yml) passed, the public `ver.txt` reads 1620, and the public page contains the new code.
+- **Check on the iPhone:** turn voice on, keep the floating mascot's mini-window open, and press 判定 in the body. It passes if the mini-window keeps playing (no play button appears) and the verdict voice is heard. In silent mode the verdict voice won't play, as you already accepted.
 
-**Frame 687: in the body, not yet public.** v1620 sets the body's voice to iOS's "ambient" mode (`navigator.audioSession.type = 'ambient'`), so it no longer stops the floating mascot's mini-window.
-- It sets this once at startup, and again at the start of each function that plays a voice (`playVoice`, `playAdvice`, `playVerdictOrScene`).
-- If the phone doesn't support it, or refuses, it is silently skipped.
-- The cloud test w687 passed all 9 checks. It confirmed ambient is set after startup and set again before the verdict voice. It also confirmed judging still finishes when the feature is missing or throws.
-- The publish check for v1620 is still running, and the public `ver.txt` still says 1619. I've set a cloud wait. When it passes I'll confirm the public version shows 1620 and post 687's card. If it fails, I'll fix forward.
+Frame 688 was finished and its card posted earlier. The cards for both frames are on the bridge, both ledger rows are marked done, and the cloud wait is cleared.
 
-**Still needs a check on the iPhone:** with voice on, run a judgement and confirm the mascot's mini-window keeps playing. In silent mode the verdict voice will not sound, as you expected.
-
-1 item left: 687's card.
+残り0件.
