@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-12 16:11:59（札や枠が動くたびに作り直す）
+書いた刻：2026-12-12 16:16:06（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -10,11 +10,7 @@
 
 - 枠 百十五の②：Mortal を雲で試す。使える正当な重みが無い（配布元の元は Akagi 側の重み・作者の許可なし）ので雲では回さず止めた／台帳：取下（本人の決め・枠 百三十二：正当と言える重みが無い＝配布の重みは Akagi
 
-今の仕事：枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）（段 0/4）
-  [ ] winget で Python install manager を入れる
-  [ ] python --version と py list で確かめる
-  [ ] report.py を examples/demo で一度だけ試す
-  [ ] 札
+今の仕事：枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）（段 4/4）
 
 預けた仕事 19 件：
 - 枠 三百四十三：脈と知らせの道の試し（残りの段 11）
