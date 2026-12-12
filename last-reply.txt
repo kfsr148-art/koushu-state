@@ -1,14 +1,8 @@
-刻: 2026-12-12 16:16:27
+刻: 2026-12-13 03:50:05
 件名: 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
 
-Frame 697 is done: the VAIO now has real Python 3.14.11, and imozuru's scripts run. Nothing needed your hands; no admin or Store login prompt appeared.
+The inbox has no unprocessed `[ ]` items, so there was nothing new to pick up this time.
 
-- **Install:** I checked that the winget package `9NQ7512CXL7T` is the Python Install Manager published by Python Software Foundation, then installed it. It updated itself to 26.5 on first use, and `py install default` added Python 3.14.11.
-- **Version check:** `python --version` and `python3 --version` both print Python 3.14.11. Neither name hits the Store placeholder any more, and `python3` is the name imozuru's instructions use.
-- **One test run:** imozuru's `report.py` ran on the repo's demo folder (a copy, later deleted) as the README shows. It printed "照合 OK: 抜き書き 4 件がすべて原文のとおり" and exited with 0. It used only local files; nothing went out.
-
-The install manager said its shortcuts folder (`C:\Users\user\AppData\Local\Python\bin`) isn't on PATH. Since `python`, `python3` and `py` already work, I didn't run `py install --configure`; adding the folder is your call.
-
-I installed nothing with pip, and the optional tools (tesseract, yt-dlp, ax, pdftoppm) are still missing. The card is on the bridge and the ledger row closed.
+The last job, frame 697 (installing Python so imozuru can run), is finished with all 4 steps done. The ledger has no open orders: the only rows not marked done are old 「該当せず」 bridge reads, which were checks that found no new frame, not pending work.
 
 残り0件.
