@@ -1,18 +1,15 @@
-刻: 2026-12-12 12:36:30
+刻: 2026-12-12 12:53:32
 件名: 枠 693：「マスコット」と判定の釦を押すたびに今の知らせ方の印を貼り付けへ写し直す（本体だけ）
 
-Frame 693 isn't finished yet: the cloud test w693 passed all 24 checks, but v1621 isn't public yet.
+Frame 693 is done and v1621 is live. You no longer have to turn 声 off and on for "voice ON" to reach the receiver: pressing マスコット or 判定する now copies your current voice setting to the clipboard. That's `both` when the voice is on, `mascot` when it's off.
 
-The test confirmed:
-- **Correct mark:** pressing マスコット copies the voice-ON mark (`both`) or the voice-OFF mark (`mascot`), inside the tap and before the page opens.
-- **Copy refused:** the mascot page still opens, and the message line shows 「声の設定を写せませんでした。声の釦を押し直してください。」.
-- **Pasting the setting:** when the setting string has to be pasted first, the mark is copied after the paste, so the pasted string isn't overwritten. It's also copied after a long-press re-paste.
-- **Home-screen app:** the mark is copied there too.
-- **判定する:** pressing it copies the mark and judging completes, even when the copy is refused.
-- **声 button:** works as before.
+- **When it copies:** for マスコット, it copies after you paste the setting string (when there isn't one yet), so that paste isn't overwritten, and before the page opens. For 判定する, it copies at the start of the press. When judging starts on its own from a photo, there's no tap, so the copy is refused and judging just carries on.
+- **If the copy is refused:** the mascot page still opens and the line under the board says 「声の設定を写せませんでした。声の釦を押し直してください。」. Judging isn't held up.
+- **Unchanged:** the 声 button, the receiver, the shortcut, the voices and the manual. The receiver doesn't need a restart.
+- **Checks:** the cloud test passed all 24 cases. The publish check passed, the public `ver.txt` says 1621, and the public page has the new code.
 
-The publish check for v1621 is still running, and the public `ver.txt` still reads 1620. I've set a cloud wait. When it passes I'll confirm 1621 is live and post the card. If it fails, I'll fix forward.
+The card is on the bridge, the ledger row is marked done, and the cloud wait is cleared.
 
-**To check on the iPhone afterwards:** leave the body on 声：ON and don't re-press anything. Tap マスコット, then the round button in 雀魂. The voice should play.
+To check on the iPhone: leave 声：ON as it is and don't re-press it. Tap マスコット, then the round button in 雀魂. The voice should play.
 
-1 item left: 693, waiting on the publish.
+残り0件.
