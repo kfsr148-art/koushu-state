@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待機中
+head: 札まとめ中、、、。
 subj: 枠 696：本人が「調べて」と言った調べも /imozuru で、と作法54 に足す
-sNow: 作法54 に一項足して押す (0/2)
+sNow:  (2/2)
 mikomi: 8分 開始 15:58 書いた 16:00 終わり 16:08
-omoteEnd: 16:08 (今の仕事 残り2段（始まり 15:58・見込み 8分（16:00 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 6.7分＝直近24時間の25枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 27本の中央値）・雲 0本)
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 5.7分＝直近24時間の26枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
+uraEnd: 16:10 (下請け 0本（1本 15分＝直近24時間 27本の中央値）・雲 1本（流れごと：自動検査と配信 11.1分＝直近24時間 5本の中央値）)
 rl: s 10% sr 20:40 w 88%
 fable: 6% リセット 12/14 19:59（API 15:56）
 card: 12/12 15:56:23 ✅ 終わりました（返事不要） / 枠 694：スキル imozuru を中身を読んでから VAIO の窓に入れる
-ura: 下請け動作0／直近 00:09 681: cloud t… 終、12/11 22:29 675: cloud t… 終、12/11 21:05 671: cloud t… 終／雲 走り0・直近 12:51 公開の後の試し 成功、12:33 w693 マスコットと判定で知らせ方の印を写し直す 成功、12:50 自動検査と…
-reply: 2026-12-12 15:54:31 枠 694：スキル imozuru を中身を読んでから VAIO の窓に入れる
-replyBody: The imozuru skill is installed and shows in my skill list, but its tools can't run yet because this PC has no real Python. When you type `python` here, you only get the Microsoft Store placeholder, an
-wait: 1
+ura: 下請け動作0／直近 00:09 681: cloud t… 終、12/11 22:29 675: cloud t… 終、12/11 21:05 671: cloud t… 終／雲 自動検査と配信 走行中（15:59〜）・直近 12:51 公開の後の試し 成功、12:33 w693 マスコットと判定で知らせ方の印を写し直…
+reply: 2026-12-12 16:02:04 枠 696：本人が「調べて」と言った調べも /imozuru で、と作法54 に…
+replyBody: Frames 695 and 696 are both done: CLAUDE.md now has a rule 54 telling me when to use `/imozuru` for research. Both commits are pushed, the cards are on the bridge, and nothing is left in the ledger or
+wait: 0
