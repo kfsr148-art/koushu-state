@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 24）",
+        "time":  1797069130,
+        "message":  "\n一緒に変わる組の片方だけ変わった直し（直近3日）：24 件。先頭：\n・v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLa（03d4b4cc7）：ver.txt は変わったが serifu.txt は変わっていない（いつもは 84%）\n・v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLa（03d4b4cc7）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n・v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLa（03d4b4cc7）：koushu-handan.html は変わったが serifu.txt は変わっていない（いつもは 83%）\n・v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLa（03d4b4cc7）：koushu-handan.html は変わったが serifu-adv.txt は変わっていない（いつもは 83%）\n・v1620 枠 687：本体の声を iOS の ambient の音として鳴らす（起動時と play（2af2e8ba3）：ver.txt は変わったが serifu.txt は変わっていない（いつもは 84%）\n・v1620 枠 687：本体の声を iOS の ambient の音として鳴らす（起動時と play（2af2e8ba3）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n\n一覧は senko/hotspots.md と senko/cochange.md。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797059908,
         "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）\n司令塔：呼ばない（入れて確かめる一本）。刻：着手 16:11／最初の書き込み 16:15（考え 5分）／札 16:16。袋：1件読んだ（card697.txt）。割った形：割らない：入れて確かめる一本。697：済み。winget install 9NQ7512CXL7T（Python Install Manager・発行は PSF）を入れ、py install default で Python 3.14.11 を入れた。python --version・python3 --version とも Python 3.14.11 で、Store の空の呼び口ではなくなった。report.py を examples/demo で一度だけ回し「照合 OK: 抜き書き 4 件がすべて原文のとおり」・終了 0（手元だけ）。本人の手は要らなかった。pip で何も入れていない。PATH の --configure は打っていない（python も python3 も通るので）。\n実測: Python 3.14.11・install manager 26.5・report.py 照合 OK 4 件・exit 0\n\n［✅ 終わりました（返事不要）］\n枠 695：作る物の「できるか・直るか・なぜ」の調べは /imozuru で、と窓の決まりに一項足す\n\n完了: 司令塔：呼ばない（決まりを一項足すだけ）。刻：着手 15:56／最初の書き込み 15:58（考え 1分）／commit 15:59（書き込み 1分）／札 15:59。袋：2件読んだ（CLAUDE.md・card695.txt）。割った形：割らない：決まりを一項足すだけ。695：済み。694 は入っている（SKILL.md あり・スキルの一覧に出る）。ただし Python が無いので道具は今は動かない。CLAUDE.md に作法54 を足した（commit 4b8fb35e0）。中身：作る物の「できるか・直るか・なぜ」を決める調べは /imozuru を呼ぶ。言い分ごとに元のファイルと行を付け、元が2つ揃うまで「できる」と書かない。軽い調べ・使用量の見通し・読み返しには呼ばない。秘密を調べの言葉に入れない。20分を超えそうなら割るか訊く。\nファイル: CLAUDE.md（作法54・4b8fb35e0）",
@@ -270,13 +277,6 @@
         "time":  1796983382,
         "message":  "直近1時間の公開の配りが 9回になりました（緩い上限は1時間に10回）。\n刻：18:31・18:30・18:24・18:23・18:21・18:16・18:14・18:13・18:12\n押しをまとめると回数が減ります。",
         "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "👀 見てください（返事不要）",
-        "time":  1796981778,
-        "message":  "枠 663：説明書「◆ 判定後のマスコット（小窓）」を 662 と揃える\n司令塔：記録なし。刻：着手 17:49／最初の書き込み 17:50（考え 1分）／commit 17:52〜18:15（書き込み 25分）／札 18:35。袋：8件読んだ（w662-app.js・w659-copy-test.js・w659-webkit.yml・w660-gate.js）。枠 658〜663：貼る字の知らせ・写すを iPhone で確かに・start-gate-setup の手渡し・⚙️ マスコットの使い方・貼り直しの欄・説明書を揃える。雲 PASS（w625・w659・w661 30/0）。公開 1607（18:34）\nファイル: koushu-handan.html v1604〜1607・phone-gate-kit/phone-gate.js・lib/copy-btn.js・README.md・start-gate.cmd/.command・tools/w625-gate-test.js・w659-copy-test.js・w661-guide-test.js\n実測: 658 送った 200・659 PASS 10/0・661 PASS 30/0・660 控えの頁 200・公開 1607\n実機: 本体の「マスコット」で違う字なら貼り直しの欄が出る／⚙️ に「マスコットの使い方」が出て開閉できる",
-        "eid":  "e1796981775",
         "pushedAt":  0
     },
     {
