@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
 subj: 枠 690：689 の元をその場で直す（受け口・起こし直しは本人の許し）
-sNow: 689 の元が三つのどれに当たるかを見る (0/2)
+sNow:  (2/2)
 mikomi: 10分 開始 10:53 書いた 10:59 終わり 11:09
-omoteEnd: 11:09 (今の仕事 残り2段（始まり 10:53・見込み 10分（10:59 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 7分＝直近24時間の26枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時間…)
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 7分＝直近24時間の26枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
 uraEnd: なし (下請け 0本（1本 0.1分＝直近24時間 42本の中央値）・雲 0本)
 rl: s 4% sr 15:00 w 84%
 fable: 6% リセット 12/14 20:00（API 10:52）
 card: 12/12 10:10:21 👀 見てください（返事不要） / この間にまとまった知らせ 3本
 ura: 下請け動作0／直近 00:09 681: cloud t… 終、12/11 22:29 675: cloud t… 終、12/11 21:05 671: cloud t… 終／雲 走り0・直近 10:07 公開の後の試し 成功、09:51 w687 本体の声を ambient の音に 成功、10:05 自動検査と配信 …
-reply: 2026-12-12 10:09:29 枠 687：本体の声が鳴ると浮いたマスコットの小窓が止まる→navigator.…
-replyBody: Frame 687 is done and v1620 is live. The body's voice now plays as iOS "ambient" audio, which should stop it from pausing the floating mascot's mini-window. That last part still needs checking on the 
-wait: 1
+reply: 2026-12-12 11:00:04 枠 690：689 の元をその場で直す（受け口・起こし直しは本人の許し）
+replyBody: I looked into 689 and found the likely cause. 690, which asked me to fix it, is stopped: the cause isn't one of the three cases it listed, and I made no changes. **Frame 689: what happened.** The rece
+wait: 0
