@@ -1,15 +1,19 @@
-刻: 2026-12-12 12:53:32
-件名: 枠 693：「マスコット」と判定の釦を押すたびに今の知らせ方の印を貼り付けへ写し直す（本体だけ）
+刻: 2026-12-12 15:54:31
+件名: 枠 694：スキル imozuru を中身を読んでから VAIO の窓に入れる
 
-Frame 693 is done and v1621 is live. You no longer have to turn 声 off and on for "voice ON" to reach the receiver: pressing マスコット or 判定する now copies your current voice setting to the clipboard. That's `both` when the voice is on, `mascot` when it's off.
+The imozuru skill is installed and shows in my skill list, but its tools can't run yet because this PC has no real Python. When you type `python` here, you only get the Microsoft Store placeholder, and the skill's scripts need Python 3.10 or later. Whether to install it is your call, for example 3.12 from python.org. I haven't installed it.
 
-- **When it copies:** for マスコット, it copies after you paste the setting string (when there isn't one yet), so that paste isn't overwritten, and before the page opens. For 判定する, it copies at the start of the press. When judging starts on its own from a photo, there's no tap, so the copy is refused and judging just carries on.
-- **If the copy is refused:** the mascot page still opens and the line under the board says 「声の設定を写せませんでした。声の釦を押し直してください。」. Judging isn't held up.
-- **Unchanged:** the 声 button, the receiver, the shortcut, the voices and the manual. The receiver doesn't need a restart.
-- **Checks:** the cloud test passed all 24 cases. The publish check passed, the public `ver.txt` says 1621, and the public page has the new code.
+**What I installed:** I copied `skills/imozuru/` into `~/.claude/skills/imozuru/`, following the README's manual method, and the copy matches the source exactly. I didn't install the companion skill imogui, which the frame didn't ask for, and I didn't run anything.
 
-The card is on the bridge, the ledger row is marked done, and the cloud wait is cleared.
+**What I checked first:** I read SKILL.md in full. The 20 scripts total about 1.3 MB, so I searched every line for network, delete, write, run and permission patterns and read the lines that matched, rather than reading them all.
+- **Permissions:** nothing changes settings, permissions or hooks, and nothing runs at install.
+- **Network (only when used):** it fetches the URLs you ask for (it refuses local and private addresses). It also reads RSS feeds from Qiita, Zenn, note and arXiv, and uses the OpenAlex API (no key needed), web.archive.org and doi.org. The HTML reports it generates load Google Fonts. Its own SKILL.md warns that your search terms go out to these services, so don't use it for private topics.
+- **Writes and deletes:** it writes under `~/research/<topic>/` and only deletes its own temporary files and re-fetched copies.
+- **Programs it runs:** PDF and video helpers, an outside reviewing program only if you configure one, and a restricted sandbox for running calculations at its deepest research level.
+- **Verdict:** nothing serious enough to stop the install. Keep in mind that using it sends searches outside, and the sandbox runs calculation code it generates.
 
-To check on the iPhone: leave 声：ON as it is and don't re-press it. Tap マスコット, then the round button in 雀魂. The voice should play.
+**Optional tools:** `pdftotext` is already present (it came with Git). `pdftoppm`, `tesseract`, `yt-dlp`, `ax` and `pdfminer.six` are not, and I didn't install any of them.
+
+The card is on the bridge, the ledger row is done, and I deleted the temporary review copy.
 
 残り0件.
