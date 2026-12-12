@@ -1,19 +1,26 @@
-刻: 2026-12-12 10:09:29
-件名: 枠 687：本体の声が鳴ると浮いたマスコットの小窓が止まる→navigator.audioSession.type を ambient に（本体だけ）
+刻: 2026-12-12 11:00:04
+件名: 枠 690：689 の元をその場で直す（受け口・起こし直しは本人の許し）
 
-Frame 687 is done and v1620 is live. The body's voice now plays as iOS "ambient" audio, which should stop it from pausing the floating mascot's mini-window. That last part still needs checking on the iPhone.
+I looked into 689 and found the likely cause. 690, which asked me to fix it, is stopped: the cause isn't one of the three cases it listed, and I made no changes.
 
-- **What changed:** the body sets `navigator.audioSession.type = 'ambient'` at startup.
-  - It sets it again right before each voice plays: the advice voice and the verdict voice.
-  - If the phone doesn't have the feature, or refuses the setting, the page carries on silently.
-  - Background music, sound effects, the manual and the receiver were not touched.
-- **Checks:** the cloud test w687 passed all 9 checks.
-  - After startup the audio type is ambient.
-  - It is set to ambient again before the verdict voice.
-  - Judging still completes with no page errors when the feature is missing, and when setting it throws.
-  - The publish check (check.yml) passed, the public `ver.txt` reads 1620, and the public page contains the new code.
-- **Check on the iPhone:** turn voice on, keep the floating mascot's mini-window open, and press 判定 in the body. It passes if the mini-window keeps playing (no play button appears) and the verdict voice is heard. In silent mode the verdict voice won't play, as you already accepted.
+**Frame 689: what happened.** The receiver did respond to all 10 requests from 10:44:59 to 10:48:34. They all came in from outside, so the tunnel was working.
+- 7 screens were read and judged "defend". The notify mode has been "mascot only" since 12-11 15:04, and in that mode the receiver sends back a short silent sound. That is why no voice played; nothing is broken there.
+- The other 3 were refused, and the receiver sent back the refusal voice: twice "not a mahjong screen", once "hand not found".
+- For every judgement, the receiver switched the mascot's video to the defend animation.
+- The address didn't change. `/ping`, `/mascot` and the video playlist all answer from outside.
 
-Frame 688 was finished and its card posted earlier. The cards for both frames are on the bridge, both ledger rows are marked done, and the cloud wait is cleared.
+So the likely cause is that the mascot mini-window on the iPhone was paused and never loaded the new animation. My guess, not confirmed: when the shortcut plays the returned silent sound, iOS pauses other playback, including the mini-window. That is the same mechanism as in 687, where the body's voice paused it. The receiver doesn't log who loaded the video or when, so the logs can't prove this.
 
-残り0件.
+I copied the receiver's log from 10:30 on, with the address masked, to `senko/w689-gate.md` in koushu-state.
+
+**Frame 690: stopped.** It listed three possible causes: the mode had become "none", the requests weren't arriving, or the receiver went silent. The logs rule out all three. As 690 instructs, I posted the cause and evidence and stopped. I changed nothing, so no receiver restart is needed. Any fix would be a new rule, so I haven't built one:
+
+- **甲 (option A):** in "mascot only" mode, send back the verdict voice instead of silence.
+- **乙 (option B):** rebuild the shortcut so it doesn't play the returned sound. You would have to do this on the iPhone.
+- **丙 (option C):** make the mini-window page notice when it's paused and start playing again. This means changing the receiver and restarting it, which changes the address.
+
+Cards for both are on the bridge. 690 stays open in the ledger.
+
+1 item left: 690, waiting for you to pick a fix.
+
+Which fix should I build for 690: A (voice in mascot-only mode), B (you rebuild the shortcut), or C (change and restart the receiver)?
