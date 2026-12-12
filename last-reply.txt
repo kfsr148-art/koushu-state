@@ -1,20 +1,19 @@
-刻: 2026-12-12 06:47:20
-件名: 枠 686：受け口を一度だけ起こし直し、685 の雀魂を外した断りの文と声を読み込ませる
+刻: 2026-12-12 09:52:52
+件名: 枠 688：棚 koushu-ops#58（一局を通して付き添う参謀）を作らずに閉じる
 
-枠 686 は済みです。受け口を一度だけ起こし直し、685 で雀魂を外した断りの文と声を読み込ませました。
+Two frames from the bridge (687 and 688). 688 is done; 687 is waiting on the cloud publish check.
 
-- **起こし直し**：受け口の中の phone-gate.js を 685 の物に替え、06:45:12 に止めて 06:45:40 に起き直しました。ほかの直しは混ぜていません。
-- **前の物の控え**：前の phone-gate.js は受け口の中の `backup-w686` に残してあります。違いは 685 で直した2行だけです。
-- **新しい番地**：06:45:56 に置き場へ置き、マスコットの頁の URL も知らせへ送りました。
-- **外から確かめた事**：
-  - `/mascot` と `live.m3u8` はどちらも 200 で返りました。
-  - 雀魂でない作り画面を送ると、字は「麻雀の局の画面ではないようです。局の画面で押してください。」で返りました。
-  - 声は新しい断りの声と同じ長さ（3.136秒）で返りました。前のじゃんたまの声なら約2.75秒です。
-- **記録に残った頼み**：この確かめで受け口に頼みを二度送ったので、受け口の記録に「受けた（外）」が二行残っています。
-- **実機で見る所**：iPhone で知らせの新しいマスコットの URL を開き直し、麻雀でない画面で丸い釦を押してください。「まーじゃんのきょくの画面ではないようじゃ」と鳴れば合格です。
+**Frame 688: done.** I closed shelf item #58 (the advisor that stays with you through a whole hand from one button) as not planned, with your 09:46 words added as the closing comment.
+- 9 shelf items are still open: 19, 25, 26, 34, 35, 36, 40, 43, 46.
+- The shelf table only lists open items, so #58 no longer shows there.
+- #58 was never in the panel's shelf box, which counts only items not yet started.
 
-札はパネルと橋に出し、台帳の行は済になっています。受信箱の未処理は0です。
+**Frame 687: in the body, not yet public.** v1620 sets the body's voice to iOS's "ambient" mode (`navigator.audioSession.type = 'ambient'`), so it no longer stops the floating mascot's mini-window.
+- It sets this once at startup, and again at the start of each function that plays a voice (`playVoice`, `playAdvice`, `playVerdictOrScene`).
+- If the phone doesn't support it, or refuses, it is silently skipped.
+- The cloud test w687 passed all 9 checks. It confirmed ambient is set after startup and set again before the verdict voice. It also confirmed judging still finishes when the feature is missing or throws.
+- The publish check for v1620 is still running, and the public `ver.txt` still says 1619. I've set a cloud wait. When it passes I'll confirm the public version shows 1620 and post 687's card. If it fails, I'll fix forward.
 
-今回は 686 が見出しでなく段落の形で書かれていたので、段落も自分で数えて拾いました。bridge-pick（枠を拾う道具）はこの形をまだ拾えません。
+**Still needs a check on the iPhone:** with voice on, run a judgement and confirm the mascot's mini-window keeps playing. In silent mode the verdict voice will not sound, as you expected.
 
-残り0件。
+1 item left: 687's card.
