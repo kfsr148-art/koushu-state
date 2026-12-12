@@ -1,28 +1,20 @@
-刻: 2026-12-12 11:15:21
-件名: 枠 691：690 の乙（ショートカットの押す順を札に）と丙（小窓の頁が止まりから自分で動かし直す・起こし直しは本人の許し）
+刻: 2026-12-12 12:03:04
+件名: 枠 692：受け口を一度だけ起こし直し、691 の lib/mascot.js を読み込ませる（本人の許し 12:00）
 
-Frame 691 is done up to the receiver restart, which needs your OK. 乙 (option B) is your tap-by-tap shortcut instructions; 丙 (option C) is the mini-window page restarting itself.
+Frame 692 is done. I restarted the receiver once to load 691's mini-window fix (丙), and it's running again.
 
-**丙: the page restarts itself.** I changed the receiver's mascot page (`phone-gate-kit/lib/mascot.js`), committed as 37b68ef6d.
-- **When it acts:** if the floating mini-window's video pauses, or freezes for 4 seconds or more, the page starts it again. It only does this while the mini-window is showing, and the video stays muted.
-- **Log:** each restart writes one line to the receiver's log, saying why it restarted.
-- **If iOS refuses:** it tries again after a growing gap (2, 4, 8 … up to 60 seconds). If it stalls more than 5 times in a minute, it waits 30 seconds.
-- **Tests:** a new test runs the page's script against a fake video and clock. All 17 checks pass, including the refused, repeated-stall, window-closed and voice-only cases.
-- **Not yet tested:** I haven't tried it in real Safari picture-in-picture, because this PC's browser can't play the stream or float the window.
+- **Restart:** I swapped in 691's `lib/mascot.js` and kept the previous file in `backup-w692` inside the receiver folder. It stopped at 12:01:25 and opened again at 12:02:01.
+- **New address:** the new address was posted at 12:02:08, and the receiver's log shows the mascot page link going out to your notifications at the same time.
+- **Checked from outside:** `/ping`, `/mascot` and the video playlist all return 200. The `/mascot` page it serves now includes the self-restart code. The notify mode is still mascot-only.
+- **Untouched:** I restarted only once and changed nothing else: not the body, the voices, the shortcut or the notify rules.
 
-**Not live yet.** The running receiver only picks this up after a restart. A restart changes its address and cuts the mascot window you have floating now, so you'd need to open the mascot page again. I haven't restarted it.
+Your next steps on the iPhone:
+1. Open the mascot page from the new notification and float it again.
+2. Make the shortcut change from 691's card (乙, steps 1–5).
+3. In 雀魂, at the start of a hand, press the round button.
 
-**乙: change the shortcut on your iPhone.** In mascot-only mode, a judgement comes back as a silent clip of 684 bytes. The smallest refusal voice is 5,517 bytes. So the shortcut can skip playing anything 2 KB or smaller:
-1. Open the shortcut 麻雀の助言 and find 「サウンドを再生」 at the bottom.
-2. Just above it, add 「ファイルの詳細を取得」. Set the file to the second 「URL の内容」 and the detail to 「ファイルサイズ」.
-3. Below that, add 「もし」 with: ファイルサイズ, 「次より大きい」, 2 KB.
-4. Drag 「サウンドを再生」 inside that 「もし」, and leave 「その他」 empty.
-5. Tap the round button to test. In mascot-only mode nothing should play; refusals and voices should play as before.
+It passes if the mini-window's picture switches to attack or defend without freezing. If it freezes and starts moving again within a few seconds, the fix is working. You'll then see "止まりから動かし直した" in the receiver's log.
 
-I haven't checked whether 「もし」 can compare in KB. If it can't, use 2000.
+Both 691 and 692 are marked done in the ledger, and the card is on the bridge.
 
-The card is on the bridge.
-
-1 item left: the receiver restart for 691.
-
-Should I restart the receiver now to load the mini-window fix? Its address will change, so you'd reopen the mascot page and float it again.
+残り0件.
