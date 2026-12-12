@@ -1,19 +1,14 @@
-刻: 2026-12-12 16:02:04
-件名: 枠 696：本人が「調べて」と言った調べも /imozuru で、と作法54 に足す
+刻: 2026-12-12 16:16:27
+件名: 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
 
-Frames 695 and 696 are both done: CLAUDE.md now has a rule 54 telling me when to use `/imozuru` for research. Both commits are pushed, the cards are on the bridge, and nothing is left in the ledger or inbox.
+Frame 697 is done: the VAIO now has real Python 3.14.11, and imozuru's scripts run. Nothing needed your hands; no admin or Store login prompt appeared.
 
-The rule says to use `/imozuru` in two cases:
-- **Things we build:** when deciding whether something can be done, whether it will fix a problem, or why it behaves the way it does, for koushu-handan, the receiver or the shortcut.
-- **Your words:** when you say 「調べて」 or 「調べろ」, or a frame says to use `/imozuru`, even if it isn't about something we build.
+- **Install:** I checked that the winget package `9NQ7512CXL7T` is the Python Install Manager published by Python Software Foundation, then installed it. It updated itself to 26.5 on first use, and `py install default` added Python 3.14.11.
+- **Version check:** `python --version` and `python3 --version` both print Python 3.14.11. Neither name hits the Store placeholder any more, and `python3` is the name imozuru's instructions use.
+- **One test run:** imozuru's `report.py` ran on the repo's demo folder (a copy, later deleted) as the README shows. It printed "照合 OK: 抜き書き 4 件がすべて原文のとおり" and exited with 0. It used only local files; nothing went out.
 
-It is not used for usage forecasts, plain re-reads, or research you call 「軽く」 or 「ざっと」.
+The install manager said its shortcuts folder (`C:\Users\user\AppData\Local\Python\bin`) isn't on PATH. Since `python`, `python3` and `py` already work, I didn't run `py install --configure`; adding the folder is your call.
 
-The rule also says:
-- Each claim in a card must cite its source file and line, and nothing is written as "can do" until two independent sources agree.
-- No addresses, keys, passwords, the ntfy topic, paste strings or tokens go into search terms, because those terms are sent to outside services.
-- If one piece of research looks like it will take more than 20 minutes, I split it across helpers or stop and ask you.
-
-imozuru is installed, but its scripts can't run until real Python 3.10 or later is on the VAIO, so for now any `/imozuru` research will stop when it reaches them. I added no `docs/sahou-keii.md` background entry for the rule because the frames didn't ask for one.
+I installed nothing with pip, and the optional tools (tesseract, yt-dlp, ax, pdftoppm) are still missing. The card is on the bridge and the ledger row closed.
 
 残り0件.
