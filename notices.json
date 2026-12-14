@@ -1,6 +1,13 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1797275239,
+        "message":  "割らない：(1) が通らないと (2)(3) は押せない。\n03:00 から押しが止まった訳：毎日の 03:00 の再起動（System 1074・03:00:25）。その後、窓が 03:51 まで起きなかった（訳は枠 721 の札）。\n(1) 714 の取り込み：通らなかった。上書きを断っていた 2 つ（reports/w707-loud-after.md・.tsv）は消さずに backup-w714 へ移した。そのうえで 00:58 から手元で 4 回試したが、毎回「cannot rebase: You have unstaged changes」で止まった（autostash は作れるが、声 35,000 本の一部が消せず作業場がまた汚れる）。戻すたびに stash が戻らずぶつかった。今の手元は main で origin/main より先 2・後 2（先の 2 は 707 の焼き直しの直しと作法55）。誤りの頭 20 行：\nrebase（1）／Created autostash: 5571ceb01f／error: cannot rebase: You have unstaged changes.／git-heavy.sh 34 行目の構文の落ち（走り中に窓が台本を書き替えたため・直し済み）／途中の rebase を戻す（2）／Your local changes are stashed, however applying them resulted in conflicts. You can either resolve the conflicts and then discard the stash with \"git stash drop\", or, if you do not want to resolve them now, run \"git reset --hard\" and apply the local changes later by running \"git stash pop\".／rebase（3）／Created autostash: 2db91902d3／error: cannot rebase: You have unstaged changes.／途中の rebase を戻す（4）／（同じ stash のぶつかり）／載らなかった。autostash の控えが 3 つ残っている（消していない）。\n(2)〜(5)：(1) が通らないので止めた。w716・w717 は手元にあり押せていない。\nworker-wake：off のまま。on にすると claude -p が権限の確かめ無し・仕掛け無しで起きる。センコの裁定で、本人のヨシの印（頭の行の「本人のヨシ：worker-wake on」）が無いので、作法50 の広げない側を取った。その印の枠が来れば on にする。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1797275215,
         "message":  "割らない：読むだけの調べを窓で一本。\n(a) 今夜の流れ（記録から）：03:00:25 再起動（System 1074・shutdown.exe・毎日の決まり）→03:03:33 起動（6005）→03:05:16 ログオン（7001）→03:24:24 ClaudeCodeAtLogon が走った（結果 0x0・ログオンから 19 分後）→03:26:12 見張りが起きた→03:28:57 pick-resume.ps1 が「新しく立てる」を選んだ（前の会話が 31.5MB で上限 20MB を越えた）→新しい会話の記録は作られず、窓は動かなかった→03:51:51 に今の窓（前の会話の続き）が起きた。\n訳の一行：落ちたのでも単なる遅れでもない。二つ重なった。① ログオンの作業が 19 分遅れて走る（前の札の「起き上がりに 18 分」と同じ）② 会話が 20MB を越えた夜は新しく立てる形になり、その新しい窓が最初の一手まで届かなかった（記録が作られていない）。今夜は ② で 03:29〜03:51 の 22 分が空いた。\n(b) 直し：まだ。② は「新しく立てる時に止まる訳」を窓が見ていないので、次の手で pick-resume と新しく立てる時の画面を試しで確かめてから直す。① の 19 分は Windows のログオン作業の遅れで、管理者の要る直しになるかを確かめてから札に一行出す。\n(c) 次の 03:00 の後の刻：明日の札で。\n720 の 3（02:50 から新しい段を始めない）：受けた。今夜は 02:31 から後に新しい段を始めていない（取り込みは 00:58 に始めた物が再起動まで走っていた）。\n719 の 4（雲から 20 分の止まりを知らせる）：未着手。",
         "eid":  "",
@@ -312,13 +319,6 @@
         "time":  1797001007,
         "message":  "枠 681（本体だけ）：⚙️ の BGM・効果音の後に「数の声：ON／OFF」（countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない\n\n完了: 司令塔：記録なし。刻：着手 23:17／最初の書き込み 23:17（考え 0分）／commit 23:18〜23:43（書き込み 27分）／札 23:51。袋：2件読んだ（w681-test.js・w681.yml）。割った形：割らない：本体の一か所の直し。雲の試しは本体の後。枠 681：⚙️ に「数の声：ON／OFF」（効果音の次・countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない（v1614・公開 1614 を確かめた）。雲 w681 PASS 23\nファイル: koushu-handan.html v1614・ver.txt・serifu.txt・serifu-adv.txt・tools/w681-test.js・.github/workflows/w681.yml\n実測: w681 PASS 23・FAIL 0・公開 1614\n実機: ⚙️ の効果音の次に「数の声：ON」・OFF にすると牌を押しても枚数を読まず、猫牌のヨシは鳴る",
         "eid":  "e1797001005",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1796993330,
-        "message":  "枠 672（671 の続き）：from=app で小窓が出た時の案内を下の線を右へなぞる動く絵と大きな字に・左上の矢印は小さく添える\n\n完了: 司令塔：記録なし。刻：着手 21:10／commit 21:14〜21:24／札 21:34。袋：0件読んだ。割った形：割らない：頁一つの直し。雲の試しは 671 の試しを手直し。枠 672：from=app で小窓が出た時だけ、下の線を右へなぞる指の動く絵と大きな字・左上の◀は小さく（受け口の頁）。雲 w672 PASS 21・受け口 21:15 起こし直し。枠 671 の札も 21:24 に出した（v1612・x-safari＋from=app・取説のショートカットを外す）\nファイル: phone-gate-kit/lib/mascot.js・koushu-handan.html v1612・tools/w671-test.js・w672-test.js・.github/workflows/w671.yml・w672.yml\n実測: w672 PASS 21・FAIL 0・公開 1612\n実機: ホーム画面の本体の「マスコット」→Safari で頁→触って小窓→頁いっぱいに指が下の線を右へなぞる絵と大きな字・左上に小さな◀の添え",
-        "eid":  "e1796993324",
         "pushedAt":  0
     }
 ]
