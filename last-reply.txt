@@ -1,13 +1,16 @@
-刻: 2026-12-15 07:02:50
+刻: 2026-12-15 07:06:37
 件名: 枠 731：まだ実現していない物の総ざらい
 
-The per-frame ledgers (728) are live, and the reply panel v308 that shows them is pushed but not yet live on the public site.
+The 200-hand trial passed, and I've started the 10,000-hand run in the cloud. I'll register a wait so the window is woken when it finishes, in about 20 minutes.
 
-- **728:** test 8, the static panel check, passed 248 checks with 0 failures. Panel v308 and the two reports are pushed as `9a8d5188e`, along with the 729 A scripts. I'll post the card once the public `panel-ver.txt` reads 308.
-- **729 A:** the push-vs-full-fold scripts and cloud workflow are pushed as `d3aebab89`. A 5-hand trial on the VAIO ran clean, and the 200-hand trial is now running in the cloud. If it looks sound, I'll start the 10,000-hand run (20 parallel parts, about 50 minutes).
-  - I changed the workflow to write a new results file each run instead of overwriting one, since the cloud may only add new files to main.
-  - The "push" side is the playing AI's normal play, not exactly what the advisor's attack call would play. The card will say so.
-- **729 C:** the phone gate now has an opt-in fixed address. The gate setup is documented in its example config file.
-  - The gate behaves exactly as before until a fixed address is set, and I haven't restarted it.
-  - Once you've installed and signed in to Tailscale, the steps you'd run go at the top of the 729 card.
-- **731:** worker 3 is sorting the old open items into done, cancelled or still open.
+The trial found a lean toward attacking:
+
+| Judgment | Correct on its held-out half |
+|---|---|
+| Current judgment | 53% |
+| Current judgment with refitted weights | 56% |
+| "Always attack" | 66% |
+
+The "push" side in this comparison is the AI's normal play, not exactly what the advisor's attack call would play. That probably skews results toward pushing; the 729 card will say so. Changing the weights in the game itself is step 4, and the frame only allows it if the refitted weights beat the current ones on both hit rate and point gain.
+
+Reply panel v308: the public site still shows 307. The cloud check-and-publish run for the latest push is still running. When it passes and the site shows 308, I'll post the 728 card.
