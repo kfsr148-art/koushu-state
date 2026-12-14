@@ -1,15 +1,19 @@
-刻: 2026-12-14 22:31:15
+刻: 2026-12-14 23:20:09
 件名: 枠 710：枠に出した棚に「棚-着手」を付け、パネルの棚の数は付いていない物だけに
 
-The first volume-levelling run failed and saved nothing; I've fixed it and restarted it in the cloud (about 45 minutes).
+v1640 is live, but the volume work (707) isn't finished. The second level run got loudness close but still missed both targets:
+- **Too quiet:** 77 voices sit just under −18 LUFS, at −18.1 to −18.4. Another 4 are too short to measure at all.
+- **Peaks too high:** 879 voices still peak above −1 dBTP, 180 of them above 0 dB.
 
-Two separate problems:
-- **Commit step:** git refused to add the after-measurement report because it sits outside the run's sparse checkout. The run stopped before committing, so none of the levelled voices were saved. The workflow now adds the report with `--sparse`.
-- **Peaks over −1 dBTP:** loudness hit the target (median −15.9 LUFS, only 4 voices below −18), but 4,211 of the 4,472 voices measured peaked above −1 dBTP.
-  - The leveller aimed for −1.5 and allowed 0.5 dB for AAC raising the peaks. Encoding raised them by more than that.
-  - Now, after encoding each voice, it measures the true peak. If it's over −1, it lowers the ceiling by the overshoot plus 0.3 dB and re-encodes, up to three tries; loudness stays at −16.
-  - The existing tests still pass (20 PASS, 0 FAIL), but they use a fake ffmpeg, so this rerun is the first real test of the fix.
+The cause is a mismatch in how loudness is measured. The leveller checked each voice its own way, while the final report uses `ebur128 peak=true`, so the leveller passed voices the report then counted as failing. It also never added back the loudness the limiter took off.
 
-This run also re-levels the 1,771 voices made earlier tonight if their peaks are over −1. They were encoded by the same code, so they likely are.
+The fix:
+- **Same measurement:** the leveller now measures each encoded m4a with `ebur128 peak=true`, exactly as the report does.
+- **Retries:** if a voice is too loud at the peaks, it lowers the ceiling; if it's too quiet, it adds gain; up to five tries.
+- **Skip check:** the check for "already levelled, skip" uses the same measurement.
 
-When it finishes I'll check for none below −18 LUFS and none above −1 dBTP. I'll also confirm the public site serves v1640, then post the 706, 707 and 709 cards.
+The tests pass (20/0), but there's no ffmpeg on this machine, so the third cloud run will be its first real test.
+
+The commit for that fix isn't confirmed yet. Rebasing it onto main is slow because the level run rewrote all 35,662 voices, and it's still finishing in the background. After it finishes I'll check the push went through, then start the third level run and register the cloud wait. The 706, 707 and 709 cards go out after that run's results.
+
+**Repo size:** each level run adds to the repository's history. The first one committed 35,662 voices, and that made downloading main fail a few times tonight. The third run should only rewrite the voices that still fail, roughly 20% of them.
