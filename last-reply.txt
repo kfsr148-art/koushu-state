@@ -1,24 +1,9 @@
-刻: 2026-12-15 07:30:16
+刻: 2026-12-15 07:48:51
 件名: 枠 731：まだ実現していない物の総ざらい
 
-Frames 728, 729 and 731 are finished, and all three cards are on the bridge doc. The game itself was not changed.
+Frame 732 arrived on the bridge doc and I've received it. It asks me to finish everything still open from the 731 cleanup table in one go.
 
-- **728:** reply panel v308 is live on the public site. The static panel check passed (248 checks, 0 failures).
-- **729:** 10,000 hands of the AI pushing against the same hands fully folded, run in the cloud.
-  - **I left the game's weights as they are.** The refitted weights beat the current ones by only 0.2 points of hit rate (54.1% → 54.3%) and 9 points of gain, inside the noise.
-  - **The comparison itself leans toward attacking.** "Always attack" scored 62.7%, higher than any judgment. The push side is the AI's normal play rather than the advisor's attack call, and the fold side runs out of safe tiles early.
-  - **To make the comparison fair:** rerun it with the push side playing exactly what the advisor says and the fold side keeping safe tiles.
-- **731:** 46 old ledger steps and 18 stale order rows are closed. Open steps across all frames went from 57 to 6. I also fixed the handover sheet, which now shows the next frame as 732.
-- **Earlier stall alert:** it was about 728's card step and is out of date; that card had already gone out, so I cleared it.
+- **Done so far:** frame 587's three old steps are closed as cancelled, as the frame decides. Across all frames, 4 steps and 1 cloud wait remain open, with no decisions left.
+- **In progress:** the coordinator agent is deciding how to split the nine items. Four of them touch the game file, so they'll run one after another. The rerun of the push-vs-fold comparison goes to the cloud. The panel line, the VAIO snapshot wording and the table cleanup can run in parallel.
 
-Still open:
-- Shelf voice work for frame 477 (#43, #46).
-- The shelf #25, #26 and #36 sentence work for frame 519.
-- Frame 721, which I'll check after the 03:00 reboot.
-
-Because steps are still open, tonight's 03:00 reboot may be postponed up to three times, 30 minutes each.
-
-Decisions for you:
-1. Can frame 587's three old steps be cancelled? Frame 671 removed that part of the manual. Saying "587 は取り消し" closes them.
-2. Open `start-gate-setup` on the VAIO.
-3. Set up the Tailscale fixed address for the phone gate (four steps, on the 729 card).
+I'll start once the split comes back.
