@@ -1,13 +1,24 @@
-刻: 2026-12-15 07:20:59
-件名: 枠 728：一枠1台帳を作る
+刻: 2026-12-15 07:30:16
+件名: 枠 731：まだ実現していない物の総ざらい
 
-Frame 728 (one ledger per frame) is done, and its card is posted to the bridge doc.
+Frames 728, 729 and 731 are finished, and all three cards are on the bridge doc. The game itself was not changed.
 
-- **Reply panel v308 is live:** the public site now shows v308.
-- **Tests:** 1–7 passed 7 of 7, and test 8, the static panel check, passed 248 checks with no failures.
-- **To check on your phone:** in the reply panel, each frame should appear as its own row under the current-job box, with its name, who has it, and what it's waiting on. The version in the top left should read "panel v308".
-- **Side effect:** while any steps are open across frames, the 03:00 reboot can be put off (up to 3 times, 30 minutes each), and the background worker won't start.
-- **My mistake:** I once ran the staged copy of the ledger script by accident. It wrote a stray ledger file and logged one worker's finish twice. I moved the stray file to the backup folder.
-- **Not yet in the morning backup:** the `~/.claude` scripts I installed aren't in the daily home backup yet; tomorrow's 05:00 run will pick them up.
+- **728:** reply panel v308 is live on the public site. The static panel check passed (248 checks, 0 failures).
+- **729:** 10,000 hands of the AI pushing against the same hands fully folded, run in the cloud.
+  - **I left the game's weights as they are.** The refitted weights beat the current ones by only 0.2 points of hit rate (54.1% → 54.3%) and 9 points of gain, inside the noise.
+  - **The comparison itself leans toward attacking.** "Always attack" scored 62.7%, higher than any judgment. The push side is the AI's normal play rather than the advisor's attack call, and the fold side runs out of safe tiles early.
+  - **To make the comparison fair:** rerun it with the push side playing exactly what the advisor says and the fold side keeping safe tiles.
+- **731:** 46 old ledger steps and 18 stale order rows are closed. Open steps across all frames went from 57 to 6. I also fixed the handover sheet, which now shows the next frame as 732.
+- **Earlier stall alert:** it was about 728's card step and is out of date; that card had already gone out, so I cleared it.
 
-The 10,000-hand push-vs-fold run (729 A) is still going. I've registered a wait for it (the deploy wait had replaced the earlier one). When it finishes, the 729 card will carry its results, plus the Tailscale setup lines for you (729 C) and the one-line notes for 729 D.
+Still open:
+- Shelf voice work for frame 477 (#43, #46).
+- The shelf #25, #26 and #36 sentence work for frame 519.
+- Frame 721, which I'll check after the 03:00 reboot.
+
+Because steps are still open, tonight's 03:00 reboot may be postponed up to three times, 30 minutes each.
+
+Decisions for you:
+1. Can frame 587's three old steps be cancelled? Frame 671 removed that part of the manual. Saying "587 は取り消し" closes them.
+2. Open `start-gate-setup` on the VAIO.
+3. Set up the Tailscale fixed address for the phone gate (four steps, on the 729 card).
