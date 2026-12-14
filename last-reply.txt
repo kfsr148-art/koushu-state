@@ -1,12 +1,16 @@
-刻: 2026-12-15 06:45:27
+刻: 2026-12-15 06:51:17
 件名: 枠 731：まだ実現していない物の総ざらい
 
-I marked step 4, the repo side of 728, as done in staging: the `state-decide.js` tests pass 5 of 5, and the reply panel v308 is staged. None of the staged files are live yet.
+Per-frame ledgers (frame 728) are live. Every frame now has its own ledger, all 7 tests passed, and the reply panel's new per-frame line still has to be checked and published.
 
-Step 5 can't start until those staged files are installed. Splitting the current shared ledger into one ledger per frame needs the new scripts live, and those wait for worker 2's `frame-owner` fix. The 729 items:
+- **Installed:** I backed up every live file before copying in the new scripts. The watcher restarted at 06:49:52 on the new code, and only one copy is running.
+- **Migration:** `job-steps/` now holds 57 per-frame ledgers. The old shared ledger and the stack of set-aside jobs are left as they were. 22 steps had no frame number, so they went to an "unsorted" ledger (`未分け`).
+- **Tests:** before installing, all 7 tests passed on the staged copies. Two had failed at first only because the test script still used the old ledger file names, so I fixed the test script.
+- **Side effect:** across all frames there are now 53 open steps. Most belong to November jobs that were set aside and never resumed. Until they're cleared:
+  - the 03:00 reboot can be postponed up to 3 times, about 90 minutes in all;
+  - the background worker that takes inbox items when the window is idle won't be started.
 
-| Item | State |
-|---|---|
-| A, the cloud push-vs-fold test | worker 1 is building it |
-| C, Tailscale | its card is waiting until worker 2's fix is done |
-| D, short status lines | waiting until worker 2's fix is done |
+  Closing or cancelling those old steps is part of the 731 cleanup.
+- **My mistake:** I accidentally ran the staged `job-sync.js` against the live files once. It created one stray ledger, which I moved into a backup folder, and recorded worker 2's finish twice. Nothing else changed.
+
+Next: test 8, the static panel check, runs in the background. When it passes, I'll push panel v308 together with the two new reports, check that the public site shows 308, and post the 728 card. Worker 1 is still building the 729 A cloud test.
