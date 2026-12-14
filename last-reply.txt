@@ -1,15 +1,11 @@
-刻: 2026-12-14 21:19:13
+刻: 2026-12-14 21:19:37
 件名: 枠 708：切る牌の 1・2・3 を出す（棚62 の閉じは取り消し）
 
-Live deploys are still stuck at v1627: the 「声の漏れ」 check keeps failing until the missing voices are made. The cloud is now running the gate's own full count of missing voice names across all dialects (about 25 minutes). The voice run can't start until that list is back.
+I logged worker 3's finished voice plan as handled. Its results were already committed and the cloud count is running.
 
-Worker 3's estimate for what's missing:
-- **Tonight's text fixes:** about 216 voices (sentence replacements, sentence endings, and the judge one-liners).
-- **Measured-number sentences:** 1,403 voices. The gate counts them even though they're switched off, so they go in the same run.
-- **Size:** about 1,619 voices, roughly 36 MB more to publish. I haven't yet checked that against the 1 GB limit.
+Still waiting on:
+- **Missing-voice count:** the cloud is running the deploy gate's own count of missing voice names, about 25 minutes.
+- **Leveling change:** worker 1 is adding the −16 LUFS adjustment.
+- **708 screenshots:** the fixed cut-order "1・2・3" test is still running.
 
-Once worker 1's −16 LUFS leveling is in and the cloud list is back, I'll run the voice job once. That should clear the gate and let v1628–v1639 deploy.
-
-Also still running:
-- the fixed cut-order screenshot test for 708;
-- worker 1's leveling change.
+The public site is still at v1627. Nothing from v1628–v1639 can deploy until the voice run fills in the missing voices.
