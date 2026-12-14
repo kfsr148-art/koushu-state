@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🪟 見張りが止まっています（最後の記録 07:55・10分前）",
+        "time":  1797289547,
+        "message":  "見張り（watch-notify）の記録が 10分 途切れています。\n最後の記録 2026-12-15 07:55:37\n\n＊居座っていた回は落としました。次の分の回から戻るはずです。\n＊どの段で止まったかは ~/.claude/watch-step-log.txt にあります。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797287834,
         "message":  "本人の一行（729 C・Tailscale の決まった番地。窓は入れられないので、本人の手で）：\n1. VAIO に Tailscale を入れて、自分のアカウントでログインする\n2. Tailscale の管理の頁で、この機械に Funnel を許す（初回だけ聞かれる）\n3. VAIO の PowerShell で「tailscale funnel --bg 18731」\n4. 出た https の番地を、受け口のフォルダの config.json の「fixedUrl」に書く（書き方は config.example.json に足した）。その後、受け口を起こし直す（窓に「受け口を起こし直して」で可）\n\n割り：割らない（打ち比べの台本は働き手 1本・雲の 200手と 10,000手は順に・C と D は窓）\n司令塔：fable。働き手：hataraki-1（claude-opus-5-5）。使った分：週 18%（07:18）\n\n729 A 717 の甲（押しと完全オリの打ち比べ）：打ち比べは済んだ。本体の差し替え（段 4）はしなかった。\n- 10,000手（山 2500・雲 17分・落ちた局 0）。確かめる用 5000手で、今の判定は当たり 54.1%・平均の得 +850。重みだけ引き直すと 54.3%・+859\n- 数の上では「両方良い」が、差は 0.2点と 9点で、ぶれの幅（およそ 0.8点）の中。これで本体を替えても意味のある違いにならない\n- もっと大きい事：どの審判の線を引き直しても「いつも攻め」（100%）に寄った。いつも攻めは当たり 62.7%・得 +1300 で、今の判定より上。正解の作り方が攻めに偏っている見当。押し側は AI の普通の打ち方（他家の立直に自分で降りる事もある）で「判定が攻めと言う打ち方」そのものでなく、完全オリの側は早い巡目に字牌と端を先に切って後で安全牌が尽きる\n- 決め：本体と重みに触らない側を取った（作法50）。直すなら次は「押し側を判定どおりに押し切らせる」「オリ側に安全牌を残させる」形で打ち比べ直す。結果は reports/w729-refit-n10000-s0-r49404709621.md・w729-pf-n10000-s0-r49404709621.tsv\n- 雲の走りは一回ごとに新しいファイルだけ書く形に直してから回した（上書きする w729-refit.md は作らない）\n729 B 棚の閉じ忘れ：閉じた物 0。#25・#26・#35・#36・#43・#46・#63 は済みの条件が揃っていない（足りない所は reports/w729-tana.md）\n729 C 棚71 決まった番地：受け口に「fixedUrl」を入れた（書いていない間は今まで通り cloudflared を使う・起こし直しはしていない・元は backup-w728 に）。番地が入れば、ショートカットが ntfy から番地を拾い直す所は要らなくなる。ただし iPhone で一度通るのを確かめてから外す（それまでは残す）\n729 D 残りの段：715 の試しは 728 の試し 1〜7 に含めて閉じた。711 のパネルの赤い行の画面は、まだ撮っていない（知らせが出ている時でないと撮れない・未了）。721 は明日 03:00 の再起動の後に claude-loop-start.log を見る（未了・刻が来ていない）\n実機：画面に出る物は替えていない",
@@ -270,13 +277,6 @@
         "time":  1797243260,
         "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 698：線A 棚62（判定場面の配牌の上に切り順）を作る・線B 棚71（受け口の番地を替えない道）を /imozuru で調べる\n触ったファイル（18）：tools/w684-test.js・tools/w620-screen.js・tools/w685-gate-test.js・C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/w686-check.js・C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/card686.txt・tools/w687-test.js・C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/card687.txt・C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/card689.txt・phone-gate-kit/lib/mascot.js・C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/card692.txt・C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/card693.txt・C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/card694.txt ほか6件\n押した sha：（記録に無い）\n操作の数：161\n最後の言葉：Frame 699 is received and logged, and the planner is deciding how to split the 8 checks across three read-only workers. Frame 698 is still waiting on the cloud check for v1624, the \"1\" fix. Once the planner reports back I\u0027ll start the workers. Open items: frame 698 (waiting on v1624) and frame 699 (waiting on the planner).\n\n［✅ 終わりました（返事不要）］\n枠 698：線A 棚62（判定場面の配牌の上に切り順）を作る・線B 棚71（受け口の番地を替えない道）を /imozuru で調べる\n\n完了: 司令塔：呼んだ（fable）。刻：着手 18:28／最初の書き込み 18:33（考え 5分）／commit 18:35〜18:51（書き込み 19分）／札 19:08。袋：3件読んだ（w698-edit.js・w698-test.js・w698-lineB.txt）。割った形：割らない：本体の一枚に触る段で、窓が順に直す（物差し7）（割り直し 18:50・前は 2本：線A（本体・棚62）は窓が直に／線B（棚71 の調べ）は hataraki）。698：1（棚62）一部済み：本体の切る順は 1 枚目だけなので、判定場面の配牌の切り候補の牌の上に「1」だけ乗せた（v1624 公開・2・3 は元が無く止めた・#62 は開けたまま）。v1622・1623 は牌の字に 1 が混ざり check ㉓ で落ちて配信されず、v1624 で ::before に替えて通った。雲の試し w698 は 75 PASS（攻め・守りの写し・12 手で v1621 と他の表示が同じ）。2（棚71）済み：番地を替えない道を 7 つ比べ、Tailscale Funnel を選んだ（無料に入るかは元一つ・未確かめ）。作るかは本人。\nファイル: koushu-handan.html（v1622〜1624）・ver.txt・tools/w698-test.js・.github/workflows/w698.yml\n実測: w698 75 PASS・check.yml success 53611cca9・公開 ver.txt 1624・調べの原文 15 本\n実機: 判定の札の配牌で、切り候補の牌の上に小さな「1」が一つ（理由の欄と重ならない）",
         "eid":  "e1797243256",
-        "pushedAt":  0
-    },
-    {
-        "title":  "📮 郵便受けが詰まっています",
-        "time":  1797176531,
-        "message":  "郵便受けを 5 分見に行けていません（取り込む見張りが止まっているか、gh が通っていません）\nこちらがすること：郵便受けへ書いた行はまだ受信箱に入っていません。急ぐなら黒い窓から直に入れてください。",
-        "eid":  "e1797176528",
         "pushedAt":  0
     },
     {
