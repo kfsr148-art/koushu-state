@@ -1,21 +1,6 @@
-刻: 2026-12-15 08:44:49
-件名: 枠 734：w716 の移す順の、まだ作っていない段を作る
+刻: 2026-12-15 08:45:32
+件名: 枠 732・733：731 の表の本当の残りを作って閉じる
 
-Frame 734's card is posted. Only its 12-22 step is left, and it's in the ledger with that date. Frame 732 isn't finished: game v1641 still isn't public, because its voices aren't in the repo yet.
+Nothing has reached the public site yet: it still shows game v1640 and reply panel v308. The cloud check stops publishing while the voices are missing, so both v1641 and panel v309 are held back.
 
-**Why v1641 is stuck:** the cloud voice run made all 365 voices but lost a push race when sending them back. It still reported success. I've started it again (run 49422219715), and a wait is registered so I'm woken when it finishes. Once the voices are in, the check should pass and v1641 will publish. Then I'll post the 732 card.
-
-**I didn't rebuild the used-voice list locally.** That step would have discarded the uncommitted voice-file changes already in the working tree, which were there before this session. I'll rebuild the list without touching them.
-
-**Push-vs-fold result (732 step 5), 10,000 hands:**
-- The refitted weights made no difference (+0.0 points), so the game's weights are unchanged.
-- "Always attack" still beats the current judgment by more than the noise: +2.9 points ±1.1, and +242 ±47 in points gained.
-
-The 731 table is down to its final states, apart from #43 and #46, which close with the voices: 23 rows are waiting on you or Senko.
-
-Decisions for you, now on the cards:
-1. **Push-vs-fold:** should the advisor lean more toward attacking? The game file is unchanged until you say so.
-2. **Frame 734:** should a cloud route that runs Claude for read-only frames be built?
-   - Option A: a new workflow, which needs a key stored in the cloud.
-   - Option B: send workers to a remote copy. It needs nothing new, so it's the one I'd pick.
-3. **Item 583:** run or drop the four proposals still parked on the shelf.
+The voices are being made again (run 49422219715) after the first run lost its push race, and a wait is registered for it. Once the voices are in the repo, the check should pass and publish both versions. Then I'll post the frame 732 card.
