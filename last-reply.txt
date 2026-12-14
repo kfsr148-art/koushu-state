@@ -1,9 +1,8 @@
-刻: 2026-12-15 07:48:51
-件名: 枠 731：まだ実現していない物の総ざらい
+刻: 2026-12-15 07:49:19
+件名: 枠 732：731 の表の本当の残りを作って閉じる（全部・一度で）
 
-Frame 732 arrived on the bridge doc and I've received it. It asks me to finish everything still open from the 731 cleanup table in one go.
+I've started frame 732 and logged its 11 steps; the estimate is 180 minutes.
 
-- **Done so far:** frame 587's three old steps are closed as cancelled, as the frame decides. Across all frames, 4 steps and 1 cloud wait remain open, with no decisions left.
-- **In progress:** the coordinator agent is deciding how to split the nine items. Four of them touch the game file, so they'll run one after another. The rerun of the push-vs-fold comparison goes to the cloud. The panel line, the VAIO snapshot wording and the table cleanup can run in parallel.
+The ledger's spending guard puts this frame at about 3.3% of weekly usage, with a cap of 8.25%. If the work goes past the cap, I'll stop and post what's done and what's left on a card.
 
-I'll start once the split comes back.
+Nothing has been worked yet. The first step waits for the coordinator agent's split, which is still running.
