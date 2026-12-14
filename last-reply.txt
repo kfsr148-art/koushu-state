@@ -1,8 +1,26 @@
-刻: 2026-12-15 02:14:06
+刻: 2026-12-15 02:32:39
 件名: 枠 717：配牌攻守判定を大元から作り変える道を探す調べ（/imozuru・読むだけ）
 
-I didn't post a question card asking you to approve worker-wake. Rule 50 forbids raising ヨシ-waits (`card-out --ask`), so worker-wake stays off. Turning it on would start `claude -p` agents with permission checks skipped and all hooks disabled. I've marked that step done as "left off" and will say so on the 715 card. If you want it on, tell me to change it.
+715's routing step is done. I checked helper 3's work:
+- Both changed scripts pass `node --check`.
+- The change to `job-sync.js` only adds a call to the new `frame-owner.js`, wrapped so a failure can't stop the main command, with an 8-second timeout.
+- A backup of the original is at `job-sync.js.bak-20261215-715`.
+- Its throwaway-ledger tests passed for (a) two frames on different files both started, (b) a second frame on the same file queued with a reason, and (c) finishing the first released the queued one.
 
-- **Steps that were waiting on a decision:** none left. The other three were 711 steps that only wait for the rebase onto main to finish, so I re-marked them as waiting on a background job.
-- **Inbox:** clear.
-- **Rebase onto main:** the background job is now on its third attempt. When it finishes, I'll do the push and the third volume run.
+It hasn't been run through `job-sync.js` against the real ledger yet. The first real frame I receive will exercise that.
+
+The detached rebase onto main is not converging:
+- Every attempt fails with "cannot rebase: You have unstaged changes", even with autostash. Git can't cleanly remove some of the 35k voice files, so the working tree stays dirty.
+- It is now on attempt 4 of 4. If that fails, the script stops and records that it didn't land.
+- I won't try another route. Pushing from a separate clone was refused twice by the safety check earlier tonight.
+
+What's stuck behind the rebase, all still unpushed:
+- the 707 volume fix (local commit `cf26766a4`);
+- the rule 55 addition to CLAUDE.md (local commit `ca2f1de1c`);
+- 713's CLAUDE.md line;
+- `reports/w716.md` and `reports/w717.md`;
+- 715's panel line.
+
+I'll read the result when attempt 4 finishes and put it on the 714 card. If it fails, that card will say plainly that the catch-up didn't land, with the first 20 lines of the error.
+
+The inbox is clear.
