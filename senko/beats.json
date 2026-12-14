@@ -2,7 +2,7 @@
 "advice-cron": {"label":"助言の見本の雲の決まった時刻の仕事","at":1797246590,"every":0,"grace":0},
 "advice-sample": {"label":"助言の見本を作った最後（版ごと）","at":1797246590,"every":0,"grace":0},
 "advice-sync": {"label":"助言の見本が公開の版に追いついていない（公開 v1626・見本 v1627）","at":1797246128,"every":30,"grace":0},
-"relay": {"at":1797245811,"bridge":20,"missing":0,"labels":[]},
+"relay": {"at":1797246736,"bridge":21,"missing":1,"labels":["700"]},
 "snap-ring": {"label":"VAIOの写しの撮りため","at":1797246290,"every":5,"grace":10},
 "test": {"weekly":{"sentAt":1796963368,"ok":true}}
 }
