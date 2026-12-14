@@ -1,24 +1,14 @@
-刻: 2026-12-14 18:37:43
+刻: 2026-12-14 18:45:29
 件名: 枠 698：線A 棚62（判定場面の配牌の上に切り順）を作る・線B 棚71（受け口の番地を替えない道）を /imozuru で調べる
 
-Frame 698 is half done. Line A's change is published as v1622, but the cloud check hasn't come back yet. Line B's research is finished.
+I've pushed v1623 to fix the "1" overlapping the reasons box, but it isn't confirmed yet: the cloud check is re-running on it. Frame 698 stays open until it passes.
 
-**Line A (shelf 62):** the body's advice and verdict logic only work out the first discard, nothing for the second or third. So v1622 shows only a small "1" above the first tile to cut. Numbers "2" and "3" are not built; adding them would need a new judgement, which the frame rules out.
-- **Attack hands:** the "1" sits on the tile the existing cut logic (`pickCutTile`) picks.
-- **Defense hands:** it sits on the first floating tile, the same tile the advice already names.
-- **Layout:** the number sits outside the tile above it, so the tile picture isn't covered, in the same colour as the line of numbers under the hand. When a "1" is shown, the hand moves down 10px so the number doesn't touch the reasons above.
-- **Check (w698):** it deals the same hands to v1621 and v1622, takes screenshots of an attack and a defense hand, and checks that everything else on the verdict screen is unchanged.
+**What went wrong in v1622:** the check found the "1" landing inside the reasons box above the hand on every test hand, close enough to look like part of that text. On short landscape screens, existing CSS rules force the gap above the hand down to 2–4px and override the 18px I'd set.
 
-Because "2" and "3" aren't done, I won't put "Closes #62" in the commit; the card will explain why.
+**The fix in v1623:** the gap goes back to what it was before. When a "1" is shown, the hand row gets 14px of extra space on top, which those rules don't override.
 
-**Line B (shelf 71):** a worker compared seven ways to keep the receiver's address fixed when it restarts.
-- **Recommended: Tailscale Funnel.** It needs no domain, the address survives restarts, the iPhone needs nothing installed, and other users can do the same with a free account. It would take about five steps from you: install, log in, one admin command, approve, and paste the new address once.
-- **Caveat:** that Funnel is included in the free plan is backed by only one source, so it isn't counted as confirmed. Check the Tailscale admin screen before building anything.
-- **If you already own a domain**, Cloudflare's named tunnel needs the least code change.
-- **Ruled out:** ngrok's free plan would use up its monthly request limit in about 3 hours of video.
+The first run also showed the rest of the verdict screen identical to v1621 on 12 test hands, and the "1" appeared only on the first-discard tile, for both attack and defense hands.
 
-I haven't built any of it; whether to build it is your decision.
+When the results come back I'll read the re-run and the quick fit check, which looks at whether the verdict screen still fits a short landscape view. I'll also confirm the published version is 1623, then post the frame 698 card with both lines. The line B research card is already written.
 
-Week usage was already at 95% when this started. I carried on because the frame asked to spend usage on shelf work.
-
-When the cloud check finishes I'll confirm the published version is 1622 and post the card. Still open: 1 (frame 698, waiting on the cloud check).
+残り1件 (frame 698, waiting on the cloud re-check).
