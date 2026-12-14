@@ -1,18 +1,17 @@
-刻: 2026-12-15 04:37:30
-件名: 枠 723：一枠1台帳の作り直しを作る前に /imozuru で調べ切る（読むだけ）
+刻: 2026-12-15 04:40:37
+件名: 枠 724：作法50 の一行が断られた訳を /imozuru で調べ正しい道の案を出す（読むだけ）
 
-I've received frame 723, which asks to research the "one ledger per frame" rebuild properly before building anything. A helper is now running that study. It only reads, and its single output is `reports/w723.md`.
+I've received frame 724 and given it to helper 2: a read-only study, written to `reports/w724.md`, of why the safety check refused the `CLAUDE.md` commit and the right way to get it through.
 
-It will cover six things:
-1. Every script, hook, panel and watcher that touches the step ledger, with the file and line for each.
-2. Whether any of them clash with what's running now: the volume run in the cloud, my messy local copy, the background worker, and the new frame-tracking log.
-3. How receiving, routing, helpers, cards and the panel would change.
-4. Each failure case and how to block it: blocked commands, limits, low memory, the 03:00 and 15:00 reboots, two writes at once, and old readers of the single ledger.
-5. The tests to run after it's built.
-6. A one-line verdict: buildable as is, buildable after fixes, or not buildable.
+The helper will:
+- copy the exact refusal messages from tonight's records, plus the 12-07 and 711 refusals;
+- read the official auto-mode docs and one independent source;
+- list every legitimate way you can let this kind of change through, with how much each costs you;
+- pick the one-time step and write it as a single line for you to type.
 
-Still waiting:
-- the third volume run (started at 04:21);
-- your go-ahead to commit the two lines I added to `CLAUDE.md`, which the safety check refused;
-- 721, why the window didn't come back after the reboot;
-- 719, the cloud alert for 20 minutes of silence.
+It won't suggest turning the safety check off, getting around it, or rewording the change to slip past.
+
+Three things are running in parallel now:
+- 723, the "one ledger per frame" study, with helper 1;
+- 724, with helper 2;
+- the third volume-levelling run, in the cloud.
