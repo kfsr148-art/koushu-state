@@ -1,22 +1,4 @@
-刻: 2026-12-14 20:15:17
+刻: 2026-12-14 20:27:46
 件名: 枠 706：棚にあるやつを全部出して、全部やる
 
-The window is now waiting on four helpers, so I'm ending this turn until they report back.
-
-| Frame | State |
-|---|---|
-| **700 シンプル** | Done. v1626 is live and #61 is closed (commit 1e6544d53). |
-| **703 setup screen** | v1627 is live. The second cloud test passed 90/90 at three landscape sizes; the first run's portrait failure was the test's mistake, since the app is landscape-only. The receipt signal (#70) is built in the receiver code but the running receiver hasn't been restarted, so #69–#71 stay open. The automatic checks for each setup step are planned for the next version. |
-| **704** | Done. All 3 questions are answered, with results only under `research/` on this PC. Of question 3's 16 date rows, 9 have two sources and 7 have one. |
-| **705 book check** | All 4 parts are researched: 412 claims across 23 chapters, with 78 matching the public record or newspapers. Parts 1 and 2 are in the notes doc and match the source files exactly. The first copy of part 2 had 11 miscopied characters, which I fixed. A helper is adding parts 3 and 4 now, and I'll diff them the same way. |
-
-**706 (do the whole shelf), 4 of the 13 issues it names are underway:**
-- Closed #19 as not planned, because the bridge and signal are still in use.
-- Closed #62 at "1", because "2" and "3" would need a new way of judging.
-- #40 closes after 21:00, once tonight's weekly summary posts.
-- Running now:
-  - Worker 2: the counting tools (overmatching filter, dialects sharing identical text, back-to-back sentence endings).
-  - Worker 1: the measured-number sentences for #25/#26, then the #36 word replacements.
-  - Worker 3: the #34 「窓が閉じています」 heading, plus drafts for #67/#68.
-
-I merge each worker's changes into the main copy one at a time. Voices are generated once, after all the text changes are in.
+Waiting on the panel static check, which is running in the background, and on workers 1 and 2. Once the check passes, I'll commit panel v307 (#34) and confirm it's live.
