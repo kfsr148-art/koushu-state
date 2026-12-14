@@ -1,13 +1,10 @@
-刻: 2026-12-15 05:38:54
+刻: 2026-12-15 05:42:13
 件名: 枠 724：作法50 の一行が断られた訳を /imozuru で調べ正しい道の案を出す（読むだけ）
 
-Your words are now committed and pushed in CLAUDE.md as commit `153833e61`, along with the frame 713 line that heavy git commands go through `git-heavy.sh`.
+The cloud stall alert is live, but one of its three tests needs re-running.
 
-The same push also carried the cloud stall alert (commit `4889b9f5a`). I've started its three test runs:
-- a test "VAIO stopped" alert;
-- a test "VAIO is back" alert;
-- a normal check, which should not ring because the VAIO is running.
+- **"VAIO stopped" test:** sent. ntfy accepted it (HTTP 200), so your phone should have shown a 【試し】 "VAIO が止まっているかも" notice.
+- **Normal check:** correctly stayed silent. The VAIO's last heartbeat was 3 minutes old.
+- **"VAIO is back" test:** cancelled before it ran. GitHub keeps only one queued run per workflow group, so the normal check replaced it. I've re-sent it on its own; expect one more 【試し】 notice.
 
-Both test alerts are marked 【試し】, so if your phone buzzes twice now, that's the test.
-
-Once the three runs finish, I'll check the logs and post the 719 card. Then I'll confirm the levelled voices went through the cloud's check-and-publish run and close out 707 and 711.
+The cloud check-and-publish runs are still in progress: one for the levelled voices (`d56a56db8`) and one for your CLAUDE.md push (`153833e61`). Once the back test lands and those pass, I'll post the 719 card and close 707 and 711.
