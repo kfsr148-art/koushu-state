@@ -1,6 +1,14 @@
-刻: 2026-12-15 06:40:50
+刻: 2026-12-15 06:45:01
 件名: 枠 731：まだ実現していない物の総ざらい
 
-I cleared the two inbox notices saying workers 2 and 3 had finished. I already have both results, so nothing new came in.
+I'm waiting on two workers, then I'll install 728.
 
-Worker 1 is still running: it's adding the frame number to the per-frame ledger file names, and doing the 729 B shelf check. Installing 728 waits for it.
+- **Worker 2** is fixing `frame-owner` so frames that share a received time, like 729, 730 and 731, get one row each instead of one between them. Once that's in, I'll install the per-frame step ledgers (728).
+- **Worker 1** is building the 729 A cloud test: playouts that compare pushing with full folding on each hand. It writes the scripts and tries only 5 hands locally; I'll run the 200-hand test and the 10,000-hand run in the cloud.
+
+The shelf check for 729 B is done, in `reports/w729-tana.md`. I'm closing none of the 7 issues yet; even the four that come close are each missing one condition:
+- **#25 and #26:** the newly added measured sentences haven't been run through the wording checks.
+- **#36:** nobody counted whether the same sentence comes up twice in a row.
+- **#46:** there's no record from a real device on v1640.
+
+These gaps will be listed on the card.
