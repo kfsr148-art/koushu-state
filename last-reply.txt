@@ -1,13 +1,15 @@
-刻: 2026-12-14 21:31:15
+刻: 2026-12-14 21:36:08
 件名: 枠 708：切る牌の 1・2・3 を出す（棚62 の閉じは取り消し）
 
-Frame 708 (cut order 1・2・3) is done in v1638 but not live yet. The last cloud test passed on all three screen sizes:
-- **Attack:** 1・2・3 above the hand.
-- **Normal defense:** 1・2・3 above the hand.
-- **Defense with only 2 floating tiles:** just 1・2, and the シンプル line names those two tiles in the same order.
+The leftover stash holds only the monitor's own state files (`report-latest.md`, `status.md`, `state.json` and similar), the same kind as the two older stashes. The monitor rewrites them, so I'm leaving it alone rather than dropping it.
 
-I posted the 708 card on the bridge.
+The single voice run is now going in the cloud. It makes all 1,771 missing voices at the new −16 LUFS level, about 40 MB more, around 890 MB published against the 1 GB limit. These are the voices the deploy gate counts as missing, covering:
+- the measured-number sentences;
+- the fixed sentences and endings;
+- the judge one-liners.
 
-The live site is still v1627. The voice-missing check keeps blocking deploys until the missing voices exist. The cloud count of which voices are missing is still running. When it finishes, I'll make them all in one run at the new −16 LUFS level, which should unblock v1628–v1639.
-
-Once the new version shows on the public site, I'll close #62.
+When the voices land, I'll:
+1. Rebuild the voice manifest.
+2. Confirm the deploy check passes and the public site moves past v1627.
+3. Switch the measured-number sentences to play their voices.
+4. Run the `level` pass to bring the existing voices up to −16 LUFS.
