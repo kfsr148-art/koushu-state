@@ -1,12 +1,6 @@
-刻: 2026-12-15 06:39:03
+刻: 2026-12-15 06:40:50
 件名: 枠 731：まだ実現していない物の総ざらい
 
-I staged the reply panel's version bump to v308, all five spots together. The one remaining "307" is inside an older comment and is meant to stay.
+I cleared the two inbox notices saying workers 2 and 3 had finished. I already have both results, so nothing new came in.
 
-Before installing anything, I'm waiting on worker 1. It's making ledger file names include the frame number, and doing the 729 B shelf check. As soon as it reports, I'll install in this order:
-1. `state-decide.js` and the worker-wake gate in `inbox-watch.ps1`, so the remaining-steps count never briefly reads zero.
-2. `job-sync.js`, `frame-owner.js` and the reader scripts.
-3. Move the current single ledger into per-frame files.
-4. Run the test script.
-
-Then I'll push the repo side and restart the watcher.
+Worker 1 is still running: it's adding the frame number to the per-frame ledger file names, and doing the 729 B shelf check. Installing 728 waits for it.
