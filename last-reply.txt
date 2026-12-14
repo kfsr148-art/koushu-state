@@ -1,16 +1,21 @@
-刻: 2026-12-15 07:06:37
-件名: 枠 731：まだ実現していない物の総ざらい
+刻: 2026-12-15 07:12:48
+件名: 枠 728：一枠1台帳を作る
 
-The 200-hand trial passed, and I've started the 10,000-hand run in the cloud. I'll register a wait so the window is woken when it finishes, in about 20 minutes.
+Most of the leftover backlog is now closed, and what's still open across all frames is a short list.
 
-The trial found a lean toward attacking:
+- **Closed from worker 3's check (`reports/w731-sabaki.md`):** 46 old ledger steps and 18 old "received" rows were done. 11 steps and 9 rows of those rest on a single source, and each is marked "見当" (likely) in its closing note.
+- **Duplicate ledger fixed:** the window's working copy still held the 728+729+731 steps together, which had produced a duplicate ledger. I split it back into the three frames and moved the merged ledger into the backup folder.
+- **715:** closed under 728's tests, as frame 729 D says.
 
-| Judgment | Correct on its held-out half |
-|---|---|
-| Current judgment | 53% |
-| Current judgment with refitted weights | 56% |
-| "Always attack" | 66% |
+Open now: 10 steps, 3 decision steps, 4 cloud waits. Apart from the current frames (728, 729, 731), what's left is:
+- **3 old content items (frames 477 and 519):**
+  - voices for the shelf #43 advice, which the game still has turned off (`ADV_W477_VOICE=false`);
+  - the measured sentences for shelves #25 and #26;
+  - shelf #36's "avoid recently used words".
 
-The "push" side in this comparison is the AI's normal play, not exactly what the advisor's attack call would play. That probably skews results toward pushing; the 729 card will say so. Changing the weights in the game itself is step 4, and the frame only allows it if the refitted weights beat the current ones on both hit rate and point gain.
+  These overlap the open shelf issues.
+- **3 decisions for you:** frame 587's how-to image, version bump and white border. Frame 671 later removed that section, so these are probably cancelled.
+- **1 thing on the VAIO itself:** opening `start-gate-setup` there.
+- **721:** waits for tomorrow's 03:00 reboot.
 
-Reply panel v308: the public site still shows 307. The cloud check-and-publish run for the latest push is still running. When it passes and the site shows 308, I'll post the 728 card.
+Now waiting on two cloud runs: the 10,000-hand push-vs-fold run, and the check-and-publish run for panel v308, which is queued behind it. When they finish, I'll post the 728 and 729 cards.
