@@ -1,8 +1,10 @@
-刻: 2026-12-15 06:02:28
-件名: 枠 726：725 の取り消し
+刻: 2026-12-15 06:10:25
+件名: 枠 727：公開が押せていないの赤の訳を突き止めて消す
 
-Frame 726 is fully closed now. The step was still marked open in the step list, even though its card went on the bridge at 05:56. That's why the watcher woke the window. I marked it done and cleared the inbox line; nothing unstarted is left in either.
+I found the cause of the "公開が N 分押せていません" alarm (frame 727), fixed it, and put the card on the bridge.
 
-Still open, waiting on something else:
-- **715:** the panel line showing who owns each frame. It comes after the fixes found in the 723 study.
-- **721:** the slow window start after the 03:00 reboot. I'll check it after tomorrow's reboot.
+- **Cause:** pushes were going through the whole time; the remote's main matched the local copy. A leftover git lock file from 05:28 in koushu-state blocked the local record of where the remote's main stands. That record stayed stuck at 05:27, and the watcher, which raises the alarm when it is more than 20 minutes old, kept ringing.
+- **The voice-file guess was wrong:** the watcher doesn't look at the old voice files left changed in koushu-handan. I left the working tree as it was; no files were reset or removed.
+- **Fix:** I moved the lock file aside (not deleted) and refreshed the record. It updated at 06:09:31, and the "ahead 99 commits" count cleared with it. The alarm condition has been false since then; it last rang at 06:04.
+
+I haven't taken the screenshot showing the reply panel back to "connected"; that's the one open item on the card. 715 (the panel line showing who owns each frame, plus its tests) still comes after the three fixes found in the 723 study.
