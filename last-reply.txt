@@ -1,26 +1,8 @@
-刻: 2026-12-15 02:32:39
+刻: 2026-12-15 02:33:09
 件名: 枠 717：配牌攻守判定を大元から作り変える道を探す調べ（/imozuru・読むだけ）
 
-715's routing step is done. I checked helper 3's work:
-- Both changed scripts pass `node --check`.
-- The change to `job-sync.js` only adds a call to the new `frame-owner.js`, wrapped so a failure can't stop the main command, with an 8-second timeout.
-- A backup of the original is at `job-sync.js.bak-20261215-715`.
-- Its throwaway-ledger tests passed for (a) two frames on different files both started, (b) a second frame on the same file queued with a reason, and (c) finishing the first released the queued one.
+I've marked the two remaining 715 steps as waiting:
+- the panel line showing who owns each frame, plus the median wait time in the digest;
+- tests (a) to (e).
 
-It hasn't been run through `job-sync.js` against the real ledger yet. The first real frame I receive will exercise that.
-
-The detached rebase onto main is not converging:
-- Every attempt fails with "cannot rebase: You have unstaged changes", even with autostash. Git can't cleanly remove some of the 35k voice files, so the working tree stays dirty.
-- It is now on attempt 4 of 4. If that fails, the script stops and records that it didn't land.
-- I won't try another route. Pushing from a separate clone was refused twice by the safety check earlier tonight.
-
-What's stuck behind the rebase, all still unpushed:
-- the 707 volume fix (local commit `cf26766a4`);
-- the rule 55 addition to CLAUDE.md (local commit `ca2f1de1c`);
-- 713's CLAUDE.md line;
-- `reports/w716.md` and `reports/w717.md`;
-- 715's panel line.
-
-I'll read the result when attempt 4 finishes and put it on the 714 card. If it fails, that card will say plainly that the catch-up didn't land, with the first 20 lines of the error.
-
-The inbox is clear.
+Both have to touch `panel.html` in the repo, and the repo is still in the middle of the background rebase. The step list now has nothing left to start. Everything remaining waits on that rebase, and its completion will wake me.
