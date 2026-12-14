@@ -1,8 +1,16 @@
-刻: 2026-12-15 07:49:19
-件名: 枠 732：731 の表の本当の残りを作って閉じる（全部・一度で）
+刻: 2026-12-15 07:52:45
+件名: 枠 733：729 C と 730 E をセンコの決めで閉じる（732 と一緒に・本人の一手は無し）
 
-I've started frame 732 and logged its 11 steps; the estimate is 180 minutes.
+Frame 733 is received and its own part is done: shelf #71 is closed as cancelled, and its two rows in the 731 table now say cancelled.
 
-The ledger's spending guard puts this frame at about 3.3% of weekly usage, with a cap of 8.25%. If the work goes past the cap, I'll stop and post what's done and what's left on a card.
+- **No Defender row in the 731 table:** the 730 E Defender item came in after the table was made, so it had no row to mark. Defender exclusions stay unchanged. If a stale `.lock` file turns up again, I'll put the time and lock name on a card.
+- **Phone gate:** the fixed-address option I added earlier stays in the code, unused. With the address left blank, the gate keeps using cloudflared and picking up its address from ntfy, as before.
 
-Nothing has been worked yet. The first step waits for the coordinator agent's split, which is still running.
+Frame 733 asked to be closed together with 732, so its steps are in 732's ledger and both get one card.
+
+Three workers are running on frame 732:
+- **Worker 1:** the word-filter counts and suggested rewrites for shelves #35, #25, #26 and #36.
+- **Worker 2:** reworking the push-vs-fold comparison so the push side follows the advisor's call and the fold side keeps safe tiles.
+- **Worker 3:** the panel's site-cat line and the stale first section of the VAIO snapshot.
+
+Whoever frees up first takes steps 7 and 9. Step 4, the voices and the game-file change, waits until steps 1–3 are in.
