@@ -1,13 +1,14 @@
-刻: 2026-12-15 00:03:34
-件名: 枠 710：枠に出した棚に「棚-着手」を付け、パネルの棚の数は付いていない物だけに
+刻: 2026-12-15 00:41:58
+件名: 枠 712：受け口は起こし直してよい（今と、これからも訊かずに）
 
-Nothing is waiting in the inbox, so "next" had no new frame to pick up. I posted the 706, 707 and 709 cards to the bridge.
+The rebase (frame 711) is running detached and its wait is registered. The receiver restart (frame 712) has started but is held up.
 
-- **706:** done. v1640 is public, with the 1,771 new voices and the measured-number sentences now read aloud.
-- **709:** done, except #70. The receiver change only takes effect after the receiver is restarted, which is a manual step, so #70 stays open until then.
-- **707 (voice loudness):** not done.
-  - The second leveling pass left 81 voices under −18 LUFS and 879 peaking above −1 dBTP.
-  - The fix for that is committed locally (`cf26766a4`) but not pushed. My local repo is stuck halfway through a rebase.
-  - `git rebase --abort` fails because Windows won't remove one voice file, `voice/advy/0/advy-0b1e0162.m4a`.
+**Frame 711 (stuck rebase), where it stands:**
+- **What held the file:** no process. When I tested `voice/advy/0/advy-0b1e0162.m4a`, it opened for exclusive read/write, so nothing had it open. The unlink failures were short-lived: about 3 to 11 voice files failed per pass, and fewer each time. Antivirus scanning the freshly written voices is a likely cause, but I haven't confirmed it.
+- **Abort:** went through on the third pass, without `checkout -f` and without deleting anything by hand. Local is back to my one unpushed fix commit on top of the old main, with only 1 file modified.
+- **Rebase now:** the full rebase onto origin/main (35,662 re-levelled voices) is running detached through the local job runner (`local-run.ps1`), so the 3-minute limit doesn't cut it off. The script retries an interrupted rebase up to 6 times, then pushes through the normal push gate. When it finishes I'll start the third level run and check the targets: none below −18 LUFS and none above −1 dBTP.
 
-To finish 707, first clear the stuck rebase: either retry `git rebase --abort` once that file is released, or run `git checkout -f`. Note that `checkout -f` throws away the uncommitted changes to the monitor's files (`board.json`, `notices.json` and similar), which is why I didn't run it myself. After that I can rebase without the 3-minute cutoff, push the fix, and run the third leveling pass.
+**Frame 712 (receiver restart):**
+- **Receiver:** found the running receiver process (pid 8664, started 12/14 03:27).
+- **Start/stop scripts:** my command to read them hit the 2-minute limit, probably because the rebase is loading the machine, and is still running. Next I'll stop and start the receiver with the kit's own `stop-gate.cmd` and `start-gate.cmd`, note the time, and check #70.
+- **CLAUDE.md:** I'll rewrite the receiver-restart rule in CLAUDE.md in your words.
