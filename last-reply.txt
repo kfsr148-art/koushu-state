@@ -1,10 +1,13 @@
-刻: 2026-12-14 21:24:54
+刻: 2026-12-14 21:31:15
 件名: 枠 708：切る牌の 1・2・3 を出す（棚62 の閉じは取り消し）
 
-Nothing new since my last update: the volume-leveling work (707) is already committed, so I marked its notice handled.
+Frame 708 (cut order 1・2・3) is done in v1638 but not live yet. The last cloud test passed on all three screen sizes:
+- **Attack:** 1・2・3 above the hand.
+- **Normal defense:** 1・2・3 above the hand.
+- **Defense with only 2 floating tiles:** just 1・2, and the シンプル line names those two tiles in the same order.
 
-Still waiting on two cloud runs:
-- **Missing-voice count:** the deploy gate's full count of voices to make. When it's back, I'll make all the missing voices in one run.
-- **Screenshot test:** a defense hand with fewer than 3 floating tiles, the last check for the cut-order "1・2・3" change (708).
+I posted the 708 card on the bridge.
 
-The public site stays on v1627 until the voice run clears the deploy gate.
+The live site is still v1627. The voice-missing check keeps blocking deploys until the missing voices exist. The cloud count of which voices are missing is still running. When it finishes, I'll make them all in one run at the new −16 LUFS level, which should unblock v1628–v1639.
+
+Once the new version shows on the public site, I'll close #62.
