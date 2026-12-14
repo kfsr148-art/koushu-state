@@ -1,26 +1,13 @@
-刻: 2026-12-15 03:59:33
-件名: 枠 721：ClaudeCodeAtLogon が窓を開かなかった訳を直す
+刻: 2026-12-15 04:08:42
+件名: 枠 720：再起動の後に窓が戻る形に
 
-I've received frames 718 to 721 and posted cards for 721 and 718. Two things are still stuck.
+I'm trying a different way to get my local commits onto main (frame 718), one that doesn't rewrite any voice files.
 
-**Why the window didn't come back after the 03:00 reboot (721):**
-- The reboot was your daily 03:00 restart. Windows logged you on at 03:05.
-- The logon task (`ClaudeCodeAtLogon`) didn't run until 03:24, 19 minutes later. That's the same delay noted on an earlier card. It reported success.
-- At 03:28 the restart script (`pick-resume.ps1`) chose to start a fresh conversation instead of resuming, because the old one had reached 31.5 MB against a 20 MB cap.
-- That fresh window never reached its first turn: no new conversation file was ever created. The window only came back at 03:51, as this resumed session.
-- So it's two causes together, the 19-minute logon delay and the fresh start stalling. I haven't fixed either yet.
+- **Why the earlier tries failed:** the voice files on disk still match the old local version, so every rebase had to rewrite about 35,000 of them, and that kept failing.
+- **What's running now:** a background job that points the local branch and git's index at origin/main without touching files on disk. Before starting it, I saved the old local state as the branch `backup-w718`, so it can be undone.
+- **What I fixed first:** my own timed-out `git diff` had left git's lock file (`index.lock`) behind. The frame forbids deleting files, so I moved it to `%LOCALAPPDATA%\uxplay-extra\backup-w718`.
+- **A direct try timed out:** I ran the same reset directly first and it hit the 3-minute limit, so it now runs detached. Its wait is registered and will wake me.
 
-**Why the push to main is still stuck (718):**
-- The catch-up onto main failed all 4 tries with "cannot rebase: You have unstaged changes". Some of the ~35,000 voice files can't be removed, so the working tree keeps getting dirty again.
-- The repo is on `main`, 2 commits ahead of the remote (the volume fix and rule 55) and 2 behind.
-- Three autostash entries are left; I haven't deleted anything.
-- Because of this, nothing has been pushed: not the volume fix, not rule 55, not the 716/717 reports. The third volume run (frame 711) is waiting on it too.
+If it works, I'll commit just the volume fix, rule 55 in `CLAUDE.md` and the 716/717 reports, then push. After that come the third volume-levelling run in the cloud and the cloud alert for 20 minutes of silence.
 
-**worker-wake is still off:** 718 says the bridge assistant decided to turn it on, but the frame has no "本人のヨシ：worker-wake on" mark from you. Turning it on starts background `claude -p` workers with permission checks and hooks switched off, so I took the safe side under rule 50. A frame with that mark is all it takes.
-
-From 02:50 I didn't start any new steps.
-
-Still to do:
-1. Reproduce and fix the fresh start that never reaches its first turn (721).
-2. A cloud alert when everything has been silent for 20 minutes, quiet from 03:00 to 03:15 (719, part 4).
-3. Another way to get the two local commits onto main (718).
+There are 70 stash entries in the repo, mostly left by the failed autostash attempts. I haven't touched them.
