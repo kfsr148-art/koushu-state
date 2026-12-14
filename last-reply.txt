@@ -1,15 +1,6 @@
-刻: 2026-12-14 21:36:08
+刻: 2026-12-14 21:40:40
 件名: 枠 708：切る牌の 1・2・3 を出す（棚62 の閉じは取り消し）
 
-The leftover stash holds only the monitor's own state files (`report-latest.md`, `status.md`, `state.json` and similar), the same kind as the two older stashes. The monitor rewrites them, so I'm leaving it alone rather than dropping it.
+That notice is just worker 1 wrapping up. Its leveling change was already committed earlier, so nothing new comes from it.
 
-The single voice run is now going in the cloud. It makes all 1,771 missing voices at the new −16 LUFS level, about 40 MB more, around 890 MB published against the 1 GB limit. These are the voices the deploy gate counts as missing, covering:
-- the measured-number sentences;
-- the fixed sentences and endings;
-- the judge one-liners.
-
-When the voices land, I'll:
-1. Rebuild the voice manifest.
-2. Confirm the deploy check passes and the public site moves past v1627.
-3. Switch the measured-number sentences to play their voices.
-4. Run the `level` pass to bring the existing voices up to −16 LUFS.
+The only thing still pending is the cloud voice run: 1,771 voices at −16 LUFS, started about an hour's run ago. The site stays on v1627 until it finishes. Then I'll rebuild the voice manifest and confirm the public site moves past v1627.
