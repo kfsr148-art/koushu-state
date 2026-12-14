@@ -1,6 +1,6 @@
-刻: 2026-12-15 08:45:32
+刻: 2026-12-15 08:56:07
 件名: 枠 732・733：731 の表の本当の残りを作って閉じる
 
-Nothing has reached the public site yet: it still shows game v1640 and reply panel v308. The cloud check stops publishing while the voices are missing, so both v1641 and panel v309 are held back.
+The voices are in the repo now: the second cloud run pushed them, and I rebuilt and pushed the used-voice list with all 365 added (`ebb278a57`). The cloud check has started on it. Nothing is public yet — the site still shows game v1640 and reply panel v308.
 
-The voices are being made again (run 49422219715) after the first run lost its push race, and a wait is registered for it. Once the voices are in the repo, the check should pass and publish both versions. Then I'll post the frame 732 card.
+If the check passes, game v1641 and panel v309 should both publish. Once the site shows them, I'll close shelves #43 and #46, mark their 731 table rows done, and post the 732/733 card. If the check fails, I'll read the failing step and fix it.
