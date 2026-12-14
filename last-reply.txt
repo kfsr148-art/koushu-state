@@ -1,9 +1,6 @@
-刻: 2026-12-15 01:57:32
+刻: 2026-12-15 02:04:01
 件名: 
 
-I've updated the 713 and 714 steps in the step list:
+The 717 worker has stopped. I already have its report: the card was posted to the bridge at 01:51, and `reports/w717.md` is written but not pushed yet.
 
-- **Marked done:** the `handle` check (a), the git wrapper (`~/.claude/git-heavy.sh`), tests (b) and (c), the list of files that blocked the overwrite, and the Defender values.
-- **Marked as waiting:** 713's CLAUDE.md line (d) and 714's catch-up onto main. Both depend on the detached rebase, which is still running and has made no progress since 01:16.
-
-The 713 and 714 cards will go out once that rebase finishes.
+The rebase is still running, and nothing else is new. Its registered wait will wake me when it finishes.
