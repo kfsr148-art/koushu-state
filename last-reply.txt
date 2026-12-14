@@ -1,10 +1,15 @@
-刻: 2026-12-14 22:15:00
+刻: 2026-12-14 22:31:15
 件名: 枠 710：枠に出した棚に「棚-着手」を付け、パネルの棚の数は付いていない物だけに
 
-The site is live at v1639, and the voice-missing check that blocked deploys now passes.
+The first volume-levelling run failed and saved nothing; I've fixed it and restarted it in the cloud (about 45 minutes).
 
-- **Issues:** closed #67 (help pages), #68 (settings groups) and #69 (setup button), whose changes are now live. #70 still waits for a receiver restart.
-- **v1640:** the measured-number sentences now play their voices. The code checks and the dialogue-list check passed and it's pushed, but I haven't yet confirmed the public site serves v1640.
-- **Volume:** the cloud is now re-levelling the existing voices to −16 LUFS (about 30 minutes). This grows the repository's history by roughly 670 MB, though the published size doesn't change. It's also the first run on the real audio tool, which has only been tested against a fake one so far.
+Two separate problems:
+- **Commit step:** git refused to add the after-measurement report because it sits outside the run's sparse checkout. The run stopped before committing, so none of the levelled voices were saved. The workflow now adds the report with `--sparse`.
+- **Peaks over −1 dBTP:** loudness hit the target (median −15.9 LUFS, only 4 voices below −18), but 4,211 of the 4,472 voices measured peaked above −1 dBTP.
+  - The leveller aimed for −1.5 and allowed 0.5 dB for AAC raising the peaks. Encoding raised them by more than that.
+  - Now, after encoding each voice, it measures the true peak. If it's over −1, it lowers the ceiling by the overshoot plus 0.3 dB and re-encodes, up to three tries; loudness stays at −16.
+  - The existing tests still pass (20 PASS, 0 FAIL), but they use a fake ffmpeg, so this rerun is the first real test of the fix.
 
-When it finishes I'll measure the voices again. The targets are none quieter than −18 LUFS and none peaking above −1 dBTP. I'll also confirm v1640 is live, then post the 706, 707 and 709 cards.
+This run also re-levels the 1,771 voices made earlier tonight if their peaks are over −1. They were encoded by the same code, so they likely are.
+
+When it finishes I'll check for none below −18 LUFS and none above −1 dBTP. I'll also confirm the public site serves v1640, then post the 706, 707 and 709 cards.
