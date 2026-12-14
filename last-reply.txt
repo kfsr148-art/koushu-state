@@ -1,21 +1,10 @@
-刻: 2026-12-14 19:28:48
-件名: 枠 661：⚙️に「マスコットの使い方」の釦と取説（658〜660 の後に）
+刻: 2026-12-14 19:31:57
+件名: 枠 702：棚71 の続き（Tailscale Funnel が無料で使えるか）と棚69 の釦の置き場の下調べ（読むだけ2本）
 
-Frame 701 is finished and its card is on the bridge. Frame 700 (v1625) isn't confirmed yet: the second w700 test and the full check are still running in the cloud.
+I received frame 702 and started its two research lines in parallel:
+- **Line 1:** whether Tailscale Funnel stays free for one always-on receiver.
+- **Line 2:** up to three places for the shelf-69 Setup button on the title screen and in ⚙️ settings, each marked on a screenshot.
 
-**Frame 701:** a worker listed 10 ways to show 本人 "it arrived". The table is in `reports/w701-signal.md` (pushed).
-- **Recommended:** the moment a request arrives, switch the floating window to the existing 「判定中」 picture. No sound and no new art.
-- **Why:** it is the only way with two separate sources showing it won't stop the floating video.
-- **Weak points:** it shows up 2–3 seconds late, and it can't appear with 声だけ or 文だけ because there's no floating window then. So it alone doesn't meet the shelf's condition 4, that the signal works under all four notification settings.
-- **Shortcut-side signals** (vibrate, notification, sound) can only fire after the verdict unless the request is split in two.
-- **Left for 本人:** sound, picture or both, and what to add for 声だけ and 文だけ. Shelf 70 stays open.
+The frame asks for each finding to be added to reports/w702.md and pushed as it's done. Each worker writes its own file instead, and I'll merge them into w702.md once both finish. The catch is that anything they find stays on this PC until both report back.
 
-**Frame 700:** the first w700 run failed twice, both from mistakes in the test, not in the body.
-- **Sou (索子) tiles:** these are drawn as pictures with no text, so the test thought there was no cut tile. On that hand the page correctly showed 「二索から切る。」. The test now checks whether the cut tile exists instead.
-- **The 先生 button:** once, on the fourth hand, the test reported it as not visible and couldn't click it. The test now records where it was and presses it the same way its click handler does. I haven't explained why it was hidden, so it could still be a real display problem; the second run will show where it was.
-
-The other results in that run passed: with シンプル off, the screen matched v1624 on every hand compared, and the text stayed the same after pressing a dialect.
-
-**A bookkeeping slip:** when I switched jobs, an old finished job (661) came up instead of 701. Frame 701's card went to the panel under the title 「枠 661」. Nothing else changed: 661 was already done on 12-11. I noted the slip on the bridge card and put 700 back as the current job.
-
-**Next:** if the test passes and the public ver.txt shows 1625, I'll make the final commit with "Closes kfsr148-art/koushu-ops#61" and post the card.
+Frame 700 (v1625) is still not confirmed: the second w700 test and the full check are still running in the cloud. If they pass and the public ver.txt shows 1625, I'll make the final commit that closes #61 and post the card.
