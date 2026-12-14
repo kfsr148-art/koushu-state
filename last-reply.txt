@@ -1,4 +1,24 @@
-刻: 2026-12-14 19:05:15
-件名: 枠 699：棚の着手済み 8 件（25・26・34・35・36・40・43・46）が済みか当てて、済んだ物を閉じる
+刻: 2026-12-14 19:21:36
+件名: 枠 700：棚61「シンプル」を判定場面の人格の一番右に足す（字だけ・声は作らない）
 
-Frame 699 is now open in the ledger; frame 698 is parked until its cloud check finishes. Next step: start the three workers as soon as the planner returns its split.
+Frame 699's card is on the bridge: none of the 8 issues could be closed. Frame 700 (v1625) is built and pushed, but its cloud test and the automatic check are still running, so it isn't confirmed or public yet.
+
+**Frame 699:** each issue has part of its conditions met, but none has all of them backed by sources, so I left them open.
+- #40 (notification overload safeguards) is closest: the daily summary has run every day from 12-07 to 12-13. Tonight's Monday summary would make the weekly review two weeks in a row, and 本人 decides whether to close it.
+- #25, #26, #35, #36 and #43 all need text or voice changes, which need 本人's decision.
+- #34 lacks a header branch that shows 「窓が閉じている」 when the window is closed.
+- #46 lacks a before→after count of advice where the text and voice disagree, and nobody has yet checked the 軍師×武士 voice against its text on the named hand.
+
+**Frame 700 (shelf 61 「シンプル」):**
+- **Button:** シンプル sits just right of 先生 on the verdict screen. Pressing it clears the current persona; pressing a persona or turning on ランダム turns シンプル off. It is never picked at random.
+- **Attack text:** 「攻め。N巡目まで押す。」, with N read from the existing retreat line.
+- **Defence text:** 「守り。6巡目までに字牌と端と対子を合わせて7枚。」
+- **Cut tile:** 「〈牌の名〉から切る。」 is added when frame 698's "1" tile exists.
+- **Missing sources:** any sentence without a source is left out.
+- **Dialect:** pressing a dialect doesn't change the text.
+- **Voice:** no new voice was made. While シンプル is on, the persona advice voice and the long scene voice don't play; only the plain verdict voice does. I chose this so the voice never contradicts the text, and it's not in the frame, so you can reverse it.
+- **Placement:** I read 「一番右」 as the rightmost persona, so the button sits before ランダム, not after it.
+- The script blocks pass the syntax check, and serifu.txt is re-extracted.
+- **Cloud test:** w700 compares the same hands against v1624 and takes an attack and a defence screenshot. Once it passes and v1625 is live, I'll make the final commit with 「Closes kfsr148-art/koushu-ops#61」.
+
+**Frame 701 (shelf 70, read-only research):** received and handed to a worker. It covers every way to signal 「届いた」 without stopping the floating video, and adds each one to reports/w701-signal.md as it goes. The worker can't push, so if the run stops midway, that file is only on this PC until I push it.
