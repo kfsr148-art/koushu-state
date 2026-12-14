@@ -1,14 +1,14 @@
-刻: 2026-12-14 18:45:29
+刻: 2026-12-14 18:52:24
 件名: 枠 698：線A 棚62（判定場面の配牌の上に切り順）を作る・線B 棚71（受け口の番地を替えない道）を /imozuru で調べる
 
-I've pushed v1623 to fix the "1" overlapping the reasons box, but it isn't confirmed yet: the cloud check is re-running on it. Frame 698 stays open until it passes.
+The "1" on the verdict screen is still not live: the public site serves 1621. v1622 failed the deploy check, and v1623 has the same bug, so I pushed a fix as v1624. It's in the cloud check now.
 
-**What went wrong in v1622:** the check found the "1" landing inside the reasons box above the hand on every test hand, close enough to look like part of that text. On short landscape screens, existing CSS rules force the gap above the hand down to 2–4px and override the 18px I'd set.
+**What failed:** check ㉓ compares the text of the marked tiles before and after a change. Because I'd put the "1" inside the tile as real text, a tile read as 「九萬1」 instead of 「九萬」, and the deploy stopped.
 
-**The fix in v1623:** the gap goes back to what it was before. When a "1" is shown, the hand row gets 14px of extra space on top, which those rules don't override.
+**The fix in v1624:** the "1" is now drawn with CSS (a `::before` on the first-discard tile), so the tile's own text is unchanged. The `cut-mark` code that check.js looks for is left as it was. I updated the w698 test to measure the CSS-drawn number.
 
-The first run also showed the rest of the verdict screen identical to v1621 on 12 test hands, and the "1" appeared only on the first-discard tile, for both attack and defense hands.
+From the v1623 run, the "1" no longer overlaps the reasons box above it. Across the 12 test hands, nothing else on the verdict screen differed from v1621.
 
-When the results come back I'll read the re-run and the quick fit check, which looks at whether the verdict screen still fits a short landscape view. I'll also confirm the published version is 1623, then post the frame 698 card with both lines. The line B research card is already written.
+Once check.yml passes and the public site serves 1624, I'll post the frame 698 card. It will cover shelf 62 (only "1" is shown, because the code has no second or third discard to number) and the shelf 71 research.
 
-残り1件 (frame 698, waiting on the cloud re-check).
+残り1件 (frame 698, waiting on the v1624 cloud check).
