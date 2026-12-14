@@ -1,19 +1,21 @@
-刻: 2026-12-15 06:27:30
+刻: 2026-12-15 06:30:21
 件名: 枠 731：まだ実現していない物の総ざらい
 
-Frames 729 and 731 are now logged as started. For 729 B, I matched each shelf issue to the commits that did its work:
+Step 728 progress:
 
-| Issue | Work done in |
+| Step | State |
 |---|---|
-| #25, #26 | v1628 |
-| #36, #43 | v1629 and v1630 |
-| #35 | v1631 |
-| voices for the new lines | v1640 |
-| #63 | depends on the "simple" mode from v1625/v1626 |
+| 1 `job-sync.js` | done in staging: 9 tests pass; the file-name change is being added now |
+| 2 `frame-owner.js` | worker 2 building it, together with step 4 |
+| 3 readers that must see every frame | done in staging: 24 tests pass |
+| 4 repo side | worker 2, after step 2 |
 
-None can be closed on that alone. Each done condition is a long checklist, for example:
-- no mismatch between text and voice;
-- no pointing words like "this" or "that";
-- never the same sentence ending twice in a row.
+I've also staged a change to the worker-wake gate in `inbox-watch.ps1`: it now won't wake the worker when it can't read the status. The syntax check shows 0 errors and the file keeps its BOM.
 
-Each item needs its count from the 706 count tables. That careful read goes to the first worker that frees up, together with the 731 inventory. The VAIO has about 2.8 GB of free memory, but the rule is three local helpers at once, and all three are on 728. I'll pick this up when one of them reports back.
+I'm leaving the `kumo-wait.ps1` [決] reminder unchanged. It tells the window to post a question card with `card-out --ask`, which rule 50 no longer allows.
+
+The other two workers are on:
+- **Worker 1:** the ledger file name with the frame number, plus the 729 B shelf check.
+- **Worker 3:** narrowing test 7, plus the 731 inventory table.
+
+None of this is in the live files yet. Once worker 2 reports back, I'll install them in a fixed order: the new status count and the gate first, then `job-sync.js`. That order means the remaining-steps count never briefly reads zero.
