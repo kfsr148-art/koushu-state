@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🪟 止まっとるかも：公開が 21 分押せていません（パネルは接続不良・連絡なしになります）",
+        "time":  1797281327,
+        "message":  "止まっとるかも：公開が 21 分押せていません（パネルは接続不良・連絡なしになります）\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 異常です（控えの預けが落ちました）",
         "time":  1797281129,
         "message":  "控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。\n最後に押せた日：2026-12-14\n記録の末尾：\n2026-12-15 05:35:21\thome-backup\t拾いが落ちた（終了コード 128）。日付は刻まず、次の回に持ち越す\n2026-12-15 05:35:21\thome-backup\t終了コード 128：fatal: Unable to create \u0027C:/Users/user/.claude/.git/index.lock\u0027: File exists. Another git process seems to be running in this repository, or the lock file may b … 末尾：Another git process seems to be running in this repository, or the lock file may be stale （全文は git-push-full.log）\n2026-12-15 05:35:22\thome-backup\t打ち直しの回も落ちた（拾い 128）。もう立てない。次は明日の 05:00\n全文は ~/.claude/git-push-full.log",
