@@ -1,4 +1,4 @@
-# 写した刻 2026-12-15 05:45:21（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-15 05:45:32（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 - 相談の最中は答えるだけにし、本人が「送って」と言うまで枠を出さない。
@@ -16,6 +16,14 @@ VAIOの写し：書いた刻 2026-12-15 05:40:07／番地 senko/snap-ring/202612
 雲の落ちた走り：koushu-handan『声をm4aで作る』（声をm4aで作る・12-14 22:14）／koushu-state『state.json：いまの様子を更新』（配信・12-15 05:38）
 一番古い待ち：無し
 
-書いた刻：2026-12-15 05:45:21／読み印：2026-12-15 05:21:45／札 0件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-15 05:45:32／読み印：2026-12-15 05:21:45／札 1件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
 
-（読み印より後の札はありません）
+## 🪟 異常です（控えの預けが落ちました）｜12-15 05:45
+
+控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。
+最後に押せた日：2026-12-14
+記録の末尾：
+2026-12-15 05:35:21	home-backup	拾いが落ちた（終了コード 128）。日付は刻まず、次の回に持ち越す
+2026-12-15 05:35:21	home-backup	終了コード 128：fatal: Unable to create 'C:/Users/user/.claude/.git/index.lock': File exists. Another git process seems to be running in this repository, or the lock file may b … 末尾：Another git process seems to be running in this repository, or the lock file may be stale （全文は git-push-full.log）
+2026-12-15 05:35:22	home-backup	打ち直しの回も落ちた（拾い 128）。もう立てない。次は明日の 05:00
+全文は ~/.claude/git-push-full.log
