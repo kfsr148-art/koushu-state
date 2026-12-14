@@ -1,13 +1,22 @@
-刻: 2026-12-14 20:03:48
-件名: 枠 705：瀧野本の要点を言い分ごとに分け、公の記録と突き合わせて材料帳に表を足す（/imozuru・手伝いで割る）
+刻: 2026-12-14 20:15:17
+件名: 枠 706：棚にあるやつを全部出して、全部やる
 
-I'm waiting on two cloud runs: the second w703 test, and the check that will publish v1627. Both are registered as a cloud wait, so the watcher will wake me.
+The window is now waiting on four helpers, so I'm ending this turn until they report back.
 
-- **Frame 700 (シンプル):** v1626 is now live, and the third w700 test run passed. I'll make the closing commit for #61 and post its card next.
-- **Frame 703 setup screen (v1627):** the first cloud test failed only at portrait size. The app shows 「画面を横向きにしてください」 there, so the test was wrong, not the screen. I swapped portrait for a 667x375 landscape size and re-ran. v1627 isn't public yet; the site still shows 1626.
-- **Frame 702:** the Funnel findings and the button-placement options are now committed in `reports/w702.md`.
-- **Frame 705 (checking the book):** parts 1 and 2 are done: 12 chapters, 221 claims.
-  - Part 1 is in the notes doc under a new 「瀧野本の確かmeの表」 heading, added after the existing text, which I didn't change.
-  - A helper agent is now adding part 2 the same way.
-  - Parts 3 and 4 are still with two workers.
-- **Frame 704:** questions 1 and 2 are done, and the results are only in `research/` on this PC. Some findings rest on a single source and are marked unconfirmed. Question 3 (the case's public court and appeal dates) is with a worker alongside part 3.
+| Frame | State |
+|---|---|
+| **700 シンプル** | Done. v1626 is live and #61 is closed (commit 1e6544d53). |
+| **703 setup screen** | v1627 is live. The second cloud test passed 90/90 at three landscape sizes; the first run's portrait failure was the test's mistake, since the app is landscape-only. The receipt signal (#70) is built in the receiver code but the running receiver hasn't been restarted, so #69–#71 stay open. The automatic checks for each setup step are planned for the next version. |
+| **704** | Done. All 3 questions are answered, with results only under `research/` on this PC. Of question 3's 16 date rows, 9 have two sources and 7 have one. |
+| **705 book check** | All 4 parts are researched: 412 claims across 23 chapters, with 78 matching the public record or newspapers. Parts 1 and 2 are in the notes doc and match the source files exactly. The first copy of part 2 had 11 miscopied characters, which I fixed. A helper is adding parts 3 and 4 now, and I'll diff them the same way. |
+
+**706 (do the whole shelf), 4 of the 13 issues it names are underway:**
+- Closed #19 as not planned, because the bridge and signal are still in use.
+- Closed #62 at "1", because "2" and "3" would need a new way of judging.
+- #40 closes after 21:00, once tonight's weekly summary posts.
+- Running now:
+  - Worker 2: the counting tools (overmatching filter, dialects sharing identical text, back-to-back sentence endings).
+  - Worker 1: the measured-number sentences for #25/#26, then the #36 word replacements.
+  - Worker 3: the #34 「窓が閉じています」 heading, plus drafts for #67/#68.
+
+I merge each worker's changes into the main copy one at a time. Voices are generated once, after all the text changes are in.
