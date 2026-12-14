@@ -1,18 +1,9 @@
-刻: 2026-12-15 01:56:49
+刻: 2026-12-15 01:57:32
 件名: 
 
-Both studies are back, and their cards (716 and 717) are on the bridge.
+I've updated the 713 and 714 steps in the step list:
 
-**716 (how frames flow through the window):** the main cause of slowness is a single ledger for all frames, so a new frame queues behind every step of the previous one. Tonight, frames 702 to 717 shared one ledger of 53 steps, and frames 706, 707 and 709 took 132 to 215 minutes each. Next were the stuck git rebase (2h20m+), then bells ignored while the window was busy (8 over 30 minutes, worst 112). The recommendation is to keep the current window plus helpers and give each frame its own ledger. Worker-wake and letting the cloud take frames are left in `reports/w716.md` for you to decide.
+- **Marked done:** the `handle` check (a), the git wrapper (`~/.claude/git-heavy.sh`), tests (b) and (c), the list of files that blocked the overwrite, and the Defender values.
+- **Marked as waiting:** 713's CLAUDE.md line (d) and 714's catch-up onto main. Both depend on the detached rebase, which is still running and has made no progress since 01:16.
 
-**717 (rebuilding the opening-hand judging):** the weights are already measured against game results, but "correct" means "points went up when majiang-ai pushed". Nobody has compared pushing against a full fold. On that measure the current verdict is right 58.7% of the time, below always-defend at 63.3%. Yet hands the vote flipped from defend to attack average +543 points, so being "right" and scoring points disagree. The recommendation is to keep the judging as it is and change only what "correct" means: the point difference when the same wall is played both ways. That uses majiang-core and majiang-ai (both MIT), free on GitHub Actions. REVOTE_W, REVOTE_K and JUDGE_SOLO_LINE are then measured again. That plan has 5 steps.
-
-The rebase onto main has been stuck since 01:16. Its runner (pid 2304) and one git process are still alive, and it's probably still undoing the earlier attempt across the 35k voice files. I'm leaving it alone; its registered wait will wake me.
-
-After the rebase, these go out in one push:
-- the volume fix;
-- rule 55 in CLAUDE.md;
-- 713's CLAUDE.md line;
-- the two reports.
-
-Then come the third volume run and 715.
+The 713 and 714 cards will go out once that rebase finishes.
