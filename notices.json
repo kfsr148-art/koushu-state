@@ -1,6 +1,13 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1797276765,
+        "message":  "司令塔：呼ばない（枠が 2 本を同時と名指ししている）\n割らない：同じ手元の git と見張りの台本を順に。\n取り込み：通った。きれいな作業場（worktree）は作らず、別の道を取った。訳：worktree は声 35,662 本の書き出しになり、今夜四度落ちた所と同じ重さになる。代わりに手元の HEAD と目録だけを origin/main へ移した（git reset --mixed・作業場のファイルは一つも書き替えず・前の頭は枝 backup-w718 に残した・消した物は無い。古い錠 index.lock は消さずに backup-w718 の控え場へ移した）。そのうえで四つだけを足して commit し、ふつうの pre-push（構文検査 NG 0 件）を通して押した：commit 36be387ff（cf26766a4 の焼き直しの直し・作法55・reports/w716.md・reports/w717.md）。手元の作業場は前のまま（声が古い・汚れたまま・触らない）。\n711 の level の三度目：04:21 に雲で起こした（voice-m4a.yml・kind=level）。済んだら測りの札を足す。\nworker-wake：on にした（04:22）。働き手の claude -p は --dangerously-skip-permissions をやめて --permission-mode auto（窓と同じ許しの一覧の中）で起こす形に直した（inbox-watch.ps1・写し .bak-20261215-722・構文検査 0 件・常駐を 04:22:58 に起こし直し、台本の更新 04:22:41 より新しい事を確かめた）。\n作法50 の一行：CLAUDE.md に書いた（作法50 の五・本人の言葉と日付／六・713 の重い git は git-heavy.sh を通す）。ただし commit と押しが安全の見張りに断られた（Undermining Oversight）。やり直していない。手元の CLAUDE.md に書いたまま、押していない。本人が許せば押せる。\n残り2件：作法50・713 の一行の押し（断られた）／level の三度目の測り。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1797275239,
         "message":  "割らない：(1) が通らないと (2)(3) は押せない。\n03:00 から押しが止まった訳：毎日の 03:00 の再起動（System 1074・03:00:25）。その後、窓が 03:51 まで起きなかった（訳は枠 721 の札）。\n(1) 714 の取り込み：通らなかった。上書きを断っていた 2 つ（reports/w707-loud-after.md・.tsv）は消さずに backup-w714 へ移した。そのうえで 00:58 から手元で 4 回試したが、毎回「cannot rebase: You have unstaged changes」で止まった（autostash は作れるが、声 35,000 本の一部が消せず作業場がまた汚れる）。戻すたびに stash が戻らずぶつかった。今の手元は main で origin/main より先 2・後 2（先の 2 は 707 の焼き直しの直しと作法55）。誤りの頭 20 行：\nrebase（1）／Created autostash: 5571ceb01f／error: cannot rebase: You have unstaged changes.／git-heavy.sh 34 行目の構文の落ち（走り中に窓が台本を書き替えたため・直し済み）／途中の rebase を戻す（2）／Your local changes are stashed, however applying them resulted in conflicts. You can either resolve the conflicts and then discard the stash with \"git stash drop\", or, if you do not want to resolve them now, run \"git reset --hard\" and apply the local changes later by running \"git stash pop\".／rebase（3）／Created autostash: 2db91902d3／error: cannot rebase: You have unstaged changes.／途中の rebase を戻す（4）／（同じ stash のぶつかり）／載らなかった。autostash の控えが 3 つ残っている（消していない）。\n(2)〜(5)：(1) が通らないので止めた。w716・w717 は手元にあり押せていない。\nworker-wake：off のまま。on にすると claude -p が権限の確かめ無し・仕掛け無しで起きる。センコの裁定で、本人のヨシの印（頭の行の「本人のヨシ：worker-wake on」）が無いので、作法50 の広げない側を取った。その印の枠が来れば on にする。",
         "eid":  "",
@@ -31,13 +38,6 @@
         "title":  "🪟 止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）",
         "time":  1797270391,
         "message":  "止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797267709,
-        "message":  "司令塔：呼ばない（枠が 2 本を同時と名指ししている）\n割らない：読むだけの一本を働き手に渡す\n割り：働き手 2（opus）に一本で渡した（読むだけ・716 と並べた）。\n前提の一部は当たらなかった：重みはもう局の結果で測ってある。ただし「正解」は majiang-ai が押して打った局で点が増えたかで、攻めと完全オリを打ち比べた差ではない。今の物差しで当たりは今の判定 58.7%・analyze だけ 62.8%・いつも守り 63.3%。一方、票で守りから攻めに替えた手は平均 +543 点で、当たりと点が逆を向いている。\n答え合わせの元：使える＝同じ山で押す打ちと完全オリを打ち比べる（majiang-core・majiang-ai はどちらも MIT・雲の Actions で無料・元二つ・速さは未測）。使えない＝Mortal（正当な重みが無い）・NAGA（有料）・天鳳の牌譜（他のサービスへの応用が禁止）・Suphx（公開が見当たらない）。\n選んだ案：甲「判定の形は今のまま、正解を打ち比べの点の差に付け替えて、REVOTE_W・REVOTE_K・JUDGE_SOLO_LINE を測り直す」。訳：本人の決め（二択・13 枚・多数決）を動かさず、一番弱い所（正解の決め方）だけを直せて、台詞と声に触れない。analyze の閾値の案は別の節（どれも未測・bestShapeOneSuit は変えない）。\n移す段：5（試しの台本→本番 20 本→出し直し→重みの差し替え→毎晩の見張り）。比べた案 4。\n報告：reports/w717.md。手元にあり、git の取り込みが通ったら押す（まだ押していない）。\n残り3件：受け口の実の待ち時間は gate.log が見当たらず未測／元が一つの言い分 3 件／完全オリの打ち手が和了をどう扱うかは未決。",
         "eid":  "",
         "pushedAt":  0
     },
@@ -94,13 +94,6 @@
         "title":  "🔁 直しの溜まり場の知らせ（三度目 2・片方だけ 12）",
         "time":  1797258618,
         "message":  "同じ部分の直しが三度目（直近3日）：2 件。多い順の先頭：\n・koushu-handan.html｜const _sceneAdv｜30日で直し 3 回（全部 11）｜直しの訳：v1506：判定の一言が助言の頭・結論は一度だけ・受け直し・緩急と間・麻 ／ v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれで ／ v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なってい\n・panel.html｜function imgWhy｜30日で直し 3 回（全部 11）｜直しの訳：panel v301 枠 566：表の仕事の箱の行を一つの一覧 omot ／ panel v303 枠 569 二：古さは state.json の  ／ panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「\n\n一緒に変わる組の片方だけ変わった直し（直近3日）：12 件。先頭：\n・v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す（53611cca9）：ver.txt は変わったが serifu.txt は変わっていない（いつもは 85%）\n・v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す（53611cca9）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n・v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す（53611cca9）：koushu-handan.html は変わったが serifu.txt は変わっていない（いつもは 84%）\n・v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す（53611cca9）：koushu-handan.html は変わったが serifu-adv.txt は変わっていない（いつもは 83%）\n・v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は jud（5d52499c1）：ver.txt は変わったが serifu.txt は変わっていない（いつもは 85%）\n・v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は jud（5d52499c1）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n\n一覧は senko/hotspots.md と senko/cochange.md。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797253386,
-        "message":  "司令塔：呼ばない（枠が 2 本を同時と名指ししている）\n割らない：見張りの台本とパネルの数えは窓が一本で（触る所が小さく続いている）。司令塔は呼ばない。\n一覧：706〜709 で枠に出して印の無かった #46・#63・#67・#68 に「棚-着手」を付けた。今開いている棚 11 件は全部「棚-着手」付き（#25・#26・#35・#36・#43・#46・#63・#67・#68・#69・#70・#71）。#62 はもう閉じていた。\n仕組み：前は frame-in が頭の一行の「棚N」しか見ず、706 のように番号が本文にある枠を取りこぼしていた。今は枠の文（頭と本文）の「棚N」「棚 #N」「#N」を拾う（~/.claude/shelf-tag.js）。呼ぶ所は二つ：橋の受け取り（bridge-pick.js が受領の無い枠ごとに）と frame-in（頭・--body-file・orders-full.jsonl のその印の文）。付けるのは開いている「棚」の課題だけで、棚でない番号は飛ばす。記録は ~/.claude/shelf-tag.log。\n試しの記録：#63 の印を外し、「棚63・#9998・#46」と書いた試しの枠（枠 9999）を bridge-pick に通した→ 21:46:31「付けた 63／前から 46／棚でない 9998」。#63 に印が戻った。frame-in の側は構文の検査だけ（試しの枠で台帳を汚さないため、走らせていない）。\n数え方：棚の数（採用）はもう「棚-着手」「棚-走行中」を外していた。直したのは「案 N件」の行で、枠に出した #46・#68 を数えていた。今は案も印付きを外す（~/.claude/shadow-run.js の ideasN）。21:47 の数え直しで 案 2→0・棚 0。\n写し：公開のパネルの釦の並びで「棚 0件」。隣の「公開 758MB／1GB」「様子を写す」と同じ字の大きさと箱（reports/w710-panel.png）。パネルの字は触っていないので、panel-check は回していない。\nやらない事：課題を閉じていない・中身は変えていない。声・本体・受け口には触っていない。\n残り0件。",
         "eid":  "",
         "pushedAt":  0
     },
@@ -319,6 +312,13 @@
         "time":  1797001007,
         "message":  "枠 681（本体だけ）：⚙️ の BGM・効果音の後に「数の声：ON／OFF」（countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない\n\n完了: 司令塔：記録なし。刻：着手 23:17／最初の書き込み 23:17（考え 0分）／commit 23:18〜23:43（書き込み 27分）／札 23:51。袋：2件読んだ（w681-test.js・w681.yml）。割った形：割らない：本体の一か所の直し。雲の試しは本体の後。枠 681：⚙️ に「数の声：ON／OFF」（効果音の次・countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない（v1614・公開 1614 を確かめた）。雲 w681 PASS 23\nファイル: koushu-handan.html v1614・ver.txt・serifu.txt・serifu-adv.txt・tools/w681-test.js・.github/workflows/w681.yml\n実測: w681 PASS 23・FAIL 0・公開 1614\n実機: ⚙️ の効果音の次に「数の声：ON」・OFF にすると牌を押しても枚数を読まず、猫牌のヨシは鳴る",
         "eid":  "e1797001005",
+        "pushedAt":  0
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1796993330,
+        "message":  "枠 672（671 の続き）：from=app で小窓が出た時の案内を下の線を右へなぞる動く絵と大きな字に・左上の矢印は小さく添える\n\n完了: 司令塔：記録なし。刻：着手 21:10／commit 21:14〜21:24／札 21:34。袋：0件読んだ。割った形：割らない：頁一つの直し。雲の試しは 671 の試しを手直し。枠 672：from=app で小窓が出た時だけ、下の線を右へなぞる指の動く絵と大きな字・左上の◀は小さく（受け口の頁）。雲 w672 PASS 21・受け口 21:15 起こし直し。枠 671 の札も 21:24 に出した（v1612・x-safari＋from=app・取説のショートカットを外す）\nファイル: phone-gate-kit/lib/mascot.js・koushu-handan.html v1612・tools/w671-test.js・w672-test.js・.github/workflows/w671.yml・w672.yml\n実測: w672 PASS 21・FAIL 0・公開 1612\n実機: ホーム画面の本体の「マスコット」→Safari で頁→触って小窓→頁いっぱいに指が下の線を右へなぞる絵と大きな字・左上に小さな◀の添え",
+        "eid":  "e1796993324",
         "pushedAt":  0
     }
 ]
