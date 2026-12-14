@@ -1,25 +1,18 @@
-刻: 2026-12-15 04:24:44
-件名: 枠 722：worker-wake を on に／714 の取り込みはきれいな作業場から押す
+刻: 2026-12-15 04:37:30
+件名: 枠 723：一枠1台帳の作り直しを作る前に /imozuru で調べ切る（読むだけ）
 
-I've finished frame 722 and posted its card. The work that was stuck all night is now on main, but the safety check refused to commit my two new `CLAUDE.md` lines.
+I've received frame 723, which asks to research the "one ledger per frame" rebuild properly before building anything. A helper is now running that study. It only reads, and its single output is `reports/w723.md`.
 
-- **Push to main:** done as commit `36be387ff`, through the normal pre-push check (0 syntax errors). It carries:
-  - the 707 volume fix;
-  - rule 55;
-  - the 716 and 717 reports (`reports/w716.md`, `reports/w717.md`).
-- **How:** I didn't build the separate clean worktree 722 asked for, because writing out 35,662 voice files is what failed four times tonight. Instead I pointed the branch and index at origin/main without rewriting any files on disk, then committed only those four files.
-  - The previous state is saved on branch `backup-w718`.
-  - Nothing was deleted. A stale `index.lock` from my own timed-out `git diff` was moved aside, not removed.
-- **Voice levelling, third run:** started in the cloud at 04:21. I'll measure the result when it finishes.
-- **worker-wake:** now on. Before switching it on, I changed the background worker so it runs with the same auto permission mode as this window instead of skipping permission checks (`--dangerously-skip-permissions`). So it stays inside the current permission list, as 722 asked.
-  - `inbox-watch.ps1` was backed up first and passed the syntax check.
-  - The watcher restarted at 04:22:58, after the edit.
-- **Not done:** I wrote both `CLAUDE.md` lines, but the safety check refused to commit them, so they sit uncommitted and unpushed in the working copy. I haven't retried. The two lines:
-  - under rule 50, your words, and that worker-wake is on with workers kept inside the permission list;
-  - frame 713's "heavy git goes through `git-heavy.sh`".
+It will cover six things:
+1. Every script, hook, panel and watcher that touches the step ledger, with the file and line for each.
+2. Whether any of them clash with what's running now: the volume run in the cloud, my messy local copy, the background worker, and the new frame-tracking log.
+3. How receiving, routing, helpers, cards and the panel would change.
+4. Each failure case and how to block it: blocked commands, limits, low memory, the 03:00 and 15:00 reboots, two writes at once, and old readers of the single ledger.
+5. The tests to run after it's built.
+6. A one-line verdict: buildable as is, buildable after fixes, or not buildable.
 
-Still open:
-- commit and push the two `CLAUDE.md` lines, which needs your go-ahead;
-- measure the third levelling run;
-- fix why a fresh window never reaches its first turn after the reboot (721);
-- the cloud alert after 20 minutes of silence (719).
+Still waiting:
+- the third volume run (started at 04:21);
+- your go-ahead to commit the two lines I added to `CLAUDE.md`, which the safety check refused;
+- 721, why the window didn't come back after the reboot;
+- 719, the cloud alert for 20 minutes of silence.
