@@ -1,11 +1,18 @@
-刻: 2026-12-14 21:19:37
+刻: 2026-12-14 21:24:24
 件名: 枠 708：切る牌の 1・2・3 を出す（棚62 の閉じは取り消し）
 
-I logged worker 3's finished voice plan as handled. Its results were already committed and the cloud count is running.
+Since the last update:
+- **Volume leveling (707):** committed. Any voice made from now on comes out at −16 LUFS, with peaks capped below −1 dBTP. A separate one-time job can bring the 34,004 existing voices to the same level without regenerating them.
+- **Cut order (708):** "1・2・3" now shows above the hand in both attack and defense. The シンプル line lists the same three tiles in the same order.
+- **Setup button (709):** it now sits beside 📖 説明欄 on the title screen and is gone from settings.
 
-Still waiting on:
-- **Missing-voice count:** the cloud is running the deploy gate's own count of missing voice names, about 25 minutes.
-- **Leveling change:** worker 1 is adding the −16 LUFS adjustment.
-- **708 screenshots:** the fixed cut-order "1・2・3" test is still running.
+Still waiting on two cloud runs:
+- **Missing-voice count:** the gate's own count is about 25 minutes.
+- **One more screenshot:** a defense hand with fewer than 3 floating tiles. The first candidate hand was judged attack, so I added two more.
 
-The public site is still at v1627. Nothing from v1628–v1639 can deploy until the voice run fills in the missing voices.
+When the count is back, I'll make every missing voice in one run, already at the new level. That should clear the deploy gate, which still keeps the live site at v1627.
+
+Three things about the voice work:
+- **Size of re-leveling the old voices:** the published package stays the same size, but repository history grows by about 670 MB. If tonight's single voice run happens to cover them all anyway, that pass isn't needed.
+- **Bitrate:** voices stay at 24 kbps, your earlier decision, not the 48 kbps in the task.
+- **Real ffmpeg:** the leveling was only tested against a fake ffmpeg. The first cloud run is its first real test.
