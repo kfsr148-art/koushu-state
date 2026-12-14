@@ -1,12 +1,13 @@
-刻: 2026-12-15 06:57:55
+刻: 2026-12-15 07:02:50
 件名: 枠 731：まだ実現していない物の総ざらい
 
-The 728 card waits for test 8, the static panel check, which is still running in the background.
+The per-frame ledgers (728) are live, and the reply panel v308 that shows them is pushed but not yet live on the public site.
 
-Meanwhile, worker 3 is checking the old leftovers for the 731 cleanup:
-- the 19 old ledger rows still marked "received";
-- every older frame that still has open steps, including the ones nobody could file under a frame.
-
-Each one gets sorted as done, cancelled, or really still open. Until those are cleared, the 03:00 reboot can be postponed and the background worker won't start.
-
-Worker 1 is still building the 729 A cloud test.
+- **728:** test 8, the static panel check, passed 248 checks with 0 failures. Panel v308 and the two reports are pushed as `9a8d5188e`, along with the 729 A scripts. I'll post the card once the public `panel-ver.txt` reads 308.
+- **729 A:** the push-vs-full-fold scripts and cloud workflow are pushed as `d3aebab89`. A 5-hand trial on the VAIO ran clean, and the 200-hand trial is now running in the cloud. If it looks sound, I'll start the 10,000-hand run (20 parallel parts, about 50 minutes).
+  - I changed the workflow to write a new results file each run instead of overwriting one, since the cloud may only add new files to main.
+  - The "push" side is the playing AI's normal play, not exactly what the advisor's attack call would play. The card will say so.
+- **729 C:** the phone gate now has an opt-in fixed address. The gate setup is documented in its example config file.
+  - The gate behaves exactly as before until a fixed address is set, and I haven't restarted it.
+  - Once you've installed and signed in to Tailscale, the steps you'd run go at the top of the 729 card.
+- **731:** worker 3 is sorting the old open items into done, cancelled or still open.
