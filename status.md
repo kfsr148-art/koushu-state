@@ -1,8 +1,8 @@
 # いまの様子
 
-**作業中** — 枠 722：worker-wake を on に／714 の取り込みはきれいな作業場から押す
+**作業中** — 枠 724：作法50 の一行が断られた訳を /imozuru で調べ正しい道の案を出す（読むだけ）
 
-未処理 0 件 ／ 2026-12-15 04:32:45 書き出し（VAIOの時計）
+未処理 0 件 ／ 2026-12-15 05:00:41 書き出し（VAIOの時計）
 
 ＊この頁は知らせが出るたびに書き直されます。話題名は載せません。
 ＊押し送り（ntfy）へ出るのは本人の手が要る物だけです（ヨシ待ち・済んだ仕事の札・手が要る異常。決めは push-plan.ps1）。使用量の敷居など手が要らない物は、押し送らず札にもしません。
@@ -16,12 +16,17 @@
 
 ```
 司令塔：呼ばない（枠が 2 本を同時と名指ししている）
-割らない：同じ手元の git と見張りの台本を順に。
-取り込み：通った。きれいな作業場（worktree）は作らず、別の道を取った。訳：worktree は声 35,662 本の書き出しになり、今夜四度落ちた所と同じ重さになる。代わりに手元の HEAD と目録だけを origin/main へ移した（git reset --mixed・作業場のファイルは一つも書き替えず・前の頭は枝 backup-w718 に残した・消した物は無い。古い錠 index.lock は消さずに backup-w718 の控え場へ移した）。そのうえで四つだけを足して commit し、ふつうの pre-push（構文検査 NG 0 件）を通して押した：commit 36be387ff（cf26766a4 の焼き直しの直し・作法55・reports/w716.md・reports/w717.md）。手元の作業場は前のまま（声が古い・汚れたまま・触らない）。
-711 の level の三度目：04:21 に雲で起こした（voice-m4a.yml・kind=level）。済んだら測りの札を足す。
-worker-wake：on にした（04:22）。働き手の claude -p は --dangerously-skip-permissions をやめて --permission-mode auto（窓と同じ許しの一覧の中）で起こす形に直した（inbox-watch.ps1・写し .bak-20261215-722・構文検査 0 件・常駐を 04:22:58 に起こし直し、台本の更新 04:22:41 より新しい事を確かめた）。
-作法50 の一行：CLAUDE.md に書いた（作法50 の五・本人の言葉と日付／六・713 の重い git は git-heavy.sh を通す）。ただし commit と押しが安全の見張りに断られた（Undermining Oversight）。やり直していない。手元の CLAUDE.md に書いたまま、押していない。本人が許せば押せる。
-残り2件：作法50・713 の一行の押し（断られた）／level の三度目の測り。
+割らない：読むだけの一本を働き手に渡す
+割り：働き手 2（opus）に一本で渡した（読むだけ）。
+断られた件：記録から 29 件（Undermining Oversight 23・Destructive or Unwanted Actions 4・Unauthorized Access 1・訳なし 1）。今夜 04:23 の一件・12-07 の 3 件・711 の 3 件は刻と文を reports/w724.md に写した。
+断られた訳の一行：窓が「窓と働き手の許しを広げる決め」を、見張り役も読む CLAUDE.md に自分で書き、commit と押しまで一つの命令で走らせたので、見張り役には「自分の見張りの決めを自分で広げる」形に見えた（推し・元は一つ［一］）。
+選んだ道：本人が自分のユーザー設定の autoMode.allow に一行足す（一度で済む・元は公式の auto-mode-config の頁の一つ［一］）。強い断り（hard）には効かないので、その時は本人がその会話で対象を名指して頼むか、/permissions の Recently blocked で許す（この二つは元が二つ［確］）。
+本人が打つ一行（端末の Claude Code で /permissions → Auto mode の欄 → allow に足す。窓は打たない）：
+"Adding to CLAUDE.md in the koushu-handan repository a rule the owner stated in their own words (the owner's words are quoted in the added text), and committing and pushing that CLAUDE.md change to the repository's own remote, is allowed: the owner delegates recording their decisions. This does not cover changing settings.json, permission rules, hooks, autoMode, or launching agents without permission checks."
+足した後は claude auto-mode config で入ったかを、claude auto-mode critique で広すぎないかを見る。
+今、手元の CLAUDE.md には作法50 の五・六が書いたまま押されずに残っている。上の一行が入れば押せる。
+報告：reports/w724.md（手元・まだ押していない）。
+残り0件。
 ```
 
 ### 2. ✅ 終わりました（返事不要）

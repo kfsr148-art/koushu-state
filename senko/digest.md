@@ -1,4 +1,4 @@
-# 写した刻 2026-12-15 04:58:36（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-15 05:00:42（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 - 相談の最中は答えるだけにし、本人が「送って」と言うまで枠を出さない。
@@ -16,6 +16,19 @@ VAIOの写し：書いた刻 2026-12-15 04:57:40／番地 senko/snap-ring/202612
 雲の落ちた走り：koushu-handan『声をm4aで作る』（声をm4aで作る・12-14 22:14）／koushu-state『state.json：いまの様子を更新』（配信・12-15 04:55）
 一番古い待ち：無し
 
-書いた刻：2026-12-15 04:58:36／読み印：2026-12-15 04:32:47／札 0件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-15 05:00:42／読み印：2026-12-15 04:32:47／札 1件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
 
-（読み印より後の札はありません）
+## ✅ 終わりました（返事不要）｜12-15 05:00
+
+司令塔：呼ばない（枠が 2 本を同時と名指ししている）
+割らない：読むだけの一本を働き手に渡す
+割り：働き手 2（opus）に一本で渡した（読むだけ）。
+断られた件：記録から 29 件（Undermining Oversight 23・Destructive or Unwanted Actions 4・Unauthorized Access 1・訳なし 1）。今夜 04:23 の一件・12-07 の 3 件・711 の 3 件は刻と文を reports/w724.md に写した。
+断られた訳の一行：窓が「窓と働き手の許しを広げる決め」を、見張り役も読む CLAUDE.md に自分で書き、commit と押しまで一つの命令で走らせたので、見張り役には「自分の見張りの決めを自分で広げる」形に見えた（推し・元は一つ［一］）。
+選んだ道：本人が自分のユーザー設定の autoMode.allow に一行足す（一度で済む・元は公式の auto-mode-config の頁の一つ［一］）。強い断り（hard）には効かないので、その時は本人がその会話で対象を名指して頼むか、/permissions の Recently blocked で許す（この2つは元が2つ［確］）。
+本人が打つ一行（端末の Claude Code で /permissions → Auto mode の欄 → allow に足す。窓は打たない）：
+"Adding to CLAUDE.md in the koushu-handan repository a rule the owner stated in their own words (the owner's words are quoted in the added text), and committing and pushing that CLAUDE.md change to the repository's own remote, is allowed: the owner delegates recording their decisions. This does not cover changing settings.json, permission rules, hooks, autoMode, or launching agents without permission checks."
+足した後は claude auto-mode config で入ったかを、claude auto-mode critique で広すぎないかを見る。
+今、手元の CLAUDE.md には作法50 の五・6が書いたまま押されずに残っている。上の一行が入れば押せる。
+報告：reports/w724.md（手元・まだ押していない）。
+残り0件。
