@@ -1,34 +1,130 @@
 {
- "at": 1797198609,
+ "at": 1797258190,
  "third": [
   {
-   "key": "koushu-handan.html｜function fin｜1796948835",
+   "key": "koushu-handan.html｜const _sceneAdv｜1797241481",
    "file": "koushu-handan.html",
-   "part": "function fin",
-   "n": 15,
-   "nAll": 34,
-   "nAdd": 19,
+   "part": "const _sceneAdv",
+   "n": 3,
+   "nAll": 11,
+   "nAdd": 8,
    "why": [
-    "v1594 枠 623：誤診記録の枝豆（eda）の話し手の名・見出し・組の名・台詞の自分の呼び名を「ずんだもん／ずんだ」から「枝豆」に",
-    "v1595 枠 618・624・620〜622：審判の重みの表を40000手で選び直し（確かに強い組は最強3のみ）・誤診記録組の釦・説明書から GitHub を外し始めのファイル一",
-    "v1596 枠 634：マスコットの小窓（知らせ方の三択・番地の知らせ）を配る一式へ・説明書に「判定後のマスコット（小窓）」の節・配る zip を組み直し（切れ9本・既定は声だけ）"
+    "v1506：判定の一言が助言の頭・結論は一度だけ・受け直し・緩急と間・麻雀の言葉98語・声はAAC(m4a 24kHz 48k)・30秒以内（公開の荷 780MB）",
+    "v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた",
+    "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4"
    ]
   },
   {
-   "key": "koushu-handan.html｜const jibakuBtn｜1796960386",
-   "file": "koushu-handan.html",
-   "part": "const jibakuBtn",
-   "n": 5,
-   "nAll": 12,
-   "nAdd": 7,
+   "key": "panel.html｜function imgWhy｜1797247951",
+   "file": "panel.html",
+   "part": "function imgWhy",
+   "n": 3,
+   "nAll": 11,
+   "nAdd": 8,
    "why": [
-    "v1578 枠 581：v1577 の検査落ちを前へ直す（呼ばれなくなった ssShowMsg を外す・説明書の釦を審判の重みと並べて設定の画面を一段低く）",
-    "v1599 枠 640：⚙️ 設定の「設定の字を替える」を閉じるの隣へ（v1598 は列の下に一段足して 568x320 で下が 23px はみ出し、速い検査の ⑦ が落ちた）",
-    "v1601 枠 642：声・マスコットの入り切りをクリップボードの印「麻雀助言の知らせ方:<値>」で渡す（貼る欄・設定の字・ntfy の送りを本体から外す）・受け口は合言葉の通った"
+    "panel v301 枠 566：表の仕事の箱の行を一つの一覧 omoteRows() から描く（見た目は変えない・291通りで違い0）・行を足す時は一覧に一行だけ／溜まり場の三度",
+    "panel v303 枠 569 二：古さは state.json の aliveSec（15分＋3分）を引いて数える（見張りは中身が同じなら書かず押さない・15分に一度だけ打ち直",
+    "panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「待機中」でなく「窓が閉じています」にし、下に赤の一文（窓を開き直す）。裏方が動いている時は裏方が先／pane"
    ]
   }
  ],
  "oneSided": [
+  {
+   "key": "53611cca9｜serifu.txt",
+   "sha": "53611cca9",
+   "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
+   "changed": "ver.txt",
+   "missing": "serifu.txt",
+   "conf": 85
+  },
+  {
+   "key": "53611cca9｜serifu-adv.txt",
+   "sha": "53611cca9",
+   "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
+   "changed": "ver.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 84
+  },
+  {
+   "key": "53611cca9｜serifu.txt",
+   "sha": "53611cca9",
+   "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
+   "changed": "koushu-handan.html",
+   "missing": "serifu.txt",
+   "conf": 84
+  },
+  {
+   "key": "53611cca9｜serifu-adv.txt",
+   "sha": "53611cca9",
+   "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
+   "changed": "koushu-handan.html",
+   "missing": "serifu-adv.txt",
+   "conf": 83
+  },
+  {
+   "key": "5d52499c1｜serifu.txt",
+   "sha": "5d52499c1",
+   "s": "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4",
+   "changed": "ver.txt",
+   "missing": "serifu.txt",
+   "conf": 85
+  },
+  {
+   "key": "5d52499c1｜serifu-adv.txt",
+   "sha": "5d52499c1",
+   "s": "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4",
+   "changed": "ver.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 84
+  },
+  {
+   "key": "5d52499c1｜serifu.txt",
+   "sha": "5d52499c1",
+   "s": "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4",
+   "changed": "koushu-handan.html",
+   "missing": "serifu.txt",
+   "conf": 84
+  },
+  {
+   "key": "5d52499c1｜serifu-adv.txt",
+   "sha": "5d52499c1",
+   "s": "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4",
+   "changed": "koushu-handan.html",
+   "missing": "serifu-adv.txt",
+   "conf": 83
+  },
+  {
+   "key": "273ce6fd0｜serifu.txt",
+   "sha": "273ce6fd0",
+   "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
+   "changed": "ver.txt",
+   "missing": "serifu.txt",
+   "conf": 85
+  },
+  {
+   "key": "273ce6fd0｜serifu-adv.txt",
+   "sha": "273ce6fd0",
+   "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
+   "changed": "ver.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 84
+  },
+  {
+   "key": "273ce6fd0｜serifu.txt",
+   "sha": "273ce6fd0",
+   "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
+   "changed": "koushu-handan.html",
+   "missing": "serifu.txt",
+   "conf": 84
+  },
+  {
+   "key": "273ce6fd0｜serifu-adv.txt",
+   "sha": "273ce6fd0",
+   "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
+   "changed": "koushu-handan.html",
+   "missing": "serifu-adv.txt",
+   "conf": 83
+  },
   {
    "key": "03d4b4cc7｜serifu.txt",
    "sha": "03d4b4cc7",
