@@ -1,20 +1,17 @@
-刻: 2026-12-15 06:32:52
+刻: 2026-12-15 06:38:15
 件名: 枠 731：まだ実現していない物の総ざらい
 
-I'm preparing 729 C, the fixed address for the phone gate, while the workers build 728.
+Progress on 728, the per-frame ledgers:
 
-The staged copy of `phone-gate.js` now has an opt-in "fixed address" setting. If `config.json` has a `fixedUrl`, the gate:
-- skips cloudflared and publishes that address;
-- doesn't tear the address down when it briefly stops answering.
+| Step | State |
+|---|---|
+| 1 `job-sync.js` | done; worker 1 is adding the frame number to ledger file names |
+| 2 `frame-owner.js` | done: 4 of 4 tests pass |
+| 3 readers that must see every frame | done: 24 tests pass |
+| 4 repo side | done: `state-decide.js` passes 5 of 5 |
 
-Without that setting it behaves exactly as now. The syntax check passes, and the change is 5 lines plus a comment. The live gate is untouched and I haven't restarted it.
+I've also added a `frames` list to `state.json` in the staged `inbox-watch.ps1`; that's what fills the new per-frame line on the reply panel. The syntax check shows 0 errors.
 
-Once Tailscale is set up, you'll need to do three things yourself; I'll put the exact commands at the top of the card:
-1. Install Tailscale.
-2. Sign in with your account.
-3. Approve Funnel for this machine.
+Nothing is installed yet. When worker 1 reports back, I'll install everything in one pass and re-run the test script.
 
-Still waiting on:
-- **Worker 1:** ledger file names, plus the 729 B shelf check.
-- **Worker 2:** `frame-owner.js`, plus the repo-side panel changes.
-- **Worker 3:** test 7, plus the 731 inventory.
+**731:** the inventory is in `reports/w731.md`. It lists 596 items, and 93 of them need a step from you. Most of the 596 are old ledger rows that are already cancelled, merged or expired, and can simply be marked closed. I'll sort the rest after 728 is installed.
