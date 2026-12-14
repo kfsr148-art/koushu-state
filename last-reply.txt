@@ -1,10 +1,26 @@
-刻: 2026-12-14 20:36:27
-件名: 枠 706：棚にあるやつを全部出して、全部やる
+刻: 2026-12-14 21:09:24
+件名: 枠 709：セットアップの釦を説明欄の隣へ・受付の合図を四つの知らせ方で
 
-The #67 draft has 16 sections, about 25 screens. That's a large build in the app itself. All three workers are busy, and I'm also the one merging their output, so I'll begin #67 once the #35 and #36 text merges are in.
+Tonight's work is pushed through v1639. None of it is live yet: the public ver.txt still returns 1627 until the queued deploy checks finish.
 
-Waiting on:
-- Worker 1: the #36 patch.
-- Worker 2: the dialect-identical and sentence-ending fixes.
-- Worker 3: the #35 measured-number sentences.
-- The cloud checks for v1628 and panel v307.
+- **Text (#25/#26/#35/#36/#43):** added 1,890 one-line sentences quoting measured win-rate and point gaps; they stay silent until the voice run. Also:
+  - fixed the 68 places where a word clashed with attack/defense, plus the #43 「たないで」 line;
+  - a scene now alternates between its two wordings instead of repeating one;
+  - 0 sentences are identical between dialects (was 29), and 0 endings repeat back to back (was 25).
+- **#67 help screens:** all five 説明欄 entries now open as picture pages, one line of text each. The full old text sits behind a 「続きを読む」 button. Where the draft disagreed with the current guide, I followed the guide:
+  - 牌の三色 now says 面子候補／有効牌／浮き牌;
+  - the lookout quiz says there is no penalty and no action-point loss.
+- **#68 settings:** buttons are grouped into 表示・音・判定・記録; tapping a group shows its buttons. Saved settings are unchanged. The two how-to buttons moved into the help pages and setup's 「詳しく」 button. 言葉の一覧 is covered by the help glossary.
+- **708:** cut-order "2" and "3" now show above the hand, and the シンプル line names up to 3 tiles.
+  - Attack reruns the existing pick with earlier picks set aside.
+  - Defense takes the 2nd and 3rd floating tiles.
+  - The screenshot test for this is still running.
+- **709:** the setup button left settings and now shares the 📖 説明欄 row on the title screen. Worker 2 is making the receive signal fire in voice-only and text-only modes, without restarting the receiver.
+- **707 (quiet voices):** the app never lowers the volume. The voice tool evens voices out at RMS 1700, roughly −26 LUFS, about 10 dB below the −16 LUFS phone target. A cloud job is measuring every 8th voice file to confirm; any re-leveling goes into the single voice run.
+- **Closed:** #19, #34 (panel v307 is live), and #40 (tonight's 21:00 weekly summary went out). #62 stays open until 708 is confirmed.
+
+The screen tests passed for the help pages and settings groups (v1637). Still waiting on:
+- the v1638 cut-order screenshot test;
+- the loudness job;
+- worker 3's plan for the voice run;
+- the deploy checks.
