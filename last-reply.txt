@@ -1,10 +1,12 @@
-刻: 2026-12-15 05:45:17
+刻: 2026-12-15 05:48:32
 件名: 枠 724：作法50 の一行が断られた訳を /imozuru で調べ正しい道の案を出す（読むだけ）
 
-The cloud stall alert (frame 719) is finished and its card is on the bridge.
+The voice volume fix (frames 707 and 711) is done and live on the public site.
 
-- **Test alerts:** both the 【試し】 "stopped" alert and the 【試し】 "back" alert went out (ntfy HTTP 200).
-- **Normal check:** it stayed quiet, as it should, because the VAIO's last heartbeat was only 3 minutes old.
-- **From now on:** every 15 minutes it checks whether the VAIO has been silent for 20 minutes. It sends one alert when it stops and one when it comes back. It stays quiet during the 03:00–03:15 reboot.
+- **Volume:** after the fifth cloud run, the 4,472 voices measured have a median of −16.4 LUFS. None is quieter than −18 LUFS and none peaks above −1 dBTP. Four very short voices are too short to measure and are counted separately. No text or readings were changed.
+- **Publishing:** the cloud's check-and-publish runs passed for both the voices and your `CLAUDE.md` push. The public version is 1640, and the last fixed voice shows as updated at 05:44, after the fifth run.
+- **Not done:** I didn't take the screenshot showing the volume warning gone from the reply panel. That card item is still open.
 
-Still waiting on the cloud's check-and-publish run for the levelled voices and your `CLAUDE.md` lines (commit `153833e61`). When it passes, I'll confirm the public site and close 707 and 711.
+Remaining work:
+- **715:** the panel line showing who owns each frame, and its tests. Per the 723 study, a few fixes to the ledger scripts have to come first.
+- **721:** the slow window start after the 03:00 reboot. I'll split the time into its parts after tomorrow's reboot, using the new launch timestamp.
