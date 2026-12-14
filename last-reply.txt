@@ -1,18 +1,13 @@
-刻: 2026-12-15 07:59:27
-件名: 枠 735：w731 の表で「後の札と突き合わせていない」物を全部当てて、本当に残る物を作る
+刻: 2026-12-15 08:01:30
+件名: 枠 736：735 の 2（見張りの避難訓練）は取り消し
 
-Frames 734 and 735 arrived on the bridge doc. Both are received and logged, but they're queued: all three workers are still on 732.
+Frame 736 is applied: the watcher evacuation drill is cancelled, as you decided.
+- **Done:** row 584 of the 731 table is marked cancelled, and 735's drill step is closed.
+- **Not changed:** the drill line in the handover sheet ("decisions 11-26: watcher evacuation drill") is copied from Senko's decisions file. I haven't edited that file; the 736 card will ask Senko to mark the line cancelled there.
 
-- **735 (checking the 731 table against later records):**
-  - Item 383, the 1000-game core-battle rerun: frame 729's run doesn't replace it, so I folded it into 732's push-vs-fold rerun.
-  - Item 428, frame 652: closed as cancelled. 652 was waiting on how to deliver the phone gate's address and key, which frame 658 later settled with a one-time paste. That rests on a single source.
-  - Still waiting for a worker: checking the table's 114 + (g) rows against later cards, and finding or running the 584 watcher drill.
-- **734 (unfinished steps of the reply-panel flow plan):** logged with 7 steps. Most change `job-sync.js`, so they'll run one after another.
-- **Bookkeeping:** logging 735 hit a brief file lock on the working note; it went through on a retry. I also trimmed old timestamps out of the note's frame line.
+The other bell was not a new frame, so I closed it as "none".
 
-Order from here:
-1. Finish 732 and 733 together.
-2. Then 735's table check.
-3. Then 734.
-
-The weekly-usage guard may stop this before everything is done. If it does, I'll post what's finished and what's left on a card.
+Workers are still on 732. Up next, in order:
+1. 732 and 733, finished together.
+2. 735's table check.
+3. 734.
