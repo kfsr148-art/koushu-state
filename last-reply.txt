@@ -1,15 +1,13 @@
-刻: 2026-12-14 20:28:02
+刻: 2026-12-14 20:35:46
 件名: 枠 706：棚にあるやつを全部出して、全部やる
 
-I'm still waiting on the panel check and on workers 1 and 2 before the next merge into the app.
+Waiting on three things:
+- Worker 1's final #36 patch.
+- Worker 2's fixes for the dialect-identical one-liners and back-to-back endings.
+- The cloud checks for v1628 and panel v307.
 
-Done since my last update:
-- **Frame 705:** all four parts of the book check are now in the notes doc and match the source files exactly. I posted the 705 card with counts only: 23 chapters, 412 claims.
-- **Frame 706:**
-  - Worker 2's six counting tools and their result tables are committed locally. They aren't pushed yet; they'll go up with the panel change.
-  - The `#40` step is marked as an outside wait, since it can't close until the 21:00 weekly summary posts.
+So far tonight:
+- **#34:** panel v307 is pushed. When the Claude Code window is closed, the panel's top line now says 「窓が閉じています」 instead of 待機中. The static check passed 247/247. #34 closes once v307 shows up live.
+- **#25/#26:** v1628 is pushed. The 小三元/大三元 and remaining-yakuman scenes now get one measured-number sentence when the hand matches a measured shape: 1,008 sentences, none identical across dialects. They stay silent until the single voice run.
 
-Next, in order:
-1. Once the panel check passes, commit and push panel v307 (#34) and confirm it's live.
-2. Apply worker 1's measured-number sentences for #25/#26 to the app.
-3. Apply worker 2's wording fixes (the 29 dialect-identical one-liners and the back-to-back sentence endings) and the #35 filter fix.
+Next I'll merge #36 together with the rotation change, so a scene stops showing the same wording twice in a row.
