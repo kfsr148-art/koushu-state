@@ -1,17 +1,13 @@
-刻: 2026-12-14 19:51:12
+刻: 2026-12-14 20:03:48
 件名: 枠 705：瀧野本の要点を言い分ごとに分け、公の記録と突き合わせて材料帳に表を足す（/imozuru・手伝いで割る）
 
-The conflict only touched the state files the watchers keep rewriting (notices.json and similar). Their uncommitted copies are kept in `git stash` (stash@{0}), and the watchers will write fresh ones, so I'm leaving the stash untouched. Nothing is lost.
+I'm waiting on two cloud runs: the second w703 test, and the check that will publish v1627. Both are registered as a cloud wait, so the watcher will wake me.
 
-v1626 is already public (the post-publish check said ok).
-
-Where things stand:
-
-| Frame | State |
-|---|---|
-| **700 シンプル** | v1626 is public. It fixes a bug where 執事 lit up alongside シンプル after a reload. The third w700 run is in progress, and #61 stays open until it passes. |
-| **701 / 703 receipt signal (shelf 70)** | Built and committed in the receiver (0937f54cb): the floating picture switches to 「判定中」 as soon as a request arrives. Picture only, no sound, and only when there is a floating window. Its own test passed 7/7. I did **not** restart the receiver, so the running one still has the old code. |
-| **702 / 703 shelf 71** | Tailscale Funnel stays free for one always-on receiver (two official Tailscale pages plus independent guides). I chose Funnel and stopped there, because switching to it means restarting the receiver. |
-| **703 shelf 69 setup** | I chose spot ③: the empty slot in the ⚙️ settings grid, because nothing else moves. v1627 adds the button and a 7-step screen, one step per screen, each with a picture reused from the manual and one line of text. ○ moves on; × shows how to fix it and doesn't move on until fixed. The checks are still manual; automatic ones are for a later version. The w703 cloud test is running. |
-| **704 book research** | Questions 1 and 2 are done; the sources and notes are in research/ on this PC only. Some claims rest on one source and are marked unconfirmed. Question 3 (public dates) has gone to worker 3. |
-| **705 fact-check of the book** | The book notes are split into 4 page ranges. Workers 1 and 2 are on parts 1 and 2, worker 3 on part 3 after question 3. Part 4 goes to whichever worker frees up first. Results go into the notes doc's 「瀧野本の確かめの表」 section as each part finishes. |
+- **Frame 700 (シンプル):** v1626 is now live, and the third w700 test run passed. I'll make the closing commit for #61 and post its card next.
+- **Frame 703 setup screen (v1627):** the first cloud test failed only at portrait size. The app shows 「画面を横向きにしてください」 there, so the test was wrong, not the screen. I swapped portrait for a 667x375 landscape size and re-ran. v1627 isn't public yet; the site still shows 1626.
+- **Frame 702:** the Funnel findings and the button-placement options are now committed in `reports/w702.md`.
+- **Frame 705 (checking the book):** parts 1 and 2 are done: 12 chapters, 221 claims.
+  - Part 1 is in the notes doc under a new 「瀧野本の確かmeの表」 heading, added after the existing text, which I didn't change.
+  - A helper agent is now adding part 2 the same way.
+  - Parts 3 and 4 are still with two workers.
+- **Frame 704:** questions 1 and 2 are done, and the results are only in `research/` on this PC. Some findings rest on a single source and are marked unconfirmed. Question 3 (the case's public court and appeal dates) is with a worker alongside part 3.
