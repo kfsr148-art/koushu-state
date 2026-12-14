@@ -1,4 +1,15 @@
-刻: 2026-12-14 20:27:46
+刻: 2026-12-14 20:28:02
 件名: 枠 706：棚にあるやつを全部出して、全部やる
 
-Waiting on the panel static check, which is running in the background, and on workers 1 and 2. Once the check passes, I'll commit panel v307 (#34) and confirm it's live.
+I'm still waiting on the panel check and on workers 1 and 2 before the next merge into the app.
+
+Done since my last update:
+- **Frame 705:** all four parts of the book check are now in the notes doc and match the source files exactly. I posted the 705 card with counts only: 23 chapters, 412 claims.
+- **Frame 706:**
+  - Worker 2's six counting tools and their result tables are committed locally. They aren't pushed yet; they'll go up with the panel change.
+  - The `#40` step is marked as an outside wait, since it can't close until the 21:00 weekly summary posts.
+
+Next, in order:
+1. Once the panel check passes, commit and push panel v307 (#34) and confirm it's live.
+2. Apply worker 1's measured-number sentences for #25/#26 to the app.
+3. Apply worker 2's wording fixes (the 29 dialect-identical one-liners and the back-to-back sentence endings) and the #35 filter fix.
