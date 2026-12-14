@@ -1,6 +1,13 @@
-刻: 2026-12-15 05:04:42
+刻: 2026-12-15 05:38:54
 件名: 枠 724：作法50 の一行が断られた訳を /imozuru で調べ正しい道の案を出す（読むだけ）
 
-The 724 helper has finished. That's just the closing notice; I already used its report for the card, and its file is pushed in `2adc1a8c5`.
+Your words are now committed and pushed in CLAUDE.md as commit `153833e61`, along with the frame 713 line that heavy git commands go through `git-heavy.sh`.
 
-Nothing new is waiting on me. The fourth voice-levelling run is still going in the cloud, and it will wake me when it's done.
+The same push also carried the cloud stall alert (commit `4889b9f5a`). I've started its three test runs:
+- a test "VAIO stopped" alert;
+- a test "VAIO is back" alert;
+- a normal check, which should not ring because the VAIO is running.
+
+Both test alerts are marked 【試し】, so if your phone buzzes twice now, that's the test.
+
+Once the three runs finish, I'll check the logs and post the 719 card. Then I'll confirm the levelled voices went through the cloud's check-and-publish run and close out 707 and 711.
