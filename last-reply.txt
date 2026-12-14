@@ -1,14 +1,19 @@
-刻: 2026-12-15 06:13:58
-件名: 枠 728：一枠1台帳を作る
+刻: 2026-12-15 06:27:30
+件名: 枠 731：まだ実現していない物の総ざらい
 
-Frame 728 has arrived: it asks me to give each frame its own step ledger instead of the single shared one, following the plan in `reports/w723.md`. I've logged it as its own job, estimated at about 120 minutes.
+Frames 729 and 731 are now logged as started. For 729 B, I matched each shelf issue to the commits that did its work:
 
-The planning agent is now deciding how to split it. The 723 study's order is:
-1. the ledger script `job-sync.js`;
-2. `frame-owner.js`, which tracks who owns each frame;
-3. the scripts that must read every frame, not just the current one;
-4. the repo side;
-5. moving the current single ledger into per-frame files;
-6. the eight tests.
+| Issue | Work done in |
+|---|---|
+| #25, #26 | v1628 |
+| #36, #43 | v1629 and v1630 |
+| #35 | v1631 |
+| voices for the new lines | v1640 |
+| #63 | depends on the "simple" mode from v1625/v1626 |
 
-I'll start the work as soon as its answer comes back.
+None can be closed on that alone. Each done condition is a long checklist, for example:
+- no mismatch between text and voice;
+- no pointing words like "this" or "that";
+- never the same sentence ending twice in a row.
+
+Each item needs its count from the 706 count tables. That careful read goes to the first worker that frees up, together with the 731 inventory. The VAIO has about 2.8 GB of free memory, but the rule is three local helpers at once, and all three are on 728. I'll pick this up when one of them reports back.
