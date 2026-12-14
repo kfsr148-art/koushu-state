@@ -1,13 +1,6 @@
-刻: 2026-12-15 04:57:28
+刻: 2026-12-15 05:04:42
 件名: 枠 724：作法50 の一行が断られた訳を /imozuru で調べ正しい道の案を出す（読むだけ）
 
-The voice peak fix is on main, and a fourth volume-levelling run is now going in the cloud.
+The 724 helper has finished. That's just the closing notice; I already used its report for the card, and its file is pushed in `2adc1a8c5`.
 
-- **Push:** commit `2adc1a8c5`, through the normal pre-push check. It contains the true-peak limiter fix, its test file, and the 723 and 724 reports. `CLAUDE.md` was left out, as planned.
-- **Getting it onto main:** the cloud had pushed new voice files in the meantime. I caught up the same file-safe way as before, so no voice files on disk were rewritten. The previous state is saved on branch `backup-w707b`.
-- **Fourth run:** nothing else was running when I started it. It will wake me when done. Then I'll check whether any voices still peak above −1 dBTP.
-
-Still open:
-- **721:** a fresh window stalls after the 03:00 reboot.
-- **719:** the cloud alert after 20 minutes of silence.
-- **Two `CLAUDE.md` lines:** still uncommitted. They can only be pushed once you add the allow line from the 724 card in `/permissions`.
+Nothing new is waiting on me. The fourth voice-levelling run is still going in the cloud, and it will wake me when it's done.
