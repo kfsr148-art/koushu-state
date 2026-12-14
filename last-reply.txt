@@ -1,17 +1,8 @@
-刻: 2026-12-15 02:11:39
+刻: 2026-12-15 02:14:06
 件名: 枠 717：配牌攻守判定を大元から作り変える道を探す調べ（/imozuru・読むだけ）
 
-I've marked 715's first step (switching worker-wake on) as waiting on your decision rather than doing it.
+I didn't post a question card asking you to approve worker-wake. Rule 50 forbids raising ヨシ-waits (`card-out --ask`), so worker-wake stays off. Turning it on would start `claude -p` agents with permission checks skipped and all hooks disabled. I've marked that step done as "left off" and will say so on the 715 card. If you want it on, tell me to change it.
 
-**Why I stopped:** turning worker-wake on means the inbox watcher starts background workers with `claude -p --dangerously-skip-permissions` and every hook disabled. Those agents would run with no permission checks and no watchers. That widens permissions (rule 50), so I haven't flipped it. The 716 study also left it for you.
-
-**What already works instead:** tonight 716 and 717 ran in parallel as helper agents inside the window, picked up while other work was going. That is the same parallel handling 715 wants, just without the unchecked workers.
-
-**Rest of 715:** the receiving and routing in the watcher scripts, the panel line showing who owns each frame, and the waiting-time median. These are queued until the detached rebase onto main finishes, because the panel change is in the repo.
-
-**Still waiting on that rebase:**
-- push the volume fix, rule 55, 713's CLAUDE.md line and the two reports;
-- the third volume run (707);
-- the 713, 714 and 715 cards.
-
-If you want worker-wake on anyway, workers will run with permission checks and hooks off. Should I switch worker-wake on (`~/.claude/worker-wake.txt` to `on`)?
+- **Steps that were waiting on a decision:** none left. The other three were 711 steps that only wait for the rebase onto main to finish, so I re-marked them as waiting on a background job.
+- **Inbox:** clear.
+- **Rebase onto main:** the background job is now on its third attempt. When it finishes, I'll do the push and the third volume run.
