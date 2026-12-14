@@ -1,27 +1,9 @@
 [
     {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1796864701,
-        "message":  "【雲の検査が前5回の中央値の2倍（6分）を過ぎたので、結果を待たずに出す】\n\n枠 605：603 の白枠を落とす・タイトルの釦が読み終わる前に押されると落ちる（closeTitleScreen is not a function）を受け口で直す\n\n完了: 司令塔：記録なし。刻：着手 09:18／最初の書き込み 09:22（考え 4分）／commit 09:25〜09:44（書き込み 22分）／札 09:48。袋：2件読んだ（w605-early-tap.js・w607-weights.js）。割った形：割らない：本体の一か所（onclick の受け口）を触る一本の仕事。確かめは直した後に雲で一度。枠 605：603 の白枠を落とした。タイトルの6つの釦を受け口 titleGo に替え、読み終わる前に押しても落ちず読み終わったら一度だけ動く（読み込み中は薄く）。雲で網を遅くして6つとも例外0・開いた（直す前は6つとも TypeError）。v1587 公開\nファイル: koushu-handan.html, ver.txt, serifu.txt, serifu-adv.txt, scratchpad/jobs/w605-early-tap.js\n実測: 直した後 6/6 例外0・開いた／直す前 6/6 TypeError／公開 ver.txt 1587／check-fast 両方 PASS\n実機: iPhone でタイトルを開いた直後、釦が薄く読み込み中…が出て、押しても落ちず読み終わると開けば合格",
-        "eid":  "e1796864697"
-    },
-    {
-        "title":  "🪟 雲待ちに登録できません（走りが拾えない・w605-tap）",
-        "time":  1796862283,
-        "message":  "件名: 枠 605：雲の試し（読み終わる前に釦）と公開 v1587\n走りの一覧を引いても、workflow=job.yml・repo=koushu-handan・sha=f607031a7 の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
+        "title":  "🪟 止まっとるかも：枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）・始まり 09:31・窓が出した見込み 11:13 を 3分過ぎた",
+        "time":  1796868995,
+        "message":  "止まっとるかも：枠 608：審判の重みに一押しで入れる釦（ネタの組8つ＋607 の後に最強・強い）・始まり 09:31・窓が出した見込み 11:13 を 3分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
         "eid":  ""
-    },
-    {
-        "title":  "⚠ 新しい版で初めて出たエラー（実機）",
-        "time":  1796861609,
-        "message":  "新しい版 v1586 で、前の版では出ていないエラーが 1 件、実機から届いた。\n・【本体】TypeError: window.closeTitleScreen is not a function. (In \u0027window.closeTitleScreen()\u0027, \u0027window.closeTitleScreen\u0027 is undefined)（koushu-handan.html:1440:24）1通\n数と版の一覧は senko/client-errors.md。\n",
-        "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1796858655,
-        "message":  "この間にまとまった知らせ 2本\n\n［👀 見てください（返事不要）］\n枠 603：ピーは受け口が欠けた声の所に挟む BEEP。今朝の欠けの書き出し・欠けた訳を直す・BEEP をやめる・雲で全長を確かめる・白枠\n司令塔：記録なし。刻：着手 07:38／最初の書き込み 07:43（考え 5分）／commit 07:44〜07:53（書き込み 10分）／札 08:20。袋：2件読んだ（koushu-handan.html・check.js）。割った形：割らない：全部が同じ受け口の声の道と声の部品を触るので順に回す。雲の確かめは直した後に一度。枠 603：欠けは毎回 color-man の省（11回）。本体の .wav.wav の道を voice/wav/ に直し（v1586 公開）、受け口と配る一式から BEEP を外した。手元で24回通して欠け0・880Hz 0本。白枠に丸い釦の確かめ\nファイル: koushu-handan.html, ver.txt, serifu.txt, serifu-adv.txt, check.js, phone-gate-kit/phone-gate.js, phone-gate-kit.zip, uxplay-extra/phone-gate.js\n実測: 24回通した・助言16回・__ADVLACK 0・880Hz の声 0本・声の長さ 267.9秒・公開 ver.txt 1586\n実機: 丸い釦で雀魂の画面を押して、声だけでピーが鳴らなければ合格\n\n［✅ 終わりました（返事不要）］\n写せます（1件）",
-        "eid":  "e1796858653"
     },
     {
         "title":  "✅ 終わりました（返事不要）",
@@ -252,5 +234,20 @@
         "title":  "🪟 雲待ちが起こせない（y1118-0500・15分）",
         "time":  1794944224,
         "message":  "件名: 声をAACで作る（部品）\n状態: ready\n窓が仕事の最中で続きを始められていません。窓の仕事が終わり次第、続きに進みます。"
+    },
+    {
+        "title":  "👀 見てください（返事不要）",
+        "time":  1794942979,
+        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n声の詰め方の比べ（AAC・24kHzのまま）を雲で実行中\n（札が立たないまま次の仕事へ移っていた分）\n種類: 外待ち\n完了: 乙はやめ、24kHzのまま AAC（m4a）24k／32k／48k と Opus（参考）で今の声を作り直し、大きさと音の差を測る雲の台本（scratchpad/jobs/codec-compare.js）を押した（9a81cf73）。今の声（字数の違う6本）を ADPCM から復号して各形式へ。iPhone の Safari で聞き比べ・つなぎ（decodeAudioData で繋ぐ）を試せるページ reports/codec-test/index.html も同じ走りが書く。声づくりには進まない（本人が見てから）。\nファイル: scratchpad/jobs/codec-compare.js\n\n［👀 見てください（返事不要）］\n声の詰め方の比べ（AAC）の結果を知らせた\nreports/codec-test/result.md と cloud-codec-compare-20261117-190408.md を読んだ。合計 今357KB／aac24 98KB（0.27）／aac32 127KB（0.36）／aac48 188KB（0.53）／opus24 91KB。つなぎのずれは全部0。声は本人が聞いてから作る。\nファイル: reports/y1118-0420.md／report-latest.md／work-note.txt\n実測: 雲の走り 53秒・終了コード0\n実機: iPhone で reports/codec-test/index.html を開き、六本を今／aac24／aac32／aac48 で聞き比べ、許せる最小の段を言う\n未検収: 声の聞き比べ（人手待ち）"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1794942510,
+        "message":  "写せます（1件）"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1794942446,
+        "message":  "声の詰め方の比べ（AAC・24kHzのまま）を雲で実行中\nこの回は控えを書いていません（前の回の控えが残っています。中身は当てになりません）。"
     }
 ]
