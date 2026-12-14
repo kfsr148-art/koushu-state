@@ -1,8 +1,8 @@
-# 写した刻 2026-12-12 17:09:08（5分を過ぎていたら古い写し・今の様子ではない）
+# 写した刻 2026-12-14 16:29:09（5分を過ぎていたら古い写し・今の様子ではない）
 
 # VAIOの状態の写し
 
-書いた刻：2026-12-12 17:09:08（epoch 1797062948）／頼んだ刻：2026-12-12 17:09:00／引き金：センコの頼み（snap-ask）
+書いた刻：2026-12-14 16:29:09（epoch 1797233349）／頼んだ刻：2026-12-14 16:29:30／引き金：センコの頼み（snap-ask）
 
 読むだけの写しです（何も直さず・窓を起こしていません）。写しが古い時は、この刻で分かります。
 
@@ -61,18 +61,18 @@
 ## 雲の走りの様子（gh run list・直近5本）
 
 ```
-公開の後の試し｜completed／success｜main｜12-12T07:05｜公開の後の試し
-公開の後の試し｜completed／success｜main｜12-12T07:02｜公開の後の試し
-自動検査と配信｜completed／success｜main｜12-12T07:01｜枠 696：作法54 に一項足す（本人が「調べて」「調べろ」と言った調べ・枠に「/imozuru で
-自動検査と配信｜completed／success｜main｜12-12T06:59｜枠 695：CLAUDE.md に作法54（作る物の「できるか・直るか・なぜ」の調べは /imozu
-公開の後の試し｜completed／success｜main｜12-12T03:50｜公開の後の試し
+較正の対局｜in_progress｜main｜12-14T06:59｜較正の対局
+公開の後の試し｜completed／success｜main｜12-13T18:52｜公開の後の試し
+自動検査と配信｜completed／success｜main｜12-13T18:46｜報告：再起動-2（r1214-0346・後の測り）
+較正の対局｜completed／success｜main｜12-13T06:48｜較正の対局
+公開の後の試し｜completed／success｜main｜12-12T18:54｜公開の後の試し
 
 （koushu-state の走り・直近5本：workflow｜状態｜起こした物｜刻｜題）
-配信｜completed／success｜push｜12-12T08:06｜snap-ring: 撮りため
-配信｜completed／success｜push｜12-12T08:00｜snap-ring: 撮りため
-配信｜completed／success｜push｜12-12T07:59｜state.json：いまの様子を更新
-配信｜completed／success｜push｜12-12T07:58｜usage: 更新
-配信｜completed／success｜push｜12-12T07:53｜snap-ring: 撮りため
+配信｜completed／success｜push｜12-14T07:28｜snap-ring: 撮りため
+配信｜completed／success｜push｜12-14T07:26｜state.json：いまの様子を更新
+配信｜completed／success｜push｜12-14T07:23｜snap-ring: 撮りため
+配信｜completed／success｜push｜12-14T07:17｜state.json：いまの様子を更新
+配信｜completed／success｜push｜12-14T07:17｜snap-ring: 撮りため
 ```
 
 ## 起こし役の記録の最後20行（idle-wake.log）
@@ -128,26 +128,26 @@
 ## 常駐の見張りの記録の最後20行（inbox-watch.log）
 
 ```
-2026-12-12 16:41:23  状態を書き出して押した（中身は同じ・前の回は押しを見送った）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:42:58  状態を書き出した（前の押しから 104秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:43:23  状態を書き出した（前の押しから 127秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:43:47  状態を書き出した（前の押しから 152秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:44:10  状態を書き出した（前の押しから 176秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:44:45  状態を書き出して押した（中身は同じ・前の回は押しを見送った）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:46:24  状態を書き出した（前の押しから 109秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:46:47  状態を書き出した（前の押しから 132秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:47:12  状態を書き出した（前の押しから 156秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:47:45  状態を書き出して押した（中身は同じ・前の回は押しを見送った）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:48:11  状態を書き出した（前の押しから 35秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:48:39  状態を書き出した（前の押しから 61秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:49:00  状態を書き出した（前の押しから 85秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:49:24  状態を書き出した（前の押しから 109秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:49:53  状態を書き出した（前の押しから 134秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:50:15  状態を書き出した（前の押しから 159秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:50:45  状態を書き出して押した（中身は同じ・前の回は押しを見送った）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 16:59:11  状態を書き出して押した（中身が変わった）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
-2026-12-12 17:09:05  枝 senko-read の頭が変わった（7567613f → 7b854976）。read.txt の刻＝2026-12-12 16:59:04。state.json の senkoReadAt へ運ぶ（窓は起こさない・枠の印も台帳も立てない）
-2026-12-12 17:09:08  枝 senko の頭が変わったが鈴ではない（棚の入口だけ・窓は起こさない・課題は台本が立てた）：1cb442ad → 416ed415
+2026-12-14 15:53:58  状態を書き出して押した（中身が変わった）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 15:58:38  状態を書き出して押した（中身が変わった）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 15:59:51  状態を書き出した（前の押しから 80秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:00:20  状態を書き出した（前の押しから 109秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:00:41  状態を書き出した（前の押しから 132秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:01:06  状態を書き出した（前の押しから 154秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:01:42  状態を書き出して押した（中身は同じ・前の回は押しを見送った）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:04:11  状態を書き出した（前の押しから 159秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:04:40  状態を書き出して押した（中身は同じ・前の回は押しを見送った）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:14:51  状態を書き出して押した（中身が変わった）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:15:19  状態を書き出した（前の押しから 34秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:15:43  状態を書き出した（前の押しから 61秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:16:06  状態を書き出した（前の押しから 84秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:16:31  状態を書き出した（前の押しから 106秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:16:58  状態を書き出した（前の押しから 134秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:17:20  状態を書き出した（前の押しから 158秒。3分あけるので押さない）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:17:51  状態を書き出して押した（中身は同じ・前の回は押しを見送った）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:26:12  状態を書き出して押した（中身が変わった）：待機中 / 枠 697：imozuru を動かすため VAIO に Python を入れる（winget・python.org の install manager）
+2026-12-14 16:29:05  枝 senko-read の頭が変わった（e5e679b0 → 6a1d3aee）。read.txt の刻＝2026-12-14 16:26:05。state.json の senkoReadAt へ運ぶ（窓は起こさない・枠の印も台帳も立てない）
+2026-12-14 16:29:08  枝 senko の頭が変わったが鈴ではない（棚の入口だけ・窓は起こさない・課題は台本が立てた）：416ed415 → 02844540
 ```
 
 ## 待ちの一覧
@@ -167,9 +167,9 @@
 ## ④ VAIOのメモリ（空きと claude・node・Edge）
 
 ```
-VAIOの空きメモリ 3672MB／全体 8071MB
-claude：1個・合計 131MB（いちばん大きい 131MB）
-node：3個・合計 153MB（いちばん大きい 81MB）
-msedge：17個・合計 1223MB（いちばん大きい 215MB）
+VAIOの空きメモリ 3838MB／全体 8071MB
+claude：1個・合計 81MB（いちばん大きい 81MB）
+node：4個・合計 195MB（いちばん大きい 75MB）
+msedge：18個・合計 1159MB（いちばん大きい 213MB）
 chrome：動いていない
 ```
