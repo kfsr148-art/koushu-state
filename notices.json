@@ -1,7 +1,14 @@
 [
     {
+        "title":  "🪟 窓を起こす待ち手が居ません（窓は手待ち・受信箱の未処理 5件・雲待ち なし）",
+        "time":  1797273333,
+        "message":  "窓を起こす待ち手が居ません（窓は手待ち・受信箱の未処理 5件・雲待ち なし）\n巡回二回続けて、未処理があるのに rewake の待ちが0本でした。一言を送れない訳があります（使用量の止まり・再起動の帯・入力欄に字がある など）。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）",
-        "time":  1797270062,
+        "time":  1797270391,
         "message":  "止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
         "eid":  "",
         "pushedAt":  0
@@ -269,13 +276,6 @@
         "title":  "🪟 雲待ちに登録できません（走りが拾えない・w685-gate）",
         "time":  1797021342,
         "message":  "件名: 枠 685：雲の試し w685（雀魂でない画面の断りが新しい字と声で返るか）\n走りの一覧を引いても、workflow=w685-gate.yml・repo=koushu-handan・sha=HEAD の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🔗 新しい線",
-        "time":  1797015092,
-        "message":  "https://claude.ai/code/session_012aGgAFWyhqdmrebC3QxaPa\n\nCode タブ：引き継ぎは試していない（claude-loop は新しい会話で立てた。pick-resume.log を見る）\n\n窓の claude（pid 1564,10624）の remote-control の宛先です。\n＊記録は ~/.claude/inbox-watch.log。",
         "eid":  "",
         "pushedAt":  0
     },
