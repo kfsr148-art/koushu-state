@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 731：まだ実現していない物の総ざらい
 sNow: 728 段2 frame-owner.js (3/16)
 mikomi: 60分 開始 06:12 書いた 06:25 終わり 07:25
-omoteEnd: 07:25 (今の仕事 残り13段（始まり 06:12・見込み 60分（06:25 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 16.8分＝直近24時間の14枠の中央値）・見込みと実測の比 5.69（直近24時間 1組…)
+omoteEnd: 07:25 (今の仕事 残り13段（始まり 06:12・見込み 60分（06:25 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 20.3分＝直近24時間の15枠の中央値）・見込みと実測の比 5.69（直近24時間 1組…)
 uraEnd: 06:44 (下請け 3本（1本 15分＝直近24時間 79本の中央値）・雲 0本)
 rl: s 45% sr 09:20 w 16%
 fable: 0% リセット 12/21 20:00（API 06:12）
-card: 12/15 06:18:32 ✅ 終わりました（返事不要） / 司令塔：呼ばない（枠が 2 本を同時と名指ししている）
+card: 12/15 06:33:24 ✅ 終わりました（返事不要） / 本人の一行（足すかは本人が決める・窓は足さない）：管理者の PowerShell で、まず見る：Ge…
 ura: 下請け3本動作中（段2 frame-owner…・段1 job-sync.js…・段3 読み手9本と試しの台本）／直近 06:14 司令塔：枠 728 の割… 終、05:04 724 断られた訳の調べ 終、04:48 723 一枠1台帳の調べ 終／雲 走り0・直近 05:49 札と状態の配信 成功、05:46 公開の後…
-reply: 2026-12-15 06:30:21 枠 731：まだ実現していない物の総ざらい
-replyBody: Step 728 progress: | Step | State | |---|---| | 1 `job-sync.js` | done in staging: 9 tests pass; the file-name change is being added now | | 2 `frame-owner.js` | worker 2 building it, together with st
+reply: 2026-12-15 06:32:52 枠 731：まだ実現していない物の総ざらい
+replyBody: I'm preparing 729 C, the fixed address for the phone gate, while the workers build 728. The staged copy of `phone-gate.js` now has an opt-in "fixed address" setting. If `config.json` has a `fixedUrl`,
 wait: 0
