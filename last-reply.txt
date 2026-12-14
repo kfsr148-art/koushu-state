@@ -1,8 +1,4 @@
-刻: 2026-12-14 19:05:00
-件名: 枠 698：線A 棚62（判定場面の配牌の上に切り順）を作る・線B 棚71（受け口の番地を替えない道）を /imozuru で調べる
+刻: 2026-12-14 19:05:15
+件名: 枠 699：棚の着手済み 8 件（25・26・34・35・36・40・43・46）が済みか当てて、済んだ物を閉じる
 
-Frame 699 is received and logged, and the planner is deciding how to split the 8 checks across three read-only workers.
-
-Frame 698 is still waiting on the cloud check for v1624, the "1" fix. Once the planner reports back I'll start the workers.
-
-Open items: frame 698 (waiting on v1624) and frame 699 (waiting on the planner).
+Frame 699 is now open in the ledger; frame 698 is parked until its cloud check finishes. Next step: start the three workers as soon as the planner returns its split.
