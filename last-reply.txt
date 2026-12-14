@@ -1,14 +1,15 @@
-刻: 2026-12-14 21:14:22
+刻: 2026-12-14 21:19:13
 件名: 枠 708：切る牌の 1・2・3 を出す（棚62 の閉じは取り消し）
 
-Live deploys are stuck at v1627. The 「声の漏れ」 gate on each check run finds 161–215 names per dialect the app can now call but that have no voice. They come from tonight's sentence fixes. Nothing from v1628 onward will go live until those voices exist.
+Live deploys are still stuck at v1627: the 「声の漏れ」 check keeps failing until the missing voices are made. The cloud is now running the gate's own full count of missing voice names across all dialects (about 25 minutes). The voice run can't start until that list is back.
 
-I've told worker 3 to build the missing-voice list with the gate's own counting tool, so that one run brings the gate to 0. The new measured-number sentences go in as a separate group.
+Worker 3's estimate for what's missing:
+- **Tonight's text fixes:** about 216 voices (sentence replacements, sentence endings, and the judge one-liners).
+- **Measured-number sentences:** 1,403 voices. The gate counts them even though they're switched off, so they go in the same run.
+- **Size:** about 1,619 voices, roughly 36 MB more to publish. I haven't yet checked that against the 1 GB limit.
 
-The loudness measurement is done. Across 4,251 sampled voices the median is −27.6 LUFS, and all of them are below −18. That is about 11.6 dB under the −16 LUFS target. Peaks sit around −8.6 dBTP, so simply turning up the volume would clip. Worker 1 is adding leveling to −16 LUFS / −1 dBTP for newly made voices, plus a one-time cloud pass for the existing ones.
+Once worker 1's −16 LUFS leveling is in and the cloud list is back, I'll run the voice job once. That should clear the gate and let v1628–v1639 deploy.
 
-Once both workers report, I'll run the voice job once. That clears the gate and unblocks v1628–v1639, which I'll then confirm live.
-
-Still pending:
-- The fixed cut-order test for 708. The last run failed because the test couldn't reach the hand-input box, not because of the app.
-- Frame 709's receiver signal is committed and passes 10 tests. It takes effect only after the receiver is restarted, which is left for you.
+Also still running:
+- the fixed cut-order screenshot test for 708;
+- worker 1's leveling change.
