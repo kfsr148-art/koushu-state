@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
 subj: 枠 731：まだ実現していない物の総ざらい
-sNow: 728 段2 frame-owner.js (3/16)
+sNow: 728 段4 repo 側（state-decide・panel-view・panel） (5/16)
 mikomi: 60分 開始 06:12 書いた 06:25 終わり 07:25
-omoteEnd: 07:25 (今の仕事 残り13段（始まり 06:12・見込み 60分（06:25 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 20.3分＝直近24時間の15枠の中央値）・見込みと実測の比 5.69（直近24時間 1組…)
-uraEnd: 06:44 (下請け 2本（1本 15分＝直近24時間 80本の中央値）・雲 0本)
-rl: s 47% sr 09:20 w 16%
+omoteEnd: 07:25 (今の仕事 残り11段（始まり 06:12・見込み 60分（06:25 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 20.3分＝直近24時間の15枠の中央値）・見込みと実測の比 5.69（直近24時間 1組…)
+uraEnd: 06:43 (下請け 1本（1本 15分＝直近24時間 81本の中央値）・雲 0本)
+rl: s 47% sr 09:20 w 17%
 fable: 0% リセット 12/21 20:00（API 06:12）
 card: 12/15 06:33:24 ✅ 終わりました（返事不要） / 本人の一行（足すかは本人が決める・窓は足さない）：管理者の PowerShell で、まず見る：Ge…
-ura: 下請け2本動作中（段1 job-sync.js…・段3 読み手9本と試しの台本）／直近 06:36 段2 frame-own… 終、06:14 司令塔：枠 728 の割… 終、05:04 724 断られた訳の調べ 終／雲 走り0・直近 05:49 札と状態の配信 成功、05:46 公開の後の試し 成功、05:42 止ま…
-reply: 2026-12-15 06:32:52 枠 731：まだ実現していない物の総ざらい
-replyBody: I'm preparing 729 C, the fixed address for the phone gate, while the workers build 728. The staged copy of `phone-gate.js` now has an opt-in "fixed address" setting. If `config.json` has a `fixedUrl`,
+ura: 下請け1本動作中（段1 job-sync.js…）／直近 06:37 段3 読み手9本と試しの… 終、06:36 段2 frame-own… 終、06:14 司令塔：枠 728 の割… 終／雲 走り0・直近 05:49 札と状態の配信 成功、05:46 公開の後の試し 成功、05:42 止まりの鈴 成功
+reply: 2026-12-15 06:39:03 枠 731：まだ実現していない物の総ざらい
+replyBody: I staged the reply panel's version bump to v308, all five spots together. The one remaining "307" is inside an older comment and is meant to stay. Before installing anything, I'm waiting on worker 1. 
 wait: 0
