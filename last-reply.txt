@@ -1,6 +1,21 @@
-刻: 2026-12-14 21:40:40
-件名: 枠 708：切る牌の 1・2・3 を出す（棚62 の閉じは取り消し）
+刻: 2026-12-14 21:55:01
+件名: 枠 710：枠に出した棚に「棚-着手」を付け、パネルの棚の数は付いていない物だけに
 
-That notice is just worker 1 wrapping up. Its leveling change was already committed earlier, so nothing new comes from it.
+Frame 710 is done; the deploy check that should unblock v1628–v1639 is still running.
 
-The only thing still pending is the cloud voice run: 1,771 voices at −16 LUFS, started about an hour's run ago. The site stays on v1627 until it finishes. Then I'll rebuild the voice manifest and confirm the public site moves past v1627.
+**Frame 710:**
+- **Labels:** #46, #63, #67 and #68 now carry 「棚-着手」, so every open shelf issue that's been sent out in a frame is labelled.
+- **Auto-labelling:** a shelf number written anywhere in a frame now gets the label on receipt, not just one in the head line. It only labels open shelf issues and skips other numbers. A test frame mentioning 棚63, #9998 and #46 re-labelled #63, skipped #9998 and left #46 alone.
+  - That test went through the bridge path only. The other path, for frames that come in through the inbox, passed its syntax check but hasn't been run end to end.
+- **Panel count:** the main shelf count already left out labelled issues. The 「案 N件」 line still counted #46 and #68, so I fixed it to leave them out too. The public panel now shows 「棚 0件」 (screenshot in `reports/w710-panel.png`).
+- **Card:** the 710 card is on the bridge.
+
+**Voices (706/707):**
+- **Voice run:** finished; all 1,771 missing voices were made at the new −16 LUFS level.
+- **Manifest:** the public voice list was rebuilt (35,221 voices) and pushed.
+- **Deploy check:** running now (about 35 minutes). When it passes I'll confirm the public site has moved past v1627 to v1639, close #67 and #68, and post the 706, 707 and 709 cards.
+- **After that:** switch the measured-number sentences to play their voices, then re-level the existing voices.
+
+#62 was already closed when I checked, so it doesn't need closing in the 708 commit.
+
+The 5-hour usage is at about 90%, so I may run out before the deploy check finishes. If I do, the check keeps running in the cloud and I'll pick it up when I'm next woken.
