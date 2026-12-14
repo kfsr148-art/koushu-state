@@ -1,17 +1,12 @@
-刻: 2026-12-15 06:38:15
+刻: 2026-12-15 06:39:03
 件名: 枠 731：まだ実現していない物の総ざらい
 
-Progress on 728, the per-frame ledgers:
+I staged the reply panel's version bump to v308, all five spots together. The one remaining "307" is inside an older comment and is meant to stay.
 
-| Step | State |
-|---|---|
-| 1 `job-sync.js` | done; worker 1 is adding the frame number to ledger file names |
-| 2 `frame-owner.js` | done: 4 of 4 tests pass |
-| 3 readers that must see every frame | done: 24 tests pass |
-| 4 repo side | done: `state-decide.js` passes 5 of 5 |
+Before installing anything, I'm waiting on worker 1. It's making ledger file names include the frame number, and doing the 729 B shelf check. As soon as it reports, I'll install in this order:
+1. `state-decide.js` and the worker-wake gate in `inbox-watch.ps1`, so the remaining-steps count never briefly reads zero.
+2. `job-sync.js`, `frame-owner.js` and the reader scripts.
+3. Move the current single ledger into per-frame files.
+4. Run the test script.
 
-I've also added a `frames` list to `state.json` in the staged `inbox-watch.ps1`; that's what fills the new per-frame line on the reply panel. The syntax check shows 0 errors.
-
-Nothing is installed yet. When worker 1 reports back, I'll install everything in one pass and re-run the test script.
-
-**731:** the inventory is in `reports/w731.md`. It lists 596 items, and 93 of them need a step from you. Most of the 596 are old ledger rows that are already cancelled, merged or expired, and can simply be marked closed. I'll sort the rest after 728 is installed.
+Then I'll push the repo side and restart the watcher.
