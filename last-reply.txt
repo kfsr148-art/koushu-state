@@ -1,8 +1,8 @@
-刻: 2026-12-15 06:51:37
+刻: 2026-12-15 06:57:22
 件名: 枠 731：まだ実現していない物の総ざらい
 
-Step 6 of 728, the tests, is still running. Tests 1–7 passed before the install. Test 8, the static panel check, is running in the background with a wait registered, so the window will be woken when it finishes.
+That notification only says worker 1's earlier job (step 1 and the shelf check) has fully ended. I already have its report, so there's nothing to pick up.
 
-Two items are still in progress:
-- **Panel v308 (728):** once test 8 passes, I'll push it and check that the public site shows 308.
-- **729 A cloud test:** worker 1 is still building it.
+Still waiting on:
+- **Test 8:** the static panel check is running in the background.
+- **729 A:** worker 1 is building the cloud test.
