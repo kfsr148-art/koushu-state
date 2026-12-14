@@ -1,14 +1,8 @@
-刻: 2026-12-14 18:52:24
+刻: 2026-12-14 19:05:00
 件名: 枠 698：線A 棚62（判定場面の配牌の上に切り順）を作る・線B 棚71（受け口の番地を替えない道）を /imozuru で調べる
 
-The "1" on the verdict screen is still not live: the public site serves 1621. v1622 failed the deploy check, and v1623 has the same bug, so I pushed a fix as v1624. It's in the cloud check now.
+Frame 699 is received and logged, and the planner is deciding how to split the 8 checks across three read-only workers.
 
-**What failed:** check ㉓ compares the text of the marked tiles before and after a change. Because I'd put the "1" inside the tile as real text, a tile read as 「九萬1」 instead of 「九萬」, and the deploy stopped.
+Frame 698 is still waiting on the cloud check for v1624, the "1" fix. Once the planner reports back I'll start the workers.
 
-**The fix in v1624:** the "1" is now drawn with CSS (a `::before` on the first-discard tile), so the tile's own text is unchanged. The `cut-mark` code that check.js looks for is left as it was. I updated the w698 test to measure the CSS-drawn number.
-
-From the v1623 run, the "1" no longer overlaps the reasons box above it. Across the 12 test hands, nothing else on the verdict screen differed from v1621.
-
-Once check.yml passes and the public site serves 1624, I'll post the frame 698 card. It will cover shelf 62 (only "1" is shown, because the code has no second or third discard to number) and the shelf 71 research.
-
-残り1件 (frame 698, waiting on the v1624 cloud check).
+Open items: frame 698 (waiting on v1624) and frame 699 (waiting on the planner).
