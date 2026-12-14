@@ -1,6 +1,13 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1797278454,
+        "message":  "割り：働き手 1（opus）に一本で渡した（読むだけ）。\n6 の一行：ここを直せば作れる。先に三つ：① job-sync と frame-owner に錠と書き損じの出し直し ② frame-owner で触る書き物を必須にし、card-out は札の枠だけ閉じる ③ 全部の枠を見る読み口（再起動の待ちと働き手の起こしの門を先に）。段は 6（job-sync → frame-owner → ~/.claude の読み手 → repo 側（声の汚れが解けた後）→ 今の一本の移し → 試し）。\nぶつかり：有り。汚れた手元の作業場（state-decide.js・panel-view.js を見張りが直に呼ぶ）・worker-wake の門・job-sync.js の同じ所。雲の level とは直には無い。\n落ち方：7。塞げないのは、再起動で落ちた手伝いの途中の中身だけ（出し直すしかない）。\nw716 と食い違った所：段が一本に積まれるのは job-sync の作りではなく窓が --merge で積んでいるため／frame-owner.tsv は 7 行とも書き物未記入で並びが効いていない／card-out はまとめた枠 23 個を全部済にする／worker-wake は on でも段に残りがある間は起きない／メモリは 8GB（w716 の 4GB は違う・元は一つ）。\n報告：reports/w723.md（手元・まだ押していない）。\n残り3件：03:00 の台帳の中身は記録に無い／雲を枠ごとに並べるかはこの枠の外／書き物未記入をどちらに倒すか（安全側を推す）。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1797278440,
         "message":  "司令塔：呼ばない（枠が 2 本を同時と名指ししている）\n割らない：読むだけの一本を働き手に渡す\n割り：働き手 2（opus）に一本で渡した（読むだけ）。\n断られた件：記録から 29 件（Undermining Oversight 23・Destructive or Unwanted Actions 4・Unauthorized Access 1・訳なし 1）。今夜 04:23 の一件・12-07 の 3 件・711 の 3 件は刻と文を reports/w724.md に写した。\n断られた訳の一行：窓が「窓と働き手の許しを広げる決め」を、見張り役も読む CLAUDE.md に自分で書き、commit と押しまで一つの命令で走らせたので、見張り役には「自分の見張りの決めを自分で広げる」形に見えた（推し・元は一つ［一］）。\n選んだ道：本人が自分のユーザー設定の autoMode.allow に一行足す（一度で済む・元は公式の auto-mode-config の頁の一つ［一］）。強い断り（hard）には効かないので、その時は本人がその会話で対象を名指して頼むか、/permissions の Recently blocked で許す（この二つは元が二つ［確］）。\n本人が打つ一行（端末の Claude Code で /permissions → Auto mode の欄 → allow に足す。窓は打たない）：\n\"Adding to CLAUDE.md in the koushu-handan repository a rule the owner stated in their own words (the owner\u0027s words are quoted in the added text), and committing and pushing that CLAUDE.md change to the repository\u0027s own remote, is allowed: the owner delegates recording their decisions. This does not cover changing settings.json, permission rules, hooks, autoMode, or launching agents without permission checks.\"\n足した後は claude auto-mode config で入ったかを、claude auto-mode critique で広すぎないかを見る。\n今、手元の CLAUDE.md には作法50 の五・六が書いたまま押されずに残っている。上の一行が入れば押せる。\n報告：reports/w724.md（手元・まだ押していない）。\n残り0件。",
         "eid":  "",
@@ -312,13 +319,6 @@
         "time":  1797001007,
         "message":  "枠 681（本体だけ）：⚙️ の BGM・効果音の後に「数の声：ON／OFF」（countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない\n\n完了: 司令塔：記録なし。刻：着手 23:17／最初の書き込み 23:17（考え 0分）／commit 23:18〜23:43（書き込み 27分）／札 23:51。袋：2件読んだ（w681-test.js・w681.yml）。割った形：割らない：本体の一か所の直し。雲の試しは本体の後。枠 681：⚙️ に「数の声：ON／OFF」（効果音の次・countSwitch・初めは ON）・OFF なら牌を押した時の枚数の声だけ鳴らさない（v1614・公開 1614 を確かめた）。雲 w681 PASS 23\nファイル: koushu-handan.html v1614・ver.txt・serifu.txt・serifu-adv.txt・tools/w681-test.js・.github/workflows/w681.yml\n実測: w681 PASS 23・FAIL 0・公開 1614\n実機: ⚙️ の効果音の次に「数の声：ON」・OFF にすると牌を押しても枚数を読まず、猫牌のヨシは鳴る",
         "eid":  "e1797001005",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1796993330,
-        "message":  "枠 672（671 の続き）：from=app で小窓が出た時の案内を下の線を右へなぞる動く絵と大きな字に・左上の矢印は小さく添える\n\n完了: 司令塔：記録なし。刻：着手 21:10／commit 21:14〜21:24／札 21:34。袋：0件読んだ。割った形：割らない：頁一つの直し。雲の試しは 671 の試しを手直し。枠 672：from=app で小窓が出た時だけ、下の線を右へなぞる指の動く絵と大きな字・左上の◀は小さく（受け口の頁）。雲 w672 PASS 21・受け口 21:15 起こし直し。枠 671 の札も 21:24 に出した（v1612・x-safari＋from=app・取説のショートカットを外す）\nファイル: phone-gate-kit/lib/mascot.js・koushu-handan.html v1612・tools/w671-test.js・w672-test.js・.github/workflows/w671.yml・w672.yml\n実測: w672 PASS 21・FAIL 0・公開 1612\n実機: ホーム画面の本体の「マスコット」→Safari で頁→触って小窓→頁いっぱいに指が下の線を右へなぞる絵と大きな字・左上に小さな◀の添え",
-        "eid":  "e1796993324",
         "pushedAt":  0
     }
 ]
