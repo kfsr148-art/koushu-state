@@ -1,13 +1,10 @@
-刻: 2026-12-14 20:35:46
+刻: 2026-12-14 20:36:27
 件名: 枠 706：棚にあるやつを全部出して、全部やる
 
-Waiting on three things:
-- Worker 1's final #36 patch.
-- Worker 2's fixes for the dialect-identical one-liners and back-to-back endings.
+The #67 draft has 16 sections, about 25 screens. That's a large build in the app itself. All three workers are busy, and I'm also the one merging their output, so I'll begin #67 once the #35 and #36 text merges are in.
+
+Waiting on:
+- Worker 1: the #36 patch.
+- Worker 2: the dialect-identical and sentence-ending fixes.
+- Worker 3: the #35 measured-number sentences.
 - The cloud checks for v1628 and panel v307.
-
-So far tonight:
-- **#34:** panel v307 is pushed. When the Claude Code window is closed, the panel's top line now says 「窓が閉じています」 instead of 待機中. The static check passed 247/247. #34 closes once v307 shows up live.
-- **#25/#26:** v1628 is pushed. The 小三元/大三元 and remaining-yakuman scenes now get one measured-number sentence when the hand matches a measured shape: 1,008 sentences, none identical across dialects. They stay silent until the single voice run.
-
-Next I'll merge #36 together with the rotation change, so a scene stops showing the same wording twice in a row.
