@@ -1,8 +1,26 @@
-刻: 2026-12-15 02:33:09
-件名: 枠 717：配牌攻守判定を大元から作り変える道を探す調べ（/imozuru・読むだけ）
+刻: 2026-12-15 03:59:33
+件名: 枠 721：ClaudeCodeAtLogon が窓を開かなかった訳を直す
 
-I've marked the two remaining 715 steps as waiting:
-- the panel line showing who owns each frame, plus the median wait time in the digest;
-- tests (a) to (e).
+I've received frames 718 to 721 and posted cards for 721 and 718. Two things are still stuck.
 
-Both have to touch `panel.html` in the repo, and the repo is still in the middle of the background rebase. The step list now has nothing left to start. Everything remaining waits on that rebase, and its completion will wake me.
+**Why the window didn't come back after the 03:00 reboot (721):**
+- The reboot was your daily 03:00 restart. Windows logged you on at 03:05.
+- The logon task (`ClaudeCodeAtLogon`) didn't run until 03:24, 19 minutes later. That's the same delay noted on an earlier card. It reported success.
+- At 03:28 the restart script (`pick-resume.ps1`) chose to start a fresh conversation instead of resuming, because the old one had reached 31.5 MB against a 20 MB cap.
+- That fresh window never reached its first turn: no new conversation file was ever created. The window only came back at 03:51, as this resumed session.
+- So it's two causes together, the 19-minute logon delay and the fresh start stalling. I haven't fixed either yet.
+
+**Why the push to main is still stuck (718):**
+- The catch-up onto main failed all 4 tries with "cannot rebase: You have unstaged changes". Some of the ~35,000 voice files can't be removed, so the working tree keeps getting dirty again.
+- The repo is on `main`, 2 commits ahead of the remote (the volume fix and rule 55) and 2 behind.
+- Three autostash entries are left; I haven't deleted anything.
+- Because of this, nothing has been pushed: not the volume fix, not rule 55, not the 716/717 reports. The third volume run (frame 711) is waiting on it too.
+
+**worker-wake is still off:** 718 says the bridge assistant decided to turn it on, but the frame has no "本人のヨシ：worker-wake on" mark from you. Turning it on starts background `claude -p` workers with permission checks and hooks switched off, so I took the safe side under rule 50. A frame with that mark is all it takes.
+
+From 02:50 I didn't start any new steps.
+
+Still to do:
+1. Reproduce and fix the fresh start that never reaches its first turn (721).
+2. A cloud alert when everything has been silent for 20 minutes, quiet from 03:00 to 03:15 (719, part 4).
+3. Another way to get the two local commits onto main (718).
