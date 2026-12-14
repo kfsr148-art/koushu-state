@@ -1,13 +1,12 @@
-刻: 2026-12-15 08:01:30
+刻: 2026-12-15 08:07:45
 件名: 枠 736：735 の 2（見張りの避難訓練）は取り消し
 
-Frame 736 is applied: the watcher evacuation drill is cancelled, as you decided.
-- **Done:** row 584 of the 731 table is marked cancelled, and 735's drill step is closed.
-- **Not changed:** the drill line in the handover sheet ("decisions 11-26: watcher evacuation drill") is copied from Senko's decisions file. I haven't edited that file; the 736 card will ask Senko to mark the line cancelled there.
+Frame 732 progress:
 
-The other bell was not a new frame, so I closed it as "none".
-
-Workers are still on 732. Up next, in order:
-1. 732 and 733, finished together.
-2. 735's table check.
-3. 734.
+- **Step 5 (push-vs-fold rerun):** worker 2's new version is committed and pushed. The push side no longer folds, and the fold side keeps safe tiles. The weights in the game now change only if the result beats the current weights by more than twice the noise. The 200-hand trial is queued in the cloud. If it runs clean, I'll start the 10,000-hand run.
+- **Steps 6 and 8 (reply panel v309, VAIO snapshot):**
+  - In the panel, the site cat's line now says what you need to do next and since when: a Yoshi answer, or a line to type in the black window. When there's nothing for you, it says when the current work should finish.
+  - The VAIO snapshot now labels the panel text as old, with its date, when it's more than 5 minutes stale.
+  - The snapshot change is installed. The panel files are swapped in locally; I'll push them once the static check, now running detached, passes.
+- **Not done in step 6:** items waiting on hands-on checking aren't in the cat's line yet. The panel's state file has no field for them, so I'll note that on the card as unfinished.
+- **Frame 735:** worker 2 has moved on to checking the 731 table against later records. Worker 1 is still on the word-filter work for steps 1–3.
