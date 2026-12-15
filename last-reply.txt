@@ -1,4 +1,22 @@
-刻: 2026-12-15 12:53:31
-件名: 枠 744：パネルの写しの三つの食い違いを調べる（読むだけ）
+刻: 2026-12-15 12:56:40
+件名: 枠 745：受領の式を三つ揃える・働き手の断りを札へ
 
-Worker 2 has now finished completely. Its findings were already checked and included in the frame 744 report and card, so nothing more is needed. The inbox is empty, and frame 734's last step on 2026-12-22 is the only thing still pending.
+I've fixed items 1 and 3 from w744 (frame 745). The card is on the bridge, the inbox is empty, and these changes are all in `~/.claude`, so nothing was pushed.
+
+1. **受領 line:** the receipt pattern in `digest-make.js` (line 23), `oldest-wait.js` (line 22) and `stop-continue.js` (line 42) now accepts a 【…】 tag after 「（橋）」. All three use the same pattern.
+   - A ledger row that holds two frames now yields both numbers; I checked the row for 742 and 743.
+   - The line now reads 「最後に受け取った枠 745（12-15 12:53:46）／まだ受け取っていない枠：なし」.
+2. **Doubled digest lines:** Senko confirmed this was a misreading on their side, so I closed it with no change.
+3. **Worker denials:** `denial-scan.js` now also scans the worker logs (`subagents/agent-*.jsonl`) that changed since the frame started. It counts them the same way as the main log and labels each line with the worker's ID (first 8 characters). card-out in `job-sync.js` now calls it. No hooks or settings were touched.
+
+Tests:
+- From 00:00 today there are 5 denials: 4 from the main session and 1 from worker a49edcc1 at 04:42.
+- From 11:34:52 there are none.
+- The earlier tests still pass (6/6 and 25/25).
+- This frame's card-out added no denial line.
+
+All five changed scripts have backups ending in `.bak-20261215-745`.
+
+There's a small existing quirk I didn't touch: the 受領 line repeats the word 「枠」 (「最後に受け取った枠 枠 745」).
+
+Still open: frame 734's last step on 2026-12-22.
