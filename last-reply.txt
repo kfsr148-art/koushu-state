@@ -1,22 +1,10 @@
-刻: 2026-12-15 19:47:30
+刻: 2026-12-15 19:48:04
 件名: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
 
-I've made the frame 765 change to panel v316 (tidy the panel, keep the gauge). Its static check is running now, so nothing is committed or published yet.
+The static check for panel v316 is still running, so nothing is committed or published yet.
 
-What changes on the panel's face:
-- **The box with a gauge:** unchanged from v315 (header, gauge, one "今：…" line).
-- **The box without a gauge:** shows only the owner-action row (「オヌシの一手」) and the first red alert. It is hidden if there are neither. The per-frame rows, the second alert, the split and the helper rows move behind 「くわしく」.
-- **The heading's four small stat lines** (frame %, session %, shelf, finish time) now show only when 「くわしく」 is open. So do the three diagnostic lines at the bottom (fetch time, last signal, ledger line).
+The hook asked me to mark the "static check, commit, push" step as waiting. The step tracker has no event for that, and the rules say not to edit its file by hand. So the step stays open, and the wait is registered the usual way.
 
-The first-red-only rule and the open-only lines come from the declutter research: show the status, the gauge and one notice the owner must act on, with diagnostics one tap away. The snapshot is much shorter: `reports/w765-before.png` vs `reports/w765-after.png`.
-
-Things I left alone:
-- The weekly usage line stays on the face, because you asked for it earlier.
-- The two version lines at the bottom stay as they are; merging them is a layout choice I didn't make.
-- The red alert's text gets cut off at the end ("…watc"). That comes from the alert text itself, and I didn't touch it.
-
-I also added a check for this change to `panel-check.js`.
-
-The static check takes about 4 minutes, so it runs on its own with a wait registered. When it passes with no failures, I commit and push once, confirm the public panel reads 316, and post the card.
+When the check finishes, the next turn picks up from there: read the result, make one commit and push, confirm the public panel reads 316, and post the frame 765 card.
 
 Remaining: 1 (frame 765, plus the three follow-ups from 758, 761 and 762).
