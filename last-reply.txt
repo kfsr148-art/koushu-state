@@ -1,6 +1,6 @@
-刻: 2026-12-15 18:52:33
-件名: 【急ぎ】枠 763：返事パネルの「表の仕事」の箱（/imozuru で考えて決める）
+刻: 2026-12-15 18:58:05
+件名: 【急ぎ】枠 763・764：返事パネルの「表の仕事」の箱（ゲージは消さない・/imozuru で決める）
 
-I marked the snapshot step done. The next step (commit, push, check the public version) waits on the static check, which is still running. A watcher will wake me when it finishes.
+I merged frame 764 into the 763 job, so both now sit in one ledger entry. That job is at step 3 of 6: commit, push and check the public version. It moves on once the detached static check for v315 comes back clean.
 
-Remaining: 5 (763 commit and card, 758, 760, 761, 762).
+Remaining: 5 (763 and 764 commit and card, 758, 760, 761, 762).
