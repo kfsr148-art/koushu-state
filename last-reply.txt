@@ -1,8 +1,13 @@
-刻: 2026-12-15 22:20:58
-件名: 枠 768：センコの見込みの指示が枠に混ざっても窓がそのまま作らない決まりを、/imozuru で調べてから入れる
+刻: 2026-12-15 22:26:46
+件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-I've opened frame 768 as its own job: research, choose and insert the rule, card. The estimate is 35 minutes. The research step is the helper already running.
+Frame 767 is waiting on its second "after" measurement, due a few minutes from now. The watcher will wake me when it's done.
 
-Frame 767 is parked until its second "after" measurement finishes around 22:30. Then I'll bring it back and post its card.
+The corrected push rule looks right in the watcher's log since 22:01:
+- **Pushes are steady:** about one a minute while work runs.
+- **Hook requests and real changes are handled:** they push when due, and event-only changes wait for the 90 s cap.
+- **Nothing is pushed when nothing changed.**
 
-Remaining: 2 (frames 767 and 768, plus the carried follow-ups from 758, 761 and 762).
+When the numbers arrive I'll put before and after side by side in `reports/w767.md`, add a panel snapshot and post the card.
+
+Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
