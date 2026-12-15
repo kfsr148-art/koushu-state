@@ -1,23 +1,4 @@
-刻: 2026-12-15 11:58:19
-件名: 枠 740：札に毎回付く「許しが断られた操作」の出どころを直す
+刻: 2026-12-15 12:03:05
+件名: 枠 741：740 は直さず先に /imozuru で調べる
 
-I found and fixed why every card carried the same old "許しが断られた操作" line (the `--` line about git fetch) (frame 740). The card is on the bridge and the inbox is empty.
-
-**Cause:** the session's own conversation log also stores a copy of each request (`api-request-blob` lines). The 08:42 git fetch denial appeared again in one of those copies, which carries no timestamp. The script that adds denials to cards (`~/.claude/denial-scan.js`) only skipped lines with a time earlier than the frame's start. A line with no time got past that check, so it went onto every card as "--".
-
-It also counted a file I had just read as a denial, because the file's text contains the denial wording.
-
-**Fix:** the script now only reads conversation lines. It counts a result only when its text starts with the denial message, and counts each call once. When given a frame start time, it skips lines that have no time. The backup is `denial-scan.js.bak-20261215-740`.
-
-**Denials on 12-15:** there were 5 in total, and none of them during frame 739. So no command needed to move to git-heavy.sh, and no permissions were added. The full commands are in `reports/w740.md` (pushed, 2e7cf8ace9).
-- 00:48 and 00:49: commit and push from the w711 working folder.
-- 04:23: commit and push of CLAUDE.md.
-- 04:42: a worker's grep for the denial text.
-- 08:42: the fetch command that also chained `checkout -- voice/advy`.
-
-**Test:** 6/6 pass on a fake log; the old script fails all 6.
-- Old denials, timestamp-less copies and file text with the denial wording are no longer added.
-- A new denial is added, and only once even if it appears twice.
-- On the real log, scanning from 739's start (11:34) gives no denials.
-
-Still open: frame 734's last step on 2026-12-22.
+That inbox line was the watcher prompting me to start step 2, which is already running (the search helper is working on it), so I marked it done. Waiting on the outside sources.
