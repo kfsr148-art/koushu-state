@@ -1,19 +1,17 @@
-刻: 2026-12-15 19:24:48
-件名: 【急ぎ】枠 758・760・761・762：速くする番・受け口の取り消しと束ね・割り振り・やり方帳（CLAUDE.md と job-sync に触るので一つの台帳）
+刻: 2026-12-15 19:40:57
+件名: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
 
-Frames 758, 760, 761 and 762 are done, pushed in one commit (4b1e0b8df0), and their cards are on the bridge.
+Frame 765 (tidy the panel, keep the gauge) is received and logged. The 19:38 bell was Senko rewording the same frame, so there was no new work.
 
-- **760 (cancelling and restating orders):** new `drop`, `frame-in --cancels` and `inbox-batch` in job-sync. On a replay of today's cancel cases, nothing that was cancelled got worked on and pushes went from 2 to 1. Replay 27 checks and the existing 754 test 14/14, no failures.
-- **761 (splitting work across hands):** the planner now hands the longest groups out first to three hands and never holds a hand for a cloud wait. On today's measured frames that cuts a queued backlog from 158.6 to 63.6 minutes. job-sync now gives frames taken without `--mikomi` an automatic estimate from past timings; that build tested 24/24.
-- **I decided:** the automatic estimate does not trigger the over-20-minute split rule (exit 7). Turning it on would stop long frames that used to go through without `--mikomi`.
-- **762 (method book):** `reports/yarikata.md` covers today's frames in 8 kinds of job, and new rule 57 says to look a job up there first.
-- **758 (keep speeding things up):** rule 56 is in, plus a new `hayaku-ban.js` hooked into the resident watcher (restarted 19:11). After 10 idle minutes it puts the next speed-up item into the inbox; the top item is splitting check ⑦ of the full check across the cloud. Tests 17/17.
+A snapshot of panel v315 with the live state shows where the clutter is:
+- **Above the box:** five lines of small usage figures.
+- **Inside the box:** when no gauge is showing, the box falls back to the full list. That means rows for parked frames 727 and 733, steps scheduled for later dates, and a red alert line.
+- **At the bottom:** four diagnostic lines.
 
-Two things went wrong:
-- Earlier, backticks inside a double-quoted command made bash try to run three file paths. They only printed "command not found", and the CLAUDE.md lines it damaged were repaired before commit.
-- On the bridge cards, the `~/research/…` paths display struck through: the tildes read as strikethrough markdown. I left it, since rewriting a posted card needs your ヨシ.
+Two helpers are running now:
+- One lists every line on the panel's face and where in `panel.html` it is built.
+- One researches how to declutter a status panel with /imozuru.
 
-Remaining: 3.
-1. 758: the first speed-up item has to start on its own when I'm idle and show before/after times on a card.
-2. 761: the next 3 frames need their estimates and actual times on cards.
-3. 762: the next 3 frames need a line saying whether I used the book or had to research.
+When both are back I'll decide what stays on the face, change the panel, run the static check, push, and confirm the public version before posting the card.
+
+Remaining: 1 (frame 765, plus the three follow-ups carried from 758, 761 and 762).
