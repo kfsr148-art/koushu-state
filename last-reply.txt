@@ -1,10 +1,14 @@
-刻: 2026-12-15 20:15:10
-件名: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
+刻: 2026-12-15 20:19:06
+件名: 枠 766：返事パネルをよく考えて作り直す（765 とまとめる・ゲージと釦は消さない）
 
-The check fix for frame 765 is pushed (223f03417b). Panel v316 is still not published, because it only goes out once the cloud check passes.
+Frame 766 arrived: rethink the whole reply panel instead of fixing it box by box, base the design on how other products show progress, and keep the gauge and all buttons. It says to handle it together with 765, so it's merged into that job.
 
-The local static check passed before the push: 255 checks, none failing, 179 seconds.
+Two helpers are working on it now:
+- One checks today's five remarks from you against v316 at real phone width and drafts one layout for the whole panel.
+- One researches how other products show a running job on a phone screen: CI run pages, iPhone Live Activities, Android progress notifications, delivery tracking, sync status.
 
-When the cloud check passes, I'll confirm the public panel reads 316 and post the frame 765 card.
+I told the first helper to build its layout on the second helper's findings.
 
-Remaining: 1 (frame 765, plus the three follow-ups from 758, 761 and 762).
+Meanwhile, v316 (frame 765's tidy-up) is waiting on its second cloud check before it goes public. Once the drafts are back I'll make the panel change, run the checks, publish, and post one card for 765 and 766 together.
+
+Remaining: 2 (frames 765 and 766, plus the three follow-ups from 758, 761 and 762).
