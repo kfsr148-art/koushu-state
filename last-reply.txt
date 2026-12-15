@@ -1,24 +1,22 @@
-刻: 2026-12-15 21:11:50
+刻: 2026-12-15 21:17:11
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-Frame 767 is at step 3 of 7: I'm deciding the design and posting it as a proposal card. The measuring and the research are both done.
+The new push rule is now in the watcher script; it isn't running yet. The watcher still runs its old copy until I restart it, and I'm holding the restart until the hook change is in too.
 
-The "before" numbers:
+What changed in the watcher (syntax check clean):
+- **One rule for push timing.** It replaces the five patched-together exceptions:
+  - Important changes and hook requests push at once: work starting or ending, the waiting-on line changing, Senko's read mark.
+  - Other changes push after 10 s of quiet, or at most 60 s after the first unpushed change.
+  - Pushes are at least 10 s apart, and with no change there is a single heartbeat push every 15 minutes.
+- **The watcher's sleep checks every second for a "push now" flag** from the hook, and pushes on the spot instead of waiting up to 15 s.
+- **The log trim** now runs every 100 lines instead of re-reading 305 KB on every line.
 
-| What | Before |
-|---|---|
-| Event to the phone screen | median about 70 s, p90 about 2 min |
-| Pushes to the state repo | 61 an hour from more than ten scripts sharing one lock |
-| Push collisions today | 200+ (skips, 20 s timeouts, lock errors) |
-| Publishing | the whole repo every push, 81 times an hour, 16% cancelled |
-| Building the status itself | about 1 s, so it is not the bottleneck |
+The 10 / 60 / 10-second values are provisional. One helper is replaying today's logs to choose them, and I'll adjust if it recommends otherwise.
 
-The slow part is pushing and publishing, which the window has to fix in its own scripts. The design I'm proposing:
-- **One pusher** sends the status, instead of the watcher and a hook pushing it separately.
-- **The hook raises a "push now" flag** rather than pushing; the watcher checks for that flag every second.
-- **One timing rule.** It pushes only when the content has changed, after a short quiet gap that bundles bursts together, and replaces the five patched-together timing exceptions.
-- **The watcher's log write** stops re-reading the whole 305 KB log on every line.
+The other helper is listing all the scripts that push to the state repo and drafting two changes:
+- the hook only drops the "push now" flag instead of pushing;
+- the push script puts everything in one commit and one push.
 
-I've sent these findings back to the planner to redo round 2. Its original plan had helpers rebuild `panel-view.js` and the panel's reading code, but those cost about 1 s and aren't where the time goes. The rules don't let me override its split on my own, so I'll start round 2 once it replies.
+When both report back I'll make those changes, restart the watcher, measure again and post the before-and-after card.
 
 Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
