@@ -1,8 +1,8 @@
-刻: 2026-12-15 21:18:55
+刻: 2026-12-15 21:19:33
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-Still on the rebuild step for the collect, write and notify side. While the other helper drafts the hook and push-script changes, I compared the last five state pushes to see what makes nearly every write count as "changed".
+I've cleared the inbox notice for the push-timing replay. Its result is already in use: the watcher is set to wait for 20 s of quiet, push within 90 s at most, and keep pushes 60 s apart.
 
-The cause is the hook's event fields. Every tool call updates the last event name and its time, and the panel uses these to show that work is alive. The change check strips only two exact timestamp fields, so other timestamps that tick on every write (such as `statAt`, `sNowAt`, `waitOld.at`) also slip through. Removing all of them from the check would cut pushes much further, but the panel's "last signal N seconds ago" could then go stale while work is running. That is your earlier instruction about pushing when the event changes. So I'm leaving the check as it is for this frame. The 60-second gap already caps this pusher at 60 pushes an hour. The card will list this as the next thing to trim.
+Frame 767 is still on the collect, write and notify rebuild. The other helper hasn't reported yet; it is listing every script that pushes to the state repo and drafting the hook and push-script changes. When those arrive I'll make the changes, restart the watcher, measure again and post the before-and-after card.
 
 Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
