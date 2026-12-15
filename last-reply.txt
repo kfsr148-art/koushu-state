@@ -1,22 +1,28 @@
-刻: 2026-12-15 12:56:40
-件名: 枠 745：受領の式を三つ揃える・働き手の断りを札へ
+刻: 2026-12-15 13:14:23
+件名: 枠 748：仕事が全部終わった時の返事パネルをすっきり
 
-I've fixed items 1 and 3 from w744 (frame 745). The card is on the bridge, the inbox is empty, and these changes are all in `~/.claude`, so nothing was pushed.
+Frames 746, 747 and 748 are still in progress, so nothing has been committed, published or carded yet.
 
-1. **受領 line:** the receipt pattern in `digest-make.js` (line 23), `oldest-wait.js` (line 22) and `stop-continue.js` (line 42) now accepts a 【…】 tag after 「（橋）」. All three use the same pattern.
-   - A ledger row that holds two frames now yields both numbers; I checked the row for 742 and 743.
-   - The line now reads 「最後に受け取った枠 745（12-15 12:53:46）／まだ受け取っていない枠：なし」.
-2. **Doubled digest lines:** Senko confirmed this was a misreading on their side, so I closed it with no change.
-3. **Worker denials:** `denial-scan.js` now also scans the worker logs (`subagents/agent-*.jsonl`) that changed since the frame started. It counts them the same way as the main log and labels each line with the worker's ID (first 8 characters). card-out in `job-sync.js` now calls it. No hooks or settings were touched.
+**Done so far (746/747):**
+- **The cause:** `job-sync.js count --all` read every ledger in `job-steps/`, finished or not, and nothing ever moved or hid the finished ones. So the panel kept showing old frames (66 of them were folded under 「ほか N枠」). The details and the three fix options are in `reports/w746.md`.
+- **Fix chosen (B):** fix it where the frame list is counted, so state.json, the panel rows and the remaining count all change together. Hiding rows only on the panel would have left the ledgers and counts as they were.
+  - `count --all` now skips frames with no steps left.
+  - Card-out now moves fully finished ledgers to `job-steps/done/` every time, without deleting them. I ran the same sweep once by hand: 65 moved, 5 remain.
+  - There is a new `[刻]` step mark for steps that wait for a date. It is not counted in 残り or 待ち until that time arrives. I converted 721 (12-16 03:30) and 734 段8 (12-22 09:00) to it. I picked those two times myself: 721 is set 30 minutes after the 03:00 reboot, and 734 has no time, so I used 09:00.
+  - `framesOf` now gives, in order: 「オヌシの一手：本人の VAIO で start-gate-setup を受け口を止めずに開く」, then frame 748 (in progress), then 「12-16 03:30 に：枠 721…」 and 「12-22 09:00 に：枠 734…」.
+- **Backups:** `job-sync.js.bak-20261215-746`.
+- **Test:** the 734 job-sync test passed 25/25. The first run gave 24/25 because the watcher wrote to the real ledgers at the same moment; the rerun was clean.
 
-Tests:
-- From 00:00 today there are 5 denials: 4 from the main session and 1 from worker a49edcc1 at 04:42.
-- From 11:34:52 there are none.
-- The earlier tests still pass (6/6 and 25/25).
-- This frame's card-out added no denial line.
+**Frame 748** arrived at 13:09 and I wrote its receipt on the bridge. It asks for a cleaner idle panel and folds 746 and 747 into itself, so it runs as one job with them.
+- The outside-rules research is back in `~/.claude/w748-stage/2.md`. The main points: say 「空」 in one line when there is nothing, keep the owner's next move to a single clear line, and keep alerts in one strip ordered by severity. The worker could not find a primary source on how to show future scheduled items, and Atlassian, Material and SAP pages could not be fetched.
+- The worker listing every box and line the panel draws when idle is still running.
 
-All five changed scripts have backups ending in `.bak-20261215-745`.
+**Still to do:**
+- `panel-check --static` is still running, and I haven't yet added a check for the new frame lines.
+- When the inventory is back: compare the options in `reports/w748.md`, then build the idle panel with only the next move, the timed waits and the last finished frame (alerts stay visible).
+- Run the four mock states (in progress, no work, timed waits only, stopped) and save them to `reports/`.
+- Bump the panel to v310 in all 5 places, publish, and confirm the public `panel-ver.txt`.
+- Add frame 747's line to CLAUDE.md and push.
+- Test that a fake finished frame disappears after card-out.
 
-There's a small existing quirk I didn't touch: the 受領 line repeats the word 「枠」 (「最後に受け取った枠 枠 745」).
-
-Still open: frame 734's last step on 2026-12-22.
+残り3件 (746, 747, 748), all still in progress.
