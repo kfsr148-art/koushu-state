@@ -1,12 +1,24 @@
-刻: 2026-12-15 13:48:27
+刻: 2026-12-15 14:04:37
 件名: 枠 748：仕事が全部終わった時の返事パネルをすっきり
 
-Frames 746, 747 and 748 are not live yet. The first cloud check failed, so I pushed a fix (commit `840d51a0ad`). The cloud check is running on it now.
+Frames 746, 747 and 748 are done. Panel v310 passed the cloud check on the second try and is live: the public `panel-ver.txt` read 310 at 14:03.
 
-**Why it failed:** the browser check requires the progress box to sit directly after the usage note (`#usageMsg`). The new idle box was in between, which failed on all three screen sizes (390x844, 375x667 and 320x568).
+1. **Frame 746:** finished frames no longer appear in the panel's per-frame rows or in state.json. The 65 finished ledgers were moved to `job-steps/done/`, not deleted, and the frame list went from 69 rows to 4.
+   - The two date-waits now show as one line each: 「12-16 03:30 に：枠 721…」 and 「12-22 09:00 に：枠 734…」. They don't count toward 残り or 待ち until that time comes.
+   - The start-gate-setup step is one line: 「オヌシの一手：…」.
+   - I chose 03:30 for 721, half an hour after the reboot. 734 only had a date, so I put 09:00 on 12-22.
+2. **Frame 747:** every card-out now moves fully finished ledgers to `job-steps/done/`. It already did this for frame 748's own ledger when I posted this card.
+   - A test that finishes a fake frame passes 14/14: its row disappears and the ledger stays in `done/`.
+   - Your rule is now a line in CLAUDE.md under 作法45, pushed.
+3. **Frame 748:** when there is no work, the panel shows one box with your next move (or 「やる事なし」), the date-waits, and the last finished frame with its time. Everything else folds away; tapping the box opens it all again.
+   - Stalls, red lines, cards you need to read and connection loss are never folded. While any of them is present, the panel shows the normal screen.
+   - The まとめて写す count now counts only cards you need to read.
+   - The research and the reason for the chosen approach are in `reports/w748.md`.
 
-**What I changed:** the idle box now sits just below the progress box. While idle, the progress box and the usage rows are folded anyway, so the box still appears right under the header. The local `panel-check --static` passes in full (251 items).
+**First cloud check:** it failed because the new box sat right after the usage note, and a layout check requires the progress box there. I moved the box just below the progress box, and the second run (`840d51a0a`) passed.
 
-I've registered a new cloud wait. When it finishes, I'll confirm the public `panel-ver.txt` reads 310 and post the card.
+**What you'll see on the phone:** when everything is finished, one box under the header with only those lines. Tapping it opens the full screen. Right now one red line is present, so the panel still shows the normal screen.
 
-残り3件 (746, 747, 748), waiting on the second cloud check.
+The card is on the bridge and the cloud wait is cleared. Both worker reports were already in the card, so I marked them done in the inbox. Your start-gate-setup step and the two date-waits (721 on 12-16, 734 on 12-22) stay on the panel.
+
+残り0件
