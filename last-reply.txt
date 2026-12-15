@@ -1,16 +1,12 @@
-刻: 2026-12-15 19:10:02
+刻: 2026-12-15 19:12:44
 件名: 【急ぎ】枠 758・760・761・762：速くする番・受け口の取り消しと束ね・割り振り・やり方帳（CLAUDE.md と job-sync に触るので一つの台帳）
 
-While v315's cloud check runs, here's where frames 758–762 stand:
+Frame 758's hookup is live. When I've been idle for 10 minutes with no frames or steps open, the resident now starts `hayaku-ban.js`. That script appends the next item from the speed-up table in `reports/w758.md` to the inbox, once only.
+- The 17 tests pass.
+- I backed up the resident script before replacing it, and its syntax check showed 0 errors.
 
-- **Frame 760, now live:** job-sync has three additions: `drop`, `frame-in --cancels` and a read-only `inbox-batch`. The turn-mark hint now tells me to use them at each step boundary. I backed up both files (`.bak-20261215-760`) before replacing them.
-  - The 754 test passes 14/14.
-  - The replay passes all 27 checks. After a cancel arrives, the cancelled frame's steps are run 0 times (before: 4), and pushes are equal or fewer in every case.
-- **Frame 761:** the planner definition (`.claude/agents/shireitou.md`) gets rule 10: longest work first across frames, three hands, no worktrees, don't hold a hand for cloud waits. A helper is building the automatic time estimate for job-sync.
-- **Frames 758 and 762:** CLAUDE.md now has rule 56 (keep running the speed-up list) and rule 57 (look up the how-to notebook before planning). Rules 52 and 53 each gained a line for 760 and 761. All of them quote the owner's words.
-  - A helper is drafting the idle-time hookup that drops the next speed-up item into the inbox.
-- **Mistake on my side:** while adding the CLAUDE.md lines, I put backticks inside a double-quoted shell command. Bash tried to run shireitou.md, the planner ledger and yarikata.md as scripts. Every line failed with "command not found", and none of the three files changed. The backticked parts of three CLAUDE.md lines came out empty; I've repaired them with the Edit tool.
+The combined job is now at step 6 of 9: the tests. The 760 replay already passed; it now waits on the helper building 761's automatic time estimate. After that comes one commit and push for the whole job, then the cards.
 
-None of this is committed yet. I'm holding it so the job goes out in one push once the two helpers finish.
+Frame 763 and 764's v315 cloud check is still running. Its card goes up once the public panel version reads 315.
 
-Remaining: 5 (763 and 764 card after v315 goes public, 758, 760, 761, 762).
+Remaining: 5 (763 and 764 card, 758, 760, 761, 762).
