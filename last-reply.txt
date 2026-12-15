@@ -1,14 +1,17 @@
-刻: 2026-12-15 20:19:06
+刻: 2026-12-15 20:23:40
 件名: 枠 766：返事パネルをよく考えて作り直す（765 とまとめる・ゲージと釦は消さない）
 
-Frame 766 arrived: rethink the whole reply panel instead of fixing it box by box, base the design on how other products show progress, and keep the gauge and all buttons. It says to handle it together with 765, so it's merged into that job.
+Panel v316 (frame 765) is now public: the published version file returned 316 at 20:22. On the panel face:
+- When there's no gauge, the work box shows only the 「オヌシの一手」 row and the first red alert.
+- The heading's four small stat lines and the three diagnostic lines at the bottom appear only when 「くわしく」 is open.
 
-Two helpers are working on it now:
-- One checks today's five remarks from you against v316 at real phone width and drafts one layout for the whole panel.
-- One researches how other products show a running job on a phone screen: CI run pages, iPhone Live Activities, Android progress notifications, delivery tracking, sync status.
+The research into how other products show a running job is back. It drew on 13 primary sources, including Apple Live Activities, Android progress notifications, GitHub, GitLab, Netlify, Dropbox and Statuspage. Five rules came out of it:
+- **The face holds three things:** a one-line status (the current step and time left), the progress bar, and the buttons.
+- **Everything else is one tap away** behind 「くわしく」.
+- **Action prompt:** when you need to act, that action comes first, as a single item.
+- **Red is only for "failed" or "stuck".**
+- **The status line is worked out from the detailed state by the program, not written by hand.**
 
-I told the first helper to build its layout on the second helper's findings.
+The other helper is still checking today's five remarks from you against v316 at phone width and drafting a layout for the whole panel from these rules. When it's back I'll make the change, run the checks, publish, and post one card covering frames 765 and 766 together.
 
-Meanwhile, v316 (frame 765's tidy-up) is waiting on its second cloud check before it goes public. Once the drafts are back I'll make the panel change, run the checks, publish, and post one card for 765 and 766 together.
-
-Remaining: 2 (frames 765 and 766, plus the three follow-ups from 758, 761 and 762).
+Remaining: 1 (frame 766, which now includes 765, plus the three follow-ups from 758, 761 and 762).
