@@ -1,17 +1,4 @@
-刻: 2026-12-15 12:43:14
+刻: 2026-12-15 12:53:31
 件名: 枠 744：パネルの写しの三つの食い違いを調べる（読むだけ）
 
-Frame 744 is finished: I found the cause of all three mismatches and picked a fix for each, but built nothing, as the frame asked. The card is on the bridge, the report is `reports/w744.md` (pushed, 1b3c6c00b9), and the inbox is empty. Three workers each took one item, and I checked their main findings against the source myself.
-
-1. **受領 line stuck at 736:** line 23 of `digest-make.js` only recognises ledger rows that start 「（橋）枠 …」.
-   - Since frame 737 (09:55), the rows start 「（橋）【Codeタブへ】枠 7xx…」, so no newer receipt has been counted.
-   - `oldest-wait.js` (line 22) and `stop-continue.js` (line 42) use the same pattern.
-   - Recommended fix: change the pattern in all three readers so it also accepts the 【…】 tag. That fixes the existing rows for 737–744 at once, and the ledger and the code that writes it stay as they are.
-2. **Digest lines appearing twice:** the file itself has each line only once. The commit that pushes it also copies the whole digest into the commit message (`git-push.ps1` lines 397–410, a rule from frame 183). Opening that commit therefore shows every line twice. In commit 95f9f9904 the 受領 line appears once in the file and once in the message. The frame 738 change had nothing to do with it.
-   - Recommended fix: shorten the commit message to the title and the status line. This changes frame 183's rule, so it needs a word from Senko or you.
-3. **Workers' denials:** `denial-scan.js` reads only the main session's log. Workers' logs are in the `subagents/agent-*.jsonl` files under the session, which is where the 04:42 denial is.
-   - Under 作法50 二 they should go on the card.
-   - Recommended fix: at card-out, also scan the worker logs that changed since the frame started, and mark those denials as from a worker. No hooks or settings change.
-   - Not yet confirmed: where `claude -p` workers keep their logs.
-
-Still open: frame 734's last step on 2026-12-22.
+Worker 2 has now finished completely. Its findings were already checked and included in the frame 744 report and card, so nothing more is needed. The inbox is empty, and frame 734's last step on 2026-12-22 is the only thing still pending.
