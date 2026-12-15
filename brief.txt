@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
-sNow: --static・commit・push・公開の版を確かめる (3/5)
+sNow: 写しと札 (4/5)
 mikomi: 40分 開始 19:37 書いた 19:38 終わり 20:18
-omoteEnd: 20:18 (今の仕事 残り2段（始まり 19:37・見込み 40分（19:38 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 19分＝直近24時間の24枠の中央値）・見込みと実測の比 1.49（直近24時間 2組・参考…)
+omoteEnd: 20:18 (今の仕事 残り1段（始まり 19:37・見込み 40分（19:38 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 19分＝直近24時間の24枠の中央値）・見込みと実測の比 1.49（直近24時間 2組・参考…)
 uraEnd: なし (下請け 0本（1本 15分＝直近24時間 119本の中央値）・雲 0本)
 rl: s 8% sr 12/16 00:20 w 33%
-fable: 1% リセット 12/21 19:59（API 19:50）
+fable: 1% リセット 12/21 20:00（API 20:02）
 card: 12/15 19:31:12 ✅ 終わりました（返事不要） / 👀 見てください（返事不要・試しの残りあり）　【急ぎ】枠 762：枠を受けたら、先に「この種の仕事…
 ura: 下請け動作0／直近 19:43 765 declutte… 終、19:42 765 panel li… 終、19:19 761 auto est… 終／雲 走り0・直近 19:27 公開の後の試し 成功、19:25 自動検査と配信 成功、19:13 公開の後の試し 成功
-reply: 2026-12-15 19:54:51 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozur…
-replyBody: The first static check of panel v316 failed with 13 errors. Nothing is committed or pushed. A second run with the fixes has started, taking about 4 minutes, and its wait is registered. The failures ha
+reply: 2026-12-15 20:01:56 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozur…
+replyBody: Panel v316 for frame 765 is committed and pushed (752447a15f), but it isn't published yet: the cloud check is still running. The second static check passed: 255 checks, no failures, 177 seconds. When 
 wait: 0
