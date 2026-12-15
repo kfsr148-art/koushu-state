@@ -1,27 +1,8 @@
-刻: 2026-12-15 21:03:21
+刻: 2026-12-15 21:05:12
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-Frame 767 is still at step 1 of 7: no design or rebuild yet. The research helper is back, and the measurement helper hasn't reported.
+I've cleared the inbox notice that the research helper had finished. I had already read its results and used them for frame 767.
 
-The research recommends five things for our status pipeline:
-1. Don't write or push when nothing has changed.
-2. Bundle pushes after a quiet gap.
-3. Split a small live snapshot from the big ledger.
-4. Send small changes without going through git.
-5. Let the phone ask "has it changed?" and stretch its poll interval.
-
-I measured process start-up on the VAIO myself:
-
-| Command | Time |
-|---|---|
-| node | 0.6–1.3 s |
-| PowerShell | 0.6–1.4 s |
-| `git status` in the koushu-handan repo | 21–25 s per call |
-
-That git time is the heaviest cost found so far. The status pusher doesn't run `git status` itself, so I'm not yet sure where that cost lands in the loop.
-
-The VAIO has 8 GB of memory (about 2.5 GB free), not the 4 GB the frame states. I'll note that on the card.
-
-Once the measurement helper's map and "before" numbers arrive, I'll decide the design, post it as a proposal card, and start round 2.
+The job is still waiting on the measurement helper: its map of the current flow and the "before" numbers. When those arrive I'll decide the design, post it as a proposal card, and send round 2 of the rebuild.
 
 Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
