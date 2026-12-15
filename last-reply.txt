@@ -1,8 +1,8 @@
-刻: 2026-12-15 21:26:33
+刻: 2026-12-15 22:02:39
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-Frame 767 is waiting on the "after" measurement, which finishes at 21:57. I've marked the measure-and-snapshot step as waiting on it. The watcher will wake me when the measurement is done.
+I've cleared the watcher's nudge to start the card. The card can't start yet because it needs the second "after" measurement, which runs until about 22:30. Splitting it across helpers wouldn't help.
 
-Then I'll set the "before" and "after" numbers side by side, take the panel snapshots, write `reports/w767.md` and post the card.
+The restarted watcher (22:01:38, corrected rule) hasn't logged its first cycle yet; the first run after a restart is slow, as it was last time. The report draft is ready apart from the before-and-after table. When the measurement finishes I'll check the new rule's decisions, fill in the table, and post the card.
 
 Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
