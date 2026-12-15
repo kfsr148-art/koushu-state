@@ -1,15 +1,13 @@
-刻: 2026-12-15 20:28:38
+刻: 2026-12-15 20:36:18
 件名: 枠 766：返事パネルをよく考えて作り直す（765 とまとめる・ゲージと釦は消さない）
 
-Panel v317 for frames 765 and 766 is not committed or pushed yet. The local static check is still running.
+Panel v317 for frames 765 and 766 is pushed (50a44b535b). It isn't public yet: the cloud check has to pass first, and its wait is registered. The local static check passed beforehand: 255 checks, no failures.
 
-The hook asked me to mark the "static check, commit, push" step as waiting. The step tracker has no command for that, and the rules forbid hand-editing it, so the step stays open. The wait is registered instead, so the next turn picks up when the check finishes.
+At phone width (390):
+- **The gauge stays when every step is done.** It shows full at 15/15 instead of disappearing as it did in v316.
+- **One action notice.** The 「オヌシの一手」 prompt shows once, in its own white box, not repeated inside the work box.
+- **Usage shows once.** The long usage text is behind 「くわしく」, so the face keeps only the three bars (session, week, Fable).
 
-Next turn, once the check passes with no failures:
-- retake the "no steps left" snapshot that failed with a browser error;
-- write `reports/w766.md`;
-- make one commit and push;
-- confirm the public panel reads 317;
-- post one card for 765 and 766.
+When the cloud check passes, I'll confirm the public panel reads 317. Then I'll post one card for 765 and 766 with the before and after snapshots. The card will also list the wording and layout choices I left for you, such as shortening the status sentence and merging the two version lines.
 
 Remaining: 1 (frame 766, which includes 765, plus the three follow-ups from 758, 761 and 762).
