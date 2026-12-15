@@ -1,13 +1,8 @@
-刻: 2026-12-15 19:54:51
+刻: 2026-12-15 20:01:56
 件名: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
 
-The first static check of panel v316 failed with 13 errors. Nothing is committed or pushed. A second run with the fixes has started, taking about 4 minutes, and its wait is registered.
+Panel v316 for frame 765 is committed and pushed (752447a15f), but it isn't published yet: the cloud check is still running. The second static check passed: 255 checks, no failures, 177 seconds.
 
-The failures had three causes:
-- **The new face rule ran in the old box mode.** It applied even when the two-line box was switched off, so the older box checks saw an empty box. It now only applies in the two-line mode, as the 763/764 code does.
-- **I changed the 「くわしく」 button's click handler.** An existing check pins that handler word for word. I put the handler back as it was and now set the open/closed flag where the button label is updated.
-- **My own test used the wrong fields.** Its "no steps left" state still drew a gauge, so it now uses the fields the box actually reads.
-
-If the rerun shows no failures, I'll make one commit and push, confirm the public panel reads 316, and post the frame 765 card.
+When the cloud check passes, I'll confirm the public panel reads 316, then post the frame 765 card on the bridge and close the frame. The wait is registered, so the next turn picks it up when the check finishes.
 
 Remaining: 1 (frame 765, plus the three follow-ups from 758, 761 and 762).
