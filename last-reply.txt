@@ -1,8 +1,24 @@
-刻: 2026-12-15 21:05:12
+刻: 2026-12-15 21:11:50
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-I've cleared the inbox notice that the research helper had finished. I had already read its results and used them for frame 767.
+Frame 767 is at step 3 of 7: I'm deciding the design and posting it as a proposal card. The measuring and the research are both done.
 
-The job is still waiting on the measurement helper: its map of the current flow and the "before" numbers. When those arrive I'll decide the design, post it as a proposal card, and send round 2 of the rebuild.
+The "before" numbers:
+
+| What | Before |
+|---|---|
+| Event to the phone screen | median about 70 s, p90 about 2 min |
+| Pushes to the state repo | 61 an hour from more than ten scripts sharing one lock |
+| Push collisions today | 200+ (skips, 20 s timeouts, lock errors) |
+| Publishing | the whole repo every push, 81 times an hour, 16% cancelled |
+| Building the status itself | about 1 s, so it is not the bottleneck |
+
+The slow part is pushing and publishing, which the window has to fix in its own scripts. The design I'm proposing:
+- **One pusher** sends the status, instead of the watcher and a hook pushing it separately.
+- **The hook raises a "push now" flag** rather than pushing; the watcher checks for that flag every second.
+- **One timing rule.** It pushes only when the content has changed, after a short quiet gap that bundles bursts together, and replaces the five patched-together timing exceptions.
+- **The watcher's log write** stops re-reading the whole 305 KB log on every line.
+
+I've sent these findings back to the planner to redo round 2. Its original plan had helpers rebuild `panel-view.js` and the panel's reading code, but those cost about 1 s and aren't where the time goes. The rules don't let me override its split on my own, so I'll start round 2 once it replies.
 
 Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
