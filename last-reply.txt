@@ -1,10 +1,16 @@
-刻: 2026-12-15 09:25:38
-件名: 枠 732・733：731 の表の本当の残りを作って閉じる
+刻: 2026-12-15 09:50:13
+件名: 枠 733：729 C と 730 E をセンコの決めで閉じる（732 と一緒に・本人の一手は無し）
 
-Nothing is public yet: the last cloud check failed on two things, and both fixes are now pushed with a fresh check running. The site still shows game v1640 and panel v308.
+I've finished frames 732 and 733, and posted their card to the bridge doc. The cloud check passed, and the site is now serving game v1641 and reply panel v309; I loaded both version files to confirm.
 
-- **One missing voice:** 「あなたを信じているのだとよ。」 failed the voice check, but the recording was already in the repo, filed in the cloud's output folder. I copied it to where the game looks for voices and rebuilt the used-voice list (`4c2e9a522`).
-- **Panel test failure:** the test ran just after midnight UTC, and the panel read a time from 15 minutes earlier as later that same day, so the overdue warning didn't turn red. Worker 3 found it and the fix is one line: a time more than 12 hours ahead is now read as the previous day. The panel stays at v309, since it was never published.
-- **Frame 734 step 3 partly reverted:** while checking the panel fix, I found my 734 change to `state-decide.js` broke a test requiring the panel to count steps the same way. Making them match would mean changing the panel's step count, its version and its tests as well, which is more than frame 734 asked for. So I put `state-decide.js` back. `job-sync.js` keeps the change. The static panel check now passes; that fix is in `5898874273`.
+- **Wording and voices:** v1641 rewrites 381 advice sentences, and their 365 voices plus the one missing voice are now in the published game.
+- **Shelves closed:** #43 and #46, plus the step-4 voices task left over from frame 477.
+- **The 731 table is sorted:** 201 rows done, 373 cancelled, 23 waiting on you or Senko. The last table update is pushed.
+- **One mistake along the way:** I pushed v1641 before its voices existed. The cloud check failed three times, and publishing was held at v1640 until I fixed it.
 
-If this check passes and the site shows v1641 and v309, I'll close shelves #43 and #46, mark their rows done, and post the 732/733 card, adding a line about the 734 revert. Session usage is at 82%.
+Left on the ledger: the 12-22 step from frame 734, one entry not yet tied to a frame, and frame 721 (read the log after the 03:00 reboot).
+
+Decisions for you, also written at the top of the card:
+1. **Push-vs-fold:** "always attack" beat the current advice by more than the noise (+2.9 points ±1.1). Should the advice lean more toward attacking? The game is unchanged until you say so.
+2. **Hands-on checks:** 7 things to try on a real device, listed in `reports/w732-mikenshu.md`.
+3. **Item 583:** run or drop the four proposals parked on the shelf.
