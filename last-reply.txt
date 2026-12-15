@@ -1,4 +1,32 @@
-刻: 2026-12-15 12:03:05
+刻: 2026-12-15 12:06:56
 件名: 枠 741：740 は直さず先に /imozuru で調べる
 
-That inbox line was the watcher prompting me to start step 2, which is already running (the search helper is working on it), so I marked it done. Waiting on the outside sources.
+I put frame 740's fix back to how it was, as you asked in frame 741. I then traced with /imozuru why every card carries the same old denial line, without making any fix. The card is on the bridge and the inbox is empty.
+
+**Revert:** `denial-scan.js` is back to its pre-740 form; the fixed version is kept as `denial-scan.js.w740-fix.bak`. Because of the revert, the "--" line will appear on cards again until a fix goes in.
+
+**Cause:**
+- The "--" line comes from line 17796 of the session's log. That line is a request copy (`api-request-blob`) with no timestamp, holding the 08:42 git fetch denial; the real denial is on line 17450.
+- Line 22 of `denial-scan.js` only skips denials that have a time earlier than the frame's start. A line with no time is never skipped, so it gets added to every card by job-sync.js lines 556–561.
+- A second problem: line 21 counts any result that contains the denial wording anywhere. Reading the script itself or grepping its output during this investigation turned up as new "denials".
+
+**Denials on 12-15:** there were 5, and none came after the 733 card. Frames 737 and 739 only showed the copy of the 08:42 one.
+- 00:48 and 00:49: commit and push from the w711 working folder.
+- 04:23: commit and push of CLAUDE.md.
+- 04:42: a worker's grep for the denial text.
+- 08:42: a single command chaining fetch, reset and `checkout -- voice/advy`.
+
+**Fix options (nothing built):**
+- **A:** only read conversation lines (user and assistant).
+- **B:** skip lines with no timestamp when a start time is given (a safety net).
+- **C:** only count results whose text starts with the denial message, and count each call once.
+- **D:** record each denial as it happens with Claude Code's `PermissionDenied` hook.
+
+I recommend A plus C. It stays inside `denial-scan.js`, touches no settings, and removes both false hits. D would hold up if the log format changes, but it means adding a hook, so that's your call.
+
+**Sources:**
+- The official docs only say Claude "receives the reason" when auto mode blocks something. That denials arrive as tool results is backed only by the local log (marked ［一］ in the report).
+- A report of a read-only `git fetch` being denied is in GitHub issue #78145 on anthropics/claude-code. A maintainer's retest there passed 3 times out of 3 (also ［一］, since both are in the same issue).
+- The originals are saved unsummarized under `~/research/claude-code-denial-record/sources/`.
+
+The full report with line references is `reports/w741.md`, and `reports/w740.md` now carries a note that its fix was reverted (pushed, 624f776ed3). Still open: frame 734's last step on 2026-12-22.
