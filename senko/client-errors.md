@@ -1,7 +1,7 @@
 # 本物の iPhone のエラー（センコ用・VAIO が数える）
 
-書いた刻：2026-12-10 10:37:16（本体 v1538〜・パネル v269〜が送る・同じエラーは1端末から1時間に1通）
-記録した送り：969 通
+書いた刻：2026-12-15 14:09:29（本体 v1538〜・パネル v269〜が送る・同じエラーは1端末から1時間に1通）
+記録した送り：970 通
 
 ## エラーの文ごと × 版ごとの数
 
@@ -13,9 +13,9 @@
 - 【panel】読み込み失敗：IMG cat0-w.png（resource・画面 main）— v279：20／v290：1／v295：1／v296：1／初 11-27 12:52・最後 12-07 22:52
 - 【panel】読み込み失敗：IMG cat4-w.png（resource・画面 main）— v279：20／v288：1／v296：1／初 11-27 12:52・最後 12-07 22:52
 - 【本体】声の部品が欠けた：2本 advy-4ac83ccd(予) advy-8f3b0929(予)（voice・画面 -）— v1552：1／v1561：1／v1562：1／初 11-27 19:32・最後 11-28 14:11
+- 【panel】読み込み失敗：IMG genba-taiki-80.png（resource・画面 main）— v284：1／v294：1／v309：1／初 11-28 19:52・最後 12-15 14:08
 - 【本体】声の部品が欠けた：2本 advy-249c5b04(予) advy-1a9f219e(予)（voice・画面 -）— v1552：1／v1555：1／初 11-27 19:13・最後 11-27 21:13
 - 【本体】声の部品が欠けた：2本 advy-8f3b0929(予) advy-4ac83ccd(予)（voice・画面 -）— v1552：1／v1562：1／初 11-27 19:33・最後 11-28 14:10
-- 【panel】読み込み失敗：IMG genba-taiki-80.png（resource・画面 main）— v284：1／v294：1／初 11-28 19:52・最後 12-07 15:08
 - 【panel】読み込み失敗：IMG genba-cat-80.png（resource・画面 main）— v289：1／v301：1／初 12-01 17:29・最後 12-09 12:04
 - 【panel】読み込み失敗：IMG cat-sleep-w.png（resource・画面 -）— v?：1／初 11-26 14:21・最後 11-26 14:21
 - 【本体】声の部品が欠けた：1本 advy-a1885765(予)（voice・画面 -）— v1549：1／初 11-27 14:35・最後 11-27 14:35
@@ -68,6 +68,7 @@
 
 ## 絵の読み込み失敗の訳（新しい20件・http＝取り直しの番号 net＝通信の失敗／refetch＝取り直しで読めたか／online／sw＝service worker に握られているか／pagever と pubver＝ページと公開の版／lazy）
 
+- 12-15 14:08　v309　読み込み失敗：IMG genba-taiki-80.png　http=net refetch=ng online=1 sw=0 pagever=309 pubver=net lazy=0
 - 12-10 10:37　v305　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=305 pubver=net lazy=0
 - 12-10 01:08　v304　読み込み失敗：IMG cat2-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
 - 12-10 01:08　v304　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
@@ -87,7 +88,6 @@
 - 12-10 01:08　v304　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
 - 12-10 01:08　v304　読み込み失敗：IMG cat2-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
 - 12-10 01:08　v304　読み込み失敗：IMG cat1-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
-- 12-10 01:08　v304　読み込み失敗：IMG cat2-w.png　http=net refetch=ng online=1 sw=0 pagever=304 pubver=net lazy=0
 
 ## 新しい版（v1586）で初めて出たエラー
 
