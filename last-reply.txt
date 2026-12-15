@@ -1,11 +1,6 @@
-刻: 2026-12-15 18:52:00
+刻: 2026-12-15 18:52:33
 件名: 【急ぎ】枠 763：返事パネルの「表の仕事」の箱（/imozuru で考えて決める）
 
-The static check is still running, and a watcher will wake me when it ends. Results so far: the new step-bar check passes, and the one failure was my line-ending slip, which I've fixed.
+I marked the snapshot step done. The next step (commit, push, check the public version) waits on the static check, which is still running. A watcher will wake me when it finishes.
 
-The frame 761 helper's draft is back. It recommends that a free helper always takes the longest waiting piece of work, across frame boundaries, and that nobody sits waiting on cloud checks. It suggests three hands: me plus two helpers.
-- Its simulation over today's frames cuts a backed-up queue from 158.6 to 63.6 minutes.
-- The average time from arrival to card goes from 13.9 to 10.1 minutes.
-- Separate git worktrees per helper are out: creating one took more than 170 seconds.
-
-Remaining: 5 (763 commit and card, 758, 760, 761, 762). Frame 760's helper is still running.
+Remaining: 5 (763 commit and card, 758, 760, 761, 762).
