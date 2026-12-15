@@ -1,24 +1,4 @@
-刻: 2026-12-15 11:45:17
+刻: 2026-12-15 11:46:32
 件名: 枠 739：空振りの知らせ二つの元を直す
 
-I've fixed the two false alarms from this morning and the failed cloud-wait registration (frame 739). The card is on the bridge and the inbox is empty.
-
-- **Mailbox:** the watcher used to read the mailbox once every 12 cycles. When cycles slowed down, that stretched to 6–18 minutes between reads. It now reads every 180 seconds by the clock. The "stuck for 10 minutes" check also counted two separate "couldn't read" spells as one; it now keys on when the last read happened. I restarted the resident watcher at 11:41 and confirmed the new process started after the script change.
-- **"窓が止まっています" (window stopped):**
-  - The window now counts as working if a tool ran in the last 3 minutes.
-  - Tool use counts as progress.
-  - Only bell and frame lines in the inbox are counted; lines the watcher writes itself are ignored.
-  - If the window's state line is older than the latest tool use, nothing is sent and only a log line is written.
-
-  Worker 1 built this in a separate folder and I installed it.
-- **Cloud-wait registration:** when no repo is given, kumo-set now checks whether the commit is in koushu-state and uses that repo.
-
-Results:
-- **window-unstick:** replaying this morning's 09:40–10:15 records gives 0 alarms with the fix, against 1 before it. With the window idle and stuck for 10 minutes, it alarms once. Tests: 16/16, and I re-ran them myself.
-- **Mailbox:** this morning's pattern now stays silent, and a mailbox that really can't be read still alarms after 10 minutes. Tests: 6/6; the old script fails 2 of those 6.
-- **kumo-set:** a koushu-state commit maps to koushu-state, and a koushu-handan commit is left unchanged.
-- **All four scripts** pass the syntax check (0 errors).
-
-All tests used fake data and sent no real notifications or pushes. All four changed scripts have backups ending in `.bak-20261215-739`. All the changes are in ~/.claude, which isn't in the repo, so nothing was committed and I didn't write a reports/w739.md.
-
-Still open: on 2026-12-22, frame 734's last step (re-measure how long frames take).
+That inbox notice was worker 1 reporting the window-unstick fix, which is already on the frame 739 card. I've marked it done; the inbox is now empty and all of 739's steps are finished.
