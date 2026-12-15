@@ -1,5 +1,11 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1797001594,
+        "message":  "枠 680：678・679 が済んだら受け口を一度だけ起こし直す（676・677 の分もまとめて一度）\n\n完了: 司令塔：記録なし。刻：着手 23:07／最初の書き込み 23:08（考え 0分）／commit 23:08〜23:43（書き込み 36分）／札 23:52。袋：6件読んだ（mascot.js・w678-shutter-seg.js・w678-shutter.js・live679.txt）。割った形：割らない：678 と同じ受け口の目録と同じ切れの台本に足す（触る物が同じ）。枠 676〜680：攻めの子を 30 コマ全部で左右反転（字はそのまま）・判定のたび毎回シャッター 2 秒（判定中→開く）・答え 9 秒の後に閉めて準備中・開いた直後も準備中・受け口を一度だけ起こし直した\nファイル: phone-gate-kit/lib/mascot.js・phone-gate-kit/mascot/（seme-0〜2 と新しい 8 本）・phone-gate-kit.zip・tools/w678-shutter-seg.js・tools/w625-gate-test.js・scratchpad/jobs/w676-flip.js・scratchpad/jobs/w678-shutter.js・受け口（backup-w676）\n実測: w676 PASS（箱の中の差 2.13）・w678 PASS・w625 通しの試し PASS 84・外からの確かめ 全 PASS\n実機: マスコットを開き直すと準備中のシャッター・判定で 判定中→開く→子→9 秒で準備中・攻めの子は左右が逆",
+        "eid":  "e1797001588"
+    },
+    {
         "title":  "📦 公開の配りが1時間に 12回",
         "time":  1797001481,
         "message":  "直近1時間の公開の配りが 12回になりました（緩い上限は1時間に10回）。\n刻：23:49・23:46・23:45・23:43・23:38・23:36・23:35・23:34・23:20・23:15・23:09・23:04\n押しをまとめると回数が減ります。",
@@ -292,11 +298,5 @@
         "time":  1796896724,
         "message":  "この間にまとまった知らせ 2本\n\n［👀 見てください（返事不要）］\n枠 629：本人の VAIO の受け口をマスコットの試し（w625）に差し替える\n司令塔：記録なし。刻：着手 18:44／最初の書き込み 18:50（考え 5分）／commit 18:45（書き込み 0分）／札 18:55。袋：1件読んだ（phone-gate.js）。割った形：割らない：本人の受け口に触る段が順に繋がる・一本で。枠 629：本人の VAIO の受け口を w625（マスコットの試し）に差し替えた。写しは uxplay-extra/backup-w629・新しい置き場 gate-w625。gist の addr.txt の番地へ合言葉つきで POST し声 200・7.9秒・目録 seme を確かめた。既定は声＋マスコット\nファイル: %LOCALAPPDATA%/uxplay-extra/gate-w625/ backup-w629/ 枝 w625 phone-gate.js\n実測: POST 200・声 238249B・7.9秒・目録 seme・/mascot 200\n実機: （人手待ち）iPhone の Safari で（番地）/mascot→小窓にする→雀魂で丸い釦→小窓の子が攻め守りに替わる\n\n［✅ 終わりました（返事不要）］\n枠 628：働き手の決めに「文書はファイルの道具で書く・bash なら \u003c\u003c\u0027EOF\u0027」を一行\n\n完了: 司令塔：記録なし。刻：着手 18:42／最初の書き込み 18:44（考え 1分）／commit 18:45（書き込み 1分）／札 18:46。袋：1件読んだ（CLAUDE.md）。割った形：割らない：CLAUDE.md と三つの定義に一行ずつ・窓が一本で足りる。枠 628：CLAUDE.md 作法53 4の2の2 と hataraki-1〜3 の定義に「文書はファイルの道具で書く・bash なら \u003c\u003c\u0027EOF\u0027」を一行（c711e514c）\nファイル: CLAUDE.md .claude/agents/hataraki-1.md hataraki-2.md hataraki-3.md",
         "eid":  "e1796896721"
-    },
-    {
-        "title":  "👀 見てください（返事不要）",
-        "time":  1796895561,
-        "message":  "この間にまとまった知らせ 3本\n\n［✅ 終わりました（返事不要）］\n枠 624：審判の重みの釦に「誤診記録組」（cat・ai・eda・oomoto を10）\n\n完了: 司令塔：記録なし。刻：着手 15:41／最初の書き込み 15:47（考え 6分）／commit 15:53〜17:52（書き込み 125分）／札 18:19。袋：8件読んだ（w618-lib.js・w618-table.js・w620-win.yml・mascot.js）。割った形：2本：雲の台本（hataraki-3）／本体は 611 の一行差し替えの形を使い窓が／順：雲の結果を待って本体。枠 618・624：v1595 公開（ver.txt 1595・速い検査 21 PASS）。確かに強い組は最強3 のみ（入れ子 6/10）。誤診記録組 74点。釦は最大 146ms\nファイル: koushu-handan.html ver.txt serifu.txt\n実測: 最強3 入れ子 6/10・他 4〜5/10・釦 最大146ms\n実機: 審判の重みで最強3＝98点と「確かに強い」・誤診記録組が並ぶ\n\n［✅ 終わりました（返事不要）］\n枠 622：620・621 の順の決め\n\n完了: 司令塔：記録なし。刻：着手 16:16／最初の書き込み 16:37（考え 20分）／commit 16:23〜17:52（書き込み 75分）／札 18:21。袋：6件読んだ（w620-win.yml・mascot.js・w625-gate-test.js・seg-new.html）。割った形：1本：一段目のコードと試し（hataraki-1・phone-gate-kit と新しい workflow だけ）／順：二段目は一段目が全部通ってから（枠 622）。枠 620〜622：v1595 公開。説明書から GitHub を外し始めのファイル一つと設定の字に（手順 15→12）・zip 30件を組む台本・公開の zip 一致。本人の iPhone で配る用ショートカットの作り直し 8段（札の頭）\nファイル: koushu-handan.html phone-gate-kit/ phone-gate-kit.zip tools/pack-phone-gate-kit.js\n実測: 雲の windows 23 PASS・速い検査 21 PASS・zip 229659B\n実機: 説明書「◆ 麻雀の助言の設定の仕方」に GitHub の手順が無く、パソコンは始めのファイルを開くだけ\n\n［👀 見てください（返事不要）］\n枠 627：ダウンロードの GIF（直か zip・(1) 付きも）を拾う\n司令塔：記録なし。刻：着手 17:10／最初の書き込み 17:30（考え 20分）／commit 17:22〜18:24（書き込み 54分）／札 18:38。袋：6件読んだ（mascot.js・w625-gate-test.js・seg-new.html・readme-edit.js）。割った形：2本：切れ作り（雲の台本）と受け口の /mascot（phone-gate.js）は別の書き物で並べる／順：phone-gate.js は 620〜622 の後。枠 625〜627：マスコットの小窓の試し（枝 w625・公開せず）。本人の GIF 2つ（Downloads に直）から切れ 9本・240x272・225KB。受け口に /mascot・目録（1秒×窓6）・三択（既定 声だけ）。雲の Windows 28 PASS・替わるまで POST の頭から 2.6秒・CPU 1コアの 3.6%\nファイル: 枝 w625：phone-gate-kit/phone-gate.js lib/mascot.js mascot/*.ts tools/w625-gate-test.js・main：.github/workflows/w625-gate.yml scratchpad/w625-src/\n実測: w625-gate 28 PASS・替わるまで 1.0秒（返事から）2.6秒（POST から）・CPU 増え 2.2秒/60秒\n実機: （人手待ち）受け口を w625 に差し替えた後、iPhone の Safari で /mascot→小窓→判定で攻め守りの絵に替わる",
-        "eid":  "e1796895558"
     }
 ]
