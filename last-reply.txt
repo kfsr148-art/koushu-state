@@ -1,9 +1,12 @@
-刻: 2026-12-15 22:38:57
-件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
+刻: 2026-12-16 00:56:51
+件名: 枠 769：割り振りを変えた割にまだ遅い。速さが縮まなかった訳と直し方を /imozuru で調べて直す
 
-The measuring helper from frame 767 has finished its last bit of leftover work: a read-only size check of the state repo's git folder. Its findings are already in the frame 767 card, so there's nothing new to act on.
+The countdown text was already excluded; the "quiet 0 s" lines were real content changes (my own steps and the wait registration), so nothing more to fix there.
 
-Remaining: 0. Carried follow-ups:
-- **758:** the next speed-up item. Stop the status build from waiting on a GitHub command that can take up to 45 s.
-- **761:** compare estimates with actual times.
-- **762:** record method-book use on cards.
+Frame 769 status:
+- **Cause found.** When the hook asked for an immediate push but the 60 s gap between pushes hadn't passed yet, the watcher still threw the request away. Each step then waited for the 90 s cap. After frame 767, the median from step to first push was 111 s. The 34 s figure came from a window of only 6 events.
+- **Fix.** Every step event (job-sync) now leaves a "push now" mark. Marks and big changes get pushed right away once 20 s have passed since the last push. A mark is only cleared once the push succeeds or there's nothing to push.
+- **Checks.** Both scripts pass their syntax checks. The watcher was restarted at 00:53:22. Both files are backed up as `.bak-1216-769`.
+- **Still to do.** A 25-minute after-measurement with the same script is running and ends about 01:20. The watcher wakes me when it finishes; then I fill in the before / after-767 / after-769 table in `reports/w769.md` and post the card.
+
+Remaining: 1 item, frame 769 steps 5–6 (measure, then card).
