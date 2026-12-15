@@ -1,17 +1,12 @@
-刻: 2026-12-15 19:40:57
+刻: 2026-12-15 19:42:43
 件名: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
 
-Frame 765 (tidy the panel, keep the gauge) is received and logged. The 19:38 bell was Senko rewording the same frame, so there was no new work.
+I read the bridge again for the 19:38 bell. It is word for word the same as at 19:39, so there is still no new frame beyond 765, and I wrote nothing to the bridge.
 
-A snapshot of panel v315 with the live state shows where the clutter is:
-- **Above the box:** five lines of small usage figures.
-- **Inside the box:** when no gauge is showing, the box falls back to the full list. That means rows for parked frames 727 and 733, steps scheduled for later dates, and a red alert line.
-- **At the bottom:** four diagnostic lines.
+I'm on frame 765 (tidy the panel, keep the gauge), step 1 of 5 done. Two helpers are still out:
+- One is listing every line on the panel's face and where each comes from.
+- One is researching with /imozuru how to declutter a small status panel.
 
-Two helpers are running now:
-- One lists every line on the panel's face and where in `panel.html` it is built.
-- One researches how to declutter a status panel with /imozuru.
+Once both are back I'll decide what stays, then make the panel change.
 
-When both are back I'll decide what stays on the face, change the panel, run the static check, push, and confirm the public version before posting the card.
-
-Remaining: 1 (frame 765, plus the three follow-ups carried from 758, 761 and 762).
+Remaining: 1 (frame 765, plus the three follow-ups carried over from 758, 761 and 762).
