@@ -4,11 +4,11 @@ subj: 枠 739：空振りの知らせ二つの元を直す
 sNow:  (5/5)
 mikomi: 40分 開始 11:34 書いた 11:37 終わり 12:17
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 16.9分＝直近24時間の20枠の中央値）・見込みと実測の比 3（直近24時間 2組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 106本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 107本の中央値）・雲 0本)
 rl: s 14% sr 14:20 w 23%
 fable: 1% リセット 12/21 20:00（API 11:43）
 card: 12/15 10:36:56 🪟 雲待ちに登録できません（走りが拾えない・w… / 件名: 枠 738 の 1b koushu-state の配信が新しい形で 3 本続けて通るか
 ura: 下請け動作0／直近 11:43 window-unsti… 終、10:37 738 4 resear… 終、09:16 732 6・8 パネルと… 終／雲 走り0・直近 10:44 公開の後の試し 成功、10:43 自動検査と配信 成功、10:19 公開の後の試し 成功
-reply: 2026-12-15 11:45:17 枠 739：空振りの知らせ二つの元を直す
-replyBody: I've fixed the two false alarms from this morning and the failed cloud-wait registration (frame 739). The card is on the bridge and the inbox is empty. - **Mailbox:** the watcher used to read the mail
+reply: 2026-12-15 11:46:32 枠 739：空振りの知らせ二つの元を直す
+replyBody: That inbox notice was worker 1 reporting the window-unstick fix, which is already on the frame 739 card. I've marked it done; the inbox is now empty and all of 739's steps are finished.
 wait: 0
