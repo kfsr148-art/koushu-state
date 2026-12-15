@@ -1,16 +1,6 @@
-刻: 2026-12-15 12:20:29
+刻: 2026-12-15 12:23:35
 件名: 枠 743：denial-scan.js を A＋B＋C で直す
 
-Frames 742 and 743 are both done, and their cards are on the bridge. The 12:16:53 bell had nothing new to receive, so I closed it as "nothing to receive". The inbox is empty.
+I read the whole bridge again for the 12:16 bell, and there's still nothing new to receive. The only matches are the two old lines that the scan always flags by mistake. As the inbox note asked, I didn't write anything to the bridge. I marked the note done, and the inbox is now empty.
 
-- **742:** I added a third item to 作法54 in CLAUDE.md, using your words: when fixing something, investigate it with /imozuru first, then compare two or more fixes before choosing one. It's pushed (02c971a20a). No permissions, settings or hooks were touched.
-- **743:** I put fixes A+B+C into `denial-scan.js`, using the version saved in frame 740. The file before the change is backed up as `denial-scan.js.bak-20261215-743`. Today's log gives:
-  - From 11:34:52: 0 denials.
-  - From 08:00: only the 08:42 one.
-  - From 00:00: 4 denials (00:48, 00:49, 04:23, 08:42), not the 5 the frame expected.
-  - The script reading itself or grep output is no longer counted, and the fake-data test passes 6/6.
-  - The card-out for this frame added no old denial line.
-
-The 5th denial (04:42) happened in a worker's session, and `denial-scan.js` only reads the main session's log. Picking those up wasn't part of A+B+C, so I left it. Do you want workers' denials added to cards as well?
-
-Still open: frame 734's last step on 2026-12-22.
+Still open: the last step of frame 734, due on 2026-12-22.
