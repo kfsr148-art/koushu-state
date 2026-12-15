@@ -1,8 +1,27 @@
-刻: 2026-12-15 20:24:08
+刻: 2026-12-15 20:28:14
 件名: 枠 766：返事パネルをよく考えて作り直す（765 とまとめる・ゲージと釦は消さない）
 
-I've cleared that inbox item. It was only the notice that the other-products research had finished, and I'd already read and used those results.
+Panel v317 for frames 765 and 766 is built. It is not committed or published yet; the static check is still running.
 
-Frame 766 (which now includes 765) is waiting on the first helper's whole-panel proposal: it checks v316 against your five remarks from today and lays out the whole panel by the five rules from the research. When it comes back I'll make the change, run the checks, publish, and post one card for both frames.
+The whole-panel review checked v316 against your five remarks from today. It showed v316 broke one: once every step was done, the gauge disappeared. v317 fixes that and goes one step further, following the research:
+- **The gauge always stays.** When all steps are done it shows full, e.g. 15/15.
+- **One notice on the face.** Under the gauge comes one notice: either the 「オヌシの一手」 action prompt or the first red alert. The prompt is left out of the box when the separate action box above is already showing it.
+- **Usage appears once.** The long usage text moves behind 「くわしく」, so the face keeps only the three bars (session, week, Fable).
 
-Remaining: 1 (frame 766, plus the three follow-ups from 758, 761 and 762).
+At phone width (390) the face now reads top to bottom:
+- the title and status line;
+- the three usage bars;
+- the work box with its gauge (14/15 in the snapshot), the current step and the action prompt;
+- all eight buttons;
+- the version lines.
+
+The "no steps left" snapshot failed this time with a browser error. I'll retake it after the check finishes.
+
+Left as choices for you on the card, since they're wording or position:
+- shortening the status sentence that repeats the finish time;
+- merging the two version lines;
+- which red alerts count as needing you.
+
+Once the check passes I'll make one commit and push, confirm the public panel reads 317, and post one card for 765 and 766.
+
+Remaining: 1 (frame 766, which includes 765, plus the three follow-ups from 758, 761 and 762).
