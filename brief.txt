@@ -1,15 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 裏方作業中、、、。
 subj: 【急ぎ】枠 763：返事パネルの「表の仕事」の箱（/imozuru で考えて決める）
 sNow: commit・push・公開の版を確かめる (3/6)
 mikomi: 45分 開始 18:34 書いた 18:35 終わり 19:20
-omoteEnd: 19:20 (今の仕事 残り3段（始まり 18:34・見込み 45分（18:35 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 12.1分＝直近24時間の28枠の中央値・合図1件は数えない）・見込みと実測の比 2.68（…)
-uraEnd: 18:55 (下請け 1本（1本 15分＝直近24時間 128本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
-rl: s 61% sr 19:20 w 32%
+omoteEnd: 19:20 (今の仕事 残り3段（始まり 18:34・見込み 45分（18:35 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 12.1分＝直近24時間の28枠の中央値）・見込みと実測の比 2.68（直近24時間 3組・…)
+uraEnd: 19:00 (下請け 1本（1本 15分＝直近24時間 128本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+rl: s 62% sr 19:20 w 32%
 fable: 1% リセット 12/21 19:59（API 18:16）
 card: 12/15 18:36:52 ✅ 終わりました（返事不要） / 司令塔：記録なし
 ura: 下請け1本動作中（760 intake bui…）／直近 18:51 w761 dispatc… 終、18:49 w758 table a… 終、18:32 Split frames… 終／雲 走り0・直近 18:44 公開の後の試し 成功、18:31 公開の後の試し 成功、18:35 札と状態の配信 成功
-temoto: 手元：枠 763 panel-check --static（手元・切り離し）・見込み 18:52
 reply: 2026-12-15 18:52:33 【急ぎ】枠 763：返事パネルの「表の仕事」の箱（/imozuru で考えて決め…
-replyBody: I marked the snapshot step done. The next step (commit, push, check the public version) waits on the static check, which is still running. A watcher will wake me when it fin
+replyBody: I marked the snapshot step done. The next step (commit, push, check the public version) waits on the static check, which is still running. A watcher will wake me when it finishes. Remaining: 5 (763 co
 wait: 1
