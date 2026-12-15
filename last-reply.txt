@@ -1,8 +1,12 @@
-刻: 2026-12-15 13:34:38
+刻: 2026-12-15 13:48:27
 件名: 枠 748：仕事が全部終わった時の返事パネルをすっきり
 
-Frames 746, 747 and 748 are still waiting on the cloud check, so the panel is not confirmed live yet. I've marked the two publish steps in the ledger as cloud waits. My status check on the run printed nothing this time.
+Frames 746, 747 and 748 are not live yet. The first cloud check failed, so I pushed a fix (commit `840d51a0ad`). The cloud check is running on it now.
 
-When the check finishes, the cloud wait wakes me. I then confirm the public `panel-ver.txt` reads 310 and post the card for 746, 747 and 748.
+**Why it failed:** the browser check requires the progress box to sit directly after the usage note (`#usageMsg`). The new idle box was in between, which failed on all three screen sizes (390x844, 375x667 and 320x568).
 
-残り3件 (746, 747, 748), all waiting on the cloud check.
+**What I changed:** the idle box now sits just below the progress box. While idle, the progress box and the usage rows are folded anyway, so the box still appears right under the header. The local `panel-check --static` passes in full (251 items).
+
+I've registered a new cloud wait. When it finishes, I'll confirm the public `panel-ver.txt` reads 310 and post the card.
+
+残り3件 (746, 747, 748), waiting on the second cloud check.
