@@ -1,6 +1,10 @@
-刻: 2026-12-15 08:56:07
+刻: 2026-12-15 09:25:38
 件名: 枠 732・733：731 の表の本当の残りを作って閉じる
 
-The voices are in the repo now: the second cloud run pushed them, and I rebuilt and pushed the used-voice list with all 365 added (`ebb278a57`). The cloud check has started on it. Nothing is public yet — the site still shows game v1640 and reply panel v308.
+Nothing is public yet: the last cloud check failed on two things, and both fixes are now pushed with a fresh check running. The site still shows game v1640 and panel v308.
 
-If the check passes, game v1641 and panel v309 should both publish. Once the site shows them, I'll close shelves #43 and #46, mark their 731 table rows done, and post the 732/733 card. If the check fails, I'll read the failing step and fix it.
+- **One missing voice:** 「あなたを信じているのだとよ。」 failed the voice check, but the recording was already in the repo, filed in the cloud's output folder. I copied it to where the game looks for voices and rebuilt the used-voice list (`4c2e9a522`).
+- **Panel test failure:** the test ran just after midnight UTC, and the panel read a time from 15 minutes earlier as later that same day, so the overdue warning didn't turn red. Worker 3 found it and the fix is one line: a time more than 12 hours ahead is now read as the previous day. The panel stays at v309, since it was never published.
+- **Frame 734 step 3 partly reverted:** while checking the panel fix, I found my 734 change to `state-decide.js` broke a test requiring the panel to count steps the same way. Making them match would mean changing the panel's step count, its version and its tests as well, which is more than frame 734 asked for. So I put `state-decide.js` back. `job-sync.js` keeps the change. The static panel check now passes; that fix is in `5898874273`.
+
+If this check passes and the site shows v1641 and v309, I'll close shelves #43 and #46, mark their rows done, and post the 732/733 card, adding a line about the 734 revert. Session usage is at 82%.
