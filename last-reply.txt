@@ -1,13 +1,24 @@
-刻: 2026-12-15 20:36:18
+刻: 2026-12-15 20:45:55
 件名: 枠 766：返事パネルをよく考えて作り直す（765 とまとめる・ゲージと釦は消さない）
 
-Panel v317 for frames 765 and 766 is pushed (50a44b535b). It isn't public yet: the cloud check has to pass first, and its wait is registered. The local static check passed beforehand: 255 checks, no failures.
+Frames 765 and 766 are done: panel v317 is public. The cloud check passed, the public version file returned 317 at 20:44, and the card is on the bridge.
 
-At phone width (390):
-- **The gauge stays when every step is done.** It shows full at 15/15 instead of disappearing as it did in v316.
-- **One action notice.** The 「オヌシの一手」 prompt shows once, in its own white box, not repeated inside the work box.
-- **Usage shows once.** The long usage text is behind 「くわしく」, so the face keeps only the three bars (session, week, Fable).
+On the panel's face now:
+- **The gauge never disappears.** When every step is done it shows full, e.g. 15/15, instead of vanishing as it did in v316.
+- **One notice at most.** Under the gauge there is one notice: either 「オヌシの一手」 or the first red alert. The prompt isn't repeated in the box when its own white box is already showing.
+- **Less on the face.** The long usage text, the heading's four small stat lines and the three diagnostic lines at the bottom only appear when 「くわしく」 is open. The face keeps the three usage bars.
+- All eight buttons are unchanged.
 
-When the cloud check passes, I'll confirm the public panel reads 317. Then I'll post one card for 765 and 766 with the before and after snapshots. The card will also list the wording and layout choices I left for you, such as shortening the status sentence and merging the two version lines.
+It took one fix along the way. A cloud check counts the three bottom lines and expects them visible, so it failed once v316 hid them. It now opens 「くわしく」 before measuring.
 
-Remaining: 1 (frame 766, which includes 765, plus the three follow-ups from 758, 761 and 762).
+The design rests on 13 primary sources on how other products show a running job, including Apple Live Activities, Android progress notifications, GitHub, GitLab and Statuspage. Details are in `reports/w766.md`.
+
+The card leaves a few wording and layout choices for you:
+- shortening the status sentence that repeats the finish time;
+- the red line in the heading saying the same as the action box;
+- merging the two version lines;
+- dropping red alerts that don't need you from the face.
+
+This was the first frame under the new rules from 761 and 762. I looked the job up in the method book first. The estimate was 40 minutes, but it took 67 from receipt (19:37) to card (20:44): two failed check rounds and a mid-job frame merge added the time.
+
+Remaining: 0 new frames. Still carried: the remaining follow-ups from 758, 761 and 762 (estimates and method-book notes for the next frames, and the first automatic speed-up item when idle).
