@@ -1,29 +1,10 @@
-刻: 2026-12-15 15:09:37
+刻: 2026-12-15 15:10:40
 件名: 【Codeタブへ】枠 754：仕事の最中に来た「急ぎ」の枠が後ろで待たされる作りを直す（作法54 の三のとおり先に /imozuru）
 
-Frames 750–753 and 755 are done up to their cloud checks; frame 754 is with a worker. No cards for those yet. The 749 card is on the bridge, but its ledger still needs closing.
+I've fixed the bug that triggered the stop hook, so it should stop flagging 751–753. Frames 751, 752 and 753 were started together with 750 in one frame-in, but `~/.claude/stop-continue.js` only counted the first frame stamp on that line, so it treated the other three as untouched. It now counts every stamp on the line. A backup is saved as `stop-continue.js.bak-20261215-750`, and the script now finds no untouched frames.
 
-- **Game body and panel split (750–752):**
-  - The game file is now 12 role files under `parts/koushu-handan/`, and the panel is 10 under `parts/panel/`. All three panel version strings sit in one part.
-  - Joining the parts gives files identical to the originals; I checked this byte for byte.
-  - `tools/split-build.js` joins parts into the full file, copies a direct edit of the full file back into the parts, or checks that the two match.
-  - A new pre-commit hook brings the other side in line when only one was changed. The pre-push hook and the cloud deploy step refuse to ship if they disagree.
-  - I added one line to 作法52 in CLAUDE.md. All of this is pushed (a9da790dec).
-- **Measured gain (750 step 7):** smaller than expected. With three rewrites in three different roles, neither layout had merge conflicts. Time went from 12.8s to 10.1s. The real win is size: each worker now reads 0.9–2.4MB instead of 13.5MB.
-- **No midday reboot (753):** the watcher scripts have no 15:00 stop logic. Three leftovers still assumed one: the headers of `daily-reboot.ps1` and `claude-update.ps1`, and step 5 of the 749 ledger. I corrected those, with backups and a syntax check. The 14:40 auto-update task is still scheduled, with no reboot after it now; I left it alone.
-- **What slows frames down (755, urgent):** the results table and fixes in size order are in `reports/w755.md`.
-  - **Biggest cause:** every cloud job fetched the whole repository, voice files included. That took 83–124 seconds per job, about 4.7 minutes of the path the window actually waits on.
-  - **Fix (24e41fabfd):** the scope job and the panel check now fetch only what they need. On the new run, those fetches went from 104s to 1s and from 83s to 16s, about 2.8 minutes saved per heavy run. That run hasn't finished yet, so whether it passes is not confirmed.
-  - **Rejected:** the worker's top suggestion was cancelling older check runs. Overlapping runs waited at most 5 seconds for a runner, so it would only save cloud minutes, not the window's wait.
-  - **Already in place:** skipping heavy checks on pushes that don't touch the game body or panel.
-  - **Next candidates:** lighter fetches for the remaining checks, and splitting the 262-second panel check in two.
-  - **Senko's side:** the report lists what Senko should stop doing, one line per item. The main ones: send each order once when it's finished rather than in 1–2 minute pieces, and don't cancel a frame straight after sending it.
-- **Frame 749:** the card is on the bridge. The public panel shows v311, and the cloud check passed. Its ledger still needs closing.
-
-**Open:**
-1. 755 is waiting on cloud run 24e41fabfd; the wait is registered.
-2. The 749 ledger needs closing.
-3. The 750 card needs posting.
-4. The 754 research is running.
-
-**Later:** 734 step 8 on 12-22, the start-gate-setup step (the owner's), and the 721 check after the 03:00 reboot.
+Still open:
+1. Frame 755: its cloud check run (24e41fabfd) hasn't finished. The cloud wait is registered.
+2. Frame 749: its card is on the bridge, but its ledger still needs closing.
+3. Frame 750: its card still needs writing.
+4. Frame 754: a worker is still researching how urgent frames get handled.
