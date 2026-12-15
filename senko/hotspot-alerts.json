@@ -1,6 +1,19 @@
 {
- "at": 1797258190,
+ "at": 1797343406,
  "third": [
+  {
+   "key": "panel.html｜function imgWhy｜1797247951",
+   "file": "panel.html",
+   "part": "function imgWhy",
+   "n": 5,
+   "nAll": 22,
+   "nAdd": 17,
+   "why": [
+    "panel v301 枠 566：表の仕事の箱の行を一つの一覧 omoteRows() から描く（見た目は変えない・291通りで違い0）・行を足す時は一覧に一行だけ／溜まり場の三度",
+    "panel v303 枠 569 二：古さは state.json の aliveSec（15分＋3分）を引いて数える（見張りは中身が同じなら書かず押さない・15分に一度だけ打ち直",
+    "panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「待機中」でなく「窓が閉じています」にし、下に赤の一文（窓を開き直す）。裏方が動いている時は裏方が先／pane"
+   ]
+  },
   {
    "key": "koushu-handan.html｜const _sceneAdv｜1797241481",
    "file": "koushu-handan.html",
@@ -13,23 +26,66 @@
     "v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた",
     "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4"
    ]
-  },
-  {
-   "key": "panel.html｜function imgWhy｜1797247951",
-   "file": "panel.html",
-   "part": "function imgWhy",
-   "n": 3,
-   "nAll": 11,
-   "nAdd": 8,
-   "why": [
-    "panel v301 枠 566：表の仕事の箱の行を一つの一覧 omoteRows() から描く（見た目は変えない・291通りで違い0）・行を足す時は一覧に一行だけ／溜まり場の三度",
-    "panel v303 枠 569 二：古さは state.json の aliveSec（15分＋3分）を引いて数える（見張りは中身が同じなら書かず押さない・15分に一度だけ打ち直",
-    "panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「待機中」でなく「窓が閉じています」にし、下に赤の一文（窓を開き直す）。裏方が動いている時は裏方が先／pane"
-   ]
   }
  ],
  "oneSided": [
   {
+   "key": "223f03417｜panel.html",
+   "sha": "223f03417",
+   "s": "panel v316 枠 765：panel-check ⑤の五 は下の三行をくわしくを開いた形（kw-open）で測り、閉じた時は出ない事を足す（雲の A で 3 件落ちた分を前",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 87
+  },
+  {
+   "key": "223f03417｜panel-ver.txt",
+   "sha": "223f03417",
+   "s": "panel v316 枠 765：panel-check ⑤の五 は下の三行をくわしくを開いた形（kw-open）で測り、閉じた時は出ない事を足す（雲の A で 3 件落ちた分を前",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 85
+  },
+  {
+   "key": "ebb434e87｜panel.html",
+   "sha": "ebb434e87",
+   "s": "枠 757：パネルの検査を A／B に割って並べ（PC_PART・matrix）、本体の検査と声の漏れ 9 本は声の中身を取らず名だけ空のファイルで置き、印（check-pass）",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 87
+  },
+  {
+   "key": "ebb434e87｜panel-ver.txt",
+   "sha": "ebb434e87",
+   "s": "枠 757：パネルの検査を A／B に割って並べ（PC_PART・matrix）、本体の検査と声の漏れ 9 本は声の中身を取らず名だけ空のファイルで置き、印（check-pass）",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 85
+  },
+  {
+   "key": "840d51a0a｜panel-ver.txt",
+   "sha": "840d51a0a",
+   "s": "panel v310 枠 748：雲の検査（箱が使用量の直後）に合わせ、仕事が無い時の箱を表の仕事の箱のすぐ下へ移した",
+   "changed": "panel.html",
+   "missing": "panel-ver.txt",
+   "conf": 95
+  },
+  {
+   "key": "840d51a0a｜panel-ver.txt",
+   "sha": "840d51a0a",
+   "s": "panel v310 枠 748：雲の検査（箱が使用量の直後）に合わせ、仕事が無い時の箱を表の仕事の箱のすぐ下へ移した",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 85
+  },
+  {
+   "key": "589887427｜panel-ver.txt",
+   "sha": "589887427",
+   "s": "panel v309 枠 732 の 6：零時の直後に雲待ちの超過の赤が消える読み違いを直した（12時間より先の刻は前の日）・枠 734 段3 の state-decide の変え",
+   "changed": "panel.html",
+   "missing": "panel-ver.txt",
+   "conf": 95
+  },
+  {
    "key": "53611cca9｜serifu.txt",
    "sha": "53611cca9",
    "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
@@ -121,198 +177,6 @@
    "key": "273ce6fd0｜serifu-adv.txt",
    "sha": "273ce6fd0",
    "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "03d4b4cc7｜serifu.txt",
-   "sha": "03d4b4cc7",
-   "s": "v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLast）の印「麻雀助言の知らせ方:<値>」を貼り付けへ写し直す（マスコットは貼る字",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "03d4b4cc7｜serifu-adv.txt",
-   "sha": "03d4b4cc7",
-   "s": "v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLast）の印「麻雀助言の知らせ方:<値>」を貼り付けへ写し直す（マスコットは貼る字",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "03d4b4cc7｜serifu.txt",
-   "sha": "03d4b4cc7",
-   "s": "v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLast）の印「麻雀助言の知らせ方:<値>」を貼り付けへ写し直す（マスコットは貼る字",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "03d4b4cc7｜serifu-adv.txt",
-   "sha": "03d4b4cc7",
-   "s": "v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLast）の印「麻雀助言の知らせ方:<値>」を貼り付けへ写し直す（マスコットは貼る字",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "2af2e8ba3｜serifu.txt",
-   "sha": "2af2e8ba3",
-   "s": "v1620 枠 687：本体の声を iOS の ambient の音として鳴らす（起動時と playVoice・playAdvice・playVerdictOrScene の頭で、",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "2af2e8ba3｜serifu-adv.txt",
-   "sha": "2af2e8ba3",
-   "s": "v1620 枠 687：本体の声を iOS の ambient の音として鳴らす（起動時と playVoice・playAdvice・playVerdictOrScene の頭で、",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "2af2e8ba3｜serifu.txt",
-   "sha": "2af2e8ba3",
-   "s": "v1620 枠 687：本体の声を iOS の ambient の音として鳴らす（起動時と playVoice・playAdvice・playVerdictOrScene の頭で、",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "2af2e8ba3｜serifu-adv.txt",
-   "sha": "2af2e8ba3",
-   "s": "v1620 枠 687：本体の声を iOS の ambient の音として鳴らす（起動時と playVoice・playAdvice・playVerdictOrScene の頭で、",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "f595a6e25｜serifu.txt",
-   "sha": "f595a6e25",
-   "s": "v1619 枠 684 の直し：v1618 の列の決め方（左の列を中身の幅より狭めない）は 844px でも右の釦を折り返させたので元に戻し、幅 745px 以下の狭い横画面でだけ",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "f595a6e25｜serifu-adv.txt",
-   "sha": "f595a6e25",
-   "s": "v1619 枠 684 の直し：v1618 の列の決め方（左の列を中身の幅より狭めない）は 844px でも右の釦を折り返させたので元に戻し、幅 745px 以下の狭い横画面でだけ",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "f595a6e25｜serifu.txt",
-   "sha": "f595a6e25",
-   "s": "v1619 枠 684 の直し：v1618 の列の決め方（左の列を中身の幅より狭めない）は 844px でも右の釦を折り返させたので元に戻し、幅 745px 以下の狭い横画面でだけ",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "f595a6e25｜serifu-adv.txt",
-   "sha": "f595a6e25",
-   "s": "v1619 枠 684 の直し：v1618 の列の決め方（左の列を中身の幅より狭めない）は 844px でも右の釦を折り返させたので元に戻し、幅 745px 以下の狭い横画面でだけ",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "f6d28e403｜serifu.txt",
-   "sha": "f6d28e403",
-   "s": "v1618 枠 684 の直し：横向きの左の列を中身（声・マスコット・数の声の一列）の幅より狭めない（568px で三つが「トップ」に重なり、⑦の溢れで v1616 から配信が止ま",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "f6d28e403｜serifu-adv.txt",
-   "sha": "f6d28e403",
-   "s": "v1618 枠 684 の直し：横向きの左の列を中身（声・マスコット・数の声の一列）の幅より狭めない（568px で三つが「トップ」に重なり、⑦の溢れで v1616 から配信が止ま",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "f6d28e403｜serifu.txt",
-   "sha": "f6d28e403",
-   "s": "v1618 枠 684 の直し：横向きの左の列を中身（声・マスコット・数の声の一列）の幅より狭めない（568px で三つが「トップ」に重なり、⑦の溢れで v1616 から配信が止ま",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "f6d28e403｜serifu-adv.txt",
-   "sha": "f6d28e403",
-   "s": "v1618 枠 684 の直し：横向きの左の列を中身（声・マスコット・数の声の一列）の幅より狭めない（568px で三つが「トップ」に重なり、⑦の溢れで v1616 から配信が止ま",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "4eea72b6a｜serifu.txt",
-   "sha": "4eea72b6a",
-   "s": "v1617 枠 684 の直し：盤面の下の三つの釦の形が後の横向きの .btn に負けていた（14px・高さ 27px）のを .gate-row を付けて強め、段の高さを v146",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "4eea72b6a｜serifu-adv.txt",
-   "sha": "4eea72b6a",
-   "s": "v1617 枠 684 の直し：盤面の下の三つの釦の形が後の横向きの .btn に負けていた（14px・高さ 27px）のを .gate-row を付けて強め、段の高さを v146",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "4eea72b6a｜serifu.txt",
-   "sha": "4eea72b6a",
-   "s": "v1617 枠 684 の直し：盤面の下の三つの釦の形が後の横向きの .btn に負けていた（14px・高さ 27px）のを .gate-row を付けて強め、段の高さを v146",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "4eea72b6a｜serifu-adv.txt",
-   "sha": "4eea72b6a",
-   "s": "v1617 枠 684 の直し：盤面の下の三つの釦の形が後の横向きの .btn に負けていた（14px・高さ 27px）のを .gate-row を付けて強め、段の高さを v146",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "fc9cb7184｜serifu.txt",
-   "sha": "fc9cb7184",
-   "s": "v1616 枠 684：横向きで盤面の下の段が二段に折れて盤が押し縮められていたのを、v1469 の並びに戻す（左の 声・マスコット・数の声 を東場・南場と同じ 13px・内の余白",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "fc9cb7184｜serifu-adv.txt",
-   "sha": "fc9cb7184",
-   "s": "v1616 枠 684：横向きで盤面の下の段が二段に折れて盤が押し縮められていたのを、v1469 の並びに戻す（左の 声・マスコット・数の声 を東場・南場と同じ 13px・内の余白",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "fc9cb7184｜serifu.txt",
-   "sha": "fc9cb7184",
-   "s": "v1616 枠 684：横向きで盤面の下の段が二段に折れて盤が押し縮められていたのを、v1469 の並びに戻す（左の 声・マスコット・数の声 を東場・南場と同じ 13px・内の余白",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "fc9cb7184｜serifu-adv.txt",
-   "sha": "fc9cb7184",
-   "s": "v1616 枠 684：横向きで盤面の下の段が二段に折れて盤が押し縮められていたのを、v1469 の並びに戻す（左の 声・マスコット・数の声 を東場・南場と同じ 13px・内の余白",
    "changed": "koushu-handan.html",
    "missing": "serifu-adv.txt",
    "conf": 83
