@@ -1,6 +1,12 @@
 [
     {
         "title":  "👀 見てください（返事不要）",
+        "time":  1796961620,
+        "message":  "枠 642：声・マスコットの入り切りをコピーした物で受け口へ渡す（設定の字を本体から無くす）\n司令塔：呼んだ（fable）。刻：着手 12:34／最初の書き込み 12:37（考え 3分）／commit 12:39（書き込み 2分）／札 12:58。袋：7件読んだ（phone-gate.js・unit642.txt・apply642.js・w625-gate-test.js）。割った形：1本：受け口と試しと README＝hataraki-1／順：本体は窓が並べて回す（継ぎ目は印の字・見出し X-Notify-Mode・本体の modeMark と modeFromSwitches）（割り直し 12:37・前は 1本：受け口（phone-gate.js・試し・README）＝hataraki）。枠 642：v1601 で ⚙️ 設定の「声」「マスコット」がクリップボードへ「麻雀助言の知らせ方:\u003c値\u003e」を書く形に（貼る欄・設定の字・ntfy の送りを本体から外した）。受け口は合言葉の通った頼みの X-Notify-Mode で替えて覚える。説明書と README にショートカットの作り直しの手順。雲の Windows 67 PASS／0 FAIL・速い検査とフル版が通り、公開の ver.txt 1601。\nファイル: koushu-handan.html・ver.txt・serifu.txt・serifu-adv.txt・phone-gate-kit/phone-gate.js・phone-gate-kit/README.md・tools/w625-gate-test.js・phone-gate-kit.zip\n実測: 雲の Windows 67 PASS／0 FAIL・速い検査 rc0（94秒）・フル版 success・公開 ver.txt 1601・zip 384777B\n実機: ⚙️ 設定で声かマスコットを押すとクリップボードに「麻雀助言の知らせ方:…」。作り直したショートカットで丸い釦を押すと /mascot の頁の値が替わる。貼る欄と「設定の字を替える」が無い（人手待ち：本人の iPhone でショートカットの作り直し）",
+        "eid":  "e1796961617"
+    },
+    {
+        "title":  "👀 見てください（返事不要）",
         "time":  1796958733,
         "message":  "枠 640：知らせ方を ⚙️ 設定の「声」「マスコット」二つのオンオフに（急ぎ）\n司令塔：呼んだ（fable）。刻：着手 10:57／最初の書き込み 11:04（考え 7分）／commit 11:08〜11:39（書き込み 35分）／札 12:09。袋：8件読んだ（phone-gate.js・mascot.js・addr-ntfy.js・w625-gate-test.js）。割った形：2本：本体の下書き＝hataraki-1（scratchpad だけ）／受け口の none＋試し＝hataraki-2（phone-gate-kit・tools/w625-gate-test.js）／順：本体への入れ・版・zip・押すは窓（割り直し 11:03・前は 2本：本体の下書き（hataraki-1）／受け口の none＋試し（hatar）。枠 639・640・641：v1600 で ⚙️ 設定の効果音の隣に「声：ON／OFF」「マスコット：ON／OFF」（両方 OFF＝none で文だけ返す）・説明書の頁の三択を外した。雲の Windows の試し 61 PASS／0 FAIL・速い検査とフル版が通り、公開の ver.txt 1600。途中 v1598・v1599 は設定の画面のはみ出しで検査が落ち、v1600 で背の低い横長の時だけ3列に詰めて直した。\nファイル: koushu-handan.html・ver.txt・serifu.txt・serifu-adv.txt・phone-gate-kit/phone-gate.js・phone-gate-kit/lib/mascot.js・phone-gate-kit/lib/addr-ntfy.js・tools/w625-gate-test.js・phone-gate-kit.zip\n実測: 雲の Windows 61 PASS／0 FAIL・速い検査 rc0（83秒）・フル版 success・公開 ver.txt 1600・zip 383882B\n実機: ⚙️ 設定の BGM・効果音の下の段に「声：ON」「マスコット：OFF」。押すと字が替わり /mascot の頁の値も替わる。両方 OFF でショートカットは文を返す。説明書の頁の一番上に三択が無い（人手待ち：本人の iPhone）",
         "eid":  "e1796958729"
@@ -265,10 +271,5 @@
         "title":  "🪟 時間切れ：固まり（最後の返り 10:49）（再挑戦 1/3）",
         "time":  1794967123,
         "message":  "最後に命令が返ったのは 10:49（9分前）で、8分たっても次が返らないので切りました（開始から 9分）。切った枠は受信箱へ戻しました（再挑戦 1/3）。\n同じ字の枠を切ったのは、48時間で 1 回目です。\n\n── 切れた枠（先頭200字）──\n【Codeタブへ】\n10:42 の札の足りない分を今すぐ札で返す。\n一、dial の残りの回数と、それぞれの見込みの終わりの時刻を、1回目の実測（7,059本・25分47秒）から出して書く。\n二、「札が立たないまま次の仕事へ移っていた分」が 10:42 の札にもまだ付いている。なぜ付くのかと、直した事を見せる。\n三、kumo-wait.ps1 の「broken は失敗版」と「.git の reba…\n\n── どこまで進んだか ──\n台帳：未了 50件／この枠の行は「未了：受領」\n足跡：最後は 10:58:06 heartbeat／この枠に入ってから 命令 0回・返り 0回\n\n＊claude の子を 0本落として、Esc を一打送りました。\n＊記録は ~/.claude/inbox-watch.log。\n"
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1794966613,
-        "message":  "dial 2回目（44215875427）の雲の走りを待っている（10:44 の確認：3/10 完了）\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n種類: 外待ち\n完了: 10:44:33 に gh run view で確認。dial 2回目は動いている（status=in_progress）。済んだジョブ 3／全ジョブ 10（make 6・1・5 が success、make 8・9・4・0・7・2・3 が実行中）。まとめの collect 段はこの後。早く終わった3つは担当分が少なかった（残り約6,742本の偏り）。\n実測: 起動から17分40秒時点で3/10。見込みの終わり＝10:52（1つの分割の上限23分）、押し戻し（collect）を含めて 10:55 ごろ。終わったら自動で起き、本数を数えて足りなければ3回目を起こす。"
     }
 ]
