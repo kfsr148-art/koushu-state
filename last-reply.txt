@@ -1,10 +1,13 @@
-刻: 2026-12-15 19:48:04
+刻: 2026-12-15 19:54:51
 件名: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
 
-The static check for panel v316 is still running, so nothing is committed or published yet.
+The first static check of panel v316 failed with 13 errors. Nothing is committed or pushed. A second run with the fixes has started, taking about 4 minutes, and its wait is registered.
 
-The hook asked me to mark the "static check, commit, push" step as waiting. The step tracker has no event for that, and the rules say not to edit its file by hand. So the step stays open, and the wait is registered the usual way.
+The failures had three causes:
+- **The new face rule ran in the old box mode.** It applied even when the two-line box was switched off, so the older box checks saw an empty box. It now only applies in the two-line mode, as the 763/764 code does.
+- **I changed the 「くわしく」 button's click handler.** An existing check pins that handler word for word. I put the handler back as it was and now set the open/closed flag where the button label is updated.
+- **My own test used the wrong fields.** Its "no steps left" state still drew a gauge, so it now uses the fields the box actually reads.
 
-When the check finishes, the next turn picks up from there: read the result, make one commit and push, confirm the public panel reads 316, and post the frame 765 card.
+If the rerun shows no failures, I'll make one commit and push, confirm the public panel reads 316, and post the frame 765 card.
 
 Remaining: 1 (frame 765, plus the three follow-ups from 758, 761 and 762).
