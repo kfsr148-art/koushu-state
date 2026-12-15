@@ -1,24 +1,29 @@
-刻: 2026-12-15 14:04:37
-件名: 枠 748：仕事が全部終わった時の返事パネルをすっきり
+刻: 2026-12-15 15:09:37
+件名: 【Codeタブへ】枠 754：仕事の最中に来た「急ぎ」の枠が後ろで待たされる作りを直す（作法54 の三のとおり先に /imozuru）
 
-Frames 746, 747 and 748 are done. Panel v310 passed the cloud check on the second try and is live: the public `panel-ver.txt` read 310 at 14:03.
+Frames 750–753 and 755 are done up to their cloud checks; frame 754 is with a worker. No cards for those yet. The 749 card is on the bridge, but its ledger still needs closing.
 
-1. **Frame 746:** finished frames no longer appear in the panel's per-frame rows or in state.json. The 65 finished ledgers were moved to `job-steps/done/`, not deleted, and the frame list went from 69 rows to 4.
-   - The two date-waits now show as one line each: 「12-16 03:30 に：枠 721…」 and 「12-22 09:00 に：枠 734…」. They don't count toward 残り or 待ち until that time comes.
-   - The start-gate-setup step is one line: 「オヌシの一手：…」.
-   - I chose 03:30 for 721, half an hour after the reboot. 734 only had a date, so I put 09:00 on 12-22.
-2. **Frame 747:** every card-out now moves fully finished ledgers to `job-steps/done/`. It already did this for frame 748's own ledger when I posted this card.
-   - A test that finishes a fake frame passes 14/14: its row disappears and the ledger stays in `done/`.
-   - Your rule is now a line in CLAUDE.md under 作法45, pushed.
-3. **Frame 748:** when there is no work, the panel shows one box with your next move (or 「やる事なし」), the date-waits, and the last finished frame with its time. Everything else folds away; tapping the box opens it all again.
-   - Stalls, red lines, cards you need to read and connection loss are never folded. While any of them is present, the panel shows the normal screen.
-   - The まとめて写す count now counts only cards you need to read.
-   - The research and the reason for the chosen approach are in `reports/w748.md`.
+- **Game body and panel split (750–752):**
+  - The game file is now 12 role files under `parts/koushu-handan/`, and the panel is 10 under `parts/panel/`. All three panel version strings sit in one part.
+  - Joining the parts gives files identical to the originals; I checked this byte for byte.
+  - `tools/split-build.js` joins parts into the full file, copies a direct edit of the full file back into the parts, or checks that the two match.
+  - A new pre-commit hook brings the other side in line when only one was changed. The pre-push hook and the cloud deploy step refuse to ship if they disagree.
+  - I added one line to 作法52 in CLAUDE.md. All of this is pushed (a9da790dec).
+- **Measured gain (750 step 7):** smaller than expected. With three rewrites in three different roles, neither layout had merge conflicts. Time went from 12.8s to 10.1s. The real win is size: each worker now reads 0.9–2.4MB instead of 13.5MB.
+- **No midday reboot (753):** the watcher scripts have no 15:00 stop logic. Three leftovers still assumed one: the headers of `daily-reboot.ps1` and `claude-update.ps1`, and step 5 of the 749 ledger. I corrected those, with backups and a syntax check. The 14:40 auto-update task is still scheduled, with no reboot after it now; I left it alone.
+- **What slows frames down (755, urgent):** the results table and fixes in size order are in `reports/w755.md`.
+  - **Biggest cause:** every cloud job fetched the whole repository, voice files included. That took 83–124 seconds per job, about 4.7 minutes of the path the window actually waits on.
+  - **Fix (24e41fabfd):** the scope job and the panel check now fetch only what they need. On the new run, those fetches went from 104s to 1s and from 83s to 16s, about 2.8 minutes saved per heavy run. That run hasn't finished yet, so whether it passes is not confirmed.
+  - **Rejected:** the worker's top suggestion was cancelling older check runs. Overlapping runs waited at most 5 seconds for a runner, so it would only save cloud minutes, not the window's wait.
+  - **Already in place:** skipping heavy checks on pushes that don't touch the game body or panel.
+  - **Next candidates:** lighter fetches for the remaining checks, and splitting the 262-second panel check in two.
+  - **Senko's side:** the report lists what Senko should stop doing, one line per item. The main ones: send each order once when it's finished rather than in 1–2 minute pieces, and don't cancel a frame straight after sending it.
+- **Frame 749:** the card is on the bridge. The public panel shows v311, and the cloud check passed. Its ledger still needs closing.
 
-**First cloud check:** it failed because the new box sat right after the usage note, and a layout check requires the progress box there. I moved the box just below the progress box, and the second run (`840d51a0a`) passed.
+**Open:**
+1. 755 is waiting on cloud run 24e41fabfd; the wait is registered.
+2. The 749 ledger needs closing.
+3. The 750 card needs posting.
+4. The 754 research is running.
 
-**What you'll see on the phone:** when everything is finished, one box under the header with only those lines. Tapping it opens the full screen. Right now one red line is present, so the panel still shows the normal screen.
-
-The card is on the bridge and the cloud wait is cleared. Both worker reports were already in the card, so I marked them done in the inbox. Your start-gate-setup step and the two date-waits (721 on 12-16, 734 on 12-22) stay on the panel.
-
-残り0件
+**Later:** 734 step 8 on 12-22, the start-gate-setup step (the owner's), and the 721 check after the 03:00 reboot.
