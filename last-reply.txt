@@ -1,19 +1,8 @@
-刻: 2026-12-15 21:26:04
+刻: 2026-12-15 21:26:33
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-The rebuild is live. The new watcher started at 21:23 and pushed under the new rule at 21:25; the push was logged as an important change. Its first cycle took 88 s because the startup work was slow, but the push itself went through.
+Frame 767 is waiting on the "after" measurement, which finishes at 21:57. I've marked the measure-and-snapshot step as waiting on it. The watcher will wake me when the measurement is done.
 
-What is now running:
-- **The hook no longer pushes.** It drops a "push now" flag. If the watcher doesn't pick the flag up within 120 s, the hook pushes on its own as a fallback.
-- **The watcher is the only thing that pushes the status.** It checks for the flag every second. It pushes important changes and flags at once, and other changes after 20 s of quiet (90 s at most). Pushes are at least 60 s apart.
-- **The log trim** now re-reads the log every 100 lines instead of on every line.
-
-There are backups of all the touched scripts (`.bak-1215-767`). Both scripts pass the syntax check.
-
-I did not add the helper's one-commit "push everything" function. It would also publish seven untracked files in the state repo's `senko/advice-sample` folder. Its inventory found that 1,743 of today's 1,827 commits to the state repo could fold into the single pusher. Moving the other scripts over is a bigger change, so it goes on the card as the next step.
-
-I did not rebuild `panel-view.js` or how the panel reads its data. They cost about a second in total and are not where the delay comes from.
-
-The "after" measurement runs on its own until 21:57, using the same script that produced the "before" numbers, over 30 minutes of the new rule. When it finishes I'll put before and after side by side, take panel snapshots and post the card.
+Then I'll set the "before" and "after" numbers side by side, take the panel snapshots, write `reports/w767.md` and post the card.
 
 Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
