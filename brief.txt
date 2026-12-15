@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
 sNow: --static・commit・push・公開の版を確かめる (3/5)
 mikomi: 40分 開始 19:37 書いた 19:38 終わり 20:18
@@ -9,6 +9,7 @@ rl: s 8% sr 12/16 00:20 w 33%
 fable: 1% リセット 12/21 19:59（API 19:50）
 card: 12/15 19:31:12 ✅ 終わりました（返事不要） / 👀 見てください（返事不要・試しの残りあり）　【急ぎ】枠 762：枠を受けたら、先に「この種の仕事…
 ura: 下請け動作0／直近 19:43 765 declutte… 終、19:42 765 panel li… 終、19:19 761 auto est… 終／雲 走り0・直近 19:27 公開の後の試し 成功、19:25 自動検査と配信 成功、19:13 公開の後の試し 成功
-reply: 2026-12-15 19:48:04 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozur…
-replyBody: The static check for panel v316 is still running, so nothing is committed or published yet. The hook asked me to mark the "static check, commit, push" step as waiting. The step tracker has no event fo
+temoto: 手元：枠 765：panel v316 の --static（二度目）・見込み 19:59
+reply: 2026-12-15 19:54:51 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozur…
+replyBody: The first static check of panel v316 failed with 13 errors. Nothing is committed or pushed. A second run with the fixes has started, taki
 wait: 0
