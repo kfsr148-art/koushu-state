@@ -1,18 +1,8 @@
-刻: 2026-12-15 21:18:02
+刻: 2026-12-15 21:18:55
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-The push-timing replay is done. I set the watcher to wait for 20 s of quiet, push within 90 s at most, and keep pushes 60 s apart. The script edit passes its syntax check. The watcher still runs the old version until it's restarted, which waits on the hook change.
+Still on the rebuild step for the collect, write and notify side. While the other helper drafts the hook and push-script changes, I compared the last five state pushes to see what makes nearly every write count as "changed".
 
-| Setting (quiet / max / gap, s) | Pushes an hour | Change-to-push delay | Overlapping pushes |
-|---|---|---|---|
-| Today's rule | 38 | median 55 s, p90 156 s | — |
-| **20 / 90 / 60 (chosen)** | 41.6 | median 32 s | 0 |
-| 30 / 120 / 90 (helper's pick) | 27.5 | median 56 s | 0 |
-
-The helper recommended 30 / 120 / 90 for lighter pushing. That keeps the delay where it is today, though. You said it still feels slow, so I took the faster setting, accepting slightly more pushes and no overlaps.
-
-The replay also showed that 95% of the state writes count as "changed" even with nothing real happening. Some ever-changing field slips past the change check, which is what keeps the push count high. Cutting that out is the next lever after this frame.
-
-Still waiting on the other helper's list of pushers and its drafts for the hook and the push script. After that: restart the watcher, measure again, and post the before-and-after card.
+The cause is the hook's event fields. Every tool call updates the last event name and its time, and the panel uses these to show that work is alive. The change check strips only two exact timestamp fields, so other timestamps that tick on every write (such as `statAt`, `sNowAt`, `waitOld.at`) also slip through. Removing all of them from the check would cut pushes much further, but the panel's "last signal N seconds ago" could then go stale while work is running. That is your earlier instruction about pushing when the event changes. So I'm leaving the check as it is for this frame. The 60-second gap already caps this pusher at 60 pushes an hour. The card will list this as the next thing to trim.
 
 Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
