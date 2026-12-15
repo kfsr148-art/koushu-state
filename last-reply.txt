@@ -1,19 +1,22 @@
-刻: 2026-12-15 18:00:48
-件名: 【急ぎ】枠 756：仕事が無い時のパネルが畳みすぎで何も押せない。釦は畳まず、出ている言葉の箱は消す
+刻: 2026-12-15 18:31:58
+件名: 【急ぎ】枠 759：表の仕事の箱の中の行が多すぎて、何をやっているか分からない。二行にする
 
-I'm stopping here until the detached panel-check finishes (expected around 18:07); the watcher will wake me then. The worker is also still running.
+I'm waiting on the planner's split for frames 758, 760, 761 and 762, and on the cloud check for frame 759 (panel v314). Both will wake me when they finish.
 
-- **756, panel buttons hidden when idle (urgent):**
-  - When there's no work, all the button rows now stay visible: まとめて写す, 公開, 棚, 様子を写す, 指さす, 遠隔. The words box is gone.
-  - Only the rows you can't press are folded: the top status text, end-time, usage bands, work box, version lines, and the small footer lines.
-  - The version is bumped to v313 locally. A headless snapshot is in `reports/w756-idle.png` and `reports/w756-idle.md`.
-  - It is not committed yet. That waits on panel-check --static, which no longer fits in 3 minutes, so it is running detached.
-  - Every panel status read now takes about 0.8s, because it rereads `inbox.txt` (750KB), `orders-open.tsv` (900KB) and other files under `~/.claude` each time. I'll add that to the slowdown list.
-- **757, the untouched slowdowns (urgent):** received. A first worker finished the research:
-  - Splitting panel-check in two should save about 110s per run.
-  - The voice checks only test whether each file exists, so they can skip downloading the voices.
-  - Today's 6 failed runs were real breakages, not flaky cloud runs. Three of them came from pushing the voice script, the voices and the voice ledger as separate pushes.
+Where things stand:
+- **Frame 756 (panel v313):** done and the card is on the bridge.
+  - When there's no work, the panel now folds only the rows you can't press. The buttons stay visible, and the word box is gone.
+  - The cloud check passed, and I confirmed the public panel version reads 313.
+- **Frame 757:** done and the card is posted. The cloud run passed.
+  - The panel check is now split into two halves that run side by side: 295s down to 169s.
+  - The main check now fetches only the voice file names instead of the files themselves: 87s down to 20s. The voice checks went from 83–105s to 9–19s.
+- **Frame 759 (panel v314):** pushed (8b851287f0). The cloud check is still running, so the public version is not confirmed yet.
+  - The work box now shows only "いま：枠 N 題・段 x/y", plus a second line "手伝い n本 走り中" when helpers are running.
+  - Everything else, including the red rows, moved under 「くわしく」.
+  - The local static check passed with no failures (237s).
+  - Before/after snapshots are in `reports/w759.md`. The before-box showed 10 lines, cut off; the after-box shows 1 line.
+- **Frames 761 and 762:** both new and now marked received.
+  - The two bells at 18:26 and 18:28 first looked empty, because these frames start with a plain 【Codeタブへ】 line and bridge-pick doesn't catch those. I first logged both bells as "no frame" and then corrected the ledger.
+  - Frames 758, 760, 761 and 762 all touch CLAUDE.md and job-sync, so they'll run as one job once the split comes back.
 
-  A second worker is now drafting the check.yml changes in a staging folder.
-- **758, keep speeding things up without being asked (urgent):** received, queued after 757.
-- **759, too many rows in the work box (urgent):** received. I'll do it right after 756 because it edits the same panel files, then move to 757.
+Remaining: 5 (759 card, 758, 760, 761, 762).
