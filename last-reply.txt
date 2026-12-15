@@ -1,43 +1,9 @@
-刻: 2026-12-15 22:35:29
+刻: 2026-12-15 22:38:57
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-Frame 767 is done and its card is on the bridge. The system under the panel is rebuilt and lighter, but it is not faster yet.
-
-**What changed** (in `inbox-watch.ps1` and `turn-push.ps1`):
-- The watcher is now the only thing that pushes the status. The hook just leaves a "push now" flag, and the watcher picks it up within a second.
-- The five patched-together push-timing exceptions are now one rule:
-  - Important changes and flags push at once.
-  - Other changes push after 20 s of quiet, or at most 90 s.
-  - Pushes are at least 60 s apart, with a single 15-minute heartbeat when nothing changes.
-- Timestamps, usage percentages and the hook's event name no longer count as a "change". In the first after-measurement they made 95% of writes look changed, so every push waited the full 90 s.
-- The watcher's log no longer re-reads 305 KB on every line.
-
-Before, measured over 9 hours, against after, measured over 25 minutes of active work:
-
-| | Before | After |
-|---|---|---|
-| Pushes an hour | 57.8 | 37.5 |
-| Push errors and skips | 81 | 0 |
-| Publish runs an hour | 67.7 | 40.9 |
-| Publish runs cancelled | 19% | 0 |
-| Time from a step to the first push (median) | 22 s | 34 s |
-
-The last row is not an improvement yet; it comes from only six cases, so it's rough. Each status write still takes 26–36 s even without git. My guess is a GitHub command the build waits on (it can take up to 45 s) plus slow cold node starts on the HDD, but I haven't measured that step by step.
-
-The card lists the next three things to trim:
-1. Stop the build from waiting on that GitHub command.
-2. Publish only the files that changed.
-3. Move the other scripts that push to the state repo over to the single pusher.
-
-Moving the other pushers would also publish seven untracked files in the state repo's `senko/advice-sample` folder, so they need sorting out first.
-
-The gauge, all eight buttons, the panel's look (v317) and the 03:00 reboot are unchanged. The 22:31 snapshot of the live panel is in `reports/w767-after-live.png`; it shows the gauge and buttons in place and the panel updated within 2 minutes. On the phone, it passes if the gauge and buttons are there and "更新 HH:MM" at the bottom is within 2 minutes of now.
-
-To undo, restore the two `.bak-1215-767` copies and restart the watcher.
-
-The reports are committed and pushed: `reports/w767.md` and the research behind it, plus a new method-book entry.
+The measuring helper from frame 767 has finished its last bit of leftover work: a read-only size check of the state repo's git folder. Its findings are already in the frame 767 card, so there's nothing new to act on.
 
 Remaining: 0. Carried follow-ups:
-- 758: the next speed-up item, the GitHub-command fix above.
-- 761: estimates vs actuals; frame 767 was 120 estimated vs about 95 actual.
-- 762: method-book use on cards.
+- **758:** the next speed-up item. Stop the status build from waiting on a GitHub command that can take up to 45 s.
+- **761:** compare estimates with actual times.
+- **762:** record method-book use on cards.
