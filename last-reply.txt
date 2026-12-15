@@ -1,29 +1,8 @@
-刻: 2026-12-15 13:34:11
+刻: 2026-12-15 13:34:38
 件名: 枠 748：仕事が全部終わった時の返事パネルをすっきり
 
-Frames 746, 747 and 748 are built and pushed (commit `d16ae1bc7f`), but the panel is not confirmed live yet. The cloud check is still running and the public `panel-ver.txt` still returns 309. I've registered a cloud wait, and the card goes out once the public version reads 310.
+Frames 746, 747 and 748 are still waiting on the cloud check, so the panel is not confirmed live yet. I've marked the two publish steps in the ledger as cloud waits. My status check on the run printed nothing this time.
 
-**What changed:**
-- **Finished frames leave the panel.** Card-out now moves every fully finished ledger to `job-steps/done/` each time. Nothing is deleted.
-  - I did the one-off sweep now: 65 ledgers moved, and the frame list went from 69 rows to 4. Those are your start-gate-setup step, frame 748 itself, and the two date-waits.
-  - The two date-waits now show as single lines: 「12-16 03:30 に：枠 721…」 and 「12-22 09:00 に：枠 734…」. Neither counts toward 残り or 待ち until its time comes.
-- **The idle panel is now one box** under the usage bars. It shows your next move (or 「やる事なし」), the date-waits, and 「最後に済んだ：枠 N（刻）」.
-  - The usage bars, the eight buttons, the version lines and the rest are folded away. Tapping the box opens everything, and tapping again folds it.
-  - Stalls and red lines are never folded. While any red line, connection loss or card you need to read is present, the panel doesn't count as idle and looks as before. One red line is present right now, so it would still show the normal screen.
-- **The まとめて写す count** now separates cards you need to read from ✅ 終わりました / 返事不要 cards. If only finished-type cards are left, no number appears while idle.
-- **CLAUDE.md** has frame 747's line under 作法45, quoting your 「終わったなら返事パネルの表示を片付けて」「そういう設定にして」.
+When the check finishes, the cloud wait wakes me. I then confirm the public `panel-ver.txt` reads 310 and post the card for 746, 747 and 748.
 
-**Choices I made:**
-- **Times for the two date-waits.** Frame 721 is set for 12-16 03:30, half an hour after the 03:00 reboot. Frame 734's step only had a date, so I put 09:00 on 12-22.
-- **Fix approach.** I fixed it where the frame list is counted rather than only on the panel, so the panel rows and the remaining count change together. The comparison is in `reports/w746.md`.
-- **Idle-panel approach.** I put a single idle rule in `panel-core.js` and fold the other elements with CSS, rather than building a separate idle screen or patching each line. The comparison is in `reports/w748.md`.
-- **Your next move is listed twice.** I folded the white "type this in the black window" box while idle, because the same line appears in the idle box.
-
-**Checks:**
-- `panel-check --static` passes in full (251 items) with new items for these changes. Two existing placement checks list which elements may sit between the header and the buttons, and I added the new box to both.
-- A test that finishes a fake frame and runs card-out passes 14/14: the row disappears and the ledger moves to `done/`. The earlier frame-734 tests still pass 25/25.
-- The four required mock states (仕事中, 仕事が無い, 時刻待ちだけ, 止まり) are in `reports/w748.md` as text, not screenshots.
-
-**To check on the phone:** when everything is finished, there should be one box under the header with only those lines, and tapping it should reopen the full screen.
-
-残り3件 (746, 747, 748), all waiting on the public version check.
+残り3件 (746, 747, 748), all waiting on the cloud check.
