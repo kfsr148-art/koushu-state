@@ -1,10 +1,17 @@
-刻: 2026-12-15 15:10:40
-件名: 【Codeタブへ】枠 754：仕事の最中に来た「急ぎ」の枠が後ろで待たされる作りを直す（作法54 の三のとおり先に /imozuru）
+刻: 2026-12-15 15:32:59
+件名: 枠 749：返事パネルがまだ雑然としている訳を調べ、すっきりする仕組みを作り直す
 
-I've fixed the bug that triggered the stop hook, so it should stop flagging 751–753. Frames 751, 752 and 753 were started together with 750 in one frame-in, but `~/.claude/stop-continue.js` only counted the first frame stamp on that line, so it treated the other three as untouched. It now counts every stamp on the line. A backup is saved as `stop-continue.js.bak-20261215-750`, and the script now finds no untouched frames.
+Frames 749, 750–753, 754 and 755 are finished. Each has a card on the bridge and its ledger closed, and the cloud wait is cleared. The public panel reads v312, which I confirmed at 15:30.
 
-Still open:
-1. Frame 755: its cloud check run (24e41fabfd) hasn't finished. The cloud wait is registered.
-2. Frame 749: its card is on the bridge, but its ledger still needs closing.
-3. Frame 750: its card still needs writing.
-4. Frame 754: a worker is still researching how urgent frames get handled.
+- **750–753, splitting the game and the panel:** the game file is now 12 parts and the panel is 10. Joining the parts gives files identical to the originals, and the cloud checks and deploy passed with the split in place. Workers can now each take one part, and I join them before committing.
+  - The speed gain is smaller than hoped. Three simultaneous edits took 10.1s instead of 12.8s, with no conflicts either way. The real benefit is that each worker reads 0.9–2.4MB instead of 13.5MB.
+  - The midday-reboot assumption was left in three places, and I removed it from all of them. The 14:40 auto-update task is still scheduled; I left it because no frame asked to change it.
+- **754, urgent frames:** an urgent frame now takes over at the next step boundary. The paused job comes back first afterwards, from the step where it stopped. The panel's frame list shows one line saying so.
+  - The bell alone still can't mark a frame urgent; I only know once I read the bridge. Changing that would put an instruction in the bell, which 作法44 五 forbids, so it's your call.
+- **755, what slows frames down:** the biggest cause was every cloud job downloading the whole repository, voices included. The two jobs I trimmed went from 104s to 4s and from 83s to 16s, about 2.8 minutes saved per run. The card also lists, one line each, what Senko should stop doing.
+- **v312 deploy:** the deploy step in the check run was cancelled because another deploy was queued at the same time. The status-deploy workflow then published v312.
+
+**Still open, none of it mine to do now:**
+- The start-gate-setup step on your machine is yours.
+- 721 is due to be checked after the 03:00 reboot.
+- 734 step 8 is due on 12-22.
