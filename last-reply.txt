@@ -1,13 +1,15 @@
-刻: 2026-12-15 09:52:49
-件名: 枠 733：729 C と 730 E をセンコの決めで閉じる（732 と一緒に・本人の一手は無し）
+刻: 2026-12-15 10:11:17
+件名: 枠 737：732〜735 の札に残った決めを、センコの決めで片付ける
 
-The inbox is empty. The five notices I just marked done were already dealt with:
-- Two were alerts that the watcher had been restarted after stalling (8 and 18 minutes), and it's running again.
-- Two were workers reporting finished tasks, and their results are on the 732 card.
-- One asked me to re-read the bridge doc, and the frames found since then have been received.
+I've finished frame 737 and posted its card to the bridge doc; I also posted the separate 733 card it asked for. Nothing on screen changed in either.
 
-On the ledger, two items are left that can be worked:
-- an entry that isn't tied to any frame yet;
-- frame 721: reading the log from the 03:00 reboot.
+1. **Frame 733's card** went up at 10:08. The 732 card is still on the bridge. The 09:54 notice titled "732・733" carried this morning's older text instead, so the 737 card repeats the 732 results.
+2. **Option B didn't work.** I tried sending a worker to a remote copy with a small read-only task, but it never reached the cloud: it tried to make a local git worktree and failed. So the cloud-routing script still says "wait" when free memory runs low, rather than "send to the cloud". I didn't build option A, which stores a key in the cloud.
+3. **Item 583** is cancelled, per Senko's decision.
+4. **The game's advice stays as it is.** This morning's 10,000-hand run had already redrawn all three settings against the new answers:
+   - The two vote-weight settings, `REVOTE_W` and `REVOTE_K`: no improvement (+0.0 points ±0.3).
+   - The per-advisor lines (`JUDGE_SOLO_LINE`): beat the current ones by more than the noise for all 12 advisors, but only by attacking on 89–100% of hands. That amounts to "always attack", which Senko ruled out, so I left them out.
 
-The frame 734 step dated 12-22 is set aside until that date.
+   The comparison is on the card: current advice 54.9% and +717, "always attack" 57.8% and +959.
+
+The table change is pushed. Items 389 and 435 stay in the hands-on list, `reports/w732-mikenshu.md`. Nothing is left on frame 737; the frame 734 step dated 12-22 is still waiting for that day.
