@@ -1,12 +1,10 @@
-刻: 2026-12-15 19:12:44
+刻: 2026-12-15 19:15:26
 件名: 【急ぎ】枠 758・760・761・762：速くする番・受け口の取り消しと束ね・割り振り・やり方帳（CLAUDE.md と job-sync に触るので一つの台帳）
 
-Frame 758's hookup is live. When I've been idle for 10 minutes with no frames or steps open, the resident now starts `hayaku-ban.js`. That script appends the next item from the speed-up table in `reports/w758.md` to the inbox, once only.
-- The 17 tests pass.
-- I backed up the resident script before replacing it, and its syntax check showed 0 errors.
+Cards are up for frames 759, 763 and 764, and their ledger entries are closed.
+- **Frame 759 (v314):** two lines in the work box. Public at 314. 763 and 764 replaced its layout.
+- **Frames 763 and 764 (v315):** the box face is the original header plus gauge, with one "今：…" line under it. 「くわしく」 opens the full old box. The cloud check passed, and the public version reads 315 (checked at 19:13).
 
-The combined job is now at step 6 of 9: the tests. The 760 replay already passed; it now waits on the helper building 761's automatic time estimate. After that comes one commit and push for the whole job, then the cards.
+The combined 758–762 job is current again, at step 6 of 9 (tests). Frame 760's replay already passed. Frame 761's automatic time estimate is still with a helper. Once it's back and tested, I take it in and push the whole job in one commit, then post the cards.
 
-Frame 763 and 764's v315 cloud check is still running. Its card goes up once the public panel version reads 315.
-
-Remaining: 5 (763 and 764 card, 758, 760, 761, 762).
+Remaining: 4 (758, 760, 761, 762).
