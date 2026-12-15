@@ -1,5 +1,19 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1797302897,
+        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n枠 739：空振りの知らせ二つの元を直す\n司令塔：呼んだ（窓の見当）。刻：着手 11:34／最初の書き込み 11:38（考え 4分）／札 11:45。袋：6件読んだ（inbox-watch.ps1・watch-notify.ps1・window-unstick.js・kumo-set.ps1）。割った形：2本：1・3 は窓（知らせの要・写しと構文検査・起こし直し）／2 の window-unstick と試しの台本は働き手 hataraki-1／順：1 と 3 は知らせの要で窓が一本ずつ。枠 739：郵便受けは刻で読む・詰まりの鍵に刻・window-unstick に案1〜4・kumo-set は sha から置き場を取る。試し 16/16・6/6 合格。常駐は 11:41 に起こし直した　【許しが断られた操作 1件（やり直さず・許しは足していない・枠 541）：--・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git fetch -q・理由「Destructive or Unwanted Actions」】\nファイル: ~/.claude/inbox-watch.ps1・watch-notify.ps1・window-unstick.js・kumo-set.ps1（写しは .bak-20261215-739）\n実測: window-unstick 試し PASS 16/0・郵便受けの試し PASS 6/0（直す前は 4/2）・構文検査 0 件\n\n［✅ 終わりました（返事不要）］\n写せます（6件）",
+        "eid":  "e1797302894",
+        "pushedAt":  0
+    },
+    {
+        "title":  "👀 見てください（返事不要）",
+        "time":  1797298879,
+        "message":  "枠 738：今朝の落ちと止まりを直す（直す物は直し、訳の分からん物は芋づるで先に調べる）\n司令塔：呼んだ（opus）。刻：着手 10:30／最初の書き込み 10:32（考え 2分）／commit 10:38（書き込み 6分）／札 10:39。袋：3件読んだ（deploy.yml・w738.md・c738.txt）。割った形：2本：4 の調べは働き手 hataraki-2（読むだけ・reports/w738.md）／1〜3 は窓（git と workflow）。割り：2本（4 の調べは働き手 hataraki-2（opus・読むだけ）／1〜3 は窓（git と workflow））\nファイル: koushu-state .github/workflows/deploy.yml（cc4942705）・~/.claude/digest-make.js・reports/w738.md（74df32390）\n実測: 配信 5 本続けて success\n実機: 画面に出る物は替えていない（digest の一行の中身だけ）　【許しが断られた操作 1件（やり直さず・許しは足していない・枠 541）：--・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git fetch -q・理由「Destructive or Unwanted Actions」】",
+        "eid":  "e1797298876",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 雲待ちに登録できません（走りが拾えない・w738-deploy）",
         "time":  1797298616,
         "message":  "件名: 枠 738 の 1b koushu-state の配信が新しい形で 3 本続けて通るか\n走りの一覧を引いても、workflow=deploy.yml・repo=koushu-handan・sha=cc4942705 の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
@@ -266,20 +280,6 @@
         "pushedAt":  0
     },
     {
-        "title":  "🔁 直しの溜まり場の知らせ（三度目 2・片方だけ 12）",
-        "time":  1797258618,
-        "message":  "同じ部分の直しが三度目（直近3日）：2 件。多い順の先頭：\n・koushu-handan.html｜const _sceneAdv｜30日で直し 3 回（全部 11）｜直しの訳：v1506：判定の一言が助言の頭・結論は一度だけ・受け直し・緩急と間・麻 ／ v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれで ／ v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なってい\n・panel.html｜function imgWhy｜30日で直し 3 回（全部 11）｜直しの訳：panel v301 枠 566：表の仕事の箱の行を一つの一覧 omot ／ panel v303 枠 569 二：古さは state.json の  ／ panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「\n\n一緒に変わる組の片方だけ変わった直し（直近3日）：12 件。先頭：\n・v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す（53611cca9）：ver.txt は変わったが serifu.txt は変わっていない（いつもは 85%）\n・v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す（53611cca9）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n・v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す（53611cca9）：koushu-handan.html は変わったが serifu.txt は変わっていない（いつもは 84%）\n・v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す（53611cca9）：koushu-handan.html は変わったが serifu-adv.txt は変わっていない（いつもは 83%）\n・v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は jud（5d52499c1）：ver.txt は変わったが serifu.txt は変わっていない（いつもは 85%）\n・v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は jud（5d52499c1）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n\n一覧は senko/hotspots.md と senko/cochange.md。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 雲待ちに登録できません（走りが拾えない・w549-reach）",
-        "time":  1797251409,
-        "message":  "件名: 706：関門と同じ数えで声の無い名を全方言（job.yml）\n走りの一覧を引いても、workflow=job.yml・repo=koushu-handan・sha=d9d1dfb35 の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797247315,
         "message":  "三つの問いを /imozuru で調べ終えた。中身は枠のとおり、この端末の research/ の下（kansen-jujutsu の notes.md と sources）にだけ置き、GitHub と札には書かない。\n数：済んだ問い 3／3。問い 1・2 は原文を 15 本保存した。問い 3 は 16 行で、元が二つ揃ったのは 9 行、元が一つだけの行は 7 行（notes.md に「元1つ」と印）。\n元が一つしか開けていない言い分と、引用からたどっただけで本文を開いていない元（4 つ）は、notes.md に「未確認」と書いた。\n働き手：hataraki-3（opus）が問い 1・2 を、続けて問い 3 を受け持った。\n残り0件。",
@@ -340,13 +340,6 @@
         "time":  1797059409,
         "message":  "司令塔：呼ばない（決まりを一項足すだけ）\n694 の確かめ：入っている（~/.claude/skills/imozuru/SKILL.md あり・7967 バイト・窓のスキルの一覧に imozuru が出ている）。ただし VAIO に本物の Python が無いので、imozuru の道具（scripts/*.py）は今は動かない（694 の札の頭）。Python が入るまでは、呼んでも道具の段で止まる。\n割らない：決まりを一項足すだけ（司令塔は呼ばない）。\n\n695：済み。CLAUDE.md の末尾に作法54 として足した（commit 4b8fb35e0）。足した字そのもの：\n\n（見出し）54. 作る物の「できるか・直るか・なぜ」の調べは /imozuru で\n- （枠 695・2026-12-12 本人の決め）ゲーム（koushu-handan・受け口・ショートカット）など作る物について「できるか」「直るか」「なぜそうなるか」を決める調べの時は、スキル `/imozuru`（`~/.claude/skills/imozuru/`）を呼んで調べる。札には言い分ごとに元のファイルと行（または頁）を付ける。元が一つしか無い言い分は「確かめた」に数えない（別々の元が二つ揃うまで「できる」と書かない）。話し合い用の軽い調べ・使用量の見通し・ただの読み返しには呼ばない。\n- 調べの言葉は外へ検索の言葉として出ていくので、番地・鍵・合言葉・topic・貼る字・トークンを調べの言葉に入れない。\n- 重さ：一つの調べが20分を超えそうなら、割って手伝いに渡すか、札で止めて本人に訊く（作法53 の割りの決めに揃える）。\n\n- 置き場：「調べの所」という節は CLAUDE.md に無かったので、作法の番号を一つ足した（1〜53 の番号は変えていない）。docs/sahou-keii.md の経緯の節は足していない（枠に無いので）。\n- Edit の道具で書けた（断られていない）。許し・本体・受け口・ショートカット・imozuru そのものは触っていない。試しの調べは走らせていない。\n\n残り0件（このあと 15:58 の枠を受ける）",
         "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797059057,
-        "message":  "枠 696：本人が「調べて」と言った調べも /imozuru で、と作法54 に足す\n司令塔：呼ばない（決まりを一項足すだけ）。刻：着手 15:58／最初の書き込み 15:59（考え 1分）／commit 15:59〜16:00（書き込み 1分）／札 16:01。袋：2件読んだ（card695.txt・card696.txt）。割った形：割らない：決まりを一項足すだけ。696：済み。作法54 に一項足した（commit 9a1ed0434）。本人が「調べて」「調べろ」と言った調べと、枠に「/imozuru で」とある調べは、作る物でなくても /imozuru で調べ、札に言い分ごとの元を付ける。呼ばないのは使用量の見通し・読み返し・「軽く」「ざっと」と言われた調べだけ。imozuru は入っているが、Python が無いので道具は今は動かない。\nファイル: CLAUDE.md（作法54・9a1ed0434）",
-        "eid":  "e1797059054",
         "pushedAt":  0
     }
 ]
