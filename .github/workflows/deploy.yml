@@ -1,4 +1,7 @@
 # 返事パネルの状態と札を配る（2026-11-19）。枝から配る形は一時間10回の上限があるので使わず、Actions の走り一本で配る。
+# 枠 738（2026-12-15）：組む走り（build）と配る走り（deploy）を分けた（deploy-pages の README の勧め）。
+#   今朝の落ち 14 本は全部 deploy-pages の「No artifacts named github-pages」で、上げの段は通っていた。
+#   配る段は一度目を continue-on-error にし、落ちたら 20 秒おいて一度だけやり直す。
 name: 配信
 on:
   push:
@@ -12,12 +15,9 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: 配る物を組む（.git と .github を除く・.nojekyll を必ず置く）
@@ -29,5 +29,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '_site'
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: 一度目が落ちたら 20 秒おく
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
