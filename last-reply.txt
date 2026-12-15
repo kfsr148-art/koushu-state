@@ -1,22 +1,18 @@
-刻: 2026-12-15 21:17:11
+刻: 2026-12-15 21:18:02
 件名: 枠 767：返事パネルを下の仕組みごと作り直す（765・766 とまとめる・ゲージと釦は消さない・03:00 の再起動は変えない）
 
-The new push rule is now in the watcher script; it isn't running yet. The watcher still runs its old copy until I restart it, and I'm holding the restart until the hook change is in too.
+The push-timing replay is done. I set the watcher to wait for 20 s of quiet, push within 90 s at most, and keep pushes 60 s apart. The script edit passes its syntax check. The watcher still runs the old version until it's restarted, which waits on the hook change.
 
-What changed in the watcher (syntax check clean):
-- **One rule for push timing.** It replaces the five patched-together exceptions:
-  - Important changes and hook requests push at once: work starting or ending, the waiting-on line changing, Senko's read mark.
-  - Other changes push after 10 s of quiet, or at most 60 s after the first unpushed change.
-  - Pushes are at least 10 s apart, and with no change there is a single heartbeat push every 15 minutes.
-- **The watcher's sleep checks every second for a "push now" flag** from the hook, and pushes on the spot instead of waiting up to 15 s.
-- **The log trim** now runs every 100 lines instead of re-reading 305 KB on every line.
+| Setting (quiet / max / gap, s) | Pushes an hour | Change-to-push delay | Overlapping pushes |
+|---|---|---|---|
+| Today's rule | 38 | median 55 s, p90 156 s | — |
+| **20 / 90 / 60 (chosen)** | 41.6 | median 32 s | 0 |
+| 30 / 120 / 90 (helper's pick) | 27.5 | median 56 s | 0 |
 
-The 10 / 60 / 10-second values are provisional. One helper is replaying today's logs to choose them, and I'll adjust if it recommends otherwise.
+The helper recommended 30 / 120 / 90 for lighter pushing. That keeps the delay where it is today, though. You said it still feels slow, so I took the faster setting, accepting slightly more pushes and no overlaps.
 
-The other helper is listing all the scripts that push to the state repo and drafting two changes:
-- the hook only drops the "push now" flag instead of pushing;
-- the push script puts everything in one commit and one push.
+The replay also showed that 95% of the state writes count as "changed" even with nothing real happening. Some ever-changing field slips past the change check, which is what keeps the push count high. Cutting that out is the next lever after this frame.
 
-When both report back I'll make those changes, restart the watcher, measure again and post the before-and-after card.
+Still waiting on the other helper's list of pushers and its drafts for the hook and the push script. After that: restart the watcher, measure again, and post the before-and-after card.
 
 Remaining: 1 (frame 767, plus the carried follow-ups from 758, 761 and 762).
