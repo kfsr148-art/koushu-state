@@ -1,12 +1,10 @@
-刻: 2026-12-15 20:09:16
+刻: 2026-12-15 20:15:10
 件名: 枠 765：返事パネルのごちゃごちゃを片付ける（ゲージは消さない・/imozuru で決める）
 
-Panel v316 (frame 765) is pushed but not published: the cloud check failed, so the version people see is still 315.
+The check fix for frame 765 is pushed (223f03417b). Panel v316 is still not published, because it only goes out once the cloud check passes.
 
-The one failing check counts the three diagnostic lines at the bottom and expects them on screen at three phone widths (390, 375 and 320 wide). v316 hides those lines until 「くわしく」 is opened, so all three widths failed. Every other cloud check passed.
+The local static check passed before the push: 255 checks, none failing, 179 seconds.
 
-The fix is only in `panel-check.js`. That check now opens 「くわしく」 before measuring. A new check confirms the three lines are hidden when it is closed.
-
-The local static check is running before I push the fix; its wait is registered. Once it passes I'll push, wait for the cloud check, confirm the public panel reads 316, and post the frame 765 card.
+When the cloud check passes, I'll confirm the public panel reads 316 and post the frame 765 card.
 
 Remaining: 1 (frame 765, plus the three follow-ups from 758, 761 and 762).
