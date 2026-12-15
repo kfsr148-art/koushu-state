@@ -1,22 +1,16 @@
-刻: 2026-12-15 18:31:58
-件名: 【急ぎ】枠 759：表の仕事の箱の中の行が多すぎて、何をやっているか分からない。二行にする
+刻: 2026-12-15 18:51:03
+件名: 【急ぎ】枠 763：返事パネルの「表の仕事」の箱（/imozuru で考えて決める）
 
-I'm waiting on the planner's split for frames 758, 760, 761 and 762, and on the cloud check for frame 759 (panel v314). Both will wake me when they finish.
+I'm waiting on the static check for frame 763 (panel v315), which is in its slow section. A watcher will wake me when it ends.
 
-Where things stand:
-- **Frame 756 (panel v313):** done and the card is on the bridge.
-  - When there's no work, the panel now folds only the rows you can't press. The buttons stay visible, and the word box is gone.
-  - The cloud check passed, and I confirmed the public panel version reads 313.
-- **Frame 757:** done and the card is posted. The cloud run passed.
-  - The panel check is now split into two halves that run side by side: 295s down to 169s.
-  - The main check now fetches only the voice file names instead of the files themselves: 87s down to 20s. The voice checks went from 83–105s to 9–19s.
-- **Frame 759 (panel v314):** pushed (8b851287f0). The cloud check is still running, so the public version is not confirmed yet.
-  - The work box now shows only "いま：枠 N 題・段 x/y", plus a second line "手伝い n本 走り中" when helpers are running.
-  - Everything else, including the red rows, moved under 「くわしく」.
-  - The local static check passed with no failures (237s).
-  - Before/after snapshots are in `reports/w759.md`. The before-box showed 10 lines, cut off; the after-box shows 1 line.
-- **Frames 761 and 762:** both new and now marked received.
-  - The two bells at 18:26 and 18:28 first looked empty, because these frames start with a plain 【Codeタブへ】 line and bridge-pick doesn't catch those. I first logged both bells as "no frame" and then corrected the ledger.
-  - Frames 758, 760, 761 and 762 all touch CLAUDE.md and job-sync, so they'll run as one job once the split comes back.
+- **Frame 763:** the work box now shows the title, a step bar (done green, current blue, decision-wait yellow, not started outlined), and one short line with the current step and x/y. This replaces the two-line layout from 759.
+  - I chose this after a short /imozuru search (saved in `~/research/panel-work-box`). NN/g says static text alone doesn't show enough of what's going on, and suggests showing the number of steps. Carbon marks done, current and future steps with a short label.
+  - One static-check failure has already shown up. It was my doing: `sed -i` changed panel.html's line endings, so a block it shares with the game page no longer matched. I restored the endings, and that check's condition now passes on its own.
+  - If nothing else fails, I commit v315 and push.
+- **Frame 759:** card posted. v314 is public (cloud check passed); the card notes that 763 replaces it.
+- **Frames 758 and 762:** drafts are back from the helper.
+  - The biggest cost is screen check ⑦ in the main game page's full check: about 10 minutes per push, about 145 minutes today. The helper recommends splitting it three ways in the cloud.
+  - The slow local panel check comes from panelView opening about 190 files each call, not from the large log file I had suspected.
+- **Frames 760 and 761:** helpers are still working.
 
-Remaining: 5 (759 card, 758, 760, 761, 762).
+Remaining: 5 (763 commit and card, 758, 760, 761, 762).
