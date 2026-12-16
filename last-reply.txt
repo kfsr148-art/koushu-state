@@ -1,8 +1,13 @@
-刻: 2026-12-17 03:11:12
-件名: 枠 775 の 6：v1644 の公開の検査が落ちた訳を確かめる
+刻: 2026-12-17 06:24:23
+件名: 【型：急ぎ】おかしい動き：枠 587 が同じ段に 202分居続けている
 
-Game version 1644 (the 775 item 6 advice fixes) is now live: the cloud check passed on the second run and the public `ver.txt` returns 1644. The first run failed only because one stored expected answer still had the old discard order; I updated that answer in commit e51c0d2756.
+Your inbox is empty now, so I've stopped.
 
-I added a line to the 775 card on the bridge saying it is live and why the first check failed (rev 2120). The cloud wait is cleared.
+1. **枠 529** (the watcher restarted watch-notify after it was stuck for 30 minutes): an earlier session had already checked it was running again and ticked it off. I didn't need to do anything.
+2. **Urgent alert "枠 587 has sat on the same step for 202 minutes"**: this was a false alarm.
+   - **Why it fired:** 枠 587 finished all its steps at 02:41, but its completion card was never issued. Then 枠 529 was handled without being registered as its own job, so 587's finished ledger stayed in place. The stuck-detector (`tsumari-ban.js` ⑦) counts minutes from the last step and never checked whether the ledger was already complete.
+   - **The fix:** that detector now skips a job whose steps are all done, or that has a card after its last step. The change was already in `~/.claude/tsumari-ban.js` (lines 221–225), written by another session at 06:17. I compared it with the other option, having the system close finished ledgers on its own, and kept it because it fixes the detector without moving the ledger.
+   - **Checked:** syntax passes. On a test copy, a finished ledger raised 0 alerts and an unfinished one still raised 1.
+   - I closed 枠 587's stop record and issued the card for this frame. 枠 587's own card was moved to the outbox and the watcher will send it.
 
-Remaining: 0 frames.
+The fix to `tsumari-ban.js` is in place but not yet committed in `~/.claude`; I've left it for the daily backup commit. 残り0件。
