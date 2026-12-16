@@ -4,11 +4,11 @@ subj: 枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回�
 sNow: 仕事無しと最中の写しを撮る (5/7)
 mikomi: 50分 開始 09:48 書いた 09:49 終わり 10:39
 omoteEnd: 10:39 (今の仕事 残り2段（始まり 09:48・見込み 50分（09:49 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 11分＝直近24時間の17枠の中央値）・見込みと実測の比 2.68（直近24時間 1組・参考…)
-uraEnd: なし (下請け 0本（1本 1.6分＝直近24時間 51本の中央値）・雲 0本)
+uraEnd: 10:03 (下請け 0本（1本 1.6分＝直近24時間 51本の中央値）・雲 2本（流れごと：雲で回す 6.7分＝直近24時間 5本の中央値、自動検査と配信 6分＝直近7日 5本の中央値）)
 rl: s 9% sr 14:00 w 38%
-fable: 2% リセット 12/21 20:00（API 09:48）
+fable: 2% リセット 12/21 19:59（API 09:58）
 card: 12/16 09:28:13 👀 見てください（返事不要） / 枠 770：済んだ人手待ち（start-gate-setup を開く）をパネルのオヌシの一手から消す
-ura: 下請け動作0／直近 09:51 Research hid… 終、00:50 Research qui… 終、12/15 22:38 767 measure … 終／雲 走り0・直近 09:30 公開の後の試し 成功、09:28 自動検査と配信 成功、01:31 公開の後の試し 成功
+ura: 下請け動作0／直近 09:51 Research hid… 終、00:50 Research qui… 終、12/15 22:38 767 measure … 終／雲 雲で回す 走行中（09:56〜）・自動検査と配信 走行中（09:56〜）・直近 09:30 公開の後の試し 成功、09:28 自動検査と配信 成功、01…
 reply: 2026-12-16 09:57:27 枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さ…
-replyBody: Panel v318 is pushed (8a7c044579) but not live yet. Its cloud check and deploy are running, registered as a wait; the watcher will wake me when they finish. - **Local check:** `panel-check --static` p
+replyBody: Panel v318 is pushed (8a7c044579) but not live yet. Its cloud check 
 wait: 0
