@@ -1,11 +1,12 @@
-刻: 2026-12-16 18:04:36
+刻: 2026-12-16 18:14:26
 件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Game v1643 and the panel changes still aren't live: the deploy check failed, so the site still serves game v1642 and panel v319. There were two causes.
+Game v1643 and the panel changes still aren't live. Some lines still have no voice, because the game picks some of its wording at random. Each collection run reaches a different handful of rare lines: the run that just finished found 23. Of the 20 lines the last deploy check flagged, 11 weren't among those 23.
 
-- **Missing voices:** after the 2,893 new voices, 20 more lines in four dialects still have no voice (Osaka 7, Hakata 6, Aomori 4, Miyazaki 3). The check found them by playing random hands; my earlier collection missed them. The check log cuts each line at 40 characters, so I couldn't make voices from it. A cloud job is now collecting the full text of every missing line again, and I've registered a wait on it. When it finishes, I'll make a voice batch from the result.
-- **Two panel browser tests broke:** they assumed the old box always holds the second slot in the button row. With v321, 「訳す」 shows there when that box is hidden. Before, the slot was an empty invisible space, so no visible button was removed. I changed the tests to measure whichever of the two is showing. The static checks pass (259), and the fix is pushed. The browser tests only run in the cloud, so I'll see their result on the next check run.
+I've started a cloud job that runs the collection 6 times on the four affected dialects (Osaka, Hakata, Aomori, Miyazaki) and combines the results. It should take about 25 minutes, and the wait is registered. When it finishes, I'll merge its list with the 23 lines and make one voice batch from the combined list.
 
-Frame 782's code reaches the panel through the same deploy, so it isn't live either.
+The test fix for the 「訳す」 slot is also being checked in the cloud right now.
+
+Even six runs may not catch every rare line, since the deploy check also samples at random. The lasting fix would be to make the collection cover every random wording choice. That's outside this frame, so I'll note it on the 773 card.
 
 Remaining: 1 frame (773).
