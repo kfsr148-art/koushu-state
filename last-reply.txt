@@ -1,14 +1,8 @@
-刻: 2026-12-16 10:32:45
+刻: 2026-12-16 11:16:02
 件名: 枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）
 
-v1642's first cloud run failed the fast check, so it was never deployed. The live game is still v1641 and still loads voices from the main site, so nothing broke for players.
+The autostash commit exists. The size check of what it holds is still running in the background. The top stash entry still reads "autostash" rather than my label, so once that finishes I'll confirm the store actually took.
 
-**What failed:** check.js reads the game's voice-folder list (`VOICE_DIRS`) as literal text. My change wrapped that list with the voice repo's address in front, so the check couldn't read it. Two checks failed: ② (startup 404 count) and ④ (voice file match).
+Nothing has been discarded. The rebase is paused partway, and its set-aside changes live in commit e825b946. After confirming, I'll put those changes back into the working tree with `git stash apply`, which keeps the copy in the stash. Then I'll finish or cancel the rebase and push the frame 772 report.
 
-**Fix:** I put the literal list back exactly as before. The order used when the game actually runs, with the voice repo first, is now a separate list (`VOICE_DIRS_RUN`). I checked locally that the check's pattern reads all three lists again, all 7 game scripts pass the syntax check, and the dialogue extract matches the game. Pushed as 7ae115b865, still numbered v1642 since that version never went live.
-
-That run's cloud check and deploy are registered as a wait. When it passes, I'll confirm the live version is 1642, read the main site's new size and time voice loading in the live game. Then I'll post the frame 772 card.
-
-Remaining: 2 items.
-- **Frame 772:** waiting on the cloud check; then the size, the speed and the card.
-- **Frame 771:** only the snapshot with no work running and its card are left.
+Remaining: 2 items. Frame 772: restore the working tree, push the report, then the card. Frame 771: the snapshot, then the card.
