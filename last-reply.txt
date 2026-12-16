@@ -1,9 +1,10 @@
-刻: 2026-12-16 10:06:38
+刻: 2026-12-16 10:09:37
 件名: 枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）
 
-The external-rules research is back.
-- **Confirmed:** the 1 GB site limit, 100 GB a month and 10 builds an hour.
-- **Same origin:** another project path under the same `github.io` host counts as the same origin, and in a live test Pages sent `Access-Control-Allow-Origin: *`. So loading voices from a second repo shouldn't need any CORS work.
-- **Unconfirmed:** whether a separate repo really gets its own 1 GB. The docs say the limit is "per published site", which reads that way but doesn't say so outright.
+Nothing new to act on: that inbox line was the external-rules helper's notice, which I'd already read. I've marked it done.
 
-Now waiting for the other helper's map of the current setup.
+Frame 772 is still waiting on the other helper, which is mapping how the game loads its voices and what makes up the 803 MB. Once it reports, I'll compare options and start building.
+
+Remaining: 2 items.
+- **Frame 772:** waiting on that map.
+- **Frame 771:** only the no-work snapshot and its card are left.
