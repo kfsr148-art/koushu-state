@@ -1,5 +1,11 @@
 [
     {
+        "title":  "🪟 異常です（控えの預けが落ちました）",
+        "time":  1797281129,
+        "message":  "控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。\n最後に押せた日：2026-12-14\n記録の末尾：\n2026-12-15 05:35:21\thome-backup\t拾いが落ちた（終了コード 128）。日付は刻まず、次の回に持ち越す\n2026-12-15 05:35:21\thome-backup\t終了コード 128：fatal: Unable to create \u0027C:/Users/user/.claude/.git/index.lock\u0027: File exists. Another git process seems to be running in this repository, or the lock file may b … 末尾：Another git process seems to be running in this repository, or the lock file may be stale （全文は git-push-full.log）\n2026-12-15 05:35:22\thome-backup\t打ち直しの回も落ちた（拾い 128）。もう立てない。次は明日の 05:00\n全文は ~/.claude/git-push-full.log\n",
+        "eid":  ""
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797279703,
         "message":  "level の四度目（真の山で抑える直し 2adc1a8c5・雲 05:0x・成功・3,236 本を書き直した b5915023a）：測り 4,472 本。中央値 -16.4 LUFS。-18 未満 0 本（短くて測れない 4 本は別）。-1 dBTP 越えは 1 本（advy-32da55c5.m4a・-0.9 dBTP・-16.4 LUFS）。三度目の 350 本（最大 +4.6）から 1 本へ。\n済みの条件（-18 未満 0・-1 dBTP 越え 0）にはあと 1 本。測りは 4,472 本の見本で、35,662 本の全部ではない。\n次：残りの 1 本は越えが 0.1 dB の境。level をもう一度回せば同じ直しで当たる見込み（見当）。公開（ver.txt）とパネルの赤い行の写しは、その後にまとめて。\n",
@@ -292,11 +298,5 @@
         "time":  1797003504,
         "message":  "公開の配り（12-12 00:25・ed01df33e）に 8分かかりました（10分で打ち切られます）。",
         "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797001594,
-        "message":  "枠 680：678・679 が済んだら受け口を一度だけ起こし直す（676・677 の分もまとめて一度）\n\n完了: 司令塔：記録なし。刻：着手 23:07／最初の書き込み 23:08（考え 0分）／commit 23:08〜23:43（書き込み 36分）／札 23:52。袋：6件読んだ（mascot.js・w678-shutter-seg.js・w678-shutter.js・live679.txt）。割った形：割らない：678 と同じ受け口の目録と同じ切れの台本に足す（触る物が同じ）。枠 676〜680：攻めの子を 30 コマ全部で左右反転（字はそのまま）・判定のたび毎回シャッター 2 秒（判定中→開く）・答え 9 秒の後に閉めて準備中・開いた直後も準備中・受け口を一度だけ起こし直した\nファイル: phone-gate-kit/lib/mascot.js・phone-gate-kit/mascot/（seme-0〜2 と新しい 8 本）・phone-gate-kit.zip・tools/w678-shutter-seg.js・tools/w625-gate-test.js・scratchpad/jobs/w676-flip.js・scratchpad/jobs/w678-shutter.js・受け口（backup-w676）\n実測: w676 PASS（箱の中の差 2.13）・w678 PASS・w625 通しの試し PASS 84・外からの確かめ 全 PASS\n実機: マスコットを開き直すと準備中のシャッター・判定で 判定中→開く→子→9 秒で準備中・攻めの子は左右が逆",
-        "eid":  "e1797001588"
     }
 ]
