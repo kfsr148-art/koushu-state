@@ -1,18 +1,26 @@
-刻: 2026-12-16 21:49:35
-件名: 枠 788・789：パネルの見出しの帯の「まとめて写すに入っていない 1 通」と、表の仕事の箱の食い違い（作業中なのに段なし・全部 47/47・詰まり番の字）を元から直す
+刻: 2026-12-16 22:12:57
+件名: 枠 790・791・792・793・796：パネル（異変の釦・一番下に残り N件・くわしくの重なった3行を消す・顔の上に作業終了予定・YouTube の釦）
 
-Frames 788 and 789 are fixed and carded on the bridge. Both oddities you pointed at were real faults in the background scripts, not in the panel itself.
+パネル v324 を押しました（b74a239c9）。雲の検査（run 49804763273）が走っていて、雲待ちに登録したので、終われば起こされて仕上げます。
 
-**788, the headline saying one card was "not in まとめて写す yet":**
-- **False alarm:** a card was counted as missing the moment it was written. The script that adds cards to the まとめて写す list deliberately waits 8 minutes, so every new card produced a few minutes of this warning. The count now uses the same 8-minute rule.
-- **Real miss:** the "already in the list?" check accepted any notice that mentioned "枠 773" anywhere. Older notices that named 773 inside their text satisfied it, so the actual 773 card would never have been added. The check now matches only notices dated after the card and starting with "枠 N".
-- After the fix the missing count is 0. Card 784 was added at 21:21 and card 773 at 21:28.
+**794・795（済み）**
+- 預けから戻す順を、一番新しい物から先ではなく、待ちの長い物から先に変えました。新しい枠と交互に戻します。
+- 何度も落ちる仕事は脇へ置けるようにしました。直しの札が出るか、30→60→120 分たつと戻して試します。
+- 見張りが、待ちの長い預けと脇の物を受信箱へ催促します。入れてすぐの 21:56 に、本物の見張りが一番古い預け（枠 155）を拾いました。
+- 札は橋に出し、控えは reports/w794.md にあります。
+- 新しい順で最初に戻ってきた 11 月の枠 355 は、中身がもう入っていたので閉じました。
 
-**789, the progress box showing "working" with no steps, 47/47 and the 773 failure line:**
-- **The mismatch was my doing.** While closing out 784, I resumed jobs four times in a row (700 → 659 → 208 → 773) because resume couldn't be told which job to bring back. Your 21:17:25 snapshot caught old job 208 in the middle of that. `resume` can now name a job (`--job <number or mark>`); I tested it on a copy of the job files.
-- **The failure line:** for about 1.5 hours it kept saying "no card" while the fix was already under way. It now says the fix frame was taken and is being worked on; I checked this by replaying today's records.
-- **Not found:** the 「枚 773」 spelling doesn't come from any of the scripts. It probably came from how the snapshot was copied.
+**790〜793・796（パネル v324・公開はまだ確かめていない）**
+- 790：釦の三段目に「異変 N件」を足しました。顔の帯と赤い行はそこへ移り、押すと一覧が開きます。本人の手が要る「オヌシの一手」と、試しの知らせの釦は顔に残しました。
+- 796：同じ段に「YouTube 要点」の釦を足しました。「訳す」とは別で、いつも出ます。釦と同じ送りを 22:12 に流し、受け口は HTTP 200 を返しました。要点の知らせが届いたかはこれから見ます。
+- 791：一番下に「残り N件」を出しました。数はくわしくの「順番待ち」と同じ所から取っています。
+- 792：くわしくを開いた時の三行（版と最終確認・panel の版・待ちと起こし直し）を消しました。顔の版の行はそのままです。
+- 793：くわしくを閉じた顔にも「終了予定 HH:MM」を出しました。作業中も雲待ちも、遅い方の刻です。仕事が無い時は何も出ません。
+- 手元の静かな検査は全部 PASS です。古い並びに合わせてあった 4 項目を新しい形に直し、新しい検査を 1 つ足しました。
 
-**My mistake while merging:** I used `git merge --autostash`. That stashed all the local changes that aren't mine (voice files and state files) and didn't fully put them back. 2,316 voice files and 5 state files fell back to the committed version. I restored all of them from the stash and confirmed none are missing. The two post-publish files keep the newer cloud result instead. I've left the stash entry in place and won't use `--autostash` again.
+**実機で見る所（iPhone）**
+- 顔の上の行に「終了予定」が出ているか。
+- 釦の三段目に「異変」と「YouTube 要点」が、ほかの釦と同じ大きさで並んでいるか。
+- 一番下に「残り N件」が出ているか。
 
-Remaining: 0 for 788 and 789. Next are the new bridge frames that came in at 21:21 to 21:43; their 3-minute receipt deadlines have passed and reminders are piling up.
+公開の版が 324 になったのと、YouTube の知らせが届いたのを確かめてから、札を出します。
