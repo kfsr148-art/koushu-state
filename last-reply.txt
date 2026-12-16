@@ -1,13 +1,8 @@
-刻: 2026-12-16 13:35:52
+刻: 2026-12-16 13:38:03
 件名: 枠 779：X の海外の動画を iPhone の共有から送ると日本語に訳す物
 
-Panel v319 (frames 777+778) is pushed as commit a666490127, but not live yet. The quick check passed all 256 items before the push. The cloud check and deploy are running, registered as a wait. Once they finish, I'll confirm the live panel reports v319. Then I'll take a snapshot mid-job showing no text under the gauge, and post the card.
+I marked frame 779's trial step as a cloud wait. The trial script is committed but not pushed yet: another cloud job is still running, and I only start a new one once it finishes.
 
-**Frame 779 (new):** you want a foreign-language X video sent from the iPhone share sheet to come back translated into Japanese. It's received and queued. A helper is checking whether GitHub's cloud machines can download public X videos without being blocked, with sources. It's also covering X's terms on automated access, the per-clip cost of transcribing and translating, and how a Shortcut could send the link. After that I'll try one real download in the cloud before building anything. If it's blocked, the card will say why and suggest another route.
+When the cloud check for panel v319 wakes me, I'll push the trial script, which starts the download test. After that I'll read its report and post the 777+778 card.
 
-**Still in progress:**
-- **773 (43 advice-text items):** a helper is drafting the fix in a separate copy.
-- **774+775:** the 12 items are checked; the fixes are still to do.
-- **776 (stop findings piling up):** the design still has to be picked.
-
-Remaining: 5 items (777+778 card, 773, 774+775, 776, 779).
+Remaining: 5 items (777+778, 779, 773, 774+775, 776).
