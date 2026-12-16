@@ -1,5 +1,12 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1797389804,
+        "message":  "枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）\n\n完了: 司令塔：記録なし。刻：着手 10:03／最初の書き込み 10:06（考え 2分）／commit 10:18〜11:17（書き込み 71分）／札 11:50。袋：16件読んだ（yoso.md・vsize.js・chizu.md・speed.js）。割った形：2本：今の作りの地図（hataraki-1）とよその決まりの調べ（hataraki-2）を並べる／順：作り（倉→読み先→配信）は窓が一本ずつ（本体と配信の同じ道に触る）。枠 772：声だけを配る別の倉 koushu-voice を作り公開、本体 v1642 は声の倉から読む。本体の公開 803MB→77MB、声の取りは同じ速さ（219→207/216ms・23→26/21ms・失敗0）。途中で切れた rebase の stash は作業木へ戻した（35,625本・差0・stash は残す）\nファイル: pack-site.js .github/workflows/check.yml .github/workflows/state-deploy.yml parts/koushu-handan/30-tiles-hand-voice.js.part parts/koushu-handan/40-advice-text.js.part reader.html koushu-handan.html ver.txt reports/w772.md koushu-voice/.github/workflows/deploy.yml\n実測: 本体の公開 803→77MB・声の倉 726MB・ver.txt 1642・声12本 初め219→207/216ms 2度目23→26/21ms\n実機: 本体を開いて助言の声・判定の一言が今まで通り鳴れば合格",
+        "eid":  "e1797389800",
+        "pushedAt":  0
+    },
+    {
         "title":  "👀 見てください（返事不要）",
         "time":  1797389661,
         "message":  "枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さない）\n司令塔：記録なし。刻：着手 09:48／最初の書き込み 09:51（考え 3分）／commit 09:56〜11:17（書き込み 86分）／札 11:51。袋：19件読んだ（70-js-stateline-head-tick.js.part・yoso.md・static.sh・vsize.js）。割った形：2本：元を探す（窓）とよその作りの調べ（hataraki-2）を並べる／順：作りは窓一本（panel-core→panel-view→部品は同じ組み立てを通る）。帳 A を引いた。枠 771：仕事が閉じた（段が全部済み・今の仕事を始めた後に札が出た／今の仕事が無い）時は、表の仕事の箱（ゲージ）を毎回ひとりでに出さない（panel v318）。札の前の n/n と最中は今まで通り出る。panel-check --static 256件 PASS（新しい試し込み）・公開 panel-ver.txt 318\nファイル: parts/panel/70-js-stateline-head-tick.js.part parts/panel/30-ver.html.part panel.html panel-core.js panel-ver.txt panel-check.js\n実測: panel-check --static 256 PASS・114秒・公開 panel-ver.txt 318\n実機: 返事パネルを開き、仕事が済んで札が出た後は表の仕事の箱が出ず、仕事の最中はゲージが出れば合格",
@@ -273,13 +280,6 @@
         "pushedAt":  0
     },
     {
-        "title":  "👀 見てください（返事不要）",
-        "time":  1797287452,
-        "message":  "枠 731：まだ実現していない物の総ざらい\n割った形：1本：洗い出しは働き手が空いたら一本／順：片付けは表の後。本人の一行（731・残っている物で本人が決める物）：\n1. 枠 587 の3段（説明書の図・本体の版上げ・白枠を落とす）は、後の枠 671 で取説からショートカットの作り方を外したので、取り消してよいか一言（「587 は取り消し」で窓が閉じる）\n2. VAIO で start-gate-setup を開く（人手・受け口の家の中の控えの頁）\nファイル: reports/w731.md・reports/w731-sabaki.md（repo）・~/.claude の job-steps/ の台帳・orders-open.tsv・handover-make.js\n実測: 残り 開いた段 57→6・雲 8→1・決め 3・閉じた 46段と18行\n実機: 画面に出る物は替えていない\n画面に出る物は替えていない\n返事パネルで、今の仕事の箱の下に枠ごとの行（枠の名・担当・待ちの訳）が出ていれば合格。左上の版の字が「panel v308」\n返事パネルの今の仕事の箱の下に枠ごとの行（名・担当・待ちの訳）。左上が panel v308",
-        "eid":  "e1797287449",
-        "pushedAt":  0
-    },
-    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797287401,
         "message":  "割った形：3本：書き物で割った（job-sync.js＋移し／frame-owner.js→repo 側／全部を見る読み手 9本＋試し）／順：決め書き→段1→段2→読み手→ps1 の門→repo→移し→試し\n割り：3本（書き物で割った：job-sync.js と移し／frame-owner.js から repo 側／全部を見る読み手 9本と試し）。順に回したのは、決め書き→入れる→移し→試し（同じ ~/.claude の台本に触るため）\n司令塔：fable（割り方は司令塔のまま）。働き手：hataraki-1〜3（claude-opus-5-5）。使った分：週 18%（07:18）\n\n728 一枠1台帳：済み。公開の panel-ver.txt が 308 を返すのを確かめた（07:18・panel.html も「panel v308（12月15日）」）。\n- 入れた物：~/.claude の job-sync.js・frame-owner.js・reboot-hold.js・tsumari-ban.js・digest-make.js・handover-make.js・vaio-look.js・rewake.js・rewake-limit.js・bridge-card.js・card-gate.js・job-steps-migrate.js・inbox-watch.ps1（06:49 入れた・常駐は 06:49:52 に起こし直し 1本）。repo は state-decide.js・panel-view.js・panel-core.js・panel.html・panel-check.js・panel-ver.txt（9a8d5188e）\n- 枠ごとの台帳：~/.claude/job-steps/ に 57枚（移しで作った・元の job-steps.txt と job-stack.json は消していない）。書く時は錠を取り、書いた後に読み返す。card-out は札にした枠だけ閉じる。全部の枠の残りは「job-sync.js count --all」\n- 窓を起こす門：残りが読めない時は起こさない側に倒した（壊れた時に勝手に起こさない）\n試し：1〜7 は w728-tameshi で 7/7 合格（働き手の試しも job-sync 9+7・frame-owner 4+5・state-decide 5/5・読み手 24 が合格）。8 の panel-check --static は 248 合格・落ち 0（手元・3分45秒）。雲の check.yml も d3aebab89 で通った\n731 と合わせて：古い残りを当てて 46段と orders の 18行を閉じた（w731-sabaki.md の表のとおり・見当の物は閉じた行に「見当」と書いた）。今の残りは開いた段 10・決め 3・雲 4\n気を付ける所：\n- 残りが 0 にならない間は、03:00 の再起動が最大 3回×30分 見送られ、働き手の窓（worker-wake）も起きない。残りの本当の物は 731 の札に書く\n- 私の間違い：写しの置き場の job-sync.js を走らせて本物の台帳に書いてしまい、迷いの台帳が一枚でき、hataraki-2 の済みが二度記録された。迷いの台帳は backup-w728 へ移した（消していない）\n- 窓の写しの台帳に 728・729・731 の段がまだ一緒に入っていたので、三つの台帳に分け直した（混ざった方は backup-w728 へ移した）\n- 入れた ~/.claude の台本は、家の控え（毎朝 05:00 の commit）にはまだ入っていない。次の 05:00 に入る\n実機：返事パネルで、今の仕事の箱の下に枠ごとの行（枠の名・担当・待ちの訳）が出ていれば合格。左上の版の字が「panel v308」",
@@ -311,13 +311,6 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797282378,
         "message":  "司令塔：呼ばない（枠が 2 本を同時と名指ししている）\n割らない：記録の読みと一本の出し直し。\n訳（記録で確かめた）：三つの試しは雲待ちに預けてあった。kumo-wait.log：05:38:39 waiting w719-test →05:41:38 resumed（見張りが窓を起こした）→05:42:05 waiting w719-back（取り消された戻りの試しの出し直し）→05:44:35 resumed→05:45:11 waiting w707-deploy→05:47:56 resumed。止まってはいなかった。05:50 の「待ち」は、その間の状態の写しが古かった（05:35 の控えの押しが落ちていた）ためと見る。\n1 三つの試し：止まりの知らせ【試し】ntfy HTTP 200／戻りの知らせ【試し】ntfy HTTP 200（一度目は同じ組の待ちに入れ替えられて取り消し、出し直した）／ふつうの回は「最後の脈 3 分前」で鳴らさない。719 の札は 05:44 に出した。707・711 は 05:48 に閉じる札を出した（公開 1640・自動検査と配信 d56a56db8・153833e61 とも成功・パネルの赤い行の写しは未）。\n控えの預けの出し直し：05:34〜05:35 の home-backup が .claude の .git/index.lock（05:01:02 の古い錠・その時 git は走っていない）で三度落ちていた。錠は消さずに backup-w725 の控え場へ移し、home-backup.ps1 を出し直して通った（05:54:41「押した：控え 2026-12-15（315 件の変更）」）。\n2 仕掛け：もう有る。雲の走りを起こす命令を、雲待ちの登録（kumo-set）と同じ命令に入れないと弾く PreToolUse の関門が効いている（今夜この札を書く前の調べの命令も、その字を含むだけで二度弾かれた）。今夜の雲の走りは全部 kumo-set と同じ命令で起こした。新しく足していない。\n3 試し：今夜の記録が試しになる（05:38:39 に預けて手番を終え、05:41:38 に見張りが起こして続きに入った）。\n723 の三つ（作る前に直す所・読むだけで並べた）：① job-sync と frame-owner に錠と書き損じの出し直し ② frame-owner で触る書き物を必須にし、card-out は札の枠だけ閉じる（今は 23 個まとめて済にする）③ 全部の枠を見る読み口（再起動の待ちと働き手の起こしの門を先に）。\n残り0件。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797281928,
-        "message":  "声の大きさ：済み。level の五度目（d56a56db8・78 本を書き直した）の後の測り 4,472 本で、中央値 -16.4 LUFS・-18 未満 0 本・-1 dBTP 越え 0 本（短くて測れない 4 本は別：advd-and・advn-5・advt-S・advy-ed256757）。直しの道筋：一度目 sparse で押せず→二度目 山の越え 879→三度目（焼いた m4a を ebur128 で測る）350→四度目（リミッタの前後を 4 倍にして真の山で抑える）1→五度目 0。\n公開：自動検査と配信が d56a56db8・153833e61 とも成功。公開の ver.txt は 1640（1638 以上）。最後に直した一本（advy-32da55c5.m4a）の公開側の更新は 05:44（五度目の後）。字・読みは変えていない。\nパネルの赤い行の写しは撮っていない（見張りの赤い行は手元のパネルを開いて見る物で、今夜は撮る手を回していない）。\n残り1件：パネルの赤い行の写し。",
         "eid":  "",
         "pushedAt":  0
     }
