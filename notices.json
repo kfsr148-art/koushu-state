@@ -1,6 +1,13 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1797438843,
+        "message":  "見込み 30 分→実測 595 分（使った分 12%）\n司令塔：記録なし\n割らない：残りの一件\nてすと",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1797438832,
         "message":  "てすと",
         "eid":  "",
@@ -291,13 +298,6 @@
         "time":  1797330394,
         "message":  "この間にまとまった知らせ 4本\n\n［✅ 終わりました（返事不要）］\n【急ぎ】枠 758・760・761・762：速くする番・受け口の取り消しと束ね・割り振り・やり方帳（CLAUDE.md と job-sync に触るので一つの台帳）\n司令塔：呼んだ（fable）。刻：着手 17:45／最初の書き込み 17:46（考え 1分）／commit 18:05〜19:20（書き込み 94分）／札 19:24。袋：42件読んだ（shot756.js・1.md・pc-static.sh・check.yml）。割った形：3本＋回し直し2本：触る書き物で割った（job-sync.js＝760／調べと計算＝761／帳と表＝762・758）。順：job-sync.js は 760→761 の順・パネルの一行は 758 と 761 を一度に v315・CLAUDE.md は窓が一本ずつ。重さ 約80分（一本なら 約170分）。名の入れ替え：761 は hataraki-1、762・758 は hataraki-2（司令塔の前に出した）、760 は hataraki-3（割り直し 18:33・前は 4本：調べと計算（w758 表・w761・やり方帳）は働き手で並べ、job-sy）。枠 758・760・761・762：作法56・57・52 5・53 5と司令塔の 10・11、job-sync の drop・--cancels・inbox-batch・estimate・見込みの自動、hayaku-ban.js と常駐の 6 行（commit 4b1e0b8df0）。残りは次の枠と手が空いた時の試し\nファイル: CLAUDE.md .claude/agents/shireitou.md reports/w758.md reports/w758-wake.md reports/w760.md reports/w760-research.md reports/w761.md reports/w761-sim.js reports/w761-build.md reports/yarikata.md ~/.claude/job-sync.js ~/.claude/turn-mark.js ~/.claude/hayaku-ban.js ~/.claude/inbox-watch.ps1\n実測: 760 再生 27・落ち0／w754 14/14／761 試し 24/24／758 試し 17/17／割りの計算 158.6→63.6分\n\n［✅ 終わりました（返事不要）］\n写せます（10件）\n\n［✅ 終わりました（返事不要）］\n【急ぎ】枠 759：表の仕事の箱の中の行が多すぎて、何をやっているか分からない。二行にする\n\n完了: 司令塔：記録なし。刻：着手 17:45／最初の書き込み 17:46（考え 1分）／commit 18:05〜19:04（書き込み 78分）／札 19:14。袋：37件読んだ（shot756.js・1.md・pc-static.sh・check.yml）。割った形：割らない：panel 一式（panel.html・panel-core.js・panel-check.js）に触るので窓が順に。枠 759：panel v314 表の仕事の箱を2行に（公開 314 を 18:46 に確かめた）。この形は 763・764 で決め直し、v315 で今までの頭とゲージを戻した\nファイル: panel.html panel-core.js panel-ver.txt panel-check.js reports/w759.md reports/w759-before.png reports/w759-after.png\n実測: panel-check --static 253通り・落ち0（237秒）・雲 49507896502 成功\n\n［✅ 終わりました（返事不要）］\n【急ぎ】枠 763・764：返事パネルの「表の仕事」の箱（ゲージは消さない・/imozuru で決める）\n\n完了: 司令塔：記録なし。刻：着手 17:45／最初の書き込み 17:46（考え 1分）／commit 18:05〜19:04（書き込み 78分）／札 19:14。袋：37件読んだ（shot756.js・1.md・pc-static.sh・check.yml）。割った形：2本：よその作りの調べ（働き手）と手元の行の元（窓）を並べる／順：パネルの直しは窓が一本（panel 一式）。枠 763・764：panel v315 箱の表は今までの頭とゲージと「今：…」の一行・くわしくで今までの箱（公開 315 を 19:13 に確かめた）\nファイル: panel.html panel-core.js panel-ver.txt panel-check.js reports/w763.md reports/w763-after.png\n実測: panel-check --static 254通り・落ち0（230秒）・雲 49514632831 成功\n実機: 表の仕事の箱が頭・ゲージ・今の一行だけで、くわしくで今までの行が出れば合格",
         "eid":  "e1797330391",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797328616,
-        "message":  "✅ 終わりました（返事不要）　【急ぎ】枠 759：表の仕事の箱の中の行が多すぎて、何をやっているか分からない\n割らない：panel 一式（panel.html・panel-core.js・panel-check.js）に触るので窓が順に\n\n1 元：箱の行は panel.html の BX の枝（secH の omoteSec・uraSec・影の箱）が、割り・司令塔と働き手・使った分・枠ごとの行（オヌシの一手・刻待ち・急ぎの一行）・赤い行をそのまま足していた。枠 534・541・551・553 などで一行ずつ足した物が積もった形。\n2 直した（panel v314・commit 8b851287f0）：箱は「いま：枠 N 題・段 x/y」と「手伝い n本 走り中」（居る時だけ）の二行にし、ほかの行は全部「くわしく」を開いた時だけ下に出す。釦は隠していない（756 の決め）。\n3 試し：今の state.json で前後の写し（reports/w759.md・w759-before.png・w759-after.png）。前は 10 行で途中で切れていた・後は 1 行。panel-check --static は 253 通り・落ち 0（237 秒・切り離し）。雲の検査は通った（走り 49507896502）。\n4 公開：panel-ver.txt が 314 を返すのを 18:46 に確かめた。\n5 この二行の形はセンコの案で本人の言葉ではない、と枠 763 で言われたので、763 で /imozuru で決め直し、段の棒の形（panel v315）に替えている（763 の札で出す）。\n\n実機：v315 が公開されるまでの間、返事パネルの表の仕事の箱が「いま：枠 N …・段 x/y」の一行（手伝いが居れば二行）だけなら合格。\n\n残り0件",
-        "eid":  "",
         "pushedAt":  0
     }
 ]
