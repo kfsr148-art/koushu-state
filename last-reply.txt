@@ -1,10 +1,23 @@
-刻: 2026-12-16 13:26:04
+刻: 2026-12-16 13:30:03
 件名: 枠 777＋778：表の仕事の箱のゲージの下の字を顔から消し、くわしくで出す
 
-I closed the inbox line for helper 1's frame 776 report; I'd already picked up its result. The panel quick check for 777+778 is still running and registered as a wait, so I'll pick it up when it finishes.
+The panel check is running again on frames 777+778, registered as a wait.
+
+The first run failed one test: an expectation I wrote in the new test was wrong, not the panel change itself. It expected the 「今：」 text inside the くわしく box, but that text lives in the separate steps list. I removed that condition. The other 255 checks passed, but that run was not a clean pass. If this run passes, I'll commit, push v319 and take the mid-job snapshot.
+
+**Frames 774+775 (12 leftover items), from helper 2:**
+
+| Status | Count | Items |
+|---|---|---|
+| Already done | 3 | #1 pile-up notice, #9 the 1000-game rerun, #12 the watch scripts |
+| Still open | 3 | #3 bell-only red stays on the panel face (`panel-view.js:377` / `panel.html:1458`), #10 cloud CPU count never measured, #11 three scripts never timed alone |
+| Partly open | 6 | #2, #4, #5, #6, #7, #8 |
+
+- **#3 overlaps 777+778:** both remove red from the panel face, so it gets done together with them.
+- **#6 can't be done on my own:** shelf issue 42 already has its measurements (49% agreement, 4 fix proposals), but none has been put in. They change game text and dialogue, so I'll ask you in the card rather than apply them.
 
 Remaining: 4 items.
-- **777+778:** waiting on the check; then push, snapshot and card.
-- **773:** a helper is drafting the fix.
-- **774+775:** a helper is checking which of the 12 items are still open.
-- **776:** a design still has to be picked.
+- 777+778: check, push, snapshot, card.
+- 773: helper still drafting the fix.
+- 774+775: fixing the open ones.
+- 776: picking a design.
