@@ -1,12 +1,34 @@
-刻: 2026-12-16 22:40:29
-件名: 調べの残り（枠 785）：直しの枠が ⑥⑦ に当たった時に二本目を立てない・⑦ を記録で確かめる
+刻: 2026-12-16 23:42:09
+件名: 枠 809：くわしくを見やすく（今の段を大きく・済んだ物は畳む）
 
-枠 785 で残していた2件を済ませ、札を橋に出しました。
+Since the last summary I've finished five jobs and published three more. The checks for the newest panel versions (v329 and v330) are still running, so those three cards are not posted yet.
 
-1. **直しの枠が⑥⑦に当たった時（詰まり番に足した）：** 詰まり番が立てた直しの枠そのものが、また雲で2回落ちたり居続けたりした時は、二本目の直しの枠を立てないようにしました。代わりにパネルに「二本目は立てず止めた→本人に一行」と出します。
-   - これで、直しが次の直しを呼んで輪になることがなくなります。
-   - 写しで確かめました。直しの枠から来た仕事には二本目が立たず、ふつうの仕事には今までどおり直しの枠が立ちました。
-2. **⑦（見込みの大幅超え）を記録で確かめた：** 12-16 の 773 の記録を刻ごとに切って流すと、14:30 と 15:10 では当たらず、15:15 に「終わりの見込みを63分過ぎている」で当たりました。
-   - 773 の見込み60分は記録に残っていなかったので、仮に当てた値です。
+**Done and carded:**
+- **804 and 805 (urgent, false warnings):**
+  - "Helpers idle but items to pick up" no longer counts a frame the window is already working on. A test confirmed that an untaken item is still flagged.
+  - "No receipt" no longer shows while the window is mid-task. It appears when the window is idle for 3 minutes, or mid-task after 10 minutes for urgent frames and 20 for normal ones.
+  - Replaying the 22:51 signal gave the expected result in all three cases.
+- **798–803 (訳す / 要点 buttons):** both buttons now take X and YouTube links. Two real tests went through the cloud:
+  - YouTube full translation: 18 seconds.
+  - X summary with voice: about 6 minutes.
+  - Panel v327 is confirmed live.
+- **806 (old parked jobs):** I checked all 18 against commits, the order ledger and the closed issues. All 18 were already done, so I moved them into the done archive (nothing deleted; backup is `job-stack.json.bak-20261216-w806`). The "long-parked item" warning no longer appears.
+  - **Needs you:** frame 587 (the instructions page for the shared Shortcut link) stays open because its last three steps are your own decisions. Say "587 閉じて" to close it.
 
-この2件の残りは0件です。次は順番待ちの次の仕事を読みます。
+**Pushed, cards waiting for the cloud check and deploy:**
+- **797 / 807 / 808 (v328), top lines of the panel's main view:**
+  - The job name now shows only the part before the first bracket, e.g. 「枠 798〜803：訳すと要点の釦を分ける」, instead of being cut off with "…".
+  - The green "nothing to do" sentence is gone.
+  - "残り N件" now sits right after "終了予定 HH:MM" instead of at the bottom.
+- **810 (v329), finish time including the queue:**
+  - "終了予定" now adds an estimate for every queued item. Each item gets the average time of recent finished jobs of the same kind; small leftover tasks count as their own kind.
+  - The total is then multiplied by how far past estimates have run over (currently 1.83×).
+  - Tested on earlier finished jobs, this cut the error on a 10-item total from about 127 to 98 minutes and the bias from −122 to −10 minutes. It still underestimates when the queue is longer than about 15 items.
+  - With today's queue it gives 04:01 instead of 23:23. The details are in `reports/w810.md`.
+- **809 (v330), くわしく:**
+  - The current step is shown large at the top as 「いま：…」, with the bracketed detail moved into a tooltip.
+  - Only the next step is shown, as 「つぎ：…」.
+  - Finished steps and the remaining planned steps fold into 「済んだ N件」 / 「ほかの予定 N件」, which open on tap.
+  - The frame asked for before/after screenshots. I haven't taken them; the card will describe the change in words unless screenshots get made.
+
+The cloud wait is registered on d3aba0e86e. When it finishes I'll confirm the live version reads 330 and post those three cards.
