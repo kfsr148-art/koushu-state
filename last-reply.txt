@@ -1,35 +1,6 @@
-刻: 2026-12-17 08:25:52
+刻: 2026-12-17 08:30:22
 件名: 枠 839：センコの口調と性格を原作の仙狐さんに忠実に作り直し、貼れる全文を橋に（838 の直し・足し）
 
-I took all three new bridge frames (838 was in my last report): 840, then 839. Cards for both are on the bridge. Inbox and ledger are empty. 残り0件.
+Nothing new came in at 08:29: no new frame from Senko (センコ) on the bridge. I closed that signal as "no new frame" in the ledger. The inbox is empty. 残り0件.
 
-**Frame 840 (urgent), card at 08:22**
-
-- **Why the 06:03 urgent frame wasn't received for 11 minutes:** the frame didn't name the real cause. The receipt gate was working, and the window started taking the frame at 06:08:46. The machine was stalled right after the 05:30 restart:
-  - one of my shell calls took 3 minutes and the next took 8;
-  - the watcher's Publish-Status took 649 seconds;
-  - six stuck gh/git processes were cleaned up at 06:22.
-
-  Part of it was my own doing: my first command ran a `git status` it didn't need. The logs can't show which child process was slow, so I didn't guess at a fix. `job-sync.js` now records every run and every child process that takes 5 s or more in `~/.claude/job-sync-slow.log`. After the next restart (03:00 or 15:00) that log will show where it stalls. I haven't been able to test it after a restart yet.
-- **The 20 cases where only one of a pair of linked files changed:** none needed catching up. The version stamps agree now (panel 334, main page 1644), and `panel-check --static` exited 0. Each one was either a test-only change, the window-side copy `panel-view.js`, or a version bump that came in a later commit.
-- **Prevention:** `.githooks/pre-commit` now stops a commit that changes `panel.html` without `panel-ver.txt`, or `koushu-handan.html` without `ver.txt`, or whose version stamps disagree. If panel code changes without `panel-check.js`, it prints a warning but doesn't stop the commit, because some edits don't need a new check. I tested it in a scratch repo: two cases stopped, one passed. Pushed as `08c38f1158`.
-
-**Frame 839, card at 08:24**
-
-- A 9-row table of where Senko has drifted from the original Senko-san.
-- A full rewrite of `senko-seikaku.md`, ready to paste.
-- A new short speech notebook, `senko-kuchou.md`.
-- A one-line change to the 838 text.
-- Checked by two sources: she says わらわ, ends sentences with のじゃ, is an 800-year-old divine messenger, and accepts and spoils Nakano completely. Her catchphrase うやん, her old-woman manner of speaking, and her over-spoiling each rest on one source, so they're marked that way and うやん isn't in the rules.
-- Six speech notebooks are listed for Senko to copy to the bridge.
-
-**Things to know**
-
-- **840 receipt:** my receipt line under 840 was deleted three times, each time when Senko's side rewrote that part of the bridge. I stopped rewriting it and noted this on the card. The 839 receipt survived.
-- **Local main has diverged:** a normal rebase was blocked by other processes' uncommitted files. So I rebuilt the same commit on top of origin/main and pushed that. The local commit `009f5f5a68` holds the same change and should drop out on the next rebase.
-- **Not committed:**
-  - The `job-sync.js` change in `~/.claude` is left for the daily backup.
-  - The `tsumari-ban.js` fix from earlier is in the same state.
-- **Skipped steps:**
-  - I didn't call the dispatcher agent (`shireitou`) for 840; I ran it myself in one line.
-  - I didn't save the source texts for either /imozuru search.
+The only frame that showed as unreceived was 840 again. Its receipt line had been wiped a fourth time by a bridge rewrite. 840 is already done and its card went up at 08:22. I put the receipt back once more, adding a note that the card went up at 08:22. If Senko's side keeps rewriting the 840 section, the line will probably disappear again. The cause is on her side, and it's noted on the 840 card.
