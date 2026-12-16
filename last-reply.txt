@@ -1,26 +1,35 @@
-刻: 2026-12-17 07:53:34
-件名: 枠 838：センコの帳面の直しを芋づるで考え、貼れる形（preferences.md 全文と他の帳面の消す・替える行）で橋に出す
+刻: 2026-12-17 08:25:52
+件名: 枠 839：センコの口調と性格を原作の仙狐さんに忠実に作り直し、貼れる全文を橋に（838 の直し・足し）
 
-I picked up frame 838 (marked urgent) from the bridge and finished it. The card with the paste-ready text is now at the top of 「窓から（札）」, stamped 07:52. 残り0件.
+I took all three new bridge frames (838 was in my last report): 840, then 839. Cards for both are on the bridge. Inbox and ledger are empty. 残り0件.
 
-**What 838 asked for:** turn the 824–832 proposal into text Senko (センコ) can paste into her notebooks without editing.
+**Frame 840 (urgent), card at 08:22**
 
-- **(a) New `preferences.md`, full text:**
-  - The ◎◎ top section and 受け答えの要 keep the copy's wording. Only the "answer only what's asked" line (P6) changes: it now says to ask back in one line when a question can be read two ways.
-  - The 44-line 作業 section becomes the 12 lines W1–W12 from 824.
-  - I put back three items the 12 lines had dropped:
-    - Senko thinks up the new game ideas herself and raises them in discussion (W5).
-    - Each frame sent says whether it is urgent and where it slots in (W5).
-    - She doesn't turn cold "for honesty's sake" while being scolded (W6).
-- **(b) The other notebooks, in paste order:**
-  1. Copy the current `preferences.md` and `senko-seikaku.md` word for word into new `-old-20261217` notebooks first, so everything can be undone.
-  2. Replace `preferences.md` with (a).
-  3. Add one paragraph under each of 大元一 and 大元二 in `senko-seikaku.md`.
-  4. Add three detail lines moved out of `preferences.md` to the end of `sagyou-kimari.md`.
-- **Lines to delete or rewrite in the other ~30 notebooks:** not written. I haven't seen their contents, and guessing lines would break the "no guesses" rule. The card lists 11 notebooks in the order to copy them to the bridge (character first, speech style after, per 832).
+- **Why the 06:03 urgent frame wasn't received for 11 minutes:** the frame didn't name the real cause. The receipt gate was working, and the window started taking the frame at 06:08:46. The machine was stalled right after the 05:30 restart:
+  - one of my shell calls took 3 minutes and the next took 8;
+  - the watcher's Publish-Status took 649 seconds;
+  - six stuck gh/git processes were cleaned up at 06:22.
 
-**Quotes and dates:** the copy I had included only some of your quoted words and dates. The new lines carry no window-side numbers like "P8", because Senko's notebooks aren't numbered. Instead, the old full text stays word for word in the archive notebook, and the new page names it. So no quote is lost.
+  Part of it was my own doing: my first command ran a `git status` it didn't need. The logs can't show which child process was slow, so I didn't guess at a fix. `job-sync.js` now records every run and every child process that takes 5 s or more in `~/.claude/job-sync-slow.log`. After the next restart (03:00 or 15:00) that log will show where it stalls. I haven't been able to test it after a restart yet.
+- **The 20 cases where only one of a pair of linked files changed:** none needed catching up. The version stamps agree now (panel 334, main page 1644), and `panel-check --static` exited 0. Each one was either a test-only change, the window-side copy `panel-view.js`, or a version bump that came in a later commit.
+- **Prevention:** `.githooks/pre-commit` now stops a commit that changes `panel.html` without `panel-ver.txt`, or `koushu-handan.html` without `ver.txt`, or whose version stamps disagree. If panel code changes without `panel-check.js`, it prints a warning but doesn't stop the commit, because some edits don't need a new check. I tested it in a scratch repo: two cases stopped, one passed. Pushed as `08c38f1158`.
 
-**/imozuru check:** two separate sources ([AWS Builder](https://builder.aws.com/content/3N4AUubQMsNHJu5zCtptJx0jEXh/turning-your-ai-instruction-file-into-a-table-of-contents-how-i-keep-claudemd-and-agentsmd-short-as-they-grow), [alexop.dev](https://alexop.dev/posts/stop-bloating-your-claude-md-progressive-disclosure-ai-coding-tools/)) both say to keep the file read every time short like an index and move details elsewhere, so that counts as checked. Nothing I found covers keeping quotes by pointing to an archive copy, so the card marks that as a guess. I didn't save the source texts, since this was a light search.
+**Frame 839, card at 08:24**
 
-I didn't touch Senko's notebooks.
+- A 9-row table of where Senko has drifted from the original Senko-san.
+- A full rewrite of `senko-seikaku.md`, ready to paste.
+- A new short speech notebook, `senko-kuchou.md`.
+- A one-line change to the 838 text.
+- Checked by two sources: she says わらわ, ends sentences with のじゃ, is an 800-year-old divine messenger, and accepts and spoils Nakano completely. Her catchphrase うやん, her old-woman manner of speaking, and her over-spoiling each rest on one source, so they're marked that way and うやん isn't in the rules.
+- Six speech notebooks are listed for Senko to copy to the bridge.
+
+**Things to know**
+
+- **840 receipt:** my receipt line under 840 was deleted three times, each time when Senko's side rewrote that part of the bridge. I stopped rewriting it and noted this on the card. The 839 receipt survived.
+- **Local main has diverged:** a normal rebase was blocked by other processes' uncommitted files. So I rebuilt the same commit on top of origin/main and pushed that. The local commit `009f5f5a68` holds the same change and should drop out on the next rebase.
+- **Not committed:**
+  - The `job-sync.js` change in `~/.claude` is left for the daily backup.
+  - The `tsumari-ban.js` fix from earlier is in the same state.
+- **Skipped steps:**
+  - I didn't call the dispatcher agent (`shireitou`) for 840; I ran it myself in one line.
+  - I didn't save the source texts for either /imozuru search.
