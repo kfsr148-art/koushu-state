@@ -1,16 +1,10 @@
-刻: 2026-12-16 09:57:27
-件名: 枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さない）
+刻: 2026-12-16 10:05:56
+件名: 枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）
 
-Panel v318 is pushed (8a7c044579) but not live yet. Its cloud check and deploy are running, registered as a wait; the watcher will wake me when they finish.
+The mid-work snapshot at 10:05 shows v318 with the 表の仕事 gauge visible during work, as intended.
 
-- **Local check:** `panel-check --static` passed in 114 s: 256 passes, 0 failures. That includes the new frame 771 test: the box hides when the job is closed, and still shows mid-work and at n/n before the card.
-- **Bridge:** I reread it as the watcher asked, and found no new frames.
+The no-work snapshot can only happen once nothing is running, which means after frame 772 finishes. So frame 771 stays parked: I'll post its card with both snapshots then. The automated test already covers the no-work case in the meantime.
 
-Next, once the public panel-ver.txt shows 318:
-1. Take a snapshot mid-work; the gauge should show.
-2. Post the card.
-3. Take a snapshot with no work; the box should be gone.
-
-The frame asks for both snapshots on the card. Because the second one can only exist after the card goes out, I'll add it to the card afterwards.
-
-Remaining: 1 item, frame 771 steps 6–7 (snapshots, then card).
+Remaining: 2 items.
+- **Frame 771:** only the no-work snapshot and the card are left.
+- **Frame 772:** two helpers are researching in the background. One maps how the game loads voices today and what makes up the 803 MB. The other checks GitHub Pages limits, whether a separate repo really gets its own 1 GB, and whether loading audio from another Pages address needs CORS or costs speed. Once both report, I'll compare options and build.
