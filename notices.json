@@ -1,5 +1,12 @@
 [
     {
+        "title":  "👀 見てください（返事不要）",
+        "time":  1797389661,
+        "message":  "枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さない）\n司令塔：記録なし。刻：着手 09:48／最初の書き込み 09:51（考え 3分）／commit 09:56〜11:17（書き込み 86分）／札 11:51。袋：19件読んだ（70-js-stateline-head-tick.js.part・yoso.md・static.sh・vsize.js）。割った形：2本：元を探す（窓）とよその作りの調べ（hataraki-2）を並べる／順：作りは窓一本（panel-core→panel-view→部品は同じ組み立てを通る）。帳 A を引いた。枠 771：仕事が閉じた（段が全部済み・今の仕事を始めた後に札が出た／今の仕事が無い）時は、表の仕事の箱（ゲージ）を毎回ひとりでに出さない（panel v318）。札の前の n/n と最中は今まで通り出る。panel-check --static 256件 PASS（新しい試し込み）・公開 panel-ver.txt 318\nファイル: parts/panel/70-js-stateline-head-tick.js.part parts/panel/30-ver.html.part panel.html panel-core.js panel-ver.txt panel-check.js\n実測: panel-check --static 256 PASS・114秒・公開 panel-ver.txt 318\n実機: 返事パネルを開き、仕事が済んで札が出た後は表の仕事の箱が出ず、仕事の最中はゲージが出れば合格",
+        "eid":  "e1797389658",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）",
         "time":  1797387353,
         "message":  "止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
