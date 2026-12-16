@@ -1,12 +1,22 @@
-刻: 2026-12-16 23:54:20
-件名: 枠 811【急ぎ】：残り N件を終了予定と同じ行・同じ字の大きさに（808 の仕上げ漏れ）
+刻: 2026-12-17 00:01:31
+件名: 枠 812【急ぎ】：毎日の再起動を 3 時から 5 時半へ（合わせてある予定もずらす）
 
-I fixed and pushed the urgent frame 811 and a fix for 809. Neither is live yet: the panel online is still v329, and v331 is waiting on its cloud check.
+I haven't moved the reboot: the 03:00 restart is still in place, so tonight's 03:00 restart will still cut off any running work. When I tried to rewrite the schedule (and back it up first), the permission check blocked the command. I didn't retry it or find another way around it.
 
-- **Why v330 never went live:** the cloud check rejected it. My new くわしく label used 「いま：」, a prefix retired in v176 that a browser check still forbids. The current step now starts with 「▶ 」, and the static checks pass again. The browser part of the check only runs in the cloud.
-- **811 (remaining count beside the finish time):**
-  - **Cause:** the finish-time element was set to take a whole line, so 「残り N件」 fell onto the next line. It also kept the header's larger 18px font.
-  - **Fix:** both are now on one line, 「終了予定 23:50・残り 12件」, in the same blue, 11px bold. On a narrow screen it can only break between the two parts, never inside the time or the count.
-  - The static checks pass and it's in v331.
+I read the current schedule and posted card 812 on the bridge with the times I'd use:
 
-I've registered the cloud wait for v331 (c04765ea4f). Once the live panel shows 331, I'll post the four remaining cards: 797・807・808, 810, 809 and 811.
+| Task | Now | Change to |
+|---|---|---|
+| ClaudeDailyReboot (the restart) | 03:00, retries every 30 min for 1.5 h | 05:30, same retries (last try 07:00) |
+| ClaudeEdgeSweep | 03:00 | 05:30 |
+| ClaudeAfterReboot (post-restart check) | 03:10 | 05:40 |
+| ClaudeUpdate | 02:40 (and 14:40) | 05:10 (14:40 unchanged) |
+| ClaudeHomeBackup | 05:00 | 04:30, so it isn't running at 05:30 |
+| Quiet band in `tools/stall-ring.js` | 03:00–03:15 | 05:30–05:45, changed together with the schedule |
+| Windows cleanup/maintenance | 03:20 | Unchanged (needs admin, harmless) |
+
+These tasks run at normal user level, so no admin prompt is needed. The script that backs up these five tasks first and then moves them is ready at `C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/w812-move.ps1`.
+
+Panel v331 (809 and 811, plus the fix for v330's failed check) is still in its cloud check; the live panel shows v329. Once it shows 331 I'll post the four waiting cards: 797・807・808, 810, 809 and 811.
+
+The schedule change needs your permission: tell me "812 の予定表を書き替えてよい" and I'll run the script, move the quiet band and confirm the next restart time.
