@@ -1,13 +1,13 @@
 {
- "at": 1797410462,
+ "at": 1797455442,
  "third": [
   {
    "key": "panel.html｜function imgWhy｜1797247951",
    "file": "panel.html",
    "part": "function imgWhy",
-   "n": 7,
-   "nAll": 26,
-   "nAdd": 19,
+   "n": 10,
+   "nAll": 39,
+   "nAdd": 29,
    "why": [
     "panel v301 枠 566：表の仕事の箱の行を一つの一覧 omoteRows() から描く（見た目は変えない・291通りで違い0）・行を足す時は一覧に一行だけ／溜まり場の三度",
     "panel v303 枠 569 二：古さは state.json の aliveSec（15分＋3分）を引いて数える（見張りは中身が同じなら書かず押さない・15分に一度だけ打ち直",
@@ -42,6 +42,166 @@
   }
  ],
  "oneSided": [
+  {
+   "key": "230e2e100｜panel-check.js",
+   "sha": "230e2e100",
+   "s": "panel v332 枠 822：くわしくの枠の名も漢数字を数字に（lab が wakuNum を通す）・閉じた枠の台帳は数えない（job-sync count）",
+   "changed": "panel-core.js",
+   "missing": "panel-check.js",
+   "conf": 85
+  },
+  {
+   "key": "11e512e7b｜panel-check.js",
+   "sha": "11e512e7b",
+   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
+   "changed": "panel-view.js",
+   "missing": "panel-check.js",
+   "conf": 81
+  },
+  {
+   "key": "11e512e7b｜panel-ver.txt",
+   "sha": "11e512e7b",
+   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 81
+  },
+  {
+   "key": "11e512e7b｜panel.html",
+   "sha": "11e512e7b",
+   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 81
+  },
+  {
+   "key": "c04765ea4｜panel-ver.txt",
+   "sha": "c04765ea4",
+   "s": "panel v331 枠 809 の直し：くわしくの今の段の頭は「▶」（v176 でやめた「いま：」を使わない・雲の検査が落ちた元）",
+   "changed": "panel.html",
+   "missing": "panel-ver.txt",
+   "conf": 95
+  },
+  {
+   "key": "c04765ea4｜panel-ver.txt",
+   "sha": "c04765ea4",
+   "s": "panel v331 枠 809 の直し：くわしくの今の段の頭は「▶」（v176 でやめた「いま：」を使わない・雲の検査が落ちた元）",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
+   "key": "fbce549ba｜panel-check.js",
+   "sha": "fbce549ba",
+   "s": "panel v327 枠 803：要点は X の動画も受ける（雲 x-honyaku に mode=yoyaku・3〜4 行と声）",
+   "changed": "panel-core.js",
+   "missing": "panel-check.js",
+   "conf": 85
+  },
+  {
+   "key": "cb3628a1f｜panel-check.js",
+   "sha": "cb3628a1f",
+   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
+   "changed": "panel-view.js",
+   "missing": "panel-check.js",
+   "conf": 81
+  },
+  {
+   "key": "cb3628a1f｜panel-ver.txt",
+   "sha": "cb3628a1f",
+   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 81
+  },
+  {
+   "key": "cb3628a1f｜panel.html",
+   "sha": "cb3628a1f",
+   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 81
+  },
+  {
+   "key": "273221109｜panel.html",
+   "sha": "273221109",
+   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "273221109｜panel-ver.txt",
+   "sha": "273221109",
+   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
+   "key": "273221109｜panel-ver.txt",
+   "sha": "273221109",
+   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 81
+  },
+  {
+   "key": "273221109｜panel.html",
+   "sha": "273221109",
+   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 81
+  },
+  {
+   "key": "f4fe344ad｜panel.html",
+   "sha": "f4fe344ad",
+   "s": "panel v324 枠 792：panel-check の下の行の数を三本から二本（取得の刻・最後の合図）へ合わせた",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "f4fe344ad｜panel-ver.txt",
+   "sha": "f4fe344ad",
+   "s": "panel v324 枠 792：panel-check の下の行の数を三本から二本（取得の刻・最後の合図）へ合わせた",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
+   "key": "00748609c｜panel.html",
+   "sha": "00748609c",
+   "s": "枠 773・781：panel-check の並びの試しで、隠れたヨシ待ちの箱が「訳す」に場所を譲った時は訳すを二つ目として測る（雲の検査 A・B の落ち）",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "00748609c｜panel-ver.txt",
+   "sha": "00748609c",
+   "s": "枠 773・781：panel-check の並びの試しで、隠れたヨシ待ちの箱が「訳す」に場所を譲った時は訳すを二つ目として測る（雲の検査 A・B の落ち）",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
+   "key": "4a3d95b5b｜panel.html",
+   "sha": "4a3d95b5b",
+   "s": "枠 782：返事パネルの終わりの見込みを、段が済むたびに計り直し・割り込みの間は時計を止める形（endat.js の liveEnd）に。後から当てた外れ 中央 22→10分・p9",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "4a3d95b5b｜panel-ver.txt",
+   "sha": "4a3d95b5b",
+   "s": "枠 782：返事パネルの終わりの見込みを、段が済むたびに計り直し・割り込みの間は時計を止める形（endat.js の liveEnd）に。後から当てた外れ 中央 22→10分・p9",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
   {
    "key": "6bcc3e7fa｜koushu-handan.html",
    "sha": "6bcc3e7fa",
@@ -80,7 +240,7 @@
    "s": "panel v316 枠 765：panel-check ⑤の五 は下の三行をくわしくを開いた形（kw-open）で測り、閉じた時は出ない事を足す（雲の A で 3 件落ちた分を前",
    "changed": "panel-check.js",
    "missing": "panel.html",
-   "conf": 88
+   "conf": 86
   },
   {
    "key": "223f03417｜panel-ver.txt",
@@ -88,7 +248,7 @@
    "s": "panel v316 枠 765：panel-check ⑤の五 は下の三行をくわしくを開いた形（kw-open）で測り、閉じた時は出ない事を足す（雲の A で 3 件落ちた分を前",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 86
+   "conf": 84
   },
   {
    "key": "ebb434e87｜panel.html",
@@ -96,7 +256,7 @@
    "s": "枠 757：パネルの検査を A／B に割って並べ（PC_PART・matrix）、本体の検査と声の漏れ 9 本は声の中身を取らず名だけ空のファイルで置き、印（check-pass）",
    "changed": "panel-check.js",
    "missing": "panel.html",
-   "conf": 88
+   "conf": 86
   },
   {
    "key": "ebb434e87｜panel-ver.txt",
@@ -104,7 +264,7 @@
    "s": "枠 757：パネルの検査を A／B に割って並べ（PC_PART・matrix）、本体の検査と声の漏れ 9 本は声の中身を取らず名だけ空のファイルで置き、印（check-pass）",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 86
+   "conf": 84
   },
   {
    "key": "840d51a0a｜panel-ver.txt",
@@ -120,7 +280,7 @@
    "s": "panel v310 枠 748：雲の検査（箱が使用量の直後）に合わせ、仕事が無い時の箱を表の仕事の箱のすぐ下へ移した",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 86
+   "conf": 84
   },
   {
    "key": "589887427｜panel-ver.txt",
