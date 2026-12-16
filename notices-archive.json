@@ -1,5 +1,11 @@
 [
     {
+        "title":  "🪟 雲待ちに登録できません（走りが拾えない・w685-gate）",
+        "time":  1797021342,
+        "message":  "件名: 枠 685：雲の試し w685（雀魂でない画面の断りが新しい字と声で返るか）\n走りの一覧を引いても、workflow=w685-gate.yml・repo=koushu-handan・sha=HEAD の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
+        "eid":  ""
+    },
+    {
         "title":  "🔗 新しい線",
         "time":  1797015092,
         "message":  "https://claude.ai/code/session_012aGgAFWyhqdmrebC3QxaPa\n\nCode タブ：引き継ぎは試していない（claude-loop は新しい会話で立てた。pick-resume.log を見る）\n\n窓の claude（pid 1564,10624）の remote-control の宛先です。\n＊記録は ~/.claude/inbox-watch.log。\n",
@@ -292,11 +298,5 @@
         "time":  1796929591,
         "message":  "枠 631：再起動の後の受け口を確かめ、/mascot の URL を送り直す\n司令塔：記録なし。刻：着手 03:48／最初の書き込み 04:03（考え 14分）／commit 03:56（書き込み 0分）／札 04:04。袋：2件読んだ（w631-test.js・card631.txt）。割った形：割らない：急ぎ・同じ受け口に触る段が続くので窓が一本で。631 済み：再起動の後は元の受け口（マスコットなし）が起きていた。元を止め、スタートアップを gate-w625 へ向け替え（前の2つは backup-w631 へ）。今の番地へ POST→200 audio/mp4 199103B 6.0秒・/mascot 200・ntfy に 04:03:13 の URL が届いた。札は橋 04:04\nファイル: %LOCALAPPDATA%\\uxplay-extra\\backup-w631\\・Startup\\MahjongPhoneGateW625.vbs・phone-gate-off.txt\n実測: POST 200 6.0秒・/mascot 200・ntfy 1通\n実機: iPhone：04:03 の知らせを押す→Safari で /mascot→小窓→雀魂→丸い釦で小窓の子が替われば合格（人手待ち）",
         "eid":  "e1796929588"
-    },
-    {
-        "title":  "🪟 窓が止まっています（打ち込んでも進まない・受信箱の一番古い行 12-11 03:52）。Codeタブに一言打ってください",
-        "time":  1796929195,
-        "message":  "🪟 窓が止まっています（打ち込んでも進まない・受信箱の一番古い行 12-11 03:52）。Codeタブに一言打ってください\n",
-        "eid":  ""
     }
 ]
