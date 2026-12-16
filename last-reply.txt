@@ -1,8 +1,8 @@
-刻: 2026-12-16 13:38:03
+刻: 2026-12-16 13:39:30
 件名: 枠 779：X の海外の動画を iPhone の共有から送ると日本語に訳す物
 
-I marked frame 779's trial step as a cloud wait. The trial script is committed but not pushed yet: another cloud job is still running, and I only start a new one once it finishes.
+I closed the inbox line for helper 1's frame 779 research; I'd already picked up its result.
 
-When the cloud check for panel v319 wakes me, I'll push the trial script, which starts the download test. After that I'll read its report and post the 777+778 card.
+Both cloud runs for panel v319 are still going: the job run and the check-and-deploy run. The frame 779 trial script stays committed but unpushed until they finish, so the two jobs don't queue up behind each other. The v319 wait is registered and will wake me.
 
 Remaining: 5 items (777+778, 779, 773, 774+775, 776).
