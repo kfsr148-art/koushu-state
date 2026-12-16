@@ -1,12 +1,21 @@
-刻: 2026-12-16 18:14:26
+刻: 2026-12-16 18:29:15
 件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Game v1643 and the panel changes still aren't live. Some lines still have no voice, because the game picks some of its wording at random. Each collection run reaches a different handful of rare lines: the run that just finished found 23. Of the 20 lines the last deploy check flagged, 11 weren't among those 23.
+Frame 783 is built and its card is on the bridge, but it isn't live yet. The deploy is still blocked by frame 773's missing voices.
 
-I've started a cloud job that runs the collection 6 times on the four affected dialects (Osaka, Hakata, Aomori, Miyazaki) and combines the results. It should take about 25 minutes, and the wait is registered. When it finishes, I'll merge its list with the 23 lines and make one voice batch from the combined list.
+**Frame 783:** opening 「くわしく」 now shows a "段の中" section under the current job. It lists what has happened inside the current step, newest first, with times:
+- each cloud run started, numbered
+- how many voices have been made so far
+- each run that passed (green) or failed (red)
 
-The test fix for the 「訳す」 slot is also being checked in the cloud right now.
+The panel's closed view (heading, gauge, buttons) is unchanged. A helper's research backed this design over a mini-gauge, since nobody knows in advance how many retries a step will need. It reads only records the VAIO already keeps.
 
-Even six runs may not catch every rare line, since the deploy check also samples at random. The lasting fix would be to make the collection cover every random wording choice. That's outside this frame, so I'll note it on the 773 card.
+The two screenshots the frame asked for come from frame 773's real records:
+- `reports/w783-1805.png` (18:05) shows 2 lines.
+- `reports/w783-1826.png` (18:26) shows 4 lines.
+
+Static panel checks pass (260). Cloud-run jobs aren't covered yet: a long step done by hand in this session still shows no events.
+
+**Frame 773:** the cloud collection that runs 6 times on the four dialects is still going. The fixed panel browser tests now pass in the cloud, so the voices are the only blocker. Once those are made, game v1643 and panels v321/v322 (with frame 782's change) go out together.
 
 Remaining: 1 frame (773).
