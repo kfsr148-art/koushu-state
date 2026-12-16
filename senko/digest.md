@@ -1,4 +1,4 @@
-# 写した刻 2026-12-17 02:15:55（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-17 02:19:25（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -15,7 +15,26 @@ VAIOの写し：書いた刻 2026-12-17 02:13:39／番地 senko/snap-ring/202612
 雲の落ちた走り：無し
 一番古い待ち：無し
 
-書いた刻：2026-12-17 02:15:55／読み印：2026-12-17 01:50:23／札 2件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-17 02:19:25／読み印：2026-12-17 01:50:23／札 3件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## ✅ 終わりました（返事不要）｜12-17 02:19
+
+この間にまとまった知らせ 2本
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 822【急ぎ】・821：パネルの漢数字の枠番号と閉じた枠が残る・片付いた異変を消す
+触ったファイル（43）：.github/workflows/x-honyaku.yml・C:/Users/user/.claude/job-steps.txt・parts/panel/70-js-stateline-head-tick.js.part・panel-check.js・C:/Users/user/.claude/job-sync.js・reports/w775.md・C:/Users/user/.claude/kumo-set.ps1・C:/Users/user/.claude/yoshi-btn-recv.js・parts/panel/20-body.html・parts/panel/95-js-pullstate-tail.js.part・endat.js・reports/w782.md ほか31件
+押した sha：（記録に無い）
+操作の数：317
+最後の言葉：Writing the 822 card now. 821 stays queued, and 823 goes next as the urgent one.
+
+［✅ 終わりました（返事不要）］
+枠 833【急ぎ】・834：要点の釦がペーストを押しても送れない
+
+完了: 司令塔：記録なし。刻：着手 01:49／最初の書き込み 01:50（考え 1分）／commit 02:11（書き込み 21分）／札 02:13。袋：4件読んだ（w824-research.md・w823-cases.md・95-js-pullstate-tail.js.part・card833.md）。割った形：割らない：panel の一つの釦の流れ。枠 833・834・835：要点の見分けを広げ・見分けられない写しを受け口へ控え・吹き出しの間は異変を塗らない（panel v333・5901838019）
+ファイル: panel.html・parts/panel/95・30・panel-core.js・panel-ver.txt・panel-check.js・~/.claude/yoshi-btn-recv.js
 
 ## ✅ 終わりました（返事不要）｜12-17 01:58
 
