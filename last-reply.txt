@@ -1,20 +1,8 @@
-刻: 2026-12-16 09:17:44
+刻: 2026-12-16 09:18:01
 件名: 枠 770：済んだ人手待ち（start-gate-setup を開く）をパネルのオヌシの一手から消す
 
-Frame 770 isn't finished yet: the start-gate-setup line is closed in the ledgers, but I haven't seen it disappear from the panel.
+That reminder was stale, so I've marked it done: frame 770 was received at 09:08:37, and its ledger row is right (the frame 770 head).
 
-**What I changed:** the line lived in two ledgers.
-- **Frames 659/660 stacked job:** I closed step 8 with job-sync `drop`. A dry run showed it changes only that line.
-- **Unsorted ledger (`未分け.txt`, line 20):** this is the copy the panel actually reads. It has no frame stamp, so `drop` can't reach it. I marked it done with a single Edit, in the same format.
-
-Both entries give your words as the reason: 「済み：本人 12-16 09:06『もう使えている』」. I didn't touch the receiver, phone-gate-kit, the gauge or the buttons.
-
-**Why it isn't confirmed:** the watcher has been stuck in one status build since 09:09:24, so the panel hasn't been updated. The cause is a speed problem worth fixing next:
-- On every cycle, the watcher's stall check (`Get-WorkKind` in `kumo-wait.ps1`) runs `git diff HEAD --name-only` on koushu-handan.
-- That repo has hundreds of modified voice files, so git re-reads them all each time. This run has taken 8+ minutes with the disk saturated and git using 600 MB.
-- It probably accounts for most of the usual 20–45 s build time too.
-- I didn't stop that git process; I only stop programs I started.
-
-A background check now watches state.json, capped at 20 minutes, and the watcher will wake me when the line is gone. Then I'll take a snapshot of the live panel and post the card.
+Frame 770 isn't finished. The watcher is still stuck in the slow `git diff` that started at 09:09:24, so the panel hasn't been updated yet. The background check is still watching state.json and will wake me when the line is gone. Then I'll take a snapshot of the live panel and post the card.
 
 Remaining: 1 item, frame 770 steps 3–4 (confirm on the panel, then card).
