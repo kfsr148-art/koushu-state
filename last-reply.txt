@@ -1,28 +1,10 @@
-刻: 2026-12-17 02:42:33
+刻: 2026-12-17 02:54:27
 件名: 枠 587：配る用のショートカットのリンクを説明書に置く（中身の確かめ・二つの質問の図・白枠を落とす）
 
-Every queued frame is now closed. One thing isn't done: the cloud check on the v1644 game build is still running, so v1644 isn't live yet. A cloud wait is registered, and when the check finishes I'll confirm the live version and add a line to the 775 card.
+Game version 1644 is still not live. Its cloud check failed once, I fixed the cause, and the re-run is in progress.
 
-- **821 (clear 異変 once resolved):** I changed the watcher script, `tsumari-ban.js`, which writes these lines.
-  - "番が起こし直した" disappears once the window uses a tool after the restart.
-  - "急ぎが割り込めない" disappears once a later bell's frame has been taken from the bridge, or once the frame N that a watcher-raised fix frame was about is no longer the current job.
-  - Real stalls still show, and the 804・805 thresholds are unchanged.
-  - Sandbox tests behaved as intended, and the card (bridge rev 2117) has the clear condition for each kind of 異変.
-- **775 item 6 (the shelf 42 advice sift):** this is in game version 1644 (commit c35e99f335, pushed).
-  - Single honour tiles are now discarded north/west first, then south/east, then dragons.
-  - When the "dye one suit" advice line is showing, the suggested discard is an off-suit number tile, so it matches the line.
-  - A dragon triplet no longer triggers "you have a pair, call it when it comes out".
-  - A wind pair no longer triggers "this hand can't win as it is".
-  - Two review items needed nothing: the 3-pair chiitoitsu line already argues against it, and the garbled phrase is no longer in the game.
-  - All 10 review hands came out as expected, and all 7 scripts pass the syntax check.
-  - serifu.txt was regenerated: only line numbers moved, 0 tone mix-ups. I didn't touch `analyze()`, `bestShapeOneSuit`, any dialogue text or any voices.
-  - Card is at rev 2118.
-- **587 (put the shortcut link in the manual):** closed without doing it. Frame 671 (v1612) had already taken the shortcut instructions out of the manual, so 587's steps contradict your later decision. Card is at rev 2119. If you still want it, say "587 をやり直して".
-- **Panel:** v334 is live.
-- **824–832:** marked done in the ledger against the 824 card.
-
-**For you to check on a device:**
-- On an attacking hand whose lone honour tiles are east, south and north, the gold frame should land on north.
-- On a hand with three red dragons (中), 一姫's "対子があるにゃ" line should not appear.
+- **Why it failed:** one check compares 16 fixed hands against stored expected answers. One hand, 19m19p19s1234567z (all seven honour tiles single), now suggests discarding west instead of east. That is the intended north/west-first order from the 775 item 6 fix, and it was the only hand that changed.
+- **What I changed:** I updated that one stored answer in `first-sense-base.json` and added a note in `check.js` saying why. The same thing was done for an intended change in v1473. Commit e51c0d2756 is pushed.
+- **What's next:** a cloud wait is registered. When the check passes, I'll confirm the live `ver.txt` reads 1644 and add a line to the 775 card. If it fails again, I'll fix forward rather than roll back.
 
 Remaining: 0 frames.
