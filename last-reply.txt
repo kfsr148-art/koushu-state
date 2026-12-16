@@ -1,15 +1,8 @@
-刻: 2026-12-16 19:08:52
+刻: 2026-12-16 19:19:27
 件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Game v1643 and the new panel versions still aren't live: voices are still missing for some rare lines.
+The 51 voices came out with none missing. They're merged, and the voice list now has 39,995 entries. That's pushed, and the deploy check (`check.yml`) is now testing it, with a wait registered (about 25 minutes). I restored the local `reports/voice-kana.tsv` exactly as it was after the merge.
 
-I've started a voice run for 51 missing lines (about 12 minutes; wait registered):
-- 47 lines from the three-pass collection plus the earlier run, with duplicates removed.
-- 4 lines that only the deploy check found. Their text was short enough to survive the log's 40-character cut, and each one hashes back to its voice name.
-- The fifth line the check found is cut off in the log, so it isn't included.
-
-When the run finishes, I'll pull the voices in, rebuild the voice list, push, and watch the deploy check.
-
-The underlying cause is that the collection script fixes only one of the game's five random choices. The rest it reaches only by chance, so rare lines keep turning up. New finds are tailing off, but the next check may still flag a few lines. That fifth line is one of them. The lasting fix is to make the script cover every random choice. That's outside frame 773, so I'll put it on the 773 card.
+If the check passes, game v1643 and panels v321/v322 (with frame 782's change) go live together, and I'll confirm the live versions. If it finds a few more rare lines, I'll add those whose text is under the log's 40-character cut straight from the check's log and make another small batch.
 
 Remaining: 1 frame (773).
