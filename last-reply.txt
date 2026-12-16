@@ -1,43 +1,20 @@
-刻: 2026-12-16 01:27:19
-件名: 枠 769：割り振りを変えた割にまだ遅い。速さが縮まなかった訳と直し方を /imozuru で調べて直す
+刻: 2026-12-16 09:17:44
+件名: 枠 770：済んだ人手待ち（start-gate-setup を開く）をパネルのオヌシの一手から消す
 
-I've fixed the slowness from frame 769: after a step finishes, the status now gets pushed to the phone panel in about 3 seconds instead of a median 107. That rests on only 2 measured steps, so it's still rough.
+Frame 770 isn't finished yet: the start-gate-setup line is closed in the ledgers, but I haven't seen it disappear from the panel.
 
-**Why frame 767 didn't make it faster:**
-- **Push requests were thrown away.** When the hook asked for an immediate push but 60 s hadn't passed since the last one, the watcher deleted the request anyway. That step then waited for the 90 s maximum.
-- **Steps weren't treated as urgent.** Finishing a step waited to be bundled with other changes, so it was never pushed right away.
-- **Push collisions stall the watcher.** When a push collides with another script writing to the same repo, the watcher can freeze for up to 90 s (177 s once at 22:28). This one isn't fixed yet.
+**What I changed:** the line lived in two ledgers.
+- **Frames 659/660 stacked job:** I closed step 8 with job-sync `drop`. A dry run showed it changes only that line.
+- **Unsorted ledger (`未分け.txt`, line 20):** this is the copy the panel actually reads. It has no frame stamp, so `drop` can't reach it. I marked it done with a single Edit, in the same format.
 
-The 34 s in the frame 767 card came from a 6-event window. Across the 10 steps between 22:01 and 00:53, the real median was 107 s.
+Both entries give your words as the reason: 「済み：本人 12-16 09:06『もう使えている』」. I didn't touch the receiver, phone-gate-kit, the gauge or the buttons.
 
-**Options I compared:** I researched how other systems handle this (9 sources: lodash, MDN, the TCP Nagle algorithm RFC, GitHub docs). The common pattern is "send the first change immediately, bundle the rest". I compared four options:
-- **Shorten the wait times.** Rejected: requests would still be thrown away, and pushes would go back up.
-- **Send immediately at each step.** Chosen; see below.
-- **Move pushing out of the watcher's loop.** Postponed: it undoes frame 767's single-pusher design.
-- **Have the phone read GitHub's API directly.** Rejected: capped at 60 reads an hour.
+**Why it isn't confirmed:** the watcher has been stuck in one status build since 09:09:24, so the panel hasn't been updated. The cause is a speed problem worth fixing next:
+- On every cycle, the watcher's stall check (`Get-WorkKind` in `kumo-wait.ps1`) runs `git diff HEAD --name-only` on koushu-handan.
+- That repo has hundreds of modified voice files, so git re-reads them all each time. This run has taken 8+ minutes with the disk saturated and git using 600 MB.
+- It probably accounts for most of the usual 20–45 s build time too.
+- I didn't stop that git process; I only stop programs I started.
 
-**What changed:**
-- `job-sync.js` now leaves a "push now" mark at every step event.
-- `inbox-watch.ps1` pushes marks and big changes once 20 s have passed since the last push. A mark is cleared only when the push succeeds or there's nothing to push.
-- Both files pass their syntax checks, and are backed up as `.bak-1216-769`. The watcher was restarted at 00:53:22.
+A background check now watches state.json, capped at 20 minutes, and the watcher will wake me when the line is gone. Then I'll take a snapshot of the live panel and post the card.
 
-**Before, after 767, after 769** (same measuring scripts):
-
-| | Before 767 | After 767 | After 769 |
-|---|---|---|---|
-| Step → first push (median) | 22 s | 107 s | 3 s |
-| Pushes per hour | 57.8 | 37.5 | 26.2 |
-| Push failures | 81 lines | 0 | 0 |
-
-The 3 s figure is from the warm step at 01:23:34. The first step after the restart took 31 s because that cycle was a cold start. The 25-minute measuring window had no steps in it, because I was only waiting on the measurement. I'll add the steps from the next frames to firm up the number.
-
-Gauge, buttons, the 03:00 reboot and the panel's look are unchanged. Including the measurement window, it took about 40 minutes against a 60-minute estimate.
-
-`reports/w769.md` is pushed (a855c25b54), and the card is posted on the bridge and the panel.
-
-**Check on the phone:** while work is in progress, the "表の仕事" gauge (n/M) should move forward within a minute of each step finishing.
-
-Remaining: 0. Speed-up items still open:
-- the stall when pushes collide;
-- the 20–45 s it takes to build the status each cycle;
-- changes other than step events still wait up to 90 s.
+Remaining: 1 item, frame 770 steps 3–4 (confirm on the panel, then card).
