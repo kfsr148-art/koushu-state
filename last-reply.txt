@@ -1,17 +1,34 @@
-刻: 2026-12-16 11:21:51
-件名: 枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）
+刻: 2026-12-16 11:53:34
+件名: 枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さない）
 
-Frame 772's card isn't posted yet: the first attempt to put the 36,000 set-aside voice-file changes back failed, so I'm restoring them a second way.
+Both frames are done, with their cards on the bridge. The game site is down from 803 MB to 77 MB, and voices load as fast as before.
 
-**Why the first attempt failed:** git refused the full restore because 48 files have changed since the stash was taken. Those are mainly files the watchers rewrite, like `state.json`, `board.json` and `notices.json`, plus 41 voice files. Restoring everything would have overwritten their newer contents.
+**Frame 772 (voices moved to a separate repo):**
+- **Size:** voices now come from a new public repo, `koushu-voice`, which serves 726 MB. Game v1642 is live; the live version file says 1642 and the cloud's post-deploy test passed.
+- **Speed, same 12 voices:**
 
-**What's running now:** a detached job copies back only the stashed files that haven't changed since, about 36,000 voice files. It's registered as a wait.
-- The 48 changed files keep their current contents.
-- Files that had been deleted, the old w707 and w729 reports, are not deleted again. They'll simply still be there.
-- The stash itself stays in place (e825b946), so nothing is lost if this fails too.
+  | | Before | After (two runs) |
+  |---|---|---|
+  | First load (median) | 219 ms | 207 / 216 ms |
+  | Repeat load (median) | 23 ms | 26 / 21 ms |
+  | Failed | 0 | 0 |
 
-When the job reports a clean result, I'll post the frame 772 card. Then I'll do frame 771's snapshot of the panel with no work running and post its card.
+- **Still unconfirmed:** a voice actually playing in the live game. These are direct file-load timings only.
+- **New voices lag:** after a voice build, a new voice takes up to about 20 minutes to reach the voice repo.
+- **To undo:** delete the two `PACK_MODE: novoice` lines in `check.yml` and `state-deploy.yml`, then push.
+- **Restore after the stopped rebase:**
+  - The rebase that stopped partway had set aside about 35,000 uncommitted voice files. I copied back the 35,625 files that hadn't changed since; they now match the stash exactly.
+  - The 48 files the watchers rewrote in the meantime keep their newer contents.
+  - The old w707 and w729 reports that had been deleted are back on disk; I didn't delete them again.
+  - The stash (e825b946) is still in place.
 
-Remaining: 2 items.
-- **Frame 772:** finish restoring the working tree, then the card.
-- **Frame 771:** the no-work snapshot, then the card.
+**Frame 771 (panel v318):** once a job's steps are all done and its card is out, the progress box no longer appears on its own. While work is running, the gauge still shows.
+- Both cases are confirmed on the live panel: the gauge at 10:05 mid-work, and no box at 11:51 after frame 772's card.
+- The quick panel check passed all 256 items.
+- The snapshots are pushed as `reports/w771-saichu-live.png` and `reports/w771-nashi-live.png`.
+
+**To check on your phone:**
+- Open the game and confirm the advice voice and the verdict voice play as before.
+- Open the reply panel and confirm the progress box is gone after a card, and the gauge shows while a job runs.
+
+Remaining: 0. The ledger rows still listed for 761, 762 and the three bells were all closed earlier, as done or with no frame to take.
