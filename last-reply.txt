@@ -1,14 +1,6 @@
-刻: 2026-12-16 20:21:10
+刻: 2026-12-16 20:41:55
 件名: 枠 787：返事パネルの釦から YouTube の要点を3〜4行で知らせに・声を添付で（字幕の無い動画も）
 
-I've taken frame 787 (YouTube summaries). A helper is checking four things, each confirmed by two separate sources:
-- whether YouTube blocks downloads from GitHub's cloud machines, and whether the VAIO's home connection gets through
-- how to handle videos without captions: take the audio on the VAIO and transcribe it in the cloud
-- whether an audio file attached to an ntfy notification plays on the iPhone
-- how to generate the spoken version in the cloud
-
-I'll decide how to build it once that comes back.
-
-784's voice run for the last 16 lines is still going in the cloud, with its wait registered. When it finishes, I'll go back to 784 to merge the voices and check the deploy.
+Status: the merge that brings in 784's 16 voices is still writing files and was pushed into the background. Once it finishes I'll restore the local voice-kana file and push 784 and 787 together, then run the YouTube test.
 
 Remaining: 784 (with 773 under it) and 787.
