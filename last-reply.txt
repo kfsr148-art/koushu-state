@@ -1,21 +1,10 @@
-刻: 2026-12-16 16:38:16
+刻: 2026-12-16 17:04:18
 件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Frames 780 and 781 are done and carded. Frame 773's fourth voice run is still going, so the new game version and the panel changes still aren't live.
+Game v1643 still isn't live: the fourth voice run failed the reading check again on the same line, 「やり直しゅよー」. So panels v320 and v321 haven't gone out either.
 
-**Frame 780 (window waking after cloud runs):**
-- **What it shows:** when 773's third voice run ended at 16:32:24, the watcher saw it at 16:32:51 and the window woke at 16:33:03. It then fixed the next problem and started the fourth run without being told.
-- **What I fixed:** runs started more than 15 minutes before registration were skipped even while still running. The fix is in `kumo-set.ps1`. One of today's three failed registrations was my own mistake (I gave the wrong commit).
+The cause was that the re-run list (`voice-plan/redo.txt`) holds its own copy of each line's text, and that copy overrides the main script. I had fixed the line only in the main script. I've now written 「ヤリナオシュヨー」 in the re-run list as well and started a fifth run at 17:04, with the wait registered. It takes about 25 minutes.
 
-**Frame 781 (「訳す」 button):**
-- I sent the same signal the button sends, at 16:20:28. The translation notification arrived at 16:26:53 (HTTP 200), 6 min 25 s later.
-- The translation used 3,504 Haiku output tokens, about $0.004 at API prices.
-- It isn't public yet (see 773 below), and nobody has pressed it on the iPhone.
-
-**Frame 773 (game v1643 voices):**
-- The third run made all 2,893 voices, but the reading check stopped the push again on the same line, 「やり直しゅよー」.
-- My earlier fix had gone into the reading-fix table, which only the check reads; the voice-making step doesn't use it.
-- I wrote the phrase as katakana 「ヤリナオシュヨー」 directly in the voice script instead and started a fourth run at 16:35 (about 25 minutes).
-- If the reading check passes, I'll pull the voices in, rebuild the voice list and push. Then game v1643 and panels v320 and v321 should all go out in the same deploy, and I'll confirm the live versions.
+If the reading check passes this time, I'll pull the voices in, rebuild the voice list, push, and confirm the live versions.
 
 Remaining: 1 frame (773).
