@@ -1,18 +1,10 @@
-刻: 2026-12-16 13:19:40
-件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
+刻: 2026-12-16 13:26:04
+件名: 枠 777＋778：表の仕事の箱のゲージの下の字を顔から消し、くわしくで出す
 
-Four new frames (773–776) came in from the bridge. All four are received, and the work is under way with three helpers; nothing is fixed yet.
+I closed the inbox line for helper 1's frame 776 report; I'd already picked up its result. The panel quick check for 777+778 is still running and registered as a wait, so I'll pick it up when it finishes.
 
-**Frame 773 (current):** fix the 43 advice-text items the panel lists, and remake voices only for sentences that change.
-- The 43 come from the latest sample of 130 games on v1642. 33 have a persona's ending, like 「にゃ」 or 「ですの」, mixed into a dialect line. 22 are in dialect only in the first line. 13 end three sentences the same way. 4 end two sentences in a row the same way. 1 has a doubled ending. Some games count under more than one type.
-- I traced the 「にゃ」 and 「ですの」 kind as far as the step that strips persona endings before dialect is applied. It deliberately skips hand-written sentences, which is one likely way they slip through. Not confirmed yet.
-- A helper is tracing the code behind all five types and sifting every persona × dialect pair, not just the 130 sampled. It will compare fix options and draft the fix in a separate copy.
-- Once the draft lands, I'll check it and put it in the game. Then I'll make the new voices in the cloud in one batch and push the game, voices and voice list together.
-
-**Frames 774 + 775 (queued; 775 asked to be merged into 774):** 12 items that were investigated but never fixed. A helper is checking whether each one is really still open, read-only for now.
-
-**Frame 776 (queued):** find out why investigations pile up without becoming fixes, and build something to stop it. A second helper is counting where the open items sit locally and gathering how other teams keep findings from going stale.
-
-The ledger order is 773, then 774/775, then 776, and I'll merge each helper's result as it comes back.
-
-Remaining: 3 items (frame 773, frames 774+775, frame 776), all in progress.
+Remaining: 4 items.
+- **777+778:** waiting on the check; then push, snapshot and card.
+- **773:** a helper is drafting the fix.
+- **774+775:** a helper is checking which of the 12 items are still open.
+- **776:** a design still has to be picked.
