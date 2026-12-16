@@ -1,21 +1,12 @@
-刻: 2026-12-16 18:29:15
+刻: 2026-12-16 18:49:16
 件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Frame 783 is built and its card is on the bridge, but it isn't live yet. The deploy is still blocked by frame 773's missing voices.
+Game v1643 and the new panel versions still aren't live, because some voices are still missing.
 
-**Frame 783:** opening 「くわしく」 now shows a "段の中" section under the current job. It lists what has happened inside the current step, newest first, with times:
-- each cloud run started, numbered
-- how many voices have been made so far
-- each run that passed (green) or failed (red)
+The cloud job that repeated the missing-voice collection six times was cut off by its 25-minute limit during the fourth pass. It only saved its results at the end, so nothing came back. The log shows it was still finding new lines, but more slowly: 39 after pass 3, 41 after pass 4.
 
-The panel's closed view (heading, gauge, buttons) is unchanged. A helper's research backed this design over a mini-gauge, since nobody knows in advance how many retries a step will need. It reads only records the VAIO already keeps.
+I've changed the job to save after every pass and to do 3 passes, which fits within the limit. The rerun is queued in the cloud (about 25 minutes) and the wait is registered. When it finishes, I'll merge its list with the 23 lines from earlier and make one voice batch from the combined list.
 
-The two screenshots the frame asked for come from frame 773's real records:
-- `reports/w783-1805.png` (18:05) shows 2 lines.
-- `reports/w783-1826.png` (18:26) shows 4 lines.
-
-Static panel checks pass (260). Cloud-run jobs aren't covered yet: a long step done by hand in this session still shows no events.
-
-**Frame 773:** the cloud collection that runs 6 times on the four dialects is still going. The fixed panel browser tests now pass in the cloud, so the voices are the only blocker. Once those are made, game v1643 and panels v321/v322 (with frame 782's change) go out together.
+Even with that, a later deploy check might find a few more rare lines, since it also samples at random.
 
 Remaining: 1 frame (773).
