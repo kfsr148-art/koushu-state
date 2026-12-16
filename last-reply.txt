@@ -1,16 +1,16 @@
-刻: 2026-12-16 09:53:12
+刻: 2026-12-16 09:57:27
 件名: 枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さない）
 
-Frame 771 isn't finished. The change to hide the 表の仕事 gauge box when work is done is written and built, but not committed or pushed yet.
+Panel v318 is pushed (8a7c044579) but not live yet. Its cloud check and deploy are running, registered as a wait; the watcher will wake me when they finish.
 
-- **When the box hides:** all steps are done and the card for the current job has gone out (or no job is running). This happens on its own every time, without anyone clearing it.
-- **When it still shows:** mid-work, including the n/n moment before the card goes out (as frame 766 required).
-- **Why this trigger:** the helper's research found only one source saying this outright, Apple's guidelines: a progress indicator should disappear once the operation completes. Nothing official says "all steps done" is the right moment. So "the job is closed", meaning its card went out, is the trigger.
-- **Where:** the panel is now v318, bumped in all five places. The panel builds cleanly from its parts, and panel-check has a new test covering all three cases (closed, n/n before the card, mid-work).
-- **Running now:** `panel-check --static` in the background, about 5 minutes; the watcher will wake me when it finishes. If it passes, I'll commit and push. Then I'll take two snapshots of the live panel, one with no work and one mid-work, as the frame asks, and post the card.
+- **Local check:** `panel-check --static` passed in 114 s: 256 passes, 0 failures. That includes the new frame 771 test: the box hides when the job is closed, and still shows mid-work and at n/n before the card.
+- **Bridge:** I reread it as the watcher asked, and found no new frames.
 
-About the other half of your request, finished items like the frame 770 line also clearing on their own: that line stayed because nobody had recorded that you'd finished the step. The panel can't tell a done human step from a pending one until it's marked. I'll say this on the card rather than guess at an automatic rule.
+Next, once the public panel-ver.txt shows 318:
+1. Take a snapshot mid-work; the gauge should show.
+2. Post the card.
+3. Take a snapshot with no work; the box should be gone.
 
-I also closed the 09:49 bell as "none": it carried no new frame.
+The frame asks for both snapshots on the card. Because the second one can only exist after the card goes out, I'll add it to the card afterwards.
 
-Remaining: 1 item, frame 771 steps 5–7 (static check, then push, snapshots and card).
+Remaining: 1 item, frame 771 steps 6–7 (snapshots, then card).
