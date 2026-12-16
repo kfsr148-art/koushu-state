@@ -1,19 +1,8 @@
-刻: 2026-12-16 16:10:36
-件名: 枠 780：773 の雲の走りが終わったら窓が起きて続きに進むように（雲待ちに登録できなかった訳を直す）
+刻: 2026-12-16 16:21:41
+件名: 枠 781：返事パネルの空いている釦の所に「訳す」を置き、X の動画の訳（x-honyaku）を使えるように
 
-Frame 780 is received and the wake-up problem is fixed, but the part it asks to see isn't done yet. The window needs to actually wake when 773's voice run finishes and carry on. The card waits until I've seen that happen.
+That reminder was stale: frame 781 was already received on the bridge at 16:11:19. The ledger line hadn't been relabeled from the bell's placeholder, so I've now set it to the frame's title.
 
-**Why registration failed twice this afternoon** (from the watcher's log):
-- **15:00, job.yml:** my mistake. I gave it the newest commit (5bc1e691e8), but the run had started on the commit before (6bcc3e7fac). Re-registering a minute later with the right commit worked.
-- **15:32 and 15:34, voice-m4a:** a bug in `kumo-set.ps1`. A run that started before registration is only picked up if it started less than 15 minutes earlier. The voice run began at 15:13 and was 19 minutes old by then, so it was skipped even though it was still running. I fell back to a timed wake-up at 16:05, which did wake me.
+Nothing else moved. The 訳す test run and frame 773's voice run are both still going, and the watcher will wake me when the voice run ends.
 
-**The fix:** a run that started more than 15 minutes ago is now picked up as long as it's still running; finished old runs are still ignored. I backed up the script first (`kumo-set.ps1.bak-20261216-w780`) and it passes the syntax check. A throwaway test confirmed both cases. I didn't use `/imozuru` for this, since the watcher's log made the cause plain.
-
-**Where 773 stands now:**
-- The second voice batch failed. One shard of 310 voices didn't arrive (2,583 of 2,893 came back), and the reading check caught one misread line, 「やり直しゅよー」.
-- I added a reading fix for that line and started a third run at 16:07. The watcher bound the wait to it straight away and estimates it from progress; it should take about 40 minutes.
-- When it ends, the window should wake on its own. I'll note the time it woke and carried on, then finish 773 (merge the voices, rebuild the voice list, push) and post the cards for 773 and 780.
-
-Remaining: 2 frames.
-- **780:** waiting to see the wake-up.
-- **773:** third voice run in progress.
+Remaining: 3 frames (773, 780, 781).
