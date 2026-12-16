@@ -1,5 +1,12 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1797428533,
+        "message":  "調べの残り（枠 785）：直しの枠が ⑥⑦ に当たった時に二本目を立てない・⑦ を記録で確かめる\n司令塔：記録なし。刻：着手 19:46／最初の書き込み 19:47（考え 1分）／commit 19:47〜22:34（書き込み 167分）／札 22:40。袋：21件読んだ（w784-reach-all.js・w549-reach.js・w787-youtube-research.md・yt-fetch.js）。割った形：割らない：詰まり番一本に触るので窓が順に。枠 785 の残り 2 件：直しの枠が ⑥⑦ に当たったら2本目を立てず本人に一行（写しで 900／901 を確かめた）・⑦ を 773 の記録で流して 15:15 に当たるのを確かめた。札は橋に。\nファイル: ~/.claude/tsumari-ban.js\n実測: 写し：直しの枠から来た枠は frames-in 9→9・ふつうの枠は 9→10／⑦ は 14:30・15:10 なし・15:15 当たり",
+        "eid":  "e1797428530",
+        "pushedAt":  0
+    },
+    {
         "title":  "👀 見てください（返事不要）",
         "time":  1797428176,
         "message":  "枠 790・791・792・793・796：パネル（異変の釦・一番下に残り N件・くわしくの重なった3行を消す・顔の上に作業終了予定・YouTube の釦）\n司令塔：記録なし。刻：着手 21:21／最初の書き込み 21:23（考え 2分）／commit 21:24〜22:34（書き込み 71分）／札 22:35。袋：9件読んだ（w788.md・card788.md・job-order.js・research-aging-quarantine.md）。割った形：割らない：雲の検査待ち（一本・割れない）（割り直し 22:23・前は 割らない：同じ panel 部品に触るので窓が順に（読みは済んだ））。枠 790〜793・796：panel v324 を公開（panel-ver.txt 324 を確かめた）。異変の釦・YouTube 要点の釦・一番下に残り N件・くわしくの重なった3行を出さない・顔に終了予定。札は橋に。\nファイル: parts/panel/*・panel.html・panel-core.js・panel-ver.txt・panel-check.js・reports/w790.md\n実測: panel-check --static 全部 PASS・雲 check.yml f4fe344ad success・YouTube の試し 22:14:56 字幕取得→yt-yoyaku success\n実機: 顔の見出しの行に終了予定／3段目に異変 N件と YouTube 要点／一番下に残り N件（くわしくの順番待ちと同じ数）／くわしくの下の3行が無い",
@@ -284,13 +291,6 @@
         "time":  1797304951,
         "message":  "この間にまとまった知らせ 4本\n\n［✅ 終わりました（返事不要）］\n枠 741：740 は直さず先に /imozuru で調べる\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n完了: 司令塔：呼んだ（窓の見当）。刻：着手 12:00／最初の書き込み 12:05（考え 4分）／commit 12:05（書き込み 1分）／札 12:06。袋：2件読んだ（w741.md・c741.txt）。割った形：1本：窓だけ。読む元が同じ transcript と台本で、外の調べも短い。枠 741：740 の直しは戻した。元は transcript の刻の無い写しの行（api-request-blob・17796 行）と、断りの字を中のどこかで拾う数え方。12-15 の断り 5 件・新しい断りは無し。直す案は A＋C を推す（作らない）　【許しが断られた操作 3件（やり直さず・許しは足していない・枠 541）：--・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git fetch -q・理由「Destructive or Unwanted Actions」／12-15 12:02・Bash・cd ~/.claude \u0026\u0026 grep -n \"\" denial-scan.js | sed -n \u002710,24p\u0027 ・理由「理由不明」／12-15 12:02・Bash・cd \"C:/Users/user/AppData/Local/Temp/claude/s/993796294367/s・理由「理由不明」】\nファイル: ~/.claude/denial-scan.js（戻した・直した版は .w740-fix.bak）・reports/w741.md・w740.md の追記（624f776ed3）\n実測: 断り 5 件（窓 4・働き手 1）・原文 4 本\n\n［✅ 終わりました（返事不要）］\n枠 743：denial-scan.js を A＋B＋C で直す\n司令塔：記録なし。刻：着手 12:16／最初の書き込み 12:17（考え 1分）／commit 12:17（書き込み 1分）／札 12:19。袋：1件読んだ（CLAUDE.md）。枠 743：denial-scan.js に A＋B＋C を入れた（写し .bak-20261215-743）。since 11:34 は 0 件・08:00 は 1 件・00:00 は 4 件（5 件目の 04:42 は働き手の transcript で、読む範囲の外）\nファイル: ~/.claude/denial-scan.js\n実測: since 11:34:52→0・08:00→1・00:00→4・作り値 6/6\n\n［✅ 終わりました（返事不要）］\n写せます（2件）\n\n［✅ 終わりました（返事不要）］\n枠 741：740 は直さず先に /imozuru で調べる\n\n完了: 司令塔：呼んだ（窓の見当）。刻：着手 12:00／最初の書き込み 12:05（考え 4分）／commit 12:05（書き込み 1分）／札 12:06。袋：2件読んだ（w741.md・c741.txt）。割った形：1本：窓だけ。読む元が同じ transcript と台本で、外の調べも短い。枠 741：740 の直しは戻した。元は transcript の刻の無い写しの行（api-request-blob・17796 行）と、断りの字を中のどこかで拾う数え方。12-15 の断り 5 件・新しい断りは無し。直す案は A＋C を推す（作らない）　【許しが断られた操作 3件（やり直さず・許しは足していない・枠 541）：--・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git fetch -q・理由「Destructive or Unwanted Actions」／12-15 12:02・Bash・cd ~/.claude \u0026\u0026 grep -n \"\" denial-scan.js | sed -n \u002710,24p\u0027 ・理由「理由不明」／12-15 12:02・Bash・cd \"C:/Users/user/AppData/Local/Temp/claude/s/993796294367/s・理由「理由不明」】\nファイル: ~/.claude/denial-scan.js（戻した・直した版は .w740-fix.bak）・reports/w741.md・w740.md の追記（624f776ed3）\n実測: 断り 5 件（窓 4・働き手 1）・原文 4 本",
         "eid":  "e1797304949",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797303628,
-        "message":  "枠 740：札に毎回付く「許しが断られた操作」の出どころを直す\n司令塔：呼んだ（窓の見当）。刻：着手 11:53／最初の書き込み 11:55（考え 2分）／commit 11:57（書き込み 2分）／札 11:58。袋：4件読んだ（denial-scan.js・w740.md・w740-test.js・c740.txt）。割った形：1本：窓だけ。断りを付ける台本と一覧はどちらも窓が読む同じ記録に触るので順に回す。枠 740：札に毎回付いた「--」の断りは transcript の写しの行（刻なし）だった。denial-scan.js を直した。12-15 の断り 5 件を reports/w740.md に。739 の間に新しい断りは無し・許しは足していない\nファイル: ~/.claude/denial-scan.js（写し .bak-20261215-740）・reports/w740.md（2e7cf8ace9）\n実測: 試し PASS 6/0（直す前は 0/6）",
-        "eid":  "e1797303625",
         "pushedAt":  0
     }
 ]
