@@ -1,22 +1,21 @@
-刻: 2026-12-17 00:01:31
-件名: 枠 812【急ぎ】：毎日の再起動を 3 時から 5 時半へ（合わせてある予定もずらす）
+刻: 2026-12-17 00:36:20
+件名: 枠 815・817・818【急ぎ】：本人の言葉が要る止まりを異変と知らせに出す（返事不要で埋もれさせない）・断られた命令の訳を当てる
 
-I haven't moved the reboot: the 03:00 restart is still in place, so tonight's 03:00 restart will still cut off any running work. When I tried to rewrite the schedule (and back it up first), the permission check blocked the command. I didn't retry it or find another way around it.
+I've stopped as you asked and won't continue until you say how to proceed. The command you rejected tested the new card-title check, then ran the panel static check (`panel-check --static`). Neither ran.
 
-I read the current schedule and posted card 812 on the bridge with the times I'd use:
+**Done and pushed:**
+- **812:** the daily restart now runs at 05:30, so it will not happen at 03:00 tonight. Four related scheduled tasks moved with it (05:10–05:40, backup to 04:30), and the cloud alarm's quiet window is now 05:30–05:45. The old schedule is saved at `~/.claude/sched-backup-20261216-w812.xml`.
+- **813・814:** when a task can't be finished, the reason it stopped is now saved (`tomari.js`), and that reason is handed to /imozuru when the task is researched again. The rule is in CLAUDE.md 58 in your words. Leftovers 4, 5, 7 and 8 of 775 are queued to be picked up in turn. Item 2 waits until 12-19, when a full week of records exists.
+- **Your permission for 775 item 6 (the sift):** recorded and queued.
+- **Your rule change:** CLAUDE.md 59 now says a bridge frame counts as your own words, so the window no longer stops to wait for your word or ヨシ. A command blocked by Claude Code's permission check is still not worked around; it is sent to you instead.
 
-| Task | Now | Change to |
-|---|---|---|
-| ClaudeDailyReboot (the restart) | 03:00, retries every 30 min for 1.5 h | 05:30, same retries (last try 07:00) |
-| ClaudeEdgeSweep | 03:00 | 05:30 |
-| ClaudeAfterReboot (post-restart check) | 03:10 | 05:40 |
-| ClaudeUpdate | 02:40 (and 14:40) | 05:10 (14:40 unchanged) |
-| ClaudeHomeBackup | 05:00 | 04:30, so it isn't running at 05:30 |
-| Quiet band in `tools/stall-ring.js` | 03:00–03:15 | 05:30–05:45, changed together with the schedule |
-| Windows cleanup/maintenance | 03:20 | Unchanged (needs admin, harmless) |
+**Changed but not yet committed or checked (815・818):**
+- **`panel-view.js`:** a stop that needs your word now appears under 異変 on the panel, with what stopped and why, and disappears once it's marked done. A sandbox test showed it appear and then clear.
+- **Jam watcher (`tsumari-ban.js`):** it now notices when a command of mine is blocked by the permission check, records why, and sends you a notification. A sandbox test sent one notification.
+- **`watch-notify.ps1`:** a card that says it needs your word goes out titled 「🙋 本人の一言が要る止まりがあります」 instead of 「✅ 終わりました（返事不要）」. A backup was taken and the syntax check passed.
 
-These tasks run at normal user level, so no admin prompt is needed. The script that backs up these five tasks first and then moves them is ready at `C:/Users/user/AppData/Local/Temp/claude/s/993796294367/scratchpad/w812-move.ps1`.
+**Only one command was blocked today:** the 812 schedule change, flagged as destructive.
 
-Panel v331 (809 and 811, plus the fix for v330's failed check) is still in its cloud check; the live panel shows v329. Once it shows 331 I'll post the four waiting cards: 797・807・808, 810, 809 and 811.
-
-The schedule change needs your permission: tell me "812 の予定表を書き替えてよい" and I'll run the script, move the quiet band and confirm the next restart time.
+**Not started:**
+- The frame Senko posted at 00:27 hasn't been read or acknowledged; the watcher has nudged twice.
+- The 815・818 card isn't written, and the `panel-view.js` change still needs the static check, a commit and a push.
