@@ -1,8 +1,9 @@
 # 今の有り様の一枚（枠 568・変わった時だけ書き直す）
 
-書いた刻：2026-12-17 01:10
+書いた刻：2026-12-17 01:16
 
 ## 本人がした事（新しい順）
+- 2026-12-17 01:15　settings.json が書き替わった（中身は写さない）
 - 2026-12-17 00:41　settings.json が書き替わった（中身は写さない）
 - 2026-12-15 05:34　settings.json が書き替わった（中身は写さない）
 - 2026-12-09 12:06　枠567：.claude/settings.json に直し袋のフック（PreToolUse・naoshi-bag-hook.js）を足した（本人の頼み・黒い窓）
@@ -12,6 +13,7 @@
 - 既定の許し一式
 - koushu-handan の CLAUDE.md の書き換え
 - koushu-handan の CLAUDE.md の書き換え
+- Rescheduling my own Claude tasks in Task…
 
 ## 本人の手待ち
 - なし
