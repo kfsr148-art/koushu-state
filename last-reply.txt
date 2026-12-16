@@ -1,8 +1,16 @@
-刻: 2026-12-16 09:18:01
-件名: 枠 770：済んだ人手待ち（start-gate-setup を開く）をパネルのオヌシの一手から消す
+刻: 2026-12-16 09:53:12
+件名: 枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さない）
 
-That reminder was stale, so I've marked it done: frame 770 was received at 09:08:37, and its ledger row is right (the frame 770 head).
+Frame 771 isn't finished. The change to hide the 表の仕事 gauge box when work is done is written and built, but not committed or pushed yet.
 
-Frame 770 isn't finished. The watcher is still stuck in the slow `git diff` that started at 09:09:24, so the panel hasn't been updated yet. The background check is still watching state.json and will wake me when the line is gone. Then I'll take a snapshot of the live panel and post the card.
+- **When the box hides:** all steps are done and the card for the current job has gone out (or no job is running). This happens on its own every time, without anyone clearing it.
+- **When it still shows:** mid-work, including the n/n moment before the card goes out (as frame 766 required).
+- **Why this trigger:** the helper's research found only one source saying this outright, Apple's guidelines: a progress indicator should disappear once the operation completes. Nothing official says "all steps done" is the right moment. So "the job is closed", meaning its card went out, is the trigger.
+- **Where:** the panel is now v318, bumped in all five places. The panel builds cleanly from its parts, and panel-check has a new test covering all three cases (closed, n/n before the card, mid-work).
+- **Running now:** `panel-check --static` in the background, about 5 minutes; the watcher will wake me when it finishes. If it passes, I'll commit and push. Then I'll take two snapshots of the live panel, one with no work and one mid-work, as the frame asks, and post the card.
 
-Remaining: 1 item, frame 770 steps 3–4 (confirm on the panel, then card).
+About the other half of your request, finished items like the frame 770 line also clearing on their own: that line stayed because nobody had recorded that you'd finished the step. The panel can't tell a done human step from a pending one until it's marked. I'll say this on the card rather than guess at an automatic rule.
+
+I also closed the 09:49 bell as "none": it carried no new frame.
+
+Remaining: 1 item, frame 771 steps 5–7 (static check, then push, snapshots and card).
