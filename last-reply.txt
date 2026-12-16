@@ -1,4 +1,10 @@
-刻: 2026-12-16 17:43:32
-件名: 枠 782：返事パネルの「あと何分」の見込みの時間が当たるように（割り込み・雲の落ちも入れて）
+刻: 2026-12-16 17:46:53
+件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-The merge went through: the 2,893 voices are in, and `reports/voice-kana.tsv` is back to its local content with no conflict left. A follow-up status check is still running in the background because the many locally modified voice files make it slow. I'll wait for it to finish before rebuilding the voice list and pushing, so two git commands don't run at once.
+Frame 782's change is built and pushed, and its card is on the bridge. The panel's "time left" is now re-estimated each time a step finishes, and the clock stops while a job is set aside for an urgent frame. Tested on past records, the typical miss drops from 22 to 10 minutes and the bad-case miss from 44 to 37 minutes. The panel's layout and wording are unchanged. Setting `ENDAT_OLD=1` restores the old estimate.
+
+Frame 773's fifth voice run worked: all 2,893 voices are in the main branch, the voice list now has 39,944 entries, and that's pushed. The automatic check and deploy run (`check.yml`) is now testing this combined push, and I've registered a wait on it. If it passes, game v1643 and panel v321 go live together. I'll confirm the live versions, then write the card for 773. The 「訳す」 button also goes live with this deploy.
+
+One slip: in the step list I marked "confirm voices play live" as done, but it isn't checked yet. I'll check it before writing the 773 card.
+
+Remaining: 1 frame (773, waiting on the deploy check).
