@@ -1,4 +1,15 @@
-刻: 2026-12-17 01:16:08
+刻: 2026-12-17 01:16:49
 件名: 調べの残り（枠 775）：4・書き出し・巡回の全部の段の刻を残す・今は 20 秒超の段だけ
 
-I added 「Rescheduling my own Claude tasks in Task Scheduler is allowed」 to `autoMode.allow` in `~/.claude/settings.json`. `$defaults` is still first, and the two CLAUDE.md entries are unchanged. The file still parses as valid JSON. This file isn't in git, so there's no commit or push.
+I've cleared two items off the ledger, neither needing work:
+
+- **782 leftover 5** (recount E's misses with `bt.js` after a week): there are only 2 days of step records so far. It's set to wait until 12-23, and the stop log records why: not enough records yet.
+- **The 00:08 jam-watcher alert about 811:** closed as 「該当せず」. 811 was pushed at 23:51; only its card was late, waiting for the cloud check (explained on card 813).
+
+Still open:
+- **775 leftovers 5, 6 and 7:** queued, picked up in that order. 6 is the sift you approved.
+- **782 leftovers 2–4, 783 leftover 1, 785 leftovers 1–2:** on the ledger only, not in the queue. The window only picks up queue items, so these won't be done unless I add them to the queue.
+- **775 leftover 2:** waits until 12-19.
+- **The 11-19 row** about making the panel's 現場猫 line show your next action and its time is still marked 未了：受領 (received, not done). I haven't looked into it.
+
+Next is 775 leftover 5.
