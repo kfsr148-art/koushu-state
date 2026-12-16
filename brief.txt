@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 待機中、、、。
 subj: 調べの残り（枠 775）：5・札の本文に見込みと実測（shirei-calls.tsv）を出す・数はあるが札に出ない
 sNow:  (3/3)
 mikomi: 30分 開始 12/16 15:28 書いた 01:13 終わり 01:43
-omoteEnd: なし (今の仕事なし・順番待ち 5件はまだ始めていないので見込みに入れない（参考：一件 12.2分＝直近24時間の23枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 40本の中央値）・雲 0本)
+omoteEnd: なし (今の仕事なし・順番待ち 4件はまだ始めていないので見込みに入れない（参考：一件 12.2分＝直近24時間の23枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 41本の中央値）・雲 0本)
 rl: s 45% sr 05:00 w 56%
 fable: 2% リセット 12/21 20:00（API 01:16）
-card: 12/17 01:17:01 ✅ 終わりました（返事不要） / 割らない：表一枚。帳を引いた（記録から数える）。
+card: 12/17 01:27:43 ✅ 終わりました（返事不要） / 割らない：常駐の一関数に一行足すだけ。帳を引いた（知らせの要は写し→直す→構文→起こし直し・作法29…
 ura: 下請け動作0／直近 00:11 Imozuru: fai… 終、12/16 21:55 Aging and pa… 終、12/16 20:23 YouTube summ… 終／雲 走り0・直近 01:10 公開の後の試し 成功、01:09 自動検査と配信 成功、01:03 公開の後の試し 成功
-reply: 2026-12-17 01:25:19 調べの残り（枠 775）：5・札の本文に見込みと実測（shirei-calls.…
-replyBody: The two leftovers that are waiting for a date are now marked 「引き継ぎ先は tomari.jsonl」, so the stop hook no longer offers them. Each one's stop-log entry records the reason: - **775 leftover 2:** waits un
-wait: 5
+reply: 2026-12-17 01:28:09 調べの残り（枠 775）：5・札の本文に見込みと実測（shirei-calls.…
+replyBody: I checked 785 leftover 2 and nothing needed changing; the card is on the bridge. I replayed the jam watcher in a sandbox, with fake notifications and the job's estimate placed in `state.json`. Last ti
+wait: 4
