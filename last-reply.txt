@@ -1,6 +1,6 @@
-刻: 2026-12-16 20:41:55
+刻: 2026-12-16 20:42:13
 件名: 枠 787：返事パネルの釦から YouTube の要点を3〜4行で知らせに・声を添付で（字幕の無い動画も）
 
-Status: the merge that brings in 784's 16 voices is still writing files and was pushed into the background. Once it finishes I'll restore the local voice-kana file and push 784 and 787 together, then run the YouTube test.
+The cloud workflow, the receiver and the panel button are built, and those steps are marked done. The merge is still running in the background, holding the git lock. When it finishes I'll push, then test one video with captions and one without.
 
 Remaining: 784 (with 773 under it) and 787.
