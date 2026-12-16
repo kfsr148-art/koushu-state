@@ -1,21 +1,6 @@
-刻: 2026-12-16 21:18:29
-件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
+刻: 2026-12-16 21:42:21
+件名: 枠 788・789：パネルの見出しの帯の「まとめて写すに入っていない 1 通」と、表の仕事の箱の食い違い（作業中なのに段なし・全部 47/47・詰まり番の字）を元から直す
 
-Frames 773, 784 and 787 are done, all three carded on the bridge. A new bridge signal just arrived; I'll read the bridge next.
+The earlier `--autostash` merge attempt stashed all the local changes that aren't mine (voice files, board.json and the rest) and couldn't put them back. They're safe in `stash@{0}`, but no longer in the working tree. I'm looking at what it holds before restoring it. That check is still running, so I'll finish the restore when it reports.
 
-- **784 (fixed at the source):** the deploy check kept failing because the voice-gap count rolled dice. It covered only some of the game's random wording choices and ignored the game's memory of earlier picks. Each run found a different set of rare lines without voices.
-  - The count now steps through every random choice and clears that memory before each line, so the same game always gives the same list.
-  - Split across 4 cores, the slowest dialect takes 9 minutes against the 15-minute limit.
-  - 16 voices were added. All nine dialects passed with 0 missing, and it deployed: the live ver.txt reads 1643 and panel-ver.txt 323.
-- **773:** the breaks in dialect advice-line endings are fixed. In a 6,300-line sample, broken lines went from 2,450 to 0. That's 4,424 voices added in total, and v1643 is live.
-- **787 (YouTube summaries):** live in panel v323. Two things you might not expect:
-  - The 訳す button label is unchanged. That's a wording choice for you; "訳す・要点" is one option.
-  - It hasn't been tested on a video that truly has no captions; the transcription route was tested by skipping a clip's captions.
-
-Also: in Kazuhime's dialect lines, the "nya" ending is now mostly gone; it survives in word choice and the opening line. I left that as it is, since it's a wording call for you.
-
-Still needs a phone check:
-- **787:** does the attached recording play on the iPhone (ntfy 1.7 or newer)? Copy a YouTube link, press 訳す, and tap the attachment on the notification.
-- **773 (v1643):** pick a dialect and play an advice line. The endings shouldn't mix (no "〜やで〜ですわ"), and the voice should match the text.
-
-Remaining: 0 for these three frames. The new bridge frame is next.
+Remaining: 788/789 (card written, not yet posted; restore the stash, then push) and new bridge frames 21:21 / 21:22 / 21:25 / 21:38.
