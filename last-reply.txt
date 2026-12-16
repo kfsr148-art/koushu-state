@@ -1,21 +1,12 @@
-刻: 2026-12-17 00:36:20
+刻: 2026-12-17 00:39:49
 件名: 枠 815・817・818【急ぎ】：本人の言葉が要る止まりを異変と知らせに出す（返事不要で埋もれさせない）・断られた命令の訳を当てる
 
-I've stopped as you asked and won't continue until you say how to proceed. The command you rejected tested the new card-title check, then ran the panel static check (`panel-check --static`). Neither ran.
+I'm still stopped, as you asked when you rejected the last command. The jam watcher's automatic nudge to take the next step doesn't count as your go-ahead.
 
-**Done and pushed:**
-- **812:** the daily restart now runs at 05:30, so it will not happen at 03:00 tonight. Four related scheduled tasks moved with it (05:10–05:40, backup to 04:30), and the cloud alarm's quiet window is now 05:30–05:45. The old schedule is saved at `~/.claude/sched-backup-20261216-w812.xml`.
-- **813・814:** when a task can't be finished, the reason it stopped is now saved (`tomari.js`), and that reason is handed to /imozuru when the task is researched again. The rule is in CLAUDE.md 58 in your words. Leftovers 4, 5, 7 and 8 of 775 are queued to be picked up in turn. Item 2 waits until 12-19, when a full week of records exists.
-- **Your permission for 775 item 6 (the sift):** recorded and queued.
-- **Your rule change:** CLAUDE.md 59 now says a bridge frame counts as your own words, so the window no longer stops to wait for your word or ヨシ. A command blocked by Claude Code's permission check is still not worked around; it is sent to you instead.
+Still unfinished:
+- **815・818:**
+  - The `panel-view.js` change hasn't had its static check, commit or push.
+  - The card isn't written.
+- **00:27 bridge frame:** not yet read or acknowledged.
 
-**Changed but not yet committed or checked (815・818):**
-- **`panel-view.js`:** a stop that needs your word now appears under 異変 on the panel, with what stopped and why, and disappears once it's marked done. A sandbox test showed it appear and then clear.
-- **Jam watcher (`tsumari-ban.js`):** it now notices when a command of mine is blocked by the permission check, records why, and sends you a notification. A sandbox test sent one notification.
-- **`watch-notify.ps1`:** a card that says it needs your word goes out titled 「🙋 本人の一言が要る止まりがあります」 instead of 「✅ 終わりました（返事不要）」. A backup was taken and the syntax check passed.
-
-**Only one command was blocked today:** the 812 schedule change, flagged as destructive.
-
-**Not started:**
-- The frame Senko posted at 00:27 hasn't been read or acknowledged; the watcher has nudged twice.
-- The 815・818 card isn't written, and the `panel-view.js` change still needs the static check, a commit and a push.
+I'll pick these up when you say to.
