@@ -1,10 +1,20 @@
-刻: 2026-12-16 14:03:30
+刻: 2026-12-16 14:08:33
 件名: 枠 779：X の海外の動画を iPhone の共有から送ると日本語に訳す物
 
-I marked frame 779's card step as waiting on the cloud. The card needs the result of the second translator test, which is still running and is registered as a wait.
+Both frames are now waiting on the cloud. The X translator still hasn't produced a working run, and frame 773's 1,464 new voices are being made.
+
+**Frame 779 (X translator):** the second test failed the same way as the first. Neither yt-dlp nor fxtwitter found a video in that old 2016 post this time, though the trial got audio from it earlier. I've started a third test on a recent public SpaceX video post from yt-dlp's current test list. It's running now and will show whether the full pipeline works and what each clip costs in time and usage.
+
+**Frame 773 (advice text):** the six voice-script files are pushed, and the cloud is making the 1,464 new voices: about 32MB, roughly 25–30 minutes.
+- 1,159 old voices are no longer used by the tables, so the published size grows by only about 4–5MB.
+- When the voices land, I'll rebuild the voice list. Then I'll push game v1643 together with it in one push.
+
+**Risk for the 773 push:** some sentences are rewritten while the game runs, and voices were made only for the 68 of those seen in the 100 test games. The deploy's missing-voice check doesn't count the fallback voice. If it fails on such a sentence, I'll make the missing voices in a second batch rather than undo the change.
+
+The wait now registered is the voice run; registering it replaced the wait on the translator test. So when the voice run wakes me, I'll check the translator test's result by hand.
 
 Remaining: 4 items.
-- **779:** waiting on the rerun.
-- **773:** a helper is building the voice list.
-- **774+775:** fixes still to do.
-- **776:** the design is still open.
+- **779:** third test running.
+- **773:** voices being made, then the combined push.
+- **774+775:** the fixes.
+- **776:** the design.
