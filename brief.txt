@@ -1,7 +1,7 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 770：済んだ人手待ち（start-gate-setup を開く）をパネルのオヌシの一手から消す
-sNow: 人手待ちの元（job-stack.json[17]）と済みにする道を確かめる (0/4)
+sNow: 公開のパネルの写しで一行が消えたのを見る (2/4)
 mikomi: 15分 開始 09:08 書いた 09:09 終わり 09:24
 omoteEnd: 09:24 (今の仕事 残り2段（始まり 09:08・見込み 15分（09:09 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 11分＝直近24時間の17枠の中央値）・見込みと実測の比 2.68（直近24時間 1組・参考…)
 uraEnd: なし (下請け 0本（1本 1.1分＝直近24時間 53本の中央値）・雲 0本)
@@ -9,6 +9,7 @@ rl: s 7% sr 14:00 w 38%
 fable: 2% リセット 12/21 19:59（API 09:00）
 card: 12/16 03:00:16 ✅ 終わりました（返事不要） / 枠 769：割り振りを変えた割にまだ遅い。速さが縮まなかった訳と直し方を /imozuru で調べて…
 ura: 下請け動作0／直近 00:50 Research qui… 終、12/15 22:38 767 measure … 終、12/15 22:24 768 research… 終／雲 走り0・直近 01:31 公開の後の試し 成功、01:29 自動検査と配信 成功、00:09 止まりの鈴 成功
+temoto: 手元：枠 770 パネルから一行が消えるのを待つ（手元・常駐の書き出し待ち）
 reply: 2026-12-16 09:18:01 枠 770：済んだ人手待ち（start-gate-setup を開く）をパネルの…
-replyBody: That reminder was stale, so I've marked it done: frame 770 was received at 09:08:37, and its ledger row is right (the frame 770 head). Frame 770 isn't finished. The watcher is still stuck in the slow 
+replyBody: That reminder was stale, so I've marked it done: frame 770 was received at 09:08:37, and its ledger row is right (the frame 770 head). Frame 770 
 wait: 0
