@@ -1,34 +1,18 @@
-刻: 2026-12-16 11:53:34
-件名: 枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さない）
+刻: 2026-12-16 13:19:40
+件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Both frames are done, with their cards on the bridge. The game site is down from 803 MB to 77 MB, and voices load as fast as before.
+Four new frames (773–776) came in from the bridge. All four are received, and the work is under way with three helpers; nothing is fixed yet.
 
-**Frame 772 (voices moved to a separate repo):**
-- **Size:** voices now come from a new public repo, `koushu-voice`, which serves 726 MB. Game v1642 is live; the live version file says 1642 and the cloud's post-deploy test passed.
-- **Speed, same 12 voices:**
+**Frame 773 (current):** fix the 43 advice-text items the panel lists, and remake voices only for sentences that change.
+- The 43 come from the latest sample of 130 games on v1642. 33 have a persona's ending, like 「にゃ」 or 「ですの」, mixed into a dialect line. 22 are in dialect only in the first line. 13 end three sentences the same way. 4 end two sentences in a row the same way. 1 has a doubled ending. Some games count under more than one type.
+- I traced the 「にゃ」 and 「ですの」 kind as far as the step that strips persona endings before dialect is applied. It deliberately skips hand-written sentences, which is one likely way they slip through. Not confirmed yet.
+- A helper is tracing the code behind all five types and sifting every persona × dialect pair, not just the 130 sampled. It will compare fix options and draft the fix in a separate copy.
+- Once the draft lands, I'll check it and put it in the game. Then I'll make the new voices in the cloud in one batch and push the game, voices and voice list together.
 
-  | | Before | After (two runs) |
-  |---|---|---|
-  | First load (median) | 219 ms | 207 / 216 ms |
-  | Repeat load (median) | 23 ms | 26 / 21 ms |
-  | Failed | 0 | 0 |
+**Frames 774 + 775 (queued; 775 asked to be merged into 774):** 12 items that were investigated but never fixed. A helper is checking whether each one is really still open, read-only for now.
 
-- **Still unconfirmed:** a voice actually playing in the live game. These are direct file-load timings only.
-- **New voices lag:** after a voice build, a new voice takes up to about 20 minutes to reach the voice repo.
-- **To undo:** delete the two `PACK_MODE: novoice` lines in `check.yml` and `state-deploy.yml`, then push.
-- **Restore after the stopped rebase:**
-  - The rebase that stopped partway had set aside about 35,000 uncommitted voice files. I copied back the 35,625 files that hadn't changed since; they now match the stash exactly.
-  - The 48 files the watchers rewrote in the meantime keep their newer contents.
-  - The old w707 and w729 reports that had been deleted are back on disk; I didn't delete them again.
-  - The stash (e825b946) is still in place.
+**Frame 776 (queued):** find out why investigations pile up without becoming fixes, and build something to stop it. A second helper is counting where the open items sit locally and gathering how other teams keep findings from going stale.
 
-**Frame 771 (panel v318):** once a job's steps are all done and its card is out, the progress box no longer appears on its own. While work is running, the gauge still shows.
-- Both cases are confirmed on the live panel: the gauge at 10:05 mid-work, and no box at 11:51 after frame 772's card.
-- The quick panel check passed all 256 items.
-- The snapshots are pushed as `reports/w771-saichu-live.png` and `reports/w771-nashi-live.png`.
+The ledger order is 773, then 774/775, then 776, and I'll merge each helper's result as it comes back.
 
-**To check on your phone:**
-- Open the game and confirm the advice voice and the verdict voice play as before.
-- Open the reply panel and confirm the progress box is gone after a card, and the gauge shows while a job runs.
-
-Remaining: 0. The ledger rows still listed for 761, 762 and the three bells were all closed earlier, as done or with no frame to take.
+Remaining: 3 items (frame 773, frames 774+775, frame 776), all in progress.
