@@ -1,15 +1,14 @@
-刻: 2026-12-17 01:16:49
+刻: 2026-12-17 01:20:26
 件名: 調べの残り（枠 775）：4・書き出し・巡回の全部の段の刻を残す・今は 20 秒超の段だけ
 
-I've cleared two items off the ledger, neither needing work:
+I closed 785 leftover 1 without changing anything, because the fix was already in place.
 
-- **782 leftover 5** (recount E's misses with `bt.js` after a week): there are only 2 days of step records so far. It's set to wait until 12-23, and the stop log records why: not enough records yet.
-- **The 00:08 jam-watcher alert about 811:** closed as 「該当せず」. 811 was pushed at 23:51; only its card was late, waiting for the cloud check (explained on card 813).
+When a fix frame itself trips ⑥ (repeated cloud failures) or ⑦ (stuck too long), the jam watcher (`tsumari-ban.js`, `isFixFrame` at line 220 and the branch below it) already:
+- does not raise a second fix frame;
+- records that it stopped;
+- puts a one-line note on the panel asking you to decide how to fix it.
 
 Still open:
-- **775 leftovers 5, 6 and 7:** queued, picked up in that order. 6 is the sift you approved.
-- **782 leftovers 2–4, 783 leftover 1, 785 leftovers 1–2:** on the ledger only, not in the queue. The window only picks up queue items, so these won't be done unless I add them to the queue.
-- **775 leftover 2:** waits until 12-19.
-- **The 11-19 row** about making the panel's 現場猫 line show your next action and its time is still marked 未了：受領 (received, not done). I haven't looked into it.
-
-Next is 775 leftover 5.
+- **On the ledger:** 785 leftover 2 (replay the logs to confirm ⑦ catches a large overrun), plus 782 leftovers 2–4 and 783 leftover 1.
+- **Queued:** 775 leftovers 5, 6 and 7.
+- **Waiting:** 775 leftover 2 (until 12-19) and 782 leftover 5 (until 12-23).
