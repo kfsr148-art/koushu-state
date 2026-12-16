@@ -1,12 +1,14 @@
-刻: 2026-12-16 20:18:40
-件名: 詰まり番の直しの枠（枠 773 の落ち続け）＝枠 784 と同じ仕事
+刻: 2026-12-16 20:21:10
+件名: 枠 787：返事パネルの釦から YouTube の要点を3〜4行で知らせに・声を添付で（字幕の無い動画も）
 
-The full count found 16 lines still without voices, and the voice batch for them is running (about 12 minutes; wait registered).
+I've taken frame 787 (YouTube summaries). A helper is checking four things, each confirmed by two separate sources:
+- whether YouTube blocks downloads from GitHub's cloud machines, and whether the VAIO's home connection gets through
+- how to handle videos without captions: take the audio on the VAIO and transcribe it in the cloud
+- whether an audio file attached to an ntfy notification plays on the iPhone
+- how to generate the spoken version in the cloud
 
-The new count behaved as intended. It found the one line the deploy check kept flagging that I couldn't voice before, because its text had been cut off in the log. The other 19 lines the check flagged already had voices.
+I'll decide how to build it once that comes back.
 
-It also made each dialect's check much slower: 9–14 minutes, against a 15-minute limit. The Yoji check hit that limit and was cancelled on the last run. The count no longer depends on the order it runs in, so splitting it by personality across the runner's 4 cores gives the same result. I've added that split to the check, which should bring each dialect down to roughly 4 minutes.
+784's voice run for the last 16 lines is still going in the cloud, with its wait registered. When it finishes, I'll go back to 784 to merge the voices and check the deploy.
 
-Once the voices arrive, I'll merge them, rebuild the voice list and push. Then I'll confirm the check finds no missing voices and finishes within its limit. Game v1643 and panels v321/v322 should then go live, and I'll post cards for 784 and 773.
-
-Remaining: 784 (with 773 under it).
+Remaining: 784 (with 773 under it) and 787.
