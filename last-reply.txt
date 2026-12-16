@@ -1,10 +1,11 @@
-刻: 2026-12-16 17:46:53
+刻: 2026-12-16 18:04:36
 件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Frame 782's change is built and pushed, and its card is on the bridge. The panel's "time left" is now re-estimated each time a step finishes, and the clock stops while a job is set aside for an urgent frame. Tested on past records, the typical miss drops from 22 to 10 minutes and the bad-case miss from 44 to 37 minutes. The panel's layout and wording are unchanged. Setting `ENDAT_OLD=1` restores the old estimate.
+Game v1643 and the panel changes still aren't live: the deploy check failed, so the site still serves game v1642 and panel v319. There were two causes.
 
-Frame 773's fifth voice run worked: all 2,893 voices are in the main branch, the voice list now has 39,944 entries, and that's pushed. The automatic check and deploy run (`check.yml`) is now testing this combined push, and I've registered a wait on it. If it passes, game v1643 and panel v321 go live together. I'll confirm the live versions, then write the card for 773. The 「訳す」 button also goes live with this deploy.
+- **Missing voices:** after the 2,893 new voices, 20 more lines in four dialects still have no voice (Osaka 7, Hakata 6, Aomori 4, Miyazaki 3). The check found them by playing random hands; my earlier collection missed them. The check log cuts each line at 40 characters, so I couldn't make voices from it. A cloud job is now collecting the full text of every missing line again, and I've registered a wait on it. When it finishes, I'll make a voice batch from the result.
+- **Two panel browser tests broke:** they assumed the old box always holds the second slot in the button row. With v321, 「訳す」 shows there when that box is hidden. Before, the slot was an empty invisible space, so no visible button was removed. I changed the tests to measure whichever of the two is showing. The static checks pass (259), and the fix is pushed. The browser tests only run in the cloud, so I'll see their result on the next check run.
 
-One slip: in the step list I marked "confirm voices play live" as done, but it isn't checked yet. I'll check it before writing the 773 card.
+Frame 782's code reaches the panel through the same deploy, so it isn't live either.
 
-Remaining: 1 frame (773, waiting on the deploy check).
+Remaining: 1 frame (773).
