@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 822【急ぎ】・821：パネルの漢数字の枠番号と閉じた枠が残る・片付いた異変を消す
 sNow: 822 漢数字の元を当てて直す (0/4)
 mikomi: 50分 開始 01:30 書いた 01:35 終わり 02:25
-omoteEnd: 02:25 (今の仕事 残り4段（始まり 01:30・見込み 50分（01:35 に書いた））・順番待ち 4件はまだ始めていないので見込みに入れない（参考：一件 11.1分＝直近24時間の24枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近2…)
-uraEnd: 01:37 (下請け 0本（1本 15分＝直近24時間 41本の中央値）・雲 1本（流れごと：自動検査と配信 3.2分＝直近24時間 5本の中央値）)
-rl: s 48% sr 05:00 w 57%
+omoteEnd: 02:25 (今の仕事 残り4段（始まり 01:30・見込み 50分（01:35 に書いた））・順番待ち 4件はまだ始めていないので見込みに入れない（参考：一件 11.1分＝直近24時間の24枠の中央値・合図3件は数えない）・見込みと実測の比 1（直近2…)
+uraEnd: 01:40 (下請け 0本（1本 15分＝直近24時間 41本の中央値）・雲 1本（流れごと：自動検査と配信 3.2分＝直近24時間 5本の中央値）・見込みを過ぎて動いているので今から5分刻みで延ばした)
+rl: s 50% sr 05:00 w 57%
 fable: 2% リセット 12/21 20:00（API 01:16）
 card: 12/17 01:34:34 ✅ 終わりました（返事不要） / 見込み 30 分→実測 595 分（使った分 12%）
 ura: 下請け動作0／直近 00:11 Imozuru: fai… 終、12/16 21:55 Aging and pa… 終、12/16 20:23 YouTube summ… 終／雲 自動検査と配信 走行中（01:34〜）・直近 01:10 公開の後の試し 成功、01:09 自動検査と配信 成功、01:03 公開の後の試し…
 reply: 2026-12-17 01:28:09 調べの残り（枠 775）：5・札の本文に見込みと実測（shirei-calls.…
-replyBody: I checked 785 leftover 2 and nothing needed changing; the card is on the bridge. I replayed the jam watcher in a sandbox, with fake notifications and the job's estimate placed in `state.json`. Last ti
-wait: 5
+replyBody: I checked 785 leftover 2 and nothing needed changing; the card is on the bridge. I replayed the jam watcher in a sandbox, with fake
+wait: 7
