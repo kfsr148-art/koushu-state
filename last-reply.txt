@@ -1,12 +1,15 @@
-刻: 2026-12-16 18:49:16
+刻: 2026-12-16 19:08:52
 件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Game v1643 and the new panel versions still aren't live, because some voices are still missing.
+Game v1643 and the new panel versions still aren't live: voices are still missing for some rare lines.
 
-The cloud job that repeated the missing-voice collection six times was cut off by its 25-minute limit during the fourth pass. It only saved its results at the end, so nothing came back. The log shows it was still finding new lines, but more slowly: 39 after pass 3, 41 after pass 4.
+I've started a voice run for 51 missing lines (about 12 minutes; wait registered):
+- 47 lines from the three-pass collection plus the earlier run, with duplicates removed.
+- 4 lines that only the deploy check found. Their text was short enough to survive the log's 40-character cut, and each one hashes back to its voice name.
+- The fifth line the check found is cut off in the log, so it isn't included.
 
-I've changed the job to save after every pass and to do 3 passes, which fits within the limit. The rerun is queued in the cloud (about 25 minutes) and the wait is registered. When it finishes, I'll merge its list with the 23 lines from earlier and make one voice batch from the combined list.
+When the run finishes, I'll pull the voices in, rebuild the voice list, push, and watch the deploy check.
 
-Even with that, a later deploy check might find a few more rare lines, since it also samples at random.
+The underlying cause is that the collection script fixes only one of the game's five random choices. The rest it reaches only by chance, so rare lines keep turning up. New finds are tailing off, but the next check may still flag a few lines. That fifth line is one of them. The lasting fix is to make the script cover every random choice. That's outside frame 773, so I'll put it on the 773 card.
 
 Remaining: 1 frame (773).
