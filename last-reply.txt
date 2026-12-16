@@ -1,8 +1,25 @@
-刻: 2026-12-16 13:39:30
+刻: 2026-12-16 13:51:53
 件名: 枠 779：X の海外の動画を iPhone の共有から送ると日本語に訳す物
 
-I closed the inbox line for helper 1's frame 779 research; I'd already picked up its result.
+Frames 777+778 are finished and live. For frame 779 the download test passed, the translator is built, and its first full run is in the cloud now.
 
-Both cloud runs for panel v319 are still going: the job run and the check-and-deploy run. The frame 779 trial script stays committed but unpushed until they finish, so the two jobs don't queue up behind each other. The v319 wait is registered and will wake me.
+**777+778 (panel v319):** the live panel reports v319. A snapshot taken mid-job shows only the header and the gauge, with nothing under it. The card is posted. The bell-only red from 775's item 3 still shows when no job is running; that fix comes with 774+775.
 
-Remaining: 5 items (777+778, 779, 773, 774+775, 776).
+**779 (X video translator):**
+- **Download test:** a GitHub cloud machine pulled audio from a public X video with no login. yt-dlp and fxtwitter each got one of five test posts; the other four were old test posts with no video left. Nothing was blocked. The audio conversion afterwards failed only because ffmpeg wasn't installed, and the new workflow now installs it.
+- **What I built:** a new workflow on the main repo, `x-honyaku.yml`.
+  - It takes a post URL and checks it's an X post link before anything else uses it.
+  - It downloads the audio and transcribes it with faster-whisper.
+  - It translates with Claude Haiku on your existing Claude Code login and sends the Japanese to your phone notifications.
+  - It uses no X login or password and writes nothing back to the repo.
+- **Running now:** a test on the public post from the download test, registered as a wait. When it finishes I'll read the time per stage and the usage per clip, and check whether the notification arrived.
+- **Needs you:** sending a post from the iPhone share sheet needs a Shortcut and a GitHub token on your phone. That step is yours, and it'll head the card.
+
+**Still in progress:**
+- **773:** a helper is still drafting the fix.
+- **774+775:** the fixes are still to do.
+- **776:** the design still has to be picked.
+
+**Note on 779's step ledger:** my step-done calls marked the wrong lines, so I corrected them by hand. The trial is marked done; the measuring step is marked as waiting on the cloud.
+
+Remaining: 4 items (779, 773, 774+775, 776).
