@@ -1,8 +1,27 @@
-刻: 2026-12-16 11:16:02
+刻: 2026-12-16 11:18:32
 件名: 枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）
 
-The autostash commit exists. The size check of what it holds is still running in the background. The top stash entry still reads "autostash" rather than my label, so once that finishes I'll confirm the store actually took.
+Frame 772 is live and working: the game site shrank from 803 MB to 77 MB, and voices load as fast as before. The card isn't posted yet, because the 36,000 local voice-file changes a stopped merge set aside are still being put back.
 
-Nothing has been discarded. The rebase is paused partway, and its set-aside changes live in commit e825b946. After confirming, I'll put those changes back into the working tree with `git stash apply`, which keeps the copy in the stash. Then I'll finish or cancel the rebase and push the frame 772 report.
+**Live checks:**
+- The second cloud run passed and deployed. The live version file says 1642, and the cloud's after-publish test reports "版 1642・ok".
+- **Main site:** 803 MB (36,626 files) → **77 MB** (435 files). A voice file under the main site now returns 404, so voices really are off it.
+- **Voice site (`koushu-voice`):** 726 MB, 36,191 files.
+- **Voice loading speed, same 12 voices:**
 
-Remaining: 2 items. Frame 772: restore the working tree, push the report, then the card. Frame 771: the snapshot, then the card.
+  | | Before | After (two runs) |
+  |---|---|---|
+  | First load (median) | 219 ms | 207 / 216 ms |
+  | Repeat load (median) | 23 ms | 26 / 21 ms |
+  | Failed | 0 | 0 |
+
+  I haven't confirmed a voice playing in the live game itself; these are direct file-load timings.
+- **The fix:** The first cloud run failed because check.js reads the voice-folder list as literal text. I restored that list unchanged and put the voice-site-first order in a separate list. Frame 772's report is pushed as `reports/w772.md`, with the speed data alongside.
+
+**Merge slip, still being restored:** I tried to rebase onto the cloud's newer commit while the local voice files were unsaved changes. The rebase stopped partway and set all 36,000 aside, so the working tree is currently missing them. They're held safely in a stash (e825b946), and nothing was discarded. I stopped the rebase, merged the cloud's commit instead, and the push went through. A detached job is now applying the stash back without deleting it; it's registered as a wait.
+
+When it reports success, I'll post the frame 772 card, then take frame 771's snapshot of the panel with no work running and post that card.
+
+Remaining: 2 items.
+- **Frame 772:** finish restoring the working tree, then the card.
+- **Frame 771:** the no-work snapshot, then the card.
