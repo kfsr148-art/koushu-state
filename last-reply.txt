@@ -1,10 +1,9 @@
-刻: 2026-12-16 10:05:56
+刻: 2026-12-16 10:06:38
 件名: 枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）
 
-The mid-work snapshot at 10:05 shows v318 with the 表の仕事 gauge visible during work, as intended.
+The external-rules research is back.
+- **Confirmed:** the 1 GB site limit, 100 GB a month and 10 builds an hour.
+- **Same origin:** another project path under the same `github.io` host counts as the same origin, and in a live test Pages sent `Access-Control-Allow-Origin: *`. So loading voices from a second repo shouldn't need any CORS work.
+- **Unconfirmed:** whether a separate repo really gets its own 1 GB. The docs say the limit is "per published site", which reads that way but doesn't say so outright.
 
-The no-work snapshot can only happen once nothing is running, which means after frame 772 finishes. So frame 771 stays parked: I'll post its card with both snapshots then. The automated test already covers the no-work case in the meantime.
-
-Remaining: 2 items.
-- **Frame 771:** only the no-work snapshot and the card are left.
-- **Frame 772:** two helpers are researching in the background. One maps how the game loads voices today and what makes up the 803 MB. The other checks GitHub Pages limits, whether a separate repo really gets its own 1 GB, and whether loading audio from another Pages address needs CORS or costs speed. Once both report, I'll compare options and build.
+Now waiting for the other helper's map of the current setup.
