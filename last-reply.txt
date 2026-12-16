@@ -1,12 +1,26 @@
-刻: 2026-12-16 14:09:39
+刻: 2026-12-16 14:32:44
 件名: 枠 779：X の海外の動画を iPhone の共有から送ると日本語に訳す物
 
-I closed the inbox line for frame 773's voice-list helper; I'd already acted on its result and started the voice run.
+Frame 773's game fix (v1643) is pushed together with its 1,464 new voices, but it isn't live yet. Frame 779's translator now downloads fine, and its fourth test is running.
 
-The third X translator test is still running. Its tools installed and it's on the audio download now, the step where the first two tests failed. I'll check how it went when the voice run wakes me.
+**Frame 773:**
+- The cloud made all 1,464 voices with none missing. I merged them in and rebuilt the published voice list (1,464 added, none removed).
+- I pushed game v1643, the updated checker, the dialogue extracts (rebuilt to match) and the voice list in one push (b99d96261c).
+- The cloud check and deploy are running now, including the missing-voice check. If that check fails on a sentence the game rewrites as it runs, I'll make those voices in a second batch rather than undo the fix.
+
+**Frame 779 (X translator):**
+- **Download works:** the third test pulled the audio of a recent public SpaceX post, 37MB.
+- **Transcription crashed:** the audio library faster-whisper uses doesn't match the cloud machine's Python version.
+- **Fix:** ffmpeg now converts the audio and faster-whisper gets the raw samples. Long videos are cut to their first 10 minutes so a run stays inside its 20-minute limit.
+- **Fourth test:** started on the same post, to get the time per stage and the usage per clip.
+
+**One merge snag:** the cloud's voice commit also changed `reports/voice-kana.tsv`, which another process had changed locally.
+- Putting the local copy back after the merge left it with conflict markers.
+- I didn't hand-merge someone else's file. I restored its exact pre-merge content from my backup and cleared the conflict flag, so it differs from the commit just as it did before.
+- The cloud's version is in the commit history, and a stash copy of the local one is still kept.
 
 Remaining: 4 items.
-- 779: third test running.
-- 773: voices being made, then the combined push.
-- 774+775: the fixes.
-- 776: the design.
+- **773:** waiting on the cloud check, then the card.
+- **779:** fourth test, then the card.
+- **774+775:** fixes still to do.
+- **776:** design still to be picked.
