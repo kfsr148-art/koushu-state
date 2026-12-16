@@ -1,30 +1,8 @@
-刻: 2026-12-16 15:00:46
-件名: 枠 779：X の海外の動画を iPhone の共有から送ると日本語に訳す物
+刻: 2026-12-16 15:35:26
+件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
 
-Game v1643 failed its cloud check and isn't live (still v1642), but the X translator now works end to end. Two cloud runs are going: one collecting the missing voices v1643 needs, and one re-running the translator so it logs its usage.
+I closed the stalled-step notice; it was about frame 779's measuring step. That step finished and frame 779's card is already posted, so nothing needed splitting.
 
-**Frame 779 (X translator):**
-- The fourth test worked all the way through on a recent public SpaceX post, and the notification arrived (HTTP 200).
-- It took 6 min 18 s from start to notification:
+Frame 773 is waiting on the cloud run that's making the 2,893 missing voices. A timed wake-up is set for 16:05.
 
-| Stage | Time |
-|---|---|
-| Install tools | 40 s |
-| Download audio | 3 min 29 s |
-| Transcribe first 10 minutes (6,727 characters) | 1 min 50 s |
-| Translate | 19 s |
-
-- The run's log didn't show the translation's usage. I added a line that prints it, and one more test is running to get that number.
-- The translation step logs in with the owner's Claude login, so each clip counts toward their plan usage.
-
-**Frame 773 (advice text):**
-- Before the cloud check could fail on missing voices, one mirror file, `advice-tone-core.js`, was out of date. I copied the game's current section into it and pushed.
-- The re-check then failed only on missing voices, in every dialect: from 95 (yoji) up to 623 (hakata). The helper's estimate of 1,464 new voices was short, because it couldn't count sentences the game rewrites while it runs.
-- The check's log lists only part of the missing names, so a cloud job is now collecting the full list across all 9 dialects. When it lands I'll turn the list into a second voice script and have the cloud make those voices. Then I'll push the voices together with the voice list so v1643 can deploy.
-- I'm still keeping the fix rather than undoing it.
-
-Remaining: 4 items.
-- **773:** collect the missing voices, make them, push.
-- **779:** read the usage, then the card.
-- **774+775:** the fixes.
-- **776:** the design.
+Remaining: 1 frame (773).
