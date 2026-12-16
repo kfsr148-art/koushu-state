@@ -1,6 +1,6 @@
-刻: 2026-12-16 20:42:13
+刻: 2026-12-16 20:44:49
 件名: 枠 787：返事パネルの釦から YouTube の要点を3〜4行で知らせに・声を添付で（字幕の無い動画も）
 
-The cloud workflow, the receiver and the panel button are built, and those steps are marked done. The merge is still running in the background, holding the git lock. When it finishes I'll push, then test one video with captions and one without.
+787 is now waiting on its two cloud test runs (one through captions, one through audio). I've registered that wait and marked the step as waiting on the cloud. When the runs finish I'll pick it back up and write the card.
 
 Remaining: 784 (with 773 under it) and 787.
