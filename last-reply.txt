@@ -1,23 +1,24 @@
-刻: 2026-12-16 13:30:03
-件名: 枠 777＋778：表の仕事の箱のゲージの下の字を顔から消し、くわしくで出す
+刻: 2026-12-16 13:31:30
+件名: 枠 775：774 の6つの外の残り 6つも 774 と一緒に確かめて直す
 
-The panel check is running again on frames 777+778, registered as a wait.
+Frames 774 and 775 are now one job, and I've worked out which of their 12 items actually need fixing. The panel change for 777+778 is still in its second check run, so nothing new has been pushed.
 
-The first run failed one test: an expectation I wrote in the new test was wrong, not the panel change itself. It expected the 「今：」 text inside the くわしく box, but that text lives in the separate steps list. I removed that condition. The other 255 checks passed, but that run was not a clean pass. If this run passes, I'll commit, push v319 and take the mid-job snapshot.
+**774+775, what each item needs:**
+- **Already done, just never marked closed:** #1 (the pile-up notice), #9 (the 1000-game rerun), #12 (the watch scripts). I'll mark them closed in the reports.
+- **#3, bell-only red alerts on the panel's main view:**
+  - The v319 change removes them from under the gauge while a job is running.
+  - They still show on the main view when no job is running.
+  - The red list doesn't keep which kind each line is, so removing only that kind needs a small rework. I'll do it as a separate v320 after v319 is pushed.
+- **Measuring only:** #10 (CPU count on the cloud runner) and #11 (timing three scripts on their own).
+- **#6, needs your decision:** the measured fixes to the advice content would change game text, the same files frame 773 is changing. I'll schedule it after 773 and won't apply it without your go-ahead.
+- **Still to fix:** the rest of #7 (the w760 report's open gaps: cancelled-frame rows never close, no way to stop a running helper, slow bell-to-start outliers, the two failing w728 tests). Also #2, #4, #5 and #8, each partly open.
 
-**Frames 774+775 (12 leftover items), from helper 2:**
+**Order from here:**
+1. 777+778: when the check finishes, push v319, take the mid-job snapshot, post the card.
+2. 773: merge the helper's fix once it lands.
+3. 774+775: work through the fixes above.
+4. 776: pick the design. The helper's pick is a fixed 「## 残り」 table in research reports that the job close-out step turns into ledger items; that needs a new working rule, which I'll put to you.
 
-| Status | Count | Items |
-|---|---|---|
-| Already done | 3 | #1 pile-up notice, #9 the 1000-game rerun, #12 the watch scripts |
-| Still open | 3 | #3 bell-only red stays on the panel face (`panel-view.js:377` / `panel.html:1458`), #10 cloud CPU count never measured, #11 three scripts never timed alone |
-| Partly open | 6 | #2, #4, #5, #6, #7, #8 |
+**Housekeeping:** to bring the 774+775 job forward I edited `job-stack.json` by hand again, backed up first. The two ledger rows for 774 and 775 still read "未了：受領" even though both are on the job. I haven't confirmed whether the stop hook will accept that.
 
-- **#3 overlaps 777+778:** both remove red from the panel face, so it gets done together with them.
-- **#6 can't be done on my own:** shelf issue 42 already has its measurements (49% agreement, 4 fix proposals), but none has been put in. They change game text and dialogue, so I'll ask you in the card rather than apply them.
-
-Remaining: 4 items.
-- 777+778: check, push, snapshot, card.
-- 773: helper still drafting the fix.
-- 774+775: fixing the open ones.
-- 776: picking a design.
+Remaining: 4 items (777+778, 773, 774+775, 776).
