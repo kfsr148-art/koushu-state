@@ -1,14 +1,9 @@
-刻: 2026-12-17 01:20:26
-件名: 調べの残り（枠 775）：4・書き出し・巡回の全部の段の刻を残す・今は 20 秒超の段だけ
+刻: 2026-12-17 01:25:19
+件名: 調べの残り（枠 775）：5・札の本文に見込みと実測（shirei-calls.tsv）を出す・数はあるが札に出ない
 
-I closed 785 leftover 1 without changing anything, because the fix was already in place.
+The two leftovers that are waiting for a date are now marked 「引き継ぎ先は tomari.jsonl」, so the stop hook no longer offers them. Each one's stop-log entry records the reason:
 
-When a fix frame itself trips ⑥ (repeated cloud failures) or ⑦ (stuck too long), the jam watcher (`tsumari-ban.js`, `isFixFrame` at line 220 and the branch below it) already:
-- does not raise a second fix frame;
-- records that it stopped;
-- puts a one-line note on the panel asking you to decide how to fix it.
+- **775 leftover 2:** waits until 12-19, when the notification log has 7 days of records.
+- **782 leftover 5:** waits until 12-23, when there's a week of step records.
 
-Still open:
-- **On the ledger:** 785 leftover 2 (replay the logs to confirm ⑦ catches a large overrun), plus 782 leftovers 2–4 and 783 leftover 1.
-- **Queued:** 775 leftovers 5, 6 and 7.
-- **Waiting:** 775 leftover 2 (until 12-19) and 782 leftover 5 (until 12-23).
+The hook now offers 785 leftover 2 next: replay the logs to confirm ⑦ catches a frame that runs far over its estimate. The earlier replay copy had no estimates in `state.json`, so ⑦ never fired. Also still queued: 775 leftover 6 (the sift you approved) and 775 leftover 7. I'll take them in that order.
