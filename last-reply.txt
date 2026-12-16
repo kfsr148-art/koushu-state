@@ -1,6 +1,18 @@
-刻: 2026-12-16 21:42:21
+刻: 2026-12-16 21:49:35
 件名: 枠 788・789：パネルの見出しの帯の「まとめて写すに入っていない 1 通」と、表の仕事の箱の食い違い（作業中なのに段なし・全部 47/47・詰まり番の字）を元から直す
 
-The earlier `--autostash` merge attempt stashed all the local changes that aren't mine (voice files, board.json and the rest) and couldn't put them back. They're safe in `stash@{0}`, but no longer in the working tree. I'm looking at what it holds before restoring it. That check is still running, so I'll finish the restore when it reports.
+Frames 788 and 789 are fixed and carded on the bridge. Both oddities you pointed at were real faults in the background scripts, not in the panel itself.
 
-Remaining: 788/789 (card written, not yet posted; restore the stash, then push) and new bridge frames 21:21 / 21:22 / 21:25 / 21:38.
+**788, the headline saying one card was "not in まとめて写す yet":**
+- **False alarm:** a card was counted as missing the moment it was written. The script that adds cards to the まとめて写す list deliberately waits 8 minutes, so every new card produced a few minutes of this warning. The count now uses the same 8-minute rule.
+- **Real miss:** the "already in the list?" check accepted any notice that mentioned "枠 773" anywhere. Older notices that named 773 inside their text satisfied it, so the actual 773 card would never have been added. The check now matches only notices dated after the card and starting with "枠 N".
+- After the fix the missing count is 0. Card 784 was added at 21:21 and card 773 at 21:28.
+
+**789, the progress box showing "working" with no steps, 47/47 and the 773 failure line:**
+- **The mismatch was my doing.** While closing out 784, I resumed jobs four times in a row (700 → 659 → 208 → 773) because resume couldn't be told which job to bring back. Your 21:17:25 snapshot caught old job 208 in the middle of that. `resume` can now name a job (`--job <number or mark>`); I tested it on a copy of the job files.
+- **The failure line:** for about 1.5 hours it kept saying "no card" while the fix was already under way. It now says the fix frame was taken and is being worked on; I checked this by replaying today's records.
+- **Not found:** the 「枚 773」 spelling doesn't come from any of the scripts. It probably came from how the snapshot was copied.
+
+**My mistake while merging:** I used `git merge --autostash`. That stashed all the local changes that aren't mine (voice files and state files) and didn't fully put them back. 2,316 voice files and 5 state files fell back to the committed version. I restored all of them from the stash and confirmed none are missing. The two post-publish files keep the newer cloud result instead. I've left the stash entry in place and won't use `--autostash` again.
+
+Remaining: 0 for 788 and 789. Next are the new bridge frames that came in at 21:21 to 21:43; their 3-minute receipt deadlines have passed and reminders are piling up.
