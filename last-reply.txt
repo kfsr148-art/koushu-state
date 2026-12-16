@@ -1,9 +1,20 @@
-刻: 2026-12-17 01:25:19
+刻: 2026-12-17 01:28:09
 件名: 調べの残り（枠 775）：5・札の本文に見込みと実測（shirei-calls.tsv）を出す・数はあるが札に出ない
 
-The two leftovers that are waiting for a date are now marked 「引き継ぎ先は tomari.jsonl」, so the stop hook no longer offers them. Each one's stop-log entry records the reason:
+I checked 785 leftover 2 and nothing needed changing; the card is on the bridge.
 
-- **775 leftover 2:** waits until 12-19, when the notification log has 7 days of records.
-- **782 leftover 5:** waits until 12-23, when there's a week of step records.
+I replayed the jam watcher in a sandbox, with fake notifications and the job's estimate placed in `state.json`. Last time the replay had no estimate, so ⑦ could never fire. The test job had a 30-minute estimate and had been on the same step for 60 minutes:
 
-The hook now offers 785 leftover 2 next: replay the logs to confirm ⑦ catches a frame that runs far over its estimate. The earlier replay copy had no estimates in `state.json`, so ⑦ never fired. Also still queued: 775 leftover 6 (the sift you approved) and 775 leftover 7. I'll take them in that order.
+| Case | Past the expected end | ⑦ | Fix frames raised |
+|---|---|---|---|
+| Over | 70 min | fired 「居続け」 | 1 |
+| Not over | 10 min | did not fire | 0 |
+
+The threshold works as intended: ⑦ fires once a job is past its expected end by 30 minutes or by its estimate, whichever is larger (`tsumari-ban.js` line 216). With 785 leftover 1 also closed, frame 785 has nothing left.
+
+Next in the queue is 783 leftover 1: logging what happens inside long steps that I do by hand rather than in the cloud. The only records today are of cloud waits.
+
+Still open:
+- 775 leftovers 6 (the sift you approved) and 7
+- 782 leftovers 2–4
+- Two date-parked items: 775 leftover 2 on 12-19 and 782 leftover 5 on 12-23
