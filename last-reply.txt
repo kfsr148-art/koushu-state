@@ -1,11 +1,4 @@
-刻: 2026-12-17 01:15:37
+刻: 2026-12-17 01:16:08
 件名: 調べの残り（枠 775）：4・書き出し・巡回の全部の段の刻を残す・今は 20 秒超の段だけ
 
-775 leftover 4 is done, and its card is on the bridge.
-
-- **Before:** the resident watcher (`inbox-watch.ps1`) logged a patrol step only when it took over 20 seconds.
-- **Now:** every step is logged to `~/.claude/inbox-watch-steps.tsv` with its start time, name and milliseconds. The 20-second warning is unchanged. The log rotates to a `.1` file at 2MB, keeping one old copy.
-- **Restart:** I took a backup and the syntax check found 0 errors. One copy is running (started 01:14:28), newer than the script edit (01:14:10). The first lines logged were Check-SenkoBell at 1460ms and Check-Frames at 3420ms.
-- **Not confirmed:** only two step names have appeared so far, so I haven't confirmed that the 「書き出し」 step lands in the same log. I'll look on 12-19 alongside leftover 2.
-
-The inbox is empty. Still queued: 775 leftovers 5, 6 (the sift you approved) and 7, in order; leftover 2 waits until 12-19.
+I added 「Rescheduling my own Claude tasks in Task Scheduler is allowed」 to `autoMode.allow` in `~/.claude/settings.json`. `$defaults` is still first, and the two CLAUDE.md entries are unchanged. The file still parses as valid JSON. This file isn't in git, so there's no commit or push.
