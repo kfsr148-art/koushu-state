@@ -1,26 +1,16 @@
-刻: 2026-12-16 11:18:32
+刻: 2026-12-16 11:21:51
 件名: 枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）
 
-Frame 772 is live and working: the game site shrank from 803 MB to 77 MB, and voices load as fast as before. The card isn't posted yet, because the 36,000 local voice-file changes a stopped merge set aside are still being put back.
+Frame 772's card isn't posted yet: the first attempt to put the 36,000 set-aside voice-file changes back failed, so I'm restoring them a second way.
 
-**Live checks:**
-- The second cloud run passed and deployed. The live version file says 1642, and the cloud's after-publish test reports "版 1642・ok".
-- **Main site:** 803 MB (36,626 files) → **77 MB** (435 files). A voice file under the main site now returns 404, so voices really are off it.
-- **Voice site (`koushu-voice`):** 726 MB, 36,191 files.
-- **Voice loading speed, same 12 voices:**
+**Why the first attempt failed:** git refused the full restore because 48 files have changed since the stash was taken. Those are mainly files the watchers rewrite, like `state.json`, `board.json` and `notices.json`, plus 41 voice files. Restoring everything would have overwritten their newer contents.
 
-  | | Before | After (two runs) |
-  |---|---|---|
-  | First load (median) | 219 ms | 207 / 216 ms |
-  | Repeat load (median) | 23 ms | 26 / 21 ms |
-  | Failed | 0 | 0 |
+**What's running now:** a detached job copies back only the stashed files that haven't changed since, about 36,000 voice files. It's registered as a wait.
+- The 48 changed files keep their current contents.
+- Files that had been deleted, the old w707 and w729 reports, are not deleted again. They'll simply still be there.
+- The stash itself stays in place (e825b946), so nothing is lost if this fails too.
 
-  I haven't confirmed a voice playing in the live game itself; these are direct file-load timings.
-- **The fix:** The first cloud run failed because check.js reads the voice-folder list as literal text. I restored that list unchanged and put the voice-site-first order in a separate list. Frame 772's report is pushed as `reports/w772.md`, with the speed data alongside.
-
-**Merge slip, still being restored:** I tried to rebase onto the cloud's newer commit while the local voice files were unsaved changes. The rebase stopped partway and set all 36,000 aside, so the working tree is currently missing them. They're held safely in a stash (e825b946), and nothing was discarded. I stopped the rebase, merged the cloud's commit instead, and the push went through. A detached job is now applying the stash back without deleting it; it's registered as a wait.
-
-When it reports success, I'll post the frame 772 card, then take frame 771's snapshot of the panel with no work running and post that card.
+When the job reports a clean result, I'll post the frame 772 card. Then I'll do frame 771's snapshot of the panel with no work running and post its card.
 
 Remaining: 2 items.
 - **Frame 772:** finish restoring the working tree, then the card.
