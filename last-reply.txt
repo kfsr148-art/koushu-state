@@ -1,13 +1,26 @@
-刻: 2026-12-17 06:24:23
-件名: 【型：急ぎ】おかしい動き：枠 587 が同じ段に 202分居続けている
+刻: 2026-12-17 07:53:34
+件名: 枠 838：センコの帳面の直しを芋づるで考え、貼れる形（preferences.md 全文と他の帳面の消す・替える行）で橋に出す
 
-Your inbox is empty now, so I've stopped.
+I picked up frame 838 (marked urgent) from the bridge and finished it. The card with the paste-ready text is now at the top of 「窓から（札）」, stamped 07:52. 残り0件.
 
-1. **枠 529** (the watcher restarted watch-notify after it was stuck for 30 minutes): an earlier session had already checked it was running again and ticked it off. I didn't need to do anything.
-2. **Urgent alert "枠 587 has sat on the same step for 202 minutes"**: this was a false alarm.
-   - **Why it fired:** 枠 587 finished all its steps at 02:41, but its completion card was never issued. Then 枠 529 was handled without being registered as its own job, so 587's finished ledger stayed in place. The stuck-detector (`tsumari-ban.js` ⑦) counts minutes from the last step and never checked whether the ledger was already complete.
-   - **The fix:** that detector now skips a job whose steps are all done, or that has a card after its last step. The change was already in `~/.claude/tsumari-ban.js` (lines 221–225), written by another session at 06:17. I compared it with the other option, having the system close finished ledgers on its own, and kept it because it fixes the detector without moving the ledger.
-   - **Checked:** syntax passes. On a test copy, a finished ledger raised 0 alerts and an unfinished one still raised 1.
-   - I closed 枠 587's stop record and issued the card for this frame. 枠 587's own card was moved to the outbox and the watcher will send it.
+**What 838 asked for:** turn the 824–832 proposal into text Senko (センコ) can paste into her notebooks without editing.
 
-The fix to `tsumari-ban.js` is in place but not yet committed in `~/.claude`; I've left it for the daily backup commit. 残り0件。
+- **(a) New `preferences.md`, full text:**
+  - The ◎◎ top section and 受け答えの要 keep the copy's wording. Only the "answer only what's asked" line (P6) changes: it now says to ask back in one line when a question can be read two ways.
+  - The 44-line 作業 section becomes the 12 lines W1–W12 from 824.
+  - I put back three items the 12 lines had dropped:
+    - Senko thinks up the new game ideas herself and raises them in discussion (W5).
+    - Each frame sent says whether it is urgent and where it slots in (W5).
+    - She doesn't turn cold "for honesty's sake" while being scolded (W6).
+- **(b) The other notebooks, in paste order:**
+  1. Copy the current `preferences.md` and `senko-seikaku.md` word for word into new `-old-20261217` notebooks first, so everything can be undone.
+  2. Replace `preferences.md` with (a).
+  3. Add one paragraph under each of 大元一 and 大元二 in `senko-seikaku.md`.
+  4. Add three detail lines moved out of `preferences.md` to the end of `sagyou-kimari.md`.
+- **Lines to delete or rewrite in the other ~30 notebooks:** not written. I haven't seen their contents, and guessing lines would break the "no guesses" rule. The card lists 11 notebooks in the order to copy them to the bridge (character first, speech style after, per 832).
+
+**Quotes and dates:** the copy I had included only some of your quoted words and dates. The new lines carry no window-side numbers like "P8", because Senko's notebooks aren't numbered. Instead, the old full text stays word for word in the archive notebook, and the new page names it. So no quote is lost.
+
+**/imozuru check:** two separate sources ([AWS Builder](https://builder.aws.com/content/3N4AUubQMsNHJu5zCtptJx0jEXh/turning-your-ai-instruction-file-into-a-table-of-contents-how-i-keep-claudemd-and-agentsmd-short-as-they-grow), [alexop.dev](https://alexop.dev/posts/stop-bloating-your-claude-md-progressive-disclosure-ai-coding-tools/)) both say to keep the file read every time short like an index and move details elsewhere, so that counts as checked. Nothing I found covers keeping quotes by pointing to an archive copy, so the card marks that as a guess. I didn't save the source texts, since this was a light search.
+
+I didn't touch Senko's notebooks.
