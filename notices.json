@@ -1,5 +1,12 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1797456991,
+        "message":  "枠 529 見張りの番：watch-notify の起こし直しを確かめる\n\n完了: watch-notify が 30分止まっていたのを、見張りが 06:00:47 に起こし直した（ok）。06:01:05 に足跡（watch-step.txt）が「開始→生存の合図→命令の見張り」と進んでおり、動いているのを確かめた。受信箱の 1541 行を [x] にした。残り0件。\n実測: 起こし直し 06:00:47・足跡 06:01:02〜06:01:05・確かめ 06:02:54",
+        "eid":  "e1797456987",
+        "pushedAt":  0
+    },
+    {
         "title":  "🔗 新しい線",
         "time":  1797455057,
         "message":  "https://claude.ai/code/session_012aGgAHX7hd3BCwZVjSZTUf\n\nCode タブ：引き継ぎは試していない（claude-loop は新しい会話で立てた。pick-resume.log を見る）\n\n窓の claude（pid 11000）の remote-control の宛先です。\n＊記録は ~/.claude/inbox-watch.log。",
@@ -270,13 +277,6 @@
         "time":  1797414140,
         "message":  "【雲の検査が前5回の中央値の2倍（14分）を過ぎたので、結果を待たずに出す】\n\n枠 783：「くわしく」で長い段の中身と進みが変わっていくように\n\n完了: 司令塔：記録なし。刻：着手 18:19／最初の書き込み 18:22（考え 2分）／commit 18:27（書き込み 6分）／札 18:29。袋：5件読んだ（panel-view.js・w783-progress-feed.md・panel-check.js・w783.md）。割った形：2本：よその見せ方の調べを働き手 1 本に／窓はくわしくの元と記録を読んで作る。順：選ぶ→作る→写しは窓。枠 783：くわしくの中に今の段の中で起きた事を刻つきで（panel v322・panel-view.js stepLogOf）。写し2枚 reports/w783-1805.png・w783-1826.png。公開は 773 の声待ち。札は橋に。\nファイル: panel-view.js panel v322 panel-check.js reports/w783.md\n実測: panel-check --static 260 ✓\n実機: くわしくを押し、表の仕事の下に「段の中（HH:MM から…）」と刻つきの行・雲が進むと一番上に行が足される",
         "eid":  "e1797414137",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🔁 直しの溜まり場の知らせ（三度目 1・片方だけ 4）",
-        "time":  1797413573,
-        "message":  "同じ部分の直しが三度目（直近3日）：1 件。多い順の先頭：\n・panel.html｜function paintYoshiBtn｜30日で直し 3 回（全部 11）｜直しの訳：panel v243：ヨシの釦を押すと待ちの中身と四つの釦（ヨシを送る・ ／ panel v244：「直して」も字が二段（直しを送った→直しが通った） ／ panel v321 枠 781：上の段の空き（ヨシ待ちが 0 件の時）\n\n一緒に変わる組の片方だけ変わった直し（直近3日）：4 件。先頭：\n・v1643 枠 773：advice-tone-core.js の人格表・方言の層を本体と同じ字に写（6bcc3e7fa）：advice-tone-core.js は変わったが koushu-handan.html は変わっていない（いつもは 86%）\n・v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の（7ae115b86）：serifu.txt は変わったが ver.txt は変わっていない（いつもは 97%）\n・v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の（7ae115b86）：koushu-handan.html は変わったが ver.txt は変わっていない（いつもは 97%）\n・v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の（7ae115b86）：serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 96%）\n\n一覧は senko/hotspots.md と senko/cochange.md。",
-        "eid":  "",
         "pushedAt":  0
     }
 ]
