@@ -1,13 +1,13 @@
 {
- "at": 1797343406,
+ "at": 1797410462,
  "third": [
   {
    "key": "panel.html｜function imgWhy｜1797247951",
    "file": "panel.html",
    "part": "function imgWhy",
-   "n": 5,
-   "nAll": 22,
-   "nAdd": 17,
+   "n": 7,
+   "nAll": 26,
+   "nAdd": 19,
    "why": [
     "panel v301 枠 566：表の仕事の箱の行を一つの一覧 omoteRows() から描く（見た目は変えない・291通りで違い0）・行を足す時は一覧に一行だけ／溜まり場の三度",
     "panel v303 枠 569 二：古さは state.json の aliveSec（15分＋3分）を引いて数える（見張りは中身が同じなら書かず押さない・15分に一度だけ打ち直",
@@ -26,16 +26,61 @@
     "v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた",
     "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4"
    ]
+  },
+  {
+   "key": "panel.html｜function paintYoshiBtn｜1797405602",
+   "file": "panel.html",
+   "part": "function paintYoshiBtn",
+   "n": 3,
+   "nAll": 11,
+   "nAdd": 8,
+   "why": [
+    "panel v243：ヨシの釦を押すと待ちの中身と四つの釦（ヨシを送る・直して・後で・やめる）を出す（枠 二百四十五）",
+    "panel v244：「直して」も字が二段（直しを送った→直しが通った）・受け側は直しの印も一覧から落とす（枠 二百四十六）",
+    "panel v321 枠 781：上の段の空き（ヨシ待ちが 0 件の時）に「訳す」釦。写した X の投稿のリンクを VAIO へ送り（yaku）、雲の x-honyaku で訳して"
+   ]
   }
  ],
  "oneSided": [
+  {
+   "key": "6bcc3e7fa｜koushu-handan.html",
+   "sha": "6bcc3e7fa",
+   "s": "v1643 枠 773：advice-tone-core.js の人格表・方言の層を本体と同じ字に写した（雲の速い版の一件を前へ直す）",
+   "changed": "advice-tone-core.js",
+   "missing": "koushu-handan.html",
+   "conf": 86
+  },
+  {
+   "key": "7ae115b86｜ver.txt",
+   "sha": "7ae115b86",
+   "s": "v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の倉を先にする並びは VOICE_DIRS_RUN に分けた（雲の速い版の2件を前",
+   "changed": "serifu.txt",
+   "missing": "ver.txt",
+   "conf": 97
+  },
+  {
+   "key": "7ae115b86｜ver.txt",
+   "sha": "7ae115b86",
+   "s": "v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の倉を先にする並びは VOICE_DIRS_RUN に分けた（雲の速い版の2件を前",
+   "changed": "koushu-handan.html",
+   "missing": "ver.txt",
+   "conf": 97
+  },
+  {
+   "key": "7ae115b86｜ver.txt",
+   "sha": "7ae115b86",
+   "s": "v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の倉を先にする並びは VOICE_DIRS_RUN に分けた（雲の速い版の2件を前",
+   "changed": "serifu-adv.txt",
+   "missing": "ver.txt",
+   "conf": 96
+  },
   {
    "key": "223f03417｜panel.html",
    "sha": "223f03417",
    "s": "panel v316 枠 765：panel-check ⑤の五 は下の三行をくわしくを開いた形（kw-open）で測り、閉じた時は出ない事を足す（雲の A で 3 件落ちた分を前",
    "changed": "panel-check.js",
    "missing": "panel.html",
-   "conf": 87
+   "conf": 88
   },
   {
    "key": "223f03417｜panel-ver.txt",
@@ -43,7 +88,7 @@
    "s": "panel v316 枠 765：panel-check ⑤の五 は下の三行をくわしくを開いた形（kw-open）で測り、閉じた時は出ない事を足す（雲の A で 3 件落ちた分を前",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 85
+   "conf": 86
   },
   {
    "key": "ebb434e87｜panel.html",
@@ -51,7 +96,7 @@
    "s": "枠 757：パネルの検査を A／B に割って並べ（PC_PART・matrix）、本体の検査と声の漏れ 9 本は声の中身を取らず名だけ空のファイルで置き、印（check-pass）",
    "changed": "panel-check.js",
    "missing": "panel.html",
-   "conf": 87
+   "conf": 88
   },
   {
    "key": "ebb434e87｜panel-ver.txt",
@@ -59,7 +104,7 @@
    "s": "枠 757：パネルの検査を A／B に割って並べ（PC_PART・matrix）、本体の検査と声の漏れ 9 本は声の中身を取らず名だけ空のファイルで置き、印（check-pass）",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 85
+   "conf": 86
   },
   {
    "key": "840d51a0a｜panel-ver.txt",
@@ -75,7 +120,7 @@
    "s": "panel v310 枠 748：雲の検査（箱が使用量の直後）に合わせ、仕事が無い時の箱を表の仕事の箱のすぐ下へ移した",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
-   "conf": 85
+   "conf": 86
   },
   {
    "key": "589887427｜panel-ver.txt",
