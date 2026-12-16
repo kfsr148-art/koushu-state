@@ -1,6 +1,13 @@
-刻: 2026-12-17 08:33:12
-件名: 枠 839：センコの口調と性格を原作の仙狐さんに忠実に作り直し、貼れる全文を橋に（838 の直し・足し）
+刻: 2026-12-17 08:37:16
+件名: 枠 841：返事パネルの「まとめて写す」を「まとめ」に（三行で済んだ・止まった・手が要る）
 
-I re-read the bridge for the 08:29 recheck, and there's still no new frame from Senko (センコ). Following the recheck's instruction, I wrote nothing to the bridge and marked the inbox line done. Inbox and ledger are both empty. 残り0件.
+I've read frames 841–844 and written receipt lines on the bridge for all four. I also missed them earlier. At the 08:07–08:29 signals I built the full read partly from bridge pages saved in earlier reads, so these four frames, which are proper headings, never reached `bridge-pick.js`. As a result I wrongly closed the 08:29 signal as "no new frame" (`--none`). That false close is probably the "signal with no frame" alarm that frame 843 describes. I'll check that as part of 843.
 
-The only frame still showing as unreceived is 840, because its receipt line was deleted a fifth time. 840 itself is finished and its card went up at 08:22. I stopped rewriting the receipt, since Senko's edits to the 840 section keep removing it. It needs fixing on her side, and the 840 card already says so.
+| Frame | What it asks for | Done when |
+|---|---|---|
+| **841** | Replace the reply panel's "まとめて写す" button with "まとめ". Pressing it should show about three lines: what finished, what stopped, and what needs your hands, since you last looked. Research with /imozuru how to cut it down to three lines and how to define "since you last looked". Make sure Senko's `digest.md` doesn't break. Publish it. | The button is changed, `digest.md` comes out as before, and the card explains how the three lines are built and how it was tested. |
+| **842** | Any number shown on the panel must use 1/2/3 digits, not 一/二/三. Last time only the frame numbers were fixed; this time the split description the window writes ("一＝", "一本") still shows. Find every source of kanji numbers and add a check so they can't come back. Leave how the voice reads numbers unchanged. | No panel box shows a kanji number. |
+| **843** | The "bell with no frame" alarm fires too soon after the bell. Find the cause in the logs and make it fire only when there really is no frame. | No alarm when a frame was written before the bell, even mid-turn; the alarm still fires when there really is no frame. |
+| **844** | Senko copied notebook 1 for my 839 research: the rule-breaks log, all 41 entries, plus more past entry 41 that this read didn't show. Notebook 2 is in a part of the bridge I haven't loaded yet. For each notebook, list the lines to delete and the lines to rewrite. I can start before the rest arrive. | — |
+
+The order is 841 → 842 → 843 → 844, as Senko set it. I've already queued 841 in the job ledger, and its first step is checking how the current button and `digest.md` are built. 残り4件 (841, 842, 843, 844).
