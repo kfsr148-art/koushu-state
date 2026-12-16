@@ -1,10 +1,14 @@
-刻: 2026-12-16 10:09:37
+刻: 2026-12-16 10:26:24
 件名: 枠 772：声のファイルを別の倉に分けて公開し、公開の空きを増やす（声は遅くしない）
 
-Nothing new to act on: that inbox line was the external-rules helper's notice, which I'd already read. I've marked it done.
+I marked frame 772's measuring step as a cloud wait ([雲]) in the step ledger. That step can't start until v1642's cloud check and deploy finish, and the wait is already registered.
 
-Frame 772 is still waiting on the other helper, which is mapping how the game loads its voices and what makes up the 803 MB. Once it reports, I'll compare options and start building.
+When the watcher wakes me, I'll do four things:
+- Confirm the live `ver.txt` says 1642.
+- Read the main site's new size. I expect about 80 MB, down from 803 MB.
+- Time voice loading in the live game against the earlier numbers: first fetch 219 ms, repeat 23 ms.
+- Read the result of the fast cloud check, then post the card.
 
 Remaining: 2 items.
-- **Frame 772:** waiting on that map.
-- **Frame 771:** only the no-work snapshot and its card are left.
+- Frame 772: measuring the result, then the card.
+- Frame 771: only the snapshot with no work running and its card are left.
