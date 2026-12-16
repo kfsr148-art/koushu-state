@@ -1,4 +1,18 @@
-刻: 2026-12-17 00:54:45
+刻: 2026-12-17 00:59:51
 件名: 枠 815・817・818【急ぎ】：本人の言葉が要る止まりを異変と知らせに出す（返事不要で埋もれさせない）・断られた命令の訳を当てる
 
-I'm still paused. The inbox now has 4 unprocessed items, all automatic nudges from the watcher, so I'm not acting on them. Say 「続けて」 to resume.
+Resumed, and 815・817・818 is done and posted to the bridge. The inbox is now empty.
+
+**812:** there was nothing to redo. All five tasks still show the times set at 00:2x, so the next restart is 12-17 05:30, not 03:00 tonight.
+
+**815・817・818** (commit `11e512e7b4`):
+- **Panel:** a stop that needs your word now appears under 異変 with what stopped and why, and disappears once it's marked done. In a sandbox test it appeared, then cleared after being marked done.
+- **Jam watcher:** when the permission check blocks one of my commands, it records the reason and sends you one notification. The window does not retry and keeps working on other things. A sandbox test sent one notification, and the same block did not trigger a second.
+- **Card title:** a card that needs your word now goes out as 「🙋 本人の一言が要る止まりがあります」 instead of 「✅ 終わりました（返事不要）」. This change is not tested.
+- **Blocked today:** I counted all 16 transcripts and only one command was blocked, the 812 schedule change. The block was about what it changed, not how the command was written, so rewording it would not have helped.
+- **⑥⑦:** they still raise a fix frame as before; now each fix frame also carries the earlier stop reasons to /imozuru.
+- **Checks:** the panel static check passed. This job used 2% of the week (53% → 55%), against an estimate of 0.6%.
+
+**00:27 bridge signal:** there was no new frame on the bridge, so it was closed as 「該当せず」.
+
+**Still waiting:** 775 leftovers 4, 5, 6, 7 and 8 are queued and will be picked up in order; 6 is the sift you approved. Leftover 2 waits until 12-19.
