@@ -1,6 +1,28 @@
-刻: 2026-12-16 20:44:49
-件名: 枠 787：返事パネルの釦から YouTube の要点を3〜4行で知らせに・声を添付で（字幕の無い動画も）
+刻: 2026-12-16 20:50:30
+件名: 詰まり番の直しの枠（枠 773 の落ち続け）＝枠 784 と同じ仕事
 
-787 is now waiting on its two cloud test runs (one through captions, one through audio). I've registered that wait and marked the step as waiting on the cloud. When the runs finish I'll pick it back up and write the card.
+The YouTube summary feature (787) is built and both cloud tests worked, but I haven't seen it on your iPhone. Panel v323, which has the button change, goes live only once 784's deploy check passes.
 
-Remaining: 784 (with 773 under it) and 787.
+**How it works:**
+- The existing 訳す button now also takes YouTube links; X links still go to the translation as before.
+- The VAIO grabs the video's captions over the home connection, or the audio if a video has none. GitHub's cloud machines can't do this: YouTube refuses them.
+- The cloud summarises it in 3–4 lines with Haiku and reads them aloud in the Zundamon voice.
+- The notification arrives with that recording attached as an m4a.
+- The captions or audio sit in the public repo for a few seconds on their way to the cloud, encrypted, and are deleted as soon as the cloud picks them up.
+
+**Test results:**
+
+| Route | From button to notification | Haiku cost | Recording | Sent |
+|---|---|---|---|---|
+| Captions | about 71 s | $0.0015 | 101 KB | HTTP 200 |
+| Audio transcription | about 125 s | $0.0010 | 103 KB | HTTP 200 |
+
+I couldn't find a video that truly has no captions. The transcription test used the same clip with its captions deliberately skipped.
+
+**Done to the VAIO:** I installed yt-dlp with pip (user-level, removable). I added a `yoyaku` handler to the button receiver, after backing it up.
+
+**784:** the deploy check is running on the latest push (wait registered, about 25 minutes). This is the first full run of the complete missing-voice check split across 4 cores. I'll confirm it finds no missing voices and fits the 15-minute limit, then confirm ver.txt shows 1643 and panel-ver.txt 323. After that come the cards for 784 and 773.
+
+Remaining: 784 (with 773 under it).
+
+Once panel v323 is live, can you copy a YouTube link, press 訳す, and check whether the attached yoyaku.m4a plays from the notification? The ntfy app needs to be version 1.7 or newer.
