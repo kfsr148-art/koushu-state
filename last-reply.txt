@@ -1,26 +1,10 @@
-刻: 2026-12-16 14:32:44
+刻: 2026-12-16 14:37:35
 件名: 枠 779：X の海外の動画を iPhone の共有から送ると日本語に訳す物
 
-Frame 773's game fix (v1643) is pushed together with its 1,464 new voices, but it isn't live yet. Frame 779's translator now downloads fine, and its fourth test is running.
+I answered the stall notice on frame 779's measuring step without splitting it, since it's waiting on a single cloud run. Most of the 43 minutes went on fixing the first three failed tests.
 
-**Frame 773:**
-- The cloud made all 1,464 voices with none missing. I merged them in and rebuilt the published voice list (1,464 added, none removed).
-- I pushed game v1643, the updated checker, the dialogue extracts (rebuilt to match) and the voice list in one push (b99d96261c).
-- The cloud check and deploy are running now, including the missing-voice check. If that check fails on a sentence the game rewrites as it runs, I'll make those voices in a second batch rather than undo the fix.
+The fourth X test is past the download and is transcribing the first 10 minutes of the SpaceX video now. When it finishes I'll record the time per stage and the usage, and check the notification arrived.
 
-**Frame 779 (X translator):**
-- **Download works:** the third test pulled the audio of a recent public SpaceX post, 37MB.
-- **Transcription crashed:** the audio library faster-whisper uses doesn't match the cloud machine's Python version.
-- **Fix:** ffmpeg now converts the audio and faster-whisper gets the raw samples. Long videos are cut to their first 10 minutes so a run stays inside its 20-minute limit.
-- **Fourth test:** started on the same post, to get the time per stage and the usage per clip.
+The v1643 recheck is still running as the registered wait.
 
-**One merge snag:** the cloud's voice commit also changed `reports/voice-kana.tsv`, which another process had changed locally.
-- Putting the local copy back after the merge left it with conflict markers.
-- I didn't hand-merge someone else's file. I restored its exact pre-merge content from my backup and cleared the conflict flag, so it differs from the commit just as it did before.
-- The cloud's version is in the commit history, and a stash copy of the local one is still kept.
-
-Remaining: 4 items.
-- **773:** waiting on the cloud check, then the card.
-- **779:** fourth test, then the card.
-- **774+775:** fixes still to do.
-- **776:** design still to be picked.
+Remaining: 4 items (773, 779, 774+775, 776).
