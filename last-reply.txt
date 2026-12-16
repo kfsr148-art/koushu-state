@@ -1,10 +1,8 @@
-刻: 2026-12-17 02:54:27
-件名: 枠 587：配る用のショートカットのリンクを説明書に置く（中身の確かめ・二つの質問の図・白枠を落とす）
+刻: 2026-12-17 03:11:12
+件名: 枠 775 の 6：v1644 の公開の検査が落ちた訳を確かめる
 
-Game version 1644 is still not live. Its cloud check failed once, I fixed the cause, and the re-run is in progress.
+Game version 1644 (the 775 item 6 advice fixes) is now live: the cloud check passed on the second run and the public `ver.txt` returns 1644. The first run failed only because one stored expected answer still had the old discard order; I updated that answer in commit e51c0d2756.
 
-- **Why it failed:** one check compares 16 fixed hands against stored expected answers. One hand, 19m19p19s1234567z (all seven honour tiles single), now suggests discarding west instead of east. That is the intended north/west-first order from the 775 item 6 fix, and it was the only hand that changed.
-- **What I changed:** I updated that one stored answer in `first-sense-base.json` and added a note in `check.js` saying why. The same thing was done for an intended change in v1473. Commit e51c0d2756 is pushed.
-- **What's next:** a cloud wait is registered. When the check passes, I'll confirm the live `ver.txt` reads 1644 and add a line to the 775 card. If it fails again, I'll fix forward rather than roll back.
+I added a line to the 775 card on the bridge saying it is live and why the first check failed (rev 2120). The cloud wait is cleared.
 
 Remaining: 0 frames.
