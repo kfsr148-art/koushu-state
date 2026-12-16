@@ -1,8 +1,22 @@
-刻: 2026-12-16 19:19:27
-件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
+刻: 2026-12-16 19:48:53
+件名: 詰まり番の直しの枠（枠 773 の落ち続け）＝枠 784 と同じ仕事
 
-The 51 voices came out with none missing. They're merged, and the voice list now has 39,995 entries. That's pushed, and the deploy check (`check.yml`) is now testing it, with a wait registered (about 25 minutes). I restored the local `reports/voice-kana.tsv` exactly as it was after the merge.
+I found why the deploy check kept failing, and the fix to the collection script is pushed. The game and panels still aren't live; that needs the new missing-voice list, one voice batch, and a passing check.
 
-If the check passes, game v1643 and panels v321/v322 (with frame 782's change) go live together, and I'll confirm the live versions. If it finds a few more rare lines, I'll add those whose text is under the log's 40-character cut straight from the check's log and make another small batch.
+**Why it kept failing:** the game produces wording that the collection didn't cover in full.
+- **Random choices:** some wording in each piece of advice is picked at random, such as which aside line to use and whether to use a word variant. The collection fixed only the closing-line choice; it reached the rest only by chance.
+- **Memory:** the game remembers its previous picks, so a line's wording also depended on what came before it.
 
-Remaining: 1 frame (773).
+The deploy check runs the same script, so each run turned up a different handful of rare lines that had no voice yet. That's how today went: 2,893 voices, then 51, and the check still failed.
+
+**The fix (784):** before each generated line, the collection now clears the game's memory. It then steps through every option at each random choice instead of rolling dice. The collection and the check get the same complete list every time, and the check is stricter than before, not weaker. The game file itself is unchanged; the changes are in the collection script and its harness.
+
+A cloud job is now running this for all nine dialects, 4 at a time (wait registered, about 30 minutes). It also times each dialect, because the check's missing-voice step uses the same script and may now run longer. From its list I'll make one voice batch, then confirm the check passes and v1643 and panels v321/v322 go live.
+
+**Frame 785 (done, carded):** the jam watcher, which runs every minute, now has two new checks:
+- the same frame's cloud runs fail twice while it has no card
+- a job sits on the same step for 2 hours, or runs well past its estimate
+
+Either one makes it file an urgent fix frame on its own. Replayed on today's records, it would have flagged 773 at about 14:56; the owner noticed at 19:29. It caught 773 live at 19:43:58, which satisfies frame 786's ordering, and I've merged that fix frame into 784.
+
+Remaining: 784 (with 773 under it).
