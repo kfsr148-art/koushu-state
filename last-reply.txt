@@ -1,10 +1,10 @@
-刻: 2026-12-16 17:04:18
-件名: 枠 773：助言の文でまだ直っていない所 43件を直し、変わった文の声だけ作り直す
+刻: 2026-12-16 17:24:29
+件名: 枠 782：返事パネルの「あと何分」の見込みの時間が当たるように（割り込み・雲の落ちも入れて）
 
-Game v1643 still isn't live: the fourth voice run failed the reading check again on the same line, 「やり直しゅよー」. So panels v320 and v321 haven't gone out either.
+I've taken frame 782: make the panel's "time left" estimate accurate, counting urgent interruptions and failed cloud checks, without changing how the panel looks. A helper is now working through the records and outside methods. It will compare the current estimate with a few alternative rules on past jobs, measuring typical and worst-case error. I'll choose a rule and build it once that comes back.
 
-The cause was that the re-run list (`voice-plan/redo.txt`) holds its own copy of each line's text, and that copy overrides the main script. I had fixed the line only in the main script. I've now written 「ヤリナオシュヨー」 in the re-run list as well and started a fifth run at 17:04, with the wait registered. It takes about 25 minutes.
+Frame 773's fifth voice run is still going, with the wait registered.
 
-If the reading check passes this time, I'll pull the voices in, rebuild the voice list, push, and confirm the live versions.
-
-Remaining: 1 frame (773).
+Remaining: 2 frames.
+- 773: voice run, then the combined push.
+- 782: helper researching, then choose a rule and build it.
