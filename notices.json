@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🔗 新しい線",
+        "time":  1797455057,
+        "message":  "https://claude.ai/code/session_012aGgAHX7hd3BCwZVjSZTUf\n\nCode タブ：引き継ぎは試していない（claude-loop は新しい会話で立てた。pick-resume.log を見る）\n\n窓の claude（pid 11000）の remote-control の宛先です。\n＊記録は ~/.claude/inbox-watch.log。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 控えを畳みました（108MB）",
         "time":  1797444940,
         "message":  "手待ち（台帳の未了0件・ヨシ待ち0件）で、いまの会話の綴りが 108MB になっていました（敷居 15MB）。\n窓へ /clear を打って畳みました。\n\n＊畳む前の報告書と台帳は、いつもどおり残っています。\n＊敷居を下回るまで、この知らせは出しません。記録は ~/.claude/inbox-watch.log。",
@@ -270,13 +277,6 @@
         "time":  1797413573,
         "message":  "同じ部分の直しが三度目（直近3日）：1 件。多い順の先頭：\n・panel.html｜function paintYoshiBtn｜30日で直し 3 回（全部 11）｜直しの訳：panel v243：ヨシの釦を押すと待ちの中身と四つの釦（ヨシを送る・ ／ panel v244：「直して」も字が二段（直しを送った→直しが通った） ／ panel v321 枠 781：上の段の空き（ヨシ待ちが 0 件の時）\n\n一緒に変わる組の片方だけ変わった直し（直近3日）：4 件。先頭：\n・v1643 枠 773：advice-tone-core.js の人格表・方言の層を本体と同じ字に写（6bcc3e7fa）：advice-tone-core.js は変わったが koushu-handan.html は変わっていない（いつもは 86%）\n・v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の（7ae115b86）：serifu.txt は変わったが ver.txt は変わっていない（いつもは 97%）\n・v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の（7ae115b86）：koushu-handan.html は変わったが ver.txt は変わっていない（いつもは 97%）\n・v1642 枠 772：check.js ②④ が読む VOICE_DIRS の字面を元に戻し、声の（7ae115b86）：serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 96%）\n\n一覧は senko/hotspots.md と senko/cochange.md。",
         "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797410179,
-        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n枠 781：返事パネルの空いている釦の所に「訳す」を置き、X の動画の訳（x-honyaku）を使えるように\n\n完了: 司令塔：記録なし。刻：着手 16:11／最初の書き込み 16:13（考え 2分）／commit 16:20〜16:36（書き込み 23分）／札 16:37。袋：6件読んだ（yoshi-btn-recv.js・20-body.html・95-js-pullstate-tail.js.part・panel-check.js）。割った形：1本：パネルと受けは同じ送りの道で順に繋がるので窓が一本で／順：読む→パネル→受け→試し。枠 781：panel v321 で上の段の空きに「訳す」。写した X のリンクを VAIO へ送り、yoshi-btn-recv.js が x-honyaku を起こす。試しは送りから知らせまで 6分25秒・haiku 出力 3,504 トークン。公開は 773 の声が揃うまで止まる\nファイル: parts/panel/20-body.html parts/panel/10-head-css.html parts/panel/90-js-state-usage-yoshi.js.part parts/panel/95-js-pullstate-tail.js.part parts/panel/30-ver.html.part panel.html panel-core.js panel-ver.txt panel-check.js reports/w781.md reports/w781-yaku-local.png ~/.claude/yoshi-btn-recv.js\n実測: 静かな検査 258 ✓・押してから知らせまで 6分25秒・0.0037 ドル相当\n実機: 返事パネルの上の段の2つ目（遠隔とくわしくの間）に「訳す」が隣と同じ大きさで出て、X で「リンクをコピー」してから押すと「送った」が出て、6分ほどで訳の知らせが届けば合格（v321 が公開されてから・人手待ち）\n\n［✅ 終わりました（返事不要）］\n枠 780：773 の雲の走りが終わったら窓が起きて続きに進むように（雲待ちに登録できなかった訳を直す）\n\n完了: 司令塔：記録なし。刻：着手 16:06／最初の書き込み 16:09（考え 3分）／commit 16:07〜16:36（書き込み 27分）／札 16:38。袋：8件読んだ（kumo-set.ps1・yoshi-btn-recv.js・20-body.html・95-js-pullstate-tail.js.part）。割った形：割らない：kumo-set.ps1 一本の読みと直しで、触る書き物が一つ。枠 780：雲待ちに登録できなかった訳は、15分より前に始まった走りをまだ走っていても捨てていた穴（kumo-set.ps1）と、窓が違う sha を渡した一回。穴を直した。773 の3度目は 16:32:24 に終わり、窓は 16:33:03 に起きて続き（4度目）へ進んだ\nファイル: ~/.claude/kumo-set.ps1\n実測: 終わり→見張り 27秒→窓 12秒（16:32:24→16:32:51→16:33:03）・構文 0 件",
-        "eid":  "e1797410176",
         "pushedAt":  0
     }
 ]
