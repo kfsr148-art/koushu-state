@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 782：返事パネルの「あと何分」の見込みの時間が当たるように（割り込み・雲の落ちも入れて）
 sNow: 札 (4/5)
 mikomi: 60分 開始 17:23 書いた 17:23 終わり 17:46
-omoteEnd: 17:46 (今の仕事 残り1段（始まり 17:23・見込み 60分（17:23 に書いた））・順番待ち 5件はまだ始めていないので見込みに入れない（参考：一件 21.1分＝直近24時間の15枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
+omoteEnd: 17:46 (今の仕事 残り1段（始まり 17:23・見込み 60分（17:23 に書いた））・順番待ち 5件はまだ始めていないので見込みに入れない（参考：一件 22.8分＝直近24時間の14枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
 uraEnd: 18:36 (下請け 0本（1本 2.5分＝直近24時間 37本の中央値）・雲 1本（流れごと：較正の対局 99.9分＝直近7日 5本の中央値）)
-rl: s 27% sr 19:00 w 46%
+rl: s 28% sr 19:00 w 46%
 fable: 2% リセット 12/21 20:00（API 17:26）
 card: 12/16 17:36:19 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 17:31 Estimate acc… 終、14:06 Prepare voic… 終、13:58 Advice tone-… 終／雲 較正の対局 走行中（16:56〜）・直近 17:08 公開の後の試し 飛ばし、17:31 声をm4aで作る 成功、17:08 自動検査と配信＝速い版（node ch…
-reply: 2026-12-16 17:24:29 枠 782：返事パネルの「あと何分」の見込みの時間が当たるように（割り込み・雲の…
-replyBody: I've taken frame 782: make the panel's "time left" estimate accurate, counting urgent interruptions and failed cloud checks, without changing how the panel looks. A helper is now working through the r
+reply: 2026-12-16 17:43:32 枠 782：返事パネルの「あと何分」の見込みの時間が当たるように（割り込み・雲の…
+replyBody: The merge went through: the 2,893 voices are in, and `reports/voice-kana.tsv` is back to its local content with no conflict left. A follow-up status check is still running in the background because th
 wait: 5
