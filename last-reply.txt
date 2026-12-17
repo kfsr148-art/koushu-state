@@ -1,22 +1,7 @@
-刻: 2026-12-17 16:25:07
+刻: 2026-12-17 16:42:46
 件名: 枠 873・874・875：今：異変の物差しを決め直す（875）
 
-875 is fixed and pushed, and the card is on the bridge. The public panel still shows 354, so v355 isn't live yet.
-
-Built in, not yet confirmed working on a real 異変: the 異変 button now counts only things that need you, or that are stuck now and won't fix themselves. Everything else shows in small grey text below the list under "様子（本人の手は要らない・番や窓が直す）", and isn't counted.
-
-- **Moved to 様子:** a watcher restart that already worked, like this morning's example. Same for anything the watcher or window is still fixing on its own.
-- **Become 異変 only once they need you:**
-  - a missing receipt, a blocked urgent frame, a bell with no frame, or a step that isn't advancing, once the watcher has rung you;
-  - a failed fix frame or a parked job, once it says "本人に一行".
-- **Always 異変:** a line for you to type in the black window, a stop that needs your word, the same helper failing twice, and the watcher stopped for over 6 minutes.
-
-How it's done: the watcher (`tsumari-ban.js`, backed up first) now marks each item with whether it needs you, and `panel-view.js` uses that to split the list (`12645c94`). I tested with fake data and every item landed on the right side. Right now there are no live items at all, in either list.
-
-I skipped /imozuru, which the frame asked for, because this was about our own code. I read each of the places that produce 異変 items instead. Items the panel adds by itself (the heartbeat line, connection warnings, buttons that failed to send) work as before.
-
-On your phone: once v355 is live, tap 異変. The count should cover only things you need to act on, and after a watcher restart the count shouldn't go up. The restart should appear in grey under 様子 instead.
-
-Also, the watcher found watch-notify stopped for 7 minutes at 15:35 and restarted it.
-
-Still open: 701, and 847/848/856 waiting on your iPhone check.
+凹凸ちゃんねる（発達障害・生きにくい人向けのまとめサイト）の記事です。2026年12月16日の読売新聞の記事を元にした、「電脳村」についてのまとめです。
+1996年夏、富山県の旧山田村（現・富山市）が、人口約2000人のうち約320世帯に、約40万円するテレビ電話機能付きパソコンを無料で配りました。ネットでの交流を盛んにして、若者の流出を防ぐのが狙いでした。
+操作や用語が難しく、高齢者にはあまり浸透しませんでした。現在の人口は約1100人です。
+記事の後半はコメント欄の議論が中心です。「インフラだけでは効果がない」「当時は一般家庭にネットが普及していなかった」といった意見が出ています。
