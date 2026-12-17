@@ -1,12 +1,14 @@
-刻: 2026-12-17 10:35:06
-件名: 枠 853：パネルの釦の並びを本人が並べ替えられるように
+刻: 2026-12-17 10:41:35
+件名: 枠 857：センコが訊かれただけの事を頼みと取って進める・なぜ決めがあっても起きるか
 
-865 (a 分かりやすく直す button: take a photo of a stiff document and get a plain-language version back) is received. It needs the same panel→VAIO send path that ntfy blocks, so it waits with 863 and 864.
+857 is done and its card is on the bridge.
+- **Likely cause, inferred because I can't read Senko's notebooks:** a question like 「〜になる？」 also reads as an indirect request, and a "move proactively" rule in her notebooks probably beats the short W6 "just answer" rule.
+- **The card holds three paste-ready fixes in full:**
+  1. a replacement W6 with the reason, cue words and examples;
+  2. a one-line check to put at the very top or bottom of her notebooks;
+  3. a paragraph for the voice rules.
+- **Next step is hers:** Senko pastes them into her own notebooks. The window doesn't touch them.
 
-853 (letting you rearrange the panel buttons) is built as v343 and not pushed yet; the local panel check is still running. Once it passes I'll push and check the cloud.
-- **How it works:** a new 並べ直す button sits in the empty spot next to 要点. Tap it, then tap any two buttons to swap their places. While it's on, the buttons don't do their normal job.
-- **Ending:** tap it again (it reads 並べ終わる) to finish. The order is saved on that phone only.
-- **Why not long-press:** the research note (`reports/w853-research.md`) recommends tapping over long-press or dragging. iPhone Safari doesn't fire the event a long-press would need, and the accessibility rules want a way that works with plain taps.
-- **No reset to the original order yet.**
+853's v343 is still in the cloud check, so it isn't live yet. 858 (a 見渡し button) uses the same button rows, so I'll start it once v343 is out, rather than push again and cancel that run.
 
-残り8件: 857, 858, 859, 861's first cause, 862, 863, 864, 865. 847, 848 and 856 are still waiting on your choice of send route.
+残り7件: 858, 859, 861's first cause, 862, 863, 864, 865. 847, 848 and 856 are still waiting on your choice of send route.
