@@ -1,12 +1,14 @@
-刻: 2026-12-17 11:12:32
+刻: 2026-12-17 11:15:27
 件名: 枠 862：異変は本人が知るべき物だけ・一つの物差しで
 
-Nothing new is left untouched in the ledger.
+862 is done: panel v345 is live (I checked at 11:14) and its card is on the bridge.
 
-- **867 and 868:** closed; their card went up at 10:53.
-- **863, 864 and 865:** taken and parked. Each has a first step, "choose the send route", which is your decision. Once you choose, I'll build them.
-- **862:** panel v345 passed the cloud check, but the public panel still shows 344. It should switch once publishing finishes, and I'll post the 862 card after I've confirmed 345 is live.
+- **What changes:** the panel now counts a problem it notices itself (heartbeat, send line, red lines, watcher stops) only once it has lasted 60 seconds. Buttons that failed to send are still counted right away. The 異変 count and the 見渡し "二 止まり" line now use the same rule.
+- **To check on the phone:** open the reply panel. The "異変 N件" count should no longer jump up and drop back in the first few seconds. It should only go up when something has stayed stuck for a full minute.
 
-残り8件:
-- **Waiting for v345 to go live:** 862.
-- **Waiting on your choice of send route:** 847, 848, 856, 859, 863, 864, 865.
+Nothing is waiting to be started. The 7 frames left (847, 848, 856, 859, 863, 864, 865) all need one decision from you: how the panel should send to the VAIO, since ntfy is blocking it. The options are on the 847 card:
+1. Send straight to the VAIO receiver. This means storing the receiver's password in the panel, and it would let me build 859, 863, 864 and 865 on that one route.
+2. Share by hand from the ntfy app on your iPhone.
+3. Wait for ntfy to fix it.
+
+残り7件: 847, 848, 856, 859, 863, 864, 865, all waiting on that send-route choice.
