@@ -1,5 +1,11 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1797302897,
+        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n枠 739：空振りの知らせ二つの元を直す\n司令塔：呼んだ（窓の見当）。刻：着手 11:34／最初の書き込み 11:38（考え 4分）／札 11:45。袋：6件読んだ（inbox-watch.ps1・watch-notify.ps1・window-unstick.js・kumo-set.ps1）。割った形：2本：1・3 は窓（知らせの要・写しと構文検査・起こし直し）／2 の window-unstick と試しの台本は働き手 hataraki-1／順：1 と 3 は知らせの要で窓が一本ずつ。枠 739：郵便受けは刻で読む・詰まりの鍵に刻・window-unstick に案1〜4・kumo-set は sha から置き場を取る。試し 16/16・6/6 合格。常駐は 11:41 に起こし直した　【許しが断られた操作 1件（やり直さず・許しは足していない・枠 541）：--・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git fetch -q・理由「Destructive or Unwanted Actions」】\nファイル: ~/.claude/inbox-watch.ps1・watch-notify.ps1・window-unstick.js・kumo-set.ps1（写しは .bak-20261215-739）\n実測: window-unstick 試し PASS 16/0・郵便受けの試し PASS 6/0（直す前は 4/2）・構文検査 0 件\n\n［✅ 終わりました（返事不要）］\n写せます（6件）",
+        "eid":  "e1797302894"
+    },
+    {
         "title":  "👀 見てください（返事不要）",
         "time":  1797298879,
         "message":  "枠 738：今朝の落ちと止まりを直す（直す物は直し、訳の分からん物は芋づるで先に調べる）\n司令塔：呼んだ（opus）。刻：着手 10:30／最初の書き込み 10:32（考え 2分）／commit 10:38（書き込み 6分）／札 10:39。袋：3件読んだ（deploy.yml・w738.md・c738.txt）。割った形：2本：4 の調べは働き手 hataraki-2（読むだけ・reports/w738.md）／1〜3 は窓（git と workflow）。割り：2本（4 の調べは働き手 hataraki-2（opus・読むだけ）／1〜3 は窓（git と workflow））\nファイル: koushu-state .github/workflows/deploy.yml（cc4942705）・~/.claude/digest-make.js・reports/w738.md（74df32390）\n実測: 配信 5 本続けて success\n実機: 画面に出る物は替えていない（digest の一行の中身だけ）　【許しが断られた操作 1件（やり直さず・許しは足していない・枠 541）：--・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git fetch -q・理由「Destructive or Unwanted Actions」】",
@@ -291,12 +297,6 @@
         "title":  "😺 今日の知らせのまとめ（12-12）",
         "time":  1797076830,
         "message":  "2026-12-12 の知らせ：鳴らした 5件（📦 公開の配りに N分かかった 2・📦 公開の配りがN時間に N回 1・🔗 新しい線 1・🪟 雲待ちに登録できません（走りが拾えない・w 1）／札だけ 20件／静かにした 6件。\n鳴らすのは手が要る物だけ（push-plan.ps1 の決め）。何も無い日にも、この一枚は出ます。\n鳴らさなくなった知らせ：😽 終わったにゃ 14・🪟 手伝いが長い 0・起こし直しで戻った 0・🪟 止まっとるかも 0・🪟 窓が止まっています 0・🪟 待ち手が居ません 0。",
-        "eid":  ""
-    },
-    {
-        "title":  "🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 24）",
-        "time":  1797069130,
-        "message":  "\n一緒に変わる組の片方だけ変わった直し（直近3日）：24 件。先頭：\n・v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLa（03d4b4cc7）：ver.txt は変わったが serifu.txt は変わっていない（いつもは 84%）\n・v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLa（03d4b4cc7）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n・v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLa（03d4b4cc7）：koushu-handan.html は変わったが serifu.txt は変わっていない（いつもは 83%）\n・v1621 枠 693：「マスコット」と「判定する」を押したその手の中で、今の声の設定（modeLa（03d4b4cc7）：koushu-handan.html は変わったが serifu-adv.txt は変わっていない（いつもは 83%）\n・v1620 枠 687：本体の声を iOS の ambient の音として鳴らす（起動時と play（2af2e8ba3）：ver.txt は変わったが serifu.txt は変わっていない（いつもは 84%）\n・v1620 枠 687：本体の声を iOS の ambient の音として鳴らす（起動時と play（2af2e8ba3）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n\n一覧は senko/hotspots.md と senko/cochange.md。\n",
         "eid":  ""
     }
 ]
