@@ -1,10 +1,25 @@
-刻: 2026-12-17 11:47:49
-件名: 枠 847・848・849・854・855・860：今：860 使用量の3列を揃える
+刻: 2026-12-17 11:57:36
+件名: 枠 865：パネルに「分かりやすく直す」の釦
 
-［　］は本人が埋める所です。
+I've built 863, 864 and 865 on the new direct-send route. Panel v347 is pushed but I haven't confirmed it's live yet; the card is on the bridge.
 
-「今週の土曜、みんなで集まれそうですか？」の文字化けを読むと、863号から「今週の土曜、みんなで集まれそうですか？」と来ているようです。
+- **863:** a fourth row of buttons under 異変 now has 確かめる (fact-check) and 返しを書く (reply draft). Copy the text, press the button, and it shows 送った（答えは知らせで）. The answer comes back as a notice.
+- **864:** 要点 now also accepts ordinary article links; anything that isn't X or YouTube is read on the VAIO and summarised in 3–4 lines. I didn't add a button.
+- **865:** 分かりやすく opens the camera or photo picker. A photo of a stiff notice (JPEG or PNG, up to 12 MB) comes back as: what it is, the important points (deadlines, amounts, what you must do), and anything unclear.
 
----
+**Where the answers are made:** on the VAIO with `claude -p`, not in the cloud. GitHub Actions run logs on this repo are public, and pasted messages or photos of official notices shouldn't end up there. Each kind only gets the tools it needs. The log records just the kind, length, seconds and success, never the content.
 
-今週の土曜、［行ける／行けない／まだ分からない］。［時間・場所が決まったら教えて／○時以降なら行ける］
+**Tests:**
+- All four kinds were dry runs on the VAIO, with no notice sent:
+  - fact-check: 30 s; it judged a Mt Fuji claim 正確 and gave 3 sources;
+  - reply draft: 28 s;
+  - article summary: 31 s;
+  - photo: 48 s, on a generated test image.
+- At 11:47 I sent one reply draft through the full live route (tunnel → receiver → claude → notice), so you got a "返しの下書き" notice.
+- I restarted the receiver to add the new `/ask` route, after taking a backup.
+
+**Pass check on the iPhone, once the key is in:** copy someone's message, press 返しを書く, and a "返しの下書き" notice should arrive within about a minute. For 分かりやすく, take a photo of a notice and send it; a "分かりやすく" notice should come back.
+
+残り4件:
+- **Next:** 859, using the same route.
+- **Waiting on your iPhone check:** 847, 848, 856.
