@@ -4,11 +4,11 @@ subj: 枠 861：仕事中に鈴の受け取りが遅れる元を記録で当て�
 sNow: 記録を読む（job-sync-slow.log・inbox-watch.log・trouble.md T3） (0/4)
 mikomi: 40分 開始 10:03 書いた 10:05 終わり 10:45
 omoteEnd: 10:45 (今の仕事 残り4段（始まり 10:03・見込み 40分（10:05 に書いた））・順番待ち 7件はまだ始めていないので見込みに入れない（参考：一件 12分＝直近24時間の30枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時…)
-uraEnd: 10:12 (下請け 0本（1本 15分＝直近24時間 61本の中央値）・雲 3本（流れごと：雲で回す 6.8分＝直近24時間 5本の中央値、w848 訳す・要点を WebKit で押して知らせまで 10.1分＝直近30日 1本の中央値、自動検査と配信 …)
-rl: s 58% sr 11:00 w 66%
+uraEnd: 10:22 (下請け 1本（1本 15分＝直近24時間 62本の中央値）・雲 4本（流れごと：自動検査と配信 7.1分＝直近24時間 5本の中央値、w848 訳す・要点を WebKit で押して知らせまで 6.3分＝直近30日 2本の中央値、雲で回す 6…)
+rl: s 59% sr 11:00 w 66%
 fable: 2% リセット 12/21 20:00（API 10:02）
 card: 12/17 09:20:26 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
-ura: 下請け動作0／直近 09:52 Research que… 終、01:55 List urgent-… 終、01:53 Research Sen… 終／雲 雲で回す 走行中（10:02〜）・w848 訳す・要点を WebKit で押して知らせまで 走行中（10:02〜）・自動検査と配信 走行中（10:02〜）・直近 1…
-reply: 2026-12-17 10:03:21 枠 847・848・849・854・855・860：今：押して札（iPhone …
-replyBody: I found and fixed the real cause behind 訳す and 要点. ntfy.sh now refuses any message sent fro
+ura: 下請け1本動作中（imozuru: mid-t…）／直近 09:52 Research que… 終、01:55 List urgent-… 終、01:53 Research Sen… 終／雲 自動検査と配信 走行中（10:06〜）・w848 訳す・要点を WebKit で押して知らせまで 走行中（10:06〜）・雲で…
+reply: 2026-12-17 10:08:29 枠 861：仕事中に鈴の受け取りが遅れる元を記録で当てて元から直す
+replyBody: Waiting on two things before going further. **The ntfy send fix isn't proven yet.** The Mac
 wait: 8
