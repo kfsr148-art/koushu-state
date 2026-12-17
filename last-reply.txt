@@ -1,11 +1,13 @@
-刻: 2026-12-17 21:50:57
-件名: 枠 891：窓は止まっているのにパネルが作業中
+刻: 2026-12-18 06:32:08
+件名: 見張りの番：watch-notify が止まっていた訳（29分・53分）
 
-I fixed urgent frame 891: the panel stayed on 作業中 after the window stopped, and the screen snapshot couldn't read the window. Not yet confirmed: the panel showing 待機中 and the screen being readable after the next time the window stops.
+終わり（残り0件）— 06:32
 
-- **Why it stayed on 作業中:** my own mistake from earlier today. The background command that pushed panel v347 at 11:52 called `kumo-set` without `-State`, so PowerShell sat waiting for the missing value and the shell never exited. At every stop, Claude Code reported it as a running background task, and the status logic counts that as 作業中. The 30-minute staleness check didn't catch it, because it only looked at when the list was written, and each stop rewrites the list.
-- **Fix:** I stopped that shell. Each background task now records when it was first seen, and one older than 30 minutes no longer counts as 作業中 (`help-count.js`, pushed as `2a4217f5`, plus `turn-mark.js`). The existing 1344-case state test still passes.
-- **Why the snapshot said "notfound":** once a turn ends, the window title gets a mark in front ("●終わり …", "★待ち …"). The screen reader looked for titles that start with "麻雀 攻守判断 (Claude Code)", so it found nothing. The scripts that send `next` or Esc to the window had the same flaw. All four now accept the title with a mark in front, still ignore other windows, and the screen reads correctly now.
-- **Raised as 異変 from now on:** the watcher's new rule ⑪ raises one when the window has stopped but the panel shows 作業中 for 10 minutes, and also adds one inbox line so the window gets woken. It raises another when two snapshots in a row can't read the screen. Fake-data tests show both in the panel's 異変 list, and a normal state shows neither.
+受信箱の未処理は、見張り（watch-notify）の止まりの知らせが2件でした。どちらも調べて、1枚の札にまとめました。直した物はありません。
 
-The card is on the bridge, the job is closed and the inbox is empty. I didn't run /imozuru here either: the causes were in the local logs and scripts.
+1. **06:01 の「29分止まっていた」**：朝の定時の再起動のためです。05:32 に再起動が掛かり、05:35 に起動し、06:01 に見張りを起こし直しました。
+2. **06:25 の「53分止まっていた」**：ずっと止まっていたのではありません。起こした後の回が続けて途中で終わり、時間を数える元の記録が更新されていませんでした。起動後の重さが疑わしいですが、元は確かめていません。
+
+見張りは 06:28 と 06:30 の回を最後まで回りました。ただしどちらも軽い巡回で、ふつうの巡回が最後まで通ったのは、再起動の後まだ見ていません。
+
+`koushu-handan` には、まだ commit していない変更がパネル・`CLAUDE.md`・workflows などに残っています。今回の仕事の物ではないので触っていません。
