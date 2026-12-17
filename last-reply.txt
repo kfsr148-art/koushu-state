@@ -1,19 +1,10 @@
-刻: 2026-12-17 16:05:11
+刻: 2026-12-17 16:05:59
 件名: 枠 887：掘り出しに一言打てる欄（空なら今まで通り・一言も記録に）
 
-887 isn't finished yet. The first two test runs showed two bugs; I've fixed both and started one more "止まり" run to check the fixes.
+I've marked the 16:02:46 inbox line done. It was the notice for the first pair of test runs, which I'd already read and fixed.
 
-**First test runs:**
-- **"止まり" run:** it kept 3 items. Two were labelled 止まり (one matched "resume", the other is a note article about why Claude Code stops). The third, aiwg, was labelled 落ち, even though it had passed the 止まり filter.
-- **Empty run:** it dug as before and found 5 items, labelled 落ち, 使用量 and 遅れ.
-- **Missing word history:** both reports said "まだ無し". Each run read the code and records as they were when it was started, so the second run couldn't see the first run's word.
+The "止まり" re-run (run 49997477079) is still in progress, and its cloud wait (w887b) is still registered. When it finishes I'll check:
+- every item it kept is labelled 止まり;
+- its word record lists the earlier "止まり" run.
 
-**Fixes, pushed in `693f2c2f`:**
-- When the word is a problem name such as "止まり", every kept item is now labelled with that problem.
-- Each run now reads the latest main when it starts, so records written by earlier runs are visible.
-
-**Still waiting on:**
-- The new "止まり" run should label everything 止まり and list the earlier "止まり" run in its word history. The cloud wait is registered, and the 887 card comes once that's checked.
-- The public panel-ver.txt still says 353, so v354 (the word box) isn't confirmed live.
-
-The rest of the backlog is unchanged: 875, 701, and 847/848/856 waiting on your iPhone check.
+Then I'll write the 887 card and see whether the public panel has reached v354.
