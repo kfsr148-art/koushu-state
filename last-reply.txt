@@ -1,4 +1,23 @@
-刻: 2026-12-17 15:02:33
-件名: 枠 877：861 の推し（前面の一手を短く・長い検査は雲へ）を門にする
+刻: 2026-12-17 15:57:16
+件名: 枠 887：掘り出しに一言打てる欄（空なら今まで通り・一言も記録に）
 
-I've marked the run-1 inbox item done; that work was already handled. The second cloud dig run is still going. It's registered as a cloud wait, so the watcher will wake me when it finishes. Then I'll check whether run 2 changed its sources based on run 1's record, and write the 882–884 card.
+I've done what you asked: logged the refusal in tomari.js, then finished 876/880/881. 886 is closed, and 887 (a one-word box for 掘り出し) is built and waiting on two cloud test runs.
+
+- **876/880/881:** the short rules sheet (`rules-core.md`) was the last piece still saying to wait for your yes, so I changed it to match CLAUDE.md. It now says:
+  - wait only for things that need your own hands;
+  - don't use `--ask`;
+  - if refused, write one line on the card and move on.
+
+  The push went through this time (`5dd34f3c`). The line saying the window never edits CLAUDE.md on its own stays. The stop is logged in tomari.js and marked done.
+- **886 (finished, card on the bridge):** the shelf fills on its own, items are ranked and each gets a reason, and panel v353 has a "置き場 N件" button and a "一番上を当てる" button. Your 10 hand-placed issues (#72–#81) are closed as duplicates of shelf items.
+  - **Test of the top item (v2.1.346):** a miss. It had matched only because "hang" and "stall" sit inside the words "change" and "install". The release has no stall fix, and its nearest fix is already in your 2.1.351.
+  - **Two fixes from that test:** matching now uses whole English words (`dac46155`), and official releases older than your installed version leave the shelf automatically (6 items went).
+- **887 (built, test runs going):** panel v354 is pushed (`ea6bc578`). Pressing 掘り出し opens a one-word box with a 掘る button; screenshot in `reports/w887-hitokoto.png`.
+  - If you type a word, only items matching it are kept; leave it empty and it digs as before.
+  - Each run records its word, and the report lists earlier words with how many items each found, so you can see which ones worked.
+  - With fake values, the receiver passed the word on, refused a second press within 5 minutes, and refused a key-shaped word.
+  - Two real runs are going now, one with "止まり" and one empty, and the cloud wait is registered. Next turn I'll check that the "止まり" run kept only stall-related items, then write the card.
+
+I couldn't run the panel check locally because the 30-second gate refuses it, so it runs in the cloud check after the push. The public panel-ver.txt still read 352 when I last checked, so v353 and v354 aren't confirmed live yet.
+
+Still open: 887's test result and card, then 875, 701, and 847/848/856, which are waiting on your iPhone check.
