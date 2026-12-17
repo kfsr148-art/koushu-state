@@ -1,32 +1,22 @@
-刻: 2026-12-17 14:17:53
-件名: 枠 876・880・881：今：869 の推しと元を読み直す
+刻: 2026-12-17 14:35:08
+件名: 枠 878：【急ぎ】推しが出たのに作られていない調べを洗い、作り、残さない仕組み
 
-I've finished 871 through 874, and 876, 880 and 881 are done except for two edits the safety guard refused. 875, 877, 878 and 879 are next.
+The "you decide" stopping rules are out of CLAUDE.md (pushed as `bec24e75`). That covers:
+- **作法50 五:** the window no longer stops before changing the game or before something irreversible. It still skips anything touching money or keys, and notes that on the card.
+- **作法54:** the "stop on the card and ask you" option for long research is gone.
+- **作法58 三:** a repeated stall is shown under 異変 but no longer stops other work.
 
-**871 (key setup page):** I sent you a notice. Tapping it opens the VAIO setup page, but only on the home Wi-Fi, and only until 13:51. Copy the text under 三 into the box at the top of the panel. The key itself isn't written anywhere.
+I didn't touch the short rules sheet the hooks reprint every turn (`rules-core.md`), because your message only covered CLAUDE.md. It still says to wait before stable and before irreversible steps, and to use `--ask`. Updating it is the other change the guard refused.
 
-**872–874 (buttons):** Every button is now 85×72 at iPhone width and every gap between rows is 8px. The 異変 list now opens below the fourth row.
-- **Why it kept happening:** the bottom spacing was attached to whichever row was last when it was written, and each row's width depended on how many buttons it held. Adding a row broke both.
-- **Fix:** the spacing now attaches to whatever row is last. A new check fails if a list sits between rows, if a row has fewer than four slots, or if spacing is set on one named row. I broke the layout three ways on purpose and the check caught each one.
-- **Not live yet:** this is v350, still waiting on the cloud check.
+Also done this stretch:
+- **878:** I checked the research reports from December on.
+  - 12 recommendations were already built.
+  - 861 isn't built; that's 877, next.
+  - 734 was already how the code works.
+  - 701 (switch the shortcut's small window to 判定中 as soon as a request arrives) is now an open item to build.
+  - From now on, every card-out turns any 推し line in that frame's reports into an open ledger item. A planted test report got caught, and a second run didn't add a duplicate.
+- **879, partly done:**
+  - **Waste log:** the digest's waste-log line works again. A stale git lock from 11:53 in koushu-state was making every shallow fetch fail, so the digest now fetches through its own small repo. I left the lock file in place, since deleting files is on the protected list. Any other shallow fetch in koushu-state, likely including Senko's read mark, may still be failing until it's cleared.
+  - **WebKit test:** the w848 test now presses through the receiver with a fake gist and fake receiver, and it passed in the cloud (`03715c8c`). It had been failing every run because it still sent straight to ntfy, which ntfy blocks.
 
-My first push of that check would have failed in the cloud: it counted five slots in the top row because 訳す and ヨシ待ち share a slot. I pushed a corrected check right after (`2ef936fc`).
-
-**876 (adopt the 869 recommendation):** It's built.
-- **Size gate:** a frame estimated over 20 minutes must state how it's split, even when merged with `--merge`.
-- **Unknown estimate:** a frame with no estimate needs the commander called or a reason not to.
-- **Routing:** the machine router decides by default, so cards no longer say 記録なし.
-- **Rule files:** CLAUDE.md, `shireitou.md` and the worker files now agree. Workers default to sonnet, the later 12-09 decision.
-- **New rule 作法60:** a research recommendation is built without waiting for you. The window waits only for things only your hands can do, and the existing safeguards stay.
-
-**880/881 (remove "you decide" rules):**
-- **Digest:** the 決めるのは本人 wording is gone.
-- **Stop-log:** the 本人の決め category is now 本人の手 (real device, login, permissions only you can add).
-
-**Refused by the auto-mode guard:** it refused two changes as weakening oversight, and I didn't retry them:
-- removing the CLAUDE.md rules that stop before breaking the game or doing something irreversible;
-- pushing the updated short rules sheet that the hooks reprint every turn.
-
-I had already edited that sheet locally. I put it back, because keeping a version the guard wouldn't let me push would have been a way around the refusal. Only you can grant those two in Claude Code.
-
-What's left is 878, then 877, 879 and 875, and your iPhone check for 847, 848 and 856.
+What's left is 879's 17 ignored notices, then 877, 875 and 701, and your iPhone check for 847, 848 and 856.
