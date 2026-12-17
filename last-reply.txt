@@ -1,14 +1,15 @@
-刻: 2026-12-17 12:33:50
+刻: 2026-12-17 13:04:28
 件名: 枠 865：パネルに「分かりやすく直す」の釦
 
-Frame 859 is built on the new route: when you press まとめて写す or open 見渡し, the panel tells the VAIO "everything up to now is read", so the remaining count should drop by itself. It only does this once your key is entered, and at most once a minute. Senko's own read mark stays as it was. I tested the VAIO side directly and then put the read mark back to its real value (11:43:07).
+Panel v348 is now live. The cloud check passed and the public version file returns 348. I posted a follow-up card on the bridge.
 
-None of v347 (the three new buttons and article links in 要点) or v348 (the read mark) is live yet. The public panel still showed 346 at 12:30. v347 failed the cloud check, which stopped deployment. The cause was a check that expected exactly 3 button rows, and v347 adds a 4th on purpose. I changed the check to 4 and pushed it (`d24ae834`). Its cloud run is registered as a wait; I'll confirm v348 goes live after it passes.
+That means these are all on the public panel:
+- **863, 864, 865:** the 確かめる, 返しを書く and 分かりやすく buttons, and 要点 now takes ordinary article links.
+- **859:** the panel marks cards as read when you open まとめ or 見渡し.
 
-The 859 card is on the bridge, but it was written before I saw the failure. It still says v347/v348 are only waiting on the cloud check.
+There are no open steps left in the ledger.
 
-**What's left for you:** once the key is in the panel, check on your iPhone:
-- Press 訳す on an X link; the usual translation notice should come back.
-- Press まとめて写す; the 残り N件 count should go down.
-
-残り3件: 847, 848 and 856, all waiting on your iPhone check.
+残り3件: 847, 848 and 856. They're waiting on one check on your iPhone:
+1. Paste the key into the box at the top of the panel.
+2. Copy an X link and press 訳す once.
+3. If the translation notice arrives, all three are confirmed.
