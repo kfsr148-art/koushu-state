@@ -1,20 +1,34 @@
-刻: 2026-12-17 10:08:29
-件名: 枠 861：仕事中に鈴の受け取りが遅れる元を記録で当てて元から直す
+刻: 2026-12-17 10:18:13
+件名: 枠 850：様子の写しの①を今の物に・訳す要点の受けた跡・鈴の後に橋で見た物
 
-Waiting on two things before going further.
+I've found why the panel's sends stopped reaching the VAIO, and it can't be fixed from the panel. ntfy.sh now refuses every send a browser makes from another site. The VAIO's records show nothing has arrived since 01:47 today.
 
-**The ntfy send fix isn't proven yet.** The Mac WebKit test failed: real Safari presses of 訳す and 要点 still got 403 from ntfy.
-- The test shows neither Origin nor Referer on those sends, yet ntfy still refuses them.
-- So the change in v341 (live) and v342 (pushed, not live yet) isn't enough on its own. Something else in the browser request triggers the block.
-- I've changed the test to log every request header and ntfy's 403 reply, and that run is on the Mac now.
-- Until it's fixed, those buttons will show 「送れない 届かない」 and list the failure under 異変, instead of claiming 「送った」.
+**What blocks it:** browsers stamp each request with a header (`Sec-Fetch-Site: cross-site`) that a page has no way to remove, and ntfy answers that with 403. iPhone Safari sends it too. Reading from ntfy still works; only sending is blocked.
+- **How I confirmed it:** I sent test messages from the VAIO, adding headers one at a time. Only `cross-site` was refused; the other values went through.
+- **Second check:** the Mac WebKit test on the cloud pressed the real buttons and got the same 403, even with no Origin or Referer.
+- **My earlier fix was wrong:** I had blamed the Origin/Referer headers. Removing them doesn't help, so I took that change back out of v342.
 
-**861 (signals picked up late while the window is mid-job).** The records show two causes:
-- **Late noticing on the window side.** The watcher puts a signal in the inbox within about 30 s, but the window only sees it at the end of its current command. At 09:56 one command ran about 2.5 minutes.
-- **No ledger row to close.** The watcher only writes the ledger row on its next patrol, and one patrol step took 54 s. So when the window went to close the row, it wasn't there yet, and the hook blocked the window twice (09:26 and 10:03).
-- **Fixed:** `bridge-ledger.js` now writes the missing row itself and retries.
-- **Still open:** for the first cause, a helper is checking (via /imozuru) whether Claude Code has any way to get a message to the window during a long command.
+**Buttons affected:** 訳す, 要点, the ヨシ button, 済んだ and 指さし. Since v341 (live), 訳す and 要点 check whether the message actually arrived. When it didn't, they show 「送れない 届かない」 and add an entry under 異変 instead of saying 「送った」.
 
-Also done: 859 and 860 are received, and 860 (the usage columns aligned at the top) went into v342.
+**Decision for you:** each way round this adds something outside the panel, so I haven't picked one.
+1. Send from the panel to the VAIO's own receiver (the phone gate from frame 428). The panel would need to hold its password.
+2. Share links from the ntfy iPhone app by hand.
+3. Wait in case ntfy lifts the block.
 
-残り8件: the ntfy 403, then the 847–849/854–856/860 cards, then 850, 851, 852, 853, 857, 858, 859, and 861's second cause.
+**Done:**
+- **849:** the 様子 button name is live.
+- **850:** the 様子 snapshot now shows the current panel state when the old text is stale. It also lists recent 訳す/要点 receipts and what the window saw on the bridge after each signal.
+- **854:** the 拾える件 alert only shows when the window is idle and a frame has waited 10 minutes.
+- **855:** the WebKit test runs on the Mac cloud; that's what found the cause.
+- **856:** merged jobs are titled with every frame number and the current step. A finished cloud run that couldn't wake the window now leaves an inbox line.
+- **860:** the usage columns are aligned at the top. This is in v342, which is in the deploy check now; I'll confirm once `panel-ver.txt` shows 342.
+
+**861 (signals picked up late):** two causes.
+- **First, the window only sees a signal when its current command finishes.** Claude Code's documentation gives no way to interrupt a running command; at 09:56 one command took about 2.5 minutes. The fix is to keep foreground commands short and send long checks to the cloud.
+- **Second, the ledger row didn't exist yet when the window went to close it.** The watcher writes that row on its next patrol, which was slow, so the close failed and the hook blocked the window. Fixed: `bridge-ledger.js` now writes the row itself, and the 10:07 signal went through first time.
+
+The card for all of this is on the bridge.
+
+残り8件: 851, 852, 853, 857, 858, 859 and 862 are queued, and 847/848/856 wait on your choice above.
+
+Sources: [ntlb (ntfy load balancer)](https://github.com/binwiederhier/ntlb), [AdGuardHome #8462](https://github.com/AdguardTeam/AdGuardHome/issues/8462)
