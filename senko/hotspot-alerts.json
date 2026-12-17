@@ -1,13 +1,13 @@
 {
- "at": 1797455442,
+ "at": 1797487251,
  "third": [
   {
    "key": "panel.html｜function imgWhy｜1797247951",
    "file": "panel.html",
    "part": "function imgWhy",
-   "n": 10,
-   "nAll": 39,
-   "nAdd": 29,
+   "n": 14,
+   "nAll": 56,
+   "nAdd": 42,
    "why": [
     "panel v301 枠 566：表の仕事の箱の行を一つの一覧 omoteRows() から描く（見た目は変えない・291通りで違い0）・行を足す時は一覧に一行だけ／溜まり場の三度",
     "panel v303 枠 569 二：古さは state.json の aliveSec（15分＋3分）を引いて数える（見張りは中身が同じなら書かず押さない・15分に一度だけ打ち直",
@@ -43,12 +43,84 @@
  ],
  "oneSided": [
   {
+   "key": "2ef936fc0｜panel.html",
+   "sha": "2ef936fc0",
+   "s": "panel-check 枠 873：段の場所の数えで、ヨシ待ちと場所を分け合う訳すを数えない",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "2ef936fc0｜panel-ver.txt",
+   "sha": "2ef936fc0",
+   "s": "panel-check 枠 873：段の場所の数えで、ヨシ待ちと場所を分け合う訳すを数えない",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
+   "key": "d24ae8347｜panel.html",
+   "sha": "d24ae8347",
+   "s": "panel-check 枠 863：四段目（確かめる・返しを書く・分かりやすく）を足したので btn4row の段の数を 4 に",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "d24ae8347｜panel-ver.txt",
+   "sha": "d24ae8347",
+   "s": "panel-check 枠 863：四段目（確かめる・返しを書く・分かりやすく）を足したので btn4row の段の数を 4 に",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
+   "key": "30f86bf1a｜panel-ver.txt",
+   "sha": "30f86bf1a",
+   "s": "panel v342 枠 856・860：送りの付け替えを戻す（ntfy は Sec-Fetch-Site: cross-site の送りを全部 403・付け替えても通らない）・使",
+   "changed": "panel.html",
+   "missing": "panel-ver.txt",
+   "conf": 95
+  },
+  {
+   "key": "73b4a50a0｜panel.html",
+   "sha": "73b4a50a0",
+   "s": "枠 854：異変「手伝い0本なのに拾える件」は窓が作業中なら出さず、一番古い件が10分待った時だけ／枠 848 の試しは ubuntu-24.04 で（26.04 では WebKi",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "73b4a50a0｜panel-ver.txt",
+   "sha": "73b4a50a0",
+   "s": "枠 854：異変「手伝い0本なのに拾える件」は窓が作業中なら出さず、一番古い件が10分待った時だけ／枠 848 の試しは ubuntu-24.04 で（26.04 では WebKi",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
+   "key": "230a9e7bd｜panel.html",
+   "sha": "230a9e7bd",
+   "s": "panel-check 枠 846 の続き：ゲージの箱の直前は見出しの帯（使用量の三つを中へ移したため）",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "230a9e7bd｜panel-ver.txt",
+   "sha": "230a9e7bd",
+   "s": "panel-check 枠 846 の続き：ゲージの箱の直前は見出しの帯（使用量の三つを中へ移したため）",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
+  {
    "key": "230e2e100｜panel-check.js",
    "sha": "230e2e100",
    "s": "panel v332 枠 822：くわしくの枠の名も漢数字を数字に（lab が wakuNum を通す）・閉じた枠の台帳は数えない（job-sync count）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 85
+   "conf": 87
   },
   {
    "key": "11e512e7b｜panel-check.js",
@@ -56,22 +128,6 @@
    "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
    "changed": "panel-view.js",
    "missing": "panel-check.js",
-   "conf": 81
-  },
-  {
-   "key": "11e512e7b｜panel-ver.txt",
-   "sha": "11e512e7b",
-   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
-   "changed": "panel-view.js",
-   "missing": "panel-ver.txt",
-   "conf": 81
-  },
-  {
-   "key": "11e512e7b｜panel.html",
-   "sha": "11e512e7b",
-   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
-   "changed": "panel-view.js",
-   "missing": "panel.html",
    "conf": 81
   },
   {
@@ -96,7 +152,7 @@
    "s": "panel v327 枠 803：要点は X の動画も受ける（雲 x-honyaku に mode=yoyaku・3〜4 行と声）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 85
+   "conf": 87
   },
   {
    "key": "cb3628a1f｜panel-check.js",
@@ -104,22 +160,6 @@
    "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
    "changed": "panel-view.js",
    "missing": "panel-check.js",
-   "conf": 81
-  },
-  {
-   "key": "cb3628a1f｜panel-ver.txt",
-   "sha": "cb3628a1f",
-   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
-   "changed": "panel-view.js",
-   "missing": "panel-ver.txt",
-   "conf": 81
-  },
-  {
-   "key": "cb3628a1f｜panel.html",
-   "sha": "cb3628a1f",
-   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
-   "changed": "panel-view.js",
-   "missing": "panel.html",
    "conf": 81
   },
   {
@@ -137,22 +177,6 @@
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
    "conf": 84
-  },
-  {
-   "key": "273221109｜panel-ver.txt",
-   "sha": "273221109",
-   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
-   "changed": "panel-view.js",
-   "missing": "panel-ver.txt",
-   "conf": 81
-  },
-  {
-   "key": "273221109｜panel.html",
-   "sha": "273221109",
-   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
-   "changed": "panel-view.js",
-   "missing": "panel.html",
-   "conf": 81
   },
   {
    "key": "f4fe344ad｜panel.html",
