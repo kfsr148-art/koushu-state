@@ -1,5 +1,11 @@
 [
     {
+        "title":  "👀 見てください（返事不要）",
+        "time":  1797389661,
+        "message":  "枠 771：仕事が無い時は表の仕事の箱（ゲージ）を毎回ひとりでに消す（最中は消さない）\n司令塔：記録なし。刻：着手 09:48／最初の書き込み 09:51（考え 3分）／commit 09:56〜11:17（書き込み 86分）／札 11:51。袋：19件読んだ（70-js-stateline-head-tick.js.part・yoso.md・static.sh・vsize.js）。割った形：2本：元を探す（窓）とよその作りの調べ（hataraki-2）を並べる／順：作りは窓一本（panel-core→panel-view→部品は同じ組み立てを通る）。帳 A を引いた。枠 771：仕事が閉じた（段が全部済み・今の仕事を始めた後に札が出た／今の仕事が無い）時は、表の仕事の箱（ゲージ）を毎回ひとりでに出さない（panel v318）。札の前の n/n と最中は今まで通り出る。panel-check --static 256件 PASS（新しい試し込み）・公開 panel-ver.txt 318\nファイル: parts/panel/70-js-stateline-head-tick.js.part parts/panel/30-ver.html.part panel.html panel-core.js panel-ver.txt panel-check.js\n実測: panel-check --static 256 PASS・114秒・公開 panel-ver.txt 318\n実機: 返事パネルを開き、仕事が済んで札が出た後は表の仕事の箱が出ず、仕事の最中はゲージが出れば合格",
+        "eid":  "e1797389658"
+    },
+    {
         "title":  "🪟 止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）",
         "time":  1797387353,
         "message":  "止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
@@ -291,12 +297,6 @@
         "title":  "🪟 異常です（控えの預けが落ちました）",
         "time":  1797281129,
         "message":  "控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。\n最後に押せた日：2026-12-14\n記録の末尾：\n2026-12-15 05:35:21\thome-backup\t拾いが落ちた（終了コード 128）。日付は刻まず、次の回に持ち越す\n2026-12-15 05:35:21\thome-backup\t終了コード 128：fatal: Unable to create \u0027C:/Users/user/.claude/.git/index.lock\u0027: File exists. Another git process seems to be running in this repository, or the lock file may b … 末尾：Another git process seems to be running in this repository, or the lock file may be stale （全文は git-push-full.log）\n2026-12-15 05:35:22\thome-backup\t打ち直しの回も落ちた（拾い 128）。もう立てない。次は明日の 05:00\n全文は ~/.claude/git-push-full.log\n",
-        "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797279703,
-        "message":  "level の四度目（真の山で抑える直し 2adc1a8c5・雲 05:0x・成功・3,236 本を書き直した b5915023a）：測り 4,472 本。中央値 -16.4 LUFS。-18 未満 0 本（短くて測れない 4 本は別）。-1 dBTP 越えは 1 本（advy-32da55c5.m4a・-0.9 dBTP・-16.4 LUFS）。三度目の 350 本（最大 +4.6）から 1 本へ。\n済みの条件（-18 未満 0・-1 dBTP 越え 0）にはあと 1 本。測りは 4,472 本の見本で、35,662 本の全部ではない。\n次：残りの 1 本は越えが 0.1 dB の境。level をもう一度回せば同じ直しで当たる見込み（見当）。公開（ver.txt）とパネルの赤い行の写しは、その後にまとめて。\n",
         "eid":  ""
     }
 ]
