@@ -1,14 +1,29 @@
-刻: 2026-12-17 11:15:27
-件名: 枠 862：異変は本人が知るべき物だけ・一つの物差しで
+刻: 2026-12-17 11:36:03
+件名: 枠 870：【急ぎ】送りを VAIO の受け口へ直に（合言葉は初めに一度だけ）・863・864・865・859 を続けて作る
 
-862 is done: panel v345 is live (I checked at 11:14) and its card is on the bridge.
+I built 870: the panel now sends to the VAIO receiver directly instead of through ntfy. The card is on the bridge. v346 is pushed but not live yet: the public panel still showed 345 at 11:35.
 
-- **What changes:** the panel now counts a problem it notices itself (heartbeat, send line, red lines, watcher stops) only once it has lasted 60 seconds. Buttons that failed to send are still counted right away. The 異変 count and the 見渡し "二 止まり" line now use the same rule.
-- **To check on the phone:** open the reply panel. The "異変 N件" count should no longer jump up and drop back in the first few seconds. It should only go up when something has stayed stuck for a full minute.
+**What I changed:**
+- **The receiver** (`phone-gate.js` on the VAIO) has a new `/panel` route. It checks the password, then re-sends the line to the same ntfy topic from the VAIO, which ntfy accepts. The receiver had been stopped since 12-11; I restarted it at 11:26 after backing it up (作法55).
+- **Panel v346:** when no key is stored, a box appears at the top that says "訳す・要点などの送りの鍵（初めに一度だけ）". You paste the key once and press 入れる. It's kept only on that iPhone and shown as dots. After that, copying a link and pressing the button works as before. If the receiver's address changes after a restart, the panel looks up the new one and retries once.
 
-Nothing is waiting to be started. The 7 frames left (847, 848, 856, 859, 863, 864, 865) all need one decision from you: how the panel should send to the VAIO, since ntfy is blocking it. The options are on the 847 card:
-1. Send straight to the VAIO receiver. This means storing the receiver's password in the panel, and it would let me build 859, 863, 864 and 865 on that one route.
-2. Share by hand from the ntfy app on your iPhone.
-3. Wait for ntfy to fix it.
+**Tests:**
+- From the VAIO with `curl`, through the tunnel, using the same request headers a browser sends from another site:
+  - the browser's pre-check got 204;
+  - a wrong password got 403;
+  - the right one got 200, and the receiver got the line.
+- At 11:34, headless Edge loaded the real github.io panel and, from inside that page, read the address and sent. Both steps returned 200.
+- **Not done:** the cloud WebKit (Safari engine) test. It would need the key stored as a GitHub secret, which the frame didn't ask for, so I left it out. The real check is one press on your iPhone.
 
-残り7件: 847, 848, 856, 859, 863, 864, 865, all waiting on that send-route choice.
+**What you need to do:**
+1. At home on the same Wi-Fi, run `start-phone-gate-setup.cmd` in the VAIO's `uxplay-extra` folder. It opens the receiver's setup page for 30 minutes; its address is on the "設定の控えの頁" line in `phone-gate.log`.
+2. Open that page on your iPhone and copy line 三 ("返事パネルに一度だけ入れる字").
+3. Paste it into the box at the top of the panel and press 入れる.
+
+The key itself isn't written on any card or on the bridge. Safari may forget it after 7 days without opening the panel; the box just comes back and you paste again. A Home Screen copy of the panel needs its own paste.
+
+**Pass check on the iPhone:** paste the key, copy an X link, press 訳す. The button should say 送った and the usual translation notice should arrive. That also confirms 847, 848 and 856.
+
+残り7件:
+- **To build next on the same route:** 863, 864, 865, 859. These are started and parked.
+- **Should be fixed by this route; to be confirmed on your iPhone:** 847, 848, 856.
