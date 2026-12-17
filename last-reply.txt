@@ -1,22 +1,32 @@
-刻: 2026-12-17 10:56:32
-件名: 枠 859：まとめの読み印をひとりでに付ける（本人がパネルで開いた時・センコが読んだ時・見渡し）
+刻: 2026-12-17 11:11:18
+件名: 枠 862：異変は本人が知るべき物だけ・一つの物差しで
 
-859 can't be built yet, and I've posted a card on the bridge explaining why.
+Cards for 858, 863–865, 866 and 869 are posted on the bridge. The v345 panel update (for 862) is pushed and still going through the cloud check before it goes live.
 
-- **Your side:** the count only goes down when the VAIO records that you've seen it. The panel's way of telling the VAIO is the ntfy send that's currently blocked. Once you pick a send route, the panel can send "seen at HH:MM" and the VAIO can set the read mark itself.
-- **Senko's side:** her reads leave no trace the VAIO can detect. GitHub's view counts are 14-day totals that don't show who read what or when.
-- **Options on the card:**
-  1. Treat each frame or signal Senko writes as "read up to here". I advise against it, because cards she never read would get marked too.
-  2. Give Senko one tool that reads and marks in the same step. That's a change to her notebooks, not the window.
-  3. Build only your side for now.
-- **My suggestion:** do option 3 once the send route is chosen, and add option 2 to Senko's notebooks.
+- **858 (見渡し button):** done; panel v344 is live (I checked the public version file). On the panel there's a new 見渡し button in the 異変 row. Pressing it should open three lines underneath: whether things are moving, what's stuck, and what needs your hand. That's the pass condition for the phone check.
+- **869 (is the window's work routing sound?):** a research helper compared it against Anthropic's guidance and others' setups.
+  - What fits the machine already matches the guidance: the window plus two helpers, heavy work sent to the cloud, and not splitting most jobs.
+  - Gap 1: nothing in the code makes the window call the router (司令塔). The rule exists only as text, and all 57 cards since 12-16 say 「司令塔：記録なし」.
+  - Gap 2: merging frames skips the 20-minute split check. That fits the 40-minute merged job this morning, but it isn't confirmed as the only cause.
+  - Gap 3: the router repeats work the code already does.
+  - Gap 4: the rule files contradict each other.
+  - The report recommends letting the code do the routing, calling the router only when the code can't decide, and adding a hard gate in code. The full write-up is in `reports/w869-research.md`; whether to change anything is your call.
+- **866 (two missing pieces), both added:**
+  - **Usage report:** a new script, `~/.claude/use-where.js`, counts where usage goes. It reads only token counts and times, never conversation text, and takes about 3 seconds. Over the last 7 days, replies that read more than 100k tokens of context used about 90% of usage. The window itself used 75% and the three helpers 23%. Wrapping up long window sessions earlier would save more than cutting helpers.
+  - **"Reproduce the bug before fixing it":** I added this as rule 5 under 作法54 in `CLAUDE.md` and to the playbook (`reports/yarikata.md`). If a bug can't be reproduced, the card has to say so and mark the fix as unconfirmed.
+- **862 (one yardstick for 異変):**
+  - Checks the panel adds itself (heartbeat, send line, red lines, watcher stops) now count as 異変 only after they've stayed up for 60 seconds.
+  - Failed button sends count immediately.
+  - The 異変 button and 見渡し use the same rule.
+- **863, 864, 865:** not built. They all depend on the panel being able to send to the VAIO, and ntfy currently blocks every send from the panel. I marked them as waiting for your decision.
 
-869 (whether the window's own task routing is sound) is received. A helper is comparing it against Anthropic's guidance and community designs, writing to `reports/w869-research.md`. Whether to change anything stays your call.
+I also fixed a formatting slip in the 869 card: two `~/` paths had turned part of a line into strikethrough. The text is unchanged.
 
-v344 (the 858 見渡し button) is still in the cloud check, so the live panel is still v343.
+**Waiting on your choice of send route (847, 848, 856, 859, 863, 864, 865):** the three options from the 847 card are:
+1. Send straight to the VAIO receiver. This needs the receiver's password stored in the panel. Choosing it would let me build 859, 863, 864 and 865 on the same route.
+2. Share by hand from the ntfy app on your iPhone.
+3. Wait for ntfy to fix it.
 
-残り11件:
-- **Waiting on the cloud check:** 858.
-- **To work on:** 861 (first cause), 862, 863, 864, 865, 866.
-- **Research running:** 869.
-- **Waiting on your choice of send route:** 847, 848, 856, 859.
+残り8件:
+- **Waiting on the v345 cloud check:** 862.
+- **Waiting on your send-route choice:** 847, 848, 856, 859, 863, 864, 865.
