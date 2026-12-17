@@ -1,15 +1,19 @@
-刻: 2026-12-17 13:04:28
-件名: 枠 865：パネルに「分かりやすく直す」の釦
+刻: 2026-12-17 13:34:31
+件名: 枠 871：【急ぎ】控えの頁を開き、押せば開くリンクを知らせへ
 
-Panel v348 is now live. The cloud check passed and the public version file returns 348. I posted a follow-up card on the bridge.
+I've done both new bridge frames.
 
-That means these are all on the public panel:
-- **863, 864, 865:** the 確かめる, 返しを書く and 分かりやすく buttons, and 要点 now takes ordinary article links.
-- **859:** the panel marks cards as read when you open まとめ or 見渡し.
+**871 (key setup page):** I sent you a notice titled 鍵の字の控えの頁（押すと開く）. Tapping it opens the VAIO setup page. That page is only reachable on the home Wi-Fi and stays open until 13:51.
+1. Tap the notice.
+2. On the page, press 写す under 三.
+3. Paste into the box at the top of the panel and press 入れる.
 
-There are no open steps left in the ledger.
+The text in the desktop memo iPhone合言葉 is most likely just the receiver's password. The panel key also needs a gist ID in front of it, which would explain the 形が違う error. I haven't opened the memo to confirm. The key itself isn't written in the notice, the card or the bridge.
 
-残り3件: 847, 848 and 856. They're waiting on one check on your iPhone:
-1. Paste the key into the box at the top of the panel.
-2. Copy an X link and press 訳す once.
-3. If the translation notice arrives, all three are confirmed.
+**872 (button sizes):** Every button is now the same size, 85×72 at iPhone width, starting with v349 (`a469e666`). Before, the three new buttons in the fourth row were wider (115×72) because they split the row three ways. I added an invisible fourth slot to that row. The screenshot is `reports/w872-buttons.png`. The static check passed. v349 isn't live yet: it's waiting on the cloud check, and the command to register that wait timed out. You'll know it worked when the fourth row's buttons line up with the rows above and leave one empty space on the right.
+
+**Name for you to pick:** 分かりやすく now wraps onto two lines because the button is narrower. If you want a shorter name such as やさしく, add a line on the bridge. I've left it as is.
+
+Both cards are on the bridge.
+
+残り3件: 847, 848 and 856. They'll be confirmed once the key is in and you press 訳す once.
