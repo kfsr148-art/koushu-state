@@ -1,14 +1,21 @@
-刻: 2026-12-17 10:41:35
-件名: 枠 857：センコが訊かれただけの事を頼みと取って進める・なぜ決めがあっても起きるか
+刻: 2026-12-17 10:52:15
+件名: 枠 858：パネルに「見渡し」の釦（動いているか・止まり・手が要る物の三つ）
 
-857 is done and its card is on the bridge.
-- **Likely cause, inferred because I can't read Senko's notebooks:** a question like 「〜になる？」 also reads as an indirect request, and a "move proactively" rule in her notebooks probably beats the short W6 "just answer" rule.
-- **The card holds three paste-ready fixes in full:**
-  1. a replacement W6 with the reason, cue words and examples;
-  2. a one-line check to put at the very top or bottom of her notebooks;
-  3. a paragraph for the voice rules.
-- **Next step is hers:** Senko pastes them into her own notebooks. The window doesn't touch them.
+853 is live, and 858 is pushed and waiting on the cloud check.
 
-853's v343 is still in the cloud check, so it isn't live yet. 858 (a 見渡し button) uses the same button rows, so I'll start it once v343 is out, rather than push again and cancel that run.
+**853 (rearranging buttons), live in panel v343.**
+- **How it works:** a 並べ直す button now sits in the bottom row of buttons. Tap it, then tap any two buttons to swap them; tap 並べ終わる to save the order on that phone.
+- **To check on the phone:** swap two buttons from different rows and reload. They should stay swapped, and each row should keep the same number of buttons.
+- **Not there yet:** a button to put the original order back.
 
-残り7件: 858, 859, 861's first cause, 862, 863, 864, 865. 847, 848 and 856 are still waiting on your choice of send route.
+**858 (見渡し button), pushed as v344, not live yet.**
+- **What it shows:** pressing it opens three lines: whether the window is running (with how old that status is), what's stuck, and what needs your hands (yes-waits, commands to type in the window, sends that failed).
+- **Fix made before pushing:** the first version also showed "frames received but not started", from a status field the panel had deliberately stopped showing. The local check flagged it, so I removed that line.
+
+**866, 867, 868 (outside skills and plugins).** I've received them. A helper is researching all 10 candidates (token-doctor, task-profile, systematic-debugging, Code Review, Context Mode, Caveman, Claude-Mem, Webapp Testing, Code Simplifier, Context7).
+- For each it will give: install whole, copy only the useful parts, or don't install.
+- Anything that needs a settings or permission change will come as a command for you to type; I won't install anything myself.
+
+Next is 859 (marking the summary as read automatically when you open it), once v344 is live.
+
+残り11件: 858 (live once the cloud check passes), 859, 861's first cause, 862, 863, 864, 865, 866, 867, 868. 847, 848 and 856 are still waiting on your choice of send route.
