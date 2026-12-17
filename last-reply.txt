@@ -1,25 +1,30 @@
-刻: 2026-12-17 09:38:58
-件名: 枠 854：異変「手伝い0本なのに拾える件」を本当に困った時だけに
+刻: 2026-12-17 10:03:21
+件名: 枠 847・848・849・854・855・860：今：押して札（iPhone の確かめは人手）
 
-I'm waiting on the first cloud run of the new WebKit test that presses 訳す (translate) and 要点 (summary). Neither 847 nor 848 is confirmed working yet, and nothing past v337 is on your phone. The watcher wakes me when the run finishes.
+I found and fixed the real cause behind 訳す and 要点. ntfy.sh now refuses any message sent from a web page: it answers 403 to every publish carrying an `Origin` or `Referer` header, and browsers always send one. So it was never your phone's network.
+- The same block also stopped the ヨシ button, 済んだ, 指さし and the panel's error reports from getting through.
+- I confirmed it by adding headers to a test send one at a time: only Origin or Referer triggers the 403. Reading from ntfy still works.
 
-- **847, buttons say 送れない:** the panel gets as far as sending to ntfy, but the send itself fails. The last 訳す that reached the VAIO came at 01:47 this morning.
-  - The VAIO can send the same message to a throwaway topic and get a normal reply, so the message itself isn't the problem.
-  - My best guess, not confirmed, is that your phone's network is hitting ntfy's limit of 250 messages a day per network address. Mobile networks and iCloud Private Relay share addresses across many people.
-  - v339 retries once after 3 seconds. If that also fails, the button shows the reason, e.g. 「送れない 429 回線の上限」, so the next failed press tells us the real cause.
-- **848, test before "済み":**
-  - A cloud WebKit test (the engine Safari uses) now runs on every panel change. It feeds in a copied link, presses both buttons, and checks that both messages arrive on a throwaway topic, never the real one or the VAIO. It also fakes a 429 refusal to check the retry and the error text.
-  - The iPhone "ペースト" popup itself can't be shown in the cloud, so the test feeds the link in directly.
-  - When a real press fails, the panel lists it under 異変 straight away and reports it to the VAIO on the next send that works. The VAIO then adds an 異変 line to my inbox.
-  - The first run failed while installing the browser on the cloud's newer Ubuntu. I pinned it to Ubuntu 24.04 and had it fetch only the panel files (it was cloning about 850MB of voice files). It is rerunning now.
-- **849:** the 様子を写す button is now 様子, in v340.
-- **854:** the 「手伝い0本なのに拾える件」 alert now stays quiet while the window is busy, and only fires once the window has stopped and a frame has waited 10 minutes. I checked five fake cases, old rule against new.
+The fix (v341, live on your phone now):
+- **訳す / 要点:** they now send a plain request without those headers.
+- **Confirmation:** the panel can't see ntfy's reply that way, so it reads the topic back about 1.5 s later and only shows 「送った」 when the message is really there.
+- **If it doesn't arrive:** it retries once, then shows 「送れない 届かない」 and lists it under 異変.
 
-The cloud check that was blocking publication of v339 failed on a test I hadn't updated after moving the usage figures into the header in 846. I've fixed that test, but v338–v340 are not published yet.
+v342 (pushed, not live yet):
+- **Other sends:** the ヨシ button, 済んだ, 指さし, the heartbeat reply and the error reports now use the same route.
+- **One gap:** the game itself still sends its 指さし mark the old way and will keep failing until `koushu-handan.html` is changed too. The panel's copy of that code has to match the game's, so I left both alone for now.
+- **860:** the usage columns are now top-aligned, so wrapped reset lines no longer push 週 and Fable upward.
 
-Frames 850–853 are received and queued after this job:
-- 850 and 851: what the VAIO 様子 snapshot shows;
-- 852: how long urgent frames wait before the window takes them;
-- 853: rearranging the buttons yourself.
+Not yet proven in a browser: the cloud WebKit test of the new route is running on the Mac now. When it finishes I'll post the cards, so 847/848/855/856 aren't 済み yet. Until v342 is live, the ヨシ button is still blocked.
 
-残り4件: 850, 851, 852, 853 (847–849 and 854 also still need their cards once the test passes).
+Also done:
+- **849:** the button is now 様子.
+- **854:** the 拾える件 alert only fires when the window has stopped and a frame has waited 10+ minutes.
+- **856, job titles:** a merged job is now titled with every frame number plus the step actually in progress.
+- **856, lost cloud results:** a finished cloud run that couldn't wake the window used to be cleared silently. It now leaves an inbox line first; the watcher is restarted with that change.
+
+For 857, the research is in `reports/w857-research.md`, with paste-ready replacements for Senko's W6 rule, a self-check line, and a voice-mode paragraph.
+- Likely cause: 「〜なる？」 reads as an indirect request, and a proactive rule elsewhere in her notebooks probably outweighs the short "answer only" rule.
+- That is inferred: I can't read her notebooks, so someone needs to search them using the conflict table in the report.
+
+残り7件: 850, 851, 852, 853, 857 (needs Senko's notebooks), 858, 859; plus the cards for 847–849 and 854–856, 860 once the test passes.
