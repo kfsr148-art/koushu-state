@@ -1,13 +1,12 @@
-刻: 2026-12-17 10:30:12
-件名: 枠 852：様子に急ぎを送ってから窓が受けるまでの分
+刻: 2026-12-17 10:35:06
+件名: 枠 853：パネルの釦の並びを本人が並べ替えられるように
 
-Three more done since the last update. The panel's sends to the VAIO are still blocked by ntfy, and fixing that needs your choice.
+865 (a 分かりやすく直す button: take a photo of a stiff document and get a plain-language version back) is received. It needs the same panel→VAIO send path that ntfy blocks, so it waits with 863 and 864.
 
-- **860 is live:** the public `panel-ver.txt` now returns 342, so the usage columns are top-aligned on your phone.
-- **851:** the 様子 snapshot now shows how many frames had no receipt line at the last full bridge read, the last boot (05:32), when the window came back (06:03) and the next restart (12-18 05:30).
-- **852:** the 様子 snapshot now shows, for each urgent frame in the last 24 h, the minutes between the frame being sent and the window taking it up. Right now that is 21 frames: median 3 minutes, longest 61.
-- **863 (確かめる / 返しを書く buttons) and 864 (要点 accepting ordinary article links):** received. They use the same send path that ntfy now blocks, so I'll build them after you pick a way round it (options ① to ③ on the 847 card).
+853 (letting you rearrange the panel buttons) is built as v343 and not pushed yet; the local panel check is still running. Once it passes I'll push and check the cloud.
+- **How it works:** a new 並べ直す button sits in the empty spot next to 要点. Tap it, then tap any two buttons to swap their places. While it's on, the buttons don't do their normal job.
+- **Ending:** tap it again (it reads 並べ終わる) to finish. The order is saved on that phone only.
+- **Why not long-press:** the research note (`reports/w853-research.md`) recommends tapping over long-press or dragging. iPhone Safari doesn't fire the event a long-press would need, and the accessibility rules want a way that works with plain taps.
+- **No reset to the original order yet.**
 
-One rule slip: I wrote the 852 card's heading and time (10:33) by hand. The rule is to let `bridge-card.js` stamp it from the clock.
-
-残り8件: 853, 857, 858, 859, 861 (first cause), 862, 863, 864. 847, 848 and 856 are waiting on your choice.
+残り8件: 857, 858, 859, 861's first cause, 862, 863, 864, 865. 847, 848 and 856 are still waiting on your choice of send route.
