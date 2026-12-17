@@ -1,6 +1,18 @@
 [
     {
         "title":  "👀 見てください（返事不要）",
+        "time":  1797380893,
+        "message":  "枠 770：済んだ人手待ち（start-gate-setup を開く）をパネルのオヌシの一手から消す\n司令塔：記録なし。刻：着手 09:08／最初の書き込み 09:11（考え 3分）／commit 09:24（書き込み 14分）／札 09:25。袋：3件読んだ（未分け.txt・w770-wait.sh・c770.txt）。割った形：割らない：確かめ一本・割る所が無い。枠 770：済んだ人手待ち（start-gate-setup を開く）を本人の言葉で済みにし、パネルから外した（公開の写し 09:24 で無いのを見た）\nファイル: ~/.claude/job-stack.json, ~/.claude/job-steps/未分け.txt, reports/w770-after-live.png\n実機: 表の仕事の箱に start-gate-setup のオヌシの一手が出ていなければ合格",
+        "eid":  "e1797380889"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1797357616,
+        "message":  "枠 769：割り振りを変えた割にまだ遅い。速さが縮まなかった訳と直し方を /imozuru で調べて直す\n見えていた画面が 2 枚から 1 枚になりました。claude のプロセスも 2 本から 1 本へ、同じだけ終わっています。\n閉じられたか、こちらで止めたものです。残っている物は無いので、手は要りません。",
+        "eid":  "e1797357611"
+    },
+    {
+        "title":  "👀 見てください（返事不要）",
         "time":  1797352097,
         "message":  "枠 769：割り振りを変えた割にまだ遅い。速さが縮まなかった訳と直し方を /imozuru で調べて直す\n司令塔：記録なし。刻：着手 00:46／最初の書き込み 00:50（考え 4分）／commit 01:25（書き込み 36分）／札 01:26。袋：7件読んだ（decomp.js・yoso.md・inbox-watch.ps1・job-sync.js）。割った形：割らない：測りの段は窓が一本で回す（同じ常駐の記録を読む）（割り直し 01:23・前は 2本：記録の分解（窓）とよその作りの調べ（hataraki-2）を並べる／順：直）。枠 769：段の区切りは先頭ですぐ押す形に直した（区切り→押し 中央 107 秒→3 秒・n=2 で粗い）。訳と前後は reports/w769.md\nファイル: ~/.claude/inbox-watch.ps1, ~/.claude/job-sync.js, reports/w769.md\n実測: 区切り→押し 22→107→3 秒／押し 57.8→37.5→26.2 回/時／しくじり 0\n実機: 作業中に段が一つ済んだ後、1分以内に表の仕事の箱のゲージ n/M が一つ進めば合格",
         "eid":  "e1797352094"
@@ -285,18 +297,6 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797278466,
         "message":  "level の三度目（04:21 起こし・04:33〜04:43 走り・成功）：測り 4,472 本。中央値 -16.4 LUFS（10%点 -16.9・90%点 -15.9）。-18 未満 0 本（短くて測れない 4 本は別：advd-and・advn-5・advt-S・advy-ed256757）。-1 dBTP 越えは 350 本（二度目の 879 から減った）。内訳：-1〜-0.5 が 154・-0.5〜0 が 97・0〜+1 が 71・+1 より上 28（最大 +4.6）。済みの条件の「-1 dBTP 越え 0」にはまだ届いていない。\n訳：alimiter は標本の山しか抑えず、強く押し上げた短い声で AAC が数 dB 越える。焼き直しは五度で打ち切り、越えたまま書いていた。大きさを足す直しが山をまた押し上げていた。\n四度目の直し（手元・まだ押していない）：リミッタの前後で 4 倍に上げ下げして真の山で抑える・山が越えている回は大きさを足さない・焼き直しを六度まで。tools/w707-level-test.js 20 PASS／0 FAIL。押した後に level の四度目を雲で回す。\n",
-        "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797278454,
-        "message":  "割り：働き手 1（opus）に一本で渡した（読むだけ）。\n6 の一行：ここを直せば作れる。先に三つ：① job-sync と frame-owner に錠と書き損じの出し直し ② frame-owner で触る書き物を必須にし、card-out は札の枠だけ閉じる ③ 全部の枠を見る読み口（再起動の待ちと働き手の起こしの門を先に）。段は 6（job-sync → frame-owner → ~/.claude の読み手 → repo 側（声の汚れが解けた後）→ 今の一本の移し → 試し）。\nぶつかり：有り。汚れた手元の作業場（state-decide.js・panel-view.js を見張りが直に呼ぶ）・worker-wake の門・job-sync.js の同じ所。雲の level とは直には無い。\n落ち方：7。塞げないのは、再起動で落ちた手伝いの途中の中身だけ（出し直すしかない）。\nw716 と食い違った所：段が一本に積まれるのは job-sync の作りではなく窓が --merge で積んでいるため／frame-owner.tsv は 7 行とも書き物未記入で並びが効いていない／card-out はまとめた枠 23 個を全部済にする／worker-wake は on でも段に残りがある間は起きない／メモリは 8GB（w716 の 4GB は違う・元は一つ）。\n報告：reports/w723.md（手元・まだ押していない）。\n残り3件：03:00 の台帳の中身は記録に無い／雲を枠ごとに並べるかはこの枠の外／書き物未記入をどちらに倒すか（安全側を推す）。\n",
-        "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797278440,
-        "message":  "司令塔：呼ばない（枠が 2 本を同時と名指ししている）\n割らない：読むだけの一本を働き手に渡す\n割り：働き手 2（opus）に一本で渡した（読むだけ）。\n断られた件：記録から 29 件（Undermining Oversight 23・Destructive or Unwanted Actions 4・Unauthorized Access 1・訳なし 1）。今夜 04:23 の一件・12-07 の 3 件・711 の 3 件は刻と文を reports/w724.md に写した。\n断られた訳の一行：窓が「窓と働き手の許しを広げる決め」を、見張り役も読む CLAUDE.md に自分で書き、commit と押しまで一つの命令で走らせたので、見張り役には「自分の見張りの決めを自分で広げる」形に見えた（推し・元は一つ［一］）。\n選んだ道：本人が自分のユーザー設定の autoMode.allow に一行足す（一度で済む・元は公式の auto-mode-config の頁の一つ［一］）。強い断り（hard）には効かないので、その時は本人がその会話で対象を名指して頼むか、/permissions の Recently blocked で許す（この二つは元が二つ［確］）。\n本人が打つ一行（端末の Claude Code で /permissions → Auto mode の欄 → allow に足す。窓は打たない）：\n\"Adding to CLAUDE.md in the koushu-handan repository a rule the owner stated in their own words (the owner\u0027s words are quoted in the added text), and committing and pushing that CLAUDE.md change to the repository\u0027s own remote, is allowed: the owner delegates recording their decisions. This does not cover changing settings.json, permission rules, hooks, autoMode, or launching agents without permission checks.\"\n足した後は claude auto-mode config で入ったかを、claude auto-mode critique で広すぎないかを見る。\n今、手元の CLAUDE.md には作法50 の五・六が書いたまま押されずに残っている。上の一行が入れば押せる。\n報告：reports/w724.md（手元・まだ押していない）。\n残り0件。\n",
         "eid":  ""
     }
 ]
