@@ -1,13 +1,11 @@
-刻: 2026-12-17 21:09:32
-件名: 枠 890：要点の雲が落ちた・本人に届かない
+刻: 2026-12-17 21:50:57
+件名: 枠 891：窓は止まっているのにパネルが作業中
 
-I fixed urgent frame 890 (the panel's 要点 that never came back). The 20:40 summary was re-run and reached you at 21:07, and a failed summary or translation now always sends you a notice.
+I fixed urgent frame 891: the panel stayed on 作業中 after the window stopped, and the screen snapshot couldn't read the window. Not yet confirmed: the panel showing 待機中 and the screen being readable after the next time the window stops.
 
-- **Why it failed:** the X post you sent has no video, just a headline and a link to an article. The workflow only knew how to summarize a video's audio, so it failed. It also had no step to tell you, so nothing reached you.
-- **Fix:** if a post has no video, the summary is now built from the post's text plus the start of the page it links to. This is a new script, `tools/x-text.js`. I re-ran your 20:40 post with it; the summary and voice went out successfully.
-- **Failure notice:** if the X or YouTube summary or translation fails, you now get a notice such as "X の要点が落ちた", with the reason and a link to the run. I ran one deliberately with a post that doesn't exist, and the notice went out. You'll have received that test notice too.
-- **Ordinary sites:** the 要点 button already sends other links to the VAIO, which reads the article and replies. The log shows one at 16:40 answered with a 296-character summary. The one you sent at 20:13 got only a 7-character answer. The log doesn't keep the text, so I can't tell whether the page simply couldn't be read.
+- **Why it stayed on 作業中:** my own mistake from earlier today. The background command that pushed panel v347 at 11:52 called `kumo-set` without `-State`, so PowerShell sat waiting for the missing value and the shell never exited. At every stop, Claude Code reported it as a running background task, and the status logic counts that as 作業中. The 30-minute staleness check didn't catch it, because it only looked at when the list was written, and each stop rewrites the list.
+- **Fix:** I stopped that shell. Each background task now records when it was first seen, and one older than 30 minutes no longer counts as 作業中 (`help-count.js`, pushed as `2a4217f5`, plus `turn-mark.js`). The existing 1344-case state test still passes.
+- **Why the snapshot said "notfound":** once a turn ends, the window title gets a mark in front ("●終わり …", "★待ち …"). The screen reader looked for titles that start with "麻雀 攻守判断 (Claude Code)", so it found nothing. The scripts that send `next` or Esc to the window had the same flaw. All four now accept the title with a mark in front, still ignore other windows, and the screen reads correctly now.
+- **Raised as 異変 from now on:** the watcher's new rule ⑪ raises one when the window has stopped but the panel shows 作業中 for 10 minutes, and also adds one inbox line so the window gets woken. It raises another when two snapshots in a row can't read the screen. Fake-data tests show both in the panel's 異変 list, and a normal state shows neither.
 
-The fixes are pushed as `a9d2686b`. The card is on the bridge, the job is closed and the inbox is empty. A 20:57 bridge signal arrived during this, and it had no new frame.
-
-The frame asked for /imozuru, but I didn't run it: the cause was right in the failed run's log and the workflow, and the card says so.
+The card is on the bridge, the job is closed and the inbox is empty. I didn't run /imozuru here either: the causes were in the local logs and scripts.
