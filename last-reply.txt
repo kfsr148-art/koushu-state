@@ -1,23 +1,4 @@
-刻: 2026-12-17 14:55:13
-件名: 枠 882・883・884：返事パネルに「掘り出し」の釦（押した時だけ最新の道具・やり方を拾い、掘り方を毎回直す）
+刻: 2026-12-17 15:02:33
+件名: 枠 877：861 の推し（前面の一手を短く・長い検査は雲へ）を門にする
 
-I'm stopping for this turn while the first cloud dig run finishes; it's registered as a cloud wait, so the watcher will wake me when it's done. 879 and 878 are finished. Frames 882–884 (the 掘り出し button) are built and pushed, but not finished yet.
-
-**The 掘り出し button (882–884)**
-- **Where it is:** panel v351 puts 掘り出し in the empty 4th slot of the 4th row. It's the same size as the buttons around it (85×72), as shown in `reports/w884-buttons.png`. The cloud panel check hasn't reported on v351 yet, and I haven't confirmed the public `panel-ver.txt` reads 351.
-- **What a press does:** the panel sends the request through the VAIO receiver, which starts a cloud run. The run is a script only, so it doesn't use any Claude usage, and nothing runs on a timer. It reports what it found as a notice, each item with a line on which trouble it should help: stalls, slowness, failures, notices or usage. If nothing fits, the notice says 無し and why.
-- **How it adjusts itself:**
-  - Each run records, per source, how many items it fetched, how many were new and how many matched.
-  - A source with no matches (or no fetch) two runs in a row is dropped.
-  - Sources that matched are dug first, with a larger item limit.
-  - One untried reserve source is tried each run.
-- **Where it digs:** a researcher checked 15 candidate sources by actually fetching them. I started with six: the official Claude Code releases, two GitHub topic searches, Hacker News, Zenn and note. Qiita, Hatena Bookmark, npm and the Claude Code commits are in reserve. Reddit and the Anthropic blog feed were refused by their sites, so they're not used.
-- **Testing so far:** two runs on fake data worked. Run 1 tried one reserve source. Run 2 dug the sources that had matched first, with bigger limits, and tried the next reserve source.
-
-**What's left for 882–884:** once this run finishes, I'll start a second run and check that it changed its sources based on the first run's record. Then I'll post the card. I'm starting both runs myself through the same cloud workflow the button starts. The panel → receiver step itself only gets exercised when you press the button on your iPhone.
-
-**Other**
-- The watcher stopped for 8 minutes and was automatically restarted at 14:45. It's running normally again (last log 14:53).
-- The 14:40 bridge signal had no new frames, and the 14:45 re-read found none either.
-
-Still open: 877, 875, 701, and your iPhone checks for 847, 848 and 856.
+I've marked the run-1 inbox item done; that work was already handled. The second cloud dig run is still going. It's registered as a cloud wait, so the watcher will wake me when it finishes. Then I'll check whether run 2 changed its sources based on run 1's record, and write the 882–884 card.
