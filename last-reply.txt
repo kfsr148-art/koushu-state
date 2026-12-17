@@ -1,10 +1,13 @@
-刻: 2026-12-17 16:05:59
-件名: 枠 887：掘り出しに一言打てる欄（空なら今まで通り・一言も記録に）
+刻: 2026-12-17 16:16:05
+件名: 枠 888：【急ぎ】掘り出し・当てるは本人が押した時だけ
 
-I've marked the 16:02:46 inbox line done. It was the notice for the first pair of test runs, which I'd already read and fixed.
+You were right: of today's 6 dig notices, you pressed only one (05:54 UTC). The other 5 were test runs I started myself, and in frame 886 I also ran "一番上を当てる" myself. Frame 888 (urgent) is now fixed, and the card is on the bridge.
 
-The "止まり" re-run (run 49997477079) is still in progress, and its cloud wait (w887b) is still registered. When it finishes I'll check:
-- every item it kept is labelled 止まり;
-- its word record lists the earlier "止まり" run.
+- **No more digs from me:** nothing is running or queued, and there is no schedule. Only the panel button starts a dig, and the receiver still refuses a second press within 5 minutes.
+- **CLAUDE.md:** I added rule 61 (`3c4cdbf4`). The window never starts a dig or presses "一番上を当てる" to test something, even if a completion condition says to. It checks without digging instead: by reading the code, with the new `node tools/horidashi.js --plan`, or with fake-value tests that send no notice.
+- **Dropped sources are back:** my 5 test runs and any word-filtered run no longer count toward "drop a source after 2 empty runs". A word run's hits now go only into that word's record.
+- **Checked without digging:** I ran `--plan` over the 6 records. With the old script, 7 sources were dropped (official releases, both GitHub topics, Zenn, Qiita, hatena, Claude Code commits); with the new one, none are. The ones that had hits before are back on the dig-first list: official releases, topic:claude-code-skills, HN, note, topic:claude-code and Zenn. Claude Code commits is a reserve source again and comes back in its turn.
 
-Then I'll write the 887 card and see whether the public panel has reached v354.
+I also made one local-only change: I copied the 6 dig records from origin into `reports/horidashi/` in the working copy so `--plan` could read them. They're identical to origin and I didn't delete them.
+
+Next up: 875. 701 is queued, and 847/848/856 are still waiting on your iPhone check.
