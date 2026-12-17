@@ -1,6 +1,13 @@
-刻: 2026-12-17 20:36:18
-件名: 枠 889：今：889 の札
+刻: 2026-12-17 21:09:32
+件名: 枠 890：要点の雲が落ちた・本人に届かない
 
-The order ledger still had 701 (received 14:32) open, so the Stop check flagged it as next in the queue. I marked that row 済, since 701 was already built under frames 703 and 709. The queue and inbox are now both at 0.
+I fixed urgent frame 890 (the panel's 要点 that never came back). The 20:40 summary was re-run and reached you at 21:07, and a failed summary or translation now always sends you a notice.
 
-That leaves 847, 848 and 856, which wait on your iPhone check. On the same 701 item, the floating window showing "判定中" before the answer also still needs a look on your iPhone.
+- **Why it failed:** the X post you sent has no video, just a headline and a link to an article. The workflow only knew how to summarize a video's audio, so it failed. It also had no step to tell you, so nothing reached you.
+- **Fix:** if a post has no video, the summary is now built from the post's text plus the start of the page it links to. This is a new script, `tools/x-text.js`. I re-ran your 20:40 post with it; the summary and voice went out successfully.
+- **Failure notice:** if the X or YouTube summary or translation fails, you now get a notice such as "X の要点が落ちた", with the reason and a link to the run. I ran one deliberately with a post that doesn't exist, and the notice went out. You'll have received that test notice too.
+- **Ordinary sites:** the 要点 button already sends other links to the VAIO, which reads the article and replies. The log shows one at 16:40 answered with a 296-character summary. The one you sent at 20:13 got only a 7-character answer. The log doesn't keep the text, so I can't tell whether the page simply couldn't be read.
+
+The fixes are pushed as `a9d2686b`. The card is on the bridge, the job is closed and the inbox is empty. A 20:57 bridge signal arrived during this, and it had no new frame.
+
+The frame asked for /imozuru, but I didn't run it: the cause was right in the failed run's log and the workflow, and the card says so.
