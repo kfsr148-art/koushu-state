@@ -1,31 +1,25 @@
-刻: 2026-12-17 09:08:41
-件名: 枠 846：使用量の三つを見出しの帯へ移して動かしても見えるように
+刻: 2026-12-17 09:38:58
+件名: 枠 854：異変「手伝い0本なのに拾える件」を本当に困った時だけに
 
-All six frames (841–846) are handled, with a card on the bridge for each. Nothing is live on your phone yet: the public panel still serves v334. v338, which carries all of them, is pushed and in the cloud check. When the run finishes, the watcher will check the published panel and add a line to the cards. If it failed, the fix goes to the front of the queue.
+I'm waiting on the first cloud run of the new WebKit test that presses 訳す (translate) and 要点 (summary). Neither 847 nor 848 is confirmed working yet, and nothing past v337 is on your phone. The watcher wakes me when the run finishes.
 
-- **841, "まとめ" button:** the button now reads "まとめ". Pressing it shows three lines in a box: what finished, what stopped, what needs your hands, counted since you last pressed it.
-  - The copied text puts those three lines on top, with the full card text unchanged underneath.
-  - My first version (v335) copied only the three lines, and that failed 15 cloud panel checks, so it was never published. v337 fixed it, and its cloud check passed.
-  - Senko's `digest.md` count is unchanged, because the counting code wasn't touched.
-- **842, numbers in digits:** the panel now turns every displayed kanji number into a digit, in any box. So "一本" becomes "1本" and "一＝" becomes "1＝"; set phrases like 一度 and 一行 stay. The split text that showed "一＝" is now also saved in digits. The voice and the copied text are unchanged.
-- **843, early "bell with no frame" alarm:** the cause was my bridge reads, not the alarm timing. I joined stale saved pages and wrongly marked the 08:07, 08:10, 08:12 and 08:29 bells as having no frame. Now:
-  - `bridge-pick.js` refuses pages that are over 10 minutes old or from different bridge revisions.
-  - `bridge-ledger.js --none` refuses to close a bell without a fresh read that found nothing.
-  - The panel alarm waits 10 minutes.
+- **847, buttons say 送れない:** the panel gets as far as sending to ntfy, but the send itself fails. The last 訳す that reached the VAIO came at 01:47 this morning.
+  - The VAIO can send the same message to a throwaway topic and get a normal reply, so the message itself isn't the problem.
+  - My best guess, not confirmed, is that your phone's network is hitting ntfy's limit of 250 messages a day per network address. Mobile networks and iCloud Private Relay share addresses across many people.
+  - v339 retries once after 3 seconds. If that also fails, the button shows the reason, e.g. 「送れない 429 回線の上限」, so the next failed press tells us the real cause.
+- **848, test before "済み":**
+  - A cloud WebKit test (the engine Safari uses) now runs on every panel change. It feeds in a copied link, presses both buttons, and checks that both messages arrive on a throwaway topic, never the real one or the VAIO. It also fakes a 429 refusal to check the retry and the error text.
+  - The iPhone "ペースト" popup itself can't be shown in the cloud, so the test feeds the link in directly.
+  - When a real press fails, the panel lists it under 異変 straight away and reports it to the VAIO on the next send that works. The VAIO then adds an 異変 line to my inbox.
+  - The first run failed while installing the browser on the cloud's newer Ubuntu. I pinned it to Ubuntu 24.04 and had it fetch only the panel files (it was cloning about 850MB of voice files). It is rerunning now.
+- **849:** the 様子を写す button is now 様子, in v340.
+- **854:** the 「手伝い0本なのに拾える件」 alert now stays quiet while the window is busy, and only fires once the window has stopped and a frame has waited 10 minutes. I checked five fake cases, old rule against new.
 
-  All three behaved correctly in tests.
-- **844, notebooks 1–2:** in both the rule-breaks log and the miss log, no lines to delete or rewrite. I pulled five speaking rules out of the miss log and wrote them up ready to paste into `senko-kuchou.md`.
-- **845, row gaps:** the second button row had an extra 12px below it. That matches your measured 27 vs 39px. All row gaps are now equal.
-- **846, usage while scrolling:** the three usage figures now sit inside the sticky header, under the end-time line. The header gets about one line (≈20px) taller, so scrolling hides that much more of the content below.
+The cloud check that was blocking publication of v339 failed on a test I hadn't updated after moving the usage figures into the header in 846. I've fixed that test, but v338–v340 are not published yet.
 
-Two things to know:
-- The local quick panel check ran 152 passes and no failures each time. It hit the 3-minute cap before finishing, though, so the full verdict is the cloud's.
-- The changes to `job-sync.js`, `kansuji.js`, `bridge-pick.js`, `bridge-ledger.js` and `tsumari-ban.js` live in `~/.claude`. They have backups but aren't committed; they wait for the daily backup.
+Frames 850–853 are received and queued after this job:
+- 850 and 851: what the VAIO 様子 snapshot shows;
+- 852: how long urgent frames wait before the window takes them;
+- 853: rearranging the buttons yourself.
 
-What to check on your phone once v338 is live:
-- the "まとめ" box;
-- digits instead of kanji in the work box;
-- equal gaps between the three button rows;
-- usage staying visible while you scroll.
-
-残り0件.
+残り4件: 850, 851, 852, 853 (847–849 and 854 also still need their cards once the test passes).
