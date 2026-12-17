@@ -1,32 +1,6 @@
 {
- "at": 1797487251,
+ "at": 1797513592,
  "third": [
-  {
-   "key": "panel.html｜function imgWhy｜1797247951",
-   "file": "panel.html",
-   "part": "function imgWhy",
-   "n": 14,
-   "nAll": 56,
-   "nAdd": 42,
-   "why": [
-    "panel v301 枠 566：表の仕事の箱の行を一つの一覧 omoteRows() から描く（見た目は変えない・291通りで違い0）・行を足す時は一覧に一行だけ／溜まり場の三度",
-    "panel v303 枠 569 二：古さは state.json の aliveSec（15分＋3分）を引いて数える（見張りは中身が同じなら書かず押さない・15分に一度だけ打ち直",
-    "panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「待機中」でなく「窓が閉じています」にし、下に赤の一文（窓を開き直す）。裏方が動いている時は裏方が先／pane"
-   ]
-  },
-  {
-   "key": "koushu-handan.html｜const _sceneAdv｜1797241481",
-   "file": "koushu-handan.html",
-   "part": "const _sceneAdv",
-   "n": 3,
-   "nAll": 11,
-   "nAdd": 8,
-   "why": [
-    "v1506：判定の一言が助言の頭・結論は一度だけ・受け直し・緩急と間・麻雀の言葉98語・声はAAC(m4a 24kHz 48k)・30秒以内（公開の荷 780MB）",
-    "v1575 枠 577：一人だけ（人柄でない審判・大元）と猫の気まぐれでは人柄の助言の行と声を出さない／人柄の審判の一人だけは、その審判が助言を話す（写しで他の人柄の言葉が出ていた",
-    "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4"
-   ]
-  },
   {
    "key": "panel.html｜function paintYoshiBtn｜1797405602",
    "file": "panel.html",
@@ -39,9 +13,38 @@
     "panel v244：「直して」も字が二段（直しを送った→直しが通った）・受け側は直しの印も一覧から落とす（枠 二百四十六）",
     "panel v321 枠 781：上の段の空き（ヨシ待ちが 0 件の時）に「訳す」釦。写した X の投稿のリンクを VAIO へ送り（yaku）、雲の x-honyaku で訳して"
    ]
+  },
+  {
+   "key": "panel.html｜function paintIhen｜1797492165",
+   "file": "panel.html",
+   "part": "function paintIhen",
+   "n": 3,
+   "nAll": 6,
+   "nAdd": 3,
+   "why": [
+    "panel v333 枠 833・834・835：要点の釦が X の写しで進まない——見分けを広げ（https 無し・/i/web・fixupx 等）、見分けられない写しの形を受け",
+    "panel v343 枠 853：「並べ直す」の釦（二つ続けて押すと入れ替え・並びはこの端末に残る・長押しは使わない）",
+    "panel v355 枠 875：異変は本人の手が要る物と自動で直らない物だけ（番の起こし直しの済んだ記録などは様子として一覧の下に薄く）"
+   ]
   }
  ],
  "oneSided": [
+  {
+   "key": "ce2fa391b｜panel.html",
+   "sha": "ce2fa391b",
+   "s": "枠 889（875 の続き）：panel-check の「鈴だけで枠なし」を 875 の物差しに揃えた（番が鳴らす前は様子・赤に出ない）",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "ce2fa391b｜panel-ver.txt",
+   "sha": "ce2fa391b",
+   "s": "枠 889（875 の続き）：panel-check の「鈴だけで枠なし」を 875 の物差しに揃えた（番が鳴らす前は様子・赤に出ない）",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
   {
    "key": "2ef936fc0｜panel.html",
    "sha": "2ef936fc0",
@@ -99,6 +102,22 @@
    "conf": 84
   },
   {
+   "key": "73b4a50a0｜panel-ver.txt",
+   "sha": "73b4a50a0",
+   "s": "枠 854：異変「手伝い0本なのに拾える件」は窓が作業中なら出さず、一番古い件が10分待った時だけ／枠 848 の試しは ubuntu-24.04 で（26.04 では WebKi",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 80
+  },
+  {
+   "key": "73b4a50a0｜panel.html",
+   "sha": "73b4a50a0",
+   "s": "枠 854：異変「手伝い0本なのに拾える件」は窓が作業中なら出さず、一番古い件が10分待った時だけ／枠 848 の試しは ubuntu-24.04 で（26.04 では WebKi",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 80
+  },
+  {
    "key": "230a9e7bd｜panel.html",
    "sha": "230a9e7bd",
    "s": "panel-check 枠 846 の続き：ゲージの箱の直前は見出しの帯（使用量の三つを中へ移したため）",
@@ -128,7 +147,23 @@
    "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
    "changed": "panel-view.js",
    "missing": "panel-check.js",
-   "conf": 81
+   "conf": 82
+  },
+  {
+   "key": "11e512e7b｜panel-ver.txt",
+   "sha": "11e512e7b",
+   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 80
+  },
+  {
+   "key": "11e512e7b｜panel.html",
+   "sha": "11e512e7b",
+   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 80
   },
   {
    "key": "c04765ea4｜panel-ver.txt",
@@ -160,7 +195,23 @@
    "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
    "changed": "panel-view.js",
    "missing": "panel-check.js",
-   "conf": 81
+   "conf": 82
+  },
+  {
+   "key": "cb3628a1f｜panel-ver.txt",
+   "sha": "cb3628a1f",
+   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 80
+  },
+  {
+   "key": "cb3628a1f｜panel.html",
+   "sha": "cb3628a1f",
+   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 80
   },
   {
    "key": "273221109｜panel.html",
@@ -177,6 +228,22 @@
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
    "conf": 84
+  },
+  {
+   "key": "273221109｜panel-ver.txt",
+   "sha": "273221109",
+   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
+   "changed": "panel-view.js",
+   "missing": "panel-ver.txt",
+   "conf": 80
+  },
+  {
+   "key": "273221109｜panel.html",
+   "sha": "273221109",
+   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
+   "changed": "panel-view.js",
+   "missing": "panel.html",
+   "conf": 80
   },
   {
    "key": "f4fe344ad｜panel.html",
@@ -313,102 +380,6 @@
    "changed": "panel.html",
    "missing": "panel-ver.txt",
    "conf": 95
-  },
-  {
-   "key": "53611cca9｜serifu.txt",
-   "sha": "53611cca9",
-   "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "53611cca9｜serifu-adv.txt",
-   "sha": "53611cca9",
-   "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "53611cca9｜serifu.txt",
-   "sha": "53611cca9",
-   "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "53611cca9｜serifu-adv.txt",
-   "sha": "53611cca9",
-   "s": "v1624 枠 698（棚62）：切り順「1」を牌の ::before（.cut-first）で出す形に替える（v1622〜1623 は span を牌の中に入れたので、牌の字が「",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "5d52499c1｜serifu.txt",
-   "sha": "5d52499c1",
-   "s": "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "5d52499c1｜serifu-adv.txt",
-   "sha": "5d52499c1",
-   "s": "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "5d52499c1｜serifu.txt",
-   "sha": "5d52499c1",
-   "s": "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "5d52499c1｜serifu-adv.txt",
-   "sha": "5d52499c1",
-   "s": "v1623 枠 698（棚62）：切り順「1」が上の理由の欄に重なっていた（横持ちの判定後は judged-hand の margin-top が !important で 2〜4",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "273ce6fd0｜serifu.txt",
-   "sha": "273ce6fd0",
-   "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
-   "changed": "ver.txt",
-   "missing": "serifu.txt",
-   "conf": 85
-  },
-  {
-   "key": "273ce6fd0｜serifu-adv.txt",
-   "sha": "273ce6fd0",
-   "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 84
-  },
-  {
-   "key": "273ce6fd0｜serifu.txt",
-   "sha": "273ce6fd0",
-   "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
-   "changed": "koushu-handan.html",
-   "missing": "serifu.txt",
-   "conf": 84
-  },
-  {
-   "key": "273ce6fd0｜serifu-adv.txt",
-   "sha": "273ce6fd0",
-   "s": "v1622 枠 698（棚62）：判定場面の配牌の上に切り順「1」を小さく乗せる（元は切り候補の第一打＝攻めは pickCutTile／advFloatCut・守りは浮き牌の先頭の",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 83
   }
  ]
 }
