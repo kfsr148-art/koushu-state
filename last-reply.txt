@@ -1,22 +1,23 @@
-刻: 2026-12-17 14:35:08
-件名: 枠 878：【急ぎ】推しが出たのに作られていない調べを洗い、作り、残さない仕組み
+刻: 2026-12-17 14:55:13
+件名: 枠 882・883・884：返事パネルに「掘り出し」の釦（押した時だけ最新の道具・やり方を拾い、掘り方を毎回直す）
 
-The "you decide" stopping rules are out of CLAUDE.md (pushed as `bec24e75`). That covers:
-- **作法50 五:** the window no longer stops before changing the game or before something irreversible. It still skips anything touching money or keys, and notes that on the card.
-- **作法54:** the "stop on the card and ask you" option for long research is gone.
-- **作法58 三:** a repeated stall is shown under 異変 but no longer stops other work.
+I'm stopping for this turn while the first cloud dig run finishes; it's registered as a cloud wait, so the watcher will wake me when it's done. 879 and 878 are finished. Frames 882–884 (the 掘り出し button) are built and pushed, but not finished yet.
 
-I didn't touch the short rules sheet the hooks reprint every turn (`rules-core.md`), because your message only covered CLAUDE.md. It still says to wait before stable and before irreversible steps, and to use `--ask`. Updating it is the other change the guard refused.
+**The 掘り出し button (882–884)**
+- **Where it is:** panel v351 puts 掘り出し in the empty 4th slot of the 4th row. It's the same size as the buttons around it (85×72), as shown in `reports/w884-buttons.png`. The cloud panel check hasn't reported on v351 yet, and I haven't confirmed the public `panel-ver.txt` reads 351.
+- **What a press does:** the panel sends the request through the VAIO receiver, which starts a cloud run. The run is a script only, so it doesn't use any Claude usage, and nothing runs on a timer. It reports what it found as a notice, each item with a line on which trouble it should help: stalls, slowness, failures, notices or usage. If nothing fits, the notice says 無し and why.
+- **How it adjusts itself:**
+  - Each run records, per source, how many items it fetched, how many were new and how many matched.
+  - A source with no matches (or no fetch) two runs in a row is dropped.
+  - Sources that matched are dug first, with a larger item limit.
+  - One untried reserve source is tried each run.
+- **Where it digs:** a researcher checked 15 candidate sources by actually fetching them. I started with six: the official Claude Code releases, two GitHub topic searches, Hacker News, Zenn and note. Qiita, Hatena Bookmark, npm and the Claude Code commits are in reserve. Reddit and the Anthropic blog feed were refused by their sites, so they're not used.
+- **Testing so far:** two runs on fake data worked. Run 1 tried one reserve source. Run 2 dug the sources that had matched first, with bigger limits, and tried the next reserve source.
 
-Also done this stretch:
-- **878:** I checked the research reports from December on.
-  - 12 recommendations were already built.
-  - 861 isn't built; that's 877, next.
-  - 734 was already how the code works.
-  - 701 (switch the shortcut's small window to 判定中 as soon as a request arrives) is now an open item to build.
-  - From now on, every card-out turns any 推し line in that frame's reports into an open ledger item. A planted test report got caught, and a second run didn't add a duplicate.
-- **879, partly done:**
-  - **Waste log:** the digest's waste-log line works again. A stale git lock from 11:53 in koushu-state was making every shallow fetch fail, so the digest now fetches through its own small repo. I left the lock file in place, since deleting files is on the protected list. Any other shallow fetch in koushu-state, likely including Senko's read mark, may still be failing until it's cleared.
-  - **WebKit test:** the w848 test now presses through the receiver with a fake gist and fake receiver, and it passed in the cloud (`03715c8c`). It had been failing every run because it still sent straight to ntfy, which ntfy blocks.
+**What's left for 882–884:** once this run finishes, I'll start a second run and check that it changed its sources based on the first run's record. Then I'll post the card. I'm starting both runs myself through the same cloud workflow the button starts. The panel → receiver step itself only gets exercised when you press the button on your iPhone.
 
-What's left is 879's 17 ignored notices, then 877, 875 and 701, and your iPhone check for 847, 848 and 856.
+**Other**
+- The watcher stopped for 8 minutes and was automatically restarted at 14:45. It's running normally again (last log 14:53).
+- The 14:40 bridge signal had no new frames, and the 14:45 re-read found none either.
+
+Still open: 877, 875, 701, and your iPhone checks for 847, 848 and 856.
