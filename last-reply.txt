@@ -1,34 +1,13 @@
-刻: 2026-12-17 10:18:13
-件名: 枠 850：様子の写しの①を今の物に・訳す要点の受けた跡・鈴の後に橋で見た物
+刻: 2026-12-17 10:30:12
+件名: 枠 852：様子に急ぎを送ってから窓が受けるまでの分
 
-I've found why the panel's sends stopped reaching the VAIO, and it can't be fixed from the panel. ntfy.sh now refuses every send a browser makes from another site. The VAIO's records show nothing has arrived since 01:47 today.
+Three more done since the last update. The panel's sends to the VAIO are still blocked by ntfy, and fixing that needs your choice.
 
-**What blocks it:** browsers stamp each request with a header (`Sec-Fetch-Site: cross-site`) that a page has no way to remove, and ntfy answers that with 403. iPhone Safari sends it too. Reading from ntfy still works; only sending is blocked.
-- **How I confirmed it:** I sent test messages from the VAIO, adding headers one at a time. Only `cross-site` was refused; the other values went through.
-- **Second check:** the Mac WebKit test on the cloud pressed the real buttons and got the same 403, even with no Origin or Referer.
-- **My earlier fix was wrong:** I had blamed the Origin/Referer headers. Removing them doesn't help, so I took that change back out of v342.
+- **860 is live:** the public `panel-ver.txt` now returns 342, so the usage columns are top-aligned on your phone.
+- **851:** the 様子 snapshot now shows how many frames had no receipt line at the last full bridge read, the last boot (05:32), when the window came back (06:03) and the next restart (12-18 05:30).
+- **852:** the 様子 snapshot now shows, for each urgent frame in the last 24 h, the minutes between the frame being sent and the window taking it up. Right now that is 21 frames: median 3 minutes, longest 61.
+- **863 (確かめる / 返しを書く buttons) and 864 (要点 accepting ordinary article links):** received. They use the same send path that ntfy now blocks, so I'll build them after you pick a way round it (options ① to ③ on the 847 card).
 
-**Buttons affected:** 訳す, 要点, the ヨシ button, 済んだ and 指さし. Since v341 (live), 訳す and 要点 check whether the message actually arrived. When it didn't, they show 「送れない 届かない」 and add an entry under 異変 instead of saying 「送った」.
+One rule slip: I wrote the 852 card's heading and time (10:33) by hand. The rule is to let `bridge-card.js` stamp it from the clock.
 
-**Decision for you:** each way round this adds something outside the panel, so I haven't picked one.
-1. Send from the panel to the VAIO's own receiver (the phone gate from frame 428). The panel would need to hold its password.
-2. Share links from the ntfy iPhone app by hand.
-3. Wait in case ntfy lifts the block.
-
-**Done:**
-- **849:** the 様子 button name is live.
-- **850:** the 様子 snapshot now shows the current panel state when the old text is stale. It also lists recent 訳す/要点 receipts and what the window saw on the bridge after each signal.
-- **854:** the 拾える件 alert only shows when the window is idle and a frame has waited 10 minutes.
-- **855:** the WebKit test runs on the Mac cloud; that's what found the cause.
-- **856:** merged jobs are titled with every frame number and the current step. A finished cloud run that couldn't wake the window now leaves an inbox line.
-- **860:** the usage columns are aligned at the top. This is in v342, which is in the deploy check now; I'll confirm once `panel-ver.txt` shows 342.
-
-**861 (signals picked up late):** two causes.
-- **First, the window only sees a signal when its current command finishes.** Claude Code's documentation gives no way to interrupt a running command; at 09:56 one command took about 2.5 minutes. The fix is to keep foreground commands short and send long checks to the cloud.
-- **Second, the ledger row didn't exist yet when the window went to close it.** The watcher writes that row on its next patrol, which was slow, so the close failed and the hook blocked the window. Fixed: `bridge-ledger.js` now writes the row itself, and the 10:07 signal went through first time.
-
-The card for all of this is on the bridge.
-
-残り8件: 851, 852, 853, 857, 858, 859 and 862 are queued, and 847/848/856 wait on your choice above.
-
-Sources: [ntlb (ntfy load balancer)](https://github.com/binwiederhier/ntlb), [AdGuardHome #8462](https://github.com/AdguardTeam/AdGuardHome/issues/8462)
+残り8件: 853, 857, 858, 859, 861 (first cause), 862, 863, 864. 847, 848 and 856 are waiting on your choice.
