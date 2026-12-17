@@ -1,21 +1,22 @@
-刻: 2026-12-17 10:52:15
-件名: 枠 858：パネルに「見渡し」の釦（動いているか・止まり・手が要る物の三つ）
+刻: 2026-12-17 10:56:32
+件名: 枠 859：まとめの読み印をひとりでに付ける（本人がパネルで開いた時・センコが読んだ時・見渡し）
 
-853 is live, and 858 is pushed and waiting on the cloud check.
+859 can't be built yet, and I've posted a card on the bridge explaining why.
 
-**853 (rearranging buttons), live in panel v343.**
-- **How it works:** a 並べ直す button now sits in the bottom row of buttons. Tap it, then tap any two buttons to swap them; tap 並べ終わる to save the order on that phone.
-- **To check on the phone:** swap two buttons from different rows and reload. They should stay swapped, and each row should keep the same number of buttons.
-- **Not there yet:** a button to put the original order back.
+- **Your side:** the count only goes down when the VAIO records that you've seen it. The panel's way of telling the VAIO is the ntfy send that's currently blocked. Once you pick a send route, the panel can send "seen at HH:MM" and the VAIO can set the read mark itself.
+- **Senko's side:** her reads leave no trace the VAIO can detect. GitHub's view counts are 14-day totals that don't show who read what or when.
+- **Options on the card:**
+  1. Treat each frame or signal Senko writes as "read up to here". I advise against it, because cards she never read would get marked too.
+  2. Give Senko one tool that reads and marks in the same step. That's a change to her notebooks, not the window.
+  3. Build only your side for now.
+- **My suggestion:** do option 3 once the send route is chosen, and add option 2 to Senko's notebooks.
 
-**858 (見渡し button), pushed as v344, not live yet.**
-- **What it shows:** pressing it opens three lines: whether the window is running (with how old that status is), what's stuck, and what needs your hands (yes-waits, commands to type in the window, sends that failed).
-- **Fix made before pushing:** the first version also showed "frames received but not started", from a status field the panel had deliberately stopped showing. The local check flagged it, so I removed that line.
+869 (whether the window's own task routing is sound) is received. A helper is comparing it against Anthropic's guidance and community designs, writing to `reports/w869-research.md`. Whether to change anything stays your call.
 
-**866, 867, 868 (outside skills and plugins).** I've received them. A helper is researching all 10 candidates (token-doctor, task-profile, systematic-debugging, Code Review, Context Mode, Caveman, Claude-Mem, Webapp Testing, Code Simplifier, Context7).
-- For each it will give: install whole, copy only the useful parts, or don't install.
-- Anything that needs a settings or permission change will come as a command for you to type; I won't install anything myself.
+v344 (the 858 見渡し button) is still in the cloud check, so the live panel is still v343.
 
-Next is 859 (marking the summary as read automatically when you open it), once v344 is live.
-
-残り11件: 858 (live once the cloud check passes), 859, 861's first cause, 862, 863, 864, 865, 866, 867, 868. 847, 848 and 856 are still waiting on your choice of send route.
+残り11件:
+- **Waiting on the cloud check:** 858.
+- **To work on:** 861 (first cause), 862, 863, 864, 865, 866.
+- **Research running:** 869.
+- **Waiting on your choice of send route:** 847, 848, 856, 859.
