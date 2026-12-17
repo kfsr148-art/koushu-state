@@ -1,19 +1,32 @@
-刻: 2026-12-17 13:34:31
-件名: 枠 871：【急ぎ】控えの頁を開き、押せば開くリンクを知らせへ
+刻: 2026-12-17 14:17:53
+件名: 枠 876・880・881：今：869 の推しと元を読み直す
 
-I've done both new bridge frames.
+I've finished 871 through 874, and 876, 880 and 881 are done except for two edits the safety guard refused. 875, 877, 878 and 879 are next.
 
-**871 (key setup page):** I sent you a notice titled 鍵の字の控えの頁（押すと開く）. Tapping it opens the VAIO setup page. That page is only reachable on the home Wi-Fi and stays open until 13:51.
-1. Tap the notice.
-2. On the page, press 写す under 三.
-3. Paste into the box at the top of the panel and press 入れる.
+**871 (key setup page):** I sent you a notice. Tapping it opens the VAIO setup page, but only on the home Wi-Fi, and only until 13:51. Copy the text under 三 into the box at the top of the panel. The key itself isn't written anywhere.
 
-The text in the desktop memo iPhone合言葉 is most likely just the receiver's password. The panel key also needs a gist ID in front of it, which would explain the 形が違う error. I haven't opened the memo to confirm. The key itself isn't written in the notice, the card or the bridge.
+**872–874 (buttons):** Every button is now 85×72 at iPhone width and every gap between rows is 8px. The 異変 list now opens below the fourth row.
+- **Why it kept happening:** the bottom spacing was attached to whichever row was last when it was written, and each row's width depended on how many buttons it held. Adding a row broke both.
+- **Fix:** the spacing now attaches to whatever row is last. A new check fails if a list sits between rows, if a row has fewer than four slots, or if spacing is set on one named row. I broke the layout three ways on purpose and the check caught each one.
+- **Not live yet:** this is v350, still waiting on the cloud check.
 
-**872 (button sizes):** Every button is now the same size, 85×72 at iPhone width, starting with v349 (`a469e666`). Before, the three new buttons in the fourth row were wider (115×72) because they split the row three ways. I added an invisible fourth slot to that row. The screenshot is `reports/w872-buttons.png`. The static check passed. v349 isn't live yet: it's waiting on the cloud check, and the command to register that wait timed out. You'll know it worked when the fourth row's buttons line up with the rows above and leave one empty space on the right.
+My first push of that check would have failed in the cloud: it counted five slots in the top row because 訳す and ヨシ待ち share a slot. I pushed a corrected check right after (`2ef936fc`).
 
-**Name for you to pick:** 分かりやすく now wraps onto two lines because the button is narrower. If you want a shorter name such as やさしく, add a line on the bridge. I've left it as is.
+**876 (adopt the 869 recommendation):** It's built.
+- **Size gate:** a frame estimated over 20 minutes must state how it's split, even when merged with `--merge`.
+- **Unknown estimate:** a frame with no estimate needs the commander called or a reason not to.
+- **Routing:** the machine router decides by default, so cards no longer say 記録なし.
+- **Rule files:** CLAUDE.md, `shireitou.md` and the worker files now agree. Workers default to sonnet, the later 12-09 decision.
+- **New rule 作法60:** a research recommendation is built without waiting for you. The window waits only for things only your hands can do, and the existing safeguards stay.
 
-Both cards are on the bridge.
+**880/881 (remove "you decide" rules):**
+- **Digest:** the 決めるのは本人 wording is gone.
+- **Stop-log:** the 本人の決め category is now 本人の手 (real device, login, permissions only you can add).
 
-残り3件: 847, 848 and 856. They'll be confirmed once the key is in and you press 訳す once.
+**Refused by the auto-mode guard:** it refused two changes as weakening oversight, and I didn't retry them:
+- removing the CLAUDE.md rules that stop before breaking the game or doing something irreversible;
+- pushing the updated short rules sheet that the hooks reprint every turn.
+
+I had already edited that sheet locally. I put it back, because keeping a version the guard wouldn't let me push would have been a way around the refusal. Only you can grant those two in Claude Code.
+
+What's left is 878, then 877, 879 and 875, and your iPhone check for 847, 848 and 856.
