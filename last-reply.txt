@@ -1,16 +1,19 @@
-刻: 2026-12-18 14:29:35
-件名: 枠 896：Claude Code の版を上げる
+刻: 2026-12-18 14:46:06
+件名: 枠 897：見張りの空きの測りで固まる
 
-Both items are done; the inbox is empty. 14:29
+I've fixed frame 897 (the watchdog freezing at the free-memory measurement), and the card is posted. The inbox is empty. 14:45
 
-**Watchdog, 14:18 (watch-notify stopped for 10 minutes):**
-- **Where it stopped:** The run that started at 14:10 got past the "命令の見張り" (command watch) footprint but never wrote "空きを測った" (free memory measured), the footprint added in frame 892.
-- **Likely cause:** The only code between those two footprints reads free memory (`watch-notify.ps1` lines 465–467: `Add-Type Microsoft.VisualBasic`, then `ComputerInfo`). This morning's three hangs (06:01–06:08) happened around the same spot, so I believe this one line is the cause.
-- **Now:** The jam watcher restarted it at 14:12, 14:14 and 14:18. It has been running normally again since 14:22.
-- **Not fixed yet:** I haven't changed anything. Under 作法54, a fix starts with reproducing the hang, so it needs its own frame. Possible fixes: move the memory reading into a child process with a time limit, or reuse the previous value when the reading fails.
+- **Cause:** The 14:10 freeze sat at the one line where watch-notify measured free memory itself, between the "命令の見張り" and "空きを測った" footprints. At that moment a Defender scan was running (14:09:40–14:16:53) and the whole machine was sluggish. When the machine is busy, the first file read in a newly started process, the assembly load here, gets stuck. This morning's freeze after the reboot happened in the same place.
+- **Fix:** I combined both of your proposals.
+  - `tsumari-ban.js`, which already runs every minute, now measures free memory with node (no extra file load) and writes it to `free-mem.txt`.
+  - watch-notify now only reads that one line. If the value is more than 3 minutes old, missing, garbled or unreadable, it skips the memory-based decision and moves on.
+- **Option not taken:** measuring in a time-limited child process. While the machine was busy, even starting a new process was delayed, so it wouldn't help.
+- **Tests:**
+  - With fake values in six cases (fresh and low / fresh and enough / stale / missing / garbled / locked), every case returned within 0.6 seconds and moved on.
+  - On the real script, after making the file 10 minutes stale, it moved on in 0.5 seconds. The normal runs are reading the new file.
+- **Not fixed in this frame:**
+  - While the whole machine is busy, starting a new watchdog instance is itself delayed. For now the jam watcher restarts it.
+  - The resident inbox-watch measures memory through WMI (line 2046) and can freeze the same way.
+- **Pending:** Whether "watchdog footprints stopped" appears after tomorrow's 05:30 reboot and through the day. I'll check that tomorrow morning together with frame 892.
 
-**Frame 896 (update Claude Code):** There was nothing to install.
-- This VAIO already has the latest version, 2.1.352. It updated itself at 05:11 today.
-- Both running windows started after that update, so they already run 2.1.352. I didn't restart anything.
-- The six versions from the dig (339–347) are all older. They were closed on 12-17 as "already installed", which is why they disappeared from the dig storage list.
-- The version check after tomorrow's 05:30 reboot couldn't be scheduled as a timed step, so I'll do it together with frame 892's morning check.
+Backups are `~/.claude/watch-notify.ps1.bak-20261218-897` and `~/.claude/tsumari-ban.js.bak-20261218-897`.
