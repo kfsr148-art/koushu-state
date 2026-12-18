@@ -1,5 +1,5 @@
 {
- "at": 1797545718,
+ "at": 1797571903,
  "third": [
   {
    "key": "panel.html｜function paintYoshiBtn｜1797405602",
@@ -19,8 +19,8 @@
    "file": "panel.html",
    "part": "function paintIhen",
    "n": 3,
-   "nAll": 6,
-   "nAdd": 3,
+   "nAll": 7,
+   "nAdd": 4,
    "why": [
     "panel v333 枠 833・834・835：要点の釦が X の写しで進まない——見分けを広げ（https 無し・/i/web・fixupx 等）、見分けられない写しの形を受け",
     "panel v343 枠 853：「並べ直す」の釦（二つ続けて押すと入れ替え・並びはこの端末に残る・長押しは使わない）",
@@ -29,6 +29,14 @@
   }
  ],
  "oneSided": [
+  {
+   "key": "0b347e4ba｜panel-check.js",
+   "sha": "0b347e4ba",
+   "s": "panel v357 枠 895：上下の行の「消す」の間を 8px に（作法10）・390 幅の写し三枚（開いた所／消した後／数字が変わった後も出ない）",
+   "changed": "panel-core.js",
+   "missing": "panel-check.js",
+   "conf": 86
+  },
   {
    "key": "ce2fa391b｜panel.html",
    "sha": "ce2fa391b",
@@ -139,7 +147,7 @@
    "s": "panel v332 枠 822：くわしくの枠の名も漢数字を数字に（lab が wakuNum を通す）・閉じた枠の台帳は数えない（job-sync count）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 87
+   "conf": 86
   },
   {
    "key": "11e512e7b｜panel-check.js",
@@ -187,7 +195,7 @@
    "s": "panel v327 枠 803：要点は X の動画も受ける（雲 x-honyaku に mode=yoyaku・3〜4 行と声）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 87
+   "conf": 86
   },
   {
    "key": "cb3628a1f｜panel-check.js",
@@ -356,30 +364,6 @@
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
    "conf": 84
-  },
-  {
-   "key": "840d51a0a｜panel-ver.txt",
-   "sha": "840d51a0a",
-   "s": "panel v310 枠 748：雲の検査（箱が使用量の直後）に合わせ、仕事が無い時の箱を表の仕事の箱のすぐ下へ移した",
-   "changed": "panel.html",
-   "missing": "panel-ver.txt",
-   "conf": 95
-  },
-  {
-   "key": "840d51a0a｜panel-ver.txt",
-   "sha": "840d51a0a",
-   "s": "panel v310 枠 748：雲の検査（箱が使用量の直後）に合わせ、仕事が無い時の箱を表の仕事の箱のすぐ下へ移した",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
-  },
-  {
-   "key": "589887427｜panel-ver.txt",
-   "sha": "589887427",
-   "s": "panel v309 枠 732 の 6：零時の直後に雲待ちの超過の赤が消える読み違いを直した（12時間より先の刻は前の日）・枠 734 段3 の state-decide の変え",
-   "changed": "panel.html",
-   "missing": "panel-ver.txt",
-   "conf": 95
   }
  ]
 }
