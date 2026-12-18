@@ -1,17 +1,15 @@
-刻: 2026-12-18 13:27:29
+刻: 2026-12-18 13:41:00
 件名: 枠 895：パネルの異変に「消す」釦
 
-Frame 895 is built and pushed; it's now waiting for the cloud check and for publishing. 13:27
+Frame 895 is done and live: the public site's `panel-ver.txt` returns 357 (checked at 13:39). 0 items remaining.
 
-- **What I built:**
-  - Every line in the list under the 異変 button now has a 消す (dismiss) button. Pressing it removes that line on the spot, and the count drops at the same time.
-  - Dismissed items stay hidden through the 5-second redraws and through the next write from the VAIO. Items whose only change is a number (e.g. "stopped 10 min" → "11 min") count as the same item and stay hidden.
-  - If a dismissed item is gone from the source list for 2 minutes straight, it's treated as fixed and the dismiss mark is cleared. If it happens again after that, it shows up as a new item.
-  - Where the marks are kept: in the device's own storage (localStorage). This rule applies the same way to alerts from the VAIO and to alerts the panel raises itself.
-- **Look:** Same size and frame as the 写す button (64×44, thin border), 8px from the text. My first shot showed the buttons on two lines were only about 4px apart, which is under the 8px rule (作法10), so I fixed that in v357.
+- **What changed:** Each line in the list under the 異変 button now has a 消す button. Pressing it removes the line on the spot, and the count goes down by one.
+- **What stays hidden:** A dismissed alert stays hidden through the 5-second redraws and the next update from the VAIO. If only its number changes (e.g. "stopped 10 min" → "11 min"), it still counts as the same alert and stays hidden.
+- **When it comes back:** If an alert disappears from the source for 2 minutes in a row, the panel treats it as fixed. If it happens again after that, it shows up as new.
 - **Checks:**
-  - I added a check to panel-check that runs the extracted code with a fake clock and fake device storage. It passes against v357, and it fails against the old v355, so it really detects a missing feature.
-  - I couldn't run the full panel-check here (it takes more than 2 minutes locally). The cloud check (`check.yml`) runs it now.
-- **Snapshots:** In a 390px-wide frame (iPhone width), `reports/w895-ihen-a.png` shows the list opened with 2 alerts, `-b.png` is right after dismissing one, and `-c.png` shows it still hidden after its number changed (12 → 13 min). Headless Edge won't draw narrower than 492px, so the panel sits inside a 390px-wide frame in these shots.
+  - I added a test that runs the extracted panel code with a fake clock. It passes on v357 and fails on the old v355.
+  - The full panel-check ran in the cloud and passed before publishing.
+  - Screenshots at iPhone width (390px) are in `reports/w895-ihen-a.png`, `-b.png` and `-c.png`.
+- **One fix along the way:** in the first screenshot, the 消す buttons on adjacent lines were only about 4px apart. The tap-target rule needs 8px, so I widened the gap (v357).
 
-When the cloud check passes, I'll confirm the public `panel-ver.txt` returns 357 and post the card. I haven't checked it on a real iPhone; please press 消す on one alert there to confirm.
+Not yet tested on a real iPhone. To check: open the panel, tap 異変, then tap 消す on one line. Pass if the line disappears at once, the 異変 count drops by one, and the line doesn't come back after 5 seconds or after the next status update.
