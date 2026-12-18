@@ -1,15 +1,15 @@
-刻: 2026-12-19 06:14:39
-件名: 枠 899：棚の課題を受付中に
+刻: 2026-12-19 06:35:30
+件名: パネルが作業中のまま（常駐の10分止まり）
 
-The inbox has nothing unprocessed, so I did the check that was due after the 05:30 reboot (frames 892, 896, 897 and 898). I only looked and changed nothing. The result is on the bridge.
+The panel stayed on 作業中 because the background watcher that updates it (inbox-watch) hung for over 10 minutes. I've fixed the most likely cause, and the inbox is empty (06:35).
 
-- **Free-memory freeze:** it hasn't come back. All 100 watchdog runs on record (02:26–06:12) could read the free-memory file. Even on the very slow first run after the reboot, that step took 0.4 seconds.
-- **Stop alerts:** none since 14:21 yesterday. Alerts are deliberately silenced from 05:25 to 06:15, so for this morning I went by the run records instead.
-- **After the reboot:** the watchdog didn't run for 28 minutes, from 05:30 to 05:58.
-    - Windows was up at 05:32 and logged in at 05:35, but inbox-watch only started at 05:54.
-    - The first watchdog run spent 229 seconds just getting started, but it finished. The next one took about 15 seconds.
-    - I don't know the cause of the delay. Windows Update was installing from 05:46 to 05:50, but I haven't confirmed that it's related.
-- **One cut-off run:** the 03:25 run has no "finished" record. I haven't looked into why; later runs carried on normally.
-- **Claude Code:** still 2.1.352 after the reboot.
+- **What happened:** I stopped at 06:14:41 with no background jobs left. The watcher had started a status update at 06:14:12 and didn't finish it until 06:24:45, so the panel kept the old status. It corrected itself at 06:25.
+- **Likely cause:** to label the type of work, the watcher had git scan the whole project folder with no time limit. The 35,662 old voice files left there since frame 894 make that scan take about 15 seconds even when the machine is idle. No log shows the exact step it hung on, so I worked this out from the timings.
+- **Fix:** it now checks only the 8 files it needs, which takes under a second, and gives up after 10 seconds. I restarted the watcher at 06:31, and its first six updates took 4–18 seconds each.
+- **Still to watch:** the watcher has had long hangs before (821, 641, 424 and 311 seconds yesterday), and I haven't traced those. If another 10-minute hang shows up today, my diagnosis is wrong or incomplete.
 
-**Still open:** whether the watchdog gets through today without stopping. The slow start after the reboot isn't part of any frame yet, so it would need its own.
+**The old voice files also slow down commits.** My report commit went past the push script's 20-second limit, though it did finish and is now on GitHub. This morning's reboot report wasn't committed either: a leftover git lock from 06:10 blocked it. That lock has since been cleared, but I haven't re-sent that report.
+
+This will keep happening while those files stay out of step with GitHub. The real fix is to bring them up to date with GitHub's newer versions. That overwrites 35,662 local files, so I left them alone; it needs its own frame.
+
+The fix is in `~/.claude/kumo-wait.ps1` (backup: `kumo-wait.ps1.bak-20261219-statmis`), and the full report is `reports/statmis-20261219.md`.
