@@ -1,19 +1,29 @@
-刻: 2026-12-18 14:46:06
-件名: 枠 897：見張りの空きの測りで固まる
+刻: 2026-12-18 15:42:24
+件名: 枠 899：棚の課題を受付中に
 
-I've fixed frame 897 (the watchdog freezing at the free-memory measurement), and the card is posted. The inbox is empty. 14:45
+Frames 898 and 899 are both done, and their cards are on the bridge. The inbox is empty (15:42).
 
-- **Cause:** The 14:10 freeze sat at the one line where watch-notify measured free memory itself, between the "命令の見張り" and "空きを測った" footprints. At that moment a Defender scan was running (14:09:40–14:16:53) and the whole machine was sluggish. When the machine is busy, the first file read in a newly started process, the assembly load here, gets stuck. This morning's freeze after the reboot happened in the same place.
-- **Fix:** I combined both of your proposals.
-  - `tsumari-ban.js`, which already runs every minute, now measures free memory with node (no extra file load) and writes it to `free-mem.txt`.
-  - watch-notify now only reads that one line. If the value is more than 3 minutes old, missing, garbled or unreadable, it skips the memory-based decision and moves on.
-- **Option not taken:** measuring in a time-limited child process. While the machine was busy, even starting a new process was delayed, so it wouldn't help.
+**Frame 898: no more scripts measure free memory directly**
+- Five more places now read the per-minute free-memory file from frame 897 instead of measuring themselves:
+  - the resident inbox-watch;
+  - its `mem-orphan` part, which runs inside inbox-watch;
+  - git-push's check before each push;
+  - push-retry;
+  - daily-reboot, before the 05:30 reboot.
+- They all share one reader, `~/.claude/free-mem-read.ps1`. If the file is more than 3 minutes old, missing or unreadable, it returns -1, and each script carries on without making a memory-based decision.
 - **Tests:**
-  - With fake values in six cases (fresh and low / fresh and enough / stale / missing / garbled / locked), every case returned within 0.6 seconds and moved on.
-  - On the real script, after making the file 10 minutes stale, it moved on in 0.5 seconds. The normal runs are reading the new file.
-- **Not fixed in this frame:**
-  - While the whole machine is busy, starting a new watchdog instance is itself delayed. For now the jam watcher restarts it.
-  - The resident inbox-watch measures memory through WMI (line 2046) and can freeze the same way.
-- **Pending:** Whether "watchdog footprints stopped" appears after tomorrow's 05:30 reboot and through the day. I'll check that tomorrow morning together with frame 892.
+  - I ran six cases with fake values: fresh and low, fresh and enough, stale, missing, garbled, and locked by another process. All returned within 0.9 seconds with the expected decision.
+  - All six edited scripts pass the syntax check.
+  - I restarted inbox-watch at 15:37 and confirmed the new process is running the updated script.
+- **Left as they are:**
+  - `weekly-reboot-after` and `edge-sweep` run once around a reboot rather than in a loop. `edge-sweep` also measures memory before and after clearing, which a once-a-minute file can't show.
+  - Three places still read the boot time through WMI (inbox-watch, watch-notify, after-reboot). That's a different value, but it can freeze the same way. Changing it needs its own frame.
+  - jam-watch already has a time limit on its measurement.
+- Backups are the `.bak-20261218-898` copies in `~/.claude`.
 
-Backups are `~/.claude/watch-notify.ps1.bak-20261218-897` and `~/.claude/tsumari-ban.js.bak-20261218-897`.
+**Frame 899: shelf issue 85 renamed to 「受付中」**
+- I changed the title and the done-condition from 「判定中」 to 「受付中」 and added your words at the end of the issue.
+- One 「判定中」 is left in line 4 on purpose: it describes what the small window shows today, so it stays as written.
+- The game itself is untouched.
+
+**Still to check (12-19):** after the 05:30 reboot and through the day, I'll check that no "watchdog footprints stopped for N minutes" alert appears. That check covers frames 892, 897 and 898.
