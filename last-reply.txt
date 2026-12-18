@@ -1,29 +1,15 @@
-刻: 2026-12-18 15:42:24
+刻: 2026-12-19 06:14:39
 件名: 枠 899：棚の課題を受付中に
 
-Frames 898 and 899 are both done, and their cards are on the bridge. The inbox is empty (15:42).
+The inbox has nothing unprocessed, so I did the check that was due after the 05:30 reboot (frames 892, 896, 897 and 898). I only looked and changed nothing. The result is on the bridge.
 
-**Frame 898: no more scripts measure free memory directly**
-- Five more places now read the per-minute free-memory file from frame 897 instead of measuring themselves:
-  - the resident inbox-watch;
-  - its `mem-orphan` part, which runs inside inbox-watch;
-  - git-push's check before each push;
-  - push-retry;
-  - daily-reboot, before the 05:30 reboot.
-- They all share one reader, `~/.claude/free-mem-read.ps1`. If the file is more than 3 minutes old, missing or unreadable, it returns -1, and each script carries on without making a memory-based decision.
-- **Tests:**
-  - I ran six cases with fake values: fresh and low, fresh and enough, stale, missing, garbled, and locked by another process. All returned within 0.9 seconds with the expected decision.
-  - All six edited scripts pass the syntax check.
-  - I restarted inbox-watch at 15:37 and confirmed the new process is running the updated script.
-- **Left as they are:**
-  - `weekly-reboot-after` and `edge-sweep` run once around a reboot rather than in a loop. `edge-sweep` also measures memory before and after clearing, which a once-a-minute file can't show.
-  - Three places still read the boot time through WMI (inbox-watch, watch-notify, after-reboot). That's a different value, but it can freeze the same way. Changing it needs its own frame.
-  - jam-watch already has a time limit on its measurement.
-- Backups are the `.bak-20261218-898` copies in `~/.claude`.
+- **Free-memory freeze:** it hasn't come back. All 100 watchdog runs on record (02:26–06:12) could read the free-memory file. Even on the very slow first run after the reboot, that step took 0.4 seconds.
+- **Stop alerts:** none since 14:21 yesterday. Alerts are deliberately silenced from 05:25 to 06:15, so for this morning I went by the run records instead.
+- **After the reboot:** the watchdog didn't run for 28 minutes, from 05:30 to 05:58.
+    - Windows was up at 05:32 and logged in at 05:35, but inbox-watch only started at 05:54.
+    - The first watchdog run spent 229 seconds just getting started, but it finished. The next one took about 15 seconds.
+    - I don't know the cause of the delay. Windows Update was installing from 05:46 to 05:50, but I haven't confirmed that it's related.
+- **One cut-off run:** the 03:25 run has no "finished" record. I haven't looked into why; later runs carried on normally.
+- **Claude Code:** still 2.1.352 after the reboot.
 
-**Frame 899: shelf issue 85 renamed to 「受付中」**
-- I changed the title and the done-condition from 「判定中」 to 「受付中」 and added your words at the end of the issue.
-- One 「判定中」 is left in line 4 on purpose: it describes what the small window shows today, so it stays as written.
-- The game itself is untouched.
-
-**Still to check (12-19):** after the 05:30 reboot and through the day, I'll check that no "watchdog footprints stopped for N minutes" alert appears. That check covers frames 892, 897 and 898.
+**Still open:** whether the watchdog gets through today without stopping. The slow start after the reboot isn't part of any frame yet, so it would need its own.
