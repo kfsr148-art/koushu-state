@@ -1,31 +1,31 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-12-18 14:31（日本時間）
-見る範囲：直近90日の commit 534 件・ファイル 16 本
+書いた刻：2026-12-18 21:56（日本時間）
+見る範囲：直近90日の commit 533 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
 - panel-ver.txt → panel.html｜100%（220／220）
-- ver.txt → koushu-handan.html｜100%（195／195）
+- ver.txt → koushu-handan.html｜100%（194／194）
 - panel-core.js → panel-ver.txt｜100%（148／148）
 - panel-core.js → panel.html｜100%（148／148）
-- serifu-adv.txt → serifu.txt｜99%（169／170）
-- serifu.txt → koushu-handan.html｜99%（169／170）
-- serifu.txt → serifu-adv.txt｜99%（169／170）
-- serifu-adv.txt → koushu-handan.html｜99%（168／170）
-- serifu.txt → ver.txt｜97%（165／170）
-- koushu-handan.html → ver.txt｜97%（195／202）
-- serifu-adv.txt → ver.txt｜96%（164／170）
+- serifu-adv.txt → serifu.txt｜99%（168／169）
+- serifu.txt → koushu-handan.html｜99%（168／169）
+- serifu.txt → serifu-adv.txt｜99%（168／169）
+- serifu-adv.txt → koushu-handan.html｜99%（167／169）
+- serifu.txt → ver.txt｜97%（164／169）
+- koushu-handan.html → ver.txt｜97%（194／201）
+- serifu-adv.txt → ver.txt｜96%（163／169）
 - panel.html → panel-ver.txt｜95%（220／232）
 - panel-core.js → panel-check.js｜86%（128／148）
 - advice-tone-core.js → koushu-handan.html｜86%（42／49）
 - panel-check.js → panel.html｜86%（167／195）
-- ver.txt → serifu.txt｜85%（165／195）
-- ver.txt → serifu-adv.txt｜84%（164／195）
-- koushu-handan.html → serifu.txt｜84%（169／202）
+- ver.txt → serifu.txt｜85%（164／194）
+- ver.txt → serifu-adv.txt｜84%（163／194）
 - panel-check.js → panel-ver.txt｜84%（163／195）
-- koushu-handan.html → serifu-adv.txt｜83%（168／202）
+- koushu-handan.html → serifu.txt｜84%（168／201）
+- koushu-handan.html → serifu-adv.txt｜83%（167／201）
 - panel-view.js → panel-check.js｜82%（50／61）
 - panel-view.js → panel-ver.txt｜80%（49／61）
 - panel-view.js → panel.html｜80%（49／61）
