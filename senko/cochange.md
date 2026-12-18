@@ -1,12 +1,12 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-12-18 21:56（日本時間）
-見る範囲：直近90日の commit 533 件・ファイル 16 本
+書いた刻：2026-12-19 07:07（日本時間）
+見る範囲：直近90日の commit 532 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
-- panel-ver.txt → panel.html｜100%（220／220）
+- panel-ver.txt → panel.html｜100%（219／219）
 - ver.txt → koushu-handan.html｜100%（194／194）
 - panel-core.js → panel-ver.txt｜100%（148／148）
 - panel-core.js → panel.html｜100%（148／148）
@@ -17,7 +17,7 @@
 - serifu.txt → ver.txt｜97%（164／169）
 - koushu-handan.html → ver.txt｜97%（194／201）
 - serifu-adv.txt → ver.txt｜96%（163／169）
-- panel.html → panel-ver.txt｜95%（220／232）
+- panel.html → panel-ver.txt｜95%（219／231）
 - panel-core.js → panel-check.js｜86%（128／148）
 - advice-tone-core.js → koushu-handan.html｜86%（42／49）
 - panel-check.js → panel.html｜86%（167／195）
@@ -32,8 +32,8 @@
 - advice-tone-core.js → serifu-adv.txt｜80%（39／49）
 - advice-tone-core.js → serifu.txt｜80%（39／49）
 - advice-tone-core.js → ver.txt｜78%（38／49）
-- panel-ver.txt → panel-check.js｜74%（163／220）
-- panel.html → panel-check.js｜72%（167／232）
+- panel-ver.txt → panel-check.js｜74%（163／219）
+- panel.html → panel-check.js｜72%（167／231）
 
 ## 直近3日の直しで、片方だけ変わった物（A→B が8割以上の組で、A だけ変わった commit）
 
