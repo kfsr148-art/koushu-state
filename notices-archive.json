@@ -1,6 +1,12 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1797435474,
+        "message":  "枠 813・814【急ぎ】：できなかった物は止まった訳の記録ごと芋づるに渡して調べ直し、訳に合わせて直してこなす\n\n完了: 司令塔：記録なし。刻：着手 00:05／最初の書き込み 00:05（考え 1分）／commit 00:12（書き込み 7分）／札 00:13。袋：6件読んだ（card797.md・tomari.js・w813-research.md・w813-zan.js）。割った形：割らない：CLAUDE.md と台本一本を窓が順に。枠 813・814【急ぎ】：止まった訳の控え（tomari.js）と、調べの残りを預けにも積む形を作り、CLAUDE.md 58 に本人の言葉で入れた。775 の残り 6 件に訳を当てた（4・5・7・8 は預けへ・2 は 12-19 待ち・6 は本人の一行）。札は橋に。\nファイル: ~/.claude/tomari.js・zan-pick.js・job-stack.json・CLAUDE.md・reports/w813.md・w813-research.md",
+        "eid":  "e1797435471"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1797435371,
         "message":  "割らない：予定表の数本と台本二本を窓が順に。帳を引いた（実物を読む→写しを取る→書き替える→次の刻を確かめる）。\n目的：寝る前に任せた仕事が夜中に再起動で切られないよう、毎日の再起動を 05:30 にする。\nセンコの見込み：無し。\n本人の許し：00:2x に窓で「812 の予定表を書き替えてよい」を受けて書き替えた（前の札で断られて止めていた所）。\n\n1. 変えた予定（前→今・次に走る刻）\n| 予定 | 前 | 今 | 次 |\n|---|---|---|---|\n| ClaudeDailyReboot（再起動） | 03:00 | 05:30（30 分おきに 07:00 まで見送り三度） | 12-17 05:30 |\n| ClaudeEdgeSweep | 03:00 | 05:30 | 12-17 05:30 |\n| ClaudeAfterReboot | 03:10 | 05:40 | 12-17 05:40 |\n| ClaudeUpdate | 02:40（14:40 はそのまま） | 05:10 | 12-17 05:10 |\n| ClaudeHomeBackup | 05:00 | 04:30（再起動に重ねない） | 12-17 04:30 |\n| tools/stall-ring.js の鳴らさない帯 | 03:00〜03:15 | 05:30〜05:45 | commit f71d0813db |\n| daily-reboot.ps1 の枠の名 | 「03」 | 「05」（記録の字だけ） | 写し .bak-20261217-w812 |\n2. 次に落ちる刻：12-17 05:30（揃わなければ 06:00・06:30・07:00 に見送り）。今夜 03:00 には落ちない。\n3. 触らなかった物：Windows の掃除・最適化（03:20・管理者の許しが要る）。昼の再起動は足していない。\n4. 戻し方：写し ~/.claude/sched-backup-20261216-w812.xml に前の予定表がある。\n残り0件\n",
         "eid":  ""
@@ -292,11 +298,5 @@
         "time":  1797302897,
         "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n枠 739：空振りの知らせ二つの元を直す\n司令塔：呼んだ（窓の見当）。刻：着手 11:34／最初の書き込み 11:38（考え 4分）／札 11:45。袋：6件読んだ（inbox-watch.ps1・watch-notify.ps1・window-unstick.js・kumo-set.ps1）。割った形：2本：1・3 は窓（知らせの要・写しと構文検査・起こし直し）／2 の window-unstick と試しの台本は働き手 hataraki-1／順：1 と 3 は知らせの要で窓が一本ずつ。枠 739：郵便受けは刻で読む・詰まりの鍵に刻・window-unstick に案1〜4・kumo-set は sha から置き場を取る。試し 16/16・6/6 合格。常駐は 11:41 に起こし直した　【許しが断られた操作 1件（やり直さず・許しは足していない・枠 541）：--・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git fetch -q・理由「Destructive or Unwanted Actions」】\nファイル: ~/.claude/inbox-watch.ps1・watch-notify.ps1・window-unstick.js・kumo-set.ps1（写しは .bak-20261215-739）\n実測: window-unstick 試し PASS 16/0・郵便受けの試し PASS 6/0（直す前は 4/2）・構文検査 0 件\n\n［✅ 終わりました（返事不要）］\n写せます（6件）",
         "eid":  "e1797302894"
-    },
-    {
-        "title":  "👀 見てください（返事不要）",
-        "time":  1797298879,
-        "message":  "枠 738：今朝の落ちと止まりを直す（直す物は直し、訳の分からん物は芋づるで先に調べる）\n司令塔：呼んだ（opus）。刻：着手 10:30／最初の書き込み 10:32（考え 2分）／commit 10:38（書き込み 6分）／札 10:39。袋：3件読んだ（deploy.yml・w738.md・c738.txt）。割った形：2本：4 の調べは働き手 hataraki-2（読むだけ・reports/w738.md）／1〜3 は窓（git と workflow）。割り：2本（4 の調べは働き手 hataraki-2（opus・読むだけ）／1〜3 は窓（git と workflow））\nファイル: koushu-state .github/workflows/deploy.yml（cc4942705）・~/.claude/digest-make.js・reports/w738.md（74df32390）\n実測: 配信 5 本続けて success\n実機: 画面に出る物は替えていない（digest の一行の中身だけ）　【許しが断られた操作 1件（やり直さず・許しは足していない・枠 541）：--・Bash・cd /c/Users/user/Desktop/mahjong/koushu-handan; git fetch -q・理由「Destructive or Unwanted Actions」】",
-        "eid":  "e1797298876"
     }
 ]
