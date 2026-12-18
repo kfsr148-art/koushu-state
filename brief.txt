@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 897：見張りの空きの測りで固まる
 sNow: 元を確かめる（記録と起こす試し） (0/5)
 mikomi: 35分 開始 14:37 書いた 14:38 終わり 15:13
-omoteEnd: 15:13 (今の仕事 残り5段（始まり 14:37・見込み 35分（14:38 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 12.5分＝直近24時間の12枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 14本の中央値）・雲 0本)
-rl: s 22% sr 16:00 w 81%
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 11分＝直近24時間の13枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 13本の中央値）・雲 0本)
+rl: s 23% sr 16:00 w 81%
 fable: 2% リセット 12/21 20:00（API 14:30）
 card: 12/18 14:30:48 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 12/17 14:45 Research whe… 終、12/17 14:30 Find unbuilt… 終、12/17 11:26 imozuru: dir… 終／雲 走り0・直近 13:38 公開の後の試し 成功、13:31 公開の後の試し 成功、13:35 札と状態の配信 成功
-reply: 2026-12-18 14:29:35 枠 896：Claude Code の版を上げる
-replyBody: Both items are done; the inbox is empty. 14:29 **Watchdog, 14:18 (watch-notify stopped for 10 minutes):** - **Where it stopped:** The run that started at 14:10 got past the "命令の見張り" (command watch) fo
+reply: 2026-12-18 14:46:06 枠 897：見張りの空きの測りで固まる
+replyBody: I've fixed frame 897 (the watchdog freezing at the free-memory measurement), and the card is posted. The inbox is empty. 14:45 - **Cause:** The 14:10 freeze sat at the one line where watch-notify meas
 wait: 0
