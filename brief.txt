@@ -1,7 +1,7 @@
 stat: 作業中
 head: 作業中、、、。
 subj: パネルが作業中のまま（常駐の10分止まり）
-sNow: 直して試す (1/3)
+sNow:  (3/3)
 mikomi: 15分 開始 06:24 書いた 06:31 終わり 06:46
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 7分＝直近24時間の8枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
 uraEnd: 08:08 (下請け 0本（1本 15分＝直近24時間 2本の中央値）・雲 1本（流れごと：較正の対局 127.9分＝直近7日 5本の中央値）)
@@ -9,6 +9,6 @@ rl: s 2% sr 11:10 w 86%
 fable: 2% リセット 12/21 20:00（API 05:16）
 card: 12/19 06:26:07 ✅ 終わりました（返事不要） / 12-19 朝の確かめ（枠 892・896・897・898 の分。直しは無し・見ただけ）
 ura: 下請け動作0／直近 12/17 14:45 Research whe… 終、12/17 14:30 Find unbuilt… 終、12/17 11:26 imozuru: dir… 終／雲 較正の対局 走行中（06:01〜）・直近 04:05 止まりの鈴 成功、12/18 23:20 止まりの鈴 成功、12/18 1…
-reply: 2026-12-19 06:14:39 枠 899：棚の課題を受付中に
-replyBody: The inbox has nothing unprocessed, so I did the check that was due after the 05:30 reboot (frames 892, 896, 897 and 898). I only looked and changed nothing. The result is on the bridge. - **Free-memor
+reply: 2026-12-19 06:35:30 パネルが作業中のまま（常駐の10分止まり）
+replyBody: The panel stayed on 作業中 because the background watcher that updates it (inbox-watch) hung for over 10 minutes. I've fixed the most likely cause, and the inbox is empty (06:35). - **What happened:** I 
 wait: 0
