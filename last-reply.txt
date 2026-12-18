@@ -1,15 +1,16 @@
-刻: 2026-12-18 13:41:00
-件名: 枠 895：パネルの異変に「消す」釦
+刻: 2026-12-18 14:29:35
+件名: 枠 896：Claude Code の版を上げる
 
-Frame 895 is done and live: the public site's `panel-ver.txt` returns 357 (checked at 13:39). 0 items remaining.
+Both items are done; the inbox is empty. 14:29
 
-- **What changed:** Each line in the list under the 異変 button now has a 消す button. Pressing it removes the line on the spot, and the count goes down by one.
-- **What stays hidden:** A dismissed alert stays hidden through the 5-second redraws and the next update from the VAIO. If only its number changes (e.g. "stopped 10 min" → "11 min"), it still counts as the same alert and stays hidden.
-- **When it comes back:** If an alert disappears from the source for 2 minutes in a row, the panel treats it as fixed. If it happens again after that, it shows up as new.
-- **Checks:**
-  - I added a test that runs the extracted panel code with a fake clock. It passes on v357 and fails on the old v355.
-  - The full panel-check ran in the cloud and passed before publishing.
-  - Screenshots at iPhone width (390px) are in `reports/w895-ihen-a.png`, `-b.png` and `-c.png`.
-- **One fix along the way:** in the first screenshot, the 消す buttons on adjacent lines were only about 4px apart. The tap-target rule needs 8px, so I widened the gap (v357).
+**Watchdog, 14:18 (watch-notify stopped for 10 minutes):**
+- **Where it stopped:** The run that started at 14:10 got past the "命令の見張り" (command watch) footprint but never wrote "空きを測った" (free memory measured), the footprint added in frame 892.
+- **Likely cause:** The only code between those two footprints reads free memory (`watch-notify.ps1` lines 465–467: `Add-Type Microsoft.VisualBasic`, then `ComputerInfo`). This morning's three hangs (06:01–06:08) happened around the same spot, so I believe this one line is the cause.
+- **Now:** The jam watcher restarted it at 14:12, 14:14 and 14:18. It has been running normally again since 14:22.
+- **Not fixed yet:** I haven't changed anything. Under 作法54, a fix starts with reproducing the hang, so it needs its own frame. Possible fixes: move the memory reading into a child process with a time limit, or reuse the previous value when the reading fails.
 
-Not yet tested on a real iPhone. To check: open the panel, tap 異変, then tap 消す on one line. Pass if the line disappears at once, the 異変 count drops by one, and the line doesn't come back after 5 seconds or after the next status update.
+**Frame 896 (update Claude Code):** There was nothing to install.
+- This VAIO already has the latest version, 2.1.352. It updated itself at 05:11 today.
+- Both running windows started after that update, so they already run 2.1.352. I didn't restart anything.
+- The six versions from the dig (339–347) are all older. They were closed on 12-17 as "already installed", which is why they disappeared from the dig storage list.
+- The version check after tomorrow's 05:30 reboot couldn't be scheduled as a timed step, so I'll do it together with frame 892's morning check.
