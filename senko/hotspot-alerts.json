@@ -1,19 +1,6 @@
 {
- "at": 1797657973,
+ "at": 1797683042,
  "third": [
-  {
-   "key": "panel.html｜function paintYoshiBtn｜1797405602",
-   "file": "panel.html",
-   "part": "function paintYoshiBtn",
-   "n": 3,
-   "nAll": 11,
-   "nAdd": 8,
-   "why": [
-    "panel v243：ヨシの釦を押すと待ちの中身と四つの釦（ヨシを送る・直して・後で・やめる）を出す（枠 二百四十五）",
-    "panel v244：「直して」も字が二段（直しを送った→直しが通った）・受け側は直しの印も一覧から落とす（枠 二百四十六）",
-    "panel v321 枠 781：上の段の空き（ヨシ待ちが 0 件の時）に「訳す」釦。写した X の投稿のリンクを VAIO へ送り（yaku）、雲の x-honyaku で訳して"
-   ]
-  },
   {
    "key": "panel.html｜function paintIhen｜1797492165",
    "file": "panel.html",
@@ -26,16 +13,53 @@
     "panel v343 枠 853：「並べ直す」の釦（二つ続けて押すと入れ替え・並びはこの端末に残る・長押しは使わない）",
     "panel v355 枠 875：異変は本人の手が要る物と自動で直らない物だけ（番の起こし直しの済んだ記録などは様子として一覧の下に薄く）"
    ]
+  },
+  {
+   "key": "panel.html｜function sfAdd｜1797673229",
+   "file": "panel.html",
+   "part": "function sfAdd",
+   "n": 3,
+   "nAll": 7,
+   "nAdd": 4,
+   "why": [
+    "panel v342 枠 856・860：送りの付け替えを戻す（ntfy は Sec-Fetch-Site: cross-site の送りを全部 403・付け替えても通らない）・使",
+    "panel v351 枠 882・883・884：四段目の四つ目に「掘り出し」（押した時だけ雲が新しい道具・やり方を掘って知らせで返す・台本だけ・掘り先は毎回の記録で直す）",
+    "panel v358（枠 900）：訳す・要点が送れない時は受け口の落ち方の訳を釦と異変に出す・12秒で切る"
+   ]
   }
  ],
  "oneSided": [
+  {
+   "key": "3e95619e3｜serifu-adv.txt",
+   "sha": "3e95619e3",
+   "s": "v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）",
+   "changed": "serifu.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 99
+  },
+  {
+   "key": "3e95619e3｜serifu-adv.txt",
+   "sha": "3e95619e3",
+   "s": "v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）",
+   "changed": "ver.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 83
+  },
+  {
+   "key": "3e95619e3｜serifu-adv.txt",
+   "sha": "3e95619e3",
+   "s": "v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）",
+   "changed": "koushu-handan.html",
+   "missing": "serifu-adv.txt",
+   "conf": 82
+  },
   {
    "key": "0b347e4ba｜panel-check.js",
    "sha": "0b347e4ba",
    "s": "panel v357 枠 895：上下の行の「消す」の間を 8px に（作法10）・390 幅の写し三枚（開いた所／消した後／数字が変わった後も出ない）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 86
+   "conf": 87
   },
   {
    "key": "ce2fa391b｜panel.html",
@@ -110,22 +134,6 @@
    "conf": 84
   },
   {
-   "key": "73b4a50a0｜panel-ver.txt",
-   "sha": "73b4a50a0",
-   "s": "枠 854：異変「手伝い0本なのに拾える件」は窓が作業中なら出さず、一番古い件が10分待った時だけ／枠 848 の試しは ubuntu-24.04 で（26.04 では WebKi",
-   "changed": "panel-view.js",
-   "missing": "panel-ver.txt",
-   "conf": 80
-  },
-  {
-   "key": "73b4a50a0｜panel.html",
-   "sha": "73b4a50a0",
-   "s": "枠 854：異変「手伝い0本なのに拾える件」は窓が作業中なら出さず、一番古い件が10分待った時だけ／枠 848 の試しは ubuntu-24.04 で（26.04 では WebKi",
-   "changed": "panel-view.js",
-   "missing": "panel.html",
-   "conf": 80
-  },
-  {
    "key": "230a9e7bd｜panel.html",
    "sha": "230a9e7bd",
    "s": "panel-check 枠 846 の続き：ゲージの箱の直前は見出しの帯（使用量の三つを中へ移したため）",
@@ -147,31 +155,7 @@
    "s": "panel v332 枠 822：くわしくの枠の名も漢数字を数字に（lab が wakuNum を通す）・閉じた枠の台帳は数えない（job-sync count）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 86
-  },
-  {
-   "key": "11e512e7b｜panel-check.js",
-   "sha": "11e512e7b",
-   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
-   "changed": "panel-view.js",
-   "missing": "panel-check.js",
-   "conf": 82
-  },
-  {
-   "key": "11e512e7b｜panel-ver.txt",
-   "sha": "11e512e7b",
-   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
-   "changed": "panel-view.js",
-   "missing": "panel-ver.txt",
-   "conf": 80
-  },
-  {
-   "key": "11e512e7b｜panel.html",
-   "sha": "11e512e7b",
-   "s": "枠 815・817・818：本人の一言が要る止まり（tomari の本人へ上げる・断られた命令）をパネルの異変に出し、tomari.js done で消す",
-   "changed": "panel-view.js",
-   "missing": "panel.html",
-   "conf": 80
+   "conf": 87
   },
   {
    "key": "c04765ea4｜panel-ver.txt",
@@ -195,31 +179,7 @@
    "s": "panel v327 枠 803：要点は X の動画も受ける（雲 x-honyaku に mode=yoyaku・3〜4 行と声）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 86
-  },
-  {
-   "key": "cb3628a1f｜panel-check.js",
-   "sha": "cb3628a1f",
-   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
-   "changed": "panel-view.js",
-   "missing": "panel-check.js",
-   "conf": 82
-  },
-  {
-   "key": "cb3628a1f｜panel-ver.txt",
-   "sha": "cb3628a1f",
-   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
-   "changed": "panel-view.js",
-   "missing": "panel-ver.txt",
-   "conf": 80
-  },
-  {
-   "key": "cb3628a1f｜panel.html",
-   "sha": "cb3628a1f",
-   "s": "枠 804・805：異変の嘘の知らせを直す（窓が frame-in で取った枠は手伝いが拾える件に数えない・受領が無いは窓が手番の最中なら急ぎ 10 分・ふつう 20 分まで出さな",
-   "changed": "panel-view.js",
-   "missing": "panel.html",
-   "conf": 80
+   "conf": 87
   },
   {
    "key": "273221109｜panel.html",
@@ -236,22 +196,6 @@
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
    "conf": 84
-  },
-  {
-   "key": "273221109｜panel-ver.txt",
-   "sha": "273221109",
-   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
-   "changed": "panel-view.js",
-   "missing": "panel-ver.txt",
-   "conf": 80
-  },
-  {
-   "key": "273221109｜panel.html",
-   "sha": "273221109",
-   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
-   "changed": "panel-view.js",
-   "missing": "panel.html",
-   "conf": 80
   },
   {
    "key": "f4fe344ad｜panel.html",
@@ -268,46 +212,6 @@
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
    "conf": 84
-  },
-  {
-   "key": "00748609c｜panel.html",
-   "sha": "00748609c",
-   "s": "枠 773・781：panel-check の並びの試しで、隠れたヨシ待ちの箱が「訳す」に場所を譲った時は訳すを二つ目として測る（雲の検査 A・B の落ち）",
-   "changed": "panel-check.js",
-   "missing": "panel.html",
-   "conf": 86
-  },
-  {
-   "key": "00748609c｜panel-ver.txt",
-   "sha": "00748609c",
-   "s": "枠 773・781：panel-check の並びの試しで、隠れたヨシ待ちの箱が「訳す」に場所を譲った時は訳すを二つ目として測る（雲の検査 A・B の落ち）",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
-  },
-  {
-   "key": "4a3d95b5b｜panel.html",
-   "sha": "4a3d95b5b",
-   "s": "枠 782：返事パネルの終わりの見込みを、段が済むたびに計り直し・割り込みの間は時計を止める形（endat.js の liveEnd）に。後から当てた外れ 中央 22→10分・p9",
-   "changed": "panel-check.js",
-   "missing": "panel.html",
-   "conf": 86
-  },
-  {
-   "key": "4a3d95b5b｜panel-ver.txt",
-   "sha": "4a3d95b5b",
-   "s": "枠 782：返事パネルの終わりの見込みを、段が済むたびに計り直し・割り込みの間は時計を止める形（endat.js の liveEnd）に。後から当てた外れ 中央 22→10分・p9",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
-  },
-  {
-   "key": "6bcc3e7fa｜koushu-handan.html",
-   "sha": "6bcc3e7fa",
-   "s": "v1643 枠 773：advice-tone-core.js の人格表・方言の層を本体と同じ字に写した（雲の速い版の一件を前へ直す）",
-   "changed": "advice-tone-core.js",
-   "missing": "koushu-handan.html",
-   "conf": 86
   }
  ]
 }
