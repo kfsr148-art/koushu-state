@@ -1,15 +1,17 @@
-刻: 2026-12-19 06:35:30
-件名: パネルが作業中のまま（常駐の10分止まり）
+刻: 2026-12-19 19:08:01
+件名: 枠 905：パネルの直しの前と後を比べる
 
-The panel stayed on 作業中 because the background watcher that updates it (inbox-watch) hung for over 10 minutes. I've fixed the most likely cause, and the inbox is empty (06:35).
+枠 900〜906 は全部済み、札も橋に出しました。終わり（残り1件：下の iPhone の確かめ）です。
 
-- **What happened:** I stopped at 06:14:41 with no background jobs left. The watcher had started a status update at 06:14:12 and didn't finish it until 06:24:45, so the panel kept the old status. It corrected itself at 06:25.
-- **Likely cause:** to label the type of work, the watcher had git scan the whole project folder with no time limit. The 35,662 old voice files left there since frame 894 make that scan take about 15 seconds even when the machine is idle. No log shows the exact step it hung on, so I worked this out from the timings.
-- **Fix:** it now checks only the 8 files it needs, which takes under a second, and gives up after 10 seconds. I restarted the watcher at 06:31, and its first six updates took 4–18 seconds each.
-- **Still to watch:** the watcher has had long hangs before (821, 641, 424 and 311 seconds yesterday), and I haven't traced those. If another 10-minute hang shows up today, my diagnosis is wrong or incomplete.
+- **900（訳す・要点）**：パネル v358 を公開し、受け口を直しました。
+- **901（棚）**：素振りが止まっていた元を直しました。
+- **902（caveman）**：作業中の字にだけ当てました。返しの字は23%短くなりましたが、使用量の合計は減っていません（85,604→87,306、一度ずつの比べ）。大半が手伝いを起こす時の読み込みだからです。本人が読む字の長さは今までのままです。
+- **903（置き場の数）**：使った物がすぐ数から外れます。今は18件から13件です。
+- **904（再開の記事）**：起こし直した窓に「引き継ぐ・変わった・捨てる」を渡すようにし、棚の #83 を閉じました。本物の起こし直しではまだ見ておらず、次は 05:30 の再起動の後です。
+- **905（前後の比べ）**：パネルの直しの前と後を比べる道具を、手順に入れました。
+- **906（deepdive）**：「済み」「確かめた」と書く札は、「見た・見ていない・自分で足した」の三行が無いと出せなくなりました。
+- **ついでに直した穴**：置き場の記録が壊れた時に空で上書きする所と、札の中継が失敗や一覧の壊れを見落とす所です。
 
-**The old voice files also slow down commits.** My report commit went past the push script's 20-second limit, though it did finish and is now on GitHub. This morning's reboot report wasn't committed either: a leftover git lock from 06:10 blocked it. That lock has since been cleared, but I haven't re-sent that report.
+最後の二回の push は、雲の検査がまだ走っています。中身は控えの文書だけです。一つ前の push までは検査に通りました。週の使用量は89%です。
 
-This will keep happening while those files stay out of step with GitHub. The real fix is to bring them up to date with GitHub's newer versions. That overwrites 35,662 local files, so I left them alone; it needs its own frame.
-
-The fix is in `~/.claude/kumo-wait.ps1` (backup: `kumo-wait.ps1.bak-20261219-statmis`), and the full report is `reports/statmis-20261219.md`.
+**本人の手が要る物**：iPhone のパネルで、YouTube のリンクに「訳す」か「要点」を一度押してください。受け口に届いたのが見えたら、棚の #86 を閉じます。
