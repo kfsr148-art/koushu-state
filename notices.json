@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🪟 止まっとるかも：枠 937：X の要点が「日本語に訳す（claude haiku）」で落ちて届いていない・始まり 04:45・窓が出した見込み 05:06 を 68分過ぎた",
+        "time":  1797714842,
+        "message":  "止まっとるかも：枠 937：X の要点が「日本語に訳す（claude haiku）」で落ちて届いていない・始まり 04:45・窓が出した見込み 05:06 を 68分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797711277,
         "message":  "枠 937：X の要点が「日本語に訳す（claude haiku）」で落ちて届いていない\n司令塔：呼ばない（急ぎ・触る所は雲の訳す段の一続き）。刻：着手 04:45／最初の書き込み 04:55（考え 10分）／commit 04:54（書き込み 0分）／札 05:01。袋：1件読んだ（w937-push.sh）。割った形：割らない：急ぎ・触る所は雲の訳す段の一続き。X の要点 2本を届けた（04:59）。落ちた元は、X の記事だけの投稿で中身を読めず、リンク1つだけを claude に渡していた事（error_max_turns）。記事の本文を読む形に直し、落ちた訳が様子の③と届けられなかった行に出るようにした。YouTube の要点と全訳にも同じ直しを入れた（まだ走らせていない）\nファイル: tools/x-text.js・tools/claude-kekka.js・x-honyaku.yml・yt-yoyaku.yml・ura.js・todoke.js・ochita.js・reports/w937.md\n実測: 起こし直した2本は成功・添付つき 200／直す前の同じ投稿は error_max_turns で落ちた",
@@ -270,13 +277,6 @@
         "time":  1797682223,
         "message":  "件名: 枠 913：パネル v360 の配信\n走りの一覧を引いても、workflow=check.yml・repo=koushu-handan・sha=28524ba41286b7ab7c0608e640dd6c0e0a355add の走りが約60秒たっても見つかりませんでした。雲を起こしていないか、押した sha・workflow 名・置き場（-Repo）が違います。台帳には書いていません。",
         "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（控えから起こした札）",
-        "time":  1797681633,
-        "message":  "この間にまとまった知らせ 4本\n\n［✅ 終わりました（返事不要）］\n枠 911：掘り出しの掘り先を二つの軸に絞る\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n完了: 司令塔：呼ばない（触る所は掘り出しの台本だけ（使用量を少なくの頼み））。刻：着手 19:22／最初の書き込み 19:55（考え 32分）／commit 19:38〜20:01（書き込み 6分）／札 20:01。袋：2件読んだ（w910.yml・w910-uke-safari.js）。割った形：割らない：台本1本。掘り出しの掘り先と点を2つの軸だけに替えた\nファイル: tools/horidashi.js・tools/horidashi-sources.json\n実測: 作り値21件：拾い5・入れない4種は0件\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 910：棚の #85 を作り、#82 を確かめて閉じる\n触ったファイル（3）：C:/Users/user/AppData/Local/Temp/claude/s/677056515332/scratchpad/bridge-page.js・.github/workflows/w910.yml・tools/w910-uke-safari.js\n押した sha：（記録に無い）\n操作の数：79\n最後の言葉：待つ間に、順番どおり次の枠 911 を進めます。\n\n［✅ 終わりました（返事不要）］\n枠 911：掘り出しの掘り先を二つの軸に絞る\n\n完了: 司令塔：呼ばない（触る所は掘り出しの台本だけ（使用量を少なくの頼み））。刻：着手 19:22／最初の書き込み 19:55（考え 32分）／commit 19:38〜20:01（書き込み 6分）／札 20:01。袋：2件読んだ（w910.yml・w910-uke-safari.js）。割った形：割らない：台本1本。掘り出しの掘り先と点を2つの軸だけに替えた\nファイル: tools/horidashi.js・tools/horidashi-sources.json\n実測: 作り値21件：拾い5・入れない4種は0件\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 912：返事パネルに、今の枠と次に控える枠を番号つきで全部並べる\n触ったファイル（9）：C:/Users/user/AppData/Local/Temp/claude/s/677056515332/scratchpad/bridge-page.js・.github/workflows/w910.yml・tools/w910-uke-safari.js・C:/Users/user/AppData/Local/Temp/claude/s/677056515332/scratchpad/ed912.js・C:/Users/user/AppData/Local/Temp/claude/s/677056515332/scratchpad/chk912.sh・C:/Users/user/AppData/Local/Temp/claude/s/677056515332/scratchpad/edpd.js・C:/Users/user/AppData/Local/Temp/claude/s/677056515332/scratchpad/ed910b.js・C:/Users/user/AppData/Local/Temp/claude/s/677056515332/scratchpad/ed910c.js・C:/Users/user/AppData/Local/Temp/claude/s/677056515332/scratchpad/card910.txt\n押した sha：（記録に無い）\n操作の数：156\n最後の言葉：新しい枠 913 を受けました。「詳しく」を開いた時に下へ離れて出る段の欄を、記録の欄のすぐ下へ移す直しです。枠の文の通り、912 の後に着手します。触る所はもう読んであります。 今は、次の2つの終わりを待っています。 - **枠 910（「受付中」の絵）**：本体 v1645 は押し終え、配信の段が走っています。公開の版はまだ 1644 です。1645 になったら札を出して `#85` を閉じます。 - **枠 912（パネルの枠の並び）**：静かな検査がまだ途中です。 - **遅い訳**：`panel-view.js` が、呼ばれるたびに済んだ仕事の控えを全部読み直しています。一回に1秒ほどかかり、それを300回以上呼ぶ検査があります。今日の直しのせいではありません。 - **この後**：通ったら押して、札を出します。 待ちの台帳には一件しか載らず、912 の分が上書きされていました。",
-        "eid":  "e1797681629",
         "pushedAt":  0
     }
 ]
