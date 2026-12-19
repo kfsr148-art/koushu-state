@@ -1,5 +1,5 @@
 {
- "at": 1797683042,
+ "at": 1797715613,
  "third": [
   {
    "key": "panel.html｜function paintIhen｜1797492165",
@@ -29,6 +29,46 @@
   }
  ],
  "oneSided": [
+  {
+   "key": "e186ca835｜serifu.txt",
+   "sha": "e186ca835",
+   "s": "枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告",
+   "changed": "serifu-adv.txt",
+   "missing": "serifu.txt",
+   "conf": 99
+  },
+  {
+   "key": "e186ca835｜koushu-handan.html",
+   "sha": "e186ca835",
+   "s": "枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告",
+   "changed": "serifu-adv.txt",
+   "missing": "koushu-handan.html",
+   "conf": 98
+  },
+  {
+   "key": "e186ca835｜ver.txt",
+   "sha": "e186ca835",
+   "s": "枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告",
+   "changed": "serifu-adv.txt",
+   "missing": "ver.txt",
+   "conf": 96
+  },
+  {
+   "key": "b9ed9196e｜panel.html",
+   "sha": "b9ed9196e",
+   "s": "枠 927・928：終了予定に雲の待ちの残りを足す・ほかの枠の待ちは数えない／札の前の門の報告",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "b9ed9196e｜panel-ver.txt",
+   "sha": "b9ed9196e",
+   "s": "枠 927・928：終了予定に雲の待ちの残りを足す・ほかの枠の待ちは数えない／札の前の門の報告",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 84
+  },
   {
    "key": "3e95619e3｜serifu-adv.txt",
    "sha": "3e95619e3",
@@ -145,70 +185,6 @@
    "key": "230a9e7bd｜panel-ver.txt",
    "sha": "230a9e7bd",
    "s": "panel-check 枠 846 の続き：ゲージの箱の直前は見出しの帯（使用量の三つを中へ移したため）",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
-  },
-  {
-   "key": "230e2e100｜panel-check.js",
-   "sha": "230e2e100",
-   "s": "panel v332 枠 822：くわしくの枠の名も漢数字を数字に（lab が wakuNum を通す）・閉じた枠の台帳は数えない（job-sync count）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 87
-  },
-  {
-   "key": "c04765ea4｜panel-ver.txt",
-   "sha": "c04765ea4",
-   "s": "panel v331 枠 809 の直し：くわしくの今の段の頭は「▶」（v176 でやめた「いま：」を使わない・雲の検査が落ちた元）",
-   "changed": "panel.html",
-   "missing": "panel-ver.txt",
-   "conf": 95
-  },
-  {
-   "key": "c04765ea4｜panel-ver.txt",
-   "sha": "c04765ea4",
-   "s": "panel v331 枠 809 の直し：くわしくの今の段の頭は「▶」（v176 でやめた「いま：」を使わない・雲の検査が落ちた元）",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
-  },
-  {
-   "key": "fbce549ba｜panel-check.js",
-   "sha": "fbce549ba",
-   "s": "panel v327 枠 803：要点は X の動画も受ける（雲 x-honyaku に mode=yoyaku・3〜4 行と声）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 87
-  },
-  {
-   "key": "273221109｜panel.html",
-   "sha": "273221109",
-   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
-   "changed": "panel-check.js",
-   "missing": "panel.html",
-   "conf": 86
-  },
-  {
-   "key": "273221109｜panel-ver.txt",
-   "sha": "273221109",
-   "s": "枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
-  },
-  {
-   "key": "f4fe344ad｜panel.html",
-   "sha": "f4fe344ad",
-   "s": "panel v324 枠 792：panel-check の下の行の数を三本から二本（取得の刻・最後の合図）へ合わせた",
-   "changed": "panel-check.js",
-   "missing": "panel.html",
-   "conf": 86
-  },
-  {
-   "key": "f4fe344ad｜panel-ver.txt",
-   "sha": "f4fe344ad",
-   "s": "panel v324 枠 792：panel-check の下の行の数を三本から二本（取得の刻・最後の合図）へ合わせた",
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
    "conf": 84

@@ -1,42 +1,48 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-12-19 21:24（日本時間）
-見る範囲：直近90日の commit 529 件・ファイル 16 本
+書いた刻：2026-12-20 06:26（日本時間）
+見る範囲：直近90日の commit 536 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
-- panel-ver.txt → panel.html｜100%（219／219）
+- panel-ver.txt → panel.html｜100%（222／222）
 - ver.txt → koushu-handan.html｜100%（189／189）
-- panel-core.js → panel-ver.txt｜100%（151／151）
-- panel-core.js → panel.html｜100%（151／151）
+- panel-core.js → panel-ver.txt｜100%（156／156）
+- panel-core.js → panel.html｜100%（156／156）
 - serifu.txt → koushu-handan.html｜99%（163／164）
-- serifu-adv.txt → serifu.txt｜99%（162／163）
+- serifu-adv.txt → serifu.txt｜99%（162／164）
 - serifu.txt → serifu-adv.txt｜99%（162／164）
-- serifu-adv.txt → koushu-handan.html｜99%（161／163）
+- serifu-adv.txt → koushu-handan.html｜98%（161／164）
 - serifu.txt → ver.txt｜97%（159／164）
 - koushu-handan.html → ver.txt｜96%（189／196）
-- serifu-adv.txt → ver.txt｜96%（157／163）
-- panel.html → panel-ver.txt｜95%（219／231）
-- panel-core.js → panel-check.js｜87%（131／151）
-- panel-check.js → panel.html｜86%（170／198）
+- serifu-adv.txt → ver.txt｜96%（157／164）
+- panel.html → panel-ver.txt｜95%（222／234）
+- panel-core.js → panel-check.js｜87%（136／156）
+- panel-check.js → panel.html｜86%（175／204）
 - advice-tone-core.js → koushu-handan.html｜86%（42／49）
 - ver.txt → serifu.txt｜84%（159／189）
-- panel-check.js → panel-ver.txt｜84%（166／198）
+- panel-check.js → panel-ver.txt｜84%（171／204）
 - koushu-handan.html → serifu.txt｜83%（163／196）
 - ver.txt → serifu-adv.txt｜83%（157／189）
 - koushu-handan.html → serifu-adv.txt｜82%（161／196）
 - advice-tone-core.js → serifu-adv.txt｜80%（39／49）
 - advice-tone-core.js → serifu.txt｜80%（39／49）
-- panel-view.js → panel-check.js｜79%（50／63）
-- panel-view.js → panel-ver.txt｜78%（49／63）
-- panel-view.js → panel.html｜78%（49／63）
+- panel-view.js → panel-check.js｜78%（52／67）
 - advice-tone-core.js → ver.txt｜78%（38／49）
-- panel-ver.txt → panel-check.js｜76%（166／219）
-- panel.html → panel-check.js｜74%（170／231）
+- panel-ver.txt → panel-check.js｜77%（171／222）
+- panel-view.js → panel-ver.txt｜76%（51／67）
+- panel-view.js → panel.html｜76%（51／67）
+- panel.html → panel-check.js｜75%（175／234）
+- panel-ver.txt → panel-core.js｜70%（156／222）
 
 ## 直近3日の直しで、片方だけ変わった物（A→B が8割以上の組で、A だけ変わった commit）
 
+- 12/20 03:44 e186ca835 枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告｜serifu-adv.txt は変わったが serifu.txt は変わっていない（いつもは 99% で一緒）
+- 12/20 03:44 e186ca835 枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告｜serifu-adv.txt は変わったが koushu-handan.html は変わっていない（いつもは 98% で一緒）
+- 12/20 03:44 e186ca835 枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告｜serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 96% で一緒）
+- 12/20 01:47 b9ed9196e 枠 927・928：終了予定に雲の待ちの残りを足す・ほかの枠の待ちは数えない／札の前の門の報告｜panel-check.js は変わったが panel.html は変わっていない（いつもは 86% で一緒）
+- 12/20 01:47 b9ed9196e 枠 927・928：終了予定に雲の待ちの残りを足す・ほかの枠の待ちは数えない／札の前の門の報告｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
 - 12/19 20:26 3e95619e3 v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）｜serifu.txt は変わったが serifu-adv.txt は変わっていない（いつもは 99% で一緒）
 - 12/19 20:26 3e95619e3 v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）｜ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 83% で一緒）
 - 12/19 20:26 3e95619e3 v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）｜koushu-handan.html は変わったが serifu-adv.txt は変わっていない（いつもは 82% で一緒）
@@ -52,11 +58,3 @@
 - 12/17 09:36 73b4a50a0 枠 854：異変「手伝い0本なのに拾える件」は窓が作業中なら出さず、一番古い件が10分待った時だけ／枠 848 の試しは ubuntu-24.04 で（26.04 では WebKi｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
 - 12/17 09:33 230a9e7bd panel-check 枠 846 の続き：ゲージの箱の直前は見出しの帯（使用量の三つを中へ移したため）｜panel-check.js は変わったが panel.html は変わっていない（いつもは 86% で一緒）
 - 12/17 09:33 230a9e7bd panel-check 枠 846 の続き：ゲージの箱の直前は見出しの帯（使用量の三つを中へ移したため）｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
-- 12/17 01:40 230e2e100 panel v332 枠 822：くわしくの枠の名も漢数字を数字に（lab が wakuNum を通す）・閉じた枠の台帳は数えない（job-sync count）｜panel-core.js は変わったが panel-check.js は変わっていない（いつもは 87% で一緒）
-- 12/16 23:53 c04765ea4 panel v331 枠 809 の直し：くわしくの今の段の頭は「▶」（v176 でやめた「いま：」を使わない・雲の検査が落ちた元）｜panel.html は変わったが panel-ver.txt は変わっていない（いつもは 95% で一緒）
-- 12/16 23:53 c04765ea4 panel v331 枠 809 の直し：くわしくの今の段の頭は「▶」（v176 でやめた「いま：」を使わない・雲の検査が落ちた元）｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
-- 12/16 23:14 fbce549ba panel v327 枠 803：要点は X の動画も受ける（雲 x-honyaku に mode=yoyaku・3〜4 行と声）｜panel-core.js は変わったが panel-check.js は変わっていない（いつもは 87% で一緒）
-- 12/16 22:47 273221109 枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）｜panel-check.js は変わったが panel.html は変わっていない（いつもは 86% で一緒）
-- 12/16 22:47 273221109 枠 783 の残り：くわしくの段の中に窓の手の出来事（働き手の始めと済み・commit）も出す（panel-view.js の stepLogOf・段の始まりは今より前の記録だけ）｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
-- 12/16 22:22 f4fe344ad panel v324 枠 792：panel-check の下の行の数を三本から二本（取得の刻・最後の合図）へ合わせた｜panel-check.js は変わったが panel.html は変わっていない（いつもは 86% で一緒）
-- 12/16 22:22 f4fe344ad panel v324 枠 792：panel-check の下の行の数を三本から二本（取得の刻・最後の合図）へ合わせた｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
