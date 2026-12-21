@@ -1,10 +1,16 @@
-刻: 2026-12-22 01:55:34
+刻: 2026-12-22 01:59:02
 件名: 枠 941：今：知らせを送らない試し・koushu-state にリンクが無いか探す
 
-Two helpers are now sorting the 66 summaries that arrived after the first draft (items 122–187) into the draft's groups.
+The grouped sheet now covers 187 summaries (draft 2). The two new helpers' results are merged in, and I opened the source summaries behind 4 items to check them. Nothing new in the inbox or from the bridge.
 
-- **Summary collection**: 187 of 486 have arrived, 276 left.
-- **Failures**: some rounds lost 6–12 videos when the first batch of helpers ran at the same time. The latest round had none. If failures show up again while these two run, I'll stop using helpers during collection.
-- **Inbox**: empty.
+The new summaries added 3 new groups, all related to how the system works:
 
-Left: 941 only. Merge these results into the draft, wait for the remaining summaries, finish the sheet, and put out the card.
+- **Run fixed jobs directly with a script instead of having the AI think them through**: repeated mistakes can't be fixed by prompt wording alone. We have scripts, but no rule saying "don't let the AI think through fixed jobs."
+- **How long the cache is kept affects usage**: reading from the cache costs 10% of normal, but writing costs 25% extra for a 5-minute keep and double for a 1-hour keep. We don't decide the keep time on purpose yet.
+- **Give scheduled jobs the context from their last run**: our scheduled tasks don't carry over context from the previous run.
+
+The top of the ranking is unchanged: separate the maker from the checker, and check by sampling. The new summaries also added "point out hidden assumptions and contradictions at the design stage" and "separate finding problems from proving them."
+
+Summary collection: 276 left (at 01:46). The sheet is at `C:\Users\user\AppData\Local\Temp\claude\s\672803429412\scratchpad\w941m\ichimai-draft1.md`.
+
+Left: 941 only. The watcher will wake me around 02:10. I'll fold in whatever has arrived the same way, finish the sheet once all 486 are in, and put out the card.
