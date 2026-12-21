@@ -1,13 +1,11 @@
-刻: 2026-12-21 23:31:14
+刻: 2026-12-22 00:10:28
 件名: 枠 941：今：知らせを送らない試し・koushu-state にリンクが無いか探す
 
-札はまだ出しません。941 の済みの条件にある一枚は、要点が全部そろってから作るものだからです。
+The search over `~/.claude/*/` is slow and moved to the background. I'll read the panel side when it finishes.
 
-見張りが「次の段：札」と言ってきたのは、札の段が待ちの段より前に並んでいたためです。札の段を一番後ろへ動かし、要点がそろうのを待つ段に雲待ちの印を付けました。
+So far for 944:
 
-941 の段は、この順になっています：
-1. 486本の要点がそろうのを待つ（雲待ち）。残りは427本で、予定表が5分おきに6本ずつ同時に起こしています。
-2. 要点を全部突き合わせて同じ事を束ね、効く順に並べた一枚を作る。
-3. 札を出す。
-
-23:57ごろに、進みと落ちた本数を見に戻ります。
+- The 4 ledger rows are now in the closed state 「取下・棚へ」.
+- 940 is out of the waiting list (job-stack). Its contents are kept in `job-steps/shelf/w944-withdrawn.json`; nothing was deleted.
+- The oldest-wait count is 0 and `job-sync next` says 「預けは無い」 (nothing waiting).
+- 941 had been auto-closed by mistake. It's back to 未了：受領 (in progress).
