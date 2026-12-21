@@ -1,16 +1,25 @@
-刻: 2026-12-22 01:59:02
-件名: 枠 941：今：知らせを送らない試し・koushu-state にリンクが無いか探す
+刻: 2026-12-22 07:58:44
+件名: 枠 941・945：今：落ちた 14 本を起こし直し、取れない物は番号と訳を控えに
 
-The grouped sheet now covers 187 summaries (draft 2). The two new helpers' results are merged in, and I opened the source summaries behind 4 items to check them. Nothing new in the inbox or from the bridge.
+Frame 945 arrived on the bridge at 07:33 and I wrote the receipt line. Here's where it stands:
 
-The new summaries added 3 new groups, all related to how the system works:
+- **Why `-rzMXKpgAOY` failed**: a video id that starts with "-" gets read as an option. It wasn't only the `rm` in the cloud summary run.
+  - The cloud summary run's `gh release delete-asset` and `gh release upload` had the same problem.
+  - The local `yt-yoten.js` had it too.
+  - I fixed all four and reproduced both errors locally with a dummy name (`rm: unknown option -- z`, `unknown shorthand flag: 'r'`); the fixed forms run without error.
+  - The cloud fix is pushed in `959458704e`. The fixed workflow hasn't run in the cloud yet, so I haven't seen it work there.
+- **A side problem with the commit**: a normal `git commit` kept running past the time limit while it rechecked files across the whole repo.
+  - I ran the pre-commit hook by itself (it passed in 11 s), then made the commit directly from the staged file (`write-tree` + `commit-tree`).
+  - The push went through the usual lock script, and its pre-push checks passed.
+- **Leftovers on the release**: 7 encrypted upload files for "-" videos were stuck because the old delete couldn't remove them. I deleted them.
+- **The endless wait is cleared**, so the waker should stop repeating every minute. The 941 ledger now lists 945's steps, the three old waiting steps are marked as handed over, and the subject has been updated.
+- **Count**: the two playlists hold 486 videos, matching your screen. 472 summaries are in.
+  - 14 were missing: 4 "-" videos and 10 that failed on title reads or similar.
+  - I reset them for retry. The recount now shows 10 left, which includes one video the state file had never recorded.
+  - The scheduler will fetch them in its next rounds. Any that still can't be fetched get logged with their id and the reason.
+- **The grouped sheet**: three helpers are sorting the newly arrived summaries (items 188–472) into the existing groups. When the last summaries are in, I'll finish the sheet and put it in koushu-state `senko/`.
 
-- **Run fixed jobs directly with a script instead of having the AI think them through**: repeated mistakes can't be fixed by prompt wording alone. We have scripts, but no rule saying "don't let the AI think through fixed jobs."
-- **How long the cache is kept affects usage**: reading from the cache costs 10% of normal, but writing costs 25% extra for a 5-minute keep and double for a 1-hour keep. We don't decide the keep time on purpose yet.
-- **Give scheduled jobs the context from their last run**: our scheduled tasks don't carry over context from the previous run.
-
-The top of the ranking is unchanged: separate the maker from the checker, and check by sampling. The new summaries also added "point out hidden assumptions and contradictions at the design stage" and "separate finding problems from proving them."
-
-Summary collection: 276 left (at 01:46). The sheet is at `C:\Users\user\AppData\Local\Temp\claude\s\672803429412\scratchpad\w941m\ichimai-draft1.md`.
-
-Left: 941 only. The watcher will wake me around 02:10. I'll fold in whatever has arrived the same way, finish the sheet once all 486 are in, and put out the card.
+Left: frame 941/945.
+- Fetch the last 10 summaries.
+- Finish the sheet and put it in `senko/`.
+- Put out the card and make the final commit closing #98 and #99.
