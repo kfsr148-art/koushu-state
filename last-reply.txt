@@ -1,9 +1,33 @@
-刻: 2026-12-22 08:16:30
+刻: 2026-12-22 08:32:06
 件名: 枠 949（12-22 08:0x センコ）：一枠済んだら窓が自分で会話を切り、次の枠を新しい会話で始める（棚 #90）・本人の決めで一番先
 
-I now have the "before" numbers:
-- Over the last two days, replies that read more than 100k tokens used 93.9% of the total.
-- Average weighted usage per reply is about 33k.
-- This window alone accounts for 941: 30.3% and 938: 18.4%.
+Frame 949's mechanism is in place, but it hasn't done a real cut yet. The first one comes when I end this turn: about 20 s later the watcher should send `/clear`, then `next`.
 
-The worker is drafting the change: after a frame's card, the window stops, the watcher sends `/clear` and then `next`, and the new conversation picks up from the queue. When it reports back, I'll review it, install it, restart the resident watcher, and run the test with two frames in a row.
+**What's installed**
+- When a frame's card goes out with every step done, a cut marker is written.
+- The Stop hooks then let the window stop instead of pushing it on to the next step.
+- The resident watcher sends `/clear` only when all of these hold:
+  - the window has been idle for at least 20 s since it stopped;
+  - no helper is running;
+  - no cloud run is waiting to wake the window;
+  - no steps are left open.
+- On its next pass it adds an inbox line saying how to continue, then sends `next`.
+- A registered cloud wait doesn't block the cut; the watcher still wakes the window when the run finishes.
+- An Opus worker tested this with stand-in values: 14 cases, no failures, both syntax checks clean. I added one fix myself: the startup hook runs asynchronously, so the "how to continue" note goes through the inbox instead.
+- The watcher was restarted after the script change, and one copy is running.
+
+**What isn't finished**
+- 949's checks can only run after a cut: two frames back to back, a cut while a cloud wait is pending, usage before vs after, and the commit closing #90.
+- I took those steps off this conversation's ledger with the reason written down, and queued them as an inbox line for the new conversation.
+- The card I put out covers the build only and says the checks are still to come.
+- The "before" number for usage per frame is saved for comparison: 93.9% of usage came from replies that read more than 100k tokens.
+
+**Problems I hit along the way**
+- An auto-mode check blocked me from closing a "re-read the bridge" request without reading. I did the full re-read (no new frames) and then closed it.
+- Registering the follow-up under the same frame stamp replaced 949's ledger instead of adding a second job. That's the T4 pattern frame 946 is about; I logged it as evidence for 946.
+- Notes for the next conversation are in `~/.claude/local-only/w949-build.md`, including where 941/945's grouping work stands (472 of 486 summaries in; groupings for items 188–472 saved).
+
+Left, in order:
+1. 949's checks and its closing card (#90).
+2. 941/945: the last summaries, the sheet in `senko/`, closing #98 and #99.
+3. Frames 946, 947 and 948.
