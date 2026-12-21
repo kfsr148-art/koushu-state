@@ -1,14 +1,10 @@
-刻: 2026-12-21 22:54:43
+刻: 2026-12-21 23:06:49
 件名: 枠 941：今：知らせを送らない試し・koushu-state にリンクが無いか探す
 
-941 の要点集めは、予定表が5分おきに8本ずつ同時に起こしていて、雲の要点づくりは今のところ全部成功しています。30分後にもう一度、残りの本数を見に戻ります。
+The VAIO is busy with fetches, so registering the wait got slow and moved to the background. I'll check the 23:00 round once it's registered.
 
-- **941**:
-  - 486本のうち、起こし終えたのは26本で、残りは460本です。そろうまで1時間半ほどの見込みです。
-  - koushu-state にリストの番号が出ていないかの探しは、まだ終わっていません（裏で走っていて、終われば知らせが来ます）。
-  - 486本がそろったら、全部の要点を突き合わせて同じ事を束ね、効く順に並べた一枚を作ります。窓の側とセンコの側の物を同じ一枚に並べます。
-- **938**: 報告の commit（Closes #96）は main に入りました。札も出してあります。
+- **Importing is fixed**: summaries used to be pulled in one by one and got cut off at the time limit. They're now pulled in one batch, and 20 came in at 23:03. 25 of the 486 have arrived so far.
+- **Back to 6 at once**: the 23:00 round is the first since going back from 8 to 6, and it's still running.
+- **Link search**: checking koushu-state's whole history for the list IDs is still running in the background. I'll read the result when it finishes.
 
-受信箱は空です。
-
-残り：941 だけです（リンク探しの結果を読む・486本がそろうのを待つ・一枚・札）。
+Left: 941 only. Wait for all summaries, read the link search result, build the grouped and ranked sheet, and put out the card.
