@@ -1,10 +1,18 @@
-刻: 2026-12-21 23:06:49
+刻: 2026-12-21 23:26:09
 件名: 枠 941：今：知らせを送らない試し・koushu-state にリンクが無いか探す
 
-The VAIO is busy with fetches, so registering the wait got slow and moved to the background. I'll check the 23:00 round once it's registered.
+941 の要点集めは、6本同時に戻したら元どおり回るようになりました。手で起こした一回は18本を起こし、落ちは0本でした。
 
-- **Importing is fixed**: summaries used to be pulled in one by one and got cut off at the time limit. They're now pulled in one batch, and 20 came in at 23:03. 25 of the 486 have arrived so far.
-- **Back to 6 at once**: the 23:00 round is the first since going back from 8 to 6, and it's still running.
-- **Link search**: checking koushu-state's whole history for the list IDs is still running in the background. I'll read the result when it finishes.
+- **進み**:
+  - 486本のうち、残りは427本です。
+  - 前に落ちた15本は、3時間待たずにすぐ起こし直す列へ戻しました。
+  - 予定表が5分おきに6本ずつ同時に起こします。全部そろうのは 01:30〜02:30 ごろの見込みです。
+- **リストのリンクが外に出ていないか**:
+  - koushu-state は、4本の枝の今の中身にリストの番号が0件でした。リンクを受け取った20:00からの322回の commit でも、足したり消したりは0回です。
+  - 公開している koushu-handan も、字のファイルに0件、20:00 からの履歴にも0回でした。
+  - 前に走らせた全部の履歴をなめる探しは、VAIO を詰まらせたので止めました。リンクを受け取る前の履歴には番号が入りようがないので、20:00 からに絞っています。
+- **知らせを送らない試し**: リストから起こした回は、雲で声と知らせの段が「skipped」になっていました。要点は控えにだけ入っています。
 
-Left: 941 only. Wait for all summaries, read the link search result, build the grouped and ranked sheet, and put out the card.
+40分後に進みと落ちを見に戻ります。落ちが続くようなら同時の数を4本に下げます。残りが0に近づいたら、束ねた一枚の作りに掛かります。
+
+残り：941 だけです（そろうのを待つ・束ねて並べた一枚・札）。
