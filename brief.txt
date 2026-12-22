@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が…
 sNow:  (9/9)
 mikomi: 8分 開始 11:43 書いた 16:10 終わり 16:18
-omoteEnd: なし (今の仕事なし・順番待ち 13件はまだ始めていないので見込みに入れない（参考：一件 34.2分＝直近24時間の8枠の中央値）・見込みと実測の比 15.66（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 18:00 (下請け 3本（1本 15分＝直近24時間 150本の中央値）・雲 1本（流れごと：自動検査と配信 2.9分＝直近24時間 5本の中央値）)
-rl: s 31% sr 21:00 w 17%
+omoteEnd: なし (今の仕事なし・順番待ち 13件はまだ始めていないので見込みに入れない（参考：一件 34.2分＝直近24時間の8枠の中央値・合図1件は数えない）・見込みと実測の比 15.66（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
+uraEnd: 18:00 (下請け 3本（1本 15分＝直近24時間 151本の中央値）・雲 1本（流れごと：公開の後の試し 1.6分＝直近24時間 5本の中央値）)
+rl: s 32% sr 21:00 w 17%
 fable: 0% リセット 12/28 20:00（API 16:47）
 card: 12/22 17:40:45 ✅ 終わりました（返事不要） / 走らせた手：書き替え＝Opus（Frame 970 senko compare gate）／ほかは窓…
-ura: 下請け3本動作中（Frame 970 senk…・Frame 959 buil…・Re-verify fram…）／直近 17:45 Fix frame 97… 終、17:44 Re-verify fr… 終、17:37 Verify frame… 終／雲 自動検査と配信 走行中（17:44〜）・直近 16:28 公開…
-reply: 2026-12-22 17:46:33 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動…
-replyBody: The three helper slots are full: 969's rewrite, 970's second verifier, and 959's build. - **970:** fixes are in. The bell watcher's branch now runs for real against fake data. Bells with no table, a m
-wait: 13
+ura: 下請け3本動作中（Frame 970 senk…・Frame 959 buil…・Re-verify fram…）／直近 17:45 Fix frame 97… 終、17:44 Re-verify fr… 終、17:37 Verify frame… 終／雲 公開の後の試し 走行中（17:47〜）・直近 17:47 自動…
+reply: 2026-12-22 17:49:44 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動…
+replyBody: The frame-in profiling run is going, registered as a wait so the watcher wakes me when it ends. The three helpers are still on 969's rewrite, 970's second verifier and 959's build. Here's what I've le
+wait: 14
