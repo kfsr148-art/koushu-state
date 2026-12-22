@@ -1,10 +1,28 @@
-刻: 2026-12-23 00:15:25
-件名: 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合計にする
+刻: 2026-12-23 00:21:35
+件名: 枠 952（12-22 11:3x センコ）：外への書き込みを止める（棚 #95 の一つ目）
 
-The verifier for frame 966 had already started when the reminder to start it arrived, so I ticked that reminder off. I'm waiting on two things: the verifier's verdict and the background job doing the panel self-check plus the commit and push.
+I can't finish frame 952 myself: blocking writes outside the work folder needs one line added to `~/.claude/settings.json`, and only you can add permissions. Its progress card is now on the bridge (revision 2524) with the exact line at the top:
+
+```
+"blockWritesOutsideWorkingDirectories": true, "additionalDirectories": ["C:/Users/user/.claude", "C:/Users/user/research", "C:/Users/user/Desktop/mahjong/koushu-state", "C:/Users/user/Desktop/mahjong/koushu-voice", "C:/Users/user/AppData/Local/uxplay-extra"]
+```
+
+It goes inside `"permissions": {`, right after `"defaultMode": "auto"` (add a comma after `"auto"` first). To undo it, delete the line and the comma.
+
+- **What it stops:** file writes and edits by me and the helpers outside the project folder and those 5 places. Changes to the settings files themselves are refused too.
+- **What it doesn't stop:** writes done through shell commands, MCP tools or hooks.
+- **Not yet confirmed:**
+  - the official docs don't say whether this works on Windows, so nothing counts as confirmed until it's tested after you add the line;
+  - I haven't opened those docs myself; this rests on the helper's research from earlier today.
+- **Optional second line:** a list of commands to always refuse (`checkout -f`, `git clean`, restarts, Defender, and others) is in `reports/w952-kakikomi.md`. Adding it is also up to you.
+- **After you add it:** I'll record a test write being refused, run a normal frame to the end, run the verifier, and make the closing commit for shelf item #95.
+
+Frame 966's self-check, commit and push are still running. Its verifier is also still running.
 
 Remaining:
-1. 966: read the verdict and the commit job's log, then the card.
-2. 976: the 04:00 and 05:30 records, then the card.
-3. 951: the third check after the next `/clear`.
-4. 969 and 972: stopped by you; waiting for your word to resume.
+1. 966: the commit job's result and the verifier's verdict, then the card.
+2. 952: waiting for your settings line.
+3. 953–957 and 963–965: checks and cards still left.
+4. 976: the 04:00 and 05:30 records, then the card.
+5. 951: the third check after the next `/clear`.
+6. 969 and 972: stopped by you; waiting for your word to resume.
