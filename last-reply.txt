@@ -1,16 +1,23 @@
-刻: 2026-12-23 08:41:17
-件名: 枠 986：棚を枠で受けたら自動で枠の残りへ
+刻: 2026-12-23 08:47:07
+件名: 枠 969（12-22 16:5x センコ）：「枠を受け取ったか」を決める所を一つにまとめ、受け取りで窓が止まらない作りにする
 
-Still running at 08:41. The static check passed, and the commit's pre-commit check has been going for about 14 minutes. Last time that check took about 15 minutes, so this is normal. The wait is registered and I'll pick it up when it ends.
+Frame 986's panel change has not reached GitHub yet. The secret check blocked the push, so nothing with the secret went out. A detached run is now redoing the commit without the backup files and pushing it, due around 09:05.
 
-Nothing is needed from you.
+- **986, what happened:**
+  - The static panel check passed the second time, and commit `b88c69f9e7` was made.
+  - The push was blocked: the commit step had also swept in 9 untracked backup files from frame 965. One of them (`parts/panel/20-body.html.bak-20261222-w965`) contains the ntfy topic name.
+- **986, what I did:**
+  - Added a rule in `.git/info/exclude` so these backups aren't picked up again. That file is local only and doesn't change the repository.
+  - The detached run takes the 9 backups out of the commit without deleting them, rebuilds that commit, and pushes.
+  - Rebuilding the commit (`--amend`) instead of adding a new one is my call. The commit was never pushed, and a later commit would still carry the secret in its history.
+- **969:** a verifier is checking it against the current setup. Frame 980 has since replaced its central rule and dropped its condition 5.
 
 Remaining:
-1. 986: commit and push result → confirm v370 is published → verify → card
-2. 984: summaries running (about 35 hours), count table, list of leads, card
-3. 983: shelf work, top first (except #122)
-4. 985: add the 12-24 05:30 reboot result to its card
-5. 969: test, verify, card
+1. 986: push result → confirm v370 is published → verify → card
+2. 969: verification result → card
+3. 984: summaries running (about 35 hours), count table, list of leads, card
+4. 983: shelf work, top first (except #122)
+5. 985: add the 12-24 05:30 reboot result to its card
 6. 963
 7. 978 and the 04:26 urgent row: close in the ledger
 8. 972: stays stopped
