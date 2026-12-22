@@ -1,6 +1,25 @@
-刻: 2026-12-22 16:47:57
+刻: 2026-12-22 17:24:12
 件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
 
-I can't move these yet. The bell gate (until 17:01) blocks every tool except bridge reads and job-sync. Starting a frame in job-sync alone, with no helpers or files behind it, would only move the queue on paper.
+I'm working on 967, 969 and 970 at the same time, as you asked.
 
-I'll start with 958 once the gate lifts.
+- **Gate:** the 16:31 receipt is on the bridge and its ledger row is closed, so the gate is open. I also found a mistake of mine: since the summary, my "full" bridge reads were only the first of ten pages, so frames near the end were missed. From 970 on I read all ten pages; 970 was the only frame without a receipt, and it now has one.
+- **970:** started on the first free helper, ahead of everything else, as you asked. 969's rewrite touches the same scripts, so it continues on that helper after 970.
+- **967:** the cause of the 16:16 stop is confirmed. At 16:10:49 the stall watcher sent Esc into the window while it was working, which cut off my 958 re-verify. It did that because the 15:50 urgent frame I had merged into 967 still showed as "unreceived" in the ledger. The 16:46 stop was not caused by Esc: my ledger gate and the bell gate were blocking each other. Evidence is in `reports/w967-esc.md`.
+- **969:** the table of every check that judges "received", "urgent waiting" or "window stopped" is drafted, with three conflicts marked. It's in `reports/w969-hyou.md`. Rewiring them to one shared answer comes after 970.
+- **958:** card is on the bridge. What's left only waits on the real runs from 12-23 to 12-26.
+- **968:** built; all its tests pass. One gap: the helper was refused when it tried to back up `local-run.ps1`, and it asked me to do it. I didn't, because that would route around the refusal. Until that file changes, nothing stops a long local job from starting just before 05:30. Whether the 12-23 05:30 reboot goes through gets checked tomorrow morning.
+- **Verifiers:**
+  - 953 failed on one figure: the draft quotes the wrong run's CPU number. I've corrected the draft.
+  - 954 failed on missing evidence and a history scan that crashes on large repos. A helper fixed both; its second verifier is running.
+  - 955 failed: whether VAIO's Claude Code can use the memory-tidying feature is still unanswered.
+  - 956's verifier is running.
+- **Commit:** today's reports are being committed now. The command was slow and moved to the background; I'll check it went through, then push.
+
+Remaining:
+1. 970's build, then 969's rewrite on the same helper.
+2. Card out 953 and 955 after their fixes and second verifiers.
+3. 954's second verifier and 956's first verifier (both running).
+4. Verifiers and cards for 952, 959, 960, 962, 963, 964 and 965 (965 also still needs its panel check, commit and push).
+5. 967's open conditions (6 and 7) and the per-step timing inside `turn-mark.js`.
+6. Tomorrow morning: the 05:30 reboot and the 07:00 run for 958.
