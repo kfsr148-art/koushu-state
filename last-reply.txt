@@ -1,10 +1,19 @@
-刻: 2026-12-22 15:19:34
+刻: 2026-12-22 15:37:59
 件名: 枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す
 
-Status (作業中, about 15:20 on the VAIO clock): 967 is still the current job. Its verifier is running, and the card goes out once its result comes back.
+Status (作業中, about 15:40 on the VAIO clock): 967's first verifier failed it. I've fixed what it found, and the second verifier is running now.
 
-- **965:** its helper finished the 6 items (panel v367 built, shelf-start marks narrowed from 12 to 2). Nothing is pushed yet. Per your 15:00 instruction, I'm leaving its intake (the static panel check, commit and push) until after 967's card.
-- **959 frame-in:** I tried it once to answer the waiting-frames hook. It timed out without changing anything, and the current job is still 967.
-- **Inbox:** I marked the 3 bridge bells, the 2 reminders and the "965 helper fell" line (it had not fallen) as done.
+- **Urgent ordering:** resume no longer carries an old urgent mark onto the job it brings back. Before, 950 still carried an urgent line from 01:29, and I removed it. `resume --swap` can no longer park an urgent job before its card is out. Fake test: 5 cases, all pass.
+- **Grouping fix:** 958/959 and 964/965 are now one group, because both edit `yt-shinchaku.js`. Before, they were split, and they only avoided a clash by timing.
+- **Slow watcher and hook timeouts:** the cause is not found. These came before the parallel run.
+  - Slow patrol steps: 94 with no helpers running (median 32 s), 22 with 3 or more (median 43 s).
+  - 10-second hook timeouts: 28 of 42 happened with no helpers running.
+  - Running in parallel makes the slowness a little worse. Fixing it means editing the watcher script, so 967 stops at the measured tables.
+- **Lowest free memory I measured:** 3,183 MB at 14:18, with 3 helpers. The 3,074 MB in your 14:57 addition comes from one source only. I didn't measure during the two times 4 ran at once.
+- **Other fixes:**
+  - heiretsu-check now runs on Stop only. Before, it also ran on every prompt.
+  - The 4GB memory figure in the helper guidance is now 8GB.
+- **Not done yet:** cards and verifiers for the other frames. Only 963, 955 and 958 have been checked, and all three failed. 952, 953, 954, 956, 959, 964 and 965 haven't been checked yet. They'll go one at a time after 967's card.
+- **Commit:** the first run never committed, because the lock was still held. It has been started again in the background, and a wait is registered for it.
 
-Waiting on: 967's verifier.
+Waiting on: 967's second verifier, and the commit and push.
