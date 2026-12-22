@@ -4,12 +4,11 @@ subj: 枠 948：今：947 の確かめ役を通す・札（Closes #93）
 sNow: 947 の確かめ役を通す・札（Closes #93） (5/6)
 mikomi: 22分 開始 08:00 書いた 12:17 終わり 12:35
 omoteEnd: 12:35 (今の仕事 残り1段（始まり 08:00・見込み 22分（12:17 に書いた））・順番待ち 5件はまだ始めていないので見込みに入れない（参考：一件 30.3分＝直近24時間の7枠の中央値）・見込みと実測の比 15.66（直近24時間 1組・…)
-uraEnd: 12:35 (下請け 1本（1本 15分＝直近24時間 78本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 79本の中央値）・雲 0本)
 rl: s 14% sr 16:00 w 9%
 fable: 0% リセット 12/28 20:00（API 12:14）
 card: 12/22 12:00:53 🪟 止まっとるかも：札が立たないまま裏で動いて… / 止まっとるかも：札が立たないまま裏で動いている仕事があります（claude -p が 1 本・状態は…
 ura: 下請け動作0／直近 12:25 uradori chec… 終、12:01 948 sort rul… 終、12:01 948 sort rul… 終／雲 走り0・直近 11:50 公開の後の試し 成功、11:48 自動検査と配信 成功、10:20 公開の後の試し 成功
-temoto: 手元：枠 948 commit と push・見込み 12:32
 reply: 2026-12-22 12:22:01 枠 948：今：947 の確かめ役を通す・札（Closes #93）
 replyBody: That step (review agent and card for 948) is waiting on two jobs that will report back: the review agent's check and the detached commit. job-sync has no command to mark an existing step as waiting, a
 wait: 5
