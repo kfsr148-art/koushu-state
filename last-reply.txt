@@ -1,18 +1,13 @@
-刻: 2026-12-23 02:54:26
-件名: 枠 952（12-22 11:3x センコ）：外への書き込みを止める（棚 #95 の一つ目）
+刻: 2026-12-23 03:01:34
+件名: 枠 951（12-22 11:3x センコ）：裏取りが不合格なら直して確かめ直すのを繰り返し、3 回通らなければ止めて知らせる
 
-The 952 and 977 records are committed and pushed as c78d11720b, and `origin/main` matches.
+作業中（枠 951）：裏取りをし直す段を済にしました。頼み書きには、前に落ちた条件、直しで触った所、前に合格した条件を壊していないかを入れてあります。
 
-It's 02:54. As I checked earlier, nothing else in the queue can finish before 04:00, so I'm not starting any new frame. The next step comes at 04:00: put 976's unfinished frames back on the shelf, keeping their partial work, and add that to its card.
+残りは札の段だけです。3回目の裏取りの返りがまだ来ていないので、届いたら card-out --ura で札を出します。
 
-Remaining (10):
-1. 976: at 04:00, shelve what's left and add it to the card
-2. 976: record that the 05:30 restart went through
-3. 968: check the real 05:30 restart
-4. 980: after the 05:30 restart
-5. 953, 955: after their 04:10 or 05:30 runs
-6. 954, 957, 964, 965: not started tonight, back to the shelf at 04:00
-7. 951: third check, after a `/clear`
-8. 969: stopped by you
-9. 972: stopped by you
-10. Older inbox lines (finished helpers and watcher restarts): tick them off
+残り2件：
+1. 951 の裏取りの返りを読み、card-out --ura で札を出す
+2. 04:00 前に収まれば枠 953
+
+待ち: 裏取り係の返り
+見込み: 30分
