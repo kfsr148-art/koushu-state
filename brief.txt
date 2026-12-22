@@ -1,9 +1,9 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠 1本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合…
-sNow: 裏取り (5/7)
-mikomi: 27分 開始 12/22 13:13 書いた 12/22 23:43 終わり 00:25
-omoteEnd: 00:25 (今の仕事 残り2段（始まり 13:13・見込み 27分（23:43 に書いた））・順番待ち 10件はまだ始めていないので見込みに入れない（参考：一件 39.5分＝直近24時間の12枠の中央値）・見込みと実測の比 10.64（直近24時間 6…)
+subj: 枠 952（12-22 11:3x センコ）：外への書き込みを止める（棚 #95 の一つ目）
+sNow: 本人の一行を札の頭に出す（途中の札） (1/7)
+mikomi: 41分 開始 12/22 11:33 書いた 00:18 終わり 00:39
+omoteEnd: 00:39 (今の仕事 残り6段（始まり 11:33・見込み 41分（00:18 に書いた））・順番待ち 9件はまだ始めていないので見込みに入れない（参考：一件 39.5分＝直近24時間の12枠の中央値）・見込みと実測の比 10.64（直近24時間 6組…)
 uraEnd: 00:29 (下請け 1本（1本 15分＝直近24時間 218本の中央値）・雲 0本)
 rl: s 31% sr 02:00 w 25%
 fable: 0% リセット 12/28 20:00（API 00:03）
@@ -11,5 +11,5 @@ card: 12/22 23:19:29 ✅ 終わりました（返事不要） / 見込み 33 分
 ura: 下請け1本動作中（Verify frame 9…）／直近 00:09 Frame 966 le… 終、12/22 23:31 Second verif… 終、12/22 23:08 Re-verify fr… 終／雲 走り0・直近 12/22 23:28 公開の後の試し 成功、12/22 23:24 自動検査と配信 成…
 temoto: 手元：枠 966 panel-check static と commit・push・見込み 00:26
 reply: 2026-12-23 00:15:25 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の…
-replyBody: The verifier for frame 966 had already started when the reminder to start it arrived, so I ticked that reminder off. I'm waiting on two things: the ver
-wait: 10
+replyBody: The verifier for frame 966 had already started when the reminder to start it arrived, so I ticked that reminder off. I'm waiting on two things: the verifier's verdict and the background job 
+wait: 9
