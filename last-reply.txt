@@ -1,4 +1,4 @@
-刻: 2026-12-22 11:06:17
+刻: 2026-12-22 11:15:14
 件名: 枠 946（12-22 08:0x センコ）：T1・T3・T4 のしくじりを本物と数え違いに分け、本物はフックか台本で手前で止める
 
-The commit is still running in its hook, and the review agent hasn't returned. The last step (the card) is waiting on both, so I'm waiting for their completion notices.
+Only the card step is left, and it can't go out until the reviewer returns its verdict (card-out requires it). Its completion notice will wake me, so I'm waiting for that rather than doing anything else.
