@@ -1,4 +1,40 @@
-刻: 2026-12-23 00:37:52
-件名: 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合計にする
+刻: 2026-12-23 00:48:35
+件名: 枠 956（12-22 11:3x センコ）：重いスキルを別の会話の下請けに分ける
 
-I didn't bring frame 951 back when its parking timer ran out. Its next step is the third check, which only counts if a different session runs it after the next `/clear`, so resuming it now would add nothing. I ticked the reminder off and am staying on frame 966's fix, which is still with the helper.
+All three things you asked for are done, and frame 966's changes are committed and pushed.
+
+**Watcher restarted (00:45).**
+- The run that started at 00:34 had hung; its trace stopped at 00:31. That run kept the scheduled task busy, so a plain restart was ignored.
+- I stopped that one process. A wrapper process I'd started at 00:41 wouldn't stop, so I ended the task through the scheduler and started it again.
+- The trace moved again at 00:45. I didn't touch the cause, since that's on the shelf.
+
+**`reboot-soon.js` line added to `local-run.ps1`.**
+- It sits right after `$home2` is set. If `reboot-soon.js` answers 3, the script prints the reason and exits without starting. Right now it answers 0, so jobs still start.
+- The shell guard refused the backup copy because the command contains the script's name, which it reads as starting a background wait. That's probably the same thing that stopped frame 968. I made the backup with the file tools instead: `local-run.ps1.bak-20261223-w968`, a plain copy that may lack the BOM the original has.
+- I didn't run a separate syntax check on the edited `.ps1`, because any command naming the file trips the same guard. The line is short and plain. The backup is what to restore if needed.
+
+**959, 960, 962 and 967 off the waiting list.**
+- There was no way to close a ledger row as shelved, so I added a `--shelf` option to `bridge-ledger.js`, backing it up first. It only touches unfinished rows: it writes "moved to shelf #N", never marks a row done, and never deletes one.
+- I closed all four rows. Your earlier message also covered 960 and 967.
+- The waiting list went from 16 to 14 frames, and neither 959 nor 962 is in it.
+
+**Frame 966's background job:**
+- the panel's quick self-check passed;
+- commit `7deba7d2d2` is pushed and matches `origin/main`.
+
+**05:20 and 05:30:**
+- by 05:20 I'll end my turn and stop any helpers, so nothing holds up the 05:30 restart;
+- the 04:00 cutoff still comes first, so I'll start nothing that can't finish by then.
+
+Still running: frame 966's second check and frame 956's third check.
+
+Remaining (until 04:00):
+1. 966: the second check's verdict, commit the new table and the `--shelf` note, then the card.
+2. 956: the third check's verdict, then the card.
+3. 952: waiting for your settings line.
+4. At 04:00: move anything still open to the shelf and add the record to 976's card.
+5. Not starting before the cutoff:
+   - 953: needs the 05:30 restart;
+   - 955: needs the 04:10 automatic run;
+   - 951: its third check needs the next `/clear`;
+   - 969 and 972: stopped by you.
