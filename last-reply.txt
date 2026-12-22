@@ -1,16 +1,31 @@
-刻: 2026-12-22 18:31:58
-件名: 枠 974（12-22 18:1x センコ）：枠ごとの「鈴・受領・始まり・札」の刻を機械が一枚に書き、パネルにも出して、センコの言葉と記録を突き合わせられるようにする
+刻: 2026-12-22 18:35:05
+件名: 枠 960（12-22 11:5x センコ）：11:45 と 08:13 の断りの元を突き止め、受けた記録を橋の受領と突き合わせる形に直す
 
-974 is now registered in the step ledger: run detached, it took 9.9 seconds. The fix for the file rereading worked, since that step no longer shows in the profile. The remaining time is ordinary file reads elsewhere.
+969 failed its first verify, and I've sent it straight back to its helper.
 
-Registering from the window is still not fixed. The same command run there timed out after more than 30 seconds. I've given the 973 verifier both timings, so it will judge 973's first condition knowing the window case still fails.
+**Why it failed:** the verifier found three holes in the new receipt check, and that code is already running. Two can let the gate open for a bell nobody has received:
+1. Passing an old bridge read through bridge-pick opens the gate. The old code required a fresh full read here; the new code does not.
+2. If only a later bell's frame is received, the gate opens even though an earlier bell's frame still has no receipt.
+
+The third weakens a watcher. The "bell with no frame" alert, and the T1 alert, are silenced whenever any receipt was written in the last 15 minutes, even one unrelated to that bell.
+
+The frame forbids weakening the watchers, so these three get fixed first, each with a test that proves the gate stays shut. Until the fix lands, the holes are live; I'll note that on the card.
+
+**Also not yet passing:**
+- Three scripts still count waiting frames on their own instead of using the shared check, so the "waiting" list can disagree with the panel.
+- I still need to capture the panel's red alert line from the real panel.
+
+The verifier's result is saved in `reports/w969-ura1.md`.
+
+960 is being registered in the step ledger, detached. Its remaining work is pulling the real bridge records collected since 14:25.
 
 Remaining:
-1. 973: verifier result, then the card. If it fails because of the window timeout, I'll find the remaining cause and fix it.
-2. 969: verifier result, then the card.
-3. 974: helper is building it.
-4. 972.
-5. The background commit of the reports (still running).
-6. 970: add the third verify's pass to its card.
-7. 959: final checks need your YouTube API key.
-8. Frames received but not started, beginning with 960: 952 and 960–965, plus the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftovers. I'll start these as helper slots free up.
+1. 969: fix the three holes, align the waiting counts, then verify again.
+2. 973: waiting on its verifier. Registering from the window still times out.
+3. 974: the helper is building it.
+4. 960: collect the real records, verify, then card.
+5. 972.
+6. The reports commit is running in the background.
+7. 970: add the passing third verify to its card.
+8. 959: needs your YouTube API key.
+9. Older backlog: 952, 961–965, the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items.
