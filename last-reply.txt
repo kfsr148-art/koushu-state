@@ -1,11 +1,6 @@
-刻: 2026-12-22 20:19:48
+刻: 2026-12-22 20:23:47
 件名: 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す
 
-The new inbox line was the notice that the panel v369 deploy finished. I'd already confirmed that (public `panel-ver.txt` reads 369, and the timestamps sheet is in koushu-state), so I've marked it done.
+The step that's open is 975's verification. It's already running (the 974/975 check), so there's nothing new to start.
 
-Three helpers are still running:
-- the 974/975 verification;
-- 972's fourth verification;
-- 969's fixes after its third failed verification.
-
-I'll continue as each one reports back.
+I'll pick it up when that check reports back, alongside 969's fixes and 972's rebuilt self-clearing rule.
