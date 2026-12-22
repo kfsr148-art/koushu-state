@@ -1,19 +1,11 @@
-刻: 2026-12-22 15:52:58
+刻: 2026-12-22 15:54:03
 件名: 枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す
 
-Status (作業中, about 15:55 on the VAIO clock): 967's second verifier failed it as well. I've fixed what it found, and the third and last check is running now. If it fails again, card-out stops at three, and I'll put the card out with what's left written plainly.
+Still on 967, at about 15:58 on the VAIO clock. Its third verifier is running.
 
-- **Grouping:** 965 and 966 both touch the panel, so groups A and B are now one group. Inside a group, I run the frames one at a time.
-- **Main cause of the hook timeouts (likely):** 39 of the 42 timeouts were in `turn-mark.js`, which only reads small files.
-  - At 15:50, with no helpers running, CPU was at 75%. Windows Defender (MsMpEng) was using 73% of it.
-  - Timeouts also happen with no helpers, so running fewer at once wouldn't stop them. I kept the limit at 3.
-  - This is one measurement, so it's a likely cause, not a confirmed one.
-- **Free memory doesn't depend on the number of helpers:** 3,194 MB with none running, 3,183 MB with three.
-- **Order of the other cards:** per your 15:00 instruction, the other frames' checks and cards come after 967's. The report says so.
+- **The 15:50 "967 is overdue" alert:** I didn't open a separate frame for it, because it is about 967 itself.
+  - Why it ran over: the estimate set when I brought 967 back at 15:05 covered only the steps left. Both verifier rounds after that failed, taking about 11 minutes each, and each added fix steps. I didn't extend the estimate after either failure.
+  - This is now written in 967's report, and the inbox line is marked done.
+- **Other 8 frames:** still waiting until 967's card is out, per your 15:00 instruction.
 
-Your decision (I don't touch Defender): whether to add the two working folders, koushu-handan and `~/.claude`, to Defender's exclusions.
-
-Waiting on:
-1. 967's third verifier.
-2. The commit and push. gh was still running at 15:50.
-3. The watcher raised an "overdue" alert for 967 at 15:50, which opened a fix frame. I haven't taken that frame in yet; it goes after 967's card.
+Waiting on: 967's third verifier, and the commit and push, which are still running.
