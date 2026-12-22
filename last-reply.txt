@@ -1,22 +1,34 @@
-刻: 2026-12-22 18:46:52
+刻: 2026-12-22 18:54:26
 件名: 枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
 
-I'm partway through 972. 969's fix is still with its helper and the other running helpers haven't been touched. 960 is parked for later.
+I've done 972's three items and started its verifier. 974's build is finished, and its panel check and commit are running in the background.
 
-1. **The two 941 cloud runs:**
-   - y1221-2037 ran 346 times on the night of 12-21; 342 succeeded and 4 failed.
-   - The 14 restarts the next morning (w941-retry14) all succeeded.
-   - So both finished, and I cleared their red the normal way (`ochita.js ok bango`).
-2. **Why that red never cleared on its own:** when a run's number can't be found the first time, nothing looks it up again, so the red stays for 24 hours even after the runs finish. I haven't fixed this yet. The fix is in the cloud-wait watcher: keep retrying the lookup using the workflow and commit it already records. If the run is found and finished, clear only that run's red; if it's never found, keep it. I'll start it as soon as a helper slot frees.
-3. **946's stop:** the refused command was the window trying to record "received" for the 11:35:46 bell without checking the bridge. That row was later closed properly after a full read, so the command isn't needed. I closed the stop with that reason and didn't retry the command.
+**972:**
+1. **Why the red never cleared:** while a cloud wait was open, the watcher found the run and filled in its number, but it never cleared the "number not picked up" red. Now, when the watcher finds the run, it clears that mark's red only. A run that's never found still ends up failed and keeps its red.
+   - In a test with two marks, clearing one left the other's red in place.
+   - The watcher half hasn't run against a real cloud wait yet. It will next time a run's number goes missing.
+   - `ochita.js` and `kumo-set.ps1` also now clear one mark at a time instead of every entry.
+2. **The two 941 runs** both finished, so I closed their reds earlier.
+3. **946's stop** is closed. The refused command isn't needed any more, and I didn't retry it.
 
-The panel's 946 red hasn't gone yet. state.json was last written at 18:45:16, just before I closed the stop. I'll confirm it's gone on the next write. Notes so far are in `reports/w972.md`.
+I'll close shelf item 102 once the verifier passes.
+
+**974:** the new sheet `senko/tashikame.md` lists each frame's bell, receipt, start and card times. Panel v368 shows the same content under 「くわしく」. The helper reported:
+- **Real records:** 971–974 match the bridge, inbox and ledger, except one mismatch. 971's card shows 18:10 in the card log but 18:36 in the ledger, and the sheet uses the 18:10 one.
+- **Sample-data tests:** a frame with no receipt five minutes after its bell gets the one-line command to type, and gaps show 「記録なし」.
+
+The 974 commit pushes only if `panel-check --static` passes. Afterwards I still need to:
+- confirm the public panel-ver.txt reads 368;
+- push the sheet to koushu-state;
+- capture 「くわしく」 showing it.
+
+**Still not done in 974:** bridge-pick doesn't keep each frame's 「順：」 line. So the line to type can't yet say where the frame goes in the order: on real data it reads 「順の行は記録なし」. 974 didn't name bridge-pick, so the helper left it, and I'll put the fix point on the card.
 
 Remaining:
-1. 969: the three gate holes and the waiting counts (helper working on it), then verify again.
-2. 972: the fix in item 2, confirm the 946 red is gone, then verify and post the card.
-3. 973: why calls from the window are slow (helper working on it).
-4. 974: build (helper working on it).
-5. 960 (parked), then 952 and 961–965, the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items.
-6. 959 needs your YouTube API key.
-7. Commit the newer reports (w969-ura1, w970-ura2/ura3, w972, w973-panel).
+1. 969: closing the three gate holes and aligning the waiting counts (helper working), then verify again.
+2. 972: verifier result, close shelf item 102, post the card.
+3. 973: why calls from the window are slow (helper working).
+4. 974: panel check and commit result, public version check, push the sheet, then verify.
+5. 960 (parked), plus the 12:47 row mislabeled with a file path, and frames 964 and 965.
+6. 952, 961–963, the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items.
+7. 959 needs your YouTube API key.
