@@ -1,17 +1,17 @@
-刻: 2026-12-23 08:06:02
+刻: 2026-12-23 08:10:10
 件名: 枠 986：棚を枠で受けたら自動で枠の残りへ
 
-The panel check for frame 986 failed 3 items, so the panel change (v370) was not committed or pushed. The worker that made the edit is now fixing those 3 items.
+The worker says all 3 failed panel checks are fixed and that it did not touch the check script or loosen any check. I've re-run the full static check, commit and push detached; the result is due around 08:25. Nothing on 986 is committed or published yet.
 
-- **Likely caused by this change (2):**
-  - The rows the panel draws for each frame no longer match `panel-view.js`.
-  - A check from frame 965 can't find the shelf-count wording it looks for.
-- **To be checked (1):** a frame 765 check fails; the worker is comparing against the backup to see whether this change caused it or it failed before.
+What was wrong and what changed (panel version stays v370):
+- **Frame rows:** the panel's frame rows no longer matched what the check expects. The rows now keep their old text. 「棚の残り N 件」 is added only when a frame has shelf items.
+- **Frame 965 check:** it looks for the old shelf-count wording. That wording is kept as a fallback. The new counts (only items not yet given to a frame) are used whenever they exist.
+- **Frame 765 check:** it was crashing on the new code. The new code now sits where the check can run it, and rows read the same as before when there are no shelf items.
 
-The worker can't run the full static check in the foreground (it would be refused), so it is testing the 3 failing checks one at a time. When it reports back, I'll run the full check, commit and push again detached, then confirm the published panel shows v370.
+The worker tested each failing check alone with the same inputs, and all three passed. When the run finishes I'll read its log, confirm the published panel shows v370, then verify 986 and write its card.
 
 Remaining:
-1. 986: fixes → run the check again, commit, push → confirm v370 is published → verify → card
+1. 986: re-run result (check, commit, push) → confirm v370 is published → verify → card
 2. 984: summaries running (about 35 hours), count table, list of leads, card
 3. 983: shelf work, top first (except #122)
 4. 985: add the 12-24 05:30 reboot result to its card
