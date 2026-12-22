@@ -1,17 +1,12 @@
-刻: 2026-12-23 08:10:10
+刻: 2026-12-23 08:11:02
 件名: 枠 986：棚を枠で受けたら自動で枠の残りへ
 
-The worker says all 3 failed panel checks are fixed and that it did not touch the check script or loosen any check. I've re-run the full static check, commit and push detached; the result is due around 08:25. Nothing on 986 is committed or published yet.
+I've marked the check-and-push step for 986 as waiting on the background run in the job ledger.
 
-What was wrong and what changed (panel version stays v370):
-- **Frame rows:** the panel's frame rows no longer matched what the check expects. The rows now keep their old text. 「棚の残り N 件」 is added only when a frame has shelf items.
-- **Frame 965 check:** it looks for the old shelf-count wording. That wording is kept as a fallback. The new counts (only items not yet given to a frame) are used whenever they exist.
-- **Frame 765 check:** it was crashing on the new code. The new code now sits where the check can run it, and rows read the same as before when there are no shelf items.
-
-The worker tested each failing check alone with the same inputs, and all three passed. When the run finishes I'll read its log, confirm the published panel shows v370, then verify 986 and write its card.
+The panel change (v370) is still not committed or published. The second detached run (static check, then commit, then push) is due to finish around 08:25. When it ends, I'll read its log, confirm the published panel shows v370, then have 986 verified and write its card.
 
 Remaining:
-1. 986: re-run result (check, commit, push) → confirm v370 is published → verify → card
+1. 986: re-run result → confirm v370 is published → verify → card
 2. 984: summaries running (about 35 hours), count table, list of leads, card
 3. 983: shelf work, top first (except #122)
 4. 985: add the 12-24 05:30 reboot result to its card
