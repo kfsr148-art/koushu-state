@@ -1,28 +1,19 @@
-刻: 2026-12-22 17:46:33
+刻: 2026-12-22 17:49:44
 件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
 
-The three helper slots are full: 969's rewrite, 970's second verifier, and 959's build.
+The frame-in profiling run is going, registered as a wait so the watcher wakes me when it ends. The three helpers are still on 969's rewrite, 970's second verifier and 959's build.
 
-- **970:** fixes are in. The bell watcher's branch now runs for real against fake data. Bells with no table, a missing frame or a wrong time add nothing to the inbox or ledger. A complete bell adds exactly one line, and the window's gate files don't change. Range rows like "枠 950〜957" now count every number. One small leftover in the running watcher: its log text comes out garbled (wrong text encoding). It doesn't affect the judging. I'm leaving it alone because 970 didn't name that script.
-- **956:** the second verifier failed only because the record said token counts "can't be obtained". I've added them from the transcripts, with source lines:
-
-  | | Run as separate agent | Run directly |
-  |---|---|---|
-  | Main conversation growth | ~1,040 tokens | ~1,810 tokens |
-  | Helper output | 2,100 tokens | — |
-  | Call to answer | ~89 s | ~26 s |
-
-  Its third verifier runs on the next free slot.
-- **959:** a helper is building everything up to the point where it needs your API key. It's testing with fake answers: no key, expired key, quota used up, and channels found. The key goes in a place outside git, and the key itself won't appear in any report.
+Here's what I've learned about the frame-in hang so far. The dry run alone stalls past 25 seconds, so it isn't about writing files. No child call over 5 seconds was ever logged, and the slow-run line is never written because the timeout kills the process first. The profile will show which function it's stuck in. That cause is what's blocking 959's and 969's registrations, and it answers your stop hook's "start the oldest untouched frame".
 
 Remaining:
-1. 969's rewrite, then its verifier and card.
-2. 970's second verifier result, then its card.
-3. 959's build, then its verifier and card. The card will lead with the one thing only you can do (provide the key).
-4. 956's third verifier, then its card.
-5. 954: run the real history scan, then its card.
-6. Second verifiers and cards for 953 and 955.
-7. Verifiers and cards for 952, 960, 962, 963, 964 and 965.
-8. 967's open conditions (6 and 7), timing inside `turn-mark.js`, and the `frame-in` hang.
-9. Confirm the detached commit and push, then commit today's newer reports.
-10. Tomorrow morning: the 05:30 reboot and 958's 07:00 run.
+1. Frame-in profile: read the result and fix the cause, then register 959 and 969.
+2. 969's rewrite, then its verifier and card.
+3. 970's second verifier, then its card.
+4. 959's build, then its verifier and card.
+5. 956's third verifier, then its card.
+6. 954: run the real history scan, then its card.
+7. Second verifiers and cards for 953 and 955.
+8. Verifiers and cards for 952, 960, 962, 963, 964 and 965.
+9. 967's open conditions (6 and 7) and timing inside `turn-mark.js`.
+10. Confirm the detached commit and push, then commit the newer reports.
+11. Tomorrow morning: the 05:30 reboot and 958's 07:00 run.
