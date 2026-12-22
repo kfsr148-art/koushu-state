@@ -1,23 +1,8 @@
-刻: 2026-12-22 18:59:12
+刻: 2026-12-22 19:02:26
 件名: 枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
 
-I've written 975's receipt and closed its ledger row. 975 is going to the same helper that built 974, as you asked. 972 and the running helpers were not stopped.
+I've cleared both inbox lines:
+- **18:58:** the watcher (watch-notify) stopped for 8 minutes and restarted itself. I'll add that to the next card.
+- **18:59:** the 974 commit job came back failed because `panel-check --static` failed 4 checks, so nothing was pushed. Its fixes are already with the 974/975 helper and the 969 helper.
 
-974's commit did not go through, because `panel-check --static` failed 4 checks:
-- **Three come from 974's panel changes:** the open/close control for three lines is missing, `lastTashi` is undefined, and the 「くわしく」 button behaves differently. The 974 helper will fix these first, then do 975 in the same pass: list every frame in 「表の仕事」 instead of 「ほか 4枠」. Both go out together as panel v369.
-- **One comes from 969's change to `orders-count.js`:** a sample-data check of the ledger counter now fails. The 969 helper will fix the counter, not weaken the test.
-
-I'll rerun the panel check detached after both fixes land, and commit only if it passes.
-
-969's helper closed the three gate holes, with all 17 tests passing. It also aligned the waiting counts in `orders-count.js`, `oldest-wait.js` and `digest-make.js`. Its write-up isn't finished yet.
-
-The limit is 3 helpers, but 4 are running right now: 969, 974/975, the slow-window investigation for 973, and the 972 verifier. Resuming the 974 helper for 975 put it over. Since you said not to stop running helpers, I'm letting them finish and won't start another until the count is back under 3.
-
-Remaining:
-1. 969: fix the counter check and finish the write-up, then verify again.
-2. 974/975: fix the three panel failures and build 975, then the panel check, commit, check the public version, and push the sheet to koushu-state.
-3. 972: verifier result, then close shelf item 102 and post the card.
-4. 973: helper is investigating why calls from the window are slow.
-5. 960 (parked), the 12:47 ledger row labeled with a file path, and frames 964 and 965.
-6. Older backlog: 952, 961–963, the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftovers.
-7. 959 needs your YouTube API key.
+Four background jobs are still going: the 969 fixes, the 974 fixes plus 975, the cause of 973's slowness, and the 972 verify. I'll pick each up as it reports back.
