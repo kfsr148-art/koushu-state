@@ -1,4 +1,30 @@
-刻: 2026-12-22 11:15:14
+刻: 2026-12-22 11:32:16
 件名: 枠 946（12-22 08:0x センコ）：T1・T3・T4 のしくじりを本物と数え違いに分け、本物はフックか台本で手前で止める
 
-Only the card step is left, and it can't go out until the reviewer returns its verdict (card-out requires it). Its completion notice will wake me, so I'm waiting for that rather than doing anything else.
+I've stopped here. Frame 946 is finished and its card is out, and the next frame, 948, will start fresh after the automatic conversation cut. Two things aren't confirmed yet: the second commit and the push.
+
+Frame 946 (sorting T1, T3 and T4 recurrences into real failures and miscounts):
+
+| | Records | Real | Miscounts | Last real case |
+|---|---|---|---|---|
+| T1 bell rang, no new frame | 18 | 2 (+1 unclear) | 15 | 12-17 08:29 |
+| T3 urgent frame couldn't interrupt | 25 | 7 | 18 | 12-17 06:03 |
+| T4 estimate/steps left from the previous frame | 21 | 9 | 12 | 12-15 05:57 |
+
+- **Why the counts kept rising:** the fixes already in place had stopped the real failures; the detectors were counting miscounts. The T1 check flagged bells for additions to existing frames. The T3 count logged every row of the same urgent frame or stuck step as a separate case. The T4 check flagged two frames sharing a receipt time, which is now the correct way to queue them.
+- **New checks that stop real failures before they're written:**
+  - frame-in now refuses (exit 11) to let a second frame with the same receipt time overwrite the current job's steps.
+  - The hook in `block-wait.js` now blocks shell commands that write the step file or work note without going through job-sync.
+- **Detector fixes:** `bridge-ledger.js` no longer flags addition bells or second bells for frames already received. `trouble-check.js` counts each urgent frame once and only after 6 minutes, counts each stuck step once, and skips steps that are waiting on the cloud or a publish. T4 is counted only when a frame never became a job or entered the queue.
+- **Checks:**
+  - Fake-value tests: 23 pass, 0 fail, including a sandbox run of the jam watcher for T3's real case.
+  - Replaying the new rules over all past records: T1 goes from 18 to 3, T3 from 25 to 7, and T4 flags only the 5 real overwrite cases.
+  - The hook adds about 0.22 µs per command and prints nothing when a command passes.
+  - The review agent failed the first version. Its points were T3's breakdown numbers, no fake-value run for T3, no saved test output and missing usage numbers. I fixed all four and the second review passed.
+- **Still in progress:**
+  - The second commit (`reports/w946.md` and `reports/w946-test.txt`) is running detached because the pre-commit hook takes longer than the 60-second limit. The first commit (97e92c2) is in.
+  - The push hasn't been confirmed yet.
+  - kumo-set refused to register the wait because it wants a commit SHA, so nothing will wake me when the commit finishes. The new session should check `local-run-w946-commit.log`.
+- **Closed:** the urgent frame raised at 11:17 was about 946 running past its 9-minute estimate. 946 is now finished, so I closed it as not applicable, along with its follow-up notices.
+
+Remaining: 948 (rewrite CLAUDE.md and the rules into four groups) is queued next, and one other job is still held in the queue.
