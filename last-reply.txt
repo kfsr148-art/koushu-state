@@ -1,11 +1,27 @@
-刻: 2026-12-22 19:14:26
+刻: 2026-12-22 19:23:42
 件名: 枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
 
-I've ticked off two of 972's steps on the job list. The 941 runs are closed, with the six failures to be noted on the card, and the 946 stop is closed.
+I rebuilt the fix for 972's main problem: a "run number couldn't be picked up" red that never cleared. It passed its sample-data tests, and a second verification is running now. The fix isn't live yet, and the 969/974/975 commit hasn't finished.
 
-The stop check also says six received frames haven't been started, the oldest being the 12:38 ledger row labeled with a file path. I'm leaving them queued, because you asked for 969 and 972 first and 960 later. Three things are running now:
-- the 969/974/975 panel check and commit, which pushes only if it passes;
-- the 972 fix that makes the red clear itself;
-- 973's investigation into why calls from the window are slow.
+**How 972's fix works:** every 3 minutes the background watcher looks each stuck entry up again.
+- **The run finished and succeeded:** the red clears.
+- **The run failed:** it turns into a "failed run" red instead.
+- **The run never turns up:** the red stays, as before.
 
-I'll continue when each one reports back.
+All five planned sample-data cases passed, as did four extra edge cases. Nothing was removed from the watcher's existing timeout path.
+
+**Live from 05:30:** the watcher only loads its scripts when it starts. You told me earlier not to restart it, so the fix goes live after the 05:30 reboot.
+
+**Not yet run for real:** it hasn't run on a real cloud wait. That will show up in `kumo-wait.log` the next time a run number can't be picked up.
+
+**Commit for 969, 974 and 975:** this one includes panel v369. It started at about 19:13 and still hadn't finished when I last checked. It pushes only if `panel-check --static` passes.
+
+The 19:21 inbox line is cleared: the watcher (watch-notify) had stopped for 9 minutes and restarted itself. That goes on the next card.
+
+Remaining:
+1. 969, 974 and 975: commit result, check the public panel shows 369, push `senko/tashikame.md`, verify 969 a second time, then verify 974 and 975.
+2. 972: second verification (running), then close shelf item 102 and post the card.
+3. 973: still finding out why calls from the window are slow.
+4. 960 (parked), the ledger row labeled with a file path, and frames 964 and 965.
+5. Older backlog: 952 and 961–963, verifies for 953, 955 and 956, the real history scan for 954, and 967's leftovers.
+6. 959 needs your YouTube API key.
