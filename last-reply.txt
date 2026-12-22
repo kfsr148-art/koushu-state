@@ -1,13 +1,8 @@
-刻: 2026-12-22 10:18:07
+刻: 2026-12-22 10:33:58
 件名: 枠 947（12-22 08:0x センコ）：札の前に書き換えの道具を持たない別の係が済みを確かめる（棚 #87）・段が残った枠を自動で済みにしない・/goal を一度試す
 
-Frame 947 is finished and its card is out. On its second check, uradori passed it on all 7 conditions, and `ura-log.tsv` now has the real fail (10:04:44) and the real pass (10:17:34).
+The panel shows "working" while the window is stopped because `busy.txt` still lists the second uradori check as running, though it finished at about 10:17. The panel's state is only rewritten from the live background-task list when a turn ends. The last turn end that did that was when I started the second check, so the panel has kept counting it ever since. Ending this turn should clear the stale entry. I haven't confirmed the panel actually returns to idle.
 
-1. **Check before a card:** a frame's card now needs the reviewer's (uradori) verdict via `--ura`. The reviewer has only read-only tools (Read, Grep, Glob). A 不合格 verdict blocks the card and writes nothing; skipping the check needs `--noura "reason"`, and the reason shows on the card. Frame 947 was stopped once for real (conditions 4, 5 and 7 weren't done yet), fixed, then passed.
-2. **Auto-close:** a frame with unfinished steps is no longer marked 済（自動）. On test data, frame 941 with a step left stayed 未了 and a fully done frame closed.
-3. **`/goal`:** I tried it once and am not adding it. Both runs with `/goal` hit the 120s limit and produced nothing. The same task without it took 71.7s and $0.166. Its judge also doesn't read files, so it can't replace the reviewer.
-4. **Cost of the check:** about 53–55k tokens and 1.5–1.7 minutes per check (two real runs). A frame that fails once, like 947, pays it twice. Before this change there was no check.
+There is a second, smaller fault: the `busy.txt` subject line reads "Create a file named out.txt…". That came from the `/goal` trial: the nested `claude -p` run fired the same hooks and overwrote the subject. It came from that one trial, and I won't repeat it.
 
-The `job-sync.js` and `ledger-close.js` changes live in `~/.claude`, outside the repo, with backups `*.bak-20261222-w947`. The repo commit `c2b9880f16` has the reviewer definition and `reports/w947.md`, with `Closes kfsr148-art/koushu-ops#87`, and is pushed. I haven't checked that #87 actually closed on GitHub.
-
-Remaining for frame 947: 0. Queue: 2 unread inbox items and 2 parked jobs (frames 946 and 948 among them). The background watcher will now clear this conversation and send `next`.
+I marked that inbox line done; 1 unread inbox item remains. Frame 947 is complete, and the queued jobs (frames 946 and 948 among them) come next.
