@@ -1,6 +1,6 @@
-刻: 2026-12-22 22:58:29
+刻: 2026-12-22 23:05:20
 件名: 枠 974（12-22 18:1x センコ）：枠ごとの「鈴・受領・始まり・札」の刻を機械が一枚に書き、パネルにも出して、センコの言葉と記録を突き合わせられるようにする
 
-At 22:54 the main watcher (`watch-notify`) restarted itself after being stalled for 6 minutes, and it's running again. That's the third restart tonight, after 20:50 and 21:22. I've marked the notice handled and will note it on 974's card.
+The watcher prompted me at 23:03 to resume 951. I haven't, because it can't move forward yet. Its last condition needs a real `/clear` that happens after a failed re-verification. The record of the last real clear still shows 10:17, from frame 947. Resuming now would only send it back to the parked list. I've marked the prompt as handled.
 
-The 974 helper is still working on its test, the 「くわしく」 screenshot and the write-up.
+Running now: 974's third verification.
