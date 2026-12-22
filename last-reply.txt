@@ -1,12 +1,12 @@
-刻: 2026-12-23 08:11:02
+刻: 2026-12-23 08:27:46
 件名: 枠 986：棚を枠で受けたら自動で枠の残りへ
 
-I've marked the check-and-push step for 986 as waiting on the background run in the job ledger.
+The static check passed on the second run: all checks pass, with a few items the run could not measure. The commit is in progress (its pre-commit check takes a while), then the push. The wait is registered, so I'll pick up the result when the run ends.
 
-The panel change (v370) is still not committed or published. The second detached run (static check, then commit, then push) is due to finish around 08:25. When it ends, I'll read its log, confirm the published panel shows v370, then have 986 verified and write its card.
+When it finishes, I'll confirm the published panel shows v370. Then 986 gets verified and its card written.
 
 Remaining:
-1. 986: re-run result → confirm v370 is published → verify → card
+1. 986: commit and push result → confirm v370 is published → verify → card
 2. 984: summaries running (about 35 hours), count table, list of leads, card
 3. 983: shelf work, top first (except #122)
 4. 985: add the 12-24 05:30 reboot result to its card
