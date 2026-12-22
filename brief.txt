@@ -4,11 +4,11 @@ subj: 枠 976：今：04:00 に残りを棚へ戻し札に足す
 sNow: 04:00 に残りを棚へ戻し札に足す (3/5)
 mikomi: 15分 開始 12/22 22:41 書いた 01:52 終わり 02:12
 omoteEnd: 02:12 (今の仕事 残り2段（始まり 22:41・見込み 15分（01:52 に書いた））・順番待ち 8件はまだ始めていないので見込みに入れない（参考：一件 41分＝直近24時間の13枠の中央値）・見込みと実測の比 10.64（直近24時間 6組・参…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 232本の中央値）・雲 0本)
-rl: s 64% sr 02:00 w 28%
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 233本の中央値）・雲 0本)
+rl: s 65% sr 02:00 w 28%
 fable: 0% リセット 12/28 20:00（API 01:37）
 card: 12/23 01:34:36 ✅ 終わりました（返事不要） / 見込み 36 分（拾うまで 7・手 24・雲の待ち 5）→実測 162 分（拾うまで 7・手 19・…
 ura: 下請け動作0／直近 01:50 Re-verify fr… 終、01:46 Verify frame… 終、01:05 Third verify… 終／雲 走り0・直近 00:58 公開の後の試し 成功、00:54 雲で回す 成功、00:57 自動検査と配信 成功
-reply: 2026-12-23 01:36:19 枠 976：今：04:00 に残りを棚へ戻し札に足す
-replyBody: I didn't bring frame 951 back, as of 01:36; it stays set aside, and I ticked off the reminder. 951's third check has to run in a fresh session after `/clear`. It needs to show the failure count still 
+reply: 2026-12-23 01:54:56 枠 976：今：04:00 に残りを棚へ戻し札に足す
+replyBody: Frame 979 is done and checked, as of 01:55. Frame 980 is set aside until after the 05:30 restart, as the bridge asked, and 976 is the current job again. **979:** a job now won't start if its expected 
 wait: 8
