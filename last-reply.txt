@@ -1,20 +1,22 @@
-刻: 2026-12-22 18:37:12
-件名: 枠 960（12-22 11:5x センコ）：11:45 と 08:13 の断りの元を突き止め、受けた記録を橋の受領と突き合わせる形に直す
+刻: 2026-12-22 18:46:52
+件名: 枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
 
-973 failed its first verify. All three of the verifier's objections hold, and I've acted on each:
+I'm partway through 972. 969's fix is still with its helper and the other running helpers haven't been touched. 960 is parked for later.
 
-1. **Registering a frame from the window still times out.** Run detached it finishes in about 10 seconds; from the window it runs past 30. A helper is now looking for why only the window call is slow. They'll fix the cause, not the timeout, and record three registrations from the window with their exit codes and times.
-2. **970 had nothing to back "third verify passed".** I've saved the second and third verify results as `reports/w970-ura2.md` and `w970-ura3.md`. I also closed 971's ledger row, which was still open (now 済 at 18:36).
-3. **No record of the panel switching.** I've added a dated snapshot to `reports/w973-panel.txt`. At 18:36:50 the panel showed 960, the frame registered most recently. state.json itself was written at 18:35:57.
+1. **The two 941 cloud runs:**
+   - y1221-2037 ran 346 times on the night of 12-21; 342 succeeded and 4 failed.
+   - The 14 restarts the next morning (w941-retry14) all succeeded.
+   - So both finished, and I cleared their red the normal way (`ochita.js ok bango`).
+2. **Why that red never cleared on its own:** when a run's number can't be found the first time, nothing looks it up again, so the red stays for 24 hours even after the runs finish. I haven't fixed this yet. The fix is in the cloud-wait watcher: keep retrying the lookup using the workflow and commit it already records. If the run is found and finished, clear only that run's red; if it's never found, keep it. I'll start it as soon as a helper slot frees.
+3. **946's stop:** the refused command was the window trying to record "received" for the 11:35:46 bell without checking the bridge. That row was later closed properly after a full read, so the command isn't needed. I closed the stop with that reason and didn't retry the command.
 
-That last point means the panel follows whichever frame was registered last, not the frame actually being worked on. I'll write that on the 973 card.
+The panel's 946 red hasn't gone yet. state.json was last written at 18:45:16, just before I closed the stop. I'll confirm it's gone on the next write. Notes so far are in `reports/w972.md`.
 
 Remaining:
-1. 973: find and fix why window calls are slow, then verify again and post the card.
-2. 969: close the three gate holes and line up the waiting counts, then verify again.
-3. 974: the helper is still building it.
-4. 960: collect the real records, verify, then post the card.
-5. 972.
-6. The reports commit is still running. The four new reports (w969-ura1, w970-ura2, w970-ura3, w973-panel) need committing next.
-7. 959: needs your YouTube API key.
-8. Older backlog: 952, 961–965, the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items.
+1. 969: the three gate holes and the waiting counts (helper working on it), then verify again.
+2. 972: the fix in item 2, confirm the 946 red is gone, then verify and post the card.
+3. 973: why calls from the window are slow (helper working on it).
+4. 974: build (helper working on it).
+5. 960 (parked), then 952 and 961–965, the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items.
+6. 959 needs your YouTube API key.
+7. Commit the newer reports (w969-ura1, w970-ura2/ura3, w972, w973-panel).
