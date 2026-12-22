@@ -1,15 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
 subj: 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す
-sNow: 札 (5/6)
-mikomi: 15分 開始 18:53 書いた 20:07 終わり 20:22
-omoteEnd: なし (今の仕事なし・順番待ち 5件はまだ始めていないので見込みに入れない（参考：一件 38分＝直近24時間の11枠の中央値）・見込みと実測の比 12.39（直近24時間 3組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 20:49 (下請け 3本（1本 15分＝直近24時間 190本の中央値）・雲 0本)
+sNow: 裏取りの不合格を直す（1 回目・3 回で止める）：条件1：台帳の枠数＝箱の行数・「ほか」無しの写し／条件3：公開のパネル… (6/9)
+mikomi: 15分 開始 18:53 書いた 20:07 終わり 20:46
+omoteEnd: 20:46 (今の仕事 残り3段（始まり 18:53・見込み 15分（20:07 に書いた）・段+3×2.5分）・順番待ち 5件はまだ始めていないので見込みに入れない（参考：一件 39.5分＝直近24時間の10枠の中央値）・見込みと実測の比 12.39（…)
+uraEnd: 20:49 (下請け 2本（1本 15分＝直近24時間 192本の中央値）・雲 0本)
 rl: s 63% sr 21:00 w 21%
 fable: 0% リセット 12/28 20:00（API 20:20）
 card: 12/22 20:21:08 ✅ 終わりました（返事不要） / 枠 973（12-22 18:0x センコ）：枠の登録（job-sync の frame-in）が …
-ura: 下請け3本動作中（Re-verify fram…・Fix frame 974 …・Frame 972 bang…）／直近 20:34 Re-verify fr… 終、20:33 Verify frame… 終、20:28 Frame 970 se… 終／雲 走り0・直近 20:16 公開の後の試し 成功、20:14 自…
-temoto: 手元：枠 975 card-out（切り離し）・見込み 20:42
-reply: 2026-12-22 20:30:07 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠…
-replyBody: 975's next step is its verification, and the 974/975 check is already running. Nothing new to start, so I'll pick the work back up as that check, 969's check and 972's check report back.
+ura: 下請け2本動作中（Fix frame 974 …・Frame 972 bang…）／直近 20:37 Re-verify fr… 終、20:34 Re-verify fr… 終、20:33 Verify frame… 終／雲 走り0・直近 20:16 公開の後の試し 成功、20:14 自動検査と配信 成功、19:48 …
+reply: 2026-12-22 20:37:36 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠…
+replyBody: 975's close-out was refused (rc=9). The verifier's report on file starts with 「不合格」, so card-out added a fix step a
 wait: 5
