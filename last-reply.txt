@@ -1,31 +1,18 @@
-刻: 2026-12-23 02:47:07
+刻: 2026-12-23 02:54:26
 件名: 枠 952（12-22 11:3x センコ）：外への書き込みを止める（棚 #95 の一つ目）
 
-966's stop card is on the bridge (rev 2550). The commit and push for 952 and 977 is still running.
+The 952 and 977 records are committed and pushed as c78d11720b, and `origin/main` matches.
 
-As of 02:46:
+It's 02:54. As I checked earlier, nothing else in the queue can finish before 04:00, so I'm not starting any new frame. The next step comes at 04:00: put 976's unfinished frames back on the shelf, keeping their partial work, and add that to its card.
 
-- **952:** stopped after three failed checks, and its stop card is on the bridge (rev 2549).
-  - Writes outside the work folders through Write and Edit are now refused by the `settings.json` line.
-  - The Bash gate I added also blocked ordinary commands such as `node -e` one-liners, so I restored `block-wait.js` from its copy. Bash writes outside the folders are not stopped right now. The card suggests how to fix the gate next time.
-  - Shelf #95 stays open.
-- **966:** its stop card is now on the bridge too (rev 2550).
-- **Nothing more before 04:00:**
-  - 953 and 955 each need a run after 04:10 or the 05:30 restart.
-  - 954 needs a heavy history scan.
-  - 957, 964 and 965 won't fit.
-
-  I'll put these reasons on 976's card at 04:00, when the rest goes back on the shelf.
-
-Remaining (11):
-1. Confirm the 952/977 commit and push landed
-2. 976: at 04:00, shelve what's left and add it to the card
-3. 976: record that the 05:30 restart went through
-4. 968: check the real 05:30 restart
-5. 980: after the 05:30 restart
-6. 953, 955: after their 04:10 or 05:30 runs
-7. 954, 957, 964, 965: not started tonight, back to the shelf at 04:00
-8. 951: third check, after a `/clear`
-9. 969: stopped by you
-10. 972: stopped by you
-11. Older inbox lines (finished helpers and watcher restarts): tick them off
+Remaining (10):
+1. 976: at 04:00, shelve what's left and add it to the card
+2. 976: record that the 05:30 restart went through
+3. 968: check the real 05:30 restart
+4. 980: after the 05:30 restart
+5. 953, 955: after their 04:10 or 05:30 runs
+6. 954, 957, 964, 965: not started tonight, back to the shelf at 04:00
+7. 951: third check, after a `/clear`
+8. 969: stopped by you
+9. 972: stopped by you
+10. Older inbox lines (finished helpers and watcher restarts): tick them off
