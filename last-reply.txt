@@ -1,6 +1,23 @@
-刻: 2026-12-22 12:31:02
+刻: 2026-12-22 13:10:12
 件名: 枠 948：今：947 の確かめ役を通す・札（Closes #93）
 
-The commit is still running (it holds the git lock, probably inside the slow pre-commit hook), and the token re-measure hasn't finished. Both are registered waits, so I'm ending the turn. I'll finish the report, commit the fixes and re-run the review when they come back.
+The 948 commit is still going (git is slow in this repo). It's registered as an outside wait, so the watcher will wake me when it finishes.
 
-断片を受領、続きを待ちます
+- **961 (daily backup) is done.** It hadn't pushed since 12-17 because of three problems:
+  - **12-18 to 12-21:** `muda-repo`, a git folder with no commit, made `git add` fail. It's now excluded from the backup.
+  - **12-22:** the 04:31 run was cut off at 120 seconds and left `.git/index.lock` behind. Every later run failed on that lock. I didn't touch the lock; the backup now uses its own index files, and two days in a row without a push now shows up in the panel's alerts.
+  - **A cut-off commit still logged "押した" and stamped the day.** Today's first run did exactly that. It's fixed, and the rerun pushed for real: 1,025 changes, commit `436fde2`, matched on the remote.
+  - **Japanese-named files skipped the key check** (14 of them in the first run). Fixed; the second run had 0.
+  - The verifier failed it once because I'd written 42 instead of 14. I fixed the count and it passed on recheck. The card is on the bridge.
+- **948:** the verifier passed it on the second try. I added the three report fixes it suggested.
+  - The final commit with "Closes #93" is running.
+  - What CLAUDE.md costs per call went from about 30,500 to about 5,490 tokens. The first of three measurements disagreed (55,800 before) and I haven't found why; all three are in the report.
+  - The saving per frame is an estimate only. The real figure comes from the next frame.
+- **New frames received:** 963 (screen keyboard after reboot), 964 (move the dig-up items to the shelf as ideas), 965 (panel buttons for adopted items vs ideas).
+- **950 has started:** 129 helpers since 12-11, at most 4 at once, median 1 per frame.
+- **Mistake:** a command I ran briefly untracked `reports/w948-tokens.json` from git. I re-added it before any commit.
+
+残り：
+1. 948: confirm the commit and push, then post the card.
+2. 950: set the depth and cap, add them to the gate, test, card.
+3. 951, 960, 952–959, 962, 963, 964, 965 in order.
