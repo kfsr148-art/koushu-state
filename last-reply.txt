@@ -1,22 +1,10 @@
-刻: 2026-12-23 00:14:32
+刻: 2026-12-23 00:15:25
 件名: 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合計にする
 
-Frame 966 isn't finished yet. Its changes are built and tested with fake data, and the panel self-check plus the commit and push are running in a background job. I'll read its log when the watcher wakes me (registered as `w966c`, about 12 minutes).
-
-**What the helper did:**
-- **One ledger row per frame:**
-  - the single row covering frames 950–957 is now 8 rows, and the one covering 961 and 962 is now 2;
-  - a card closes only the row whose frame number matches it.
-- **Renamed rows:** the 5 rows named after file paths now read frames 963, 964 and 965. The two follow-ups to 951 and 960 are marked as follow-ups ("該当せず：足し"), so they aren't counted as waiting frames. Nothing was deleted.
-- **Panel totals:** the projected % now adds up every unfinished frame. "枠 N件", "残り N件" and the waiting list now come from one count. Read-only against the real ledger, all three come out at 16 frames, 6.8%. I confirmed the renamed rows myself.
-- **Fake-data tests:** 33 passed and 0 failed. A frame's card left its siblings unfinished, a follow-up bell didn't add a waiting frame, and the total went down as a frame finished and up as one arrived.
-- **Panel version:** not bumped, because `panel.html` and `panel-core.js` weren't touched. The panel won't show the new numbers until the watcher next refreshes its state file.
-
-**Left alone:**
-- The ledger rows for frames 960 and 967 are still marked unfinished. Frame 976 shelved their remaining work, and there's no tool that can mark a row as shelved.
+The verifier for frame 966 had already started when the reminder to start it arrived, so I ticked that reminder off. I'm waiting on two things: the verifier's verdict and the background job doing the panel self-check plus the commit and push.
 
 Remaining:
-1. 966: the commit job's result, the verifier's check, then the card.
+1. 966: read the verdict and the commit job's log, then the card.
 2. 976: the 04:00 and 05:30 records, then the card.
 3. 951: the third check after the next `/clear`.
 4. 969 and 972: stopped by you; waiting for your word to resume.
