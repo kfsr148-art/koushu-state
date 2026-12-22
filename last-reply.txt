@@ -1,12 +1,6 @@
-刻: 2026-12-22 21:51:28
+刻: 2026-12-22 21:58:21
 件名: 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と、一枠で起こす下請けの上限
 
-Both stop-check warnings are about work that's already moving or blocked:
+That step (950's re-verification) is already running. I'll tick it off when its result comes back.
 
-- **950's fix step** is the job the 950 helper is doing now. I'll tick it off when the helper reports back.
-- **The 5 untouched rows** are the mislabeled 12:38–12:53 rows.
-  - `bridge-ledger.js` won't relabel them, because they already carry a heading (the garbage file path).
-  - The stop check wants me to start them with `frame-in`. Three of them are real frames (963, 964 and 965), so that would make them the current job and push 950 aside.
-  - I'm not doing that now. They wait behind 969, 972, 974 and 950, and I won't hand-edit the ledger.
-
-Three helpers are running: 972's eighth check, 969's seventh fix, and 950's fixes.
+Three verifications are running now: 950's third, 972's eighth and 969's seventh.
