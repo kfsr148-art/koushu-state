@@ -1,25 +1,9 @@
-刻: 2026-12-22 22:36:35
-件名: 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と、一枠で起こす下請けの上限
+刻: 2026-12-22 22:57:43
+件名: 枠 974（12-22 18:1x センコ）：枠ごとの「鈴・受領・始まり・札」の刻を機械が一枚に書き、パネルにも出して、センコの言葉と記録を突き合わせられるようにする
 
-My commit is still running, not frozen. Its main `git` process started at 22:26 and is still using CPU (about 19 seconds of CPU so far). The other `git` processes started around 22:34–22:35 are probably the watchers' own pushes, waiting on the repository lock this commit holds. I'll leave it running. The wait is registered, so the watcher will wake me when it finishes.
-
-**969's ninth fix is in.** A read now counts as complete only if it starts at the 「窓へ（枠）」 heading on page 1 and ends at the 「窓から（札）」 heading. The last sequence number must also equal the total block count. All 35 tests pass.
+974 is now the current job, and 976 is parked with its card step still open. That step waits for the 04:00 shelving record and the 05:30 reboot record.
 
 Running now:
-- 969's ninth verification;
-- 972's tenth verification;
-- 972's commit and push.
+- the 974 helper: its test, retaking the 「くわしく」 copy, and writing it up.
 
-Remaining:
-1. 972: push result, one real marked run, verification result, closing shelf item 102, and the card.
-2. 969: verification result, the stop-line copy from a real stop, the commit, and the card.
-3. 974, once 969 is done:
-   - add the order line;
-   - retake the 「くわしく」 copy;
-   - run its third verification;
-   - post the card.
-4. 951: parked until the next real `/clear`.
-5. Five mislabeled ledger rows: they need a proper way to relabel.
-6. 960: parked.
-7. Older backlog: 952, 961–965, the verifications for 953, 955 and 956, the 954 history scan, and 967's leftovers.
-8. 959: needs your YouTube API key.
+When it reports, 974's third verification and its card come next.
