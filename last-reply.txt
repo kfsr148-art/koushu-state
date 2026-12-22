@@ -1,23 +1,4 @@
-刻: 2026-12-23 02:26:11
+刻: 2026-12-23 02:34:51
 件名: 枠 952（12-22 11:3x センコ）：外への書き込みを止める（棚 #95 の一つ目）
 
-952's first check failed, and I've fixed what it found. The second check is running now.
-
-- **Table (condition 1):** the rows now measure "can be stopped" the same way. Rules matched only by command text are marked "stopped as typed, but not inside a script". The table also says why I didn't build a gate for Bash: 952's own addition says 「止めるのは Write・Edit・NotebookEdit だけで、Bash…は止めない」.
-- **Outside-write test (condition 2):** I'm counting it as "both were tried": Edit was refused, and Bash went through, as that addition says it would. The check will confirm that addition is really in 952's text.
-- **Records:** I corrected two lines that said nothing was refused. Two unrelated refusals happened during 979 (the bridge gate and the waiting-command check).
-
-If conditions 1–4 pass, I'll make the commit closing #95 and post the card. It's 02:3x, so this still fits before 04:00.
-
-Remaining (11):
-1. 952: second check, the commit closing #95, and the card
-2. 953, 954, 955, 957, 964, 965: one at a time, only if they finish before 04:00
-3. 976: at 04:00, shelve what's left and add it to the card
-4. 976: record that the 05:30 restart went through
-5. 968: check the real 05:30 restart
-6. 980: after the 05:30 restart
-7. 966: stop card (three failures)
-8. 951: third check, after a `/clear`
-9. 969: stopped by you
-10. 972: stopped by you
-11. Older inbox lines (finished helpers and watcher restarts): tick them off
+I've ticked off that inbox line; its check result (the second one) is already dealt with. 952's card is drafted in `reports/w952-fuda.txt`, and I'm waiting on the third check.
