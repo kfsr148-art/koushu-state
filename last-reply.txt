@@ -1,9 +1,7 @@
-刻: 2026-12-22 23:54:03
+刻: 2026-12-22 23:57:37
 件名: 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合計にする
 
-I didn't bring frame 976 back as the reminder asked: its only step left is the 04:00 record, so resuming it now would just idle. I ticked off the reminder and am staying on frame 966.
-
-The helper is still working on 966's ledger and panel changes.
+The stall alarm fired because frame 966's step 2 hadn't moved in 11 minutes, so I logged why I'm not splitting it. That step is still with the helper. It's handling the ledger changes, the renames, the panel counts and the tests as one chain of edits to the same files, so splitting would make edits collide. I ticked off the alarm and will pick the work back up when the helper reports.
 
 Remaining:
 1. 966: check the helper's work, commit, the third check and the card.
