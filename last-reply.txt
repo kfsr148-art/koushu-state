@@ -1,14 +1,4 @@
-刻: 2026-12-22 16:16:18
+刻: 2026-12-22 16:21:25
 件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
 
-I've stopped, as you asked, and won't start anything else until you say so. Where things stand (about 16:15 on the VAIO clock):
-
-- **967:** stopped after failing its verifier three times, so it is not marked done. The card is on the bridge.
-  - Passed: 5 of 8 conditions, including the urgent ordering, the grouping table and lowest free memory.
-  - Failed: per-frame checks and cards (they come after 967), free memory at 1, 2 and 4 helpers (not measured), and hook timeouts (still happening).
-  - Your decision, at the top of the card: whether to add the two working folders to Defender's exclusions. Defender was using 73% of a CPU core with no helpers running, the likely cause of the hook timeouts (one measurement only).
-- **958's re-verify:** it had already run before you stopped me. It failed only because the 12-24 and 12-25 real runs haven't happened yet (conditions 3, 5 and 6). It found that the draft says so honestly, that conditions 1, 2 and 4 still pass, and that no secrets were written anywhere. I haven't saved its report or fed it to card-out.
-- **Commit and push:** still running in the background, under wait mark w967c4.
-- **Waiting frames:** the 8 frames from 958 on. Their verifiers and cards haven't been run yet.
-
-If you want, I can pick up from 958: save its verifier report, put out its card as "waiting on the real runs on 12-24 and 12-25", then take the other frames one at a time.
+I'm still stopped and waiting for you. The two notices that just came in are only the 958 re-verify and the 965 helper finishing; I've already reported both. I haven't started anything.
