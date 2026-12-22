@@ -2,13 +2,13 @@ stat: 作業中
 head: 作業中、、、。
 subj: 枠 952（12-22 11:3x センコ）：外への書き込みを止める（棚 #95 の一つ目）
 sNow:  (11/11)
-mikomi: 27分 開始 12/22 11:33 書いた 02:41 終わり 03:08
-omoteEnd: なし (今の仕事なし・順番待ち 9件はまだ始めていないので見込みに入れない（参考：一件 38分＝直近24時間の15枠の中央値）・見込みと実測の比 10.64（直近24時間 6組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 03:00 (下請け 0本（1本 15分＝直近24時間 240本の中央値）・雲 1本（流れごと：公開の後の試し 1.6分＝直近7日 5本の中央値）・見込みを過ぎて動いているので今から5分刻みで延ばした)
+mikomi: 27分 開始 12/22 11:33 書いた 02:41 終わり 03:12
+omoteEnd: 03:12 (今の仕事 残り3段（始まり 11:33・見込み 27分（02:41 に書いた））・順番待ち 8件はまだ始めていないので見込みに入れない（参考：一件 38分＝直近24時間の15枠の中央値）・見込みと実測の比 10.64（直近24時間 6組・参…)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 240本の中央値）・雲 0本)
 rl: s 7% sr 07:00 w 28%
 fable: 0% リセット 12/28 20:00（API 02:46）
-card: 12/23 02:48:17 ✅ 終わりました（返事不要） / 見込み 805 分（拾うまで 764・手 36・雲の待ち 5）→実測 906 分（拾うまで 764・…
-ura: 下請け動作0／直近 02:37 Third verify… 終、02:30 Re-verify fr… 終、02:24 Verify frame… 終／雲 公開の後の試し 走行中（02:53〜）・直近 02:53 自動検査と配信 成功、02:12 公開の後の試し 成功、02:10 自動検査と配信 成功
+card: 12/23 02:57:22 ✅ 終わりました（返事不要） / 走らせた手：書き替え＝Opus（Frame 966 ledger and panel totals）…
+ura: 下請け動作0／直近 02:37 Third verify… 終、02:30 Re-verify fr… 終、02:24 Verify frame… 終／雲 走り0・直近 02:56 公開の後の試し 成功、02:53 自動検査と配信 成功、02:12 公開の後の試し 成功
 reply: 2026-12-23 02:54:26 枠 952（12-22 11:3x センコ）：外への書き込みを止める（棚 #95…
-replyBody: The 952 and 977 records are committed and pushed as c78d11720b, and `origin/main` matches. It's 02:54. As I checked earlier, nothing else in the queue can finish before 0
-wait: 9
+replyBody: The 952 and 977 records are committed and pushed as c78d11720b, and `origin/main` matches. It's 02:54. As I checked earlier, nothing else in the queue can finish before 04:00, so I'm not starting any 
+wait: 8
