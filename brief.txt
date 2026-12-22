@@ -1,14 +1,15 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 973（12-22 18:0x センコ）：枠の登録（job-sync の frame-in）が 40 秒で切れる所を直し、959・970…
-sNow: 元を測る（窓・済） (0/6)
-mikomi: 40分 開始 18:09 書いた 18:18 終わり 18:47
-omoteEnd: 18:47 (今の仕事 残り5段（始まり 18:09・見込みを 18:18 に 40分へ書き替え）・順番待ち 12件はまだ始めていないので見込みに入れない（参考：一件 33分＝直近24時間の9枠の中央値）・見込みと実測の比 13.36（直近24時間 2組…)
+subj: 枠 974（12-22 18:1x センコ）：枠ごとの「鈴・受領・始まり・札」の刻を機械が一枚に書き、パネルにも出して、センコの言葉と記録を…
+sNow: 作り（働き手 1・tashikame.md と くわしく） (0/4)
+mikomi: 25分 開始 18:18 書いた 18:26 終わり 18:51
+omoteEnd: 18:51 (今の仕事 残り4段（始まり 18:18・見込み 25分（18:26 に書いた））・順番待ち 11件はまだ始めていないので見込みに入れない（参考：一件 33分＝直近24時間の9枠の中央値）・見込みと実測の比 13.36（直近24時間 2組・参…)
 uraEnd: 18:40 (下請け 2本（1本 15分＝直近24時間 160本の中央値）・雲 0本)
-rl: s 42% sr 21:00 w 18%
+rl: s 43% sr 21:00 w 18%
 fable: 0% リセット 12/28 20:00（API 16:47）
 card: 12/22 18:22:23 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
 ura: 下請け2本動作中（Verify frame 9…・Verify frame 9…）／直近 18:23 Frame 973 fr… 終、18:23 Frame 970 se… 終、18:11 Frame 959 bu… 終／雲 走り0・直近 17:49 公開の後の試し 成功、17:47 自動検査と配信 成功、16:28 …
+temoto: 手元：969・971・973 の reports を取り込む・見込み 18:40
 reply: 2026-12-22 18:25:37 枠 973（12-22 18:0x センコ）：枠の登録（job-sync の f…
-replyBody: The fixes for 973 and 969 are in, and both are now being checked by a separate verifier. **973 (frame-in timing out):** - **Before:** registering a frame took 54.6 seconds, because each run reread all
-wait: 12
+replyBody: The fixes for 973 and 969 are in, and both are now being checked by a separate verifier. **973 (frame-in timing out):** - **Before:** registering a frame took 54.6 seconds, be
+wait: 11
