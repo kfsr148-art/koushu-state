@@ -1,24 +1,25 @@
-刻: 2026-12-22 18:21:26
+刻: 2026-12-22 18:25:37
 件名: 枠 973（12-22 18:0x センコ）：枠の登録（job-sync の frame-in）が 40 秒で切れる所を直し、959・970・971 を段の台帳に載せて、パネルを今の仕事に替える
 
-I'd already written the receipt for 974 at 18:18:36 (rev 2512) and closed its ledger row. 974 is queued to start once 969 and 973 are finished.
+The fixes for 973 and 969 are in, and both are now being checked by a separate verifier.
 
-Where those two stand:
-- **973:** 959 is now in the step ledger, and the panel switched from 958 to 959 at 18:16:45. A helper is fixing why frame-in is slow. Registering 973 itself from the window timed out again after 28 seconds, while the same registration run detached took 8.4 seconds. So there is a second cause besides rereading the ledger files, and I've passed that to the helper. 973's own registration is running detached now; when it finishes I'll check the panel shows 973.
-- **969:** the helper has finished the fix and 8 of its replay checks passed. It is now running the last tests and writing up the report.
+**973 (frame-in timing out):**
+- **Before:** registering a frame took 54.6 seconds, because each run reread all the step-ledger files.
+- **After:** it now reads only files that are new or changed. Registering 973 took 2.1 seconds, and the time estimates it produces came out the same as before the fix.
+- **Panel:** it now shows 973 (since 18:23:46).
+- **959** is registered.
+- **970 and 971** I deliberately left unregistered: both are finished, with their cards already on the bridge.
 
-I couldn't find the heading of 970's card in my latest read. I'll add its passing third verify to the card at the next pause.
+**969 (one place to decide "received?"):** the helper finished the build and all 8 graded tests passed. In the replay of 16:31, the gate now opens at 16:44:30, right after the receipt was written. Before the fix it was still blocking at 16:47:40.
+
+The reports for 959, 969, 970, 971 and 973 are being committed in the background.
+
+When the two verifiers come back, I'll post the 973 and 969 cards, then move on to 974 and then 972.
 
 Remaining:
-1. 973: get the fix back, confirm 973 is registered and the panel shows it, then card it.
-2. 969: tests, report, card.
-3. 974: start after 969 and 973.
-4. 972.
-5. 970: add the third-verify result to its card.
-6. 959: commit, and the leftover scan for leaked keys. The final checks need your API key.
-7. Older backlog:
-   - verifies for 953, 955 and 956
-   - the real scan for 954
-   - verifies and cards for 952 and 960–965
-   - 967's leftover items
-   - committing the reports
+1. 973: verifier result, then card.
+2. 969: verifier result, then card. I still need to capture the panel's red line and add 969's step-ledger snapshot to its record.
+3. 974, then 972.
+4. 970: add the third-verify pass to its card.
+5. 959: the final checks need your YouTube API key.
+6. Older backlog: verifies for 953, 955 and 956; the real history scan for 954; verifies and cards for 952 and 960–965; 967's leftover items.
