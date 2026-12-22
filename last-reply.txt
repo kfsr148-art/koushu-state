@@ -1,11 +1,6 @@
-刻: 2026-12-22 16:46:07
+刻: 2026-12-22 16:47:57
 件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
 
-Every frame in that read now has a receipt, including 968, so bridge-pick reports no open frames.
+I can't move these yet. The bell gate (until 17:01) blocks every tool except bridge reads and job-sync. Starting a frame in job-sync alone, with no helpers or files behind it, would only move the queue on paper.
 
-That exposes a flaw in my 960 gate. It accepts a ledger label only if the frame is still open in the latest bridge-pick. Here the receipt was written before the pick that counts, so 968 is no longer open, and closing the row with frame 968's label is refused. Closing it with `--none` would be false, since a frame did arrive.
-
-My plan:
-- **When the bell gate lifts (17:01):** fix my gate so it also accepts a frame that carries this bell's receipt, using a backup and a fake test. Then close the ledger row with frame 968's label.
-- **After that, as already planned:** finish 958's card, run the verifiers 3 at a time, and hand 968 to a helper.
-- **Until 17:01:** the gate blocks everything except bridge reads, so I'll wait.
+I'll start with 958 once the gate lifts.
