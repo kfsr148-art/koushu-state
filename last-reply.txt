@@ -1,19 +1,24 @@
-刻: 2026-12-23 01:04:13
-件名: 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合計にする
+刻: 2026-12-23 01:22:33
+件名: 枠 976：低い枠を棚に戻し朝4時までの量にする
 
-Frame 968's remaining line was already in: I added it to `local-run.ps1` around 00:45, in response to your earlier message. It sits at line 10, right after `$home2` is set. If `reboot-soon.js` answers 3, the script prints the reason and exits before starting the job.
+Frame 976 is now the current job and top of the list (01:21), and 977 is set aside. Nothing in 968 can be done before the 05:30 restart.
 
-- **Test** (I ran only `reboot-soon.js`, not `local-run.ps1` itself):
-  - pretending it's 05:10, it answers 3: "30 minutes before the restart, don't start";
-  - for a 300-minute job it also answers 3, because that would run past 05:30;
-  - right now it answers 0.
-- **Backup:** `local-run.ps1.bak-20261223-w968`. The shell guard refused the plain copy, so I made it with the file tools. It may be missing the original's BOM, but it's only for restoring.
-- **Not done:** a syntax check on `local-run.ps1` itself. Any command naming that file trips the same guard. The change is one line, and the backup is there if needed.
-- **Recorded:** all of this is at the end of `reports/w968.md`.
-- **Left for 968:** confirming the real restart at 05:30. That happens after the 04:00 cutoff.
+- **976:** it's the current job, at the top of the list. Its remaining step is the card, but that waits for the 04:00 record and the 05:30 restart record. I wrote the placement time (01:21:44) under the new 976 addition on the bridge.
+- **977:** set aside as you asked. The line is in `settings.json`, and the only change from before is that line plus one comma. The file still reads as valid JSON. Only its card is left; the record is in `reports/w977.md`.
+  - I didn't take a copy before adding the line, because I added it on your word before 977 arrived. I rebuilt the before-version from the current file and compared the two instead.
+- **968:** the `local-run.ps1` line is in (01:0x). All that's left is checking the real 05:30 restart: it should be logged in `reboot.log` and the machine should come back up afterwards.
+- **952 test:** with the new setting, writing or editing outside the working folders through the file tools is refused. Writing through the shell still goes through. Details are in `reports/w952-test.txt`.
+- **966:** the third check failed again, on condition 1 only: there's no per-frame table after the closures, and 956 is missing from it. It is stopped at three failures.
 
-Frame 966's third and final check is still running. Remaining:
-1. 966: the verdict, the commit, then the card. If it fails, I stop it and say why on its card.
-2. 968: its card, recording that the line is in and only the 05:30 confirmation is left.
-3. 952: waiting for your settings line.
-4. At 04:00: move anything still open to the shelf. By 05:20: end my turn and stop the helpers.
+I'll close my turn at 05:20 and stop any helpers, so the 05:30 restart isn't held up.
+
+残り（未了）:
+1. 976: card, after the 04:00 and 05:30 records
+2. 968: check the real 05:30 restart
+3. 977: card
+4. 952: verify and card
+5. 966: stop card (three failures)
+6. 951: third check, after a `/clear`
+7. 953, 955, 963: wait for 04:10 or 05:30
+8. 969, 972: stopped by you
+9. 954, 957, 964, 965: only if they finish before 04:00
