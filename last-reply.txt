@@ -1,19 +1,37 @@
-刻: 2026-12-22 17:49:44
-件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
+刻: 2026-12-22 18:15:01
+件名: 枠 959（12-22 11:4x センコ）：YouTube の検索で 958 の一覧に無いチャンネルを拾う（鍵の手前まで作り済み・本人の鍵待ち）
 
-The frame-in profiling run is going, registered as a wait so the watcher wakes me when it ends. The three helpers are still on 969's rewrite, 970's second verifier and 959's build.
+I've already written the receipt for 973 (18:09:39, rev 2508) and closed its ledger row. Work is in the order you asked: 971 is done, 973 is running now, and 972 waits until 973 is finished.
 
-Here's what I've learned about the frame-in hang so far. The dry run alone stalls past 25 seconds, so it isn't about writing files. No child call over 5 seconds was ever logged, and the slow-run line is never written because the timeout kills the process first. The profile will show which function it's stuck in. That cause is what's blocking 959's and 969's registrations, and it answers your stop hook's "start the oldest untouched frame".
+**971 (done):**
+- I closed the ledger rows for the 15:50 and 16:51 watcher notices, with reasons. The 15:50 one was folded into 967; the 16:51 one was settled by 958's card.
+- 969 is now in the step ledger. Its registration ran detached and took 54.6 seconds.
+- 「急ぎが割り込めない」 no longer appears in state.json (as of 18:03:49).
+- The card is posted on the bridge (rev 2509).
+
+**973 (in progress):**
+1. **Why frame-in times out:** I measured it with a CPU profile. Of the 54.6 seconds, 46.8 are spent in the estimate step (job-sync.js:593), which rereads all 429 step-ledger files every time, at about 110ms per file. A helper is now changing it to reuse a saved copy of what it read, rather than just extending the timeout. They'll record the time before and after, and check the estimate figures come out the same.
+2. **Why 959, 970 and 971 weren't in the step ledger:**
+   - 959: its registration at 17:00 timed out. 959 isn't finished (it's waiting on your key), so I'm registering it now, detached.
+   - 970: it's not registered and I'm leaving it that way. It passed its third verify, so it counts as done. I'll add that result to its card.
+   - 971: also done, with its card posted.
+3. **The panel:** once these registrations land, I'll check that the panel shows the frame being worked on, using state.json.
+
+**Other work still running:**
+- The 969 helper is continuing its tests and write-up.
+- 959 is built up to the point where it needs the key, and all 24 of its tests pass.
+
+**959 needs one thing from you:** create a YouTube Data API key and save it as a single line in `C:/Users/user/.claude/local-only/yt-api-key.txt` on the VAIO. If Google asks you to register a payment method, stop there and don't continue.
 
 Remaining:
-1. Frame-in profile: read the result and fix the cause, then register 959 and 969.
-2. 969's rewrite, then its verifier and card.
-3. 970's second verifier, then its card.
-4. 959's build, then its verifier and card.
-5. 956's third verifier, then its card.
-6. 954: run the real history scan, then its card.
-7. Second verifiers and cards for 953 and 955.
-8. Verifiers and cards for 952, 960, 962, 963, 964 and 965.
-9. 967's open conditions (6 and 7) and timing inside `turn-mark.js`.
-10. Confirm the detached commit and push, then commit the newer reports.
-11. Tomorrow morning: the 05:30 reboot and 958's 07:00 run.
+1. 973: get the helper's fix back, confirm 959 is in the step ledger, and check the panel switches over.
+2. 969: tests, write-up and card.
+3. 970: add the third-verify pass to its card.
+4. 959: commit the reports and finish the scan for leaked keys. The final checks wait for your key.
+5. 972.
+6. Still open from earlier:
+   - verifies for 956, 953 and 955
+   - the real history scan for 954
+   - verifies and cards for 952 and 960–965
+   - 967's leftover items
+   - committing the newer reports
