@@ -1,25 +1,25 @@
-刻: 2026-12-22 21:03:06
+刻: 2026-12-22 21:17:03
 件名: 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す
 
-975 passed its second verification, and its close-out is now running in the background. When it finishes, I'll close the automatic "975 is 33 minutes late" frame from 20:55. The delay came from the first verification failing, which added a fix step and a second verification. Nothing was broken.
+I won't push the sheet by hand. Pushes that run fresh with each notice reload `git-push.ps1` and carry the sheet: those happened at 19:10, 20:21, 20:44 and 20:49. So the next notice will carry the 21:12 sheet.
 
-**969 failed its fifth verification.** The bridge reader now accepts all 10 real pages, but the gate is too loose:
-- **Gate opens on a partial read:** a read that has only the last page, or only the last few pages, still counts as complete and opens the gate. A frame sitting on an earlier page could then slip past without a receipt.
-- **Gate may stay shut on a full read:** when a page break falls inside a doubly nested list, the check may fail to see the pages as connected. That hasn't been confirmed on a real page.
-- **Copy of the stop line:** the 16:31 and 17:02 replays still use hand-written values. Also, 60 seconds is too early for the stop-line copy, because that line only appears after about 3 minutes of the window sitting idle.
+974 is held until 969's bridge reader fix is done, for two reasons:
+- **The order line.** The condition 2 order line needs a small addition to the bridge reader, which 969's helper is editing now. A third verification would fail on that point anyway.
+- **The 「くわしく」 copy.** The panel copy the helper captured was taken before the bell-time column was added. It needs retaking after the push.
 
-The helper is fixing all of this now.
-
-**972 failed its sixth verification.** Whether a red is cleared still depends on when the 3-minute check happens to land. A real run that starts 14–22 minutes after registering can be missed, and that has happened before. There is also a case where a run that was never picked up still gets its red cleared. The helper is making the decision independent of check timing, and adding a test of how each run was started (by a push or by hand).
-
-**974's second verification is still running.**
+Running now:
+- 969's sixth fix;
+- 972's seventh verification. Its fix now waits a full 30 minutes before deciding whether to clear a red, and only treats push-started runs as the expected run. Hand-started runs keep their red.
 
 Remaining:
-1. 975: card-out result, then close the 20:55 "late" frame.
-2. 969: the sixth fix, then a sixth verification, a real copy of the stop line, the commit and the card.
-3. 972: the seventh fix, then a seventh verification, closing shelf item 102, and the card.
-4. 974: second verification result, the order line once the bridge reader changes are done, and the card.
-5. Commit the reports. The 969 fifth and 972 sixth verification reports still need saving as files.
-6. 960 (parked), 964 and 965, and three 12:38–12:47 ledger rows labeled with a file path.
-7. The older backlog: 952, 961–963, verifications for 953, 955 and 956, the 954 history scan, and 967's leftovers.
-8. 959 needs your YouTube API key.
+1. 969: the sixth fix, then a verification, the stop-line copy, the commit and the card.
+2. 972: the verification result, closing shelf item 102, and the card.
+3. 974: after 969 is done:
+   - add the order line;
+   - retake the 「くわしく」 copy;
+   - run the third verification;
+   - post the card.
+4. Commit and push the reports.
+5. 960 (parked), 964, 965, and the three mislabeled ledger rows.
+6. Older backlog: 952, 961–963, verifications for 953, 955 and 956, the 954 scan, and 967's leftovers.
+7. 959 needs your YouTube API key.
