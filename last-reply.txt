@@ -1,28 +1,6 @@
-刻: 2026-12-22 21:18:38
-件名: 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す
+刻: 2026-12-22 21:23:19
+件名: 枠 951（12-22 11:3x センコ）：裏取りが不合格なら直して確かめ直すのを繰り返し、3 回通らなければ止めて知らせる
 
-969's sixth fix is in. It touched the bridge reader in three ways:
-- A read now counts only if it includes the first page of the bridge, so a read of just the last or later pages no longer opens the gate.
-- The page-connection check now works however deep the nested lists are at a page break.
-- The 16:31 and 17:02 replays now run real-shaped pages through the reader instead of hand-written values.
+The notice watcher (watch-notify) stalled for 8 minutes and was restarted automatically at 21:22. That's the second time tonight, after 20:50. I've marked the inbox line handled and will note both restarts on the next card.
 
-All 31 tests pass. On the 10 real pages from 18:53, the read still counts as complete. The sixth verification is running.
-
-The 21:15 nudge to bring 960 back is marked handled but not acted on. You told me to leave 960 for later, so it stays parked.
-
-Running now:
-- 969's sixth verification;
-- 972's seventh verification.
-
-Remaining:
-1. 969: the verification result, then a copy of the panel's stop line at the next real stop (after 3 minutes idle), the commit and the card.
-2. 972: the verification result, closing shelf item 102, and the card.
-3. 974: after 969 is done:
-   - add the order line to the bridge reader;
-   - retake the 「くわしく」 copy;
-   - run the third verification;
-   - post the card.
-4. Commit and push the uncommitted reports.
-5. 960 (parked), 964 and 965, and three 12:38–12:47 ledger rows labeled with a file path.
-6. Older backlog: 952, 961–963, the verifications for 953, 955 and 956, the 954 history scan, and 967's leftovers.
-7. 959 needs your YouTube API key.
+Three helpers are still running: 969's sixth check, 972's seventh check, and gathering 951's evidence. I'll pick up each one as it reports back.
