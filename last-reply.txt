@@ -1,25 +1,16 @@
-刻: 2026-12-22 18:25:37
-件名: 枠 973（12-22 18:0x センコ）：枠の登録（job-sync の frame-in）が 40 秒で切れる所を直し、959・970・971 を段の台帳に載せて、パネルを今の仕事に替える
+刻: 2026-12-22 18:28:52
+件名: 枠 974（12-22 18:1x センコ）：枠ごとの「鈴・受領・始まり・札」の刻を機械が一枚に書き、パネルにも出して、センコの言葉と記録を突き合わせられるようにする
 
-The fixes for 973 and 969 are in, and both are now being checked by a separate verifier.
+974's build has started. Three helpers are now running, which is the limit: the 969 verifier, the 973 verifier, and the 974 build.
 
-**973 (frame-in timing out):**
-- **Before:** registering a frame took 54.6 seconds, because each run reread all the step-ledger files.
-- **After:** it now reads only files that are new or changed. Registering 973 took 2.1 seconds, and the time estimates it produces came out the same as before the fix.
-- **Panel:** it now shows 973 (since 18:23:46).
-- **959** is registered.
-- **970 and 971** I deliberately left unregistered: both are finished, with their cards already on the bridge.
-
-**969 (one place to decide "received?"):** the helper finished the build and all 8 graded tests passed. In the replay of 16:31, the gate now opens at 16:44:30, right after the receipt was written. Before the fix it was still blocking at 16:47:40.
-
-The reports for 959, 969, 970, 971 and 973 are being committed in the background.
-
-When the two verifiers come back, I'll post the 973 and 969 cards, then move on to 974 and then 972.
+One problem remains. After the 973 fix, registering 974 from the window still timed out at over 30 seconds, even though run detached it takes about 2 seconds. Registering from the window is still slow, so I'm running 974's registration detached with a profile. The 973 verifier will compare those numbers before 973 is counted as done.
 
 Remaining:
-1. 973: verifier result, then card.
-2. 969: verifier result, then card. I still need to capture the panel's red line and add 969's step-ledger snapshot to its record.
-3. 974, then 972.
-4. 970: add the third-verify pass to its card.
-5. 959: the final checks need your YouTube API key.
-6. Older backlog: verifies for 953, 955 and 956; the real history scan for 954; verifies and cards for 952 and 960–965; 967's leftover items.
+1. 973: get the verifier's result. If calling frame-in from the window is still slow, I'll write the cause on the card and fix it.
+2. 969: get the verifier's result and post the card.
+3. 974: helper is building; registration is running detached.
+4. Then 972.
+5. The reports commit for 969, 971, 973 and 959 is running in the background.
+6. 970: add its passing third verify to its card.
+7. 959: the final checks need your YouTube API key.
+8. 9 received frames are still untouched, starting with 960: verifies and cards for 952 and 960–965, plus verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items. I'll start these as helper slots free up.
