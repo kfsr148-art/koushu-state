@@ -1,8 +1,4 @@
-刻: 2026-12-22 10:33:58
-件名: 枠 947（12-22 08:0x センコ）：札の前に書き換えの道具を持たない別の係が済みを確かめる（棚 #87）・段が残った枠を自動で済みにしない・/goal を一度試す
+刻: 2026-12-22 11:05:53
+件名: 枠 946（12-22 08:0x センコ）：T1・T3・T4 のしくじりを本物と数え違いに分け、本物はフックか台本で手前で止める
 
-The panel shows "working" while the window is stopped because `busy.txt` still lists the second uradori check as running, though it finished at about 10:17. The panel's state is only rewritten from the live background-task list when a turn ends. The last turn end that did that was when I started the second check, so the panel has kept counting it ever since. Ending this turn should clear the stale entry. I haven't confirmed the panel actually returns to idle.
-
-There is a second, smaller fault: the `busy.txt` subject line reads "Create a file named out.txt…". That came from the `/goal` trial: the nested `claude -p` run fired the same hooks and overwrote the subject. It came from that one trial, and I won't repeat it.
-
-I marked that inbox line done; 1 unread inbox item remains. Frame 947 is complete, and the queued jobs (frames 946 and 948 among them) come next.
+The commit is still running in its pre-commit hook, and the review agent is still checking. I'll continue once both finish.
