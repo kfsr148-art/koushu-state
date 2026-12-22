@@ -1,15 +1,15 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-12-22 09:45（日本時間）
-見る範囲：直近90日の commit 536 件・ファイル 16 本
+書いた刻：2026-12-22 23:14（日本時間）
+見る範囲：直近90日の commit 538 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
-- panel-ver.txt → panel.html｜100%（222／222）
+- panel-ver.txt → panel.html｜100%（223／223）
 - ver.txt → koushu-handan.html｜100%（189／189）
-- panel-core.js → panel-ver.txt｜100%（156／156）
-- panel-core.js → panel.html｜100%（156／156）
+- panel-core.js → panel-ver.txt｜100%（157／157）
+- panel-core.js → panel.html｜100%（157／157）
 - serifu.txt → koushu-handan.html｜99%（163／164）
 - serifu-adv.txt → serifu.txt｜99%（162／164）
 - serifu.txt → serifu-adv.txt｜99%（162／164）
@@ -17,24 +17,24 @@
 - serifu.txt → ver.txt｜97%（159／164）
 - koushu-handan.html → ver.txt｜96%（189／196）
 - serifu-adv.txt → ver.txt｜96%（157／164）
-- panel.html → panel-ver.txt｜95%（222／234）
-- panel-core.js → panel-check.js｜87%（136／156）
-- panel-check.js → panel.html｜86%（175／204）
+- panel.html → panel-ver.txt｜95%（223／235）
+- panel-core.js → panel-check.js｜87%（137／157）
+- panel-check.js → panel.html｜86%（176／205）
 - advice-tone-core.js → koushu-handan.html｜86%（42／49）
 - ver.txt → serifu.txt｜84%（159／189）
-- panel-check.js → panel-ver.txt｜84%（171／204）
+- panel-check.js → panel-ver.txt｜84%（172／205）
 - koushu-handan.html → serifu.txt｜83%（163／196）
 - ver.txt → serifu-adv.txt｜83%（157／189）
 - koushu-handan.html → serifu-adv.txt｜82%（161／196）
 - advice-tone-core.js → serifu-adv.txt｜80%（39／49）
 - advice-tone-core.js → serifu.txt｜80%（39／49）
-- panel-view.js → panel-check.js｜78%（52／67）
 - advice-tone-core.js → ver.txt｜78%（38／49）
-- panel-ver.txt → panel-check.js｜77%（171／222）
-- panel-view.js → panel-ver.txt｜76%（51／67）
-- panel-view.js → panel.html｜76%（51／67）
-- panel.html → panel-check.js｜75%（175／234）
-- panel-ver.txt → panel-core.js｜70%（156／222）
+- panel-ver.txt → panel-check.js｜77%（172／223）
+- panel-view.js → panel-check.js｜76%（52／68）
+- panel-view.js → panel-ver.txt｜75%（51／68）
+- panel-view.js → panel.html｜75%（51／68）
+- panel.html → panel-check.js｜75%（176／235）
+- panel-ver.txt → panel-core.js｜70%（157／223）
 
 ## 直近3日の直しで、片方だけ変わった物（A→B が8割以上の組で、A だけ変わった commit）
 
@@ -43,6 +43,3 @@
 - 12/20 03:44 e186ca835 枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告｜serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 96% で一緒）
 - 12/20 01:47 b9ed9196e 枠 927・928：終了予定に雲の待ちの残りを足す・ほかの枠の待ちは数えない／札の前の門の報告｜panel-check.js は変わったが panel.html は変わっていない（いつもは 86% で一緒）
 - 12/20 01:47 b9ed9196e 枠 927・928：終了予定に雲の待ちの残りを足す・ほかの枠の待ちは数えない／札の前の門の報告｜panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84% で一緒）
-- 12/19 20:26 3e95619e3 v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）｜serifu.txt は変わったが serifu-adv.txt は変わっていない（いつもは 99% で一緒）
-- 12/19 20:26 3e95619e3 v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）｜ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 83% で一緒）
-- 12/19 20:26 3e95619e3 v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）｜koushu-handan.html は変わったが serifu-adv.txt は変わっていない（いつもは 82% で一緒）

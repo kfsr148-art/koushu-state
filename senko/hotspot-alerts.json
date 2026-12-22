@@ -1,20 +1,6 @@
 {
- "at": 1797900314,
- "third": [
-  {
-   "key": "panel.html｜function sfAdd｜1797673229",
-   "file": "panel.html",
-   "part": "function sfAdd",
-   "n": 3,
-   "nAll": 7,
-   "nAdd": 4,
-   "why": [
-    "panel v342 枠 856・860：送りの付け替えを戻す（ntfy は Sec-Fetch-Site: cross-site の送りを全部 403・付け替えても通らない）・使",
-    "panel v351 枠 882・883・884：四段目の四つ目に「掘り出し」（押した時だけ雲が新しい道具・やり方を掘って知らせで返す・台本だけ・掘り先は毎回の記録で直す）",
-    "panel v358（枠 900）：訳す・要点が送れない時は受け口の落ち方の訳を釦と異変に出す・12秒で切る"
-   ]
-  }
- ],
+ "at": 1797948853,
+ "third": [],
  "oneSided": [
   {
    "key": "e186ca835｜serifu.txt",
@@ -55,30 +41,6 @@
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
    "conf": 84
-  },
-  {
-   "key": "3e95619e3｜serifu-adv.txt",
-   "sha": "3e95619e3",
-   "s": "v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）",
-   "changed": "serifu.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 99
-  },
-  {
-   "key": "3e95619e3｜serifu-adv.txt",
-   "sha": "3e95619e3",
-   "s": "v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）",
-   "changed": "ver.txt",
-   "missing": "serifu-adv.txt",
-   "conf": 83
-  },
-  {
-   "key": "3e95619e3｜serifu-adv.txt",
-   "sha": "3e95619e3",
-   "s": "v1645 枠 910（棚85）：判定を押したらすぐ小窓が替わるよう、前に通った番地へ先に送る（届かない時だけ番地を取り直す）",
-   "changed": "koushu-handan.html",
-   "missing": "serifu-adv.txt",
-   "conf": 82
   }
  ]
 }
