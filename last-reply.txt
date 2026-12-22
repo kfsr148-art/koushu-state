@@ -1,13 +1,11 @@
-刻: 2026-12-22 23:29:20
+刻: 2026-12-22 23:30:33
 件名: 枠 951（12-22 11:3x センコ）：裏取りが不合格なら直して確かめ直すのを繰り返し、3 回通らなければ止めて知らせる
 
-I'm on frame 951, and it isn't finished yet. The verifier is now running its second check, and I'll pick up the result when it reports back.
+Frame 974's card-out run finished cleanly (exit code 0), so 974 is closed and I've ticked its inbox line.
 
-- **Condition 3 (the failure count must carry over after the conversation is cleared):** there was a real `/clear` at 23:23 today, the one that started this session. Frame 951 was picked back up from its saved steps afterwards, so the step list carried over. The failure count has not been shown to carry over yet. The log of verifier results has no failed entry for 951, 969 or 972 from before the clear, because 951's first check never went through the normal card-out.
-- **How it gets met:** this second check goes through card-out, so its verdict lands in that log. If it fails, the count is 1 and fix steps get added. A verdict after the next `/clear` would then show the count continuing. I added a section saying this to the end of `reports/w951.md`.
-- **Step 3 (comparing usage between the first and second check):** marked done. That condition already passed in the first check.
+Frame 951 can't post its card until the verifier's second check comes back, because card-out needs that verdict. I'll continue when it reports.
 
 Remaining:
-1. 951: read the second check's verdict, run card-out with it, then post the card or do the fix steps.
-2. 972: the job to commit 972's workflow changes and records failed (22:25). Its log needs reading.
-3. 969, 950 and 974: unfinished work on each, and inbox items still to tick off.
+1. 951: the second check's verdict, then card-out, then either the card or the fix steps.
+2. 972: read the log of its failed commit run (22:25).
+3. 969 and 950: unfinished work on each, and 37 older inbox items still to tick off.
