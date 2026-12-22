@@ -1,11 +1,10 @@
-刻: 2026-12-22 15:16:03
+刻: 2026-12-22 15:19:34
 件名: 枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す
 
-The first commit run is still in its push step. Its wait is registered, and I'll rerun the commit once it ends. 959's intake waits until 967's card is out.
+Status (作業中, about 15:20 on the VAIO clock): 967 is still the current job. Its verifier is running, and the card goes out once its result comes back.
 
-Status (作業中, about 15:15 on the VAIO clock):
-- **967 first:** at 15:00 you said 967 must come before the YouTube work. 958 is parked with a note of where it stopped, and 967 is current again.
-  - Your three additions are received on the bridge.
-- **Fix for the urgent ordering:** frame-in now refuses to stack a non-urgent frame on top of an urgent job until that job's card is out. Fake test: refused without `--force`, passed with it, and an urgent-over-urgent frame is still allowed.
-- **Slow watcher at 14:31–14:52:** this lined up with two heavy repo reads I had running myself, a 28-minute `git status` and the 954 full-history scan. I stopped both by 14:50. Free memory stayed above 3,000 MB.
-- **Next:** 967's verifier is running now, and its card comes next. After that I'll go back to 958, then take in 959 and 965.
+- **965:** its helper finished the 6 items (panel v367 built, shelf-start marks narrowed from 12 to 2). Nothing is pushed yet. Per your 15:00 instruction, I'm leaving its intake (the static panel check, commit and push) until after 967's card.
+- **959 frame-in:** I tried it once to answer the waiting-frames hook. It timed out without changing anything, and the current job is still 967.
+- **Inbox:** I marked the 3 bridge bells, the 2 reminders and the "965 helper fell" line (it had not fallen) as done.
+
+Waiting on: 967's verifier.
