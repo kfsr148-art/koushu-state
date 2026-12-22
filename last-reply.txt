@@ -1,10 +1,16 @@
-刻: 2026-12-22 14:55:02
+刻: 2026-12-22 14:58:12
 件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
 
-I marked 12 handled inbox lines done.
+Status (作業中, about 15:00 on the VAIO clock):
 
-Status (作業中, about 14:55 on the VAIO clock):
-- **958:** now the current job; its verifier is checking the conditions.
-- **959 and 965:** helpers are still running.
-- **Commit:** still slow, holding the repo lock, but its CPU time keeps rising.
-- **Next:** waits are registered for all of these. I'll card 958 when its verdict returns, then go on to the other finished frames.
+- **963 and 958:** both are built, and each verifier failed them on the honest point that real-world records don't exist yet. For 963 that is the screen keyboard actually opening; for 958 it is two real days of pickup.
+  - Both reports are corrected. 958's two daily tasks now also run on battery.
+  - Neither gets a card yet. Each re-check waits until its record can exist: the next restart or osk closed for 963, 12-24 and 12-25 for 958.
+- **Possible leak:** the 958 verifier found an old notice topic name in the public file `reports/通知の宛先-1-2.md`, dated 08-30. It matches none of the three topics in use now, so I left the file alone; editing it would not remove the name from git history anyway. This goes on the card as one line, so you can decide whether that old topic needs retiring.
+- **Running:** helpers for 959 and 965, and the slow commit (still holding the repo lock). Waits are registered.
+
+Remaining:
+1. Cards for 952–956, 960, 962 and 964 (verifier first).
+2. 959 and 965 results, then 957 and the rest of 966.
+3. Re-checks for 950 and 951. The 963 run above is the real fail→fix→re-check case 951 needs.
+4. Rerun the 954 history scan.
