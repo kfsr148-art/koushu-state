@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と、一枠で起こす下請けの上限
-sNow: 裏取りをし直す（2回目から：不合格だった条件・直しで触った所・前に合格した条件を壊していないかを頼み書きに書く） (5/7)
-mikomi: 15分 開始 11:33 書いた 13:21 終わり 13:43
-omoteEnd: 13:43 (今の仕事 残り2段（始まり 11:33・見込み 15分（13:21 に書いた）・段+3×3.8分）・順番待ち 10件はまだ始めていないので見込みに入れない（参考：一件 30.3分＝直近24時間の7枠の中央値）・見込みと実測の比 15.66（…)
+subj: 枠 951（12-22 11:3x センコ）：裏取りが不合格なら直して確かめ直すのを繰り返し、3 回通らなければ止めて知らせる
+sNow: 直す所を作る（card-out の不合格の数え・段を足す・3 回で止める） (0/4)
+mikomi: 19分 開始 11:33 書いた 13:37 終わり 13:56
+omoteEnd: 13:56 (今の仕事 残り4段（始まり 11:33・見込み 19分（13:37 に書いた））・順番待ち 10件はまだ始めていないので見込みに入れない（参考：一件 30.3分＝直近24時間の7枠の中央値）・見込みと実測の比 15.66（直近24時間 1組…)
 uraEnd: なし (下請け 0本（1本 15分＝直近24時間 90本の中央値）・雲 0本)
 rl: s 25% sr 16:00 w 10%
 fable: 0% リセット 12/28 20:00（API 13:26）
 card: 12/22 13:32:52 ✅ 終わりました（返事不要） / 見込み 18 分（拾うまで 7・手 10・雲の待ち 1）→実測 321 分（拾うまで 6・手 29・…
 ura: 下請け動作0／直近 13:34 Write gate-u… 終、13:31 Verify frame… 終、13:24 Count frames… 終／雲 走り0・直近 13:24 止まりの鈴 成功、13:24 公開の後の試し 成功、13:22 自動検査と配信 成功
 reply: 2026-12-22 13:15:33 枠 948：今：947 の確かめ役を通す・札（Closes #93）
-replyBody: The commit is still writing; it has no hook or child process. This repo is slow because the working folder holds over 35,000 old voice files that aren't committed, and the earlier 948 commit was
+replyBody: The commit is still writing; it has no hook or child process. This repo is slow because the working folder holds over 35,000 old voice files that aren't committed, and the earlier 948 commit was just 
 wait: 10
