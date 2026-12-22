@@ -1,11 +1,4 @@
-刻: 2026-12-22 23:30:33
-件名: 枠 951（12-22 11:3x センコ）：裏取りが不合格なら直して確かめ直すのを繰り返し、3 回通らなければ止めて知らせる
+刻: 2026-12-22 23:45:37
+件名: 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合計にする
 
-Frame 974's card-out run finished cleanly (exit code 0), so 974 is closed and I've ticked its inbox line.
-
-Frame 951 can't post its card until the verifier's second check comes back, because card-out needs that verdict. I'll continue when it reports.
-
-Remaining:
-1. 951: the second check's verdict, then card-out, then either the card or the fix steps.
-2. 972: read the log of its failed commit run (22:25).
-3. 969 and 950: unfinished work on each, and 37 older inbox items still to tick off.
+Frame 966's ledger step is still with the helper, so I'm not touching those files meanwhile. I'll pick it up when it reports back.
