@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 948：今：947 の確かめ役を通す・札（Closes #93）
 sNow: 947 の確かめ役を通す・札（Closes #93） (5/6)
 mikomi: 2分 開始 08:00 書いた 13:08 終わり 13:19
@@ -9,6 +9,7 @@ rl: s 22% sr 16:00 w 10%
 fable: 0% リセット 12/28 20:00（API 12:53）
 card: 12/22 12:43:17 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 13:05 Verify frame… 終、13:02 Re-verify fr… 終、12:25 uradori chec… 終／雲 走り0・直近 12:38 公開の後の試し 成功、12:37 自動検査と配信 成功、11:50 公開の後の試し 成功
-reply: 2026-12-22 12:31:02 枠 948：今：947 の確かめ役を通す・札（Closes #93）
-replyBody: The commit is still running (it holds the git lock, probably inside the slow pre-commit hook), and the token re-measure hasn't finished. Both are registered waits, so I'm ending the turn. I'll finish 
+temoto: 手元：枠 948 仕上げの commit（Closes #93）・見込み 13:16
+reply: 2026-12-22 13:10:12 枠 948：今：947 の確かめ役を通す・札（Closes #93）
+replyBody: The 948 commit is still going (git is slow in this repo). It's registered as an outside wait, so the watcher will wake me when it finishes. - **961 (daily backup) is done.** It hadn't pushed since 12-
 wait: 8
