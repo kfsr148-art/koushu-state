@@ -1,16 +1,16 @@
-刻: 2026-12-22 18:28:52
+刻: 2026-12-22 18:31:58
 件名: 枠 974（12-22 18:1x センコ）：枠ごとの「鈴・受領・始まり・札」の刻を機械が一枚に書き、パネルにも出して、センコの言葉と記録を突き合わせられるようにする
 
-974's build has started. Three helpers are now running, which is the limit: the 969 verifier, the 973 verifier, and the 974 build.
+974 is now registered in the step ledger: run detached, it took 9.9 seconds. The fix for the file rereading worked, since that step no longer shows in the profile. The remaining time is ordinary file reads elsewhere.
 
-One problem remains. After the 973 fix, registering 974 from the window still timed out at over 30 seconds, even though run detached it takes about 2 seconds. Registering from the window is still slow, so I'm running 974's registration detached with a profile. The 973 verifier will compare those numbers before 973 is counted as done.
+Registering from the window is still not fixed. The same command run there timed out after more than 30 seconds. I've given the 973 verifier both timings, so it will judge 973's first condition knowing the window case still fails.
 
 Remaining:
-1. 973: get the verifier's result. If calling frame-in from the window is still slow, I'll write the cause on the card and fix it.
-2. 969: get the verifier's result and post the card.
-3. 974: helper is building; registration is running detached.
-4. Then 972.
-5. The reports commit for 969, 971, 973 and 959 is running in the background.
-6. 970: add its passing third verify to its card.
-7. 959: the final checks need your YouTube API key.
-8. 9 received frames are still untouched, starting with 960: verifies and cards for 952 and 960–965, plus verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items. I'll start these as helper slots free up.
+1. 973: verifier result, then the card. If it fails because of the window timeout, I'll find the remaining cause and fix it.
+2. 969: verifier result, then the card.
+3. 974: helper is building it.
+4. 972.
+5. The background commit of the reports (still running).
+6. 970: add the third verify's pass to its card.
+7. 959: final checks need your YouTube API key.
+8. Frames received but not started, beginning with 960: 952 and 960–965, plus the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftovers. I'll start these as helper slots free up.
