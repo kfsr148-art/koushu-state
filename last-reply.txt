@@ -1,12 +1,11 @@
-刻: 2026-12-22 16:44:47
+刻: 2026-12-22 16:46:07
 件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
 
-The receipts for 968 and the 967 addition are on the bridge. But `bridge-ledger.js` refused to close the bell's ledger row. That refusal is the 960 gate I built myself: it requires a full bridge read through bridge-pick within the last 30 minutes. bridge-pick can't read the partial pages I used. Meanwhile the unreceived-bell gate blocks the page helper I'd need to chain a full read.
+Every frame in that read now has a receipt, including 968, so bridge-pick reports no open frames.
 
-I won't route around either gate. The unreceived-bell gate lifts at 17:01, 30 minutes after the bell. Then I'll do the full read, close the ledger row, and continue.
+That exposes a flaw in my 960 gate. It accepts a ledger label only if the frame is still open in the latest bridge-pick. Here the receipt was written before the pick that counts, so 968 is no longer open, and closing the row with frame 968's label is refused. Closing it with `--none` would be false, since a frame did arrive.
 
-Plan once that's closed:
-1. Finish 958's card. Its re-verify already ran: the only open conditions wait on the real runs on 12-23 to 12-25, so the card will say exactly that.
-2. Run verifiers in parallel (3 at a time) for 952, 953, 954, 955, 956, 959, 963 and 964, then put out cards for the ones that pass.
-3. Hand frame 968 (skipping the 05:30 reboot) to a helper, since it overlaps no other frame.
-4. Alongside these, work on 967's remaining items: why I sat waiting from 16:16, and timing each step inside `turn-mark.js`. Per your rule, no Defender exclusion.
+My plan:
+- **When the bell gate lifts (17:01):** fix my gate so it also accepts a frame that carries this bell's receipt, using a backup and a fake test. Then close the ledger row with frame 968's label.
+- **After that, as already planned:** finish 958's card, run the verifiers 3 at a time, and hand 968 to a helper.
+- **Until 17:01:** the gate blocks everything except bridge reads, so I'll wait.
