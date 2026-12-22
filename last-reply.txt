@@ -1,9 +1,26 @@
-刻: 2026-12-22 22:03:51
+刻: 2026-12-22 22:15:19
 件名: 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と、一枠で起こす下請けの上限
 
-At 22:00 the stuck-job watcher said to bring 951 back. I left it parked. There has still been no real `/clear` since this morning (the last record is from 10:17), so 951's condition 3 can't be shown yet. Bringing it back now would just bounce it off the same gap.
+Frame 950 is closed: its card is on the bridge and card-out finished at 22:14. Its ledger row is still open. That's intended: 950 and 951 came in on the same bell and share one row, which closes once 951 finishes. I also closed the 22:03 "950 overran its estimate" flag.
+
+Both overrun flags tonight (975 at 20:55, 950 at 22:03) had the same cause: the fix and re-check steps added after a failed verification get no time estimate. A helper is fixing that in `job-sync.js`. It will compare options first and won't weaken the stuck-job watcher.
 
 Running now:
-- 972: the fix
-- 969: seventh verification
-- 950: third verification
+- 972: ninth verification. I'm holding the workflow push until it's back.
+- 969: eighth fix.
+- The time-estimate fix.
+
+Remaining:
+1. 972: verification result, push the commit, one real marked run, close shelf item 102, and the card.
+2. 969: the fix, an eighth verification, a copy of the stop line from a real stop, and the card.
+3. The time-estimate fix: result and a check.
+4. 974, once 969 is done:
+   - add the order line;
+   - retake the 「くわしく」 copy;
+   - run the third verification;
+   - post the card.
+5. 951: parked until the next real `/clear`.
+6. Five mislabeled ledger rows: they need a proper way to relabel.
+7. 960: parked.
+8. Older backlog: 952, 961–965, the verifications for 953, 955 and 956, the 954 history scan, and 967's leftovers.
+9. 959: needs your YouTube API key.
