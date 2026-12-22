@@ -1,16 +1,11 @@
-刻: 2026-12-22 14:58:12
-件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
+刻: 2026-12-22 15:16:03
+件名: 枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す
 
-Status (作業中, about 15:00 on the VAIO clock):
+The first commit run is still in its push step. Its wait is registered, and I'll rerun the commit once it ends. 959's intake waits until 967's card is out.
 
-- **963 and 958:** both are built, and each verifier failed them on the honest point that real-world records don't exist yet. For 963 that is the screen keyboard actually opening; for 958 it is two real days of pickup.
-  - Both reports are corrected. 958's two daily tasks now also run on battery.
-  - Neither gets a card yet. Each re-check waits until its record can exist: the next restart or osk closed for 963, 12-24 and 12-25 for 958.
-- **Possible leak:** the 958 verifier found an old notice topic name in the public file `reports/通知の宛先-1-2.md`, dated 08-30. It matches none of the three topics in use now, so I left the file alone; editing it would not remove the name from git history anyway. This goes on the card as one line, so you can decide whether that old topic needs retiring.
-- **Running:** helpers for 959 and 965, and the slow commit (still holding the repo lock). Waits are registered.
-
-Remaining:
-1. Cards for 952–956, 960, 962 and 964 (verifier first).
-2. 959 and 965 results, then 957 and the rest of 966.
-3. Re-checks for 950 and 951. The 963 run above is the real fail→fix→re-check case 951 needs.
-4. Rerun the 954 history scan.
+Status (作業中, about 15:15 on the VAIO clock):
+- **967 first:** at 15:00 you said 967 must come before the YouTube work. 958 is parked with a note of where it stopped, and 967 is current again.
+  - Your three additions are received on the bridge.
+- **Fix for the urgent ordering:** frame-in now refuses to stack a non-urgent frame on top of an urgent job until that job's card is out. Fake test: refused without `--force`, passed with it, and an urgent-over-urgent frame is still allowed.
+- **Slow watcher at 14:31–14:52:** this lined up with two heavy repo reads I had running myself, a 28-minute `git status` and the 954 full-history scan. I stopped both by 14:50. Free memory stayed above 3,000 MB.
+- **Next:** 967's verifier is running now, and its card comes next. After that I'll go back to 958, then take in 959 and 965.
