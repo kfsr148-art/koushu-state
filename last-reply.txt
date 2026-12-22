@@ -1,16 +1,20 @@
-刻: 2026-12-22 17:29:20
+刻: 2026-12-22 17:37:17
 件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
 
-Three helpers are running: 970's build, 954's second verifier, and 956's skill run with its before/after comparison.
+The three helper slots are full: 970's verifier, 969's rewrite, and 956's second verifier.
 
-- **956:** verifier failed. The skill table passes; the run record and the before/after comparison don't exist yet, so the helper is now producing both.
-- **Commit:** today's reports aren't in yet. The git command is still running in the background, so I'll confirm it landed and push once it finishes, without starting a second one.
+- **970:** card is on the bridge with the copy-ready table format. Starting with the next bell, Senko has to write the comparison table in the same push as the bell, or the bell gets sent back. I'm not restarting the inbox watcher: the restart rule only covers phone-gate, and 970 forbids stopping watchers. The watcher picks up the new code at the 05:30 reboot. Until then, a bell without a table may reach me as a duplicate, which is harmless.
+- **969:** the rewrite has started on the helper that built 970. It starts from the table I drafted and makes everything read a single "received?" answer, including stopping Esc being sent into a working window.
+- **954:** second verifier failed only on things that need real runs: the scan of the real repos, and evidence for the "before" settings. I fixed the one overstatement in the draft.
+- **956:** the separate-agent skill run and the direct run are both recorded. That took about 106 seconds against about 42, with the same answer both ways. Its second verifier is running.
+- **Commits:** 2c55680eb5 is in. The next commit and push (970, 956, 954) is running as a detached job, registered so the watcher wakes me when it finishes.
 
 Remaining:
-1. Confirm the commit and push it.
-2. 970's build, then 969's rewrite on the same helper.
-3. 954's second verifier, then its card.
-4. Card out 956 after this run. Second verifiers and cards for 953 and 955.
-5. Verifiers and cards for 952, 959, 960, 962, 963, 964 and 965 (965 also needs its panel check, commit and push).
-6. 967's open conditions (6 and 7) and the per-step timing inside `turn-mark.js`.
-7. Tomorrow morning: the 05:30 reboot and 958's 07:00 run.
+1. 970's verifier result, added under its card.
+2. 969's rewrite, then its verifier and card.
+3. 956's second verifier, then its card.
+4. 954: run the real history scan while the repo is quiet, then its card.
+5. Second verifiers and cards for 953 and 955.
+6. Verifiers and cards for 952, 959, 960, 962, 963, 964 and 965.
+7. 967's open conditions (6 and 7) and the per-step timing inside `turn-mark.js`.
+8. Tomorrow morning: the 05:30 reboot (968, plus the watchers picking up new code) and 958's 07:00 run.
