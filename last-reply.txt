@@ -1,18 +1,18 @@
-刻: 2026-12-22 09:40:34
-件名: 枠 941・945：今：落ちた 14 本を起こし直し、取れない物は番号と訳を控えに
+刻: 2026-12-22 09:56:34
+件名: 枠 947（12-22 08:0x センコ）：札の前に書き換えの道具を持たない別の係が済みを確かめる（棚 #87）・段が残った枠を自動で済みにしない・/goal を一度試す
 
-枠 941・945 は済みました。札も出しました。
+I've made two of the frame 947 changes and checked both on test data. The `/goal` trial is now running on its own, so I'm ending this turn here. The background watcher should wake me when it finishes, in about 7 minutes.
 
-1. **落ちた14本の起こし直し**：14本とも要点の控えに来ました（09:31）。取れなかった物は0本です。
-   - 10本：6本同時に起こした回で、YouTube の動画情報を取る道具（yt-dlp）が150秒の上限で切られ、題が取れていませんでした。
-   - 4本：番号が「-」で始まる動画で、枠 945 で直す前に雲の段で落ちた分です。
-   - やり直しの状態を戻して、予定表の回でもう一度起こしました。
-2. **束ねの一枚**：koushu-state の `senko/yoten-tabane.md` に置いて押しました（ac00ce1a9）。
-   - 使える70本を、同じ事ごとに12の束にまとめ、使用量・枠の遅さ・見張りの穴に効く順に並べました。
-   - 窓の推しの上三つは「仕事の種ごとに考える深さを決め、下請けの数に上限を置く」「CLAUDE.md の理由の書けない行を削る点検」「裏取り係を直す→確かめるの輪にする」です。
-   - 再生リストのリンクが入っていないことは確かめました。
-3. **棚 #98・#99**：済みとして閉じました。koushu-handan には直しが無いので、Closes 付きのコミットではなく `gh issue close` で閉じています。
+**Card check (`job-sync.js card-out`):**
+- A frame's card won't go out unless you pass the reviewer's (uradori) verdict with `--ura <file>`. To skip the check you have to give a reason with `--noura "reason"`, and the reason is printed on the card.
+- If the verdict says 不合格, nothing is written and the card doesn't go out, so the frame goes back to its remaining steps.
+- Every pass, fail and skip is logged to `ura-log.tsv`.
+- On test data: no verdict → refused; 不合格 → refused with nothing written; 合格 → card went out with "裏取り：合格" at the top.
 
-「分からない」に分けられていた28本は、見分けが無かったのではありません。雲の答えが見分けの行を要点の中に混ぜて書いたので、読み取れなかっただけです。中の字で読み直すと、使える4・もう入っている18・合わない5・字幕が取れず要点が空1でした。この読み取りの穴そのものは、まだ直していません。
+**Auto-close (`ledger-close.js`):** a frame that still has unfinished steps no longer gets marked 済（自動）. On test data, frame 941 with a step left stayed 未了 and frame 950 with all steps done closed. One side effect: frames 946 and 947 share the same received time (07:57:53), so that ledger row won't close until 946's steps are done as well.
 
-残り0件。会話を切る印を書いたので、手すきになれば常駐が切って次へ進めます。
+I backed up both files first as `*.bak-20261222-w947`. Neither change is committed yet. The uradori definition (`.claude/agents/uradori.md`, read-only tools) already existed from frame 942, but it still hasn't been committed either.
+
+**Remaining (2 steps, plus 2 unread inbox items):**
+1. Read the `/goal` trial results and put the numbers on the card.
+2. Have uradori review this frame for real, then send the card with `Closes kfsr148-art/koushu-ops#87`. That also covers the remaining condition of a real frame passing the check. The card also has to show the per-frame usage and time before vs. after, which I haven't measured yet.
