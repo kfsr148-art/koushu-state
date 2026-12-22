@@ -1,9 +1,11 @@
-刻: 2026-12-23 08:47:35
+刻: 2026-12-23 08:48:23
 件名: 枠 969（12-22 16:5x センコ）：「枠を受け取ったか」を決める所を一つにまとめ、受け取りで窓が止まらない作りにする
 
-I closed the inbox line for the first push attempt. That attempt is the one the secret check stopped, as reported above.
+I closed the nudge to resume frame 972 without resuming it, because you stopped 972.
 
-The redo has started. At 08:47 it had removed the 9 backup files from the commit (they stay on disk) and is now in the slow pre-commit check that comes before the push. I'll read the result when it ends, around 09:05.
+The watcher keeps sending this nudge, each time with a longer delay. I could mark 972 as stopped in the ledger, which would end the nudges. I haven't done that, because it changes the ledger record of a frame you stopped. Until then, each new nudge gets closed the same way.
+
+Meanwhile, frame 986's corrected commit (without the backup files) is still going through its pre-commit check before the push. The 969 verifier is also still running.
 
 Remaining:
 1. 986: push result → confirm v370 is published → verify → card
