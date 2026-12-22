@@ -1,33 +1,20 @@
-刻: 2026-12-23 07:51:28
+刻: 2026-12-23 08:06:02
 件名: 枠 986：棚を枠で受けたら自動で枠の残りへ
 
-Frames 982 and 985 are finished, with cards on the bridge. Frame 986's panel change is built and being checked and pushed in the background; I'm waiting for that run to end (about 08:10). Nothing needs you right now.
+The panel check for frame 986 failed 3 items, so the panel change (v370) was not committed or pushed. The worker that made the edit is now fixing those 3 items.
 
-- **985 (05:30 reboot held)**: passed its second check.
-  - The reboot was held by mistake. Nothing was running at 05:31: a commit that had finished at 05:10 was still counted, because the Stop hook kept running out of time before it could update the list.
-  - I fixed three things in `turn-mark.js`:
-    - the helper list is now written first at Stop, so a cut-off hook can't leave an old list behind;
-    - helpers that would run past 05:20 are not started;
-    - a helper still running at 05:20 writes where it stopped, returns, and is restarted after the reboot without you.
-  - On test times, the old code holds the reboot and the new code lets it through.
-  - Not fixed: why the Stop hook itself takes 3–10 seconds; I didn't find the cause.
-  - Whether the 12-24 05:30 reboot goes through will be added to the card after it happens.
-- **986 (shelf counts on the panel)**:
-  - **Automatic move:** when a frame takes shelf items, they are now labelled automatically. That covers frames that name items 「#N を起こす」 and frames that take the whole shelf (「棚は #122 のほか全部」).
-  - **Counts:** the 「棚」 and 「案」 buttons now count only items not yet given to a frame. Items given to a frame show on that frame's row as 「棚の残り N 件」 (panel v370).
-  - **983:** its 43 items went through this new path. 42 were newly labelled and #97 was already labelled.
-  - **Tests (made-up frame 990):** taking, finishing and returning items all gave the right counts.
-  - **Still to do:** the published panel showing 0 and the 983 row has not been checked yet.
-- **984 (playlist 「クロード用3」)**: the playlist is added to the existing summary pipeline. Its link is kept only in a local file that isn't in git and doesn't go to GitHub. 423 videos are still to summarise, one every 5 minutes, which is about 35 hours.
-- **Refused by the watcher, not retried another way:**
-  - Running the panel check (`panel-check --static`) in the foreground. Both times are in the 986 record: once for the worker, and once for me, when I wrote the script file through the shell and the file's text named the check.
-  - I then wrote that script file with the file tool and ran the check detached, as the refusal message itself directs. Please tell me if you count writing the file that way as going around the refusal.
+- **Likely caused by this change (2):**
+  - The rows the panel draws for each frame no longer match `panel-view.js`.
+  - A check from frame 965 can't find the shelf-count wording it looks for.
+- **To be checked (1):** a frame 765 check fails; the worker is comparing against the backup to see whether this change caused it or it failed before.
+
+The worker can't run the full static check in the foreground (it would be refused), so it is testing the 3 failing checks one at a time. When it reports back, I'll run the full check, commit and push again detached, then confirm the published panel shows v370.
 
 Remaining:
-1. 986: read the check/commit/push result, confirm the published panel shows v370, verify, card
-2. 984: summaries (about 35 hours), table of counts, list of leads, card
+1. 986: fixes → run the check again, commit, push → confirm v370 is published → verify → card
+2. 984: summaries running (about 35 hours), count table, list of leads, card
 3. 983: shelf work, top first (except #122)
-4. 985: add the 12-24 05:30 reboot result to the card
+4. 985: add the 12-24 05:30 reboot result to its card
 5. 969: test, verify, card
 6. 963
 7. 978 and the 04:26 urgent row: close in the ledger
