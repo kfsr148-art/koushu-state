@@ -1,27 +1,20 @@
-刻: 2026-12-22 19:23:42
+刻: 2026-12-22 19:41:41
 件名: 枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
 
-I rebuilt the fix for 972's main problem: a "run number couldn't be picked up" red that never cleared. It passed its sample-data tests, and a second verification is running now. The fix isn't live yet, and the 969/974/975 commit hasn't finished.
+Panel v369 is now on GitHub (commit b0d61459a9), but the public panel still shows 366 until the deploy run finishes. I've set a wait that wakes me when it ends.
 
-**How 972's fix works:** every 3 minutes the background watcher looks each stuck entry up again.
-- **The run finished and succeeded:** the red clears.
-- **The run failed:** it turns into a "failed run" red instead.
-- **The run never turns up:** the red stays, as before.
+- **The redo commit:** it left out the 10 frame 965 backup files. Those files are still on disk, unstaged.
+- **Push checks:** the secret check found nothing this time. The syntax check and the panel-parts match both passed.
+- **`senko/tashikame.md`:** this sheet isn't pushed on its own. `git-push.ps1` copies it to koushu-state the next time `state.json` is pushed. I'll confirm it's there after the deploy.
+- **Log warning:** registering the wait hit a "file in use" error writing `kumo-wait.log`, but the wait itself registered.
 
-All five planned sample-data cases passed, as did four extra edge cases. Nothing was removed from the watcher's existing timeout path.
-
-**Live from 05:30:** the watcher only loads its scripts when it starts. You told me earlier not to restart it, so the fix goes live after the 05:30 reboot.
-
-**Not yet run for real:** it hasn't run on a real cloud wait. That will show up in `kumo-wait.log` the next time a run number can't be picked up.
-
-**Commit for 969, 974 and 975:** this one includes panel v369. It started at about 19:13 and still hadn't finished when I last checked. It pushes only if `panel-check --static` passes.
-
-The 19:21 inbox line is cleared: the watcher (watch-notify) had stopped for 9 minutes and restarted itself. That goes on the next card.
+Three helpers are running: 969's second verification, 972's third round of fixes, and 973's second verification. The 974/975 verification starts when one of them frees up.
 
 Remaining:
-1. 969, 974 and 975: commit result, check the public panel shows 369, push `senko/tashikame.md`, verify 969 a second time, then verify 974 and 975.
-2. 972: second verification (running), then close shelf item 102 and post the card.
-3. 973: still finding out why calls from the window are slow.
-4. 960 (parked), the ledger row labeled with a file path, and frames 964 and 965.
-5. Older backlog: 952 and 961–963, verifies for 953, 955 and 956, the real history scan for 954, and 967's leftovers.
-6. 959 needs your YouTube API key.
+1. 974 and 975: confirm public panel version 369 and the tashikame sheet in koushu-state, verify, post the cards.
+2. 969: second verification result, real panel screenshot, card.
+3. 972: third round of fixes, verify again, close shelf item 102, card.
+4. 973: second verification, then one real frame-in from the window, timed, before the card.
+5. 960 (parked), the mislabeled ledger row, and frames 964 and 965, including their backup files.
+6. Older backlog: 952, 961–963, the 953, 955 and 956 verifies, 954's history scan, and 967's leftovers.
+7. 959 needs your YouTube API key.
