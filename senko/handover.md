@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-23 01:27:50（札や枠が動くたびに作り直す）
+書いた刻：2026-12-23 01:31:32（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -62,7 +62,7 @@
 
 ## ④ senko 枝のファイルの今の sha（git の blob）
 
-- senko/bell.txt：ae5f91eeaa3a
+- senko/bell.txt：4a5b6cdbd894
 - senko/snap-ask.txt：567a7b0da938
 - senko/shelf-in.md：ddc2b8dae50c
 
