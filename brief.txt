@@ -3,13 +3,12 @@ head: 作業中、、、。
 subj: 枠 961（12-22 11:5x センコ）：控えの預け（ClaudeHomeBackup）が錠で落ちる元を直し、続けて落ちたら異変に出す
 sNow: 札 (3/4)
 mikomi: 24分 開始 11:52 書いた 12:31 終わり 13:00
-omoteEnd: 13:00 (今の仕事 残り1段（始まり 08:00・見込みを 12:31 に 24分へ書き替え）・順番待ち 7件はまだ始めていないので見込みに入れない（参考：一件 30.3分＝直近24時間の7枠の中央値・合図1件は数えない）・見込みと実測の比 15.6…)
+omoteEnd: 13:00 (今の仕事 残り1段（始まり 08:00・見込みを 12:31 に 24分へ書き替え）・順番待ち 8件はまだ始めていないので見込みに入れない（参考：一件 30.3分＝直近24時間の7枠の中央値）・見込みと実測の比 15.66（直近24時間 1…)
 uraEnd: なし (下請け 0本（1本 15分＝直近24時間 82本の中央値）・雲 0本)
 rl: s 19% sr 16:00 w 10%
 fable: 0% リセット 12/28 20:00（API 12:42）
 card: 12/22 12:43:17 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 12:25 uradori chec… 終、12:01 948 sort rul… 終、12:01 948 sort rul… 終／雲 走り0・直近 12:38 公開の後の試し 成功、12:37 自動検査と配信 成功、11:50 公開の後の試し 成功
-temoto: 手元：枠 961 控えの預けを直した台本でもう一度・見込み 12:56
 reply: 2026-12-22 12:31:02 枠 948：今：947 の確かめ役を通す・札（Closes #93）
 replyBody: The commit is still running (it holds the git lock, probably inside the slow pre-commit hook), and the token re-measure hasn't finished. Both are registered waits, so I'm ending the turn. I'll finish 
 wait: 8
