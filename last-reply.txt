@@ -1,21 +1,4 @@
-刻: 2026-12-23 02:11:07
+刻: 2026-12-23 02:13:39
 件名: 枠 977（12-23 01:0x センコ）：枠 952 で人手待ちになっている一行を、窓が settings.json に足す
 
-Where things stand at 02:10:
-
-- **Push:** done. `origin/main` is at c64e942a21.
-- **977:** the first check failed because my "before" copy of `settings.json` was rebuilt from the current file. I compared against the last committed version in `~/.claude` instead (12-17 04:33). The only difference is the added line and its comma. The second check is running, and I'll post the card if it passes.
-
-Next, per the 02:01 order on 976, comes 952's remaining steps.
-
-残り（未了）:
-1. 977: second check, then card
-2. 952: remaining steps, verify and card
-3. 953, 954, 955, 957, 964, 965: one at a time, only if they finish before 04:00
-4. 976: at 04:00, shelve what's left and add it to the card
-5. 976: record that the 05:30 restart went through
-6. 968: check the real 05:30 restart
-7. 980: after the 05:30 restart
-8. 966: stop card (three failures)
-9. 951: third check, after a `/clear`
-10. 969, 972: stopped by you
+I've ticked off the push notice. The push already went through at 02:10, and `origin/main` is at c64e942a21. 977's card is waiting on its second check, and 952 is next after that.
