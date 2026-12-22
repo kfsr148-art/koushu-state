@@ -1,8 +1,4 @@
-刻: 2026-12-22 09:57:32
+刻: 2026-12-22 10:01:31
 件名: 枠 947（12-22 08:0x センコ）：札の前に書き換えの道具を持たない別の係が済みを確かめる（棚 #87）・段が残った枠を自動で済みにしない・/goal を一度試す
 
-Frame 947 is now waiting on the `/goal` trial. I marked that step [雲] in the step ledger and its copy, with results expected around 10:03. At 09:57 the trial was still running and had not written any output yet. The watcher should wake me when it finishes.
-
-After that, I'll read the trial numbers and have uradori check frame 947 against its done conditions. Then I'll send the card with `--ura` and `Closes kfsr148-art/koushu-ops#87`.
-
-Remaining: 2 steps for this frame (the trial results, and the uradori check plus the card), and 2 unread inbox items.
+I created `out.txt` in the current directory. It contains `42`, the sum of 17 and 25. Stopping here as you asked, so I didn't touch the two pending items in the inbox.
