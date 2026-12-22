@@ -4,11 +4,12 @@ subj: 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）�
 sNow:  (10/10)
 mikomi: 5分 開始 11:33 書いた 21:27 終わり 21:32
 omoteEnd: なし (今の仕事なし・順番待ち 6件はまだ始めていないので見込みに入れない（参考：一件 35.5分＝直近24時間の12枠の中央値）・見込みと実測の比 12.39（直近24時間 3組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 22:34 (下請け 2本（1本 15分＝直近24時間 192本の中央値）・雲 0本)
+uraEnd: 22:38 (下請け 3本（1本 15分＝直近24時間 191本の中央値）・雲 0本)
 rl: s 14% sr 12/23 02:00 w 23%
 fable: 0% リセット 12/28 20:00（API 20:20）
 card: 12/22 22:16:35 ✅ 終わりました（返事不要） / 見込み 101 分（拾うまで 86・手 14・雲の待ち 1）→実測 635 分（拾うまで 86・手 …
-ura: 下請け2本動作中（Fix estimate f…・Re-verify fram…）／直近 22:22 Re-verify fr… 終、22:19 Frame 970 se… 終、22:08 Frame 972 ba… 終／雲 走り0・直近 21:00 止まりの鈴 成功、20:16 公開の後の試し 成功、20:14 自動…
-reply: 2026-12-22 22:19:48 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と…
-replyBody: The eighth fix for 969 is in. It closes the narrow-read gap from the seventh verification. - **Bridge frames section:** every page must now come from that section. - **First page:** it must start at t
+ura: 下請け3本動作中（Fix estimate f…・Re-verify fram…・Frame 972 bang…）／直近 22:22 Re-verify fr… 終、22:19 Frame 970 se… 終、22:08 Re-verify fr… 終／雲 走り0・直近 21:00 止まりの鈴 成功、20:16 公開の…
+temoto: 手元：枠 972 workflow と記録の取り込み（切り離し）・見込み 22:35
+reply: 2026-12-22 22:23:37 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と…
+replyBody: I've started 972's commit and push in the background: the three workflow files, the two guide files, and tonight's reports. The 972 ninth verification found no YAML or GitHub Actions expression errors
 wait: 6
