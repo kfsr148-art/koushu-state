@@ -1,23 +1,11 @@
-刻: 2026-12-22 20:07:48
+刻: 2026-12-22 20:19:48
 件名: 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す
 
-Frame 973 is closed: its card went out at 20:02 and the ledger row shows done. I've made 975 the current job again and set a wait for its deploy run.
+The new inbox line was the notice that the panel v369 deploy finished. I'd already confirmed that (public `panel-ver.txt` reads 369, and the timestamps sheet is in koushu-state), so I've marked it done.
 
-**Panel deploy (974/975):** the `panel-view.js` commit that the cloud check needed is pushed. It holds frame 965's shelf list and 953's patrol warning. I'm waiting on the deploy run to see whether the public panel moves from 366 to 369.
+Three helpers are still running:
+- the 974/975 verification;
+- 972's fourth verification;
+- 969's fixes after its third failed verification.
 
-**969:** the fix closes the three ways the gate could open for a bell I hadn't received. It also restores the empty-bell warning and keeps a received bell counted as received instead of closing after 3 minutes. All 23 tests passed, and the third verification is running now.
-
-The fix needs two new fields in the record of my last bridge read. The current record doesn't have them, so the gate will stay shut until the next bell's full read rewrites it.
-
-**972:** the third verification failed on two points, both now back with the helper:
-- **Wrong red cleared:** on workflows that run every few minutes, another run in the time window could clear a red that should stay. It will now clear only when exactly one run is a match; otherwise the red stays.
-- **Cancelled runs:** a cancelled run could make the red vanish from the panel. A cancelled run will no longer replace the red.
-- **The failed videos:** I also asked the helper to count from `yt-fetch.log` how many still haven't arrived. The verifier says every failed video was in the 14 retries and all 14 arrived.
-
-Remaining:
-1. 975 and 974: deploy result, public v369, the tashikame sheet in koushu-state, then verify and post the cards.
-2. 969: third verification, the real panel copy, the card.
-3. 972: fourth round of fixes, verify again, close shelf item 102, post the card.
-4. 960 (parked), frames 964 and 965 (including 965's verification and its 10 backup files), and three 12:38–12:47 ledger rows labeled with a file path.
-5. Older backlog: 952, 961–963, the 953, 955 and 956 verifies, the 954 history scan, and 967's leftovers.
-6. 959 needs your YouTube API key.
+I'll continue as each one reports back.
