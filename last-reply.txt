@@ -1,11 +1,6 @@
-刻: 2026-12-22 15:54:03
-件名: 枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す
+刻: 2026-12-22 15:57:09
+件名: 枠 967：今：裏取りをし直す（2回目から：不合格だった条件・直しで触った所・前に合格した条件を壊していないかを頼み書きに書く）
 
-Still on 967, at about 15:58 on the VAIO clock. Its third verifier is running.
+I'm holding off on these. Your 15:00 instruction says no other frame's intake or card before 967's card is out, and that outranks this reminder. The new job-sync guard would also refuse a non-urgent frame-in on top of urgent 967 before its card is out.
 
-- **The 15:50 "967 is overdue" alert:** I didn't open a separate frame for it, because it is about 967 itself.
-  - Why it ran over: the estimate set when I brought 967 back at 15:05 covered only the steps left. Both verifier rounds after that failed, taking about 11 minutes each, and each added fix steps. I didn't extend the estimate after either failure.
-  - This is now written in 967's report, and the inbox line is marked done.
-- **Other 8 frames:** still waiting until 967's card is out, per your 15:00 instruction.
-
-Waiting on: 967's third verifier, and the commit and push, which are still running.
+967's third verifier is still running. When it returns I'll put out 967's card, then frame-in the 8 waiting frames, starting with 958.
