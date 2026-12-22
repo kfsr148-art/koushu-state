@@ -1,8 +1,6 @@
-刻: 2026-12-22 20:37:36
+刻: 2026-12-22 20:40:01
 件名: 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す
 
-975's close-out was refused (rc=9). The verifier's report on file starts with 「不合格」, so card-out added a fix step and a re-verify step instead of closing. The two missing items are already covered by what I recorded at 20:33, but a verifier has to confirm that. I won't mark it passed myself.
+I've ticked off 975's "fix the failed verification" step. That work was the public-version and box-row records I added at 20:33.
 
-All three helper slots are taken (969's check, 974's fixes, 972's fixes), so 975's short re-check starts as soon as one frees up. The card is already on the bridge, and only the job-list close is waiting.
-
-The stop check also flags 5 received frames not yet started (960, 964, 965 and the mislabeled rows). They stay queued behind 969, 972, 974 and 975.
+Next on 975's list is its re-verification. All three helper slots are taken (969's urgent fix, 974's fixes, 972's fixes), so it starts when one frees up.
