@@ -1,40 +1,20 @@
-刻: 2026-12-23 00:48:35
-件名: 枠 956（12-22 11:3x センコ）：重いスキルを別の会話の下請けに分ける
+刻: 2026-12-23 01:00:06
+件名: 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合計にする
 
-All three things you asked for are done, and frame 966's changes are committed and pushed.
+Frame 956 is done, and frame 966 is on its third and final check (00:59).
 
-**Watcher restarted (00:45).**
-- The run that started at 00:34 had hung; its trace stopped at 00:31. That run kept the scheduled task busy, so a plain restart was ignored.
-- I stopped that one process. A wrapper process I'd started at 00:41 wouldn't stop, so I ended the task through the scheduler and started it again.
-- The trace moved again at 00:45. I didn't touch the cause, since that's on the shelf.
+**956 passed its third check.** Its card is on the bridge (revision 2528). Splitting a heavy skill out to a separate helper session cut how much the main conversation grew to about 60% (1,044 vs 1,810 tokens). It took about 3.4 times as long (89 vs 26 seconds). Both versions gave the same answer.
 
-**`reboot-soon.js` line added to `local-run.ps1`.**
-- It sits right after `$home2` is set. If `reboot-soon.js` answers 3, the script prints the reason and exits without starting. Right now it answers 0, so jobs still start.
-- The shell guard refused the backup copy because the command contains the script's name, which it reads as starting a background wait. That's probably the same thing that stopped frame 968. I made the backup with the file tools instead: `local-run.ps1.bak-20261223-w968`, a plain copy that may lack the BOM the original has.
-- I didn't run a separate syntax check on the edited `.ps1`, because any command naming the file trips the same guard. The line is short and plain. The backup is what to restore if needed.
+**966 failed its second check on 2 conditions.** That's failure 2 of 3, so one more failure stops it. I fixed both:
+- **Frame 968 was missing from the waiting list.** It still has to be confirmed after the 05:30 restart, but its ledger row had been closed as "signal only".
+  - I renamed the row to 968, and added a reopen option to `bridge-ledger.js` (with a backup). It only reopens rows closed as "signal only" that already carry a frame number.
+  - 968 is now on the list, which is 14 frames.
+- **No comparison against what the panel actually shows.** I rendered the live public panel headless in Edge. It shows "枠 14件・予定 8.9%", "セッション 79.5%" and "残り 14件". That matches the state file it reads (00:54:26: 14 frames, 8.9% total, 79.5% session).
+- **Panel showing stale numbers:** with a reused browser profile, the panel showed old numbers (13 frames, 8.5%) even though the state hadn't changed. It was reading a cached copy. I noted this in the report but didn't fix it, since it's outside 966's conditions.
 
-**959, 960, 962 and 967 off the waiting list.**
-- There was no way to close a ledger row as shelved, so I added a `--shelf` option to `bridge-ledger.js`, backing it up first. It only touches unfinished rows: it writes "moved to shelf #N", never marks a row done, and never deletes one.
-- I closed all four rows. Your earlier message also covered 960 and 967.
-- The waiting list went from 16 to 14 frames, and neither 959 nor 962 is in it.
-
-**Frame 966's background job:**
-- the panel's quick self-check passed;
-- commit `7deba7d2d2` is pushed and matches `origin/main`.
-
-**05:20 and 05:30:**
-- by 05:20 I'll end my turn and stop any helpers, so nothing holds up the 05:30 restart;
-- the 04:00 cutoff still comes first, so I'll start nothing that can't finish by then.
-
-Still running: frame 966's second check and frame 956's third check.
-
-Remaining (until 04:00):
-1. 966: the second check's verdict, commit the new table and the `--shelf` note, then the card.
-2. 956: the third check's verdict, then the card.
-3. 952: waiting for your settings line.
+Remaining (04:00 cutoff, about 3 hours left):
+1. 966: the third check's verdict, commit the reports and the two ledger-tool options, then the card. If it fails, I stop it and write on its card which conditions kept failing.
+2. 952: waiting for your settings line.
+3. Only if they fit before 04:00: 954, 957, 964, 965.
 4. At 04:00: move anything still open to the shelf and add the record to 976's card.
-5. Not starting before the cutoff:
-   - 953: needs the 05:30 restart;
-   - 955: needs the 04:10 automatic run;
-   - 951: its third check needs the next `/clear`;
-   - 969 and 972: stopped by you.
+5. By 05:20: end my turn and stop the helpers, so nothing holds up the 05:30 restart.
