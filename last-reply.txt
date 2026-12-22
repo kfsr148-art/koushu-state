@@ -1,20 +1,6 @@
-刻: 2026-12-22 19:41:41
+刻: 2026-12-22 19:44:19
 件名: 枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
 
-Panel v369 is now on GitHub (commit b0d61459a9), but the public panel still shows 366 until the deploy run finishes. I've set a wait that wakes me when it ends.
+I've cleared the inbox line saying the redo commit finished. I'd already acted on it: the push went through (b0d61459a9) after the secret check found nothing.
 
-- **The redo commit:** it left out the 10 frame 965 backup files. Those files are still on disk, unstaged.
-- **Push checks:** the secret check found nothing this time. The syntax check and the panel-parts match both passed.
-- **`senko/tashikame.md`:** this sheet isn't pushed on its own. `git-push.ps1` copies it to koushu-state the next time `state.json` is pushed. I'll confirm it's there after the deploy.
-- **Log warning:** registering the wait hit a "file in use" error writing `kumo-wait.log`, but the wait itself registered.
-
-Three helpers are running: 969's second verification, 972's third round of fixes, and 973's second verification. The 974/975 verification starts when one of them frees up.
-
-Remaining:
-1. 974 and 975: confirm public panel version 369 and the tashikame sheet in koushu-state, verify, post the cards.
-2. 969: second verification result, real panel screenshot, card.
-3. 972: third round of fixes, verify again, close shelf item 102, card.
-4. 973: second verification, then one real frame-in from the window, timed, before the card.
-5. 960 (parked), the mislabeled ledger row, and frames 964 and 965, including their backup files.
-6. Older backlog: 952, 961–963, the 953, 955 and 956 verifies, 954's history scan, and 967's leftovers.
-7. 959 needs your YouTube API key.
+I'm now waiting on the deploy run (`check.yml`) so the public panel moves from 366 to 369. A wait is set and will wake me when it finishes. Three helpers are still running: 969's second verification, 972's third round of fixes, and 973's second verification.
