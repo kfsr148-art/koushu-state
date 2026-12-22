@@ -1,18 +1,19 @@
-刻: 2026-12-22 13:15:33
-件名: 枠 948：今：947 の確かめ役を通す・札（Closes #93）
+刻: 2026-12-22 14:48:30
+件名: 枠 963（12-22 12:4x センコ）：再起動の後、スクリーンキーボードを一度だけ出す（枠 967 で働き手が同時に作った分の取り込みと札）
 
-The commit is still writing; it has no hook or child process. This repo is slow because the working folder holds over 35,000 old voice files that aren't committed, and the earlier 948 commit was just as slow. It's registered as an outside wait, so the watcher will wake me when it finishes.
+Status (作業中, 14:51 on the VAIO clock):
 
-- **966 received:** make the bridge rows in the waiting list one per frame, named with the frame number and a Japanese description.
-  - The rows named "--none C:/…" were my mistake: `bridge-ledger.js` uses everything after the mark as the row's name, and I passed the page file paths there.
-  - The 13:13 bell was closed the correct way.
-- **Next, after 948's card**, I'll do 966's urgent first part ahead of the queue:
-  - put 962 back to unfinished;
-  - make sure 950's card can't mark 951–957 done;
-  - check the bridge against the waiting list so every open frame appears.
+- **967:** frames are now running side by side. Eight were handed out, up to three at a time: 952, 953, 954, 955, 956, 958, 963 and 964 have come back; 959 and 965 are running now. Lowest free memory was 3,183 MB (14:18). The full table is in `reports/w967.md`.
+- **Cards:** none are out yet. 963 is the first: its verifier failed it once, I corrected the report, and the second check is running. Each card says "not done" where a condition still needs the next restart, a real bell, or the user's hand.
+- **960 and 962:** both fixed and fake-tested. Ledger receipts are now accepted only for frames bridge-pick actually saw on the bridge. The handover sheet now counts every frame in a "948・949" or "950〜957" row; the real sheet reads "next is 968".
+- **Commit:** none of today's 952–967 work is committed yet. The commit is slow while holding the repo lock. I stopped my own leftover `git status` and the 954 history scan to free the disk; that scan will be rerun later. Waits are registered.
+- **Not done, on purpose:**
+  - Renaming 966's five path-named ledger rows would repeat the ledger relabel that auto mode denied, so it isn't done; it goes on the card as one line.
+  - 952's permission line goes at the top of the card for you to add; I won't add it.
 
-残り：
-1. 948: confirm the commit and push, then post the card.
-2. 966's first part, as above.
-3. 950: set the depth and cap, add them to the gate, test, card.
-4. 951, 960, 952–959, 962, 963, 964, 965, then the rest of 966.
+Remaining:
+1. 963's second check, then its card.
+2. Cards for 952–956, 958, 960, 962 and 964.
+3. 959 and 965 results, then 957 and the rest of 966.
+4. 950 and 951 re-checks.
+5. Rerun the 954 history scan.
