@@ -1,18 +1,8 @@
-刻: 2026-12-22 23:12:27
+刻: 2026-12-22 23:23:27
 件名: 枠 974（12-22 18:1x センコ）：枠ごとの「鈴・受領・始まり・札」の刻を機械が一枚に書き、パネルにも出して、センコの言葉と記録を突き合わせられるようにする
 
-Two hook notices came in. I'm holding off on both while the 974 close-out script runs, since it is writing the same ledger:
-- **974's commit-and-card step:** this is the job that background script is doing. The wait is registered, so the watcher will wake me when it finishes.
-- **The five untouched ledger rows (12:38–12:53):** these are the five mislabeled rows. Each one's heading is a file path instead of a frame name. The real frames behind them:
+974 isn't fully closed yet. Its records are committed and pushed (`a595c09544`), with no backup copies included. But the first ledger close was refused: the last step wasn't marked done when the script ran.
 
-| Row | Real frame | Status |
-|---|---|---|
-| 12:38 | 960's addition | shelved (#123) |
-| 12:41 | 963 | waiting for the 05:30 run |
-| 12:47 | 951's addition | parked |
-| 12:50 | 964 | verify/card leftover |
-| 12:53 | 965 | verify/card leftover |
+I've marked that step done and re-run the close in the background. The wait is registered.
 
-Registering any of them as a job now would swap out the current job mid-script. Once 974 is closed, I'll try registering 963, 964 and 965 under their real names. That should clear their rows from the list. The 960 and 951 rows will still show as open, because nothing can mark a row shelved or parked; that's the same gap as before.
-
-Running now: 974's commit, push and ledger close.
+When it finishes, I'll register 963, 964 and 965 under their real names, to clear those rows from the untouched-frames list, and then start 966.
