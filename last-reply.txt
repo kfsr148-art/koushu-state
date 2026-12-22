@@ -1,4 +1,19 @@
-刻: 2026-12-23 02:13:39
-件名: 枠 977（12-23 01:0x センコ）：枠 952 で人手待ちになっている一行を、窓が settings.json に足す
+刻: 2026-12-23 02:18:08
+件名: 枠 952（12-22 11:3x センコ）：外への書き込みを止める（棚 #95 の一つ目）
 
-I've ticked off the push notice. The push already went through at 02:10, and `origin/main` is at c64e942a21. 977's card is waiting on its second check, and 952 is next after that.
+977 is closed: its card is on the bridge, and the second check passed. The current job is now 952 (blocking writes outside the work folders). Its test record is done. The check on its conditions is running, and the card and the commit closing shelf #95 come after it passes. It's 02:2x, so this fits well before 04:00.
+
+One thing for 952's check: the setting stops Write and Edit outside the work folders, but not Bash. The record says so openly. The check will decide whether that meets the condition, which says "Edit と Bash の両方".
+
+Remaining (11):
+1. 952: check, card, and the commit closing shelf #95
+2. 953, 954, 955, 957, 964, 965: one at a time, only if they finish before 04:00
+3. 976: at 04:00, shelve what's left and add it to the card
+4. 976: record that the 05:30 restart went through
+5. 968: check the real 05:30 restart
+6. 980: after the 05:30 restart
+7. 966: stop card (three failures)
+8. 951: third check, after a `/clear`
+9. 969: stopped by you
+10. 972: stopped by you
+11. Older inbox lines (finished helpers and watcher restarts): tick them off
