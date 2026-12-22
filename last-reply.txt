@@ -1,8 +1,12 @@
-刻: 2026-12-22 10:03:39
+刻: 2026-12-22 10:07:31
 件名: 枠 947（12-22 08:0x センコ）：札の前に書き換えの道具を持たない別の係が済みを確かめる（棚 #87）・段が残った枠を自動で済みにしない・/goal を一度試す
 
-I've marked the inbox line about the `/goal` trial finishing as done. I'd already handled it: the results are read and that step is closed.
+I've committed the reviewer's definition and `reports/w947.md` with `Closes kfsr148-art/koushu-ops#87`. The commit hook is slow, so the commit is still finishing in the background; nothing is pushed yet.
 
-Frame 947 has one step left: the card plus the commit that closes #87. It's waiting on uradori, the read-only reviewer that's still checking the done conditions. When its verdict comes back, I'll send the card and commit `uradori.md` with `Closes kfsr148-art/koushu-ops#87`.
+uradori failed frame 947 on its first pass, and the failure was correct: conditions 4, 5 and 7 weren't done yet. I put that failing verdict through the new gate on the real frame. It refused the card, wrote nothing to the notes, and logged the 不合格 to `ura-log.tsv` (10:04:44).
 
-Remaining: that 1 step, plus 2 unread inbox items.
+Condition 5 (the cost of adding the check) is now measured from that run. One review per frame costs 54,854 tokens, 100 seconds and 12 tool calls. Before this change there was no review, so that is the whole difference. A frame that fails and comes back pays it again.
+
+Once the commit lands, I'll push it and run uradori again. If it passes, I'll send the card with `--ura`.
+
+Remaining: 1 step (push, second review, card) and 2 unread inbox items.
