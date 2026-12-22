@@ -3,13 +3,12 @@ head: 作業中、、、。
 subj: 枠 960（12-22 11:5x センコ）：11:45 と 08:13 の断りの元を突き止め、受けた記録を橋の受領と突き合わせる形に直す
 sNow: 元と直し・作り値の試し（済） (0/4)
 mikomi: 33分 開始 11:50 書いた 18:33 終わり 19:06
-omoteEnd: 19:06 (今の仕事 残り4段（始まり 11:50・見込み 33分（18:33 に書いた））・順番待ち 10件はまだ始めていないので見込みに入れない（参考：一件 33分＝直近24時間の9枠の中央値）・見込みと実測の比 13.36（直近24時間 2組・参…)
-uraEnd: 18:49 (下請け 2本（1本 15分＝直近24時間 164本の中央値）・雲 0本)
-rl: s 44% sr 21:00 w 18%
+omoteEnd: 19:06 (今の仕事 残り4段（始まり 11:50・見込み 33分（18:33 に書いた））・順番待ち 9件はまだ始めていないので見込みに入れない（参考：一件 35.5分＝直近24時間の10枠の中央値）・見込みと実測の比 13.36（直近24時間 2組…)
+uraEnd: 18:49 (下請け 2本（1本 15分＝直近24時間 165本の中央値）・雲 0本)
+rl: s 45% sr 21:00 w 18%
 fable: 0% リセット 12/28 20:00（API 16:47）
 card: 12/22 18:22:23 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
-ura: 下請け2本動作中（Frame 974 tash…・Frame 970 senk…）／直近 18:35 Verify frame… 終、18:33 Verify frame… 終、18:23 Frame 973 fr… 終／雲 走り0・直近 17:49 公開の後の試し 成功、17:47 自動検査と配信 成功、16:28 …
-temoto: 手元：枠 960 を段の台帳へ・見込み 18:40
-reply: 2026-12-22 18:35:05 枠 960（12-22 11:5x センコ）：11:45 と 08:13 の断り…
-replyBody: 969 failed its first verify, and I've sent it straight back to its helper. **Why it failed:** the verifier found three holes in the new receipt check, and that code is already running. Two can let the
-wait: 10
+ura: 下請け3本動作中（Frame 974 tash…・Frame 970 senk…・Frame 973 wind…）／直近 18:35 Verify frame… 終、18:33 Verify frame… 終、18:23 Frame 973 fr… 終／雲 走り0・直近 17:49 公開の後の試し 成功、17:47 自…
+reply: 2026-12-22 18:37:12 枠 960（12-22 11:5x センコ）：11:45 と 08:13 の断り…
+replyBody: 973 failed its first verify. All three of the verifier's objections hold, and I've acted on each: 1. **Registering a frame from the window still times out.** Run detached it finishes in about 10 secon
+wait: 9
