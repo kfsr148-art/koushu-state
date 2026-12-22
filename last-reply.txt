@@ -1,16 +1,9 @@
-刻: 2026-12-23 08:47:07
+刻: 2026-12-23 08:47:35
 件名: 枠 969（12-22 16:5x センコ）：「枠を受け取ったか」を決める所を一つにまとめ、受け取りで窓が止まらない作りにする
 
-Frame 986's panel change has not reached GitHub yet. The secret check blocked the push, so nothing with the secret went out. A detached run is now redoing the commit without the backup files and pushing it, due around 09:05.
+I closed the inbox line for the first push attempt. That attempt is the one the secret check stopped, as reported above.
 
-- **986, what happened:**
-  - The static panel check passed the second time, and commit `b88c69f9e7` was made.
-  - The push was blocked: the commit step had also swept in 9 untracked backup files from frame 965. One of them (`parts/panel/20-body.html.bak-20261222-w965`) contains the ntfy topic name.
-- **986, what I did:**
-  - Added a rule in `.git/info/exclude` so these backups aren't picked up again. That file is local only and doesn't change the repository.
-  - The detached run takes the 9 backups out of the commit without deleting them, rebuilds that commit, and pushes.
-  - Rebuilding the commit (`--amend`) instead of adding a new one is my call. The commit was never pushed, and a later commit would still carry the secret in its history.
-- **969:** a verifier is checking it against the current setup. Frame 980 has since replaced its central rule and dropped its condition 5.
+The redo has started. At 08:47 it had removed the 9 backup files from the commit (they stay on disk) and is now in the slow pre-commit check that comes before the push. I'll read the result when it ends, around 09:05.
 
 Remaining:
 1. 986: push result → confirm v370 is published → verify → card
