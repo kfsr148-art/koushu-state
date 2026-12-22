@@ -4,11 +4,11 @@ subj: 枠 976：低い枠を棚に戻し朝4時までの量にする
 sNow: 札（04:00 と 05:30 の記録は後で足す） (2/3)
 mikomi: 8分 開始 12/22 22:41 書いた 01:21 終わり 01:29
 omoteEnd: 01:29 (今の仕事 残り1段（始まり 22:41・見込み 8分（01:21 に書いた））・順番待ち 7件はまだ始めていないので見込みに入れない（参考：一件 41分＝直近24時間の13枠の中央値）・見込みと実測の比 10.64（直近24時間 6組・参考…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 228本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 229本の中央値）・雲 0本)
 rl: s 57% sr 02:00 w 27%
 fable: 0% リセット 12/28 20:00（API 01:13）
 card: 12/23 01:01:40 ✅ 終わりました（返事不要） / 見込み 815 分（拾うまで 785・手 25・雲の待ち 5）→実測 798 分（拾うまで 785・…
 ura: 下請け動作0／直近 01:05 Third verify… 終、00:52 Second verif… 終、00:50 Third verify… 終／雲 走り0・直近 00:58 公開の後の試し 成功、00:54 雲で回す 成功、00:57 自動検査と配信 成功
-reply: 2026-12-23 01:04:13 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の…
-replyBody: Frame 968's remaining line was already in: I added it to `local-run.ps1` around 00:45, in response to your earlier message. It sits at line 10, right after `$home2` is set. If `reboot-soon.js` answers
+reply: 2026-12-23 01:22:33 枠 976：低い枠を棚に戻し朝4時までの量にする
+replyBody: Frame 976 is now the current job and top of the list (01:21), and 977 is set aside. Nothing in 968 can be done before the 05:30 restart. - **976:** it's the current job, at the top of the list. Its re
 wait: 7
