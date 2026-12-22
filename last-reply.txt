@@ -1,10 +1,10 @@
-刻: 2026-12-22 14:54:07
+刻: 2026-12-22 14:55:02
 件名: 枠 958（12-22 11:4x センコ）：YouTube の新しい動画を自動で拾い、要点と見分けにかけて知らせる（枠 967 で働き手が同時に作った分の取り込みと札）
 
-Its CPU time is still rising, so it is working, just slowly. The wait is registered.
+I marked 12 handled inbox lines done.
 
-Status (作業中, 14:54 on the VAIO clock):
-- **963:** card-out recorded fail 1. The second check failed too, but I couldn't record that, because 958 had already become the current job. 963 is parked: the "start" side can only be checked once osk is closed (after the next restart or the user closing it). I won't close the user's osk myself. Its report is corrected for both verdicts.
-- **958:** now the current job; its verifier is running.
-- **959 and 965:** helpers still running.
-- **Commit:** slow but progressing. The waits are registered, and I'll pick up each result as it arrives.
+Status (作業中, about 14:55 on the VAIO clock):
+- **958:** now the current job; its verifier is checking the conditions.
+- **959 and 965:** helpers are still running.
+- **Commit:** still slow, holding the repo lock, but its CPU time keeps rising.
+- **Next:** waits are registered for all of these. I'll card 958 when its verdict returns, then go on to the other finished frames.
