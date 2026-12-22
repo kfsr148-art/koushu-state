@@ -1,8 +1,21 @@
-刻: 2026-12-22 19:02:26
+刻: 2026-12-22 19:12:29
 件名: 枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
 
-I've cleared both inbox lines:
-- **18:58:** the watcher (watch-notify) stopped for 8 minutes and restarted itself. I'll add that to the next card.
-- **18:59:** the 974 commit job came back failed because `panel-check --static` failed 4 checks, so nothing was pushed. Its fixes are already with the 974/975 helper and the 969 helper.
+Since you asked me to put 969 and 972 first, I've moved those forward, but nothing is pushed yet and 972 isn't done.
 
-Four background jobs are still going: the 969 fixes, the 974 fixes plus 975, the cause of 973's slowness, and the 972 verify. I'll pick each up as it reports back.
+**969, 974 and 975 go out in one commit.** It's running in the background now, starts with `panel-check --static`, and pushes only if every check passes. The one 969 failure was in the sample-data ledger-count check. A sample time happened to land on the same second as a real frame-in, so the counter dropped that row. It now drops a row only when the time, number and item all match the record. 975 removes the 「ほか N枠」 line and lists every frame on its own line. That was a deliberate change, so I updated the matching `panel-check` line to the new rule: 7 frames give 7 lines and none starts with 「ほか」. Panel version is now 369.
+
+**972 failed its verification.** My item 2 fix never runs in practice. When a run number can't be picked up, the wait is never written, so the watcher never looks at that mark and the red stays 24 hours. A helper is building the proper fix: every 3 minutes the watcher re-looks up each stuck entry.
+- **Run found and succeeded:** the red clears.
+- **Run found and failed:** it becomes a "failed run" red.
+- **Run never found:** the red stays.
+
+**I was wrong about the two 941 runs.** I've saved the raw run list in `reports/w972-runs.txt`. The 12-21 batch was 400 runs: 394 succeeded and 6 failed, not the 4 I reported. The 14 retries all succeeded. But no record ties those 14 to the 6 failures, so I can't say whether anything is still missing. I'd already cleared that red, so the 972 card will say it was cleared without proof and give the 6 failures.
+
+Remaining:
+1. 969/974/975: read the commit result, check the public panel shows 369, push `senko/tashikame.md`, verify 969 a second time, then verify 974 and 975.
+2. 972: proper fix for item 2 (helper working), verify again, close shelf item 102, post the card.
+3. 973: the helper is still working out why calls from the window are slow.
+4. 960 (parked), the ledger row that has a file path as its label, and frames 964 and 965.
+5. Older backlog: 952 and 961–963; verifies for 953, 955 and 956; the real history scan for 954; 967's leftovers.
+6. 959 needs your YouTube API key.
