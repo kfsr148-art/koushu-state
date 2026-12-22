@@ -1,14 +1,4 @@
-刻: 2026-12-22 12:13:52
-件名: 枠 948：今：縮める前後の行数・字数・一手番の読む量・1枠の使った分
+刻: 2026-12-22 12:18:45
+件名: 枠 948：今：947 の確かめ役を通す・札（Closes #93）
 
-The token measurement finished:
-
-| | Characters | Tokens one run reads |
-|---|---|---|
-| No CLAUDE.md | 0 | 3,787 |
-| Old CLAUDE.md | 35,789 | 59,578 |
-| New CLAUDE.md | 5,877 | 8,871 |
-
-So CLAUDE.md itself now costs about 5,100 tokens per model call instead of about 55,800, roughly 91% less. My earlier character counts (77,629 → 12,627) were bytes, not characters; the true counts are 35,789 → 5,877.
-
-The comparison runs are 13 of 32 done, and the commit hasn't finished yet. Both are still registered as waits, so I'm ending the turn until they report back.
+Stopped. The commit message also had the byte counts instead of character counts, so I'll fix that and make one commit (rewrite, report and comparison result together) once the comparison finishes. It has 2 of 32 runs left, and the wait is still registered.
