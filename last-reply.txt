@@ -1,14 +1,17 @@
-刻: 2026-12-22 11:48:09
-件名: 枠 946（12-22 08:0x センコ）：T1・T3・T4 のしくじりを本物と数え違いに分け、本物はフックか台本で手前で止める
+刻: 2026-12-22 12:13:02
+件名: 枠 948：今：縮める前後の行数・字数・一手番の読む量・1枠の使った分
 
-That failure is environmental, not a regression. The test expects the real bridge read to be more than 3 minutes old, and I made a fresh one moments ago, so the gate rightly let it through. Everything else passes, and I'm stopping here for the automatic conversation cut.
+Three detached runs are going: the compliance comparison (about 35 minutes), the token measurement, and the commit of the rewrite. All three are registered as waits, so I'm ending this turn; the watcher wakes me when they finish.
 
-- **Frame 946 is finished.** Its card is out. The commit and push went through (57f73d5, pushed to main).
-- **Ten new frames received (950–959).** Each heading on the bridge now has a receipt line (11:33:27 for 950–957, 11:43:18 for 958, 11:45:28 for 959), and the ledger rows name them. The two extra bell rows (11:35, 11:37) were closed through the fresh-read gate after a full read showed zero open frames.
-- **Blocked step:** I tried to relabel those two bell rows as receipts for the 950–957 batch, and the auto-mode safety check denied it. I didn't retry; the fresh-read route closed them properly.
-- **A flaw in my 946 change, now fixed:** the "already received" check didn't understand ranges like "枠 950〜957", so the 11:35 bell raised a no-frame flag. It now reads that bell as frames already received.
-  - The flag raised at 11:35 is still set. I left it alone and didn't delete it. It should clear when the next frame is received, but until then it can record one T1 miscount.
-  - This range fix happened after the review agent's check and isn't in the committed test record.
-- **Not handled:** the bridge still lists cards as missing for some frames, including 946 and 947. I didn't post those cards to the bridge this turn.
+Frame 948 so far:
+- **Done:** the four-way sort of the instruction files (276 items) is in `reports/w948-wake.tsv`.
+- **Done:** CLAUDE.md is down from 260 lines / 77,629 characters to 58 lines / 12,627.
+  - Every 作法 keeps its number and one line.
+  - The detail moved word for word into skills: the new `hashi` (bridge) and `mawashi` (running jobs), and the existing `koushu-handan-dev`.
+  - The full old text is archived in `docs/sahou-keii.md`.
+- **Done:** a new checker, `tools/sahou-map-check.js`, found no gaps: all 64 作法 numbers and all 193 original lines are present. It also caught a planted missing rule.
+- **Running:** the comparison of 4 rules wrapped in conditional blocks against the same rules left plain, 32 runs. The rules are the 3-place version number, the PowerShell regex rule, re-extracting dialogue, and sending heavy computation to the cloud.
+- **Running:** how many tokens the old and new CLAUDE.md each add to a turn.
+- **Running:** the commit and push of the rewrite. The slow git index has already made even `git status` take over 2 minutes.
 
-Remaining: 948 (rewrite CLAUDE.md and the rules) comes next from the queue, then 950–959 in order. All of them still need frame-in when started.
+Still to do: the before/after table, the review agent's check, and the card (Closes #93). After that the queue is 961, then 950, 951, 960, 952–959, 962.
