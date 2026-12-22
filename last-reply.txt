@@ -1,6 +1,29 @@
-刻: 2026-12-22 19:44:19
-件名: 枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
+刻: 2026-12-22 19:48:53
+件名: 枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す
 
-I've cleared the inbox line saying the redo commit finished. I'd already acted on it: the push went through (b0d61459a9) after the secret check found nothing.
+Frame 975 is registered and its first three steps are ticked off. One tick needed a second try because a file was briefly locked. Next for 975 is confirming the public panel shows version 369, which is waiting on the deploy run.
 
-I'm now waiting on the deploy run (`check.yml`) so the public panel moves from 366 to 369. A wait is set and will wake me when it finishes. Three helpers are still running: 969's second verification, 972's third round of fixes, and 973's second verification.
+**973's real test passed.** I registered 975 straight from the window, as the 973 helper suggested. It finished in 5.1 seconds, with no timeout. Before the fix, new frames from the window timed out at about 30 seconds. I've added this to `w973-test.txt`.
+
+**969 failed its second verification** on three counts:
+- **The gate can still open for a bell I never received, in three ways:**
+  - bridge-pages read before the bell still count if they're under 10 minutes old;
+  - passing only the first page is accepted;
+  - a receipt for an earlier frame can be applied to a later bell.
+- **The empty-bell warning can be skipped:** an earlier bell's receipt suppresses it for a bell that arrives with no frame.
+- **The gate closes too soon:** it shuts again 3 minutes after a receipt, which has stopped the helpers 4 times today. The fix is to keep a received bell counted as received.
+
+The helper is fixing all of these, with a sample-data test for each. Capturing the real panel's stop line is still my job. It only appears when a stop actually happens, so I can't produce it on demand.
+
+**972:** the third round passed its tests, but one condition still fails. On a workflow that runs continuously, like yt-yoyaku, the red would hardly ever clear, because the lookup takes the newest run. The helper is changing it to the earliest run in the wait's time window.
+
+The new count for 12-21 is 478 runs, with 472 successes and 6 failures. That doesn't match the 14 that were rerun at 09:09, so 8 of those 14 can't be traced to a recorded failure. The 972 card will say so.
+
+Remaining:
+1. 975 and 974: public panel version 369 and the tashikame sheet in koushu-state, then verify and post the cards.
+2. 969: fixes running, then a third verification, the real panel copy, and the card.
+3. 972: earliest-run fix running, then a third verification, close shelf item 102, and the card.
+4. 973: second verification running, then the card.
+5. 960 (parked), the ledger row labeled with a file path, and frames 964 and 965, plus their 10 unstaged backup files.
+6. Older backlog: 952, 961–963, the 953, 955 and 956 verifies, the 954 history scan, and 967's leftovers.
+7. 959 needs your YouTube API key.
