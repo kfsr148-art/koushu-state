@@ -1,6 +1,25 @@
-刻: 2026-12-22 23:05:20
+刻: 2026-12-22 23:12:08
 件名: 枠 974（12-22 18:1x センコ）：枠ごとの「鈴・受領・始まり・札」の刻を機械が一枚に書き、パネルにも出して、センコの言葉と記録を突き合わせられるようにする
 
-The watcher prompted me at 23:03 to resume 951. I haven't, because it can't move forward yet. Its last condition needs a real `/clear` that happens after a failed re-verification. The record of the last real clear still shows 10:17, from frame 947. Resuming now would only send it back to the parked list. I've marked the prompt as handled.
+974 passed its third verification on all four conditions, and its card is on the bridge (rev 2523).
 
-Running now: 974's third verification.
+What 974 delivered:
+- **Timing sheet:** one sheet lists each frame's bell, receipt, start and card times. The bell column shows the bell file's time, with the time this PC received it in brackets. The same sheet appears under the panel's 「くわしく」 button.
+- **Unreceived-bell prompt:** when a frame sits unreceived for 5 minutes, the prompt now uses that frame's 「順」 line, for example 「受領を書いて、978 の後、979 の前に進めて」.
+- **Bridge-reader rules unchanged:** the verifier compared every line of the bridge reader against the backup. Only the line that adds the order lines changed, so none of 969's rules for when to open the gate moved.
+
+Three things the verifier noticed that fall outside 974's conditions. I didn't fix them; they're on the card:
+- **Shared ledger rows:** where one ledger row holds two frames (961 and 962, or 950–957), the sheet applies that row's status to both. As a result, 961 shows a mismatch it doesn't have, and 962 shows a time the ledger never gave it.
+- **Order lines that don't fit:** an order line in the middle of a sentence isn't picked up. An order line not written as 「X の後、Y の前」 comes out garbled in the prompt; 976's and 975's do.
+- **Outdated note:** a source note on the sheet still describes the old bell source. It doesn't appear under 「くわしく」.
+
+Running now: committing and pushing 974's records (backup copies excluded), then closing 974 in the ledger.
+
+Remaining:
+1. 974: confirm the push and the ledger close.
+2. 966.
+3. 952–957, 964, 965: leftover verifications and cards.
+4. 976: the 04:00 shelving record and the 05:30 reboot record.
+5. 969 and 972: stopped until you say to resume.
+6. 951: waits for a real `/clear`.
+7. Tool gap: no way to write 「棚へ」 or relabel ledger rows.
