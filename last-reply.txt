@@ -1,31 +1,20 @@
-刻: 2026-12-22 18:35:05
+刻: 2026-12-22 18:37:12
 件名: 枠 960（12-22 11:5x センコ）：11:45 と 08:13 の断りの元を突き止め、受けた記録を橋の受領と突き合わせる形に直す
 
-969 failed its first verify, and I've sent it straight back to its helper.
+973 failed its first verify. All three of the verifier's objections hold, and I've acted on each:
 
-**Why it failed:** the verifier found three holes in the new receipt check, and that code is already running. Two can let the gate open for a bell nobody has received:
-1. Passing an old bridge read through bridge-pick opens the gate. The old code required a fresh full read here; the new code does not.
-2. If only a later bell's frame is received, the gate opens even though an earlier bell's frame still has no receipt.
+1. **Registering a frame from the window still times out.** Run detached it finishes in about 10 seconds; from the window it runs past 30. A helper is now looking for why only the window call is slow. They'll fix the cause, not the timeout, and record three registrations from the window with their exit codes and times.
+2. **970 had nothing to back "third verify passed".** I've saved the second and third verify results as `reports/w970-ura2.md` and `w970-ura3.md`. I also closed 971's ledger row, which was still open (now 済 at 18:36).
+3. **No record of the panel switching.** I've added a dated snapshot to `reports/w973-panel.txt`. At 18:36:50 the panel showed 960, the frame registered most recently. state.json itself was written at 18:35:57.
 
-The third weakens a watcher. The "bell with no frame" alert, and the T1 alert, are silenced whenever any receipt was written in the last 15 minutes, even one unrelated to that bell.
-
-The frame forbids weakening the watchers, so these three get fixed first, each with a test that proves the gate stays shut. Until the fix lands, the holes are live; I'll note that on the card.
-
-**Also not yet passing:**
-- Three scripts still count waiting frames on their own instead of using the shared check, so the "waiting" list can disagree with the panel.
-- I still need to capture the panel's red alert line from the real panel.
-
-The verifier's result is saved in `reports/w969-ura1.md`.
-
-960 is being registered in the step ledger, detached. Its remaining work is pulling the real bridge records collected since 14:25.
+That last point means the panel follows whichever frame was registered last, not the frame actually being worked on. I'll write that on the 973 card.
 
 Remaining:
-1. 969: fix the three holes, align the waiting counts, then verify again.
-2. 973: waiting on its verifier. Registering from the window still times out.
-3. 974: the helper is building it.
-4. 960: collect the real records, verify, then card.
+1. 973: find and fix why window calls are slow, then verify again and post the card.
+2. 969: close the three gate holes and line up the waiting counts, then verify again.
+3. 974: the helper is still building it.
+4. 960: collect the real records, verify, then post the card.
 5. 972.
-6. The reports commit is running in the background.
-7. 970: add the passing third verify to its card.
-8. 959: needs your YouTube API key.
-9. Older backlog: 952, 961–965, the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items.
+6. The reports commit is still running. The four new reports (w969-ura1, w970-ura2, w970-ura3, w973-panel) need committing next.
+7. 959: needs your YouTube API key.
+8. Older backlog: 952, 961–965, the verifies for 953, 955 and 956, the real history scan for 954, and 967's leftover items.
