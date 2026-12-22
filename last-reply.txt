@@ -1,4 +1,27 @@
-刻: 2026-12-23 01:58:34
-件名: 枠 976：今：04:00 に残りを棚へ戻し札に足す
+刻: 2026-12-23 02:05:37
+件名: 枠 977（12-23 01:0x センコ）：枠 952 で人手待ちになっている一行を、窓が settings.json に足す
 
-That was the earlier status listing; it finished with nothing new. The commit is still running, and I'll push once it's done.
+Two things are running in the background, as of 02:05:
+
+- **977:** being checked. Its card goes out when the check comes back.
+- **Push:** tonight's report commit (c64e942a21) is being pushed as a tracked job.
+
+The bridge added a work order to 976 at 02:01, and I wrote the receipt. The order is:
+1. Post 977's card and close it.
+2. Finish 952's remaining steps.
+3. If there's time, 953, 954, 955, 957, 964 and 965, one at a time. I'll start each only if it finishes before 04:00.
+
+980 stays until after the 05:30 restart, and 969 and 972 stay stopped. At 04:00 whatever's left goes back on the shelf, and I'll close my turn at 05:20 and stop any helpers.
+
+残り（未了）:
+1. 977: card, after the check
+2. 952: remaining steps, verify and card
+3. 953, 954, 955, 957, 964, 965: one at a time, only if they finish before 04:00
+4. 976: at 04:00, shelve what's left and add it to the card
+5. 976: record that the 05:30 restart went through
+6. 968: check the real 05:30 restart
+7. 980: after the 05:30 restart
+8. Confirm the push landed
+9. 966: stop card (three failures)
+10. 951: third check, after a `/clear`
+11. 969, 972: stopped by you
