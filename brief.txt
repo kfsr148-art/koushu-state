@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 976：低い枠を棚に戻し朝4時までの量にする
 sNow: 959・960・962・967残りを棚へ（課題と台帳） (0/3)
 mikomi: 29分 開始 22:41 書いた 22:48 終わり 23:17
-omoteEnd: 23:17 (今の仕事 残り3段（始まり 22:41・見込み 29分（22:48 に書いた））・順番待ち 5件はまだ始めていないので見込みに入れない（参考：一件 38分＝直近24時間の11枠の中央値）・見込みと実測の比 12.39（直近24時間 3組・参…)
-uraEnd: 22:55 (下請け 2本（1本 15分＝直近24時間 196本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+omoteEnd: 23:17 (今の仕事 残り3段（始まり 22:41・見込み 29分（22:48 に書いた））・順番待ち 6件はまだ始めていないので見込みに入れない（参考：一件 38分＝直近24時間の11枠の中央値）・見込みと実測の比 12.39（直近24時間 3組・参…)
+uraEnd: 22:53 (下請け 2本（1本 15分＝直近24時間 196本の中央値）・雲 1本（流れごと：自動検査と配信 3.1分＝直近7日 5本の中央値）)
 rl: s 26% sr 12/23 02:00 w 24%
 fable: 0% リセット 12/28 20:00（API 20:20）
-card: 12/22 22:16:35 ✅ 終わりました（返事不要） / 見込み 101 分（拾うまで 86・手 14・雲の待ち 1）→実測 635 分（拾うまで 86・手 …
-ura: 下請け動作0／直近 22:43 Fix frame 97… 終、22:37 Re-verify fr… 終（止めた）、22:37 Re-verify fr… 終（止めた）／雲 走り0・直近 21:00 止まりの鈴 成功、20:16 公開の後の試し 成功、20:14 自動検査と配信 成功
+card: 12/22 22:52:50 ✅ 終わりました（返事不要） / 状態：止めた（本人の言いつけ 22:4x・枠 951 の決め「3 回通らなければ止めて知らせる」のと…
+ura: 下請け動作0／直近 22:43 Fix frame 97… 終、22:37 Re-verify fr… 終（止めた）、22:37 Re-verify fr… 終（止めた）／雲 自動検査と配信 順番待ち（22:50〜）・直近 21:00 止まりの鈴 成功、20:16 公開の後の試し 成功、20:14 自動検査と配信 成功
 reply: 2026-12-22 22:36:35 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と…
-replyBody: My commit is still running, not frozen. Its main `git` process started at 22:26 and is still using CPU (about 19 seconds of CPU so far). The other `git` processes started around 22:34–22:35 are probab
-wait: 5
+replyBody: My commit is still running, not frozen. Its main `git` process started at 22:26 and is still using CPU (about 19 seconds of CPU so far). The other `git` processes st
+wait: 6
