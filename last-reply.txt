@@ -1,4 +1,4 @@
-刻: 2026-12-22 12:21:28
+刻: 2026-12-22 12:22:01
 件名: 枠 948：今：947 の確かめ役を通す・札（Closes #93）
 
-断片を受領、続きを待ちます
+That step (review agent and card for 948) is waiting on two jobs that will report back: the review agent's check and the detached commit. job-sync has no command to mark an existing step as waiting, and writing `job-steps.txt` by hand is what the guard I added in 946 blocks, so I'm leaving the step open. I'll finish it as soon as either result arrives.
