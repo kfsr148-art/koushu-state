@@ -1,17 +1,14 @@
-刻: 2026-12-22 12:13:02
+刻: 2026-12-22 12:13:52
 件名: 枠 948：今：縮める前後の行数・字数・一手番の読む量・1枠の使った分
 
-Three detached runs are going: the compliance comparison (about 35 minutes), the token measurement, and the commit of the rewrite. All three are registered as waits, so I'm ending this turn; the watcher wakes me when they finish.
+The token measurement finished:
 
-Frame 948 so far:
-- **Done:** the four-way sort of the instruction files (276 items) is in `reports/w948-wake.tsv`.
-- **Done:** CLAUDE.md is down from 260 lines / 77,629 characters to 58 lines / 12,627.
-  - Every 作法 keeps its number and one line.
-  - The detail moved word for word into skills: the new `hashi` (bridge) and `mawashi` (running jobs), and the existing `koushu-handan-dev`.
-  - The full old text is archived in `docs/sahou-keii.md`.
-- **Done:** a new checker, `tools/sahou-map-check.js`, found no gaps: all 64 作法 numbers and all 193 original lines are present. It also caught a planted missing rule.
-- **Running:** the comparison of 4 rules wrapped in conditional blocks against the same rules left plain, 32 runs. The rules are the 3-place version number, the PowerShell regex rule, re-extracting dialogue, and sending heavy computation to the cloud.
-- **Running:** how many tokens the old and new CLAUDE.md each add to a turn.
-- **Running:** the commit and push of the rewrite. The slow git index has already made even `git status` take over 2 minutes.
+| | Characters | Tokens one run reads |
+|---|---|---|
+| No CLAUDE.md | 0 | 3,787 |
+| Old CLAUDE.md | 35,789 | 59,578 |
+| New CLAUDE.md | 5,877 | 8,871 |
 
-Still to do: the before/after table, the review agent's check, and the card (Closes #93). After that the queue is 961, then 950, 951, 960, 952–959, 962.
+So CLAUDE.md itself now costs about 5,100 tokens per model call instead of about 55,800, roughly 91% less. My earlier character counts (77,629 → 12,627) were bytes, not characters; the true counts are 35,789 → 5,877.
+
+The comparison runs are 13 of 32 done, and the commit hasn't finished yet. Both are still registered as waits, so I'm ending the turn until they report back.
