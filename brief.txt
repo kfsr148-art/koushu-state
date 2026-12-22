@@ -4,11 +4,11 @@ subj: 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）�
 sNow:  (10/10)
 mikomi: 5分 開始 11:33 書いた 21:27 終わり 21:32
 omoteEnd: なし (今の仕事なし・順番待ち 6件はまだ始めていないので見込みに入れない（参考：一件 38分＝直近24時間の11枠の中央値）・見込みと実測の比 12.39（直近24時間 3組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 22:24 (下請け 1本（1本 15分＝直近24時間 191本の中央値）・雲 0本)
+uraEnd: 22:27 (下請け 2本（1本 15分＝直近24時間 191本の中央値）・雲 0本)
 rl: s 12% sr 12/23 02:00 w 23%
 fable: 0% リセット 12/28 20:00（API 20:20）
 card: 12/22 21:04:30 😺 今日の知らせのまとめ（12-22） / 2026-12-22 の知らせ：鳴らした 9件（🪟 オヌシがCodeタブで、断られた事をしてよ 2…
-ura: 下請け1本動作中（Frame 970 senk…）／直近 22:08 Frame 972 ba… 終、22:08 Re-verify fr… 終、22:06 Re-verify fr… 終／雲 走り0・直近 21:00 止まりの鈴 成功、20:16 公開の後の試し 成功、20:14 自動検査と配信 成功
-reply: 2026-12-22 22:03:51 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と…
-replyBody: At 22:00 the stuck-job watcher said to bring 951 back. I left it parked. There has still been no real `/clear` since this morning (the last record is from 10:17), so 951's condition 3 can't be shown y
+ura: 下請け2本動作中（Frame 970 senk…・Re-verify fram…）／直近 22:08 Frame 972 ba… 終、22:08 Re-verify fr… 終、22:06 Re-verify fr… 終／雲 走り0・直近 21:00 止まりの鈴 成功、20:16 公開の後の試し 成功、20:14 自動…
+reply: 2026-12-22 22:12:45 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と…
+replyBody: **950** passed its third verification. Its card is on the bridge (rev 2517), and its close-out is running in the background. **972** has its fix, built on a new single command, `kumo-run.ps1`. It star
 wait: 6
