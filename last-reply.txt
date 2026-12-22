@@ -1,6 +1,42 @@
-刻: 2026-12-22 21:29:31
+刻: 2026-12-22 21:36:12
 件名: 枠 950（12-22 11:3x センコ）：段の種ごとの深さ（effort）と、一枠で起こす下請けの上限
 
-950's next step, fixing conditions 1 and 4 from its second check, is the job I just gave the third helper. I'll tick it off once that helper reports back.
+I did a fresh full read of the bridge, and 969's new page check passed on real pages for the first time. It found the first page, confirmed the pages connect, counted the read complete, and found no unreceived frames.
 
-All three helpers are busy: 969's sixth check, 972's redesign and 950's fixes.
+**The five mislabeled ledger rows didn't change.** `bridge-ledger.js` only matches rows still marked as a bridge read, and these already carry the garbage file-path heading. Nothing was written. I won't edit the ledger by hand, so the stop check will keep warning about these rows. Each bell's real content is known, so the fix is clear once there's a proper way to relabel:
+
+| Bell | What it actually brought |
+|---|---|
+| 12:38 | an addition to 960 |
+| 12:41 | frame 963 |
+| 12:47 | an addition to 951 |
+| 12:50 | frame 964 |
+| 12:53 | frame 965 |
+
+**969 failed its sixth verification, but narrowly.** Conditions 1–4 and both gate questions now pass. Three things remain:
+- **The verifier's recommended rule:** the helper is switching the first-page and connection check to each page's own sequence number. That closes the one small gap left and removes a risk of blocking every read later on.
+- **Wording:** a few lines in the 969 report don't match the real pages, and the helper is fixing them.
+- **The stop-line copy:** it still needs a real stop, at least 3 minutes with the window idle.
+
+**A bigger gap the verifier noticed, older than 969:** the bridge read only covers the frames section. The cards section (1,208 blocks) is never read. So a frame written into the cards section would go unseen, and the gate would still open. I've logged it as a known limit in 969's report, not fixed it.
+
+Running now:
+- 969: the seventh fix
+- 972: the redesign
+- 950: fixes
+
+Remaining:
+1. 969: the fix, a seventh verification, the real stop-line copy, the commit and the card.
+2. 972: the redesign, an eighth verification, closing shelf item 102, and the card.
+3. 950: the fixes, a third verification, and the card.
+4. 974: once 969 is done:
+   - add the order line;
+   - retake the 「くわしく」 copy;
+   - run the third verification;
+   - post the card.
+5. 951: parked until the next real `/clear`. The four clears requested today never ran, and I haven't looked into why.
+6. Five mislabeled ledger rows: they need a proper way to relabel.
+7. Commit and push the reports.
+8. 960 (parked).
+9. Older backlog: 952, 961–963, 964 and 965, the verifications for 953, 955 and 956, the 954 history scan, and 967's leftovers.
+10. 959: needs your YouTube API key.
