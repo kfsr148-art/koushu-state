@@ -1,18 +1,8 @@
-刻: 2026-12-22 09:56:34
+刻: 2026-12-22 09:57:32
 件名: 枠 947（12-22 08:0x センコ）：札の前に書き換えの道具を持たない別の係が済みを確かめる（棚 #87）・段が残った枠を自動で済みにしない・/goal を一度試す
 
-I've made two of the frame 947 changes and checked both on test data. The `/goal` trial is now running on its own, so I'm ending this turn here. The background watcher should wake me when it finishes, in about 7 minutes.
+Frame 947 is now waiting on the `/goal` trial. I marked that step [雲] in the step ledger and its copy, with results expected around 10:03. At 09:57 the trial was still running and had not written any output yet. The watcher should wake me when it finishes.
 
-**Card check (`job-sync.js card-out`):**
-- A frame's card won't go out unless you pass the reviewer's (uradori) verdict with `--ura <file>`. To skip the check you have to give a reason with `--noura "reason"`, and the reason is printed on the card.
-- If the verdict says 不合格, nothing is written and the card doesn't go out, so the frame goes back to its remaining steps.
-- Every pass, fail and skip is logged to `ura-log.tsv`.
-- On test data: no verdict → refused; 不合格 → refused with nothing written; 合格 → card went out with "裏取り：合格" at the top.
+After that, I'll read the trial numbers and have uradori check frame 947 against its done conditions. Then I'll send the card with `--ura` and `Closes kfsr148-art/koushu-ops#87`.
 
-**Auto-close (`ledger-close.js`):** a frame that still has unfinished steps no longer gets marked 済（自動）. On test data, frame 941 with a step left stayed 未了 and frame 950 with all steps done closed. One side effect: frames 946 and 947 share the same received time (07:57:53), so that ledger row won't close until 946's steps are done as well.
-
-I backed up both files first as `*.bak-20261222-w947`. Neither change is committed yet. The uradori definition (`.claude/agents/uradori.md`, read-only tools) already existed from frame 942, but it still hasn't been committed either.
-
-**Remaining (2 steps, plus 2 unread inbox items):**
-1. Read the `/goal` trial results and put the numbers on the card.
-2. Have uradori review this frame for real, then send the card with `Closes kfsr148-art/koushu-ops#87`. That also covers the remaining condition of a real frame passing the check. The card also has to show the per-frame usage and time before vs. after, which I haven't measured yet.
+Remaining: 2 steps for this frame (the trial results, and the uradori check plus the card), and 2 unread inbox items.
