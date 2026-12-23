@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・…
 sNow: 1時間の本数の記録（下請けが作っている） (33/42)
 mikomi: 106分 開始 12/23 12:21 書いた 03:03 終わり 07:15
@@ -8,7 +8,8 @@ uraEnd: 08:58 (下請け 0本（1本 3.9分＝直近24時間 206本の中央値�
 rl: s 16% sr 08:00 w 65%
 fable: 0% リセット 12/28 20:00（API 06:54）
 card: 12/24 06:59:24 ✅ 終わりました（返事不要） / 走らせた手：見極め＝Opus（Verify frame 972 conditions）／書き替え＝O…
-ura: 下請け動作0／直近 07:01 枠 978 再起動の見送… 終、06:49 枠 972 の残りを片づ… 終、06:31 棚91 裏取り5回目 終／雲 較正の対局 走行中（06:52〜）・直近 05:15 公開の後の試し 成功、05:10 雲で回す 成功、05:03 w848 訳す・要点を WebKit で押して知らせま…
-reply: 2026-12-24 06:52:34 枠 1000・998・1001・1002・1003・1004・1005・1006…
-replyBody: I started a helper on 枠 978, the next frame waiting with no helper. It asks whether the 05:30 restart gets skipped, and both 12-23 and 12-24 05:30 have now pass
+ura: 下請け動作0／直近 07:01 枠 978 再起動の見送… 終、06:49 枠 972 の残りを片づ… 終、06:31 棚91 裏取り5回目 終／雲 較正の対局 走行中（06:52〜）・直近 07:03 YouTube の要点 成功、07:03 YouTube の要点 成功、07:03 YouTube の要点 成功
+temoto: 手元：棚91 パネル v374 の commit と押し（2回目）・見込み 07:25
+reply: 2026-12-24 07:05:04 枠 1000・998・1001・1002・1003・1004・1005・1006…
+replyBody: Panel v374 is still not committed or pushed. A stale git lock blocked the first attempt, and a retry is n
 wait: 0
