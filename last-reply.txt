@@ -1,23 +1,16 @@
-刻: 2026-12-23 09:36:54
+刻: 2026-12-23 09:39:13
 件名: 枠 987（12-23 08:5x センコ）：異変の赤三つを片づけ、片づいた物の赤が自動で消えるようにし、棚の 983 を 969 と同時に始める
 
-Frame 987 is fixed after its first check failed, and a second check is running. Nothing is waiting on you.
+986's second check passed 4 of its 5 conditions. It failed on the panel's numbers not adding up to the open shelf issues. That's fixed now and being rechecked. Nothing is waiting on you.
 
-- **The hole:** a stop could be marked done automatically even though it was still really stopped. That could happen through a mistyped or relative file path, or a "commits are on GitHub" proof that listed no commit IDs.
-- **The fix:**
-  - When a stop is added, its proof is now checked and refused if malformed. Commit proof needs a real repository and IDs of at least 7 characters. File proof needs a full path to a file that exists.
-  - The once-a-minute sweep also accepts only well-formed proof.
-- **Tests (made-up stops):**
-  - All 4 bad forms were refused.
-  - A stop whose commit is already on GitHub closed right away.
-  - A lock-file stop stayed open while the lock existed and closed once it was gone.
-  - Bad lines written by hand were never closed.
-- **When the alarms cleared:** now in the record. None of the three red alarms appears in the panel data at 09:27:57, or when I read it again at 09:35:25.
-- **Shelf helper start times:** also now in the record. Three started at 09:00:04, 09:00:09 and 09:00:15, and a 4th (#128) at 09:06.
+- **The gap:** #122 sits on the shelf but isn't given to any frame, and it showed on no panel button. The panel read "shelf 0" while 44 issues were open.
+- **The fix:** the shelf count now includes items like #122. The change is in the shelf data (`shadow-run.js`); the panel code itself is unchanged.
+- **Real numbers at 09:38:** the panel should now show shelf 1 (#122), ideas 0, and 「棚の残り 43 件」 under frame 983. 1 + 0 + 43 = 44, which matches GitHub.
+- **Already passing:** the panel version (v370), the made-up tests (one item finished, one returned to the shelf), and the test with a frame other than 983.
 
 Remaining:
-1. 987: second check → card
-2. 986: second check → card
+1. 986: recheck of the counts → card
+2. 987: second check → card
 3. Commit and push of the reports (running, about 09:55)
 4. 983 / 988: #128's long scan; check #129 after the 12-24 04:10 run; the rest of the shelf (8-helper limit reached)
 5. 989: more measurements → settle the cap → update 「同時 3 本」 in CLAUDE.md → card
