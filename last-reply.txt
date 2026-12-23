@@ -1,17 +1,25 @@
-刻: 2026-12-24 07:50:49
+刻: 2026-12-24 08:51:54
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The sorting helper has now finished completely. Its results were already in the card I posted at 07:39, so nothing new needs doing.
+I've taken in the new bridge frame (枠 1017) and written its receipt (`受領 2026-12-24 08:48:04`) under its heading. I haven't acted on its main request yet, because it answers the question I put to you and you didn't make that choice yourself.
 
-**Your decision (still open):** may I remove the stale, empty `.git/index.lock` in the game repo, or should the 20-second commit cap in `~/.claude/git-push.ps1` be raised? Until then panel v374 and three reports (`w972-fin.md`, `w978-fin.md`, `w984-fin.md`) stay uncommitted, the public panel stays at 373, and 996, 997 and 999 can't start.
+**What 枠 1017 asks:**
+- **Main request:** make a backup of `~/.claude/git-push.ps1` and raise its 20-second commit cap to a length this morning's runs wouldn't hit (one earlier commit took about 20 minutes). Then commit and push v374 with the existing script, without touching the lock by hand, and check that the public `panel-ver.txt` returns 374.
+- **In parallel:** do the jobs that don't touch the lock (992 and 993 receiver checks, the 984 count, and the 1000/1002/1004/1005 cloud-wait steps).
+
+**Why I stopped:** the frame says outright that you didn't choose. センコ picked this option on its own. It also mentions a "`.lock は外してよい ヨシ`" line in the terminal input of unknown authorship. I'm not treating that line as permission, and the frame itself tells me to ignore it. My question to you was which of the two fixes you want, so I'm waiting for your own answer before changing `git-push.ps1`.
+
+Both open inbox items are marked done, and the helper queue is empty. v374 is still uncommitted and the public panel is still on 373.
 
 残り9件
-1. 棚91: once you answer, clear the lock and commit and push v374 with the three reports. Then confirm the cloud check and that the public `panel-ver.txt` returns 374, record the live run, and write the card.
-2. 枠 996: after v374 is in, add the "ring the bell again for a stalled frame" button, then write the card.
-3. 枠 997: after v374 is in, add the panel switch and stop button and the hand-off in `yoshi-btn-recv.js`, then write the card.
+1. 棚91: once you answer, commit and push v374 and the three reports. Then confirm the cloud check and the public 374, record the live run, and write the card.
+2. 枠 996: after v374 is in, add the "ring the bell again for a stalled frame" button.
+3. 枠 997: after v374 is in, add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
 4. 枠 999: after v374 is in, start from scratch.
 5. 枠 992 and 993: check whether the receiver restarts were done.
-6. 枠 984: after the next `ClaudeYtList` run, count how many of the 71 still failed and why, and put that on a card.
-7. 枠 972 and 978: close the 972 ledger row through `job-sync` and watch for a real red alert. Check the 12-25 05:30 restart in `reboot.log`.
-8. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
-9. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
+6. 枠 984: after the next `ClaudeYtList` run, count how many of the 71 still failed.
+7. 枠 972 and 978: close the 972 ledger row and check the 12-25 05:30 restart.
+8. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again.
+9. 棚91: add a line to the "これまで崩れた所" log.
+
+May I back up `~/.claude/git-push.ps1`, raise its commit cap from 20 seconds to about 25 minutes, and then commit and push v374 to the game repo? The stale lock stays untouched either way.
