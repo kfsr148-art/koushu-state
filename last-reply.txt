@@ -1,37 +1,32 @@
-刻: 2026-12-23 11:29:54
+刻: 2026-12-23 11:33:58
 件名: 枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
 
-As of about 11:35, nothing needs you.
+As of about 11:40 nothing is waiting on you.
 
-- **Panel label fix (993):** it failed its independent check on two points, and I've sent it back to the same helper:
-  - It changed the wrong spot, so the label would never have updated.
-  - It also switched off two stuck-job alarms between frames, which frame 993 forbids.
-
-  The helper is restoring both alarms exactly as they were and redoing the label fix in the right place.
-- **Shelf #124** (lost ledger row): the fix passed its independent check and meets the issue's conditions. I'll close it with its card.
-- **984 YouTube summaries:** the fix is in, and an independent check is running.
-  - Videos whose fetch times out are no longer counted as failures, so none should be skipped.
-  - An overlap bug that ran 12 fetches at once is also fixed.
-  - New estimate: about 190 videos done around 01:00 on 12-24.
+- **Frame 972 (part of 993):** the live case is now proven. I started one real cloud run with the tag w993live1, and GitHub's run list shows it as "雲で回す（印 w993live1）" (run 51227929140). That was the piece the last check said was missing.
+  - The report's 4 mistakes are corrected (10 places).
+  - The 11th independent check is running.
+  - One part is still unproven on a real run: that an untraceable alarm clears itself. No such alarm has happened since the 06:28 restart, so it can only be seen the next time one occurs. I've written it down as not yet run.
+- **Shelf #100:** the check that catches the two script copies drifting apart now runs before every push, but only when the push includes the game file or its script files.
+  - The copies match right now.
+  - It passed 8 of 8 tests with made-up values, without a real push.
+  - One concern: on this PC the check takes 25 to 28 seconds, and longer when the machine is busy. So the independent check is also looking at whether a slow check could make a push fail.
 
 Remaining:
 1. 993:
-   - the tagged cloud run (result soon)
-   - the 972 report corrections and the redo of the label fix (both running)
-   - check the label fix
-   - restart the panel's watcher
-   - close #102
-   - card
-2. 991, 992 and 994: second check (running), then push and the cards
-3. 990: check of the 984 fix (running), then card
+   - 972: check running.
+   - Panel label: being redone.
+   - After those: check the label fix, restart the panel's watcher, close #102, write the card.
+2. 991 / 992 / 994: second check running → push → cards.
+3. 990: check of the 984 fix running → card.
 4. 983 / 988:
-   - #124: card and close
-   - #103, #101 and #100: fixes running
-   - #123: check again
-   - #127: card
-   - #121, #129, #126, #128 and #132
-   - about 15 more
-5. 984: summaries running
-6. 985: add the 12-24 05:30 reboot result
-7. 963
-8. 978 and the 04:26 row: close in the ledger
+   - #100: check running.
+   - #103 and #101: fixes running.
+   - #124 and #127: cards.
+   - #123: check again.
+   - #121, #129, #126, #128, #132.
+   - About 15 more.
+5. 984: summaries running.
+6. 985: 12-24 05:30 reboot result.
+7. 963.
+8. 978 and the 04:26 row: close in the ledger.
