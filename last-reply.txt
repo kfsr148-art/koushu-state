@@ -1,9 +1,9 @@
-刻: 2026-12-24 04:52:45
+刻: 2026-12-24 04:56:04
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-Queue item 91's third fix passed all 35 tests (101 seconds) and is now in its fourth review. That review compares the two timing results against each other, checks the cleanup counts against the live files, and checks the conditions against the original issue text.
+The frame 998 commit is very slow, not dead. `git commit` started at 04:38, holds its own `index.lock`, runs no hook process, and is using a little CPU. I've extended its wait to 05:10. I'm not killing it, because that would leave `index.lock` behind, and removing it would mean deleting a file. If it still hasn't finished by 05:10, I'll log it as a stall and look for the cause.
 
-The frame 998 commit is still in its pre-commit checks. The `git commit` process is alive, inside the 04:55 window. The wait for the test run cleared, but writing that to the wait log failed ("Stream was not readable"), so that one log line is missing.
+Queue item 91 is in its fourth review. The frame 978 restart fix gets its first real run at 05:30.
 
 Remaining:
 1. Frame 998: commit and push, then the public version check and card.
