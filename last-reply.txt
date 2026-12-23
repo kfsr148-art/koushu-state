@@ -1,19 +1,11 @@
-刻: 2026-12-23 22:35:46
+刻: 2026-12-23 22:36:16
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Frames 1012 and 1013 are both in the ledger now, and I've posted the cards for both on the bridge.
+The helper that fixed the hook speed-up report (frame 1005) has finished and changed nothing after that report.
 
-**Shelf #128 (the secret scan):** it wasn't stuck, just very slow. On the `koushu-handan` repository it reads every one of 65,792 tracked files in full before deciding to skip one, and 60,743 of those are voice clips. At the pace it was running, the full scan would have taken about 18 hours. The helper is now rebuilding `secret-gate.js` on a copy so that, for whole-repository scans, it does three new things:
-- skips sound and image files before reading them;
-- skips anything over 5 MB;
-- reports how many files of each type it skipped.
-
-That cuts the files it actually reads to about 2,930. The live copy stays as it is until the new one passes a check.
-
-**Hook speed-up (frame 1005):** the corrected record is in `reports/w1005.md`. None of the five done conditions is fully met yet. The fixes were only timed on a test copy, never on the live hooks.
-
-**Still running:**
-- **Frame 1008:** the role-check fix for the second PC is being installed on VAIO. I restart the watcher once all 23 files match their backups, and then rebuild the bundle.
+Three helpers are still running:
+- **Frame 1008:** installing the second-PC role-check fix on VAIO.
 - **Queue item 130:** being reworked on copies after its first check failed.
+- **Shelf #128:** rebuilding the secret scan on a copy so it skips sound, image and large files.
 
 Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
