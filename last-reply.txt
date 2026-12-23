@@ -1,26 +1,36 @@
-刻: 2026-12-23 16:45:43
+刻: 2026-12-23 17:14:43
 件名: 枠 1000・998・1001・1002・1003・1004・1005：今：1004 洗い出しの表
 
-Since my last update:
-- **YouTube summary fix (984):** failed its third check, and the fixes are with the builder.
-  - If an error stops the run early, the lock is released while video fetches are still running, so the next round can start on top of them. That could mean up to 12 YouTube downloads at once.
-  - The run's summary line isn't written when it fails partway.
-- **#97 (the hourly patrol check):** all five fixes from its first check are in, and its second check is running.
-- **Shelf items #131 and #128:** both started. They touch files no other helper is working on.
+Status: still working. Panel v372 is committing and pushing in the background. Adding the hook that starts the next helper at the end of each turn (frame 1001) was blocked. I didn't retry it, so it needs your OK.
 
-The four queued jobs (#112b, #130, #91, #127) are waiting on purpose. Each one edits a file that a check is reading right now. They start as soon as those checks finish.
+**Passed checks:**
+- **YouTube summaries (984):** the fix passed its fourth check. If an error stops a fetch run partway, it now waits for running downloads before releasing its lock, still writes the summary line, and exits with an error. One small leftover goes in the card for a later frame: a failed write can leave one video unfetched for 3 hours.
+- **#121 and #123 (frame bookkeeping checks):** passed. The follow-up fixes are in.
+- **Frame 1001, end-of-turn refill:** the script fix passed its tests (23 of 23). But it isn't connected yet, because the edit to `settings.json` that hooks it in was refused (writes to settings files are blocked).
+- **#131 (test re-runs and report w964):** all 3 made-up-value test sets passed. Part of the third completion condition is cut off in the frame text, so I couldn't check it.
 
-Also running:
-- **Static panel check:** the re-run is going in the background. If it passes, I commit and publish v372.
-- **Checks:** frame 1001 (third round), the end-of-turn refill (second round), step marks, #121 and #123, and #97 (second round).
-- **Builds:** the corrected helper counting, frame 1004's second-PC bundle (due 20:00), frame 1005's investigation, #63 (the simple-mode button), and the 984 fix above.
+**Failed checks, sent back for fixes:**
+- **Frame 1001 counting helpers by frame:** 26 of 59 recent helpers can't be matched to a frame. Shelf-style names will now count as shelf work. The rest will show as "unknown owner".
+- **Frame 1002 step marks:** six fixes. The main one: a finished helper could leave its step stuck, or flip a different step to done.
+- **#97 patrol:** about 80% of each run's time isn't timed, and the last time the conversation was cleared is read from only one of three places.
+
+**In progress:**
+- **Frame 1004, second-PC bundle:** the bundle build stopped on purpose. Its secret scan flagged its own `manifest.json` and three research notes containing home network addresses. Nothing secret was packaged, and the helper is fixing this before I rebuild. The 20:00 deadline is at risk because of this rebuild.
+- **#63, simple-mode advice voices:** the game page went to v1646. It can't be committed until six new voice clips are made in the cloud, because the full check fails without them.
+- **#128 secret scan:** started in the background at low priority; I expect it to take up to 4 hours.
+- **Frame 1005:** the long-reply investigation is still running.
+
+Restarting `inbox-watch` for frame 1001's real-run record waits until the frame 1002 helper stops editing `inbox-watch.ps1`.
 
 残り:
-1. Frame 1000: static result, commit, publish, screenshot.
-2. Frame 1001: third check, restart `inbox-watch`, the hour-long record, the 984 result, the card.
-3. Frame 1002: the counting fix, the step-mark check, a real-run record, the card.
-4. Frame 1004: six items, due 20:00.
+1. Frame 1000: push, public version, screenshot.
+2. Frame 1001: works fix, `inbox-watch` restart, the hour-long record, the card, and your OK on the hook.
+3. Frame 1002: step-mark fixes and counting fix, a real-run record, the card.
+4. Frame 1004: bundle rebuild, test install, card (due 20:00).
 5. Frame 1005: five items.
-6. Frame 993: the final run and the card.
-7. Frames 997/998: the panel list and the card.
-8. The 13 items from before.
+6. Frame 993: final run and card.
+7. Frames 997/998: card.
+8. Shelf: #97, #63 voices, #128 scan, and the commit for #121, #123 and #131.
+9. The 13 items from before.
+
+May I add one line to the Stop hooks in `C:/Users/user/.claude/settings.json`, so the next queued helper starts automatically when I finish a turn? The line runs `node C:/Users/user/.claude/stop-gate.js C:/Users/user/.claude/queue-next.js stop` with a 35-second timeout. Because writes to that file are blocked for me, you'd need to add it yourself or allow the write.
