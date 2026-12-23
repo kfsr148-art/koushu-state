@@ -1,14 +1,9 @@
-刻: 2026-12-24 03:54:18
+刻: 2026-12-24 03:55:18
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-Queue item 91's second fix passed all 35 of its tests in one run (158 seconds). It's now with the independent reviewer for a third check. The reviewer is also looking at why `--merge` runs about 1.7 seconds slower with the fix, which is still unexplained.
+The stall monitor flagged step 42, the frame 998 panel work: no progress for 53 minutes and about 12% more usage. I recorded that it can't be split. One builder is fixing a single panel copy through repeated reviews, and two helpers editing the same file would collide. The builder is on its third fix now; if the fourth review fails again, I'll stop and put what's been done so far on a card.
 
-The frame 998 panel builder is still working on its third fix.
-
-Remaining:
-1. Queue item 91: third review, then install.
-2. Frame 998: third fix, then a fourth review, install, and confirming the public panel shows version 373.
-3. Frame 978: confirm the 05:30 restart actually happened, from the 05:40 log.
-4. Second PC: the fixes listed in the frame 1015 card need someone at that machine.
+- **Queue item 91:** the second fix passed all 35 of its tests and is now in its third review.
+- **Frame 978:** the restart fix is installed, and 05:30 is its first real run.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
