@@ -1,17 +1,11 @@
-刻: 2026-12-24 05:04:46
+刻: 2026-12-24 05:06:29
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-Frame 998, panel version 373, is committed and pushed as `c5f62ea7b8`, and the cloud check-and-deploy run is going now. The public `panel-ver.txt` still says 372, so I'm waiting on that run (about 05:20). After that I'll confirm 373 is live, read the check results, and write the card. The slow commit did finish on its own; the push returned 0.
+I cleared that inbox item. It was queue item 91's fourth review, which failed, and those fixes are already back with the builder.
 
-Queue item 91 failed its fourth review. The three real problems are back with its builder:
-- **Wrongly closed frame:** the cleanup would close frame 999, which is parked and still has open steps.
-- **Queue blocking:** a frame with no files listed would block every frame after it, even ones that list their files.
-- **Timing:** the review says the two timing results were settled by picking one. The earlier one (fix slower in 18 of 21 pairs) is unlikely to be chance, and "0 killed runs" was wrong. Timing isn't a pass condition in the original issue, so the fix only has to record what's known and what isn't.
-
-Remaining:
-1. Frame 998: public version and cloud check, then the card.
-2. Queue item 91: fourth fix, then a fifth review.
-3. Frame 978: confirm the 05:30 restart from the 05:40 log.
-4. Second PC: the frame 1015 fixes need someone at that machine.
+Still running:
+- **Frame 998:** the cloud check-and-deploy for panel version 373 should finish around 05:20. Then I'll confirm the public site shows 373 and write the card.
+- **Queue item 91:** the fourth fix is with the builder.
+- **Frame 978:** the restart fix gets its first real run at 05:30.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
