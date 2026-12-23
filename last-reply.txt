@@ -1,20 +1,16 @@
-刻: 2026-12-23 23:53:59
+刻: 2026-12-23 23:56:02
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 130 failed its fifth check, so it's back with the builder. Last round's fixes held. The checker found the underlying cause of the repeated failures:
-- **The cause:** the check log stores only the frame number. Every shelf job runs under frame 983, so a pass in one job can wipe out a failure in another.
-- **The fix:** the log gets a column naming the job, such as "棚 130". Failures and passes are then tracked per job. Old log lines without that column are still read by frame number, which can only add checks.
-- **Jobs with no frame number:** if that can't be fixed, those jobs will always be checked.
-- **Install steps:** the report will also spell out exactly how to put the change into the live files.
+The full `koushu-handan` scan finished, taking 23:41–23:49 with the newly installed scanner. It found 25 places that look like secrets.
+- **Where they are:** 18 are in test scripts under `tools/` and `scratchpad/`. 7 are in report files. 3 are in the public panel or the part files it's built from: `panel.html:587`, `parts/panel/20-body.html:6` and `parts/koushu-handan/20-markup-boot-room.html:9`.
+- **Why it matters:** this repository is pushed to GitHub. Any real secret among these is already public.
 
-**Stall alarm:** this has been firing for over an hour. It was pointing at the 1001 check step (step 5 in the ledger), which passed its sixth check earlier today. I've marked that step done, which should stop the alarm. I also cleared three handled inbox items.
+A helper is now sorting the 25 into four groups: fake test values, values agreed to be public, likely real secrets, and unclear. It reads the text but never copies it anywhere; only locations and types go in the report. If any are real, I'll ask you before changing anything.
 
 Still running:
+- **Queue item 130:** its fifth fix, on copies.
 - **Queue item 112b:** in its second check.
-- **Shelf #128:** the full `koushu-handan` scan, due back by about 00:35.
-- **Tonight's report commit:** git is slow in this large repository, so it's still running. I'll push through `push-mine.ps1` once it lands.
+- **Tonight's report commit:** still running. I'll push through `push-mine.ps1` once it lands.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
-
-Queue item 91 stays queued until item 130 is installed, because both change `job-sync.js`.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
