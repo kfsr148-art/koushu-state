@@ -1,12 +1,16 @@
-刻: 2026-12-23 22:51:59
+刻: 2026-12-23 22:54:20
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-A watchdog flagged ledger step 42 as stalled for 15 minutes. It wasn't stalled: four jobs were running under it. I split the step into those four in the ledger:
-- **Frame 1008 bundle:** the helper is still building the new second-PC zip.
-- **Queue item 130:** in its second check.
-- **Shelf #128:** the new scanner's test runs in the background until about 23:00.
-- **Queue item 112b:** being built on a copy of `inbox-watch.ps1`.
+Queue item 130 failed its second check. Last time's two problems are fixed, but one more case would still skip a check that should run.
 
-The frame 1008 fix is still waiting on the next bridge bell to confirm it works.
+The check log records a frame under a single type, the one read from its step text. When a frame's title says "research" and its step text says "document", only "document" gets the pass or fail. A later research frame can then be counted as a spot check and skipped, even though research had just failed. That means fewer checks, which isn't allowed. I've sent the builder back to fix it on copies: such a frame will be logged under both types, a failure counts against both, and a pass counts toward neither. The live files still hold the version from before item 130.
+
+The checker also found how to install it safely later. The live `job-sync.js` now has the frame 1008 line at line 52, so I'll change only the two item-130 lines in place instead of copying the whole file over it.
+
+Still running:
+- **Frame 1008 bundle:** the helper is building the new zip.
+- **Shelf #128:** the new scanner's test, due about 23:00.
+- **Queue item 112b:** being built on a copy of `inbox-watch.ps1`.
+- **Frame 1008 fix:** waiting for the next bridge bell to confirm it.
 
 Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
