@@ -1,10 +1,16 @@
-刻: 2026-12-24 00:38:41
+刻: 2026-12-24 00:44:04
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Nothing new to report. I've ticked the inbox notice for the `heiretsu-check.js` check, which I'd already reported on. It passed.
+Queue item 130 has its seventh fix, which splits how failed checks are found from how they're cleared:
+- **Finding failures (broad):** a failure counts for any job with the same frame number.
+- **Clearing (narrow):** a pass only clears a failure when the job title matches exactly.
+- **Old log lines:** failures recorded before the job-name column existed are never cleared by newer passes. Those frame numbers will always be checked.
+
+It passes 77 of 77 tests, and both new cases fail on the previous version as they should. The checker is now looking specifically for any combination that could still swing the gap the other way.
+
+**Stall alarm:** the alarm now points at frame 998's "first-stage sorting" step. It says the build is done and a second check is underway, but no result from that check is on record. A checker is finding the build and its records. If the second check never came back, it's checking the no-duplicates rule itself.
 
 Still running:
-- **Queue item 130:** its seventh fix.
 - **Queue item 91:** being built on copies.
 - **Queue item 112b:** its tests against the old and new copies.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
