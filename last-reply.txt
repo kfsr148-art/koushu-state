@@ -1,10 +1,26 @@
-刻: 2026-12-23 18:56:11
+刻: 2026-12-23 19:18:45
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-The helper-count fix (frame 1001) is now built, and its sixth check is running. At the same time, all 26 `queue-next.js` tests are running on the new version, including one added for the case the last check caught.
+I've closed the Stop-hook red alert in the stop log, and your instructions for the Stop line are posted on the bridge (19:12). Both checks the Stop line needed have passed: all 26 `queue-next.js` tests, and the sixth check of the helper-count fix.
 
-The second-PC role-check fix (frame 1008, part 2) is also built. It changes 21 copies by adding one line each, plus 3 new scripts. All of its tests passed on copies, and its independent check is running. Nothing is installed on VAIO until that check passes.
+**Add the Stop line yourself:**
+1. Open `C:\Users\user\.claude\settings.json` in Notepad.
+2. Find the entry that contains `stop-steps.js`.
+3. Right after that entry's closing `}`, type a comma and paste this line:
+   ```
+   {"type":"command","command":"node","args":["C:/Users/user/.claude/stop-gate.js","C:/Users/user/.claude/queue-next.js","stop"],"timeout":35}
+   ```
+4. Save, then send me "足した". I'll confirm the file still parses and record `queue-next.js` running on the next Stop.
 
-I've left shelf item 112b, next in the helper queue, waiting on purpose. It edits `inbox-watch.ps1`, which the role-check install will also touch, and two hands must not edit the same file.
+To undo it, delete that line and its comma. The pre-edit copy is `C:\Users\user\.claude\settings.json.bak-20261223-w1001-stop`.
+
+Two fixes went straight onto the live system without an independent check first, and I've now ordered checks on both:
+- **Hook speed-up (frame 1005):** the helper edited the live `turn-mark.js` and `reboot-soon.js`. Replies are faster (Post-hook from about 13s to 3–5s), but the check must confirm the guards still watch the same things.
+- **The 14:25:40 warning (frames 1007 and 1010):** that run actually finished at 15:51. The helper found two causes and edited the live `kumo-set.ps1`, which is now being checked. The v370 panel parts are already covered by the existing version-number checks.
+
+Other frames:
+- **Frame 1008 (role check on the second PC):** the first check failed. On the second PC, PowerShell can save the role file in a format one of the two role readers misreads, so they disagree about which PC it is. The other failures were a missing line and install steps that would overwrite other fixes. The builder is fixing all three on copies, and nothing is on VAIO.
+- **Frame 1002 (step marks):** fixes are in, and the third check is running.
+- **Frame 1011 (failed cloud run w848):** a helper is reading its logs.
 
 The frame 1008 progress card goes up at 19:30.
