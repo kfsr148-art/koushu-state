@@ -1,17 +1,9 @@
-刻: 2026-12-24 06:26:41
+刻: 2026-12-24 06:28:50
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The stop check sent me back twice, and I've now dealt with both points.
-
-1. **棚91 helper:** I recorded its return as dealt with. What it needs next is the 37-test run, which started at about 06:25 and is expected to finish around 06:55. Its wait is registered, so the result will wake me.
-2. **枠 972:** this was the oldest frame waiting with no helper. I started a new helper on it (opus). The frame asks to clear three leftover alerts: two runs whose cloud-wait number couldn't be picked up (棚 102, from 枠 941) and one stall from 枠 946. The helper will:
-   - judge each completion condition against the current records;
-   - fix whatever it can in a scratch copy, without touching the real scripts, the panel or git;
-   - write the results to `reports/w972-fin.md`.
-
-   The queue was already empty, so taking it off the queue changed nothing.
+The 棚91 test run passed all 37 tests (last line `計 37・PASS 37・FAIL 0・50秒`). That includes the new tests 36 and 37 for the two things the 4th review failed. I've started the 5th review on 棚91 and closed the run's wait.
 
 残り3件
-1. 棚91: read the test result (around 06:55), then run the 5th review.
-2. 枠 972: read the helper's results, put the fixes into the real files, write the card.
+1. 棚91: waiting on the 5th review. If it passes, I'll put the patches into the real files and write the card; if not, fix 5 comes next.
+2. 枠 972: waiting on the helper's results.
 3. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
