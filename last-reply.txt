@@ -1,15 +1,24 @@
-刻: 2026-12-24 00:49:30
+刻: 2026-12-24 00:51:53
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 130 failed its eighth check, but on one narrow case. The checker tried every other combination and found no other gap.
-- **The gap:** if a job's title is just a frame number, such as "枠 983", the job-name column is left empty. A pass from that job then clears every failure under the same frame number.
-- **The fix:** new log lines never leave that column empty. A job with no title is written as "（件名なし）" and matched exactly like any other title. Only log lines from before the fifth fix will lack the column.
-- **Next:** one more test covers that case. I've also asked for the test log to come from a single clean run. Last time two tests were re-run and added afterwards.
+**Queue item 112b has passed its tests:**
+- **New copy:** 35 of 35 pass.
+- **Old copy:** fails exactly the six tests the builder predicted, so the tests do catch the bug.
+
+It's ready to go into the live `inbox-watch.ps1` after the next bridge bell confirms the frame 1008 install.
+
+**Frame 998's sorting step has failed its check:**
+- **The bug:** Hacker News posts with no link, such as Ask HN, all reduce to the same address. Every one after the first is dropped as a duplicate, and no reason is recorded.
+- **Why the tests missed it:** they only used posts with links.
+- **What passed:** the three no-duplicates checks, including a run that dies halfway and is retried.
+
+A builder is fixing it on the files, after taking a backup. It will add tests for posts without links and for a crash between saving items and saving progress. It's also looking at a related risk: if creating a shelf issue times out, a retry could create the same issue twice.
+
+**Not yet in git:** the files for frames 997 and 998 have never been committed. That's where the earlier unexplained changes to `horidashi.js` came from. I'll commit them once the check passes.
 
 Still running:
-- **Frame 998's sorting step:** a checker is looking for its records.
+- **Queue item 130:** its eighth fix.
 - **Queue item 91:** being built on copies.
-- **Queue item 112b:** its tests against the old and new copies.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
 Two things need you:
