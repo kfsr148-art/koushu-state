@@ -1,12 +1,15 @@
-刻: 2026-12-23 20:23:33
+刻: 2026-12-23 20:26:20
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-Of the six fixes being checked, one passed and four failed; the hook speed-up check hasn't come back yet. The four that failed are back with builders, each for a narrow fix:
+The open "check and fix" step in the job ledger had reopened when the step-mark readers' fourth check (frame 1002) finished. I've handed it to the helper now fixing that check's failures, so it reopens again when that fix is done.
 
-- **Shelf #97 passed.** It's ready to commit.
-- **Shelf #127:** jobs where a helper holds a step will be skipped only if the helper was handed the step in the last 60 minutes and hasn't finished. A dead helper's job gets flagged again.
-- **Step-mark readers (frame 1002):** fixing `digest-make.js`, which reports helper-held steps as "lost". Also narrowing the cut-off-number matching, so that a description ending in "第十…" (number 10-something) can only match numbers 10 to 19, and anything unclear doesn't match.
-- **Second-PC role-check install steps (frame 1008):** making the restore line runnable as written, guarding the backup against being overwritten, and writing the exact watcher restart command.
-- **Cloud-wait fix (frame 1007):** removing the workflow carry-over I had asked for. It would have let a cloud run go unwatched and be reported as succeeded.
+Being fixed:
+- step-mark readers (frame 1002)
+- shelf #127
+- cloud-wait fix (frame 1007)
 
-Still running: the hook speed-up check (frame 1005) and the shelf #128 secret scan.
+Being checked:
+- second-PC role-check install steps (frame 1008, fifth check)
+- hook speed-up (frame 1005)
+
+Also still running: the shelf #128 secret scan.
