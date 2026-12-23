@@ -1,25 +1,17 @@
-刻: 2026-12-23 23:32:58
+刻: 2026-12-23 23:39:19
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Two background tests finished:
+The commit isn't stuck. Git itself is running slowly, with no hook or child process involved. It has used 14 seconds of CPU in 25 minutes, so it's mostly waiting on the disk. This repository tracks over 65,000 files, about 60,000 of them voice clips. Earlier today a git history command here also took 20 minutes. I'm letting it finish and will push through `push-mine.ps1` once it lands.
 
-- **Shelf #128:** the new scanner passed 17 of 17. I've sent it for its first check, which will also look at:
-  - that scans without the whole-repository option, such as the pre-push check, read exactly what they did before;
-  - uppercase extensions;
-  - files with no extension;
-  - large text files.
-- **Queue item 112b:** 20 of 25 passed. The file still parses cleanly and keeps its byte-order mark. The five failures are:
-  - a permission-refusal case that produced an empty result;
-  - the failure note not being shown;
-  - the phone-notification test not matching (the title prefix or the number of sends);
-  - the worker not restarting once the failure note is closed;
-  - a failure being marked as seen while a job is still running.
+Other status:
+- **Queue item 112b:** all five failures came from the test script, not the change itself.
+  - Two tests read only the first character when a result had just one line.
+  - The script didn't set UTF-8 output the way `inbox-watch.ps1` does, so the failure-note text came back garbled.
+  - The fifth failure followed from one of those.
 
-  I've sent it back with instructions to find out whether the code or the test is wrong before changing anything, and not to loosen any test to make it pass.
-
-Still running:
-- **Queue item 130:** its fourth fix, on copies.
-- **Tonight's report commit:** still going in the background. I'll push it through `push-mine.ps1` once it lands.
+  No test expectations were loosened. The third test run is going in the background.
+- **Queue item 130:** its fourth fix is in progress, on copies.
+- **Shelf #128:** in its first check.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
