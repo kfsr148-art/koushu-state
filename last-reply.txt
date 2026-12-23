@@ -1,19 +1,13 @@
-刻: 2026-12-23 20:28:25
+刻: 2026-12-23 20:35:21
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-I removed the workflow carry-over I had asked for from the cloud-wait fix (frame 1007). A wait re-registered without naming a workflow now defaults to the main cloud workflow (`job.yml`) again, as before. The two parts that passed the last check are unchanged:
-- an "acknowledged" wait can't overwrite a live run's wait
-- the warning stays until the earlier run is really finished
+The builder of the second-PC role-check fix (frame 1008) has finished. Its final report repeats the rollback rewrite already summarized, so there's nothing new to act on. The sixth check is now reading those rollback steps. Nothing is installed on VAIO.
 
-All 10 simulated cases came out as expected. Its fourth check has started.
-
-Being fixed:
-- step-mark readers (frame 1002)
-- shelf #127
-
-Being checked:
-- the cloud-wait fix (frame 1007)
-- the second-PC role-check install steps (frame 1008)
-- the hook speed-up (frame 1005)
-
-Also still running: the shelf #128 secret scan.
+Since the last update:
+- **Passed:** the cloud-wait fix (frame 1007) and shelf #97.
+- **Being checked:**
+  - the step-mark readers (frame 1002), fifth check
+  - the role-check install steps (frame 1008), sixth check
+  - the hook speed-up (frame 1005)
+- **Being fixed:** shelf #127, so that a job whose helper has died is flagged again.
+- **Still running:** the shelf #128 secret scan.
