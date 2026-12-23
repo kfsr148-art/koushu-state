@@ -1,7 +1,9 @@
-刻: 2026-12-23 09:28:59
+刻: 2026-12-23 09:32:14
 件名: 枠 987（12-23 08:5x センコ）：異変の赤三つを片づけ、片づいた物の赤が自動で消えるようにし、棚の 983 を 969 と同時に始める
 
-Nothing new is waiting on you. I marked frame 987's verification step in the job ledger as waiting, since its verifier is still running. Also still running: 986's second check, and the commit-and-push of the reports (due about 09:55).
+I closed three inbox notices about helpers finishing. All three results were already handled: the #129 memory-tidy fix, 969's passing third check, and the 986 counting fix. Nothing is waiting on you.
+
+Still running: 986's second check, 987's verification, and the commit-and-push of the reports (due about 09:55).
 
 Remaining:
 1. 986: second check → card
