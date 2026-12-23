@@ -1,31 +1,36 @@
-刻: 2026-12-23 10:08:12
-件名: 枠 986：棚を枠で受けたら自動で枠の残りへ
+刻: 2026-12-23 10:31:37
+件名: 枠 991（12-23 09:4x センコ）：下請けの本数の上限（同時の本数・一枠 8 本）を外し、空きメモリがある限り棚を同時に回す
 
-As of 10:07, five helpers are running with 2,892 MB of memory free and the CPU at 100%. Nothing is waiting on you.
+As of about 10:40, the PC is limited to 5 helpers at once and cloud jobs can run side by side; both are done but not yet carded. The push of these changes is still running. Nothing is waiting on you.
 
-**Shelf #127 (red alarm that frames run one at a time):** fixed.
-- About half of those alarms were miscounts. The check counted frames you had stopped, frames waiting for a set time, and frames returned to the shelf whose ledger row was still open as frames that could run.
-- The alarm text was also wrong: it said a cloud run had failed. It now says frames are not being run side by side.
-- The other half were real: frames 953–957, 964 and 965 could have run side by side, and their alarms stay.
-- Three made-up tests passed.
+**Frame 992 (PC always 5 helpers, cloud as many as possible):**
+- **PC:** limited to 5 helpers at once. A made-up test with 4 running let a fifth start, and with 5 running refused a sixth. I kept the low-memory guard from 991, so no new helper starts below 1,500 MB free.
+- **Cloud:** the cloud job (`job.yml`) used to run one at a time, and GitHub cancelled any extra queued run beyond one. Each run now starts on its own, and saving results retries up to 8 times instead of 3, since parallel runs can collide.
+- The commit and push of `job.yml` and today's records is still running in a detached run.
 
-**Shelf #124 (Senko's handover sheet and frame numbering):** no code changes were needed.
-- On three real frames (987, 989, 990), the handover sheet was rebuilt 2–14 seconds after each was received, and the numbers moved correctly.
-- One gap: the 09:42 bell has no entry in the handover log. The helper guessed the run ended partway but did not confirm it.
+**Frame 993 (clear 972's 「戻す刻が来た」 alarm; fix 986's leftover entry):** received at 10:24 but not started yet. Its bell went unreceived for a few minutes, and its gate blocked four helpers until I wrote the receipt.
 
-**Running now:**
-- shelf #126 (the per-minute watcher keeps stopping);
-- shelf #125 (frame 967's leftovers);
-- shelf #123 (refusals checked against bridge receipts);
-- shelf #121 (recheck frames marked done);
-- an independent check of #127 and #124.
+**Frame 991's missing ledger row:** fixed. When one bell named two frames (990 and 991), the ledger script only made a row for the first. This is why the handover sheet showed 991 as the next free number. Shelf #124's helper fixed the script, and frame 991 now has its row.
+
+**Shelf:**
+
+| Item | Result | Status |
+|---|---|---|
+| #127 (wrong "frames run one at a time" alarm) | Failed its first check: a step whose text contains 「本人の」 hid real alarms. Now decided by the step's tag only; 4 of 4 tests passed | Second check running |
+| #124 (handover sheet / numbering) | Fixed as above | Verifying |
+| #123 (refusals vs receipts) | No code change needed; 6 of 6 made-up tests passed | Verifying |
+| #126 (watcher keeps stopping) | Found the cause: the scheduler starts it at low priority, so its startup stalls under load and later starts get skipped. It now raises its own priority | Recount after 12-24 10:10 |
+| #125 (frame 967 leftovers) | Counts done (memory by helper count; 418 hook timeouts since 12-22, 402 of them in `turn-mark.js`) | Not yet independently checked |
+| #121 (recheck closed frames) | 404 frames checked: 11 have no trace of their work, and frames 952 and 966 were closed after a failed check | Those 13 still need rechecking |
+| #120 (GitHub "parallel" tool) | Recommend not adopting: it needs tmux on Linux, and we already have what it offers | Done |
+| #119, #118, #117 | Assessments | Running |
 
 Remaining:
-1. 983 / 988 / 990: four shelf items running, then check and close #127 and #124; #128's long scan; #132's screenshot; check #129 after the 12-24 04:10 run; about 30 other items; find why 984 slowed down
-2. 989 / 991: count hook timeouts → update 「同時 3 本」 in CLAUDE.md → card
-3. Commit and push the records from 986, 987, 991 and the shelf work
-4. 984: summaries running (about 35 hours)
-5. 985: add the 12-24 05:30 reboot result to its card
-6. 963
-7. 978 and the 04:26 urgent row: close in the ledger
-8. 972: stays stopped
+1. 993: bring 972 back to clear its alarm; fix 986's leftover entry
+2. 992: confirm the push → verify → card
+3. 991 / 989: verify → card (also updates 「同時 3 本」 in CLAUDE.md)
+4. 983 / 988 / 990: the shelf items in the table; #128's long scan; #129 after the 12-24 04:10 run; about 25 more items; why 984 slowed down
+5. 984: summaries running (about 35 hours)
+6. 985: add the 12-24 05:30 reboot result to its card
+7. 963
+8. 978 and the 04:26 urgent row: close in the ledger
