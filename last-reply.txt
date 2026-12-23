@@ -1,18 +1,23 @@
-刻: 2026-12-24 02:08:17
+刻: 2026-12-24 02:12:47
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-The commit and push have started; the result should be back by about 02:18.
+Frame 998's panel feature is built on a copy and passes 19 of 19 of the builder's tests; nothing live has changed yet.
 
-The commit covers:
-- the alarm rule in `CLAUDE.md`
-- the `mawashi` skill lines
-- frame 997/998's dig-and-sort scripts
-- tonight's reports
+What the builder made:
+- **Button:** a "置き場 N件" (store: N items) button on the panel's fifth row. Pressing it opens the top 10 ideas.
+- **Each idea:** a "棚へ" (to queue) button that sends `horitana <id>` by the same route the dig feature already uses. Once pressed, it turns into "送った" (sent).
+- **No delete button.**
+- **Panel version:** 373.
 
-It's limited to the files I named, because the project-wide `git status` was too slow to use.
+Two checks are running before anything goes live:
+- **Panel check:** `panel-check.js --static` on the copy. The builder's foreground run was refused for running too long, so I'm running it in the background. The result should be back by about 02:19.
+- **Independent review:** this includes the one thing the builder couldn't confirm, whether the receiving script actually lets a `horitana` message through.
 
-The stall alarm on frame 998's panel step is answered: I recorded that the step can't be split, since splitting would put two helpers on the same file.
+Three wording and layout choices are yours; they're built with the builder's recommendation for now:
+1. **Button label:** "置き場 N件". The alternatives are "掘った案 N件" (dug ideas: N) and "上の10件" (top 10). Watch for confusion with the existing "案 N件" (ideas: N) button, which was renamed from "置き場 N件" in panel v367.
+2. **Placement:** the empty slot on row five, with a box opening below it. The alternative is listing them under the "案 N件" box.
+3. **Pressing:** one press sends. The alternative is press twice to confirm.
 
-Still running are frame 998's panel build and queue item 91's second fix. I'll pick each up when it reports back.
+Also still running: the commit and push, and queue item 91's second fix.
 
 Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
