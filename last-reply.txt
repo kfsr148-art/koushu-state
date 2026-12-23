@@ -1,13 +1,18 @@
-刻: 2026-12-24 03:14:40
+刻: 2026-12-24 03:21:10
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-I cleared the inbox: the frame 978 review result, which was already on the card, plus two older review results that had been handled but not ticked.
+Frame 1016: there's no way to fix the second PC from VAIO without someone typing on it. Only one scheduled task fetches something from GitHub and runs it, `ClaudeShadowRun`. The Claude it starts can only read files, so it can't repair anything there. Making it able to would mean widening its permissions, which the frame rules out. VAIO can't reach the second PC over the network either (`ping` and `net view` both fail with error 53). Remote Control needs Claude running on the second PC, and it isn't. The card is on the bridge.
 
-Still running:
-- **Frame 1016:** a helper is checking whether the second PC can be fixed from VAIO without anyone typing there.
-- **Frame 998 panel:** the third review is going, and the panel check on the copy hasn't finished.
-- **Queue item 91:** the second fix is still being worked on.
+What blocks it: `claude-loop.cmd` line 14 points at `C:\Users\kokoa\.local\bin\claude.exe`, but Claude on the second PC is installed somewhere else. Once Claude on the second PC starts, it can read `nidaime.md` and fix the rest itself. Getting that first start from VAIO isn't possible without adding permissions.
 
-The frame 978 restart fix is installed. Whether the 05:30 restart actually goes through will show in the 05:40 log.
+- **Frame 998 panel:** the third review failed. If the shelving command crashes without printing its result, pressing the button again within 3 minutes is silently ignored, and the panel stays stuck on "sent". Also, the "before the fix" test didn't exercise the new fix. Both are back with the builder.
+- **Queue item 91:** the second fix is ready. Its full 35-test run is going now as a local run, ending about 03:35. One thing isn't explained yet: with `--merge`, the fixed version is about 1.7 seconds slower.
+- **Frame 978:** the restart fix is installed; the 05:30 restart is its first real test.
+
+Remaining:
+1. Frame 998: third fix, then a fourth review and install.
+2. Queue item 91: test results, then the third review and install.
+3. Frame 978: confirm the 05:30 restart in the 05:40 log.
+4. Second PC: the fixes from the frame 1015 card wait until someone is at that machine, or you change the permission rules.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
