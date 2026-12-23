@@ -1,9 +1,11 @@
-刻: 2026-12-24 06:28:50
+刻: 2026-12-24 06:29:11
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The 棚91 test run passed all 37 tests (last line `計 37・PASS 37・FAIL 0・50秒`). That includes the new tests 36 and 37 for the two things the 4th review failed. I've started the 5th review on 棚91 and closed the run's wait.
+The `git status` that hung earlier in this session has now finished on its own. It was only a check, so nothing changes.
+
+The 5th 棚91 review and the 枠 972 helper are both still running; I'll pick up each one when it reports back.
 
 残り3件
-1. 棚91: waiting on the 5th review. If it passes, I'll put the patches into the real files and write the card; if not, fix 5 comes next.
+1. 棚91: waiting on the 5th review. If it passes, I'll put the patches into the real files and write the card.
 2. 枠 972: waiting on the helper's results.
 3. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
