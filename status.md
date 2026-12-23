@@ -1,8 +1,8 @@
 # いまの様子
 
-**作業中** — 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
+**作業中** — 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-未処理 4 件 ／ 2026-12-24 02:25:18 書き出し（VAIOの時計）
+未処理 4 件 ／ 2026-12-24 03:09:53 書き出し（VAIOの時計）
 
 ＊この頁は知らせが出るたびに書き直されます。話題名は載せません。
 ＊押し送り（ntfy）へ出るのは本人の手が要る物だけです（ヨシ待ち・済んだ仕事の札・手が要る異常。決めは push-plan.ps1）。使用量の敷居など手が要らない物は、押し送らず札にもしません。
@@ -13,6 +13,56 @@
 ## 送った知らせ（新しい順に二十件まで）
 
 ### 1. ✅ 終わりました（返事不要）
+
+```
+走らせた手：見極め＝Opus（Frame 1015: second-PC tasks table）／ほかは窓＝Opus
+【本人は二代目で打たない（02:51・枠 1016）】下の 7 行は「直す中身」の控え。打たずに届ける道は枠 1016 で見ている（GitHub から取って来て走らせる仕事が在れば、その道で同じ事をする）
+直す中身：止める物 4 本と、黒い窓・python・look.js
+Disable-ScheduledTask ClaudeShadowRun
+Disable-ScheduledTask ClaudeDailyReboot
+Disable-ScheduledTask ClaudeEdgeSweep
+Disable-ScheduledTask ClaudeSweepChecks
+irm https://claude.ai/install.ps1 | iex
+winget install -e --id Python.Python.3.14
+copy ＄HOME\Desktop\mahjong\koushu-handan\.claude\look.js ＄HOME\.claude\
+（本人に打たせる形では出さない。枠 1016 の道が無ければ、その時に別の届け方を書く）
+
+枠 1015（二代目の予定の仕事が全部有効になった。一代目とぶつからないかを見て、残り二つを一番短い手で片づける）・「このままでよい」ではない。止める物 4 本
+
+1 23 本の表（二代目＝役 second で走った時。全文は scratchpad の w1015/table.md・束 224750 の台本 34 本は VAIO の物と SHA256 が同じなので行は VAIO の物）
+・鈴・橋・受信箱から枠を取る：0 本（inbox-watch.ps1:2483・watch-notify.ps1:21 が second で戻る。bell-claim.ps1:49 は skip。そもそも二代目では inbox-watch が起きていない）
+・koushu-state・koushu-handan へ押す：0 本（git-push.ps1:182・push-mine.ps1:20・turn-push.ps1:7・home-backup.ps1:27 が second で押さない）
+・再起動：ClaudeDailyReboot（daily-reboot.ps1:302・役の見分けが無い）。w1004.md:50 の決め「05:30 の再起動は VAIO だけ」と違う
+・窓を起こす：ClaudeCodeAtLogon（claude-loop.cmd）と ClaudeRevive（revive-claude.ps1:251-252）
+・一代目とぶつかる：ClaudeShadowRun（shadow-run.js に役の見分けが無い。koushu-ops の「shadow」の課題を二台が 3 分おきに claude -p で回し、コメントと閉じを gh で書く・:89-97 を開いて確かめた。今は開いた shadow の課題が 0 件なので眠っているだけ）
+・二代目の使う人に響く：ClaudeEdgeSweep（毎朝 05:30 に Edge と SearchApp を全部閉じる・edge-sweep.ps1:9,29）
+・VAIO では無効なのに有効になった：ClaudeSweepChecks（束の XML が Enabled=false・-Yuukou が「無効なら有効に」で入れた・ireru.ps1:307-308）
+・ほかの 16 本は二代目の手元を読む・書くだけか、台本の錠で止まる（ClaudeBoard・HomeBackup 三本・HookHeartbeat・JamWatch・Mimawari・OskAtLogon・ShiyouGendo・Update・WatchNotify・WindowUnstick・YtList・YtShinchaku 二本・Yume・AfterReboot）。ClaudeUpdate と ClaudeYume は claude.exe の道が無いので今は落ちる
+
+2 黒い窓「指定されたパスが見つかりません」の元：claude-loop.cmd:14 が C:\Users\kokoa\.local\bin\claude.exe を起こすが、.local\bin のフォルダーが無い見込み（VAIO で同じ形を作って試した：フォルダーが無いと同じ字、ファイルだけ無いと「認識されていません」）。二代目の claude は winget で入ったので別の所にある。直す一行は公式の入れ方（上の irm の行・ireru.ps1:155 と同じ）。入れば ClaudeRevive が 10 分以内に窓を立て直す。確かめる一行：Test-Path ~\.local\bin
+
+3 python と look.js：束を運び直さずに済む。python は 22:47 の束の ireru.ps1 が WindowsApps の偽物を「もうある」と見て入れていなかった（上の winget の行）。look.js は二代目の koushu-handan の .claude に在る（git に入っている物）ので写す一行。
+
+4 02:22 より後の押し：koushu-state へは VAIO の押しだけ（17:20〜17:28 UTC の state.json・brief・status の 9 本のうち 3 本を VAIO の手元の履歴で確かめた）。koushu-handan へは 0 本。
+
+5 束の直し（次の束から・VAIO 側）：ireru.ps1 の -Yuukou は、VAIO だけの 3 本（DailyReboot・EdgeSweep・ShadowRun）と、束の XML で無効の物を有効にしない形にした（束の 23 本で「無効」と見るのは SweepChecks の 1 本だけと確かめた）。前の直し（新しい zip を開く・毎回の段 4.5 で足りない物と python）と合わせて、まだ二代目では走らせていない。
+
+6 二代目が枠を取って仕事を始めるまでに要る物（役 second の間は仕組みとして枠を取らない）：役の決め、bell-claim-on.txt を両方に、台帳、鉤、常駐（inbox-watch のスタートアップの vbs）、ntfy、worker-wake と no-hooks.json、許しの一覧、遠隔の名（今は二台とも koushu-handan・claude-loop.cmd:35 で、Code タブに同じ名が二つ並ぶ）、python、look.js。役の見分けを外す一行と許しを足す一行は出していない（枠のやらない事）。
+
+見た：shadow-run.js:85-97、claude-loop.cmd:14、w1004.md:50、束の tasks/*.xml 23 本の Enabled（OpenRead で読んだだけ）、koushu-state の commit 3 本の手元の履歴。
+見ていない：二代目の画面（Test-Path ~\.local\bin の結果）。Disable が二代目で管理者を要るか。
+自分で足した：DailyReboot・EdgeSweep・SweepChecks を止める物に入れた事（ぶつかるのは ShadowRun だけだが、前の決めと違う・使う人に響く・VAIO で無効、の訳で推し）。
+
+条件：23 本の表（何をするか・second での動き）｜合格｜上の 1（全文は w1015/table.md）
+条件：「このままでよい」か「止める物」の一行｜合格｜止める物 4 本（札の頭）
+条件：二代目で打つ物の一覧｜合格｜札の頭の 7 行（本人 02:51 で打たない事になったので、届け方は枠 1016）
+
+残り
+1. 頭の 7 行の中身を、本人が打たずに二代目へ届ける（枠 1016 で道を見ている）。
+2. 二台目で枠を取らせるかは、上の 6 を決めてから（役を変える一行はまだ出さない）。
+```
+
+### 2. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：見極め＝Opus（Verify frame 972 conditions）／書き替え＝Opus（Frame 972 bango self-clear fix）／見極め＝Opus（Re-verify frame 972）／見極め＝Opus（Re-verify frame 972 (3rd)）／見極め＝Opus（Re-verify frame 972 (4th)）／見極め＝Opus（Re-verify frame 972 (5th)）／見極め＝Opus（Verify 972 (6th) and 975 (2nd)）／見極め＝Opus（Re-verify frame 972 (7th)）／見極め＝Opus（Re-verify frame 972 (8th)）／見極め＝Opus（Re-verify frame 972 (9th)）／見極め＝Opus（Re-verify frame 972 (10th)）／見極め＝Opus（Verify 972/991-994 kumo-wait fixes）／ほかは窓＝Opus
@@ -38,7 +88,7 @@
 1. 本物で番号の拾えない赤が出た時に、自動で外れるかを kumo-wait.log で見る（起きるのを待つだけ）。
 ```
 
-### 2. ✅ 終わりました（返事不要）
+### 3. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：全部 窓＝Opus（下請け無し）
@@ -62,20 +112,20 @@
 2. 別の異変「同時に回していない（起こせる待ち 22・列 0）」は、この枠の外でまだ手を付けていない。
 ```
 
-### 3. 🪟 届いた先の食い違い：合図と受領（4分）
+### 4. 🪟 届いた先の食い違い：合図と受領（4分）
 
 ```
 🪟 届いた先の食い違い：合図と受領（4分）
 合図 01:13／受領 22:12（閾値 3分・compare-dest.js）
 ```
 
-### 4. 🪟 枠の財布を越えた（枠 1006（12-23 17:2x センコ）：片づけたはず）
+### 5. 🪟 枠の財布を越えた（枠 1006（12-23 17:2x センコ）：片づけたはず）
 
 ```
 「枠 1006（12-23 17:2x センコ）：片づけたはずの 14:58 の急ぎの赤が消えずに残っているのを片づける」は見込みの使用量 8.8% の2.5倍＝上限 22% を越えて 22.1% 使った（週 37.3→59.4）。
 ```
 
-### 5. ✅ 終わりました（返事不要）
+### 6. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：見極め＝Opus（Find why helpers dropped 12:53-57）／見極め＝Opus（Find why 984 cloud runs are sparse）／書き替え＝Opus（1001 build: keep helper count up）／書き替え＝Opus（Build 984 fix A+B in yt-list.js）／書き替え＝Opus（1001: Stop hook refills from queue）／見極め＝Opus（Check the 1001 build）／見極め＝Opus（Check the 984 yt-list fix）／見極め＝Opus（Second check of the 1001 build）／見極め＝Opus（Second check of the 984 fix）／見極め＝Opus（Check the queue-next Stop refill）／見極め＝Opus（Third check of the 984 fix）／見極め＝Opus（Second check of queue-next refill）／見極め＝Opus（Third check of the 1001 build）／見極め＝Opus（Fourth check of the 984 fix）／見極め＝Opus（Third check of queue-next refill）／見極め＝Opus（Fifth check of the 1001 build）／見極め＝Opus（Sixth check of the 1001 build）／書き替え＝Opus（Draft the frame 1001 card）／ほかは窓＝Opus
@@ -134,21 +184,21 @@
 条件：18:15 の消す時の決めを毎回読まれる所に一行｜未実行｜CLAUDE.md に無い
 ```
 
-### 6. 🪟 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127・始まり 12:21・窓が出した見込み 00:21 を 7分過ぎた
+### 7. 🪟 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127・始まり 12:21・窓が出した見込み 00:21 を 7分過ぎた
 
 ```
 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127・始まり 12:21・窓が出した見込み 00:21 を 7分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 7. 🪟 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127・始まり 12:21・窓が出した見込み 00:21 を 2分過ぎた
+### 8. 🪟 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127・始まり 12:21・窓が出した見込み 00:21 を 2分過ぎた
 
 ```
 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127・始まり 12:21・窓が出した見込み 00:21 を 2分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 8. ✅ 終わりました（返事不要）
+### 9. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1008 の 2：本物へ入れる・1008 の 3：束を作り直す）／ほかは窓＝Opus　状態：作業中（入れた・束を作り直した。鈴での確かめが残り）
@@ -184,7 +234,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ireru.ps1 -Yuukou
 条件：入れた後の鈴での確かめ｜未実行｜次の鈴で見る
 ```
 
-### 9. ✅ 終わりました（返事不要）
+### 10. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：窓＝Opus　状態：終わり（zip はある・作り直していない）
@@ -204,7 +254,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ireru.ps1 -Yuukou
 条件：zip の名・大きさ・刻の札｜合格｜この札の 1
 ```
 
-### 10. ✅ 終わりました（返事不要）
+### 11. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：見極め＝Opus（1012 の 3：残る字の元・1012 の 4：見張りが止まる元）／裏取り＝Opus（1005・棚 130）／ほかは窓＝Opus　状態：作業中（1 と 2 は済み。3 と 4 は元が出た。直しは 1008 を入れた後）
@@ -272,14 +322,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ireru.ps1 -Yuukou
 条件：1008 の今の札｜合格｜この札の 6
 ```
 
-### 11. 🪟 止まっとるかも：雲の走りが 42 分たっても終わりません（2026-12-22 21:03:00）
+### 12. 🪟 止まっとるかも：雲の走りが 42 分たっても終わりません（2026-12-22 21:03:00）
 
 ```
 件名: 棚128 秘密の走査
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 12. 🪟 異常です（手が要ります）
+### 13. 🪟 異常です（手が要ります）
 
 ```
 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
@@ -287,7 +337,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ireru.ps1 -Yuukou
 こちらがすること：端末の様子を見て、動いていなければ開き直してください。
 ```
 
-### 13. ✅ 終わりました（返事不要）
+### 14. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1008: build second-PC role checks on copies・2 回目の直しを返した）／見極め＝Opus（裏取り 1 回目・不合格を返した）／ほかは窓＝Opus　状態：作業中（19:30 の札）
@@ -322,7 +372,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ireru.ps1 -Yuukou
 条件：19:30 の札｜合格｜この札
 ```
 
-### 14. ✅ 終わりました（返事不要）
+### 15. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1011: why cloud run w848 failed・走っている）／ほかは窓＝Opus　状態：作業中（1011 の 2 と 1010 の settings-stop-hook を先に出す）
@@ -361,7 +411,7 @@ Ctrl+S → メモ帳を閉じる。窓（Claude Code）は起こし直さなく�
 条件：二つの赤が消えた刻｜未実行｜settings-stop-hook は札を出した後に消す。w848 は対処の後に消す
 ```
 
-### 15. ✅ 終わりました（返事不要）
+### 16. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1008: build second-PC role checks on copies・走っている）／ほかは窓＝Opus　状態：作業中（枠 1008 の 1 を先に出す・2 は写しの上で作っている）
@@ -421,7 +471,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 条件：19:30 の札｜未実行｜19:30 に出す
 ```
 
-### 16. ✅ 終わりました（返事不要）
+### 17. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1004: second-PC bundle and installer）／ほかは窓＝Opus　状態：終わり（枠 1004・2 台目の実機は本人の手待ち）
@@ -438,14 +488,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 残り：2 台目での走り（本人の手待ち）・VAIO 側の印の直し（一覧だけ）。
 ```
 
-### 17. 🪟 止まっとるかも：雲の走りが 42 分たっても終わりません（2026-12-23 14:25:40）
+### 18. 🪟 止まっとるかも：雲の走りが 42 分たっても終わりません（2026-12-23 14:25:40）
 
 ```
 件名: panel static と小さい確かめ
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 18. ✅ 終わりました（返事不要）
+### 19. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：拾い集め＝Sonnet（1003: time the panel helper's calls）／ほかは窓＝Opus
@@ -478,7 +528,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 次：枠 1005 の「下請けが遅い元を直す」で、鉤の刻を足して内訳を測る。
 ```
 
-### 19. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 1）
+### 20. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 1）
 
 ```
 
@@ -488,7 +538,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 一覧は senko/hotspots.md と senko/cochange.md。
 ```
 
-### 20. ✅ 終わりました（控えから起こした札）
+### 21. ✅ 終わりました（控えから起こした札）
 
 ```
 この間にまとまった知らせ 2本
@@ -612,7 +662,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 最後の言葉：A new frame 999 has arrived: a button that sends the YouTube summaries through the same two-stage sorting and lists them as ideas. The 12:13 bell also mentions 993 again. Writing both receipts first.
 ```
 
-### 21. ✅ 終わりました（控えから起こした札）
+### 22. ✅ 終わりました（控えから起こした札）
 
 ```
 この間にまとまった知らせ 7本
@@ -697,27 +747,27 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 最後の言葉：The push is still moving. The `git add` step took about 18 minutes, and the commit has been running for 7 minutes, probably in the pre-commit checks. I'm leaving it alone; the waiting list will wake me when it finishes. At about 10:50, frame 994 is done: the PC limit is now **8**. Made-up test: with 7 running an eighth starts, and with 8 running a ninth is refused. The low-memory guard (1,500 MB)
 ```
 
-### 22. 🪟 枠の財布を越えた（枠 994（12-23 10:3x センコ）：手元の本数を ）
+### 23. 🪟 枠の財布を越えた（枠 994（12-23 10:3x センコ）：手元の本数を ）
 
 ```
 「枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 34.1→35.7）。
 ```
 
-### 23. 🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w992-push）
+### 24. 🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w992-push）
 
 ```
 件名: 枠 992 の job.yml と記録を押す
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 24. 🪟 止まっとるかも：枠 986：棚を枠で受けたら自動で枠の残りへ・始まり 07:31・窓が出した見込み 10:00 を 1分過ぎた
+### 25. 🪟 止まっとるかも：枠 986：棚を枠で受けたら自動で枠の残りへ・始まり 07:31・窓が出した見込み 10:00 を 1分過ぎた
 
 ```
 止まっとるかも：枠 986：棚を枠で受けたら自動で枠の残りへ・始まり 07:31・窓が出した見込み 10:00 を 1分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 25. ✅ 終わりました（返事不要）
+### 26. ✅ 終わりました（返事不要）
 
 ```
 見込み 42 分（拾うまで 1・手 32・雲の待ち 9）→実測 134 分（拾うまで 1・手 19・雲の待ち 46・ほかの枠に譲った 68）・差 +92 分・使った分 2%
@@ -742,7 +792,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 残り0件
 ```
 
-### 26. ✅ 終わりました（返事不要）
+### 27. ✅ 終わりました（返事不要）
 
 ```
 見込み 71 分（拾うまで 28・手 39・雲の待ち 4）→実測 47 分（拾うまで 28・手 18・雲の待ち 0・ほかの枠に譲った 1）・差 -24 分・使った分 3%
@@ -767,7 +817,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 残り0件
 ```
 
-### 27. ✅ 終わりました（返事不要）
+### 28. ✅ 終わりました（返事不要）
 
 ```
 枠 969（12-22 16:5x センコ）：「枠を受け取ったか」を決める所を一つにまとめ、受け取りで窓が止まらない作りにする
@@ -775,7 +825,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route は cloud だが、枠の文に「読むだけ」「reports/」が無い（台本・・見込み 29分）。刻：着手 17:00／最初の書き込み 17:04（考え 5分）／commit 17:33〜08:42（書き込み 938分）／札 08:55。袋：283件読んだ（w967-esc.md・reboot-hold.js・daily-reboot.ps1・w953-ura1.md）。割った形：2本：表（窓）と1つにまとめる直し（働き手 1）／順：970 の後に同じ手。裏取り：通していない（直した後の裏取りは下請けの上限（1枠 8 本・枠 950）で起こせず、窓が作り値 8/8 で確かめた）。枠 969：裏取りで落ちた条件 3（同じ鈴の2つ目の枠）を直した。鈴の名指しを頭の「枠 N・M」だけで数え、名指し2つ以上は受領の数で開く。本物の鈴 806 行の数え直しで 15 行が変わった。札は橋に出した。
 ```
 
-### 28. ✅ 終わりました（返事不要）
+### 29. ✅ 終わりました（返事不要）
 
 ```
 見込み 92 分（拾うまで 63・手 24・雲の待ち 5）→実測 954 分（拾うまで 63・手 26・雲の待ち 14・ほかの枠に譲った 851）・差 +862 分・使った分 8%
@@ -802,7 +852,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 残り1件：1 直した後の別の確かめ役の裏取り（次の枠で下請けの数が空いた時）
 ```
 
-### 29. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 2）
+### 30. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 2）
 
 ```
 
@@ -813,7 +863,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 一覧は senko/hotspots.md と senko/cochange.md。
 ```
 
-### 30. ✅ 終わりました（返事不要）
+### 31. ✅ 終わりました（返事不要）
 
 ```
 見込み 47 分（拾うまで 1・手 39・雲の待ち 7）→実測 38 分（拾うまで 1・手 20・雲の待ち 0・ほかの枠に譲った 17）・差 -9 分・使った分 4%
@@ -837,7 +887,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 条件：12-24 の朝の 05:30 の回が通ったか｜未実行｜まだ朝が来ていない。起きた後に reboot.log を見て足す
 ```
 
-### 31. 🪟 異常です（控えの預けが落ちました）
+### 32. 🪟 異常です（控えの預けが落ちました）
 
 ```
 控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。
@@ -849,13 +899,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 全文は ~/.claude/git-push-full.log
 ```
 
-### 32. ✅ 終わりました（返事不要）
+### 33. ✅ 終わりました（返事不要）
 
 ```
 写せます（5件）
 ```
 
-### 33. 🪟 異常です：再起動の後の点検
+### 34. 🪟 異常です：再起動の後の点検
 
 ```
 再起動の10分後の通し点検（12-23 05:43）
@@ -867,28 +917,28 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 欠け 1件：予定の最終結果が悪い：ClaudeHomeBackup=267014／ClaudeYume=124
 ```
 
-### 34. 🪟 止まっとるかも：枠 966 の残り：条件1を通す・始まり 13:13・窓が出した見込み 05:11 を 2分過ぎた
+### 35. 🪟 止まっとるかも：枠 966 の残り：条件1を通す・始まり 13:13・窓が出した見込み 05:11 を 2分過ぎた
 
 ```
 止まっとるかも：枠 966 の残り：条件1を通す・始まり 13:13・窓が出した見込み 05:11 を 2分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 35. 🪟 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 27分過ぎた
+### 36. 🪟 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 27分過ぎた
 
 ```
 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 27分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 36. 🪟 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 10分過ぎた
+### 37. 🪟 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 10分過ぎた
 
 ```
 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 10分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 37. ✅ 終わりました（返事不要）
+### 38. ✅ 終わりました（返事不要）
 
 ```
 この間にまとまった知らせ 2本
@@ -901,7 +951,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 写せます（1件）
 ```
 
-### 38. ✅ 終わりました（返事不要）
+### 39. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（Frame 966 ledger and panel totals）／見極め＝Opus（Verify frame 966 conditions）／書き替え＝Opus（Frame 966 fix: three-way table）／見極め＝Opus（Third verify of frame 966）／ほかは窓＝Opus
@@ -923,32 +973,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tashikame.ps1
 数の食い違い：無し（3 の「食い違い」は表に残した枠の状態の食い違いで、数を二つの元から比べた話ではない）
 ```
 
-### 39. ✅ 終わりました（返事不要）
-
-```
-写せます（3件）
-```
-
 ### 40. ✅ 終わりました（返事不要）
 
 ```
-見込み 805 分（拾うまで 764・手 36・雲の待ち 5）→実測 906 分（拾うまで 764・手 30・雲の待ち 0・ほかの枠に譲った 112）・差 +101 分・使った分 10%
-走らせた手：書き替え＝Opus（Frame 952 write-scope survey）／見極め＝Opus（Verify frame 952 conditions）／見極め＝Opus（Re-verify frame 952 conditions 1-2）／見極め＝Opus（Third verify of frame 952）／ほかは窓＝Opus
-司令塔：呼んだ（機械）
-状態：止めた（裏取り 3 回不合格・棚 #95 は閉じない）
-1. Write・Edit：~/.claude/settings.json に本人の一行（blockWritesOutsideWorkingDirectories と作業フォルダ 5 か所）を 12-23 01:05 に足した（枠 977）。外（Temp/w952-soto）への Write と Edit は断られる。これは今も効いている。
-2. Bash・PowerShell：~/.claude/block-wait.js（PreToolUse の関門）に、殻の書き込み（> >> tee Set-Content Add-Content Out-File）の行き先が作業フォルダの外なら弾く数行を足した（02:3x）。02:32:15 に外への echo が本当に断られた。ところが裏取り 3 回目で、ふつうの命令も誤って弾く事が分かった（node -e の「=>」の「>」を書き込みとみなす）。夜の仕事を止めないよう 02:38 に写し block-wait.js.bak-20261223-w952 から戻した。試した版は ~/.claude/block-wait.js.w952-gate-tried に残した。今、Bash の外への書き込みは止まっていない。
-3. 裏取り：1 回目は表の物差しと記録の食い違いと Bash、2 回目は Bash を止めていない、3 回目は表の物差し（関門で止められる 74・76・77・78・83 行を本人の一行に回したまま）と関門の誤り。記録は reports/w952-ura1.md〜ura3.md。
-4. 推し（次に回す時）：関門は「>」の前が空白か数字で、後ろが「=」「>」でない時だけ書き込みとみなす形に直し、node -e・awk・比べの式の作り値を足してから入れ直す。表は「今の止め」を今の物に揃え、関門で止められる行（checkout -f・git clean・Restart-Computer・shutdown・Set-MpPreference・horidashi・card-out --ask）も関門に入れるかを一行ずつ決める。
-5. 戻し方：settings.json の一行と「,」を消して会話を起こし直す（関門はもう戻してある）。
-見た：settings.json・block-wait.js の今と写し（cmp で同じ）・block-wait.log・w952-soto の中身・裏取り 3 回の返し。
-関門を足していた 02:31〜02:38 に弾いたのは block-wait.log で 6 件、どれも窓の試し（作り値 5 件・本物 1 件）で、ほかの仕事が誤って弾かれた物は無い。
-見ていない：働き手の一晩の仕事にこの関門を通した場合（入れていた間に働き手は走っていない）。
-自分で足した：関門の数行（戻した）。
-条件：書いた決めだけで止めていた物の一覧と、止めたか・止められない訳｜不合格｜reports/w952-kakikomi.md の表。物差しが揃わない（裏取り 3 回目・w952-ura3.md）
-条件：外の置き場へ書こうとして断られた記録（Edit と Bash の両方）｜合格｜w952-test.txt（Edit 01:06・Bash 02:32:15）。Bash の関門はその後 02:38 に戻した
-条件：ふつうの枠一つが止められずに最後まで通った記録｜不合格｜関門がふつうの命令を誤って弾く（w952-ura3.md）。関門を戻した今の形では 979 の記録が当たる
-条件：戻し方｜合格｜w952-kakikomi.md・w952-test.txt
-条件：仕上げの commit に Closes kfsr148-art/koushu-ops#95｜未実行｜止めたので打たない（棚 #95 は開いたまま）
-数の食い違い：無し（数を比べた話ではない。「食い違い」は記録の字と事実の食い違いで、直した）
+写せます（3件）
 ```

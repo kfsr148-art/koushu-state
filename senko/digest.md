@@ -1,4 +1,4 @@
-# 写した刻 2026-12-24 03:07:35（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-24 03:09:58（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -7,7 +7,7 @@
 
 本人がした事：12-24 01:53 settings.json が書き替わった（中身は写さない）／許し：既定の許し一式・koushu-handan の CLAUDE.md の書き換え・koushu-handan の CLAUDE.md の書き換え・Rescheduling my own Claude tasks in Task…／手待ち：なし（枠 568・senko/genjou.md）
 
-状態：作業中｜件名：998 パネルの写し（直し1の後）の panel-check --static｜見込み：雲待ち・終了予定 03:08｜セッション 1%｜週 63%｜Fable 0%
+状態：作業中｜件名：998 パネルの写し（直し1の後）の panel-check --static｜見込み：雲待ち・終了予定 03:08｜セッション 2%｜週 63%｜Fable 0%
 知らせ：最後のまとめ 12-23／週の見直し：直近7日：鳴らした 23件のうち、30分の内に誰も動かなかった 8件（🪟 控えを畳みました（NMB） 3・🪟 オヌシがCodeタブを開いて窓が動いている 2・🪟 雲待ちに登録できません（走りが拾えない・w 1・🪟 オヌシがCodeタブで Esc を押してか 1・🪟 使用量の上限で手待ち（戻り N:N） 1）。減らす・まとめる案は推しのまま作る（作法60）。
 受領：最後に受け取った枠 枠 1013（12-23 22:12:58）／まだ受け取っていない枠：なし
 VAIOの写し：書いた刻 2026-12-24 03:06:07／番地 senko/snap-ring/20261224-030606.md／今の段 パネルの一覧・上の 10 件・棚へ釦（枠 1000 のパネルの手が済んでから同じ／落ちた走り あり／空きメモリ 2846MB
@@ -15,7 +15,55 @@ VAIOの写し：書いた刻 2026-12-24 03:06:07／番地 senko/snap-ring/202612
 雲の落ちた走り：無し
 一番古い待ち：無し
 
-書いた刻：2026-12-24 03:07:35／読み印：2026-12-24 01:31:54／札 2件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-24 03:09:58／読み印：2026-12-24 01:31:54／札 3件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## ✅ 終わりました（返事不要）｜12-24 03:09
+
+走らせた手：見極め＝Opus（Frame 1015: second-PC tasks table）／ほかは窓＝Opus
+【本人は二代目で打たない（02:51・枠 1016）】下の 7 行は「直す中身」の控え。打たずに届ける道は枠 1016 で見ている（GitHub から取って来て走らせる仕事が在れば、その道で同じ事をする）
+直す中身：止める物 4 本と、黒い窓・python・look.js
+Disable-ScheduledTask ClaudeShadowRun
+Disable-ScheduledTask ClaudeDailyReboot
+Disable-ScheduledTask ClaudeEdgeSweep
+Disable-ScheduledTask ClaudeSweepChecks
+irm https://claude.ai/install.ps1 | iex
+winget install -e --id Python.Python.3.14
+copy ＄HOME\Desktop\mahjong\koushu-handan\.claude\look.js ＄HOME\.claude\
+（本人に打たせる形では出さない。枠 1016 の道が無ければ、その時に別の届け方を書く）
+
+枠 1015（二代目の予定の仕事が全部有効になった。一代目とぶつからないかを見て、残り2つを一番短い手で片づける）・「このままでよい」ではない。止める物 4 本
+
+1 23 本の表（二代目＝役 second で走った時。全文は scratchpad の w1015/table.md・束 224750 の台本 34 本は VAIO の物と SHA256 が同じなので行は VAIO の物）
+・鈴・橋・受信箱から枠を取る：0 本（inbox-watch.ps1:2483・watch-notify.ps1:21 が second で戻る。bell-claim.ps1:49 は skip。そもそも二代目では inbox-watch が起きていない）
+・koushu-state・koushu-handan へ押す：0 本（git-push.ps1:182・push-mine.ps1:20・turn-push.ps1:7・home-backup.ps1:27 が second で押さない）
+・再起動：ClaudeDailyReboot（daily-reboot.ps1:302・役の見分けが無い）。w1004.md:50 の決め「05:30 の再起動は VAIO だけ」と違う
+・窓を起こす：ClaudeCodeAtLogon（claude-loop.cmd）と ClaudeRevive（revive-claude.ps1:251-252）
+・一代目とぶつかる：ClaudeShadowRun（shadow-run.js に役の見分けが無い。koushu-ops の「shadow」の課題を2台が 3 分おきに claude -p で回し、コメントと閉じを gh で書く・:89-97 を開いて確かめた。今は開いた shadow の課題が 0 件なので眠っているだけ）
+・二代目の使う人に響く：ClaudeEdgeSweep（毎朝 05:30 に Edge と SearchApp を全部閉じる・edge-sweep.ps1:9,29）
+・VAIO では無効なのに有効になった：ClaudeSweepChecks（束の XML が Enabled=false・-Yuukou が「無効なら有効に」で入れた・ireru.ps1:307-308）
+・ほかの 16 本は二代目の手元を読む・書くだけか、台本の錠で止まる（ClaudeBoard・HomeBackup 3本・HookHeartbeat・JamWatch・Mimawari・OskAtLogon・ShiyouGendo・Update・WatchNotify・WindowUnstick・YtList・YtShinchaku 2本・Yume・AfterReboot）。ClaudeUpdate と ClaudeYume は claude.exe の道が無いので今は落ちる
+
+2 黒い窓「指定されたパスが見つかりません」の元：claude-loop.cmd:14 が C:\Users\kokoa\.local\bin\claude.exe を起こすが、.local\bin のフォルダーが無い見込み（VAIO で同じ形を作って試した：フォルダーが無いと同じ字、ファイルだけ無いと「認識されていません」）。二代目の claude は winget で入ったので別の所にある。直す一行は公式の入れ方（上の irm の行・ireru.ps1:155 と同じ）。入れば ClaudeRevive が 10 分以内に窓を立て直す。確かめる一行：Test-Path ~\.local\bin
+
+3 python と look.js：束を運び直さずに済む。python は 22:47 の束の ireru.ps1 が WindowsApps の偽物を「もうある」と見て入れていなかった（上の winget の行）。look.js は二代目の koushu-handan の .claude に在る（git に入っている物）ので写す一行。
+
+4 02:22 より後の押し：koushu-state へは VAIO の押しだけ（17:20〜17:28 UTC の state.json・brief・status の 9 本のうち 3 本を VAIO の手元の履歴で確かめた）。koushu-handan へは 0 本。
+
+5 束の直し（次の束から・VAIO 側）：ireru.ps1 の -Yuukou は、VAIO だけの 3 本（DailyReboot・EdgeSweep・ShadowRun）と、束の XML で無効の物を有効にしない形にした（束の 23 本で「無効」と見るのは SweepChecks の 1 本だけと確かめた）。前の直し（新しい zip を開く・毎回の段 4.5 で足りない物と python）と合わせて、まだ二代目では走らせていない。
+
+6 二代目が枠を取って仕事を始めるまでに要る物（役 second の間は仕組みとして枠を取らない）：役の決め、bell-claim-on.txt を両方に、台帳、鉤、常駐（inbox-watch のスタートアップの vbs）、ntfy、worker-wake と no-hooks.json、許しの一覧、遠隔の名（今は2台とも koushu-handan・claude-loop.cmd:35 で、Code タブに同じ名が2つ並ぶ）、python、look.js。役の見分けを外す一行と許しを足す一行は出していない（枠のやらない事）。
+
+見た：shadow-run.js:85-97、claude-loop.cmd:14、w1004.md:50、束の tasks/*.xml 23 本の Enabled（OpenRead で読んだだけ）、koushu-state の commit 3 本の手元の履歴。
+見ていない：二代目の画面（Test-Path ~\.local\bin の結果）。Disable が二代目で管理者を要るか。
+自分で足した：DailyReboot・EdgeSweep・SweepChecks を止める物に入れた事（ぶつかるのは ShadowRun だけだが、前の決めと違う・使う人に響く・VAIO で無効、の訳で推し）。
+
+条件：23 本の表（何をするか・second での動き）｜合格｜上の 1（全文は w1015/table.md）
+条件：「このままでよい」か「止める物」の一行｜合格｜止める物 4 本（札の頭）
+条件：二代目で打つ物の一覧｜合格｜札の頭の 7 行（本人 02:51 で打たない事になったので、届け方は枠 1016）
+
+残り
+1. 頭の 7 行の中身を、本人が打たずに二代目へ届ける（枠 1016 で道を見ている）。
+2. 2台目で枠を取らせるかは、上の 6 を決めてから（役を変える一行はまだ出さない）。
 
 ## ✅ 終わりました（返事不要）｜12-24 02:25
 
