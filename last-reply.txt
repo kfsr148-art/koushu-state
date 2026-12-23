@@ -1,20 +1,22 @@
-刻: 2026-12-23 23:11:02
+刻: 2026-12-23 23:21:39
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Both checks came back failed, so I've sent both items back to their builders to fix on copies. Nothing went into the live files.
+Three jobs are running in the background now, and one check is in progress.
 
-**Queue item 130 (third check):** last round's fix holds, but one case is left. If the same frame is retried with a different file list, the failure and the later pass can be logged under different kinds. That kind could then drop back to spot checks too soon. The builder is fixing it so a pass that follows a failure in the same frame counts as a failure for the earlier kind as well. That can only add checks.
+**Queue item 130:** the third fix is done on copies and I've sent it for a fourth check. Now, when a frame is retried with a different file list and then passes, the earlier failure still counts against the new kind. That way the kind can't slip back into spot checks.
+- 41 of 41 tests pass.
+- The new case fails on the previous version and passes on the new one.
+- One existing test now expects a different message. It still expects the check to run, so this isn't a loosened test. The checker is confirming that.
 
-**Queue item 112b (first check):** the change only paused the worker for one 15-second round. The shelf note says it shouldn't be restarted with the same prompt. I chose to follow the note. The builder is reworking it so that:
-- after a failed start, the watcher won't restart the worker on the same prompt; it waits for a new inbox line or for the failure note to be closed;
-- it records the failure as a permission problem only when the worker's log shows a permission refusal; anything else is recorded as unknown;
-- it adds an inbox line and sends a title-only phone notification, instead of failing silently;
-- it saves a record showing the file still parses cleanly and keeps the byte-order mark at the start of the file.
+**Running in the background:**
+- **Shelf #128:** second run of the new scanner's test. The helper found the earlier failure came from the test script: it was treating the `.m4a` hit as a text file. The new report now also states plainly what the scanner no longer reads: sound and image files, and anything over 5 MB. A secret inside one of those wouldn't be found, but each scan's last line reports how many files it skipped.
+- **Queue item 112b:** the 25-test run of its second version. That version won't restart the worker on the same prompt after a failed start. It only labels the failure a permission problem when the log shows that. It also adds an inbox line and sends a title-only phone notification.
+- **Commit of tonight's 65 report files:** the earlier commit ran past the time limit, so I moved it to the background. Once it lands, I'll push through `push-mine.ps1`.
 
-Still running:
-- **Shelf #128:** the new scanner's test, due back around 23:00.
-- **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
+I left two things out of the commit:
+- **`tools/nidaime/ireru.ps1`:** it's part of the second-PC bundle, and frame 1004 says the bundle stays out of public places.
+- **The changes in `tools/horidashi.js` and `tools/horidashi-sources.json`:** they aren't from tonight; the last commit to that script was 19 December. I don't know whose they are, so I haven't touched them.
 
-`git status` came back clean even though several reports and `tools/nidaime/ireru.ps1` changed tonight, so I haven't committed anything yet. I'll find out why before committing and pushing.
+**Frame 1008:** still waiting on the next bridge bell to confirm the install on VAIO.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
