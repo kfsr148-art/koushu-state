@@ -1,22 +1,21 @@
-刻: 2026-12-23 22:26:52
+刻: 2026-12-23 22:33:56
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011：今：中身の確かめと元の直し（下請け）〔手：Third check of #127 終わった 12-2
 
-Both checks came back failed. I've fixed or rolled back what each one found, and the second-PC role-check install (frame 1008) is now going onto VAIO.
+The bundle zip is still there, so I didn't rebuild it. I listed the folder, hidden files included, to confirm:
 
-**Hook speed-up (frame 1005):** the code fails one way and the report fails two ways.
-- **Code:** if `reboot-soon.js` threw an error, the "wait for receipt" check in `turn-mark.js` would be skipped. I wrapped that call so the check always runs and confirmed the file still parses. The backup is `turn-mark.js.bak-20261223-w1005b`.
-- **Report:** the "before" timing is 11.8–14.4 s, not 12.6–14.4 s. Those timings came from a test copy under full CPU, not the live hook. The raw output wasn't saved, and the report has no list of done conditions. A helper is now fixing `reports/w1005.md`.
-- Nothing the hooks watch was dropped.
+- **File:** `C:\Users\user\nidaime-taba\nidaime-taba-20261223-171949.zip`
+- **Size:** 44,584,877 bytes (42.5 MB)
+- **Created:** 17:23:55, finished writing at 17:24:58
+- **Visibility:** not hidden or blocked; its only attribute is Archive, the normal one.
 
-**Queue item 130:** I rolled `job-sync.js` and `ura-pick.js` back at 21:53 to the backup taken just before item 130. The step-mark fix (frame 1002) is still in place.
-- **Why:** the change grouped past results by frame number only. A script that failed a check could then stay on the spot-check list instead of going back to always being checked, which means fewer checks.
-- **Kept:** the failed version is at `.built-20261223-w983-130-AC`.
-- **Next:** the builder is redoing it on copies and grouping by frame plus kind. It goes back to the live files only after a second check passes.
+I haven't moved, copied or deleted it, and I didn't touch the three `stage-…` folders.
 
-**Frame 1008 install:** with frame 1005 settled, the builder is installing steps 0–5.5 on VAIO. Steps 0–5 back up the 22 files, add the marked lines, copy the three new scripts and update `.gitignore`. Step 5.5 checks all 23 files against the backup and writes their hashes.
-- If any file doesn't match, the install stops before the restart.
-- I'll do the watcher restart (step 6) myself.
+Explorer is now open on the VAIO screen with the zip selected.
 
-**Shelf #128:** a helper is still finding where the secret scan hangs on `koushu-handan`.
+**Why it didn't show (my guess):**
+- The Drive "フォルダのアップロード" (folder upload) window only lists folders, so the zip can't appear there.
+- I couldn't see why "ファイルのアップロード" (file upload) didn't show it. Either the file-type filter at the bottom right wasn't "すべてのファイル" (all files), or the window was looking in a different folder.
 
-Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
+**To upload it:** drag the zip from the Explorer window I opened onto the Drive page. Or use "ファイルのアップロード", open `C:\Users\user\nidaime-taba`, check the filter says "すべてのファイル", and pick the zip.
+
+This zip holds the files as of 17:19, before the role-check fix for the second PC (frame 1008). That fix is being installed now, and I'll rebuild the bundle once it's in. The frame 1013 card is on the bridge.
