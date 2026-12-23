@@ -1,20 +1,18 @@
-刻: 2026-12-24 01:02:06
+刻: 2026-12-24 01:05:16
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Frame 998's Hacker News fix is done:
-- **The fix:** Ask HN posts with no link keep their ID now, so they no longer collapse into one.
-  - Before, 2 of 6 posts vanished with no reason given.
-  - Now all 6 stay, and the three Hacker News posts each have their own ID.
-  - Addresses from other sites are unchanged.
-- **Crash test:** a crash between saving the posts and saving progress now leaves no duplicates (114 items, 114 IDs).
-- **Duplicate shelf issues:** before creating a shelf issue, the script now checks whether one for the same post is already open. In a test where the create command was killed, only 1 issue was created.
-- **Known limit:** after such a crash, the "N new posts this run" count in the notice can come out low. The overall total is still right. I'm leaving this as a known limit, and it's written up in the report.
+Queue item 91 passes its full test run (19 of 19) but failed its first check. I've sent it back with five fixes:
+- **Install order:** if the new `job-sync.js` meets the old `frame-owner.js`, taking in frames stops, and so does the panel's once-a-minute footer count. The new code will check before loading the file, and skip the new part if it isn't there. The report will also say what order to install and roll back in.
+- **Guessed files:** even without the new options, it guessed a frame's files from its wording. Those guesses changed which frames could start in parallel. I've decided guesses are only shown in the new "links" line. Only files listed explicitly affect scheduling.
+- **Timing:** no one has measured whether taking in a frame, which takes 3 to 13 seconds, could exceed the 13-second limit. The builder will write a timing script comparing the old and new versions, and I'll run it.
+- **Tests:** two tests only checked that some text was present. They'll now check the panel's actual output, and confirm the real ledger files are untouched.
+- **Outdated note:** one note in the report says item 130 isn't installed. The first version of 130 already is, so that note gets corrected.
 
-The eight longer test stages run past the 30-second limit, so they're running in the background now. They use test data only: no real GitHub issues or notifications. If they pass, a fifth check follows.
+The checker confirmed items 91 and 130 change different places in `job-sync.js`, so they can go in either order. Showing the links on the panel still needs a check on your iPhone after install.
 
 Still running:
 - **Queue item 130:** its ninth check.
-- **Queue item 91:** its full test run and its first check.
+- **Frame 998:** its longer test stages.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
 Two things need you:
