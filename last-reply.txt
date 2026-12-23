@@ -1,33 +1,12 @@
-刻: 2026-12-23 11:14:52
+刻: 2026-12-23 11:19:32
 件名: 枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
 
-It's about 11:15, and nothing is waiting on you. Several fixes are done, and each has an independent check running or still to start:
+As of about 11:20, the inbox is empty and nothing is waiting on you. One inbox alert, at 11:09, said the panel-label helper had stopped reporting. It was a false alarm: that helper ran for 33 minutes and had already sent its full report. The alarm goes off when there's no word for 30 minutes.
 
-- **993 panel label:** fixed. The panel kept showing the finished frame 986 as "current job" because nothing cleared it between one frame's card and the next. It now shows "待機中" (idle) in that gap. The label fix only takes effect once I restart the panel's watcher, which I'll do after the check passes.
-- **#124 missing ledger row:** fixed. A card being written rewrote the whole ledger while another script appended a row, so that row was lost. The write now re-reads the ledger and holds a lock.
-- **984 slowdown:** found. Since 08:57 the helpers have been competing for the PC's 2 cores, so many video fetches run past their 150-second limit. Two such failures and a video is skipped. At this rate about 120 of the remaining 197 videos would be skipped by about 15:30. Frame 994 set 8 helpers, so I'm not lowering that. A helper is fixing the skip logic and putting back the videos already skipped.
-- **991 / 992 / 994 check:** the helper-count changes passed. Two things failed:
-  - Old text still says "3 at a time". I updated `CLAUDE.md` 作法48 myself; a helper is fixing the rest.
-  - The cloud launcher still holds back a new run while any other is going, which contradicts "as many cloud runs as possible". A helper is changing it so only a duplicate of the same job is held back.
-- **Shelf:**
-  - #104, #105 and #106: recommend not adopting.
-  - #107: the "don't do / do this instead" table is now in the game-editing skill.
-  - #103, #101 and #100 turned out to be fix tasks, and helpers are fixing them now.
-- **Push:** the commit went through, and it is now in the pre-push checks.
+Eight helpers are running:
+- **993:** checks of frame 972 and of the panel-label fix.
+- **991/992:** rewriting the rule that holds back a new cloud run while another is going, and fixing old text that still says "3 at a time".
+- **990:** fixing the logic that skips YouTube videos whose fetch times out.
+- **Shelf:** a check of the #124 fix, and fixes for #103, #101 and #100.
 
-Remaining:
-1. 993: check 972 (running) → close #102 → check the label fix (running) → restart the panel's watcher → card
-2. 991 / 992 / 994: update the cloud launch rule and old text (running) → check → push → cards
-3. 990: fix 984's skipping (running) → check → card
-4. 983 / 988:
-   - #124: check running
-   - #123: check again
-   - #127: card
-   - #103, #101 and #100: fixing
-   - #121: recheck 13 frames
-   - #129, #126, #128 and #132
-   - about 15 more items
-5. 984: summaries running
-6. 985: 12-24 05:30 reboot result
-7. 963
-8. 978 and the 04:26 row: close in the ledger
+The push is still in its pre-push checks. The list of what's left is the same as in my last message.
