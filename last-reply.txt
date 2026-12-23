@@ -1,15 +1,8 @@
-刻: 2026-12-24 02:15:37
+刻: 2026-12-24 02:17:37
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-I put frame 972's card on the bridge. Everything that can be done on it is done; one check is left, and it can only wait for an event.
+The search for frame 978's text is still running in the background; git is slow while the commit runs. I'll start frame 978 once its text comes back.
 
-- **Done:** the two cloud runs' end records, the fix behind the red "run number couldn't be picked up" alarm, and frame 946's stop. Queue item #102 is closed on GitHub.
-- **Left:** the fix hasn't been seen clearing a red alarm for a real run. No real case has happened since 12-22 09:07, so it needs neither of us; it waits until one occurs. I'll check `kumo-wait.log` then.
-- **Ledger:** frame 972's row stays open until the normal closing card for the merged job.
-
-Still running:
-- **Commit and push:** the files are staged and the commit is going.
-- **Frame 998 panel:** both the panel check and the independent review are running.
-- **Queue item 91:** the second fix is going.
+I marked the queue alarm done. Everything else is still running: the commit and push, frame 998's panel check and review, and queue item 91's fix.
 
 Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
