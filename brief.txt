@@ -2,13 +2,13 @@ stat: 作業中
 head: 作業中、、、。
 subj: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・…
 sNow: 裏取り（門と 0 本の異変は裏取りの手が見ている・パネルは出来てから） (27/42)
-mikomi: 106分 開始 12:21 書いた 22:35 終わり 22:47
-omoteEnd: 22:47 (今の仕事 残り15段（始まり 12:21・見込みを 22:35 に 106分へ書き替え・段+1×7.1分）・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 24分＝直近24時間の7枠の中央値）・見込みと実測の比 0.11（…)
-uraEnd: 23:42 (下請け 3本（1本 9.7分＝直近24時間 158本の中央値）・雲 0本)
+mikomi: 106分 開始 12:21 書いた 22:35 終わり 23:49
+omoteEnd: 23:49 (今の仕事 残り15段（始まり 12:21・見込みを 22:35 に 106分へ書き替え・段+1×7.1分）・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 24分＝直近24時間の7枠の中央値）・見込みと実測の比 0.11（…)
+uraEnd: 23:40 (下請け 1本（1本 9.6分＝直近24時間 160本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
 rl: s 24% sr 12/24 03:00 w 57%
 fable: 0% リセット 12/28 20:00（API 23:34）
 card: 12/23 23:07:08 ✅ 終わりました（返事不要） / 走らせた手：書き替え＝Opus（1008 の 2：本物へ入れる・1008 の 3：束を作り直す）／ほ…
-ura: 下請け3本動作中（Shelf 130: bui…・Shelf 112b on …・First check of…）／直近 23:26 Fourth check… 終、23:14 Shelf 128: w… 終、23:10 First check … 終／雲 走り0・直近 23:26 YouTube の要点 成功、23:…
-reply: 2026-12-23 23:32:58 枠 1000・998・1001・1002・1003・1004・1005・1006…
-replyBody: Two background tests finished: - **Shelf #128:** the new scanner passed 17 of 17. I've sent it for its first check, which will also look at:   - that scans without the whole-repository option, such as
+ura: 下請け1本動作中（Shelf 130: bui…）／直近 23:39 First check … 終、23:36 Shelf 112b o… 終、23:26 Fourth check… 終／雲 走り0・直近 23:26 YouTube の要点 成功、23:26 YouTube の要点 成功、23:25 YouTube …
+reply: 2026-12-23 23:39:19 枠 1000・998・1001・1002・1003・1004・1005・1006…
+replyBody: The commit isn't stuck. Git itself is running slowly, with no hook or child process involved. It has used 14 seconds of CPU in 25 minutes, so it's mostly waiting on the disk.
 wait: 0
