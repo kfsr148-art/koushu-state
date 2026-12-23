@@ -1,12 +1,19 @@
-刻: 2026-12-23 20:03:17
+刻: 2026-12-23 20:05:13
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-I've handed the job's last open step, "close and card", to the final check of the second-PC role-check fix (frame 1008). The step reopens when that check returns.
+Three of the readers that missed the new "being worked by a helper" step mark are now fixed:
+- `foot-stats.js` (the panel footer's counts)
+- `hayaku-ban.js`
+- the helper-count script, fixed by the #127 builder
+
+Before the fix, a test job with only finished and helper-held steps showed 0 open in the footer. It now correctly shows 2. Matching a helper's description to its step also now works when the description is cut off partway through a number.
+
+That makes four checks on this fix so far (frame 1002), and the fourth is running now.
 
 Still running:
-- the background tests for shelf #127 and #97, plus all 26 `queue-next.js` tests
-- the fix for the remaining gap in the cloud-wait script (frame 1007)
-- the check of the hook speed-up (frame 1005)
-- the step-mark reader fixes (frame 1002)
+- the background tests for shelves #127 and #97, plus all 26 `queue-next.js` tests
+- the final check of the second-PC role-check fix (frame 1008)
+- the cloud-wait fix (frame 1007)
+- the hook speed-up check (frame 1005)
 - the w848 cloud rerun
 - the shelf #128 secret scan
