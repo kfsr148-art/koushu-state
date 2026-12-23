@@ -2,7 +2,7 @@
 
 **手待ち** — 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-未処理 1 件 ／ 2026-12-24 07:48:18 書き出し（VAIOの時計）
+未処理 1 件 ／ 2026-12-24 07:49:14 書き出し（VAIOの時計）
 
 ＊この頁は知らせが出るたびに書き直されます。話題名は載せません。
 ＊押し送り（ntfy）へ出るのは本人の手が要る物だけです（ヨシ待ち・済んだ仕事の札・手が要る異常。決めは push-plan.ps1）。使用量の敷居など手が要らない物は、押し送らず札にもしません。
@@ -12,7 +12,16 @@
 
 ## 送った知らせ（新しい順に二十件まで）
 
-### 1. ✅ 終わりました（返事不要）
+### 1. 🪟 入力欄の止まりを送り直した
+
+```
+入力欄の止まりを送り直した
+窓は手番が閉じたまま（合図 idle_prompt）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。
+入力欄の字：lock は外してよい ヨシ
+送りの答え：sent 2 pid=6684
+```
+
+### 2. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（Frame 972 root cause and finish）／書き替え＝Opus（Fix stale current-job nametag）／見極め＝Opus（Why frame 984 slowed down）／見極め＝Opus（Verify frames 991, 992, 994）／見極め＝Opus（Verify frame 972 under 993）／書き替え＝Opus（Cloud launch rule and stale docs）／見極め＝Opus（Recheck 991/992/994 after fixes）／書き替え＝Opus（Fix errors in 972 report）／見極め＝Opus（Verify 984 skip fix）／見極め＝Opus（Eleventh verify of frame 972）／書き替え＝Opus（Align other limit text for 995）／書き替え＝Opus（Fix kumo-wait run matching）／書き替え＝Opus（993 nametag: drop subj swap）／書き替え＝Opus（993: parked frame worked elsewhere）／書き替え＝Opus（995: per-count table from logs）／見極め＝Opus（Verify 993 parked-frame and nametag）／見極め＝Opus（Recheck 993 parked-frame fix）／見極め＝Opus（Third check of 993 fix）／見極め＝Opus（Fourth check of 993 tests）／拾い集め＝Sonnet（待ちの枠 988〜999 の仕分け）／ほかは窓＝Opus
@@ -39,15 +48,6 @@
 見た：働き手の仕分けの返し・git log の 995d80d85c・CLAUDE.md 作法48 の字
 見ていない：各 reports の本文・turn-mark.js と job.yml の行（働き手の道:行だけ）
 自分で足した：無し
-```
-
-### 2. 🪟 入力欄の止まりを送り直した
-
-```
-入力欄の止まりを送り直した
-窓は手番が閉じたまま（合図 idle_prompt）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。
-入力欄の字：x.lock は外してよい ヨシ
-送りの答え：sent 2 pid=6684
 ```
 
 ### 3. 🪟 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る・始まり 12:21・窓が出した見込み 04:49 を 175分過ぎた
