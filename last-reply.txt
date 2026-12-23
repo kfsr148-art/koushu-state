@@ -1,13 +1,24 @@
-刻: 2026-12-23 12:46:51
+刻: 2026-12-23 12:51:42
 件名: 枠 1000・998：今：0 本の異変
 
-The cloud-wait fix failed its independent check on one point. A second function, in kumo-set.ps1, still picks the newest run with the same commit without checking the run's tag, so it can grab the wrong run. The helper that built the first fix is now fixing that one the same way, and adding the cause to the "run not found" alarm.
+The build side of frames 997 and 998 is finished, and its 13 made-up-value tests all pass. The tests never touched the real dig sources, notifications or GitHub.
 
-- **Shelf #102:** its done condition is a made-up-value test showing the cause appears in the alarm. That part passed, so #102 can close once 972 closes.
-- **Frame 972:** the real-run condition hasn't passed yet. The tagged run from 11:25 started before the fix, and when I closed that wait by hand at 11:33 the watcher never recorded the run's end. After this fix I'll start one new tagged run and leave the wait for the watcher to close, so it records the end itself.
-- **Frame 993:**
-  - The fix for the red alert on a parked frame that another frame is working on passes its own tests (8 of 8).
-  - It is now being checked independently, together with the nametag fix.
-- **994/995 commit and push:** still running; `git status` on this repo now takes more than 15 seconds.
+- **997:**
+  - The made-up dig gathered 1,570 items and resumed across 6 separate 10-minute legs.
+  - A drop on the third page lost nothing. After hitting the source's rate limit (error 429) it waited and carried on.
+  - It stopped on the stop signal.
+  - With the switch off, the output matches the old version except for the timestamp line.
+  - There are 11 deep dig sources: the old 6 merged, plus new ones.
+- **998:**
+  - Moving 3 items to the shelf left all 1,570 in place, and a second dig added none.
+  - Stage 1 removed 28 items: 14 that only run on Mac and 14 repeats from the same repository. Each removal keeps its reason.
+  - There is no delete function.
+- **One decision the helper made:** the dig runs up to 12 ten-minute legs, one after another, inside a single cloud run. Having the run start its own next run would need a new GitHub Actions permission, which the frame rules out.
+- **Now running:**
+  - An independent check of the build side.
+  - Stage 2 on the real dig records: reading each item's actual contents and scoring it against current problems and earlier rejections. Nothing gets moved to the shelf; you pick.
+- **Waiting:** the panel's dig list and its buttons start after the frame 1000 panel helper finishes, since both edit the same panel files.
+
+Nothing here is committed yet.
 
 残り: the same 13 items as before.
