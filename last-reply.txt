@@ -1,30 +1,21 @@
-刻: 2026-12-24 01:34:07
+刻: 2026-12-24 01:40:18
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-Frame 1014 is done, a second card is on the bridge, and the new second-PC bundle is ready.
+Queue item 91's rerun is going, and I've cleared the five inbox items that were already handled. The ledger file is untouched while it runs; the result should be in by about 01:39.
 
-**Why the bell "came back" at 01:15:**
-- The bell watcher turned it away because it had no comparison table. That table compares the new frame with every open frame, and the frame 970 check requires one. Senko couldn't write it tonight, so the bell never reached me or the inbox.
-- The bell's text matches what I copied onto the bridge at 01:18, so frame 1014 was taken with its full text.
+**First run (before the rerun):**
+- **Tests:** 22 of 23 passed. Test 19 failed because the step ledger changed at 01:25:21. That was me marking step 7 done, not the code under test, so I'm rerunning all 23 tests on their own to confirm.
+- **Timing (median of 3, milliseconds):**
 
-**Comparison table:**
-- **What I wrote:** one line for each of the 24 open frames (972 to 1013) against frame 1014.
-  - 11 frames touch the same files: the failed-run list `ochita.json` that the panel's red alarms come from, the step ledger, and the second-PC bundle scripts.
-  - The other 13 frames touch nothing in common.
-- **One judgement call:** the bell text has no clock time, so I used the time it was committed, 01:13.
-- **Result:** the check passed with no frames missing. At 01:31 I cleared the record behind the panel's "comparison table missing" red. I checked that record, not the screen.
+| Case | Old | New |
+|---|---|---|
+| New job | 2,828 | 4,104 |
+| Merge into a job | 3,353 | 4,643 |
+| No flag | 3,330 | 3,335 |
 
-**Second-PC bundle:**
-- **File:** `C:\Users\user\nidaime-taba\nidaime-taba-20261224-012442.zip`, 42.5 MB.
-- **Contents:** I opened the zip. `look.js` is inside, identical to the original, and `ireru.ps1` has the Python fix.
-- **Secret scan:** passed.
-- **Older zips:** left as they were, not deleted or copied anywhere.
+The new version is about 1.3 seconds slower in two of the three cases. I'll check that during the second review.
 
-Please reinstall from this zip on the second PC and run `tashikame.ps1` again.
-
-**Risk:** whenever Senko can't write a comparison table, the bell is turned away and never reaches me. I haven't changed that check.
-
-Still running: queue item 91's tests and timing comparison, and queue item 130's ninth fix.
+**Still running:** queue item 130's ninth fix.
 
 Two things need you:
 
