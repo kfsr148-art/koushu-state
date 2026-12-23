@@ -1,38 +1,123 @@
 # いまの様子
 
-**作業中** — 枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
+**手待ち** — 枠 1000・998・1001：今：棚をまとめて起こす
 
-未処理 17 件 ／ 2026-12-23 11:43:57 書き出し（VAIOの時計）
+未処理 6 件 ／ 2026-12-23 13:53:39 書き出し（VAIOの時計）
 
 ＊この頁は知らせが出るたびに書き直されます。話題名は載せません。
 ＊押し送り（ntfy）へ出るのは本人の手が要る物だけです（ヨシ待ち・済んだ仕事の札・手が要る異常。決めは push-plan.ps1）。使用量の敷居など手が要らない物は、押し送らず札にもしません。
-押し送りは本日 5 件（上限20件）。
+押し送りは本日 6 件（上限20件）。
 
 ---
 
 ## 送った知らせ（新しい順に二十件まで）
 
-### 1. 🪟 枠の財布を越えた（枠 994（12-23 10:3x センコ）：手元の本数を ）
+### 1. ✅ 終わりました（控えから起こした札）
+
+```
+この間にまとまった知らせ 7本
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 987（12-23 08:5x センコ）：異変の赤三つを片づけ、片づいた物の赤が自動で消えるようにし、棚の 983 を 969 と同時に始める
+触ったファイル（12）：reports/w966-hyou2.md・CLAUDE.md・C:/Users/user/.claude/uketori.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/bridge-ledger.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w982-push.sh・reports/w980-ura.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w985/tm/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986/shelf-tag.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986-amend.sh・.claude/skills/mawashi/SKILL.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w987-push.sh
+押した sha：（記録に無い）
+操作の数：143
+最後の言葉：986's second check passed 4 of its 5 conditions. It failed on the panel's numbers not adding up to the open shelf issues. That's fixed now and being rechecked. Nothing is waiting on you. - **The gap:** #122 sits on the shelf but isn't given to any frame, and it showed on no panel button. The panel read "shelf 0" while 44 issues were open. - **The fix:** the shelf count now includes items like #122
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 991（12-23 09:4x センコ）：下請けの本数の上限（同時の本数・一枠 8 本）を外し、空きメモリがある限り棚を同時に回す
+触ったファイル（13）：reports/w966-hyou2.md・CLAUDE.md・C:/Users/user/.claude/uketori.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/bridge-ledger.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w982-push.sh・reports/w980-ura.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w985/tm/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986/shelf-tag.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986-amend.sh・.claude/skills/mawashi/SKILL.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/card-986.md ほか1件
+押した sha：（記録に無い）
+操作の数：225
+最後の言葉：The push is still moving. The `git add` step took about 18 minutes, and the commit has been running for 7 minutes, probably in the pre-commit checks. I'm leaving it alone; the waiting list will wake me when it finishes. At about 10:50, frame 994 is done: the PC limit is now **8**. Made-up test: with 7 running an eighth starts, and with 8 running a ninth is refused. The low-memory guard (1,500 MB) 
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
+触ったファイル（14）：reports/w966-hyou2.md・CLAUDE.md・C:/Users/user/.claude/uketori.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/bridge-ledger.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w982-push.sh・reports/w980-ura.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w985/tm/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986/shelf-tag.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986-amend.sh・.claude/skills/mawashi/SKILL.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/card-986.md ほか2件
+押した sha：（記録に無い）
+操作の数：286
+最後の言葉：Both receipts are written. Now recording them in the ledger and marking the inbox lines done.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
+触ったファイル（14）：reports/w966-hyou2.md・CLAUDE.md・C:/Users/user/.claude/uketori.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/bridge-ledger.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w982-push.sh・reports/w980-ura.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w985/tm/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986/shelf-tag.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986-amend.sh・.claude/skills/mawashi/SKILL.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/card-986.md ほか2件
+押した sha：（記録に無い）
+操作の数：286
+最後の言葉：Both receipts are written. Now recording them in the ledger and marking the inbox lines done.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 995（12-23 11:3x センコ）：手元の本数の上限を外す（空きメモリ 1.5GB の床も外す）
+触ったファイル（14）：reports/w966-hyou2.md・CLAUDE.md・C:/Users/user/.claude/uketori.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/bridge-ledger.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w982-push.sh・reports/w980-ura.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w985/tm/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986/shelf-tag.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986-amend.sh・.claude/skills/mawashi/SKILL.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/card-986.md ほか2件
+押した sha：（記録に無い）
+操作の数：222
+最後の言葉：The 997 receipt is written, so the gate should let helpers through now. Resuming the two helpers it stopped.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 972（12-22 18:0x センコ）：異変に残っている三つを片づける（枠 941 の「雲待ちの番号が拾えない」二つ＝棚 102 と、枠 946 の止まり）
+触ったファイル（23）：reports/w966-hyou2.md・reports/w966r-ura.md・CLAUDE.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/card-981.md・C:/Users/user/.claude/uketori.js・reports/w980.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/bridge-ledger.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/card-982.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w982-push.sh・reports/w980-ura.md・reports/w985.md ほか11件
+押した sha：（記録に無い）
+操作の数：1079
+最後の言葉：A new frame 999 has arrived: a button that sends the YouTube summaries through the same two-stage sorting and lists them as ideas. The 12:13 bell also mentions 993 again. Writing both receipts first.
+
+［✅ 終わりました（控えから起こした札）］
+【段の台帳が2時間たっても畳まれないので、関門を待たずに出す】
+
+【雲の検査が前5回の中央値の2倍（40分）を過ぎたので、結果を待たずに出す】
+
+この間にまとまった知らせ 2本
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 987（12-23 08:5x センコ）：異変の赤三つを片づけ、片づいた物の赤が自動で消えるようにし、棚の 983 を 969 と同時に始める
+触ったファイル（12）：reports/w966-hyou2.md・CLAUDE.md・C:/Users/user/.claude/uketori.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/bridge-ledger.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w982-push.sh・reports/w980-ura.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w985/tm/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986/shelf-tag.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986-amend.sh・.claude/skills/mawashi/SKILL.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w987-push.sh
+押した sha：（記録に無い）
+操作の数：143
+最後の言葉：986's second check passed 4 of its 5 conditions. It failed on the panel's numbers not adding up to the open shelf issues. That's fixed now and being rechecked. Nothing is waiting on you. - **The gap:** #122 sits on the shelf but isn't given to any frame, and it showed on no panel button. The panel read "shelf 0" while 44 issues were open. - **The fix:** the shelf count now includes items like #122
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 991（12-23 09:4x センコ）：下請けの本数の上限（同時の本数・一枠 8 本）を外し、空きメモリがある限り棚を同時に回す
+触ったファイル（13）：reports/w966-hyou2.md・CLAUDE.md・C:/Users/user/.claude/uketori.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w980b/bridge-ledger.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w982-push.sh・reports/w980-ura.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w985/tm/turn-mark.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986/shelf-tag.js・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/w986-amend.sh・.claude/skills/mawashi/SKILL.md・C:/Users/user/AppData/Local/Temp/claude/s/470999893568/scratchpad/card-986.md ほか1件
+押した sha：（記録に無い）
+操作の数：225
+最後の言葉：The push is still moving. The `git add` step took about 18 minutes, and the commit has been running for 7 minutes, probably in the pre-commit checks. I'm leaving it alone; the waiting list will wake me when it finishes. At about 10:50, frame 994 is done: the PC limit is now **8**. Made-up test: with 7 running an eighth starts, and with 8 running a ninth is refused. The low-memory guard (1,500 MB)
+```
+
+### 2. 🪟 枠の財布を越えた（枠 994（12-23 10:3x センコ）：手元の本数を ）
 
 ```
 「枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 34.1→35.7）。
 ```
 
-### 2. 🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w992-push）
+### 3. 🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w992-push）
 
 ```
 件名: 枠 992 の job.yml と記録を押す
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 3. 🪟 止まっとるかも：枠 986：棚を枠で受けたら自動で枠の残りへ・始まり 07:31・窓が出した見込み 10:00 を 1分過ぎた
+### 4. 🪟 止まっとるかも：枠 986：棚を枠で受けたら自動で枠の残りへ・始まり 07:31・窓が出した見込み 10:00 を 1分過ぎた
 
 ```
 止まっとるかも：枠 986：棚を枠で受けたら自動で枠の残りへ・始まり 07:31・窓が出した見込み 10:00 を 1分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 4. ✅ 終わりました（返事不要）
+### 5. ✅ 終わりました（返事不要）
 
 ```
 見込み 42 分（拾うまで 1・手 32・雲の待ち 9）→実測 134 分（拾うまで 1・手 19・雲の待ち 46・ほかの枠に譲った 68）・差 +92 分・使った分 2%
@@ -57,7 +142,7 @@
 残り0件
 ```
 
-### 5. ✅ 終わりました（返事不要）
+### 6. ✅ 終わりました（返事不要）
 
 ```
 見込み 71 分（拾うまで 28・手 39・雲の待ち 4）→実測 47 分（拾うまで 28・手 18・雲の待ち 0・ほかの枠に譲った 1）・差 -24 分・使った分 3%
@@ -82,7 +167,7 @@
 残り0件
 ```
 
-### 6. ✅ 終わりました（返事不要）
+### 7. ✅ 終わりました（返事不要）
 
 ```
 枠 969（12-22 16:5x センコ）：「枠を受け取ったか」を決める所を一つにまとめ、受け取りで窓が止まらない作りにする
@@ -90,7 +175,7 @@
 完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route は cloud だが、枠の文に「読むだけ」「reports/」が無い（台本・・見込み 29分）。刻：着手 17:00／最初の書き込み 17:04（考え 5分）／commit 17:33〜08:42（書き込み 938分）／札 08:55。袋：283件読んだ（w967-esc.md・reboot-hold.js・daily-reboot.ps1・w953-ura1.md）。割った形：2本：表（窓）と1つにまとめる直し（働き手 1）／順：970 の後に同じ手。裏取り：通していない（直した後の裏取りは下請けの上限（1枠 8 本・枠 950）で起こせず、窓が作り値 8/8 で確かめた）。枠 969：裏取りで落ちた条件 3（同じ鈴の2つ目の枠）を直した。鈴の名指しを頭の「枠 N・M」だけで数え、名指し2つ以上は受領の数で開く。本物の鈴 806 行の数え直しで 15 行が変わった。札は橋に出した。
 ```
 
-### 7. ✅ 終わりました（返事不要）
+### 8. ✅ 終わりました（返事不要）
 
 ```
 見込み 92 分（拾うまで 63・手 24・雲の待ち 5）→実測 954 分（拾うまで 63・手 26・雲の待ち 14・ほかの枠に譲った 851）・差 +862 分・使った分 8%
@@ -117,7 +202,7 @@
 残り1件：1 直した後の別の確かめ役の裏取り（次の枠で下請けの数が空いた時）
 ```
 
-### 8. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 2）
+### 9. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 2）
 
 ```
 
@@ -128,7 +213,7 @@
 一覧は senko/hotspots.md と senko/cochange.md。
 ```
 
-### 9. ✅ 終わりました（返事不要）
+### 10. ✅ 終わりました（返事不要）
 
 ```
 見込み 47 分（拾うまで 1・手 39・雲の待ち 7）→実測 38 分（拾うまで 1・手 20・雲の待ち 0・ほかの枠に譲った 17）・差 -9 分・使った分 4%
@@ -152,7 +237,7 @@
 条件：12-24 の朝の 05:30 の回が通ったか｜未実行｜まだ朝が来ていない。起きた後に reboot.log を見て足す
 ```
 
-### 10. ✅ 終わりました（返事不要）
+### 11. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：全部 窓＝Opus（下請け無し）
@@ -175,7 +260,7 @@
 条件：または、弾かれた命令と出た字｜合格｜2 に命令と字をそのまま書いた
 ```
 
-### 11. 🪟 異常です（控えの預けが落ちました）
+### 12. 🪟 異常です（控えの預けが落ちました）
 
 ```
 控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。
@@ -187,13 +272,13 @@
 全文は ~/.claude/git-push-full.log
 ```
 
-### 12. ✅ 終わりました（返事不要）
+### 13. ✅ 終わりました（返事不要）
 
 ```
 写せます（5件）
 ```
 
-### 13. 🪟 異常です：再起動の後の点検
+### 14. 🪟 異常です：再起動の後の点検
 
 ```
 再起動の10分後の通し点検（12-23 05:43）
@@ -205,28 +290,28 @@
 欠け 1件：予定の最終結果が悪い：ClaudeHomeBackup=267014／ClaudeYume=124
 ```
 
-### 14. 🪟 止まっとるかも：枠 966 の残り：条件1を通す・始まり 13:13・窓が出した見込み 05:11 を 2分過ぎた
+### 15. 🪟 止まっとるかも：枠 966 の残り：条件1を通す・始まり 13:13・窓が出した見込み 05:11 を 2分過ぎた
 
 ```
 止まっとるかも：枠 966 の残り：条件1を通す・始まり 13:13・窓が出した見込み 05:11 を 2分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 15. 🪟 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 27分過ぎた
+### 16. 🪟 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 27分過ぎた
 
 ```
 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 27分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 16. 🪟 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 10分過ぎた
+### 17. 🪟 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 10分過ぎた
 
 ```
 止まっとるかも：枠 976：今：04:00 に残りを棚へ戻し札に足す・始まり 22:41・窓が出した見込み 03:50 を 10分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 17. ✅ 終わりました（返事不要）
+### 18. ✅ 終わりました（返事不要）
 
 ```
 この間にまとまった知らせ 2本
@@ -239,7 +324,7 @@
 写せます（1件）
 ```
 
-### 18. ✅ 終わりました（返事不要）
+### 19. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（Frame 966 ledger and panel totals）／見極め＝Opus（Verify frame 966 conditions）／書き替え＝Opus（Frame 966 fix: three-way table）／見極め＝Opus（Third verify of frame 966）／ほかは窓＝Opus
@@ -261,13 +346,13 @@
 数の食い違い：無し（3 の「食い違い」は表に残した枠の状態の食い違いで、数を二つの元から比べた話ではない）
 ```
 
-### 19. ✅ 終わりました（返事不要）
+### 20. ✅ 終わりました（返事不要）
 
 ```
 写せます（3件）
 ```
 
-### 20. ✅ 終わりました（返事不要）
+### 21. ✅ 終わりました（返事不要）
 
 ```
 見込み 805 分（拾うまで 764・手 36・雲の待ち 5）→実測 906 分（拾うまで 764・手 30・雲の待ち 0・ほかの枠に譲った 112）・差 +101 分・使った分 10%
@@ -291,7 +376,7 @@
 数の食い違い：無し（数を比べた話ではない。「食い違い」は記録の字と事実の食い違いで、直した）
 ```
 
-### 21. ✅ 終わりました（返事不要）
+### 22. ✅ 終わりました（返事不要）
 
 ```
 見込み 42 分（拾うまで 11・手 25・雲の待ち 6）→実測 68 分（拾うまで 11・手 9・雲の待ち 6・ほかの枠に譲った 42）・差 +26 分・使った分 6%
@@ -312,7 +397,7 @@
 条件：JSON として読めた記録｜合格｜reports/w977.md
 ```
 
-### 22. ✅ 終わりました（返事不要）
+### 23. ✅ 終わりました（返事不要）
 
 ```
 見込み 42 分（拾うまで 3・手 33・雲の待ち 6）→実測 12 分（拾うまで 3・手 9・雲の待ち 0）・差 -30 分・使った分 3%
@@ -334,7 +419,7 @@
 条件：見込みの分が分からない仕事の扱いを札に一行｜合格｜この札の 3.
 ```
 
-### 23. ✅ 終わりました（返事不要）
+### 24. ✅ 終わりました（返事不要）
 
 ```
 見込み 36 分（拾うまで 7・手 24・雲の待ち 5）→実測 162 分（拾うまで 7・手 19・雲の待ち 0・ほかの枠に譲った 136）・差 +126 分・使った分 2%
@@ -355,7 +440,7 @@
 条件：3 05:30 の再起動を見送らせなかった記録｜未実行｜05:30 がまだ来ていない
 ```
 
-### 24. ✅ 終わりました（返事不要）
+### 25. ✅ 終わりました（返事不要）
 
 ```
 見込み 815 分（拾うまで 785・手 25・雲の待ち 5）→実測 798 分（拾うまで 785・手 12・雲の待ち 0・ほかの枠に譲った 1）・差 -17 分・使った分 3%
@@ -374,7 +459,7 @@
 条件：3 同じ頼みで分ける前と後の使った分・元の会話の伸び・出来の比べ｜合格｜reports/w956-run.txt:15・:31-40・:42-46・:53、reports/w956-ura3.md
 ```
 
-### 25. 🪟 見張りが止まっています（最後の記録 00:19・13分前）
+### 26. 🪟 見張りが止まっています（最後の記録 00:19・13分前）
 
 ```
 見張り（watch-notify）の記録が 13分 途切れています。
@@ -384,7 +469,7 @@
 ＊どの段で止まったかは ~/.claude/watch-step-log.txt にあります。
 ```
 
-### 26. 🪟 見張りが止まっていました（00:19〜00:31・12分）
+### 27. 🪟 見張りが止まっていました（00:19〜00:31・12分）
 
 ```
 見張りの巡回（watch-notify）が前回から 12分空いていました。
@@ -393,7 +478,7 @@
 ＊どの段で止まったかは ~/.claude/watch-step-log.txt の足跡にあります。
 ```
 
-### 27. ✅ 終わりました（返事不要）
+### 28. ✅ 終わりました（返事不要）
 
 ```
 見込み 805 分（拾うまで 764・手 36・雲の待ち 5）→実測 767 分（拾うまで 764・手 2・雲の待ち 0・ほかの枠に譲った 1）・差 -38 分・使った分 1%
@@ -418,7 +503,7 @@
 条件：仕上げの commit に Closes kfsr148-art/koushu-ops#95｜未実行｜上の二つの後
 ```
 
-### 28. ✅ 終わりました（返事不要）
+### 29. ✅ 終わりました（返事不要）
 
 ```
 見込み 805 分（拾うまで 764・手 36・雲の待ち 5）→実測 767 分（拾うまで 764・手 2・雲の待ち 0・ほかの枠に譲った 1）・差 -38 分・使った分 0%
@@ -443,7 +528,7 @@
 条件：仕上げの commit に Closes kfsr148-art/koushu-ops#95｜未実行｜上の二つの後
 ```
 
-### 29. 🪟 異常です（手が要ります）
+### 30. 🪟 異常です（手が要ります）
 
 ```
 枠 966（12-22 13:1x センコ）：待ちの一覧の橋の行を一枠一本・枠の番号と日本語の名にし、足しを数えず、予定の%を全部の枠の合計にする
@@ -451,7 +536,7 @@
 こちらがすること：端末の様子を見て、動いていなければ開き直してください。
 ```
 
-### 30. ✅ 終わりました（返事不要）
+### 31. ✅ 終わりました（返事不要）
 
 ```
 見込み 33 分（拾うまで 8・手 20・雲の待ち 5）→実測 292 分（拾うまで 8・手 28・雲の待ち 3・ほかの枠に譲った 253）・差 +259 分・使った分 7%
@@ -482,7 +567,7 @@
 残り：0件
 ```
 
-### 31. ✅ 終わりました（返事不要）
+### 32. ✅ 終わりました（返事不要）
 
 ```
 見込み 36 分（拾うまで 7・手 24・雲の待ち 5）→実測 14 分（拾うまで 7・手 6・雲の待ち 0・ほかの枠に譲った 1）・差 -22 分・使った分 1%
@@ -518,7 +603,7 @@
 残り：3件　1. 974 を進める　2. 04:00 の棚戻しの記録　3. 05:30 の再起動の記録
 ```
 
-### 32. ✅ 終わりました（返事不要）
+### 33. ✅ 終わりました（返事不要）
 
 ```
 状態：止めた（本人の言いつけ 22:4x・枠 951 の決め「3 回通らなければ止めて知らせる」のとおり。裏取りは 8 回不合格で、9 回目は走らせていたのを止めた）
@@ -547,7 +632,7 @@
 残り：3件　1. 9 回目の直しの裏取り　2. 条件5 の本物の写し（本物の止まりが起きた時）　3. 取り込みと札
 ```
 
-### 33. ✅ 終わりました（返事不要）
+### 34. ✅ 終わりました（返事不要）
 
 ```
 状態：止めた（本人の言いつけ 22:4x・枠 951 の決め「3 回通らなければ止めて知らせる」のとおり。裏取りは 9 回不合格で、10 回目は走らせていたのを止めた）
@@ -579,14 +664,14 @@
 残り：4件　1. 10 回目の直しの裏取り　2. push の結果と本物の一本　3. 棚 102 を閉じる　4. 札
 ```
 
-### 34. 🪟 届いた先の食い違い：合図と受領（214分）
+### 35. 🪟 届いた先の食い違い：合図と受領（214分）
 
 ```
 🪟 届いた先の食い違い：合図と受領（214分）
 合図 18:52／受領 ?（閾値 3分・compare-dest.js）
 ```
 
-### 35. ✅ 終わりました（返事不要）
+### 36. ✅ 終わりました（返事不要）
 
 ```
 見込み 101 分（拾うまで 86・手 14・雲の待ち 1）→実測 635 分（拾うまで 86・手 69・雲の待ち 0・ほかの枠に譲った 480）・差 +534 分・使った分 9%
@@ -612,7 +697,7 @@
 残り：1件　1. 見込み超えの元（job-sync.js の段を足す所の見込み）を直す
 ```
 
-### 36. 😺 今日の知らせのまとめ（12-22）
+### 37. 😺 今日の知らせのまとめ（12-22）
 
 ```
 2026-12-22 の知らせ：鳴らした 9件（🪟 オヌシがCodeタブで、断られた事をしてよ 2・🪟 オヌシがCodeタブで Esc を押してか 2・🪟 異常です 1・🪟 異常です（控えの預けが落ちました） 1・🙋 オヌシが黒い窓に一行打つ 1）／札だけ 16件／静かにした 10件。
@@ -620,14 +705,14 @@
 鳴らさなくなった知らせ：😽 終わったにゃ 6・🪟 手伝いが長い 1・起こし直しで戻った 0・🪟 止まっとるかも 6・🪟 窓が止まっています 0・🪟 待ち手が居ません 0。
 ```
 
-### 37. 🪟 止まっとるかも：枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す・始まり 18:53・窓が出した見込み 20:22 を 27分過ぎた
+### 38. 🪟 止まっとるかも：枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す・始まり 18:53・窓が出した見込み 20:22 を 27分過ぎた
 
 ```
 止まっとるかも：枠 975（12-22 18:5x センコ）：返事パネルの「表の仕事」の箱で、枠を「ほか 4枠」とまとめずに、全部一行ずつ出す・始まり 18:53・窓が出した見込み 20:22 を 27分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 38. ✅ 終わりました（返事不要）
+### 39. ✅ 終わりました（返事不要）
 
 ```
 見込み 81 分（拾うまで 52・手 20・雲の待ち 9）→実測 101 分（拾うまで 52・手 27・雲の待ち 14・ほかの枠に譲った 8）・差 +20 分・使った分 7%
@@ -653,21 +738,11 @@
 残り0件
 ```
 
-### 39. ✅ 終わりました（返事不要）
+### 40. ✅ 終わりました（返事不要）
 
 ```
 枠 973（12-22 18:0x センコ）：枠の登録（job-sync の frame-in）が 40 秒で切れる所を直し、959・970・971 を段の台帳に載せて、パネルを今の仕事に替える
 
 完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：本体・核・声・パネル・workflows のどれかを触る（panel|パネル・見込み 25分）。刻：着手 18:09／最初の書き込み 18:09（考え 0分）／commit 18:34〜19:36（書き込み 87分）／札 20:02。袋：67件読んだ（card971.md・w959.md・fi959.sh・job-sync.js）。割った形：割らない：直しは働き手 1 本・ほかは窓の短い手。裏取り：合格（書き換えの道具を持たない裏取り係・条件 3 合格）。窓からの frame-in が 5.1 秒で通った（直し6つ・待つ秒は延ばさない）。959 は台帳に、970・971 は済み。札 19:56（rev 2515）
 ファイル: job-sync.js・reports/w973-*
-```
-
-### 40. 🪟 見張りが止まっています（最後の記録 18:59・11分前）
-
-```
-見張り（watch-notify）の記録が 11分 途切れています。
-最後の記録 2026-12-22 18:59:26
-
-＊居座っていた回は落としました。次の分の回から戻るはずです。
-＊どの段で止まったかは ~/.claude/watch-step-log.txt にあります。
 ```
