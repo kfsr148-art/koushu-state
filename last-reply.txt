@@ -1,18 +1,16 @@
-刻: 2026-12-24 06:51:42
+刻: 2026-12-24 06:52:34
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The static check is still running and passing so far. Its wait is registered, so I'll pick it up when it finishes.
+I started a helper on 枠 978, the next frame waiting with no helper. It asks whether the 05:30 restart gets skipped, and both 12-23 and 12-24 05:30 have now passed. The helper will:
+- check from the Windows event log and the restart task's records whether each restart actually ran, and why if it was skipped;
+- if a skip path is still in the script, fix and test it in a scratch copy without restarting the machine;
+- write the results to `reports/w978-fin.md`.
 
-Done since the last update:
-1. **枠 972:** the helper rechecked all 8 completion conditions with the current scripts. 7 passed and 1 couldn't run yet. That one needs a real "can't find the run number" red alert, and none has appeared since 12-22 09:07; it only needs watching. No script changes were needed, and the record is in `reports/w972-fin.md`.
-2. **棚 #102:** a card from 02:14 said it was closed, but GitHub still showed it OPEN with no comments. Its condition (shown with fake values) is met, so I closed it with the reason and confirmed it shows CLOSED.
-3. **Bridge card for 枠 972:** posted.
-4. **Inbox:** the two items that came in during the last check are marked done (the queue is empty and the 5th review was already handled). The inbox has nothing open now.
+The inbox has nothing open. The panel v374 static check is still running, with its wait registered.
 
-The 枠 972 row in the job ledger (`orders-open.tsv`) still reads 未了. That ledger may only be changed through `job-sync`, and `job-sync` currently only closes the bundled job I'm in. So I left the row untouched.
-
-残り4件
+残り5件
 1. 棚91: when the static check passes, commit and push panel v374. Then confirm the public `panel-ver.txt` returns 374, record the live run, and write the card.
-2. 枠 972: close its row in the job ledger through the proper path. Then watch for a real red alert and see whether it clears on its own.
-3. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
-4. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`, which the edit hook asked for.
+2. 枠 978: waiting on the helper's results.
+3. 枠 972: close its row in the job ledger through `job-sync`. Then watch for a real red alert and see whether it clears on its own.
+4. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
+5. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
