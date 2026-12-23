@@ -1,23 +1,17 @@
-刻: 2026-12-23 13:17:21
+刻: 2026-12-23 13:18:57
 件名: 枠 1000・998：今：0 本の異変
 
-The frame 993 parked-frame fix has been redone, and its made-up-value tests pass, 18 of 18. A second independent check is running now.
+The second check of the 997/998 build fixes failed on one point, so it went back to the helper.
 
-- **What changed:**
-  - When a helper starts, the frames it is fixing are taken from its full instructions, not from the first 60 characters of its description. The helper that fixed the 972 report, which the last check said was missed, is now linked to 972.
-  - Helper rows on the ledger now carry a date, so yesterday's rows no longer count.
-  - A helper that merely mentions 「枠 972」 no longer silences the alarm; only one aimed at fixing 972 does. The rework helper itself is linked only to 993.
-- **Gaps that remain, written in `w993-waki.md`:** the checker is weighing whether any of these weakens the watch too much.
-  - Some phrasings are still missed or over-matched.
-  - A helper that only copies a frame's mark into its text still counts as working on it.
-  - Older rows fall back to the description match for up to 45 minutes.
-  - A brief lag in logging a helper's instructions falls back to that match too.
-  - Fixes I make myself, without a helper, aren't counted.
-- **Zero-helper alarm block:** frame 1000's block in `tsumari-ban.js` is untouched.
+- **Passed:** all five earlier fixes, plus no keys or private text in public files, and the dig unchanged when the switch is off.
+- **Failed:** no notice goes out if the 12th leg itself fails. The same happens when an earlier leg fails before its dig starts, because the leg count then never reaches 12. A leg can really fail this way: one source's 60-second spacing can push a leg past its 8-minute time limit.
+- **Fixes requested, as the checker recommended:**
+  - Add a closing step that always runs after the legs, reads the saved progress, and sends "not exhausted yet" once if the dig isn't finished.
+  - Before waiting out a source's spacing, check whether the leg's time would run out, and if so leave that source for the next leg.
 
 Still running:
 - **Frame 1000:** the static panel check and the panel's independent check.
-- **Frames 997/998:** the second check of the build fixes.
+- **Frame 993:** the second check.
 - **Shelf #92 and #84:** the independent check.
 - **Frame 972:** its tagged cloud run.
 
