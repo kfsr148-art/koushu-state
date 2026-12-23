@@ -4,12 +4,11 @@ subj: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・10
 sNow: パネルの一覧・上の 10 件・棚へ釦（枠 1000 のパネルの手が済んでから同じ所を触る）〔手：パネルの一覧 上の 10… (31/42)
 mikomi: 106分 開始 12/23 12:21 書いた 03:03 終わり 04:54
 omoteEnd: 04:54 (今の仕事 残り11段（始まり 12:21・見込み 106分（03:03 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 26.7分＝直近24時間の4枠の中央値）・見込みと実測の比 0.11（直近24時間 1組…)
-uraEnd: 05:00 (下請け 1本（1本 4.7分＝直近24時間 192本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+uraEnd: なし (下請け 0本（1本 4.8分＝直近24時間 193本の中央値）・雲 0本)
 rl: s 11% sr 08:00 w 64%
 fable: 0% リセット 12/28 20:00（API 04:06）
 card: 12/24 03:47:34 ✅ 終わりました（返事不要） / 走らせた手：見極め＝Opus（Frame 1016 reach-without-typing loo…
-ura: 下請け1本動作中（Fourth check o…）／直近 04:46 Shelf 91 fix… 終、04:07 Third check … 終、04:06 Fourth check… 終／雲 走り0・直近 04:21 止まりの鈴 成功、02:55 公開の後の試し 成功、02:52 自動検査と配信 成功
-temoto: 手元：枠 998 パネル v373 の commit と押し（git commit が遅い・04:38 から）・見込み 05:10
+ura: 下請け動作0／直近 05:01 Fourth check… 終、04:46 Shelf 91 fix… 終、04:07 Third check … 終／雲 走り0・直近 04:21 止まりの鈴 成功、02:55 公開の後の試し 成功、02:52 自動検査と配信 成功
 reply: 2026-12-24 04:56:04 枠 1000・998・1001・1002・1003・1004・1005・1006…
-replyBody: The frame 998 commit
+replyBody: The frame 998 commit is very slow, not dead. `git commit` started at 04:38, holds its own `index.lock`, runs no hook process, and is using a little CPU. I've extended its wait to 05:10. I'm not killin
 wait: 0
