@@ -1,19 +1,12 @@
-刻: 2026-12-23 22:45:49
+刻: 2026-12-23 22:50:31
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-The second-PC role-check fix (frame 1008) is now installed in your live `~/.claude` folder, and the watcher is running on the new code.
+I've started queued item 112b and taken it off the queue. A helper is changing a copy of `inbox-watch.ps1` so the watcher keeps the exit result of its `Wake-Claude` step. The live file stays as it is until the next bridge bell confirms the frame 1008 install.
 
-**Frame 1008, role-check fix:**
-- All 22 changed files, plus `.gitignore`, match their backups except for the added lines. I rechecked the 23 file hashes myself and all match.
-- The helper's first check failed on 4 files where it had dropped a space next to the added line. It put the spaces back, and the second check passed. That's a fair correction, since the error was its own.
-- The marker files `machine-role.txt` and `bell-claim-on.txt` were not placed on VAIO, as planned.
-- I restarted the watcher at 22:41:58. Exactly one copy is running now, started after the install.
-- **Not yet confirmed:** the fix itself. That needs the next bridge bell.
-
-**Frame 1008, bundle:** the helper is rebuilding the second-PC bundle from the updated files. The new zip goes into `C:\Users\user\nidaime-taba\` under a new name. The 17:19 zip and the three `stage-…` folders stay untouched. It runs the secret scan on the bundle before reporting.
-
-**Queue item 130:** fixed on copies and its tests pass (25 of 25). It's in its second check now. The live files still hold the version from before item 130.
-
-**Shelf #128:** the new scanner's test took longer than a foreground command allows. It's running in the background now, due back by about 23:00.
+Four other jobs are still running:
+- **Frame 1008 bundle:** the helper is building the new second-PC zip.
+- **Queue item 130:** in its second check.
+- **Shelf #128:** the new scanner's test is running in the background, due back by about 23:00.
+- **Frame 1008 fix:** waiting on the next bridge bell to confirm it.
 
 Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
