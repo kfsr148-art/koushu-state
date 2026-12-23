@@ -1,21 +1,19 @@
-刻: 2026-12-23 22:33:56
-件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011：今：中身の確かめと元の直し（下請け）〔手：Third check of #127 終わった 12-2
+刻: 2026-12-23 22:35:46
+件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-The bundle zip is still there, so I didn't rebuild it. I listed the folder, hidden files included, to confirm:
+Frames 1012 and 1013 are both in the ledger now, and I've posted the cards for both on the bridge.
 
-- **File:** `C:\Users\user\nidaime-taba\nidaime-taba-20261223-171949.zip`
-- **Size:** 44,584,877 bytes (42.5 MB)
-- **Created:** 17:23:55, finished writing at 17:24:58
-- **Visibility:** not hidden or blocked; its only attribute is Archive, the normal one.
+**Shelf #128 (the secret scan):** it wasn't stuck, just very slow. On the `koushu-handan` repository it reads every one of 65,792 tracked files in full before deciding to skip one, and 60,743 of those are voice clips. At the pace it was running, the full scan would have taken about 18 hours. The helper is now rebuilding `secret-gate.js` on a copy so that, for whole-repository scans, it does three new things:
+- skips sound and image files before reading them;
+- skips anything over 5 MB;
+- reports how many files of each type it skipped.
 
-I haven't moved, copied or deleted it, and I didn't touch the three `stage-…` folders.
+That cuts the files it actually reads to about 2,930. The live copy stays as it is until the new one passes a check.
 
-Explorer is now open on the VAIO screen with the zip selected.
+**Hook speed-up (frame 1005):** the corrected record is in `reports/w1005.md`. None of the five done conditions is fully met yet. The fixes were only timed on a test copy, never on the live hooks.
 
-**Why it didn't show (my guess):**
-- The Drive "フォルダのアップロード" (folder upload) window only lists folders, so the zip can't appear there.
-- I couldn't see why "ファイルのアップロード" (file upload) didn't show it. Either the file-type filter at the bottom right wasn't "すべてのファイル" (all files), or the window was looking in a different folder.
+**Still running:**
+- **Frame 1008:** the role-check fix for the second PC is being installed on VAIO. I restart the watcher once all 23 files match their backups, and then rebuild the bundle.
+- **Queue item 130:** being reworked on copies after its first check failed.
 
-**To upload it:** drag the zip from the Explorer window I opened onto the Drive page. Or use "ファイルのアップロード", open `C:\Users\user\nidaime-taba`, check the filter says "すべてのファイル", and pick the zip.
-
-This zip holds the files as of 17:19, before the role-check fix for the second PC (frame 1008). That fix is being installed now, and I'll rebuild the bundle once it's in. The frame 1013 card is on the bridge.
+Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
