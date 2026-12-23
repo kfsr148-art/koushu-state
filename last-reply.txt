@@ -1,23 +1,26 @@
-刻: 2026-12-24 07:31:44
+刻: 2026-12-24 07:40:28
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The "start the next helper" alert came in again, but the queue is empty. The frames still marked as waiting (988–999) are mostly parked jobs, and several look already built. CLAUDE.md, for example, already includes 991–995.
+I posted one card on the bridge for frames 988–995, with a line per frame. All eight were built on 12-23 and only their cards were missing, so nothing new was built today. The helper gathered the evidence; I checked two of its points myself: commit `995d80d85c` is in the git log, and CLAUDE.md 作法48 already includes the no-limits rules. The card marks two follow-up points as not yet checked:
+- whether 992 restarted the receiver as its notes require;
+- whether 993 restarted the receiver after its nametag fix.
 
-So rather than starting each one blind, a read-only helper is now checking the records. It will sort each frame into one of four groups:
-- done, card included
-- built, but no card yet
-- partly built
-- not started
+The other three frames are held back:
+- **996:** the running-count and free-memory display is in. The "ring the bell again for a stalled frame" button is not.
+- **997:** the dig-until-empty setting is in. Its panel switch, stop button and the hand-off in `yoshi-btn-recv.js` are not.
+- **999:** not started.
 
-The inbox is clear.
+All three touch the panel, which is still at uncommitted v374, so they wait until that is in.
 
-**Your decision (still open):** may I remove the stale, empty `.git/index.lock` in the game repo, or should the 20-second commit cap in `~/.claude/git-push.ps1` be raised? Until then panel v374 and three reports (`w972-fin.md`, `w978-fin.md`, `w984-fin.md`) stay uncommitted, and the public panel stays at 373.
+**Your decision (still open):** may I remove the stale, empty `.git/index.lock` in the game repo, or should the 20-second commit cap in `~/.claude/git-push.ps1` be raised? Until then panel v374 and three reports (`w972-fin.md`, `w978-fin.md`, `w984-fin.md`) stay uncommitted, the public panel stays at 373, and 996, 997 and 999 can't start.
 
-残り7件
+残り9件
 1. 棚91: once you answer, clear the lock and commit and push v374 with the three reports. Then confirm the cloud check and that the public `panel-ver.txt` returns 374, record the live run, and write the card.
-2. Frames 988–999: waiting on the helper's sorting, then handle each one according to its group.
-3. 枠 984: after the next `ClaudeYtList` run, count how many of the 71 still failed and why, and put that on a card.
-4. 枠 972: close its row in the job ledger through `job-sync`, then watch for a real red alert and whether it clears on its own.
-5. 枠 978: check the 12-25 05:30 restart in `reboot.log`.
-6. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
-7. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
+2. 枠 996: after v374 is in, add the "ring the bell again for a stalled frame" button, then write the card.
+3. 枠 997: after v374 is in, add the panel switch and stop button and the hand-off in `yoshi-btn-recv.js`, then write the card.
+4. 枠 999: after v374 is in, start from scratch.
+5. 枠 992 and 993: check whether the receiver restarts were done.
+6. 枠 984: after the next `ClaudeYtList` run, count how many of the 71 still failed and why, and put that on a card.
+7. 枠 972 and 978: close the 972 ledger row through `job-sync` and watch for a real red alert. Check the 12-25 05:30 restart in `reboot.log`.
+8. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
+9. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
