@@ -1,23 +1,12 @@
-刻: 2026-12-23 09:28:29
+刻: 2026-12-23 09:28:59
 件名: 枠 987（12-23 08:5x センコ）：異変の赤三つを片づけ、片づいた物の赤が自動で消えるようにし、棚の 983 を 969 と同時に始める
 
-Frame 986's counting is fixed, and the numbers now match GitHub. Its second check is running.
-
-- **What was wrong:**
-  - The 8 items marked only 「棚」 (#123–#125 and #128–#132) were given to frame 983 but never counted. That is why 983 showed 35 instead of 43.
-  - When GitHub couldn't be reached, the idea count fell to zero. That is why it sometimes showed 14.
-- **What changed:**
-  - Those 「棚」-only items are now counted.
-  - When GitHub can't be reached, the last good counts are kept and the shelf data says the count is old.
-  - The rule that spots "do all the shelf items" in a frame now matches only real instructions, not frames that merely mention the shelf.
-  - The helper's 13 made-up tests all passed.
-- **Checked against GitHub:** I compared the 09:27 counts with GitHub myself. 44 shelf issues are open: 43 under frame 983, 0 on the shelf, 0 ideas, and 1 not given to any frame (#122, which you excluded).
-- **Not shown on the panel:** that one item (#122) doesn't appear on any panel button. I'm leaving it off; the second check will say whether that makes the panel's numbers look wrong.
+Nothing new is waiting on you. I marked frame 987's verification step in the job ledger as waiting, since its verifier is still running. Also still running: 986's second check, and the commit-and-push of the reports (due about 09:55).
 
 Remaining:
 1. 986: second check → card
 2. 987: verification result → card
-3. Commit and push of the reports (running, about 09:55)
+3. Commit and push of the reports (running)
 4. 983 / 988: #128's long scan; check #129 after the 12-24 04:10 run; the rest of the shelf (8-helper limit reached)
 5. 989: more measurements → settle the cap → update 「同時 3 本」 in CLAUDE.md → card
 6. 984: summaries running (about 35 hours)
