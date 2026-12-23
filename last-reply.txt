@@ -1,24 +1,22 @@
-刻: 2026-12-23 17:51:04
-件名: 枠 1000・998・1001・1002・1003・1004・1005：今：1004 洗い出しの表
+刻: 2026-12-23 18:02:14
+件名: 枠 1000・998・1001・1002・1003・1004・1005・1006：今：中身の確かめと元の直し（下請け）
 
-Still working. In the last stretch:
+The frame 1004 card is on the bridge. The second-PC setup is done as far as this PC can take it:
+- **The bundle:** 42.5 MB, 368 files, no secrets found.
+- **Test install:** into a separate folder under a different user name. Every path that matters was rewritten.
+- **Your part:** the steps on the second PC are in `reports/w1004.md`, section 5.
 
-- **Frame 1002, helper counts:** the fix passed its check. Counts now match the real numbers (25, 16, 16) where the old code showed 23, 6, 5. One small cleanup line is being added.
-- **Frame 1005, slow replies:** the 45-minute reply wasn't one stuck tool call. While I was working, 46 helper notices arrived, and every one woke the notification hooks, so the turn never got a chance to end. Two leftover read-only searches had been running for 3 to 4 hours; I stopped them. A helper is now fixing the hooks that overrun their 10-second limit, without changing what they watch.
-- **Frame 1006, the stale 14:58 alarm:** receipt written. A helper is checking whether the two old queue entries are really finished, and fixing why clearing a step leaves the alarm up.
-- **Frame 1004, second PC:** the bundle is built: 42.5 MB, 368 files, and the secret scan found nothing. The test install into a separate folder under a different user name is running.
-- **Frame 1000, panel v372:** the first commit was blocked by a mismatch between the game page and its parts (from the #63 work). I'm syncing the parts and committing again. The game page and its parts are left out of this commit.
+The panel v372 commit went through this time. The push is running its checks, and the syntax check and the parts check have passed so far.
 
-Still waiting on checks: frame 1001 (both the count-by-frame fix and the end-of-turn refill tests), frame 1002 step marks, and #97.
+In frame 1001, the count by frame still raises an alarm it shouldn't. The cause is helpers whose owner can't be identified. I chose to read each such helper's own log and metadata, where its frame number is written later on. Holding back the alarm or subtracting those helpers from the count would have dulled the watcher instead. The fix is back with the builder.
 
 残り:
-1. Frame 1000: commit, publish, screenshot.
-2. Frame 1001: two checks, then the hook line (you add it once the tests pass), the `inbox-watch` restart, the hour-long record, the card.
+1. Frame 1000: push result, public version, screenshot.
+2. Frame 1001: owner fix and its check, refill tests, the hook line (yours), the `inbox-watch` restart, the hour-long record, the card.
 3. Frame 1002: step-mark check, a real-run record, the card.
-4. Frame 1004: test install result and card (due 20:00).
-5. Frame 1005: hook fixes, before/after timings, the card.
-6. Frame 1006: close the two queue entries, the cause, the card.
-7. Frame 993: final run and card.
-8. Frames 997/998: card.
-9. Shelf: #97, #63 voices, the #128 scan, and the commit for #121, #123 and #131.
-10. The 13 items from before.
+4. Frame 1005: hook fixes, timings, the card.
+5. Frame 1006: close the two queue entries, the cause, the card.
+6. Frame 993: final run and card.
+7. Frames 997/998: card.
+8. Shelf: #97 (check running), #63 voices, the #128 scan, the commit for #121, #123 and #131.
+9. The 13 items from before.
