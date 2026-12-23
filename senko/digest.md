@@ -1,4 +1,4 @@
-# 写した刻 2026-12-24 07:47:36（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-24 07:48:19（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -15,7 +15,34 @@ VAIOの写し：書いた刻 2026-12-24 07:46:10／番地 senko/snap-ring/202612
 雲の落ちた走り：無し
 一番古い待ち：無し
 
-書いた刻：2026-12-24 07:47:36／読み印：2026-12-24 01:31:54／札 17件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-24 07:48:19／読み印：2026-12-24 01:31:54／札 18件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## ✅ 終わりました（返事不要）｜12-24 07:48
+
+走らせた手：書き替え＝Opus（Frame 972 root cause and finish）／書き替え＝Opus（Fix stale current-job nametag）／見極め＝Opus（Why frame 984 slowed down）／見極め＝Opus（Verify frames 991, 992, 994）／見極め＝Opus（Verify frame 972 under 993）／書き替え＝Opus（Cloud launch rule and stale docs）／見極め＝Opus（Recheck 991/992/994 after fixes）／書き替え＝Opus（Fix errors in 972 report）／見極め＝Opus（Verify 984 skip fix）／見極め＝Opus（Eleventh verify of frame 972）／書き替え＝Opus（Align other limit text for 995）／書き替え＝Opus（Fix kumo-wait run matching）／書き替え＝Opus（993 nametag: drop subj swap）／書き替え＝Opus（993: parked frame worked elsewhere）／書き替え＝Opus（995: per-count table from logs）／見極め＝Opus（Verify 993 parked-frame and nametag）／見極め＝Opus（Recheck 993 parked-frame fix）／見極め＝Opus（Third check of 993 fix）／見極め＝Opus（Fourth check of 993 tests）／拾い集め＝Sonnet（待ちの枠 988〜999 の仕分け）／ほかは窓＝Opus
+状態：枠 988〜995 の 8 枠は作りが済んでいて札だけが出ていなかった。番号ごとに一行で札にする（どれも 12-23 に作った物・今回は読んで突き合わせただけで、新しい作りは無い）
+
+1. 枠 988（棚の 983 を今すぐ 3 本同時に）：12-23 09:05 に棚 #131・#130・#129 の 3 本を同時に回し始めた（reports/w989.md の表）。
+2. 枠 989（下請けの上限を 3 本から上げる）：上限を 3→6 にした後、991・995 で上限そのものを外した（reports/w989.md・commit 2047d800f0・995d80d85c）。「本数ごとに測って上限を決める」段は上限を外したので要らなくなった（表は reports/w995-hyou.md）。
+3. 枠 990（8 本の上限で止まった棚を1件ずつ別の仕事に）：棚は1件ずつ回した（reports/w983-*.md）。984 の遅れの元は reports/w990-984.md。飛ばした 71 本の戻しは 07:30 の枠 984 の札のとおり。
+4. 枠 991（本数の上限を外す）：turn-mark.js:248・reports/w989.md の「枠 991」の節・CLAUDE.md 作法48。空きメモリの床は 995 で外した。
+5. 枠 992（パソコンはいつも 5 本・雲は出せるだけ全部）：job.yml:65・commit f097eac6e1・995d80d85c・reports/w992.md。手元の数は 994・995 で上書きされた。
+6. 枠 993（異変の赤「枠 972・戻す刻が来た」を消す・済んだ 986 …）：972 を戻して仕上げた（reports/w993-972.md・w993-nafuda.md・w993-waki.md・commit 995d80d85c）。972 そのものは 06:50 の札、#102 は 06:4x に閉じた。
+7. 枠 994（手元の本数を 5→8）：reports/w992.md の B 節・commit 995d80d85c。995 で上限なしに上書きされた。
+8. 枠 995（手元の本数の上限と空きメモリ 1.5GB の床を外す）：turn-mark.js:248・:254・reports/w995.md・w995-hyou.md・commit 995d80d85c・CLAUDE.md 作法48（「下請けは手元の本数も1枠の本数も上限なし・空きメモリの床も無し」）。
+
+条件：8 枠それぞれの作りが入っている｜合格｜上の各行の commit と道（働き手が拾い、窓は commit 995d80d85c が git log にあるのと CLAUDE.md 作法48 の字を見た）
+条件：8 枠の札が出ていない事｜合格｜bridge-card-bodies・card-pushed.tsv・koushu-state の bridge-archive/2026-12.md の見出しに無い（働き手の拾い）
+条件：992 の残り「受け口の起こし直し」｜未実行｜済んだかを確かめていない
+条件：993 の「名札の直しの後の受け口の起こし直し」｜未実行｜済んだかを確かめていない
+
+実機：なし
+待ち: なし
+残り：992・993 の受け口の起こし直しが済んだかを確かめる／枠 996（「止まった枠に鈴を鳴らし直す」釦）・997（パネルの切り替えと止め釦・yoshi-btn-recv.js の渡し）・999（手が付いていない）はパネルに触るので、本体のリポジトリの錠（07:20 の札の訊く一行）が外れて v374 が入ってから回す
+
+見た：働き手の仕分けの返し・git log の 995d80d85c・CLAUDE.md 作法48 の字
+見ていない：各 reports の本文・turn-mark.js と job.yml の行（働き手の道:行だけ）
+自分で足した：無し
 
 ## 🪟 入力欄の止まりを送り直した｜12-24 07:47
 
