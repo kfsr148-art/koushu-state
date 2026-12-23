@@ -1,24 +1,18 @@
-刻: 2026-12-23 23:41:48
+刻: 2026-12-23 23:43:34
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-The new secret scanner for shelf #128 passed its first check. I've installed it in the live `~/.claude` folder:
-- The live `secret-gate.js` is identical to the checked copy and passes `node --check`.
-- The old version is saved as `secret-gate.js.bak-20261223-w983-128`.
+Two items have moved into checks:
 
-The checker confirmed that every path outside the whole-repository scan reads exactly what it did before, including the pre-push check.
+- **Queue item 112b:** the third test run passed 25 of 25, and the file still parses cleanly with its byte-order mark intact. I've sent it for a second check. That check is focused on:
+  - whether the watcher could stay stuck forever after a failed start;
+  - whether the phone notification sends only a title;
+  - whether any test reached the real notification service, git or the real failure log.
+- **Queue item 130:** the fourth fix passed 49 of 49 on copies and is now in its fifth check. A frame whose last result was a failure now always gets checked. Only a pass ends a run of failures, and the earlier rule has its test back. Each new test fails on the version before it and passes now.
 
-**What the full scan still doesn't read:**
-- **New:** sound and image files. They're skipped by name, and each scan's last line gives the count.
-- **Already the case before:** anything over 5 MB. That includes the main game page, `koushu-handan.html` (13.5 MB).
+Running in the background:
+- **Shelf #128:** the full `koushu-handan` scan with the newly installed scanner, due back by about 00:35.
+- **Tonight's report commit:** still running. Git is slow in this large repository, so I'll push through `push-mine.ps1` once it lands.
 
-The full scan of `koushu-handan` is now running in the background, due back by about 00:35. I re-labelled ledger step 42, which had been flagged as stuck since 20:54, so it now lists the jobs actually running under it.
-
-Still running:
-- **Queue item 130:** its fourth fix, on copies.
-- **Queue item 112b:** its third test run.
-- **Tonight's report commit:** slow on this large repository.
-- **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
-
-Queue item 91 stays queued until item 130 is installed, because both change `job-sync.js`.
+Frame 1008 is still waiting on the next bridge bell to confirm the install on VAIO.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
