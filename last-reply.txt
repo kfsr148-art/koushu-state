@@ -1,20 +1,12 @@
-刻: 2026-12-23 20:18:13
+刻: 2026-12-23 20:23:33
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-Both inbox items are processed. The second one failed once, because the inbox file was briefly locked by another program, and went through on the retry.
+Of the six fixes being checked, one passed and four failed; the hook speed-up check hasn't come back yet. The four that failed are back with builders, each for a narrow fix:
 
-The queue's suggested next item is still on hold, and so are the two behind it, because each would edit a file that is still in use:
-- **Item 112b** would edit `inbox-watch.ps1`. The second-PC role-check install will touch that file.
-- **Items 130 and 91** would edit `job-sync.js`, whose step-mark fix (frame 1002) is in its fourth check.
+- **Shelf #97 passed.** It's ready to commit.
+- **Shelf #127:** jobs where a helper holds a step will be skipped only if the helper was handed the step in the last 60 minutes and hasn't finished. A dead helper's job gets flagged again.
+- **Step-mark readers (frame 1002):** fixing `digest-make.js`, which reports helper-held steps as "lost". Also narrowing the cut-off-number matching, so that a description ending in "第十…" (number 10-something) can only match numbers 10 to 19, and anything unclear doesn't match.
+- **Second-PC role-check install steps (frame 1008):** making the restore line runnable as written, guarding the backup against being overwritten, and writing the exact watcher restart command.
+- **Cloud-wait fix (frame 1007):** removing the workflow carry-over I had asked for. It would have let a cloud run go unwatched and be reported as succeeded.
 
-I'll start them once those are finished.
-
-The third check of the role-check fix (frame 1008) is the one already handled: it failed, the builder rewrote the install steps, and the fourth check is running now.
-
-Still running:
-- the fourth check of the role-check fix (frame 1008)
-- the combined check for shelves #97 and #127
-- the third check of the cloud-wait fix (frame 1007)
-- the fourth check of the step-mark readers (frame 1002)
-- the check of the hook speed-up (frame 1005)
-- the shelf #128 secret scan
+Still running: the hook speed-up check (frame 1005) and the shelf #128 secret scan.
