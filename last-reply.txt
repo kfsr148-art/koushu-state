@@ -1,31 +1,25 @@
-刻: 2026-12-24 02:36:55
+刻: 2026-12-24 02:42:33
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015：二代目の予定の仕事が全部有効になった。一代目とぶつからないか
 
-I've fixed the bundle script and worked out the two lines for the second PC. The second PC doesn't need a new bundle.
+Frame 978's restart test is done, and it found two ways tonight's 05:30 restart could be held and not happen. Nothing live has changed yet.
 
-**Why both checks still failed at 02:22:** you installed the 22:47 bundle, and `ireru.ps1` reran on top of the earlier install. It skips any step already marked done, so the install and copy steps didn't run again. It also kept using the bundle it had unpacked the first time.
-- **Python:** never actually installed. The fake Store `python.exe` made the old script think it was already there.
-- **`look.js`:** only lives in the project repo's `.claude` folder, which the second PC already has.
+**How the schedule works:**
+- The restart is tried at 05:30, 06:00, 06:30 and 07:00. It's held at most three times. If all four tries hit a reason to hold, there's no restart that day.
+- Leftover ledger steps never hold it; they only leave a "resume from here" note.
+- Yesterday it happened at 06:00. At 05:30 a helper was still running; once that helper stopped at 05:39, the 06:00 try went ahead.
 
-**Type these on the second PC**, in a blue PowerShell window, one line at a time:
+**The two problems:**
+1. **An open turn holds the restart, however old.** A turn that crashed mid-tool, or a session running all night, would hold all four tries. In the test, a turn last active 606 minutes earlier still held it.
+2. **A running local job holds the restart, however long it's overrun.** My own panel check ran 23 minutes against a 6-minute estimate. While running, it would have held the restart.
 
-```
-winget install -e --id Python.Python.3.14
-```
-```
-copy $HOME\Desktop\mahjong\koushu-handan\.claude\look.js $HOME\.claude\
-```
+**The fix, being built on a copy now:**
+- An open turn idle for over 30 minutes stops holding the restart.
+- A local job stops holding it 60 minutes past its expected finish, or 3 hours after it started.
 
-Then close that window, open a new one so it picks up Python, and run `tashikame.ps1` again from the same folder you ran `ireru.ps1` from.
+I aim to install it before 05:30, but only once its tests pass. I'm not using the helper's other idea of restarting at the next break between turns, because restarts are allowed only at the scheduled 05:30.
 
-**Bundle script fix (for later bundles; nothing to do now):** `ireru.ps1` now opens a newer zip even if an old one was unpacked before. It also has a new step that runs every time: it copies in any bundle files missing from `~/.claude` (never overwriting, never touching the settings files) and installs Python if it doesn't run. I haven't run that version yet, not even in test mode.
+**Frame 998 panel:** the first panel check found 3 failures, but my script cut off the lines saying what they were. It's running again on the fixed copy with full output, alongside the second review.
 
-**Frame 1015 (the 23 enabled tasks and the black window):** I've written its receipt on the bridge. A helper is building the table of what each task does on the second PC and tracing which path `claude-loop.cmd` can't find. Its card will say "leave as is" or name what to stop, with one-line commands.
-- **Pushes since 02:22:** the 3 recent `koushu-state` commits I spot-checked were made on this PC. So far nothing from the second PC.
-- **The black window:** it gave up after 6 restarts. Leave it until the card names the fix.
-
-**Commit:** the push was blocked by the secret check. It flagged an ntfy-style URL in 5 test files under `reports/w997-test/`. The topic is a fake test value that matches none of your real topic files. I'm redoing the commit without those 5 files, which stay local, and pushing again. The check itself is unchanged.
-
-**Still running:** frame 998's second panel review, queue item 91's fix, and frame 978's restart test.
+**Also running:** the redo of the commit (without the 5 flagged test files), the second-PC task table for frame 1015, and queue item 91's fix.
 
 Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
