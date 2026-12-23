@@ -1,18 +1,15 @@
-刻: 2026-12-23 19:49:18
+刻: 2026-12-23 19:57:08
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-The cloud-wait fix (frame 1007) is back from its builder, and its second check is running. Here's what the rebuild changes:
-- A new wait now erases the previous run's stall warning only if that run actually finished.
-- Re-registering the same run keeps both the warning and its original start time.
+I've started w848 a third time (run `51314667693`) and registered the cloud wait. Its second attempt failed the same way as the first: GitHub had no macOS machine free, so the job was cancelled before a single step ran. I'm not switching it to a different machine type. You asked for it to run on the same Mac cloud as the other WebKit tests (frame 855), and the Linux machines can't install WebKit anyway. If this attempt also gets no machine, I'll record the queueing on the card and try again later.
 
-The old 14:25:40 warning is gone. The run behind it really did finish at 15:51, so nothing needs closing.
+**Frame 1008 (second-PC role check):** the second check passed everything except one item. The install guide doesn't yet say how to confirm VAIO still receives bridge signals normally after the fix goes in. The builder is adding those steps and re-running one test that timed out (`stop-steps.js`). After that comes a final check, then the install on VAIO.
 
-The shelf #128 secret scan isn't being watched at the moment, because the w848 rerun took the only cloud-wait slot. I'll re-register the scan once w848 returns.
+**Shelf #128 secret scan:** it is still running. Its last log line is from 17:49, saying the `koushu-state` tree scan found 0 hits. It is now working through the full git history, which is the slow part.
 
 Still running:
-- the w848 cloud rerun
-- the second check of the second-PC role-check fix (frame 1008)
 - the check of the hook speed-up (frame 1005)
+- the second check of the cloud-wait fix (frame 1007)
 - the step-mark reader fixes (frame 1002)
 - the shelf #127 build
-- the shelf #97 fixes, which still need a full test run
+- the shelf #97 fixes
