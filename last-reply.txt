@@ -1,17 +1,21 @@
-刻: 2026-12-24 01:07:06
-件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
+刻: 2026-12-24 01:27:50
+件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-Queue item 130 failed its ninth check on two edge cases, and I've sent it back with three small fixes:
-- **Failed load:** if a helper file fails to load, a log line is still written without the job-name column. That reopens the gap the eighth fix closed. The "no title" fill-in will now apply even when that file fails to load.
-- **Two untitled jobs:** two different jobs with no title match each other exactly, so one's pass clears the other's failure. I've decided a pass from an untitled job clears nothing. That errs towards running the check.
-- **Stray tabs:** a tab in a frame title can still shift the log columns. It will be swapped for a space, as was already done elsewhere.
+I've done frame 1014 and posted its card to the bridge. The second-PC fix still needs a check on that machine.
 
-Everything else passed. Earlier fixes still hold, the install steps match the live file, and items 91 and 130 can go in either order.
+**Frame 1014:** I copied it from the bell onto the bridge, unchanged, with its receipt at 01:18.
+- **Red alarm (w848 cloud run):** the cloud records show the 19:34 run failed and the 19:55 rerun passed, finishing at 20:06. I cleared the alarm at 01:23.
+- **Stalled step 42:** nothing was stuck. Its helpers had finished, apart from queue item 130, which is still working on its ninth fix. The step's label was just out of date. I rewrote it at 01:23.
+- **Panel:** neither alarm was in the panel's data at 01:25. I checked that data file, not the screen on your iPhone.
 
-Still running:
-- **Queue item 91:** its first-check fixes.
-- **Frame 998:** its longer test stages.
-- **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
+**Second PC, the two failures from the 01:07 check:**
+- **Python:** a fresh Windows has a placeholder `python.exe` that only opens the Store. The install script found it, assumed Python was installed and skipped the install. It now runs `python --version` to check. If the placeholder still comes first after installing, it puts the real Python folder first in your user PATH. On this machine I tested a real Python, a missing command and a fake placeholder; all three were handled correctly.
+- **`look.js`:** it lives in the `koushu-handan` repo's `.claude` folder, not `~/.claude`, so the bundle never picked it up. The bundle now copies it into its `~/.claude` part as well.
+- **Bundle:** it's being rebuilt now. I'll tell you the new zip's name and folder when it's done. Then please run `tashikame.ps1` again on the second PC.
+
+**Other progress:** frame 998's sorting step passed its fifth check and is marked done. Its files aren't committed yet.
+
+**Still open:** a separate alarm is showing: 22 frames are waiting while helper slots sit free. It isn't one of frame 1014's two alarms, and I haven't acted on it yet.
 
 Two things need you:
 
