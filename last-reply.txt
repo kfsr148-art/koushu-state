@@ -1,20 +1,24 @@
-刻: 2026-12-24 00:07:29
+刻: 2026-12-24 00:20:29
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 130's fifth fix is done on copies, and I've sent it for a sixth check.
+Tonight's report commit is pushed (`a790727303`), and every handled inbox item is now ticked.
 
-**What changed:**
-- The check log now has a column naming the job, such as "棚 130". Two jobs under the same frame number no longer affect each other.
-- Jobs with no frame number are told apart by their title.
-- Old log lines without the new column are still read by frame number. That only adds checks.
+**Frame 1001's card had never been posted to the bridge.** The alarm about the card step being stuck for 25 minutes was right. A helper is now drafting it from the records:
+- Each done condition gets a line, marked done only where a record proves it.
+- Anything without a record is marked not done, with the reason.
 
-**Tests:** 61 of 61 pass. All three new cases fail on the previous version and pass now. Five older tests now accept the extra column at the end of a log line. The checker is confirming those five still test the same thing.
+Once the draft is back, I'll post it to the bridge.
 
-**Install steps:** the report now spells out how to install it: a new backup name, the exact before-and-after text for the four places in the live `job-sync.js`, and the checks to run afterwards.
+**Queue item 130:** failed its sixth check, so it's back with the builder. It can still lose a check in two cases:
+- **Trailing space:** a job title cut off at a space is saved with the space, so it no longer matches its earlier checks.
+- **Renamed job:** a job whose title changes between attempts, for example when frames are merged, is treated as a new job.
 
-Still running:
-- **Queue item 112b:** in its third check.
-- **Push of tonight's report commit:** running in the background.
+The fix treats two entries as different jobs only when both name different shelf numbers. Otherwise it matches them by frame number.
+
+**Queue item 112b:** its tests are running against both the old copy and the new one, to prove the tests catch the bug. The builder expects six failures on the old copy, not the three I estimated. Three tests now look for the new field, which the old copy doesn't write.
+
+Still waiting:
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
+- **Queue item 91:** waits until item 130 is installed.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
