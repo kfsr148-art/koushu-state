@@ -1,15 +1,18 @@
-刻: 2026-12-24 06:48:14
+刻: 2026-12-24 06:51:42
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The 5th review on 棚91 passed on the copies, so I've started putting the fix into the real files. Steps 1–4 and 6–7 are done; the panel part of step 5 is waiting on its check.
+The static check is still running and passing so far. Its wait is registered, so I'll pick it up when it finishes.
 
-1. **Real scripts (steps 1–4):** I backed up `frame-owner.js`, `job-sync.js`, `foot-stats.js` and `frame-owner.tsv` as `*.bak-20261224-983`. All three scripts matched the original copies before I replaced them. All three pass `node --check`, and `frame-owner.js list --json` and `job-sync.js show` both run.
-2. **Closing stale rows (step 6):** the sweep marked 63 rows done; the dry run gave 63 + 1 + 0 + 34 = 98, matching the 98 open rows. Afterwards there are still 274 rows in total, and 35 open: 34 queued and 1 in progress, which is 枠 972.
-3. **Panel v374 (step 5):** in the 「くわしく」 frame list, frames that have a link now show it under the name in the same small blue text as 「今：」. The version is bumped to 374 in all five places and `panel-core.js` passes `node --check`. `panel-check --static` takes over 2 minutes, so it is running detached with its wait registered, expected around 06:50. Nothing is committed or pushed yet.
-4. **mawashi skill (step 7):** added one line: pass `--files` and `--after` to `frame-in`. Frames without `--files` can run at the same time as frames that name their files. The 5th review flagged this as a side effect of the fix.
+Done since the last update:
+1. **枠 972:** the helper rechecked all 8 completion conditions with the current scripts. 7 passed and 1 couldn't run yet. That one needs a real "can't find the run number" red alert, and none has appeared since 12-22 09:07; it only needs watching. No script changes were needed, and the record is in `reports/w972-fin.md`.
+2. **棚 #102:** a card from 02:14 said it was closed, but GitHub still showed it OPEN with no comments. Its condition (shown with fake values) is met, so I closed it with the reason and confirmed it shows CLOSED.
+3. **Bridge card for 枠 972:** posted.
+4. **Inbox:** the two items that came in during the last check are marked done (the queue is empty and the 5th review was already handled). The inbox has nothing open now.
+
+The 枠 972 row in the job ledger (`orders-open.tsv`) still reads 未了. That ledger may only be changed through `job-sync`, and `job-sync` currently only closes the bundled job I'm in. So I left the row untouched.
 
 残り4件
-1. 棚91: once `panel-check --static` passes, commit and push. Then confirm the public `panel-ver.txt` returns 374, record the live run (step 9), and write the card. The real-device check is yours.
-2. 枠 972: waiting on the helper's results.
+1. 棚91: when the static check passes, commit and push panel v374. Then confirm the public `panel-ver.txt` returns 374, record the live run, and write the card.
+2. 枠 972: close its row in the job ledger through the proper path. Then watch for a real red alert and see whether it clears on its own.
 3. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
-4. 棚91: I didn't add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`, even though a hook asked for one after the panel edits.
+4. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`, which the edit hook asked for.
