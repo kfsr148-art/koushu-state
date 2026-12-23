@@ -1,20 +1,24 @@
-刻: 2026-12-23 16:34:10
+刻: 2026-12-23 16:45:43
 件名: 枠 1000・998・1001・1002・1003・1004・1005：今：1004 洗い出しの表
 
-The static panel check is running again in the background. It now passes the one item that failed last time. If the whole check passes, I'll commit and publish panel v372 and confirm the public version number.
+Since my last update:
+- **YouTube summary fix (984):** failed its third check, and the fixes are with the builder.
+  - If an error stops the run early, the lock is released while video fetches are still running, so the next round can start on top of them. That could mean up to 12 YouTube downloads at once.
+  - The run's summary line isn't written when it fails partway.
+- **#97 (the hourly patrol check):** all five fixes from its first check are in, and its second check is running.
+- **Shelf items #131 and #128:** both started. They touch files no other helper is working on.
 
-That failure had been caused by frame 1002's new step mark for helper-owned steps. The panel's watcher scripts now accept that mark, while the check itself was changed to recognise it. That check still requires the four existing marks.
+The four queued jobs (#112b, #130, #91, #127) are waiting on purpose. Each one edits a file that a check is reading right now. They start as soon as those checks finish.
 
-Two other scripts, `state-decide.js` and `endat.js`, still don't recognise the new step mark. As a result, the step counts the background watcher writes for the panel can drift. The panel's own done/not-done tally isn't affected. This gets added to the frame 1002 fix once its current check comes back.
-
-Still running:
-- **Checks:** frame 1001 (third round), the end-of-turn refill (second round), the YouTube fix (third round), the step marks, and #121 and #123.
-- **Builds:** the corrected helper counting, the frame 1004 bundle for the second PC (due 20:00), and the frame 1005 investigation.
+Also running:
+- **Static panel check:** the re-run is going in the background. If it passes, I commit and publish v372.
+- **Checks:** frame 1001 (third round), the end-of-turn refill (second round), step marks, #121 and #123, and #97 (second round).
+- **Builds:** the corrected helper counting, frame 1004's second-PC bundle (due 20:00), frame 1005's investigation, #63 (the simple-mode button), and the 984 fix above.
 
 残り:
-1. Frame 1000: static result, then commit, publish and screenshot.
-2. Frame 1001: third check, restart `inbox-watch`, the hour-long record, the 984 result, and the card.
-3. Frame 1002: the counting fix, the step-mark check, a real-run record, and the card.
+1. Frame 1000: static result, commit, publish, screenshot.
+2. Frame 1001: third check, restart `inbox-watch`, the hour-long record, the 984 result, the card.
+3. Frame 1002: the counting fix, the step-mark check, a real-run record, the card.
 4. Frame 1004: six items, due 20:00.
 5. Frame 1005: five items.
 6. Frame 993: the final run and the card.
