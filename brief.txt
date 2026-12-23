@@ -4,11 +4,11 @@ subj: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・10
 sNow: 裏取り（門と 0 本の異変は裏取りの手が見ている・パネルは出来てから） (26/42)
 mikomi: 106分 開始 12:21 書いた 21:34 終わり 21:44
 omoteEnd: 21:44 (今の仕事 残り15段（始まり 12:21・見込み 106分（21:34 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 24分＝直近24時間の9枠の中央値）・見込みと実測の比 0.11（直近24時間 1組・参…)
-uraEnd: 21:55 (下請け 2本（1本 11.5分＝直近24時間 176本の中央値）・雲 0本)
+uraEnd: 22:02 (下請け 3本（1本 11.5分＝直近24時間 176本の中央値）・雲 0本)
 rl: s 63% sr 22:00 w 55%
 fable: 0% リセット 12/28 20:00（API 20:00）
 card: 12/23 20:51:44 🪟 止まっとるかも：雲の走りが 42 分たって… / 件名: 棚128 秘密の走査
-ura: 下請け2本動作中（Check the 1005…・Check shelf 13…）／直近 21:30 1012 item 4:… 終、21:23 1002: fix ch… 終、21:22 Shelf 130: b… 終／雲 走り0・直近 21:44 止まりの鈴 成功、20:06 w848 訳す・要点を WebKit …
-reply: 2026-12-23 21:47:56 枠 1000・998・1001・1002・1003・1004・1005・1006…
-replyBody: I posted the frame 1012 card on the bridge at 21:46. Since my last update, these are done: - **The refused-test red alert** cleared at 21:11. - **Shelf #128 secret scan:** it had been hung since 17:49
+ura: 下請け3本動作中（Check the 1005…・Check shelf 13…・Shelf 128: whe…）／直近 21:30 1012 item 4:… 終、21:23 1002: fix ch… 終、21:22 Shelf 130: b… 終／雲 走り0・直近 21:44 止まりの鈴 成功、20:06 w84…
+reply: 2026-12-23 21:51:45 枠 1000・998・1001・1002・1003・1004・1005・1006…
+replyBody: I've started a helper on shelf #128. It's reading the secret-scan code to find where it stalls on the `koushu-handan` repository, and won't run the scanner. Still running: - **Hook speed-up check (fra
 wait: 1
