@@ -1,13 +1,13 @@
-刻: 2026-12-24 05:25:23
+刻: 2026-12-24 05:34:05
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-I cleared the "start the next waiting frame" item without starting a helper. The 05:30 restart is 5 minutes away, and the 05:20 cutoff blocks new work, so any helper started now would run into the restart. After the restart I'll pick up queue item 91 from its handover note and check that the restart happened.
+Frame 978's fix worked: at 05:32:09 the restart check found nothing holding it back ("三つとも空" – all three hold checks empty). So it went ahead at the first slot instead of putting it off. It saved where the work stopped to `reboot-resume.txt` and put a line in the inbox. The machine is going down now, which the 05:40 log will confirm. Nothing is in progress that the restart can cut off.
 
-Remaining:
-1. Queue item 91: finish the report, run the 37 tests, then a fifth review.
-2. Frame 978: confirm the 05:30 restart from the 05:40 log.
+After it comes back up:
+1. Queue item 91: finish its report from the handover note, run the 37 tests, then the fifth review.
+2. Frame 978: write a short card confirming the restart.
 3. Frame 998: read the cloud screen-check results.
-4. Merged job: the closing card, including the row-42 mix-up.
+4. Merged job: the closing card, noting the row-42 mix-up.
 5. Second PC: the frame 1015 fixes need someone at that machine.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
