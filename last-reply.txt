@@ -1,14 +1,12 @@
-刻: 2026-12-23 20:44:00
+刻: 2026-12-23 20:48:53
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-The step-mark readers' fifth check (frame 1002) is handled: it failed, and the step-mark builder is now making the sixth-round fix. I've marked that check's inbox item done. The open job step is back with the step-mark builder, so it reopens by itself when the fix is done.
+The "close and write cards" step had reopened after an old check (the role-check fix's third) finished. I've handed it to the seventh check of the role-check install steps (frame 1008), which is running now. It reopens once that check returns, and the closing cards come after.
 
 Being fixed:
-- **Step-mark readers (frame 1002):** the sixth-round fix.
-- **Second-PC role-check (frame 1008):** the last gap in the rollback steps. Nothing is installed on VAIO yet.
+- step-mark readers (frame 1002): sixth round
+- shelf #127: re-running its tests and saving the results
 
-Being checked:
-- **Shelf #127:** second check.
-- **Hook speed-up (frame 1005).**
-
-Also still running: the shelf #128 secret scan.
+Still running:
+- hook speed-up check (frame 1005)
+- shelf #128 secret scan
