@@ -1,22 +1,17 @@
-刻: 2026-12-23 23:21:39
+刻: 2026-12-23 23:27:47
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Three jobs are running in the background now, and one check is in progress.
+Queue item 130 failed its fourth check, so I've sent it back to the builder. The case from the third check is now fixed. The checker found two more ways a check could still be skipped:
+- **No check flag on the retry:** after a failure, a frame could be closed again without the check flag. If it gave a file list for a kind with a long run of passes, it would be treated as a spot check and skip the check. The fix is that a frame whose last result was a failure always gets checked.
+- **A blocked or skipped entry in between:** if one of those landed between a failure and a pass, the failure stopped counting toward what came after. The fix is that only a pass ends a run of failures. The live log already has this pattern twice.
 
-**Queue item 130:** the third fix is done on copies and I've sent it for a fourth check. Now, when a frame is retried with a different file list and then passes, the earlier failure still counts against the new kind. That way the kind can't slip back into spot checks.
-- 41 of 41 tests pass.
-- The new case fails on the previous version and passes on the new one.
-- One existing test now expects a different message. It still expects the check to run, so this isn't a loosened test. The checker is confirming that.
+The checker also noted the third fix had left one earlier rule without a test, so the builder is adding one back. Three line references in the report are out of date as well, and the builder is correcting those. The live files still hold the version from before item 130.
 
-**Running in the background:**
-- **Shelf #128:** second run of the new scanner's test. The helper found the earlier failure came from the test script: it was treating the `.m4a` hit as a text file. The new report now also states plainly what the scanner no longer reads: sound and image files, and anything over 5 MB. A secret inside one of those wouldn't be found, but each scan's last line reports how many files it skipped.
-- **Queue item 112b:** the 25-test run of its second version. That version won't restart the worker on the same prompt after a failed start. It only labels the failure a permission problem when the log shows that. It also adds an inbox line and sends a title-only phone notification.
-- **Commit of tonight's 65 report files:** the earlier commit ran past the time limit, so I moved it to the background. Once it lands, I'll push through `push-mine.ps1`.
+Running in the background:
+- **Shelf #128:** second test of the new scanner.
+- **Queue item 112b:** its 25-test run.
+- **Tonight's report commit:** I'll push it through `push-mine.ps1` once it lands.
 
-I left two things out of the commit:
-- **`tools/nidaime/ireru.ps1`:** it's part of the second-PC bundle, and frame 1004 says the bundle stays out of public places.
-- **The changes in `tools/horidashi.js` and `tools/horidashi-sources.json`:** they aren't from tonight; the last commit to that script was 19 December. I don't know whose they are, so I haven't touched them.
-
-**Frame 1008:** still waiting on the next bridge bell to confirm the install on VAIO.
+Frame 1008 is still waiting on the next bridge bell to confirm the install on VAIO.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
