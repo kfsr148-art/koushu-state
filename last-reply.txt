@@ -1,13 +1,12 @@
-刻: 2026-12-23 20:35:21
+刻: 2026-12-23 20:41:42
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-The builder of the second-PC role-check fix (frame 1008) has finished. Its final report repeats the rollback rewrite already summarized, so there's nothing new to act on. The sixth check is now reading those rollback steps. Nothing is installed on VAIO.
+The step-mark fix (frame 1002) is back with its builder to stop `digest-make.js` reporting helper-held steps as "lost" when their notes change. I'm also cutting the fuzzy matching: only an exact match will reopen a step, and the 60-minute yellow warning catches the rest. This is the sixth round on this fix.
 
-Since the last update:
-- **Passed:** the cloud-wait fix (frame 1007) and shelf #97.
-- **Being checked:**
-  - the step-mark readers (frame 1002), fifth check
-  - the role-check install steps (frame 1008), sixth check
-  - the hook speed-up (frame 1005)
-- **Being fixed:** shelf #127, so that a job whose helper has died is flagged again.
-- **Still running:** the shelf #128 secret scan.
+Two other fixes are moving:
+- **Shelf #127:** fixed so that a job whose helper has died is flagged again; its second check is running.
+- **Second-PC role-check (frame 1008):** the builder is closing the last gap in the rollback steps. Nothing is installed on VAIO yet.
+
+Still running: the hook speed-up check (frame 1005) and the shelf #128 secret scan.
+
+The step-mark fix (1002) and the role-check install steps (1008) have each needed five or six checks. Each round has found a narrower gap.
