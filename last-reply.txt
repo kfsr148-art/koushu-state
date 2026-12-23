@@ -1,15 +1,12 @@
-刻: 2026-12-23 19:57:08
+刻: 2026-12-23 20:03:17
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-I've started w848 a third time (run `51314667693`) and registered the cloud wait. Its second attempt failed the same way as the first: GitHub had no macOS machine free, so the job was cancelled before a single step ran. I'm not switching it to a different machine type. You asked for it to run on the same Mac cloud as the other WebKit tests (frame 855), and the Linux machines can't install WebKit anyway. If this attempt also gets no machine, I'll record the queueing on the card and try again later.
-
-**Frame 1008 (second-PC role check):** the second check passed everything except one item. The install guide doesn't yet say how to confirm VAIO still receives bridge signals normally after the fix goes in. The builder is adding those steps and re-running one test that timed out (`stop-steps.js`). After that comes a final check, then the install on VAIO.
-
-**Shelf #128 secret scan:** it is still running. Its last log line is from 17:49, saying the `koushu-state` tree scan found 0 hits. It is now working through the full git history, which is the slow part.
+I've handed the job's last open step, "close and card", to the final check of the second-PC role-check fix (frame 1008). The step reopens when that check returns.
 
 Still running:
+- the background tests for shelf #127 and #97, plus all 26 `queue-next.js` tests
+- the fix for the remaining gap in the cloud-wait script (frame 1007)
 - the check of the hook speed-up (frame 1005)
-- the second check of the cloud-wait fix (frame 1007)
 - the step-mark reader fixes (frame 1002)
-- the shelf #127 build
-- the shelf #97 fixes
+- the w848 cloud rerun
+- the shelf #128 secret scan
