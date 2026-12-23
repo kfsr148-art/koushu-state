@@ -1,14 +1,22 @@
 {
- "at": 1798034314,
+ "at": 1798067328,
  "third": [],
  "oneSided": [
+  {
+   "key": "c5f62ea7b｜panel-check.js",
+   "sha": "c5f62ea7b",
+   "s": "v373 枠 998：パネルに「置き場 N件」の釦・上の10件・棚へ（落ちた後の押し直しも通す）",
+   "changed": "panel-core.js",
+   "missing": "panel-check.js",
+   "conf": 86
+  },
   {
    "key": "92ce68a01｜panel-check.js",
    "sha": "92ce68a01",
    "s": "panel v370 枠 986：棚と案の釦は枠に渡していない物だけ数え、渡した物は枠の行に「棚の残り N 件」／枠 985・984 の記録",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 87
+   "conf": 86
   },
   {
    "key": "7deba7d2d｜panel.html",
