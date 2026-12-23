@@ -1,24 +1,16 @@
-刻: 2026-12-24 07:05:04
+刻: 2026-12-24 07:07:21
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-Panel v374 is still not committed or pushed. A stale git lock blocked the first attempt, and a retry is now running in the background.
+Panel v374 is still not committed. The 2nd attempt failed before doing anything: the PowerShell script was saved without a UTF-8 BOM, so Windows PowerShell misread the Japanese text. I rebuilt it with a BOM, confirmed it parses with 0 errors, and started a 3rd attempt with its wait registered (expected around 07:30). As before, it waits for git to go idle, lets the existing push code clear the stale lock, then commits and pushes.
 
-1. **Panel v374:**
-   - `panel-check --static` passed (「全てPASS」, though the check notes some items couldn't be measured).
-   - A stale `.git/index.lock` from 06:09 blocked the commit. The rules say I don't delete files.
-   - The existing push code (`Git-CommitPush` in `git-push.ps1`) already clears a lock like this, but only when no git is running. On the first try it declined because 3 git processes were running, one of them my own slow `git status`.
-   - The retry waits up to 10 minutes for git to go idle, then clears the lock and commits and pushes through that same code. It is detached with its wait registered, expected around 07:25.
-2. **枠 978 (does the 05:30 restart get skipped):** it didn't get skipped.
-   - **12-24:** the machine restarted at 05:34.
-   - **12-23:** it held once at 05:31 because a helper really was running, then restarted at 06:00.
+I also started a helper on 枠 984 (summarize the 「クロード用3」 YouTube playlist, then find similar videos). It will judge each condition from the past records. It won't start any cloud run itself and won't touch the real scripts or git. Results go to `reports/w984-fin.md`.
 
-   The helper found one remaining skip path. If the window crashed and left an old stop signal behind, the restart was skipped no matter how old the signal was. Now a signal older than 300 minutes, with usage under its limits, no longer blocks the restart. I checked the real file matched the helper's original copy and backed it up. Then I installed the fix; it passes `node --check`, and the fake 2-day-old case now lets the restart go ahead. Card posted.
+The inbox is clear: the "start the next helper" item, the finished static check and the failed 2nd attempt are all marked done.
 
-**Your decision:** during the 枠 978 tests, a hook blocked the helper from writing a fake `job-steps.txt` into its scratch folder. The hook treats that the same as writing the real job ledger without `job-sync`. The helper didn't retry; it switched to a test that doesn't write that file. Should scratch-folder fake files stay treated like the real ledger, or should the hook rule separate them? That rule is yours to change.
-
-残り5件
+残り6件
 1. 棚91: once the commit and push land, confirm the cloud check and that the public `panel-ver.txt` returns 374. Then record the live run and write the card.
-2. 枠 972: close its row in the job ledger through `job-sync`, then watch for a real red alert and whether it clears on its own.
-3. 枠 978: check the 12-25 05:30 restart in `reboot.log`.
-4. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
-5. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
+2. 枠 984: waiting on the helper's results.
+3. 枠 972: close its row in the job ledger through `job-sync`, then watch for a real red alert and whether it clears on its own.
+4. 枠 978: check the 12-25 05:30 restart in `reboot.log`.
+5. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
+6. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
