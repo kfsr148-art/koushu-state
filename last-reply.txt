@@ -1,16 +1,34 @@
-刻: 2026-12-23 22:54:20
+刻: 2026-12-23 22:58:17
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 130 failed its second check. Last time's two problems are fixed, but one more case would still skip a check that should run.
+There's a new bundle zip for the second PC. I checked it's in the folder myself:
 
-The check log records a frame under a single type, the one read from its step text. When a frame's title says "research" and its step text says "document", only "document" gets the pass or fail. A later research frame can then be counted as a spot check and skipped, even though research had just failed. That means fewer checks, which isn't allowed. I've sent the builder back to fix it on copies: such a frame will be logged under both types, a failure counts against both, and a pass counts toward neither. The live files still hold the version from before item 130.
+- **File:** `C:\Users\user\nidaime-taba\nidaime-taba-20261223-224750.zip`
+- **Size:** 44,604,317 bytes (about 42.5 MB)
+- **Built:** 22:47–22:50, from the files with the role-check fix (frame 1008) installed.
 
-The checker also found how to install it safely later. The live `job-sync.js` now has the frame 1008 line at line 52, so I'll change only the two item-130 lines in place instead of copying the whole file over it.
+**Contents:**
+- **Secret scan:** the helper unpacked a copy and ran the secret scan over all 608 files, with 0 hits.
+- **Login files:** none in the bundle, and neither are the marker files `machine-role.txt` or `bell-claim-on.txt`.
+- **Changes since the 17:19 zip:** 3 files added (`role.js`, `role.ps1`, `bell-claim.ps1`) and 40 changed, none removed.
+- **New install step:** a step for `ireru.ps1` that turns on the second PC's disabled scheduled tasks. The existing step skips tasks that are already there, so it couldn't switch them back on.
+- **Not checked by me:** I haven't opened the new zip or read that new install step. This rests on the helper's file comparison and scan count.
+
+The older 17:19 zip and the `stage-…` folders are untouched. Nothing was copied anywhere else or uploaded.
+
+**Use the new zip (224750), not the 17:19 one.** On the second PC, once install steps 1–8 are done, run:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ireru.ps1 -Yuukou
+```
+
+**Frame 1008 on VAIO:** installed and running. All 23 files match their recorded hashes, and one watcher is running, started at 22:41:59. What's left is confirming the fix on the next bridge bell. If that check fails, I restore the files from the backup.
+
+The card for this is on the bridge.
 
 Still running:
-- **Frame 1008 bundle:** the helper is building the new zip.
-- **Shelf #128:** the new scanner's test, due about 23:00.
+- **Queue item 130:** being fixed again on copies after its second check failed.
+- **Shelf #128:** the new scanner's test runs in the background, due back around 23:00.
 - **Queue item 112b:** being built on a copy of `inbox-watch.ps1`.
-- **Frame 1008 fix:** waiting for the next bridge bell to confirm it.
 
-Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
+Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
