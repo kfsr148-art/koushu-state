@@ -1,37 +1,27 @@
-刻: 2026-12-23 09:20:28
-件名: 枠 983：棚を #122 のほか上から回す
+刻: 2026-12-23 09:27:06
+件名: 枠 987（12-23 08:5x センコ）：異変の赤三つを片づけ、片づいた物の赤が自動で消えるようにし、棚の 983 を 969 と同時に始める
 
-Here's where things stand at 09:20. Nothing is waiting on you yet; there's one decision about frame 983 at the end.
+Status at 09:3x. Nothing new is waiting on you; the decision about 983's 8-helper limit (in my last update) is still open.
 
-**Done since 09:00**
-- **986 (shelf counts on the panel):** pushed (`92ce68a01e`), and the published panel shows v370. Its verification failed, though, on three points:
-  - **Wrong counts:** items marked 「棚」 only are given to a frame but never counted. That's why 983 shows 35 or 14 instead of 43.
-  - **Unstable counts:** when the GitHub lookup fails, the counts drop to zero.
-  - **Over-matching:** the rule that spots "do all the shelf items" in a frame also matches frames that only talk about the shelf.
-  A helper is fixing these now.
-- **969 (receive check):** two verification rounds each found gaps, and I fixed them:
-  - Bells that name 2 or more frames now open only after every named frame has a receipt.
-  - Ranges like 「枠 287〜293」 now count as 7 frames.
-  - My first edit left `uketori.js` unable to load for a moment; I fixed it right away.
-  - All 11 made-up tests pass. A third verification is running.
-- **987 (the three red alarms):**
-  - **② and ③:** closed with proof. Both 966 commits are on GitHub, and the lock file is gone.
-  - **①:** a false alarm from two non-frames. One was an already-closed inbox pickup; the other a future date from one of my earlier tests that got into the real log. The check now ignores both kinds, and the fake-value test passed.
-  - Still open: clearing a stop automatically once its proof exists.
-- **988 / 983 (shelf, several helpers at once):** helpers started at 08:59.
+- **969 (receive check):** done. It passed its third verification, and nothing else broke. The card on the bridge has the result, with 0 remaining.
+- **987 (red alarms):**
+  - All three alarms are closed: ② and ③ with proof, and ① was two non-frames.
+  - A stop can now carry its proof (commits pushed to GitHub, or a file gone). A once-a-minute sweep closes it when the proof holds, which clears its red alarm. Stops without proof stay red until closed by hand.
+  - All 6 made-up cases passed. Its verification is running.
+- **983 shelf (helpers started at 08:59):**
   - **#131:** already built in frame 964; tests pass.
-  - **#128:** done except one long scan, which I'll run detached.
-  - **#130 and #129:** still running.
-- **989 (raise the parallel cap):** raised from 3 to 6 in `turn-mark.js`. Measurements so far, with 3–5 helpers: free memory 2,822–3,100 MB, CPU at 100%.
-
-**Decision for you:** frame 983 has 43 shelf items, but each frame may start at most 8 helpers, and 983 has used all 8. Frame 987 says not to raise or get around that limit, and 989 only raised how many run at once. So the rest of 983 falls to me, one at a time. If you want the per-frame limit raised for 983, that needs a frame from you.
+  - **#130:** done. The verification skipping is in place, but for now every frame is still checked, because no kind of frame has 5 passes in a row yet.
+  - **#128:** done except one long scan.
+  - **#129:** the 04:10 memory tidy had hung at startup. The script is fixed and runs again on 12-24 at 04:10. While testing, a test copy of Claude the helper started began tidying the real memory. The helper stopped it at 09:24, and nothing in memory changed.
+- **986:** the helper fixing the three counting gaps is still working.
+- **Push:** the records and the skill line are being committed and pushed detached (about 09:55).
 
 Remaining:
-1. 986: fix the three counting gaps → verify again → card
-2. 969: third verification → add the result to its card
-3. 987: automatic clearing of stops whose proof exists → card
-4. 988 / 983: #130 and #129 running; #128's long scan; the rest of the shelf (helper limit reached)
-5. 989: more measurements → settle the cap → update CLAUDE.md's 「同時 3 本」 → card
+1. 986: counting fix → verify again → card
+2. 987: verification result → card
+3. 983 / 988: #128's long scan; check #129 after the 12-24 04:10 run; the rest of the shelf (8-helper limit reached)
+4. 989: more measurements → settle the cap → update 「同時 3 本」 in CLAUDE.md → card
+5. Commit and push (running)
 6. 984: summaries running (about 35 hours)
 7. 985: add the 12-24 05:30 reboot result to its card
 8. 963
