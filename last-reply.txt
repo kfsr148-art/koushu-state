@@ -1,19 +1,11 @@
-刻: 2026-12-24 00:02:45
+刻: 2026-12-24 00:04:46
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Tonight's report commit (`a790727303`) has landed. Pushing it through `push-mine.ps1` is now running in the background, along with queue item 112b's new 35-test run.
+The watcher asked again to start queue item 91. I've marked the reminder handled and left 91 queued. It changes `job-sync.js`, the same file as item 130, so it waits until item 130 passes its checks and is installed.
 
-**Shelf #128 is settled:**
-- The new scanner is installed, and the full `koushu-handan` scan found no real secrets.
-- 22 hits are fake test values. The other 3 are the error-report topic, which a comment in `panel.html` says is published on purpose.
-- I left the scanner's patterns as they are, so these 25 known hits will keep showing up.
-
-**Queue item 112b, third fix:**
-- A failed worker start now records how many inbox lines there were at that moment.
-- The watcher handles the failure on its next 15-second round, instead of waiting for a new line.
-- Three tests now expect a new field at the end of that saved record. They still check the exit code and the "new" marker.
-
-**Still running:**
+Still running:
+- **Push of tonight's report commit:** running in the background.
+- **Queue item 112b:** its 35-test run, in the background.
 - **Queue item 130:** its fifth fix, on copies.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
