@@ -1,11 +1,11 @@
-刻: 2026-12-23 22:36:16
+刻: 2026-12-23 22:38:24
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-The helper that fixed the hook speed-up report (frame 1005) has finished and changed nothing after that report.
+Queue item 127 is closed. I reread its rerun record myself: both tests pass (2 of 2), and `reports/w983-127.md` points to that record. I marked step 41 done in the ledger.
 
 Three helpers are still running:
 - **Frame 1008:** installing the second-PC role-check fix on VAIO.
 - **Queue item 130:** being reworked on copies after its first check failed.
-- **Shelf #128:** rebuilding the secret scan on a copy so it skips sound, image and large files.
+- **Shelf #128:** rebuilding the secret scan on a copy.
 
 Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
