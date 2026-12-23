@@ -1,19 +1,31 @@
-刻: 2026-12-24 02:22:40
-件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
+刻: 2026-12-24 02:36:55
+件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015：二代目の予定の仕事が全部有効になった。一代目とぶつからないか
 
-I've started frame 978: making sure tonight's 05:30 restart won't be wrongly held back. Nothing has been restarted or changed.
+I've fixed the bundle script and worked out the two lines for the second PC. The second PC doesn't need a new bundle.
 
-- **Right now:** if the restart fired this moment, it would hold for two real reasons. My turn is open, and a local job (the panel check) is running. The 52 leftover ledger steps would only produce a "resume from here" note, not a hold.
-- **Built-in limit:** the restart script holds at most 3 times, then moves to the next scheduled slot.
-- **Yesterday:** the 12-23 restart happened at 06:00, not 05:30.
+**Why both checks still failed at 02:22:** you installed the 22:47 bundle, and `ireru.ps1` reran on top of the earlier install. It skips any step already marked done, so the install and copy steps didn't run again. It also kept using the bundle it had unpacked the first time.
+- **Python:** never actually installed. The fake Store `python.exe` made the old script think it was already there.
+- **`look.js`:** only lives in the project repo's `.claude` folder, which the second PC already has.
 
-A helper is now running the restart script with every action faked (restart, notifications, update) against a copy of `~/.claude`. It will check:
-- each likely 05:30 situation, including the 20-plus finished cloud waits still listed;
-- why yesterday's restart came at 06:00;
-- the scheduled trigger times (read only).
+**Type these on the second PC**, in a blue PowerShell window, one line at a time:
 
-If it finds a way the restart could be held when it shouldn't be, it will bring at least two fix options.
+```
+winget install -e --id Python.Python.3.14
+```
+```
+copy $HOME\Desktop\mahjong\koushu-handan\.claude\look.js $HOME\.claude\
+```
 
-Also still running: the commit and push, frame 998's panel check and review, and queue item 91's fix.
+Then close that window, open a new one so it picks up Python, and run `tashikame.ps1` again from the same folder you ran `ireru.ps1` from.
+
+**Bundle script fix (for later bundles; nothing to do now):** `ireru.ps1` now opens a newer zip even if an old one was unpacked before. It also has a new step that runs every time: it copies in any bundle files missing from `~/.claude` (never overwriting, never touching the settings files) and installs Python if it doesn't run. I haven't run that version yet, not even in test mode.
+
+**Frame 1015 (the 23 enabled tasks and the black window):** I've written its receipt on the bridge. A helper is building the table of what each task does on the second PC and tracing which path `claude-loop.cmd` can't find. Its card will say "leave as is" or name what to stop, with one-line commands.
+- **Pushes since 02:22:** the 3 recent `koushu-state` commits I spot-checked were made on this PC. So far nothing from the second PC.
+- **The black window:** it gave up after 6 restarts. Leave it until the card names the fix.
+
+**Commit:** the push was blocked by the secret check. It flagged an ntfy-style URL in 5 test files under `reports/w997-test/`. The topic is a fake test value that matches none of your real topic files. I'm redoing the commit without those 5 files, which stay local, and pushing again. The check itself is unchanged.
+
+**Still running:** frame 998's second panel review, queue item 91's fix, and frame 978's restart test.
 
 Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
