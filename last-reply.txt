@@ -1,12 +1,20 @@
-刻: 2026-12-24 00:04:46
+刻: 2026-12-24 00:07:29
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-The watcher asked again to start queue item 91. I've marked the reminder handled and left 91 queued. It changes `job-sync.js`, the same file as item 130, so it waits until item 130 passes its checks and is installed.
+Queue item 130's fifth fix is done on copies, and I've sent it for a sixth check.
+
+**What changed:**
+- The check log now has a column naming the job, such as "棚 130". Two jobs under the same frame number no longer affect each other.
+- Jobs with no frame number are told apart by their title.
+- Old log lines without the new column are still read by frame number. That only adds checks.
+
+**Tests:** 61 of 61 pass. All three new cases fail on the previous version and pass now. Five older tests now accept the extra column at the end of a log line. The checker is confirming those five still test the same thing.
+
+**Install steps:** the report now spells out how to install it: a new backup name, the exact before-and-after text for the four places in the live `job-sync.js`, and the checks to run afterwards.
 
 Still running:
+- **Queue item 112b:** in its third check.
 - **Push of tonight's report commit:** running in the background.
-- **Queue item 112b:** its 35-test run, in the background.
-- **Queue item 130:** its fifth fix, on copies.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
