@@ -1,12 +1,13 @@
-刻: 2026-12-23 12:43:55
+刻: 2026-12-23 12:46:51
 件名: 枠 1000・998：今：0 本の異変
 
-Frame 998 is now on the ledger, merged into frame 1000's job; my first attempt at registering it hadn't gone through. Fifteen helpers are running and nothing more can start until they report back, so I'm pausing.
+The cloud-wait fix failed its independent check on one point. A second function, in kumo-set.ps1, still picks the newest run with the same commit without checking the run's tag, so it can grab the wrong run. The helper that built the first fix is now fixing that one the same way, and adding the cause to the "run not found" alarm.
 
-- **Frame 1000:** the gate step is marked done. A helper is building the "zero helpers running" alarm and its test, and another is building the panel part.
-- **Shelf:** #84 (article check) and #92 (3-point summary procedure) have started.
-  - #63, #88 and #89 wait. #63 touches the game file (koushu-handan.html) and its lines, and #88 and #89 both touch CLAUDE.md, so they can't run side by side.
-  - #91, #97 and #121 wait because they touch job-sync.js or the panel, which other helpers are working on.
-- **994/995 commit and push:** running detached; the result isn't back yet.
+- **Shelf #102:** its done condition is a made-up-value test showing the cause appears in the alarm. That part passed, so #102 can close once 972 closes.
+- **Frame 972:** the real-run condition hasn't passed yet. The tagged run from 11:25 started before the fix, and when I closed that wait by hand at 11:33 the watcher never recorded the run's end. After this fix I'll start one new tagged run and leave the wait for the watcher to close, so it records the end itself.
+- **Frame 993:**
+  - The fix for the red alert on a parked frame that another frame is working on passes its own tests (8 of 8).
+  - It is now being checked independently, together with the nametag fix.
+- **994/995 commit and push:** still running; `git status` on this repo now takes more than 15 seconds.
 
-残り: the same 13 items as my last report.
+残り: the same 13 items as before.
