@@ -1,7 +1,7 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
-        "time":  1798062366,
+        "time":  1798062379,
         "message":  "走らせた手：見極め＝Opus（998 stage 2: read and score ideas）／見極め＝Opus（Check frame 998 first-stage sorting）／書き替え＝Opus（Fix frame 998 HN duplicate drop）／見極め＝Opus（Fifth check of frame 998 sorting）／書き替え＝Opus（Frame 998 panel list build）／見極め＝Opus（First check of frame 998 panel）／見極め＝Opus（Second check of frame 998 panel）／見極め＝Opus（Third check of frame 998 panel）／見極め＝Opus（Fourth check of frame 998 panel）／ほかは窓＝Opus\n状態：枠 998 のパネルの直しは済み（公開も確かめた）\n\n1. パネル v373：「置き場 N件」の釦・上の10件・各行の「棚へ」釦を入れた（commit c5f62ea7b8）。裏取り4回目で合格した写しを本物に入れ、部品も揃えた。\n2. 雲：「自動検査と配信」success（11分20秒）・「公開の後の試し」success・「w848 訳す・要点を WebKit で押して知らせまで」success。\n3. 公開の panel-ver.txt を ?_=乱数 付きで読み、373 が返るのを 06:1x に確かめた。\n\n条件：掘り出しで貯めた案を二段で仕分ける｜合格｜段の台帳の「1段目の仕分け（雲の台本）・二重に入らない」「2段目（中身を読んで点）＝reports/w998-ten.md」が [x]（裏取り5回目まで）\n条件：上の10件を見せる｜合格｜v373 のパネルの一覧（段42・試し19/19・裏取り4回目合格）・公開の panel-ver.txt＝373\n条件：選んで棚へ移せる｜未実行｜「棚へ」釦は v373 に入り裏取り4回目で合格と台帳にあるが、押して棚へ移るのは実機で未確認（人手待ち）\n条件：削除の釦は作らない｜未実行｜裏取りの記録には無いとあるが、窓は今回 panel.html を開き直していない\n\n実機：パネルの上の段に「置き場 N件」の釦が出て、押すと置き場の上の10件が並び、各行に「棚へ」の釦がある事。押した行が棚へ移れば合格。\n待ち: なし\n残り：同じ仕事の 1000・1002・1004・1005 の段（雲の手が返るのを待つ分）は別の札で出す。\n\n見た：gh run list（koushu-handan の最新8件）・公開の panel-ver.txt（?_=乱数）・手元の panel-ver.txt（373）・git log の頭5件・段の台帳の段42\n見ていない：雲の検査の綴り reports/cloud-check-fast-*.md の中身・パネルを実機で押した見た目\n自分で足した：無し",
         "eid":  "",
         "pushedAt":  0
