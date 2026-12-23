@@ -1,16 +1,13 @@
-刻: 2026-12-24 01:47:48
+刻: 2026-12-24 01:56:32
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-Three helpers are running, and none of them changes any live file.
+`settings.json` is intact and the new line works.
 
-- **Queue item 130:** the ninth fix is done and passes 85 of 85 tests on copies. An independent check is now reviewing it.
-- **Queue item 91:** the rerun passed 23 of 23. An independent check is now reviewing it, including why the new version is about 1.3 seconds slower.
-- **Frame 998 panel:** this step had stalled for 17 minutes because nobody had started it. A builder is now working on a copy of `panel.html`. It's adding the top 10 ideas and a "move to queue" button, with no delete button. I've relabelled the step.
+- **File:** it parses as valid JSON, with every top-level setting still there. Saved 01:53:32.
+- **What changed:** compared with my backup from before (17:08 yesterday), the only difference is the Stop hooks. The new line was added after the existing `stop-steps.js` hook, in the same group, through the same `stop-gate.js` wrapper. Its timeout is 35 seconds, the same as the neighbouring hook.
+- **Scripts:** `queue-next.js` and `stop-gate.js` both pass a syntax check.
+- **Trial run:** I fed the exact command a test Stop event. It finished in 7.7 seconds, well inside 35, with exit code 0. It sent the turn back with "start the head of the queue: frame 972 (13 frames waiting, 2 helpers running)". That's frame 1001's intended behaviour, and it stops itself after 3 send-backs of the same message.
 
-Each one goes into the live files only after its review passes.
+From now on, whenever I try to stop with frames waiting and helper slots free, I'll be sent back to start the next one. I'll take frame 972 from the queue next. Separately, queue item 130 passed its review, and I'll install it once queue item 91's review is back.
 
-Two things need you:
-
-Will you add the `queue-next.js` line to the Stop hooks in `settings.json`, as card 1011 describes?
-
-Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
+Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
