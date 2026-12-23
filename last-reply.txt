@@ -1,29 +1,33 @@
-刻: 2026-12-23 10:54:53
+刻: 2026-12-23 10:58:03
 件名: 枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
 
-At about 11:00, all 8 helper slots are full again (#106 started in the freed slot). Nothing is waiting on you.
+As of about 11:20, nothing is waiting on you. Two shelf items came back.
 
-**Shelf #108** (the helper looked at how saved memory files are organized): the recommendation is to leave it as it is. If something becomes hard to find later, add the memory folder to the places `omoide.js` searches.
+**Shelf #127 (false "frames run one at a time" alarm):** the code fix passed its third check. One done-condition, a live record showing the fix working, can't be met yet. The old and new code give the same result on today's real data, so that proof has to wait for a frame whose only open steps are worded like 「本人の…」. The helper is rewriting its report to say this plainly instead of claiming it.
 
-That helper also found that the automatic memory-tidy run at 04:36 failed (exit code 124, parse error). This is the same job as shelf #129, whose done-conditions are not met yet. I haven't looked into it; I'll check it alongside the scheduled 12-24 04:10 run.
+**Shelf #123 (refusals vs receipts):** the report is corrected and the four made-up tests (a–d) pass.
+- The 990/991 bells are now recorded as the real case of one bell naming two frames. Frame 991's ledger row was written at 09:42:37, then lost for about 47 minutes.
+- The cause of the 08:13 refusal can't be determined, because no record of that command survives. I recommend closing #123 with that stated.
+- What deleted 991's row is still unknown. That is shelf #124's job.
+
+Also started: one verification covering frames 991, 992 and 994 (the helper-limit changes and the cloud change).
 
 Remaining:
-1. 993: frame 972's alarm fix and the stale "current job" label fix are running → verify → card
-2. 992 / 994: the push is still in its commit step → verify → card
-3. 991 / 989: verify → card (also updates 「同時 3 本」 in CLAUDE.md)
-4. 990: find why 984 slowed down (running) → verify → card
-5. 983 / 988:
-   - #127: third check running
-   - #124: why 991's ledger row disappeared (running)
-   - #123: report corrections (running)
+1. 993: frame 972's alarm fix and the "current job" label fix are running → verify → card
+2. 991 / 992 / 994: verification running; the push is still in its commit step → card (also updates 「同時 3 本」 in CLAUDE.md)
+3. 990: find why 984 slowed down (running) → verify → card
+4. 983 / 988:
+   - #127: report wording (running); the live record is pending
+   - #124: why 991's row disappeared (running)
+   - #123: verify again → close
    - #107 and #106: idea assessments running
    - #121: recheck 13 suspect frames
-   - #129: the 04:36 failure, then check after the 12-24 04:10 run
+   - #129: the 04:36 failure, then the 12-24 04:10 run
    - #126: recount after 12-24 10:10
    - #128: long scan
    - #132: screenshot
    - about 18 more items
-6. 984: summaries running (about 35 hours)
-7. 985: add the 12-24 05:30 reboot result to its card
-8. 963
-9. 978 and the 04:26 urgent row: close in the ledger
+5. 984: summaries running (about 35 hours)
+6. 985: add the 12-24 05:30 reboot result to its card
+7. 963
+8. 978 and the 04:26 urgent row: close in the ledger
