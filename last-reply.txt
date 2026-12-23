@@ -1,32 +1,10 @@
-刻: 2026-12-23 15:58:05
+刻: 2026-12-23 16:00:20
 件名: 枠 1000・998・1001・1002・1003：今：道具の呼びの長い順10
 
-The helpers are working again: 23 are running and 4 jobs are queued. One new frame arrived (1003), and I've taken it.
+Nothing is left for me to start right now. Every step is assigned to a running helper or a background run, and the last open step, frame 1003's card, waits on those results.
 
-**Fixes and checks:**
-- **Keeping the helper count up (frame 1001):** it failed its first check on four points: a per-turn check that cancelled the minute-by-minute alarm, a case where nothing raised an alarm at 0 helpers, a nudge sent four minutes in a row, and a missing file-format record. The builder fixed all four, and the second check is running.
-- **Refilling from the queue at end of turn (frame 1001):** built, and its own tests pass. It does nothing yet: it only works once it is added to the end-of-turn hooks in `settings.json`. I'll add that after its check passes. If the safety guard refuses the edit, I'll stop and ask you.
-- **YouTube summaries (984):** the first check found the summary store was still read two or three times per round. It also found the batch change made normal rounds about 8% slower. Both are fixed, and the second check is running.
-- **Panel v372 (frame 1000):** the builder's work is done. The static panel check (current version, plus v367 for comparison) is now running in the background. The "past-due red doesn't show" failure is still unexplained, and the side-by-side should show whether v372 caused it.
-- **Parked frame (993):** the fourth check failed on one point. A test describes itself as moving a number to a different field, but it actually added a copy. The builder is fixing the test data to match.
-- **YouTube-summary log reading (#129):** the fix itself passed. The check failed only because the test output and the line-ending counts weren't saved to a file. Both are being re-run in the background now.
-
-**Frame 1003 (why the panel helper took so long):**
-- One helper is timing the panel helper's tool calls and comparing them with two other helpers that ran at the same time.
-- CPU use is being sampled every 10 seconds for 5 minutes, along with the top 5 processes.
-- Several helpers independently reported the machine at 100% CPU, with single file reads taking up to 6 seconds. That points toward CPU load, but it isn't measured yet.
-
-**Shelf:**
-- Builds started: #121 (a check for frames marked done before their conditions passed) and #123 (an audit for frames missing from the ledger). The #97 build is under check.
-- Queued because they touch files other helpers are editing: #130, #91 and #127.
-- Recommendations from the newest assessments:
-  - #125: a timing log for the hooks that time out, plus longer limits.
-  - #126: raise the priority of the scheduled notification task.
-  - #128: a single local scan script.
-  - #131: re-run the made-up-value tests and close.
-  - #132: show the breakdown in the panel lists.
-  - #89: three path-limited rules files. There is also an old copy of `CLAUDE.md` under `_site/`, from before the frame 948 shrink, that gets read alongside the current one.
-
-I'm holding back two of those because they would change the machine's own settings: #126's scheduled-task priority, and the `settings.json` hook timeouts in #125. #121 also found 9 frames recorded as done whose cards show unrun or failed conditions. I'm only listing them; nothing will be un-marked.
+The two background runs are registered, so I'll be woken when they finish:
+- **CPU sampling (frame 1003):** every 10 seconds for 5 minutes.
+- **Panel static check:** the current version and v367 for comparison, followed by the #75 scan on real files and the #129 re-test.
 
 残り: frame 1000 (panel publish and screenshot), frame 1001 items 4–7, frame 1002 items 1, 3, 5 and the card, frame 1003 items 1–4, frame 993 (check, then card), and the 13 items carried from before.
