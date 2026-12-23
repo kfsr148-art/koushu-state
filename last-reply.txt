@@ -1,21 +1,30 @@
-刻: 2026-12-24 01:27:50
+刻: 2026-12-24 01:34:07
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-I've done frame 1014 and posted its card to the bridge. The second-PC fix still needs a check on that machine.
+Frame 1014 is done, a second card is on the bridge, and the new second-PC bundle is ready.
 
-**Frame 1014:** I copied it from the bell onto the bridge, unchanged, with its receipt at 01:18.
-- **Red alarm (w848 cloud run):** the cloud records show the 19:34 run failed and the 19:55 rerun passed, finishing at 20:06. I cleared the alarm at 01:23.
-- **Stalled step 42:** nothing was stuck. Its helpers had finished, apart from queue item 130, which is still working on its ninth fix. The step's label was just out of date. I rewrote it at 01:23.
-- **Panel:** neither alarm was in the panel's data at 01:25. I checked that data file, not the screen on your iPhone.
+**Why the bell "came back" at 01:15:**
+- The bell watcher turned it away because it had no comparison table. That table compares the new frame with every open frame, and the frame 970 check requires one. Senko couldn't write it tonight, so the bell never reached me or the inbox.
+- The bell's text matches what I copied onto the bridge at 01:18, so frame 1014 was taken with its full text.
 
-**Second PC, the two failures from the 01:07 check:**
-- **Python:** a fresh Windows has a placeholder `python.exe` that only opens the Store. The install script found it, assumed Python was installed and skipped the install. It now runs `python --version` to check. If the placeholder still comes first after installing, it puts the real Python folder first in your user PATH. On this machine I tested a real Python, a missing command and a fake placeholder; all three were handled correctly.
-- **`look.js`:** it lives in the `koushu-handan` repo's `.claude` folder, not `~/.claude`, so the bundle never picked it up. The bundle now copies it into its `~/.claude` part as well.
-- **Bundle:** it's being rebuilt now. I'll tell you the new zip's name and folder when it's done. Then please run `tashikame.ps1` again on the second PC.
+**Comparison table:**
+- **What I wrote:** one line for each of the 24 open frames (972 to 1013) against frame 1014.
+  - 11 frames touch the same files: the failed-run list `ochita.json` that the panel's red alarms come from, the step ledger, and the second-PC bundle scripts.
+  - The other 13 frames touch nothing in common.
+- **One judgement call:** the bell text has no clock time, so I used the time it was committed, 01:13.
+- **Result:** the check passed with no frames missing. At 01:31 I cleared the record behind the panel's "comparison table missing" red. I checked that record, not the screen.
 
-**Other progress:** frame 998's sorting step passed its fifth check and is marked done. Its files aren't committed yet.
+**Second-PC bundle:**
+- **File:** `C:\Users\user\nidaime-taba\nidaime-taba-20261224-012442.zip`, 42.5 MB.
+- **Contents:** I opened the zip. `look.js` is inside, identical to the original, and `ireru.ps1` has the Python fix.
+- **Secret scan:** passed.
+- **Older zips:** left as they were, not deleted or copied anywhere.
 
-**Still open:** a separate alarm is showing: 22 frames are waiting while helper slots sit free. It isn't one of frame 1014's two alarms, and I haven't acted on it yet.
+Please reinstall from this zip on the second PC and run `tashikame.ps1` again.
+
+**Risk:** whenever Senko can't write a comparison table, the bell is turned away and never reaches me. I haven't changed that check.
+
+Still running: queue item 91's tests and timing comparison, and queue item 130's ninth fix.
 
 Two things need you:
 
