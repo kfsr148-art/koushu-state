@@ -1,14 +1,22 @@
-刻: 2026-12-23 21:51:45
+刻: 2026-12-23 22:26:52
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011：今：中身の確かめと元の直し（下請け）〔手：Third check of #127 終わった 12-2
 
-I've started a helper on shelf #128. It's reading the secret-scan code to find where it stalls on the `koushu-handan` repository, and won't run the scanner.
+Both checks came back failed. I've fixed or rolled back what each one found, and the second-PC role-check install (frame 1008) is now going onto VAIO.
 
-Still running:
-- **Hook speed-up check (frame 1005):** once it passes, the role-check fix (frame 1008) goes onto VAIO.
-- **Queue item 130:** its first check.
+**Hook speed-up (frame 1005):** the code fails one way and the report fails two ways.
+- **Code:** if `reboot-soon.js` threw an error, the "wait for receipt" check in `turn-mark.js` would be skipped. I wrapped that call so the check always runs and confirmed the file still parses. The backup is `turn-mark.js.bak-20261223-w1005b`.
+- **Report:** the "before" timing is 11.8–14.4 s, not 12.6–14.4 s. Those timings came from a test copy under full CPU, not the live hook. The raw output wasn't saved, and the report has no list of done conditions. A helper is now fixing `reports/w1005.md`.
+- Nothing the hooks watch was dropped.
 
-Two queue items are on hold until the files they edit are free:
-- **112b:** waits for the frame 1008 install.
-- **91:** waits for item 130's check.
+**Queue item 130:** I rolled `job-sync.js` and `ura-pick.js` back at 21:53 to the backup taken just before item 130. The step-mark fix (frame 1002) is still in place.
+- **Why:** the change grouped past results by frame number only. A script that failed a check could then stay on the spot-check list instead of going back to always being checked, which means fewer checks.
+- **Kept:** the failed version is at `.built-20261223-w983-130-AC`.
+- **Next:** the builder is redoing it on copies and grouping by frame plus kind. It goes back to the live files only after a second check passes.
 
-Your call on raising the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds is still open.
+**Frame 1008 install:** with frame 1005 settled, the builder is installing steps 0–5.5 on VAIO. Steps 0–5 back up the 22 files, add the marked lines, copy the three new scripts and update `.gitignore`. Step 5.5 checks all 23 files against the backup and writes their hashes.
+- If any file doesn't match, the install stops before the restart.
+- I'll do the watcher restart (step 6) myself.
+
+**Shelf #128:** a helper is still finding where the secret scan hangs on `koushu-handan`.
+
+Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
