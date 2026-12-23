@@ -1,12 +1,37 @@
-刻: 2026-12-23 11:19:32
+刻: 2026-12-23 11:29:54
 件名: 枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
 
-As of about 11:20, the inbox is empty and nothing is waiting on you. One inbox alert, at 11:09, said the panel-label helper had stopped reporting. It was a false alarm: that helper ran for 33 minutes and had already sent its full report. The alarm goes off when there's no word for 30 minutes.
+As of about 11:35, nothing needs you.
 
-Eight helpers are running:
-- **993:** checks of frame 972 and of the panel-label fix.
-- **991/992:** rewriting the rule that holds back a new cloud run while another is going, and fixing old text that still says "3 at a time".
-- **990:** fixing the logic that skips YouTube videos whose fetch times out.
-- **Shelf:** a check of the #124 fix, and fixes for #103, #101 and #100.
+- **Panel label fix (993):** it failed its independent check on two points, and I've sent it back to the same helper:
+  - It changed the wrong spot, so the label would never have updated.
+  - It also switched off two stuck-job alarms between frames, which frame 993 forbids.
 
-The push is still in its pre-push checks. The list of what's left is the same as in my last message.
+  The helper is restoring both alarms exactly as they were and redoing the label fix in the right place.
+- **Shelf #124** (lost ledger row): the fix passed its independent check and meets the issue's conditions. I'll close it with its card.
+- **984 YouTube summaries:** the fix is in, and an independent check is running.
+  - Videos whose fetch times out are no longer counted as failures, so none should be skipped.
+  - An overlap bug that ran 12 fetches at once is also fixed.
+  - New estimate: about 190 videos done around 01:00 on 12-24.
+
+Remaining:
+1. 993:
+   - the tagged cloud run (result soon)
+   - the 972 report corrections and the redo of the label fix (both running)
+   - check the label fix
+   - restart the panel's watcher
+   - close #102
+   - card
+2. 991, 992 and 994: second check (running), then push and the cards
+3. 990: check of the 984 fix (running), then card
+4. 983 / 988:
+   - #124: card and close
+   - #103, #101 and #100: fixes running
+   - #123: check again
+   - #127: card
+   - #121, #129, #126, #128 and #132
+   - about 15 more
+5. 984: summaries running
+6. 985: add the 12-24 05:30 reboot result
+7. 963
+8. 978 and the 04:26 row: close in the ledger
