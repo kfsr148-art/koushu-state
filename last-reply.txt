@@ -1,25 +1,18 @@
-刻: 2026-12-24 02:06:38
+刻: 2026-12-24 02:08:17
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-`git status` is taking longer than 30 seconds on this repo, so it's finishing in the background; I'll commit once it returns.
+The commit and push have started; the result should be back by about 02:18.
 
-**Queue item 130 is installed.**
-- **Backups:** `job-sync.js.bak-20261223-w983-130-9` and `ura-pick.js.bak-20261223-w983-130-9` in `~/.claude`.
-- **What changed:** I put in the fixed copy and checked that it differs from the live file only in the three intended places. Frame 1008's line was kept.
-- **Checks:** both files pass a syntax check. The result table shows the expected counts: 12 failed rows for scripts and 6 for the panel. The check for frame 986 returns "call the reviewer", as intended.
-- **Skill rule:** I added one line to the `mawashi` skill. It says when card-out calls a reviewer automatically, and that writing `--files` is what lets a frame skip the review.
-- **Not yet proven:** whether this lowers the cost per frame. That can only be measured once frames run through it.
+The commit covers:
+- the alarm rule in `CLAUDE.md`
+- the `mawashi` skill lines
+- frame 997/998's dig-and-sort scripts
+- tonight's reports
 
-**Queue item 91 failed its second check.** A builder is fixing it on copies:
-- The timing comparison used too few runs to tell whether it's slower.
-- Stale "waiting" rows in the ownership table would make every new frame queue behind the others.
-- Frames merged into one job never get closed.
-- Its install steps clash with frame 998's panel build.
+It's limited to the files I named, because the project-wide `git status` was too slow to use.
 
-**Frame 972:** everything that can be done now is done. I closed queue issue #102 with a comment. Its condition only asked for a demonstration on test values, and that passed. The remaining part is to see a real cloud wait whose run number couldn't be picked up clear itself. None has happened since 12-22, so it waits for one.
+The stall alarm on frame 998's panel step is answered: I recorded that the step can't be split, since splitting would put two helpers on the same file.
 
-**Frame 998 panel:** the builder is still working. I recorded why the step can't be split (it's one build on one file), which answers the repeating stall alarm.
-
-**Hook housekeeping:** I marked the 24 finished helpers handled, each with a note of what followed.
+Still running are frame 998's panel build and queue item 91's second fix. I'll pick each up when it reports back.
 
 Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
