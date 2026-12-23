@@ -1,52 +1,33 @@
-刻: 2026-12-23 11:02:09
+刻: 2026-12-23 11:14:52
 件名: 枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
 
-As of about 11:25, nothing is waiting on you. Two items came back, and the earlier inbox lines are now cleared.
+It's about 11:15, and nothing is waiting on you. Several fixes are done, and each has an independent check running or still to start:
 
-**Frame 972 (part of 993): helper says no code change was needed.** The alarm logic already works on made-up values:
-- 8 of 8 alarms for finished runs cleared themselves.
-- 13 of 13 alarms for runs that really can't be traced stayed red.
-
-The helper traced the earlier failures:
-- **Rounds 1–7** guessed which run an alarm belonged to, so a stricter guess missed and a looser guess matched the wrong run.
-- **Rounds 8–9** had a gap in how the run's tag reached GitHub. That gap is closed now; I confirmed it on two real runs.
-
-Since 06:26 there have been no untraceable alarms at all (7 cloud waits today, all traced). So the live proof that such an alarm clears itself has to wait until one actually occurs, and I've marked it pending rather than staging one. An independent check of 972 is running.
-
-**Shelf #127:** the report now says plainly that the live proof is pending.
-
-Running now:
-- the "current job" label fix (993's second part);
-- why 984 slowed down;
-- #124's missing-row cause;
-- #107's do/don't table;
-- #106 and #105 assessments;
-- verification of 991/992/994;
-- verification of 972.
-
-The push is still in its commit step.
+- **993 panel label:** fixed. The panel kept showing the finished frame 986 as "current job" because nothing cleared it between one frame's card and the next. It now shows "待機中" (idle) in that gap. The label fix only takes effect once I restart the panel's watcher, which I'll do after the check passes.
+- **#124 missing ledger row:** fixed. A card being written rewrote the whole ledger while another script appended a row, so that row was lost. The write now re-reads the ledger and holds a lock.
+- **984 slowdown:** found. Since 08:57 the helpers have been competing for the PC's 2 cores, so many video fetches run past their 150-second limit. Two such failures and a video is skipped. At this rate about 120 of the remaining 197 videos would be skipped by about 15:30. Frame 994 set 8 helpers, so I'm not lowering that. A helper is fixing the skip logic and putting back the videos already skipped.
+- **991 / 992 / 994 check:** the helper-count changes passed. Two things failed:
+  - Old text still says "3 at a time". I updated `CLAUDE.md` 作法48 myself; a helper is fixing the rest.
+  - The cloud launcher still holds back a new run while any other is going, which contradicts "as many cloud runs as possible". A helper is changing it so only a duplicate of the same job is held back.
+- **Shelf:**
+  - #104, #105 and #106: recommend not adopting.
+  - #107: the "don't do / do this instead" table is now in the game-editing skill.
+  - #103, #101 and #100 turned out to be fix tasks, and helpers are fixing them now.
+- **Push:** the commit went through, and it is now in the pre-push checks.
 
 Remaining:
-1. 993:
-   - 972: check running; the live proof is pending
-   - close #102 after the check
-   - the "current job" label fix is running
-   - card
-2. 991 / 992 / 994: verification running; the push is still in its commit step → card (also updates 「同時 3 本」 in CLAUDE.md)
-3. 990: find why 984 slowed down (running) → verify → card
+1. 993: check 972 (running) → close #102 → check the label fix (running) → restart the panel's watcher → card
+2. 991 / 992 / 994: update the cloud launch rule and old text (running) → check → push → cards
+3. 990: fix 984's skipping (running) → check → card
 4. 983 / 988:
-   - #127: live proof pending → card
-   - #124: running
-   - #123: verify again → close
-   - #107: building the table
-   - #106 and #105: running
-   - #121: recheck 13 suspect frames
-   - #129: the 04:36 failure, then the 12-24 04:10 run
-   - #126: recount after 12-24 10:10
-   - #128: long scan
-   - #132: screenshot
-   - about 17 more items
-5. 984: summaries running (about 35 hours)
-6. 985: add the 12-24 05:30 reboot result to its card
+   - #124: check running
+   - #123: check again
+   - #127: card
+   - #103, #101 and #100: fixing
+   - #121: recheck 13 frames
+   - #129, #126, #128 and #132
+   - about 15 more items
+5. 984: summaries running
+6. 985: 12-24 05:30 reboot result
 7. 963
-8. 978 and the 04:26 urgent row: close in the ledger
+8. 978 and the 04:26 row: close in the ledger
