@@ -1,11 +1,20 @@
-刻: 2026-12-23 20:15:47
+刻: 2026-12-23 20:18:13
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-I've handed the open "check and fix" step in the job ledger to the fourth check of the step-mark readers (frame 1002). The step reopens by itself when that check finishes.
+Both inbox items are processed. The second one failed once, because the inbox file was briefly locked by another program, and went through on the retry.
 
-Five checks are still running, plus the shelf #128 secret scan:
-- the fourth check of the second-PC role-check fix (frame 1008)
+The queue's suggested next item is still on hold, and so are the two behind it, because each would edit a file that is still in use:
+- **Item 112b** would edit `inbox-watch.ps1`. The second-PC role-check install will touch that file.
+- **Items 130 and 91** would edit `job-sync.js`, whose step-mark fix (frame 1002) is in its fourth check.
+
+I'll start them once those are finished.
+
+The third check of the role-check fix (frame 1008) is the one already handled: it failed, the builder rewrote the install steps, and the fourth check is running now.
+
+Still running:
+- the fourth check of the role-check fix (frame 1008)
 - the combined check for shelves #97 and #127
 - the third check of the cloud-wait fix (frame 1007)
-- the check of the hook speed-up (frame 1005)
 - the fourth check of the step-mark readers (frame 1002)
+- the check of the hook speed-up (frame 1005)
+- the shelf #128 secret scan
