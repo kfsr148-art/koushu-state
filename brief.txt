@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 sNow: パネルの走る枠と待つ枠・996 の 1（下請け hataraki-2 が作っている・12:27 から） (18/42)
 mikomi: 106分 開始 12:21 書いた 18:41 終わり 18:50
-omoteEnd: 18:50 (今の仕事 残り24段（始まり 12:21・見込みを 18:41 に 106分へ書き替え）・順番待ち 2件はまだ始めていないので見込みに入れない（参考：一件 19.6分＝直近24時間の10枠の中央値・合図5件は数えない）・見込みと実測の比 5…)
-uraEnd: 20:53 (下請け 3本（1本 12.1分＝直近24時間 165本の中央値）・雲 0本)
+omoteEnd: 18:50 (今の仕事 残り23段（始まり 12:21・見込みを 18:41 に 106分へ書き替え）・順番待ち 2件はまだ始めていないので見込みに入れない（参考：一件 19.6分＝直近24時間の10枠の中央値・合図5件は数えない）・見込みと実測の比 5…)
+uraEnd: 20:53 (下請け 3本（1本 12分＝直近24時間 166本の中央値）・雲 0本)
 rl: s 53% sr 22:00 w 54%
 fable: 0% リセット 12/28 20:00（API 20:00）
 card: 12/23 19:59:43 🪟 異常です（手が要ります） / 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の…
 ura: 下請け3本動作中（Second check o…・1008: build se…・1002: fix chec…）／直近 20:40 Fifth check … 終、20:38 #127: only s… 終、20:38 Sixth check … 終／雲 走り0・直近 20:06 w848 訳す・要点を WebKit…
-reply: 2026-12-23 20:41:42 枠 1000・998・1001・1002・1003・1004・1005・1006…
-replyBody: The step-mark fix (frame 1002) is back with its builder to stop `digest-make.js` reporting helper-held steps as "lost" when their notes change. I'm also cutting the fuzzy matching: only an exact match
+reply: 2026-12-23 20:44:00 枠 1000・998・1001・1002・1003・1004・1005・1006…
+replyBody: The step-mark readers' fifth check (frame 1002) is handled: it failed, and the step-mark builder is now making the sixth-round fix. I've marked that check's inbox item done. The open job step is back 
 wait: 7
