@@ -1,13 +1,18 @@
-刻: 2026-12-23 19:21:45
+刻: 2026-12-23 19:38:58
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-The frame 1002 builder's result is already acted on: the third check of its step-mark fixes is running. I've marked that inbox item processed.
+Here's where the frames stand at 19:36:
+
+- **Frame 1008 (second PC):** the 19:30 card is on the bridge. It's safe to install the current bundle now. Keep its scheduled tasks disabled and follow steps 1–7 of the 18:26 card. The VAIO-side role-check fix will miss 20:00, probably landing around 20:30. Its fixes went back to the builder after the first check failed, and the second check is running now.
+- **Frame 1011, the w848 red alert:** the run never started. GitHub's macOS machines were too busy, so the job was cancelled after waiting 15 minutes. That means it is no evidence that panel v372's "translate" and "summary" buttons are broken. I've rerun it on current main (run `51310798284`) and registered the cloud wait, and the red alert clears when that rerun succeeds. A helper also fixed `vaio-look.js` to report the queue reason instead of "couldn't get the failure log".
+- **Frame 1011, the Stop-hook alert:** your instructions are on the bridge and the alert is closed. The Stop line still needs adding by you.
+
+Two things I did that you should know:
+- **The shelf #128 scan isn't watched right now.** Registering the w848 rerun replaced its cloud wait, because only one wait can be registered at a time. The scan itself is still running. I'll read its log myself once w848 comes back.
+- **I registered the w848 wait with the cloud-wait script that failed its check.** That bug can clear a stall warning when a new wait is registered. It didn't hide anything this time, because the replaced scan wait had no warning.
 
 Still running:
+- the fix to that cloud-wait script (frame 1007)
 - the third check of the frame 1002 fixes
-- the checks of the two fixes that went straight onto the live system (hook speed-up for frame 1005, and `kumo-set.ps1` for frame 1007)
-- the fixes for frame 1008's failed role check
-- the failed cloud run w848 (frame 1011)
+- the check of the hook speed-up (frame 1005)
 - the shelf #97 fixes, which still need a full test run
-
-The frame 1008 progress card goes up at 19:30.
