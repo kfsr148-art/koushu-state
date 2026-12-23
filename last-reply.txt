@@ -1,19 +1,16 @@
-刻: 2026-12-23 20:55:20
+刻: 2026-12-23 21:02:37
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-I've sent the role-check builder (frame 1008) three fixes:
-- an exact, case-sensitive text comparison
-- a byte-order-mark check
-- if any file fails the comparison, no fingerprint file is written, so the restore skips every file
+I started a builder on queue item 130 (plan A+C), which now has `job-sync.js` to itself.
 
-It will re-test all four cases on a copy. Nothing is installed on VAIO yet.
-
-Separately, at 20:51 the notification watcher stopped for 10 minutes. The watchdog restarted it, and that will go on the closing card.
-
-Being checked:
-- step-mark readers (frame 1002), sixth check
-- hook speed-up (frame 1005)
+Recording the start in the queue went wrong. The pop command removes whatever is at the top of the queue, and that was item 112b, not 130. I edited the queue file back by hand:
+- **112b** is at the top again and still waits for the second-PC role-check install (frame 1008), because both edit `inbox-watch.ps1`.
+- **130** is out of the queue, since it's running.
+- **91** is next. It waits for 130 because both edit `job-sync.js`.
+- **127** stays queued until its third check passes.
 
 Still running:
-- shelf #127: re-running its tests and saving the results
-- shelf #128: the secret scan
+- **Second-PC role-check install steps (frame 1008):** re-testing its comparison fixes on a copy.
+- **Shelf #127:** third check, confirming the saved test results.
+- **Hook speed-up (frame 1005):** check.
+- **Shelf #128:** secret scan.
