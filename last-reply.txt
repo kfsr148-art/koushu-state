@@ -1,16 +1,7 @@
-刻: 2026-12-24 07:40:28
+刻: 2026-12-24 07:50:49
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-I posted one card on the bridge for frames 988–995, with a line per frame. All eight were built on 12-23 and only their cards were missing, so nothing new was built today. The helper gathered the evidence; I checked two of its points myself: commit `995d80d85c` is in the git log, and CLAUDE.md 作法48 already includes the no-limits rules. The card marks two follow-up points as not yet checked:
-- whether 992 restarted the receiver as its notes require;
-- whether 993 restarted the receiver after its nametag fix.
-
-The other three frames are held back:
-- **996:** the running-count and free-memory display is in. The "ring the bell again for a stalled frame" button is not.
-- **997:** the dig-until-empty setting is in. Its panel switch, stop button and the hand-off in `yoshi-btn-recv.js` are not.
-- **999:** not started.
-
-All three touch the panel, which is still at uncommitted v374, so they wait until that is in.
+The sorting helper has now finished completely. Its results were already in the card I posted at 07:39, so nothing new needs doing.
 
 **Your decision (still open):** may I remove the stale, empty `.git/index.lock` in the game repo, or should the 20-second commit cap in `~/.claude/git-push.ps1` be raised? Until then panel v374 and three reports (`w972-fin.md`, `w978-fin.md`, `w984-fin.md`) stay uncommitted, the public panel stays at 373, and 996, 997 and 999 can't start.
 
