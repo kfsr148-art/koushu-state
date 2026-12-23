@@ -1,15 +1,13 @@
-刻: 2026-12-23 14:55:54
+刻: 2026-12-23 14:57:11
 件名: 枠 1000・998・1001・1002：今：札
 
-Every open step now belongs to a helper that is still running, so there's nothing for me to start until one of them reports.
+The YouTube summary fix (frame 984) is in place in `yt-list.js`, and an independent check is now running on it. It takes effect from the next round; the run already going was left alone.
 
-- **Started:** the investigation into the 13:57–14:09 drop from 23 helpers to 5, which frame 1002 asks for.
-- **Step ledger:** each step now names the helper working on it and what it's doing, instead of the false "waiting on the cloud" mark. The cards wait for the checks to pass.
+- **Summary store read once per round.** In a made-up-value test, one round read the store once while fetching 24 videos; the old code read it twice in the same test.
+- **Fewer fetches at once after a failed batch.** When a whole batch of videos runs past the time limit, the next batch is halved, down to 2. Each successful fetch adds one back, up to the usual 6. The log line now shows the batch sizes, for example 6→3→2→2→3→4→4.
 
-Still running:
-- **Frame 1000:** the panel fix (v372).
-- **Frame 1001:** the build's check, the end-of-turn refill, and the YouTube summary fix (984).
-- **Frame 1002:** the step-mark build and the 23→5 investigation.
-- **Shelf items:** the #129 and #97 builds, the #75 permission-flag check, the #92 third check, and the #89, #91, #63 and #123–#132 assessments.
+The new code waits for the slowest video in a batch before starting the next batch; before, it started a new fetch whenever any slot freed up. On a normal round with no timeouts that could be slower, so I've asked the check to measure exactly that. If it is slower, that part gets fixed before this counts as done.
+
+To confirm it works, I'll read the log line from the next three real rounds.
 
 残り: frame 1001 items 4–7, frame 1002 items 1–3, 5 and the card, plus the 13 items from before.
