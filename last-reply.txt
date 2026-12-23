@@ -1,10 +1,20 @@
-刻: 2026-12-23 13:13:03
+刻: 2026-12-23 13:14:19
 件名: 枠 1000・998：今：0 本の異変
 
-Every open step in the current job is now waiting on a helper or a check, and each line in the step list says which. The stop check only accepts cloud or decision markers as waits, so they're all marked `[雲]`.
+The frame 1000 panel work is built as panel v371; nothing is pushed yet.
+
+- **What changes on screen:**
+  - In the frame list, running frames move to the top in bold blue marked 「走り中」 (running), and frames only waiting in line are dimmed.
+  - The panel head shows 「手元 N本・雲 N本・空き N.NGB（HH:MM）」: local helpers, cloud runs, free memory and when it was measured.
+  - Once that reading is more than 5 minutes old it turns yellow and says 「古い」 (stale).
+  - The existing buttons are unchanged, and the version is bumped in all five places.
+- **One gap the helper left:** the panel's own screen counts helpers, but the frame list the watcher (inbox-watch) builds for the bridge side is made before helper counts are added. That list only reflects the window's current job. Fixing it means changing the build order in inbox-watch.
+- **Free memory starts as 「空き ?」 in yellow:** the watcher writes the new free-memory field only after it restarts, so the value shows unknown until then.
+- **Running now:**
+  - The static panel check, detached because it takes over 2 minutes here. If it passes, I push panel v371 together with endat.js (#101) and check that the public `panel-ver.txt` shows v371.
+  - An independent check of the panel part, including whether that bridge-side gap stops it from meeting the done condition.
 
 Still running:
-- **Frame 1000:** the panel work.
 - **Frames 997/998:** the second check of the build fixes.
 - **Frame 993:** the parked-frame rework.
 - **Shelf #92 and #84:** the independent check.
