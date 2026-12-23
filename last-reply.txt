@@ -1,22 +1,22 @@
-刻: 2026-12-23 18:02:14
+刻: 2026-12-23 18:36:34
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006：今：中身の確かめと元の直し（下請け）
 
-The frame 1004 card is on the bridge. The second-PC setup is done as far as this PC can take it:
-- **The bundle:** 42.5 MB, 368 files, no secrets found.
-- **Test install:** into a separate folder under a different user name. Every path that matters was rewritten.
-- **Your part:** the steps on the second PC are in `reports/w1004.md`, section 5.
+The `queue-next.js` line for the Stop hook isn't in `settings.json` yet, for two reasons:
 
-The panel v372 commit went through this time. The push is running its checks, and the syntax check and the parts check have passed so far.
+1. **Its check isn't finished.** Its own tests now pass 25 of 25 (18:21) against the latest helper-counting script (`heiretsu-check.js`). But I changed that script again, and its fifth check is still running. `queue-next.js` depends on it, so I'm waiting for that result before calling it passed.
+2. **I can't write `settings.json` myself.** My edit was refused because writes to settings files outside the working folder are blocked. The red alarm now says it is waiting for your hand, not "needs a word from you".
 
-In frame 1001, the count by frame still raises an alarm it shouldn't. The cause is helpers whose owner can't be identified. I chose to read each such helper's own log and metadata, where its frame number is written later on. Holding back the alarm or subtracting those helpers from the count would have dulled the watcher instead. The fix is back with the builder.
+Once the check passes, add this line to `~/.claude/settings.json`. It goes in the second Stop group, right after the `stop-steps.js` entry:
 
-残り:
-1. Frame 1000: push result, public version, screenshot.
-2. Frame 1001: owner fix and its check, refill tests, the hook line (yours), the `inbox-watch` restart, the hour-long record, the card.
-3. Frame 1002: step-mark check, a real-run record, the card.
-4. Frame 1005: hook fixes, timings, the card.
-5. Frame 1006: close the two queue entries, the cause, the card.
-6. Frame 993: final run and card.
-7. Frames 997/998: card.
-8. Shelf: #97 (check running), #63 voices, the #128 scan, the commit for #121, #123 and #131.
-9. The 13 items from before.
+```
+{"type":"command","command":"node","args":["C:/Users/user/.claude/stop-gate.js","C:/Users/user/.claude/queue-next.js","stop"],"timeout":35}
+```
+
+After you add it, I'll record it working and close the red alarm.
+
+Other updates:
+- **Panel v372 is live.** It was pushed (commit `c7d9ee8a8f`), and the public `panel-ver.txt` returned 372 at 18:29.
+- **Second-PC guide is on the bridge (frame 1008).** All 8 steps are posted, with the exact commands to type. The VAIO-side role checks are still being built on copies. I'll post progress at 19:30, including whether the current bundle is fine to install now.
+- **14:25:40 cloud-run warning (frames 1007/1010):** it is still in `state.json` at 18:33, even after I cleared the cloud wait. A helper is tracing why and checking whether that run really ended. It is also checking whether `panel-check.js` covers the v370 panel changes.
+- **Stale 14:58 urgent alarm (frame 1006):** the fix is built and its check is running. The 04:26 item (frame 976) was already finished. The 14:58 item was started but isn't finished, so I won't mark it done.
+- **Still running:** checks on the step-mark fixes (frame 1002) and on a fix to a slow self-check script (shelf item #97); the hook speed-up for slow replies (frame 1005); and the secret scan (shelf item #128, cloud wait registered).
