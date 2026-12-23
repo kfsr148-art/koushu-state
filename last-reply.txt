@@ -1,13 +1,25 @@
-刻: 2026-12-24 01:56:32
+刻: 2026-12-24 02:06:38
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-`settings.json` is intact and the new line works.
+`git status` is taking longer than 30 seconds on this repo, so it's finishing in the background; I'll commit once it returns.
 
-- **File:** it parses as valid JSON, with every top-level setting still there. Saved 01:53:32.
-- **What changed:** compared with my backup from before (17:08 yesterday), the only difference is the Stop hooks. The new line was added after the existing `stop-steps.js` hook, in the same group, through the same `stop-gate.js` wrapper. Its timeout is 35 seconds, the same as the neighbouring hook.
-- **Scripts:** `queue-next.js` and `stop-gate.js` both pass a syntax check.
-- **Trial run:** I fed the exact command a test Stop event. It finished in 7.7 seconds, well inside 35, with exit code 0. It sent the turn back with "start the head of the queue: frame 972 (13 frames waiting, 2 helpers running)". That's frame 1001's intended behaviour, and it stops itself after 3 send-backs of the same message.
+**Queue item 130 is installed.**
+- **Backups:** `job-sync.js.bak-20261223-w983-130-9` and `ura-pick.js.bak-20261223-w983-130-9` in `~/.claude`.
+- **What changed:** I put in the fixed copy and checked that it differs from the live file only in the three intended places. Frame 1008's line was kept.
+- **Checks:** both files pass a syntax check. The result table shows the expected counts: 12 failed rows for scripts and 6 for the panel. The check for frame 986 returns "call the reviewer", as intended.
+- **Skill rule:** I added one line to the `mawashi` skill. It says when card-out calls a reviewer automatically, and that writing `--files` is what lets a frame skip the review.
+- **Not yet proven:** whether this lowers the cost per frame. That can only be measured once frames run through it.
 
-From now on, whenever I try to stop with frames waiting and helper slots free, I'll be sent back to start the next one. I'll take frame 972 from the queue next. Separately, queue item 130 passed its review, and I'll install it once queue item 91's review is back.
+**Queue item 91 failed its second check.** A builder is fixing it on copies:
+- The timing comparison used too few runs to tell whether it's slower.
+- Stale "waiting" rows in the ownership table would make every new frame queue behind the others.
+- Frames merged into one job never get closed.
+- Its install steps clash with frame 998's panel build.
+
+**Frame 972:** everything that can be done now is done. I closed queue issue #102 with a comment. Its condition only asked for a demonstration on test values, and that passed. The remaining part is to see a real cloud wait whose run number couldn't be picked up clear itself. None has happened since 12-22, so it waits for one.
+
+**Frame 998 panel:** the builder is still working. I recorded why the step can't be split (it's one build on one file), which answers the repeating stall alarm.
+
+**Hook housekeeping:** I marked the 24 finished helpers handled, each with a note of what followed.
 
 Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
