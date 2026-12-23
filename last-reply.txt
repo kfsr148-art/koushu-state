@@ -1,9 +1,11 @@
-刻: 2026-12-24 03:55:18
+刻: 2026-12-24 04:00:48
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The stall monitor flagged step 42, the frame 998 panel work: no progress for 53 minutes and about 12% more usage. I recorded that it can't be split. One builder is fixing a single panel copy through repeated reviews, and two helpers editing the same file would collide. The builder is on its third fix now; if the fourth review fails again, I'll stop and put what's been done so far on a card.
+The stall monitor flagged step 42 again, now at 58 minutes. That's the frame 998 panel, which isn't stuck: it's in its fourth independent review. I relabelled the step to show that, and cleared the inbox item. If the panel fails this review, I'll stop it and write what's done so far on a card.
 
-- **Queue item 91:** the second fix passed all 35 of its tests and is now in its third review.
-- **Frame 978:** the restart fix is installed, and 05:30 is its first real run.
+The background job that just finished was the earlier commit check; its push was already confirmed.
+
+- **Queue item 91:** third review is running.
+- **Frame 978:** the 05:30 restart will be the first real run of the fix.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
