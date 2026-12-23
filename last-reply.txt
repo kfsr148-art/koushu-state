@@ -1,16 +1,13 @@
-刻: 2026-12-24 00:56:27
+刻: 2026-12-24 01:01:06
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 91 is built on copies and passes 19 of 19 tests. When a frame arrives, it now records which files the frame touches and which frames it must wait for. Those links show up in the detail list and on the panel. The lines item 130 is changing and the frame 1008 line are untouched; the builder confirmed this byte for byte.
-
-Two notes for the install:
-- **Order matters.** The new `frame-owner.js` has to go in before `job-sync.js`. Otherwise new frames stop being taken in.
-- **Refused command.** One of the builder's commands was refused by the safety check, a `grep` across all of `~/.claude`. The builder didn't retry it another way.
-
-The full test suite is now running in the background, and a checker is reviewing the build in parallel.
+Queue item 130's eighth fix is in, and it's now in its ninth check.
+- **The fix:** one line. A job with no title is now written as "（件名なし）" instead of leaving the job-name column empty.
+- **Tests:** 81 of 81 pass in a single clean run. Both new tests fail on the previous version, as they should.
+- **Also checking:** item 91 changes nine other places in `job-sync.js`. The checker is confirming the two changes can go in either order without breaking each other.
 
 Still running:
-- **Queue item 130:** its eighth fix.
+- **Queue item 91:** its full test run and its first check.
 - **Frame 998:** its Hacker News fix.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
