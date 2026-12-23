@@ -1,38 +1,22 @@
-刻: 2026-12-23 16:26:30
+刻: 2026-12-23 16:34:10
 件名: 枠 1000・998・1001・1002・1003・1004・1005：今：1004 洗い出しの表
 
-Frame 1003 is answered and its card is on the bridge. The panel helper wasn't slow on its own: every helper running at the same time was just as slow. The machine is heavily loaded, but the longest waits happen before commands even start, so CPU load alone doesn't explain them.
+The static panel check is running again in the background. It now passes the one item that failed last time. If the whole check passes, I'll commit and publish panel v372 and confirm the public version number.
 
-**What the measurements showed (frame 1003):**
-- **Same shape across helpers:** about 90% of each helper's time went to waiting for tool calls to return. The median tool call took 32–38 seconds for all three helpers measured.
-- **Wait before commands start:** commands with a 30-second limit took 6 to 12 minutes, with no timeout message. The worst single call took 22 minutes, about 18 of them before the command ran. I think it's the permission check or a queue, but that isn't confirmed.
-- **CPU:** averaged 77% and peaked at 100% over 5 minutes. Defender appeared among the top five processes in 28 of the 30 samples. I haven't touched it.
+That failure had been caused by frame 1002's new step mark for helper-owned steps. The panel's watcher scripts now accept that mark, while the check itself was changed to recognise it. That check still requires the four existing marks.
 
-**Why the count fell from 23 to 5 (frame 1002):** it didn't really fall. The counter dropped helpers that had been running for 30 minutes, even though they were still working. At those times the real counts were 25, 16 and 16. Of the 17 "helper dropped" alerts, 16 were helpers that later returned normally, and the last was still running at 15:58. A fix that counts helpers by when their work log last changed is being built.
+Two other scripts, `state-decide.js` and `endat.js`, still don't recognise the new step mark. As a result, the step counts the background watcher writes for the panel can drift. The panel's own done/not-done tally isn't affected. This gets added to the frame 1002 fix once its current check comes back.
 
-**The 14:58 urgent alarm:** frame 1000 had sat on one step for 120 minutes. That was the panel helper's two-hour run, which returned around 15:4x. I've closed the alarm with that reason in the log.
-
-**Panel v372 (frame 1000):** the static panel check now fails only one item, a text mismatch in a section shared by three watcher scripts. It's being fixed before I commit and publish.
-
-**Frame 1001:** the second check failed on two points, and both fixes are with the builder.
-- **The nudge stops for good.** One leftover open line in the inbox keeps it silent forever. The fix: only hold back when the newest such line is open and under 10 minutes old.
-- **Helpers miss their frame.** Helpers that don't name their frame in the usual text are still counted as available work. The fix reads the frame number that the helper's start record already carries.
-- The per-minute alarm still won't run until I restart `inbox-watch`. I'll do that once the helpers editing that file have finished.
-
-**New frames, now running:**
-- **Frame 1004 (second PC, due 20:00):** one helper is building the inventory and three scripts: one packs the bundle, one installs it on the second PC, and one checks the install. Keys and login files stay out of the bundle.
-- **Frame 1005:** one helper is timing my own long replies, the slow hook calls, and the two leftover "waiting on 1 shell" helpers.
-
-The ledger audit found frame 970 missing from the work ledger, but its card is on the bridge (12-22 17:32), so it was received and finished. No action needed.
-
-Checks running now: the YouTube summary fix (third round), the step-mark build, and the #121 and #123 builds.
+Still running:
+- **Checks:** frame 1001 (third round), the end-of-turn refill (second round), the YouTube fix (third round), the step marks, and #121 and #123.
+- **Builds:** the corrected helper counting, the frame 1004 bundle for the second PC (due 20:00), and the frame 1005 investigation.
 
 残り:
-1. Frame 1000: fix the last static failure, then commit, publish, and take the screenshot.
-2. Frame 1001: the second-round fixes, restarting `inbox-watch`, the hour-long count record, the 984 result, and the card.
-3. Frame 1002: the counting fix, the step-mark check, a record of a real step changing by itself, and the card.
-4. Frame 1004: all six items, due 20:00.
-5. Frame 1005: all five items and the card.
-6. Frame 993: the final test run, then the card.
-7. Frame 997/998: the panel list and buttons, then the card.
-8. The 13 items carried over from earlier.
+1. Frame 1000: static result, then commit, publish and screenshot.
+2. Frame 1001: third check, restart `inbox-watch`, the hour-long record, the 984 result, and the card.
+3. Frame 1002: the counting fix, the step-mark check, a real-run record, and the card.
+4. Frame 1004: six items, due 20:00.
+5. Frame 1005: five items.
+6. Frame 993: the final run and the card.
+7. Frames 997/998: the panel list and the card.
+8. The 13 items from before.
