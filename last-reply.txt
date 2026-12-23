@@ -1,17 +1,15 @@
-刻: 2026-12-24 01:05:16
+刻: 2026-12-24 01:07:06
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 91 passes its full test run (19 of 19) but failed its first check. I've sent it back with five fixes:
-- **Install order:** if the new `job-sync.js` meets the old `frame-owner.js`, taking in frames stops, and so does the panel's once-a-minute footer count. The new code will check before loading the file, and skip the new part if it isn't there. The report will also say what order to install and roll back in.
-- **Guessed files:** even without the new options, it guessed a frame's files from its wording. Those guesses changed which frames could start in parallel. I've decided guesses are only shown in the new "links" line. Only files listed explicitly affect scheduling.
-- **Timing:** no one has measured whether taking in a frame, which takes 3 to 13 seconds, could exceed the 13-second limit. The builder will write a timing script comparing the old and new versions, and I'll run it.
-- **Tests:** two tests only checked that some text was present. They'll now check the panel's actual output, and confirm the real ledger files are untouched.
-- **Outdated note:** one note in the report says item 130 isn't installed. The first version of 130 already is, so that note gets corrected.
+Queue item 130 failed its ninth check on two edge cases, and I've sent it back with three small fixes:
+- **Failed load:** if a helper file fails to load, a log line is still written without the job-name column. That reopens the gap the eighth fix closed. The "no title" fill-in will now apply even when that file fails to load.
+- **Two untitled jobs:** two different jobs with no title match each other exactly, so one's pass clears the other's failure. I've decided a pass from an untitled job clears nothing. That errs towards running the check.
+- **Stray tabs:** a tab in a frame title can still shift the log columns. It will be swapped for a space, as was already done elsewhere.
 
-The checker confirmed items 91 and 130 change different places in `job-sync.js`, so they can go in either order. Showing the links on the panel still needs a check on your iPhone after install.
+Everything else passed. Earlier fixes still hold, the install steps match the live file, and items 91 and 130 can go in either order.
 
 Still running:
-- **Queue item 130:** its ninth check.
+- **Queue item 91:** its first-check fixes.
 - **Frame 998:** its longer test stages.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
