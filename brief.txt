@@ -9,6 +9,6 @@ rl: s 21% sr 17:00 w 38%
 fable: 0% リセット 12/28 20:00（API 13:04）
 card: 12/23 11:43:56 🪟 枠の財布を越えた（枠 994（12-23 … / 「枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の…
 ura: 下請け3本動作中（993: parked fr…・Verify shelf #…・Recheck 997/99…）／直近 13:12 Build 997 di… 終、13:09 Verify 1000 … 終、13:08 Shelf #92 th… 終／雲 雲で回す 走行中（12:55〜）・直近 13:07 公開の後の…
-reply: 2026-12-23 13:12:15 枠 1000・998：今：0 本の異変
-replyBody: The 997/998 fixes are done, and all 8 test stages pass, including 2 new ones. A second independent check of them is running now. - **Shelf leak fixed:** the seen-items list now c
+reply: 2026-12-23 13:13:03 枠 1000・998：今：0 本の異変
+replyBody: Every open step in the current job is now waiting on a helper or a check, and each line in the step list says which. The stop check only accepts cloud or decision markers as wait
 wait: 5
