@@ -1,11 +1,11 @@
-刻: 2026-12-24 04:29:13
+刻: 2026-12-24 04:30:14
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The notice watcher (`watch-notify`) had stopped for 7 minutes; the monitor restarted it at 04:26 and it came back up fine. I'll note it on the next card, as I did for the restarts at 02:36 and 03:03 (10 and 17 minutes).
+That notification was the slow search for the panel part files finishing. I'd already found and checked those files, so nothing changes.
 
 Still running:
-- **Frame 998:** the panel check runs until about 04:43. Then I commit, push, and confirm the public version 373.
+- **Frame 998 panel check:** runs until about 04:43.
 - **Queue item 91:** its third fix is with the builder.
-- **Frame 978:** the restart fix gets its first real run at 05:30.
+- **Frame 978:** the 05:30 restart will be the fix's first real run.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
