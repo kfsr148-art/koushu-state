@@ -1,14 +1,20 @@
-刻: 2026-12-24 01:01:06
+刻: 2026-12-24 01:02:06
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 130's eighth fix is in, and it's now in its ninth check.
-- **The fix:** one line. A job with no title is now written as "（件名なし）" instead of leaving the job-name column empty.
-- **Tests:** 81 of 81 pass in a single clean run. Both new tests fail on the previous version, as they should.
-- **Also checking:** item 91 changes nine other places in `job-sync.js`. The checker is confirming the two changes can go in either order without breaking each other.
+Frame 998's Hacker News fix is done:
+- **The fix:** Ask HN posts with no link keep their ID now, so they no longer collapse into one.
+  - Before, 2 of 6 posts vanished with no reason given.
+  - Now all 6 stay, and the three Hacker News posts each have their own ID.
+  - Addresses from other sites are unchanged.
+- **Crash test:** a crash between saving the posts and saving progress now leaves no duplicates (114 items, 114 IDs).
+- **Duplicate shelf issues:** before creating a shelf issue, the script now checks whether one for the same post is already open. In a test where the create command was killed, only 1 issue was created.
+- **Known limit:** after such a crash, the "N new posts this run" count in the notice can come out low. The overall total is still right. I'm leaving this as a known limit, and it's written up in the report.
+
+The eight longer test stages run past the 30-second limit, so they're running in the background now. They use test data only: no real GitHub issues or notifications. If they pass, a fifth check follows.
 
 Still running:
+- **Queue item 130:** its ninth check.
 - **Queue item 91:** its full test run and its first check.
-- **Frame 998:** its Hacker News fix.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
 Two things need you:
