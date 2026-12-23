@@ -1,16 +1,35 @@
-刻: 2026-12-24 07:07:21
+刻: 2026-12-24 07:22:12
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-Panel v374 is still not committed. The 2nd attempt failed before doing anything: the PowerShell script was saved without a UTF-8 BOM, so Windows PowerShell misread the Japanese text. I rebuilt it with a BOM, confirmed it parses with 0 errors, and started a 3rd attempt with its wait registered (expected around 07:30). As before, it waits for git to go idle, lets the existing push code clear the stale lock, then commits and pushes.
+Panel v374 is still not committed or pushed, so the public panel is still 373. I need one decision from you to finish it.
 
-I also started a helper on 枠 984 (summarize the 「クロード用3」 YouTube playlist, then find similar videos). It will judge each condition from the past records. It won't start any cloud run itself and won't touch the real scripts or git. Results go to `reports/w984-fin.md`.
+**Your decision:** may I remove the stale, empty `.git/index.lock` in the game repo, or should the 20-second commit cap in `~/.claude/git-push.ps1` be raised? Removing the lock counts as deleting a file under the rules, so I haven't done it.
 
-The inbox is clear: the "start the next helper" item, the finished static check and the failed 2nd attempt are all marked done.
+Why it's stuck:
+- **Attempt 1:** the slow `git status` at the end of my own script held the lock, so the cleanup didn't run.
+- **Attempt 2:** failed because my script had no UTF-8 BOM (my mistake, fixed from attempt 3 on).
+- **Attempts 3 and 4:** the existing cleanup removed the stale lock and staging worked. Then the commit ran past `Git-CommitPush`'s 20-second cap and was killed, leaving a new lock each time (07:13, 07:19). Other git commands return in about a second, so only the commit is slow. My guess is a cold git cache after the restart, but I haven't confirmed it.
 
-残り6件
-1. 棚91: once the commit and push land, confirm the cloud check and that the public `panel-ver.txt` returns 374. Then record the live run and write the card.
-2. 枠 984: waiting on the helper's results.
-3. 枠 972: close its row in the job ledger through `job-sync`, then watch for a real red alert and whether it clears on its own.
-4. 枠 978: check the 12-25 05:30 restart in `reboot.log`.
-5. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
-6. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
+I've stopped retrying, logged the stall in `tomari.js`, and posted a card on the bridge with the same question.
+
+**Urgent alarm (07:16):** it reported "two failed 枠 998 runs". Those were my v374 commit attempts 2 and 3, filed under the bundled job's frame; the card above covers it.
+
+**枠 984 (summarize the 「クロード用3」 playlist, then find similar videos):** the helper checked the past records, and only 1 of the 4 conditions fully passes:
+- `yoten.md` is up to date: passed.
+- No links or list IDs in the public repos: passed.
+- The bundled summary (`yoten-tabane.md`) hasn't been updated since 12-22 and has nothing from list 3: failed.
+- The per-list table and the leads list haven't been done yet.
+
+The last 10 cloud runs all succeeded. I've started the count for list 3 in the background (expected around 07:30) and registered its wait.
+
+The inbox is clear.
+
+残り8件
+1. 棚91: once you answer, clear the lock, commit and push v374, confirm the cloud check and that the public `panel-ver.txt` returns 374, record the live run, and write the card.
+2. 枠 984: read the list 3 count and put the table in `reports/w984-fin.md`.
+3. 枠 984: add list 3 and the leads list to `yoten-tabane.md`.
+4. 枠 984: retry the 71 skipped videos, and put on the card how many still failed and why.
+5. 枠 972: close its row in the job ledger through `job-sync`, then watch for a real red alert and whether it clears on its own.
+6. 枠 978: check the 12-25 05:30 restart in `reboot.log`.
+7. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
+8. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
