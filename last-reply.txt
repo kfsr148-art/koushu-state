@@ -1,12 +1,15 @@
-刻: 2026-12-23 20:48:53
+刻: 2026-12-23 20:51:15
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-The "close and write cards" step had reopened after an old check (the role-check fix's third) finished. I've handed it to the seventh check of the role-check install steps (frame 1008), which is running now. It reopens once that check returns, and the closing cards come after.
+The step-mark fix (frame 1002) is back from its sixth round of changes, and its sixth check has started.
+- A step is no longer counted as "lost" when only its helper note changes.
+- When a helper finishes, only an exact match of its name, or of its internal ID, can reopen a step. A partial match is left for the 60-minute yellow warning.
+- All 34 tests passed.
 
-Being fixed:
-- step-mark readers (frame 1002): sixth round
-- shelf #127: re-running its tests and saving the results
+Being checked:
+- second-PC role-check install steps (frame 1008), seventh check
+- hook speed-up (frame 1005)
 
 Still running:
-- hook speed-up check (frame 1005)
-- shelf #128 secret scan
+- shelf #127, re-running and saving its tests
+- the shelf #128 secret scan
