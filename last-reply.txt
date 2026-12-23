@@ -1,12 +1,8 @@
-刻: 2026-12-24 02:43:37
+刻: 2026-12-24 02:52:44
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015：二代目の予定の仕事が全部有効になった。一代目とぶつからないか
 
-The commit redo hasn't finished yet. Four helpers are running:
-- the restart-hold fix for frame 978
-- the second review of frame 998's panel
-- the second-PC task table for frame 1015
-- the fix for queue item 91
+The diff is just the three intended changes. If the turn's timestamps are missing, the code treats the turn as fresh and still holds the restart, so it fails on the safe side. I'll install once the review passes, well before 05:30. The backup and install steps are ready.
 
-The frame 998 panel check is also running in the background, next to the commit. I'll pick each up as it reports.
+Frame 998's panel is back with its builder for the second fix (the dropped retry and proving the tests). The panel check on the fixed copy, the commit redo, the second-PC table for frame 1015, and queue item 91's fix are all still running.
 
 Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
