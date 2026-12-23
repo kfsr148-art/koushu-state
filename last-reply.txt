@@ -1,24 +1,17 @@
-刻: 2026-12-24 00:51:53
+刻: 2026-12-24 00:56:27
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-**Queue item 112b has passed its tests:**
-- **New copy:** 35 of 35 pass.
-- **Old copy:** fails exactly the six tests the builder predicted, so the tests do catch the bug.
+Queue item 91 is built on copies and passes 19 of 19 tests. When a frame arrives, it now records which files the frame touches and which frames it must wait for. Those links show up in the detail list and on the panel. The lines item 130 is changing and the frame 1008 line are untouched; the builder confirmed this byte for byte.
 
-It's ready to go into the live `inbox-watch.ps1` after the next bridge bell confirms the frame 1008 install.
+Two notes for the install:
+- **Order matters.** The new `frame-owner.js` has to go in before `job-sync.js`. Otherwise new frames stop being taken in.
+- **Refused command.** One of the builder's commands was refused by the safety check, a `grep` across all of `~/.claude`. The builder didn't retry it another way.
 
-**Frame 998's sorting step has failed its check:**
-- **The bug:** Hacker News posts with no link, such as Ask HN, all reduce to the same address. Every one after the first is dropped as a duplicate, and no reason is recorded.
-- **Why the tests missed it:** they only used posts with links.
-- **What passed:** the three no-duplicates checks, including a run that dies halfway and is retried.
-
-A builder is fixing it on the files, after taking a backup. It will add tests for posts without links and for a crash between saving items and saving progress. It's also looking at a related risk: if creating a shelf issue times out, a retry could create the same issue twice.
-
-**Not yet in git:** the files for frames 997 and 998 have never been committed. That's where the earlier unexplained changes to `horidashi.js` came from. I'll commit them once the check passes.
+The full test suite is now running in the background, and a checker is reviewing the build in parallel.
 
 Still running:
 - **Queue item 130:** its eighth fix.
-- **Queue item 91:** being built on copies.
+- **Frame 998:** its Hacker News fix.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
 Two things need you:
