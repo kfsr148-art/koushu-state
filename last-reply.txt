@@ -1,12 +1,12 @@
-刻: 2026-12-24 00:47:48
+刻: 2026-12-24 00:49:30
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-I've marked the stalled step in the ledger as handed to a checker, so the alarm should stop.
-
-**Budget alarm:** frame 1006 (clearing the leftover red alarm) has gone over its budget. It was estimated at 8.8% of weekly usage and has used 22.1%. Weekly usage overall went from 37.3% to 59.4% over that time. Most of that went to the many rounds of checks on queue items 130 and 112b, which run on the same ledger. Work carries on. I'll put the usage figure on the next card, as the rules require.
+Queue item 130 failed its eighth check, but on one narrow case. The checker tried every other combination and found no other gap.
+- **The gap:** if a job's title is just a frame number, such as "枠 983", the job-name column is left empty. A pass from that job then clears every failure under the same frame number.
+- **The fix:** new log lines never leave that column empty. A job with no title is written as "（件名なし）" and matched exactly like any other title. Only log lines from before the fifth fix will lack the column.
+- **Next:** one more test covers that case. I've also asked for the test log to come from a single clean run. Last time two tests were re-run and added afterwards.
 
 Still running:
-- **Queue item 130:** its eighth check.
 - **Frame 998's sorting step:** a checker is looking for its records.
 - **Queue item 91:** being built on copies.
 - **Queue item 112b:** its tests against the old and new copies.
