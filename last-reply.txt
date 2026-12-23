@@ -1,19 +1,10 @@
-刻: 2026-12-24 05:23:17
+刻: 2026-12-24 05:25:23
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-Frame 998 is done. Panel version 373 is live on the public site, and its card is on the bridge. The cloud screen-check results haven't been read yet. The panel's place list will show 0 at first, because the real place list doesn't exist yet. Checking the button and the shelve action on the real device is up to you.
-
-**Ledger mistake:** I marked the wrong row in the job ledger. Row 42 is the merged job's closing card, not the panel, and I relabelled it and marked it done. It isn't done, and `job-sync` has no command to undo a step. I logged it in the stall log as `w1000-row42`. The closing card will still go out, with a line noting the mix-up. The panel's real rows (9 and 11) are now marked done.
-
-**Queue item 91:** the builder stopped at the 05:20 cutoff before the 05:30 restart and saved its handover note. Two of the three fourth-review problems are fixed and their tests pass:
-- **Wrongly closed frame:** the cleanup now skips parked frames, so frame 999 stays open.
-- **Queue blocking:** a frame with no files listed no longer blocks frames that do list files.
-- **Timing (unfinished):** run the same way as the original comparison, the slowdown was 0.1 s, not 1.8 s. The cause of the 1.8 s is still unknown.
-
-Its report is still unfinished, and the next test run will have 37 tests.
+I cleared the "start the next waiting frame" item without starting a helper. The 05:30 restart is 5 minutes away, and the 05:20 cutoff blocks new work, so any helper started now would run into the restart. After the restart I'll pick up queue item 91 from its handover note and check that the restart happened.
 
 Remaining:
-1. Queue item 91: after the restart, finish the report, run the 37 tests, then a fifth review.
+1. Queue item 91: finish the report, run the 37 tests, then a fifth review.
 2. Frame 978: confirm the 05:30 restart from the 05:40 log.
 3. Frame 998: read the cloud screen-check results.
 4. Merged job: the closing card, including the row-42 mix-up.
