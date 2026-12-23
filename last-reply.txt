@@ -1,18 +1,23 @@
-刻: 2026-12-23 13:29:05
-件名: 枠 1000・998：今：0 本の異変
+刻: 2026-12-23 13:40:28
+件名: 枠 1000・998・1001：今：棚をまとめて起こす
 
-The 997/998 helper fixed the missing notice, and all 10 of its test stages pass. A third independent check of the build side has started.
+Frame 1001 is received and underway: 21 helpers are running now, up from 5 at 13:25.
 
-- **Closing step:** a new step runs after every dig, even when a leg failed. It sends "not exhausted yet" once if no notice has gone out for that press yet.
-  - In the made-up-value tests it fired once when every leg failed before the dig started, when the last leg failed mid-page, and when a press dug nothing.
-  - It stayed quiet when a leg had already sent the notice and when the dig had finished.
-- **Time limit per leg:** before each fetch and each wait, a leg checks whether the fetch, or the wait plus the fetch, still fits in its time. If not, it leaves that source for the next leg. In the test, the 60-second wait for Qiita moved to the next leg instead of being slept through.
-- **One case can send two notices:** if a leg sends its notice and then fails while pushing its record, the closing step sends again. The helper chose two notices over none; I've asked the checker whether that fits the "notify once at the end" rule.
+Launched at about 13:39:
+- **Shelf idea assessments, 13 of them:** #74–#77 and #104–#112. Each only writes its own report.
+- **Two cause investigations:** why the count fell from 10 to 4 at 12:53–12:57, and why the YouTube summary runs on the cloud (frame 984) come in sparse batches.
+- **A build helper for the frame's mechanism:**
+  - a per-minute check that raises an alarm after 5 minutes of startable waits;
+  - an idle-wake nudge to start the next queued job when the count drops;
+  - a per-minute log of the count and the startable waits, for the hour-long record the frame asks for.
+- **Three repeat checks:** the frame 993 alarm fix, and shelf items #92 and #84.
 
-Still running:
-- **Frame 1000:** the static panel check and the panel's independent check.
-- **Frame 993:** the fix for the parked-frame case where a helper has no progress log.
-- **Shelf #92 and #84:** their fixes.
-- **Frame 972:** its tagged cloud run.
+Two helpers were already running: the panel fix (frame 1000) and the dig notice fix (997/998).
 
-残り: the same 13 items as before.
+A queue of 15 more shelf assessments is ready in `~/.claude/sub-queue.tsv`. As each helper finishes, I start the top of the queue before reading what it returned.
+
+Shelf items #113–#120 aren't closed yet. The frame says to card and close them because their assessment is done; I'll do that from `w998-ten.md` once the counts are steady.
+
+The 997/998 third check failed on one point. If a dig step sends its notice and then fails to push its record, a second, contradicting notice goes out, and the failed push doesn't even show as a failure. It's back with that helper: a failed push will now count as a failure, and only a step whose push worked will send.
+
+残り: frame 1001 items 2–7 and the card, plus the 13 items from before.
