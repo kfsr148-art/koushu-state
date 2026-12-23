@@ -1,20 +1,23 @@
-刻: 2026-12-24 07:30:41
+刻: 2026-12-24 07:31:44
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-枠 984 is done except for one item: the 71 given-up videos get one more try on the next scheduled list run, and I'll count what still fails after that. I posted the card to the bridge.
+The "start the next helper" alert came in again, but the queue is empty. The frames still marked as waiting (988–999) are mostly parked jobs, and several look already built. CLAUDE.md, for example, already includes 991–995.
 
-1. **The list 3 table** is in `reports/w984-fin.md`. Two counts of videos waiting to retry disagree, 11 against 8. They covered different scopes (all lists vs. list 3 only) at different times. Nobody has matched them video by video, so which one is right is still unknown.
-2. **The summary file** (`senko/yoten-tabane.md`) now has the list 3 section and a leads list at the end. That's 56 new videos out of the 61 newly usable, with no links or list IDs. It's pushed to koushu-state (`676a28baf`).
-3. **The 71 given-up videos:** I removed the one-time-retry mark `_w990` from `yt-list-state.json`, after backing it up as `yt-list-state.json.bak-20261224-984`. On its next run, the scheduled list job (`ClaudeYtList`) gives those 71 one more try. Starting the cloud workflow directly wouldn't work: it has no input files to run on.
+So rather than starting each one blind, a read-only helper is now checking the records. It will sort each frame into one of four groups:
+- done, card included
+- built, but no card yet
+- partly built
+- not started
 
-`reports/w984-fin.md` is not committed, because the game repo is still blocked by the stale lock.
+The inbox is clear.
 
 **Your decision (still open):** may I remove the stale, empty `.git/index.lock` in the game repo, or should the 20-second commit cap in `~/.claude/git-push.ps1` be raised? Until then panel v374 and three reports (`w972-fin.md`, `w978-fin.md`, `w984-fin.md`) stay uncommitted, and the public panel stays at 373.
 
-残り6件
+残り7件
 1. 棚91: once you answer, clear the lock and commit and push v374 with the three reports. Then confirm the cloud check and that the public `panel-ver.txt` returns 374, record the live run, and write the card.
-2. 枠 984: after the next `ClaudeYtList` run, count how many of the 71 still failed and why, and put that on a card.
-3. 枠 972: close its row in the job ledger through `job-sync`, then watch for a real red alert and whether it clears on its own.
-4. 枠 978: check the 12-25 05:30 restart in `reboot.log`.
-5. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
-6. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
+2. Frames 988–999: waiting on the helper's sorting, then handle each one according to its group.
+3. 枠 984: after the next `ClaudeYtList` run, count how many of the 71 still failed and why, and put that on a card.
+4. 枠 972: close its row in the job ledger through `job-sync`, then watch for a real red alert and whether it clears on its own.
+5. 枠 978: check the 12-25 05:30 restart in `reboot.log`.
+6. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
+7. 棚91: add a line to the "これまで崩れた所" log in `docs/buhin/panel-okurenai-hikae.md`.
