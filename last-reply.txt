@@ -1,13 +1,20 @@
-刻: 2026-12-24 05:34:05
+刻: 2026-12-24 06:25:29
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-Frame 978's fix worked: at 05:32:09 the restart check found nothing holding it back ("三つとも空" – all three hold checks empty). So it went ahead at the first slot instead of putting it off. It saved where the work stopped to `reboot-resume.txt` and put a line in the inbox. The machine is going down now, which the 05:40 log will confirm. Nothing is in progress that the restart can cut off.
+I worked through all 12 unprocessed inbox items. 11 are closed. The 12th, the 棚91 test run, is still going, and its wait is registered.
 
-After it comes back up:
-1. Queue item 91: finish its report from the handover note, run the 37 tests, then the fifth review.
-2. Frame 978: write a short card confirming the restart.
-3. Frame 998: read the cloud screen-check results.
-4. Merged job: the closing card, noting the row-42 mix-up.
-5. Second PC: the frame 1015 fixes need someone at that machine.
+1. **枠 998 (panel v373: "置き場 N件" button, top 10 list, "棚へ" button per row):** the cloud check and deploy passed, and the public panel-ver.txt returns 373 (read with a cache-buster). I posted the 枠 998 card to the bridge. Two of its conditions are marked not yet run:
+   - Whether pressing "棚へ" actually moves a row to the shelf needs a real-device check.
+   - "No delete button" comes from the earlier review notes; I didn't reopen panel.html to confirm it.
+2. **棚91 fix 4 (paused at 05:20):** I sent the brief out again and the helper finished it. It corrected the timing section and added the comparison of the four measurements in w983-91.md. It also rebuilt 3 patches; `node --check` and the comparison against the real files both passed. The 37-test run is now going in the background, expected to finish around 06:55. The cloud-wait ledger will wake me when it ends. If the last line reads "計 37・PASS 37・FAIL 0", the 5th review comes next.
+3. **Closed without action:**
+   - All 4 "start the next helper" items: the queue is empty.
+   - Both "段 42 not moving" items: that step is already marked done.
+   - Both "panel shows working while the window is stopped" items: the window is working again now.
+   - The tameshi91 item: replaced by item 2.
 
-Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
+I couldn't close the whole job with card-out because 9 cloud-wait steps are still open (枠 1000, 1002, 1004, 1005). The helpers those steps were waiting on ran in the previous session and are gone. Starting them again is a separate job.
+
+残り2件
+1. 棚91: read the result of the 37-test run (back around 06:55), then run the 5th review.
+2. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write their cards.
