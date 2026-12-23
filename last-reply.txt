@@ -1,26 +1,13 @@
-刻: 2026-12-24 03:12:13
+刻: 2026-12-24 03:14:40
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-I installed the frame 978 restart-hold fix at 03:06, after the independent review passed. Earlier the hold kept a crashed window's leftover turn mark as a reason to delay, so the restart could be put off all morning. Now that mark stops holding the restart after 30 minutes without activity. A wait that has hung locally stops holding it 60 minutes past its expected end, or 180 minutes after it was set. On a fake 624-minute-old leftover it now reports a dead wait and lets the restart go ahead. The first real test is the 05:30 restart this morning.
+I cleared the inbox: the frame 978 review result, which was already on the card, plus two older review results that had been handled but not ticked.
 
-- **Frame 1015, second PC:** card posted. 4 of the 23 scheduled tasks should be off on the second PC:
-  - `ClaudeShadowRun` runs the same `koushu-ops` issues as VAIO;
-  - `ClaudeDailyReboot` restarts a machine that was meant to stay up;
-  - `ClaudeEdgeSweep` closes the user's Edge every morning;
-  - `ClaudeSweepChecks` is off on VAIO and was wrongly switched on.
-  
-  The black window comes from `claude-loop.cmd` pointing at `C:\Users\kokoa\.local\bin\claude.exe`, which isn't there. I've changed `ireru.ps1` so future installs leave those 4 tasks off; it hasn't been run on the second PC yet.
-- **Frame 1016:** you said you won't type anything on the second PC, so I'm no longer giving commands to type there. A helper is checking whether a way already exists to fix it from VAIO. The main candidate is that `ClaudeShadowRun` fetches issues from GitHub and runs them. The catch: with `claude.exe` missing, it may not be able to run.
-- **Commit:** pushed as `451b7890fe` after leaving out 5 test files that contained a fake ntfy address shape; the secret check then passed.
-- **Still running:**
-  - frame 998 panel: the third review is running;
-  - frame 998 panel: the panel check on the copy is not finished;
-  - queue item 91: its second fix is still being worked on.
+Still running:
+- **Frame 1016:** a helper is checking whether the second PC can be fixed from VAIO without anyone typing there.
+- **Frame 998 panel:** the third review is going, and the panel check on the copy hasn't finished.
+- **Queue item 91:** the second fix is still being worked on.
 
-Remaining:
-1. Frame 1016: find a fix path with no typing on the second PC.
-2. Frame 998: third review, then install and confirm the public panel shows version 373.
-3. Queue item 91: second fix, then its third review and install.
-4. Frame 978: confirm the 05:30 restart happened, from the 05:40 log.
+The frame 978 restart fix is installed. Whether the 05:30 restart actually goes through will show in the 05:40 log.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
