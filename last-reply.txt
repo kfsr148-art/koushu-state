@@ -1,14 +1,29 @@
-刻: 2026-12-23 09:57:44
+刻: 2026-12-23 10:08:12
 件名: 枠 986：棚を枠で受けたら自動で枠の残りへ
 
-Four shelf helpers are running (#127, #126, #125 and #124), the last started at 09:52. Nothing is waiting on you.
+As of 10:07, five helpers are running with 2,892 MB of memory free and the CPU at 100%. Nothing is waiting on you.
 
-Shelf #132 needed no code changes because frames 965 and 986 had already built it. Its counts match GitHub: shelf 1, ideas 0, and 43 left under frame 983, for 44. The only open item is a screenshot of the two lists on the panel, which nobody has taken yet.
+**Shelf #127 (red alarm that frames run one at a time):** fixed.
+- About half of those alarms were miscounts. The check counted frames you had stopped, frames waiting for a set time, and frames returned to the shelf whose ledger row was still open as frames that could run.
+- The alarm text was also wrong: it said a cloud run had failed. It now says frames are not being run side by side.
+- The other half were real: frames 953–957, 964 and 965 could have run side by side, and their alarms stay.
+- Three made-up tests passed.
+
+**Shelf #124 (Senko's handover sheet and frame numbering):** no code changes were needed.
+- On three real frames (987, 989, 990), the handover sheet was rebuilt 2–14 seconds after each was received, and the numbers moved correctly.
+- One gap: the 09:42 bell has no entry in the handover log. The helper guessed the run ended partway but did not confirm it.
+
+**Running now:**
+- shelf #126 (the per-minute watcher keeps stopping);
+- shelf #125 (frame 967's leftovers);
+- shelf #123 (refusals checked against bridge receipts);
+- shelf #121 (recheck frames marked done);
+- an independent check of #127 and #124.
 
 Remaining:
-1. 983 / 988 / 990: four shelf helpers running (#127, #126, #125, #124); #128's long scan; #132's screenshot; check #129 after the 12-24 04:10 run; the remaining ~34 items, as memory allows; find why 984 slowed down
-2. 989 / 991: more measurements → update 「同時 3 本」 in CLAUDE.md → card
-3. Commit and push of the reports (the 09:55 run; a second push for the 986/987/991 records)
+1. 983 / 988 / 990: four shelf items running, then check and close #127 and #124; #128's long scan; #132's screenshot; check #129 after the 12-24 04:10 run; about 30 other items; find why 984 slowed down
+2. 989 / 991: count hook timeouts → update 「同時 3 本」 in CLAUDE.md → card
+3. Commit and push the records from 986, 987, 991 and the shelf work
 4. 984: summaries running (about 35 hours)
 5. 985: add the 12-24 05:30 reboot result to its card
 6. 963
