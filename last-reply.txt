@@ -1,15 +1,19 @@
-刻: 2026-12-23 20:51:15
+刻: 2026-12-23 20:55:20
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-The step-mark fix (frame 1002) is back from its sixth round of changes, and its sixth check has started.
-- A step is no longer counted as "lost" when only its helper note changes.
-- When a helper finishes, only an exact match of its name, or of its internal ID, can reopen a step. A partial match is left for the 60-minute yellow warning.
-- All 34 tests passed.
+I've sent the role-check builder (frame 1008) three fixes:
+- an exact, case-sensitive text comparison
+- a byte-order-mark check
+- if any file fails the comparison, no fingerprint file is written, so the restore skips every file
+
+It will re-test all four cases on a copy. Nothing is installed on VAIO yet.
+
+Separately, at 20:51 the notification watcher stopped for 10 minutes. The watchdog restarted it, and that will go on the closing card.
 
 Being checked:
-- second-PC role-check install steps (frame 1008), seventh check
+- step-mark readers (frame 1002), sixth check
 - hook speed-up (frame 1005)
 
 Still running:
-- shelf #127, re-running and saving its tests
-- the shelf #128 secret scan
+- shelf #127: re-running its tests and saving the results
+- shelf #128: the secret scan
