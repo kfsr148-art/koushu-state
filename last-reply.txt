@@ -1,12 +1,14 @@
-刻: 2026-12-23 20:41:42
+刻: 2026-12-23 20:44:00
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-The step-mark fix (frame 1002) is back with its builder to stop `digest-make.js` reporting helper-held steps as "lost" when their notes change. I'm also cutting the fuzzy matching: only an exact match will reopen a step, and the 60-minute yellow warning catches the rest. This is the sixth round on this fix.
+The step-mark readers' fifth check (frame 1002) is handled: it failed, and the step-mark builder is now making the sixth-round fix. I've marked that check's inbox item done. The open job step is back with the step-mark builder, so it reopens by itself when the fix is done.
 
-Two other fixes are moving:
-- **Shelf #127:** fixed so that a job whose helper has died is flagged again; its second check is running.
-- **Second-PC role-check (frame 1008):** the builder is closing the last gap in the rollback steps. Nothing is installed on VAIO yet.
+Being fixed:
+- **Step-mark readers (frame 1002):** the sixth-round fix.
+- **Second-PC role-check (frame 1008):** the last gap in the rollback steps. Nothing is installed on VAIO yet.
 
-Still running: the hook speed-up check (frame 1005) and the shelf #128 secret scan.
+Being checked:
+- **Shelf #127:** second check.
+- **Hook speed-up (frame 1005).**
 
-The step-mark fix (1002) and the role-check install steps (1008) have each needed five or six checks. Each round has found a narrower gap.
+Also still running: the shelf #128 secret scan.
