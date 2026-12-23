@@ -1,12 +1,19 @@
 # YouTube の要点と見分け（枠 941・棚 #98・#99）
 
-組んだ刻：2026-12-24 08:21:07（VAIO の yt-yoten.js が、雲の要点の段の荷から組み直す。新しい順）
+組んだ刻：2026-12-24 08:26:17（VAIO の yt-yoten.js が、雲の要点の段の荷から組み直す。新しい順）
 
 見分けの物差し：koushu-handan の tools/yt-mikata-base.md（今もう入っている物）
 
-数：全部 894 本／新しく使える 130・もう入っている 395・合わない 311・分からない 58
+数：全部 902 本／新しく使える 131・もう入っている 396・合わない 317・分からない 58
 
-## 新しく使える（130 本）
+## 新しく使える（131 本）
+
+### 上場前の追い込み？Claude が新モデル Fable 5.2 と新機能 Whiteboards・Sheets・Data を一気に出してきた
+- 動画：https://www.youtube.com/watch?v=qGnCx46DVW4（16分59秒・ja・リストから・2026-12-23 23:22）
+- 見分け：新しく使える — 確認待ちで止まらず拒否して進める設定
+  ・Fable 5.2 が出て、Sheets・Whiteboards・Data・外部アプリのコネクタも公開された
+  ・Fable 5.2 は Opus 5.5 の 2 倍の単価で、Pro は利用クレジットで払う
+  ・Claude Code に MCP タスクと、権限確認で止まらず拒否する設定が入った
 
 ### How to Use AI Voice Typing in Any App (Speech to Text Guide) | Typeless
 - 動画：https://www.youtube.com/watch?v=ppLYqflktAk（13分58秒・音・リストから・2026-12-23 23:15）
@@ -1012,7 +1019,15 @@
   ・コード修正からPR作成まで、人の指示なしで全自動に進む
   ・暴走が心配で、チームへの導入ルールづくりが難しいとされる
 
-## もう入っている（395 本）
+## もう入っている（396 本）
+
+### Claude Codeの返答文字数を節約するテクニックが話題
+- 動画：https://www.youtube.com/watch?v=7X9AUhmSaZc（10分28秒・ja・リストから・2026-12-23 23:22）
+- 見分け：もう入っている — 作業中の字を短くする caveman が既にある
+  ・caveman は LLM の返答を短くするスキルで、平均65%削減と紹介されている
+  ・冠詞・フィラー・丁寧語を削るが、コードやエラー文字列は正確に保持する
+  ・3月の論文を根拠に、大きいモデルで精度が上がる場合もあるとされる
+  ・/caveman-compress でメモリファイルを平均46%縮め、入力側も減らせる
 
 ### How to Use Claude Cowork 2.0 – Full Workflow Automation Guide 2026
 - 動画：https://www.youtube.com/watch?v=zo1izxXPbQ4（20分30秒・音・リストから・2026-12-23 23:20）
@@ -4100,7 +4115,52 @@
   ・CLAUDE.md は自己紹介と安全ルール、スキルは業務手順として育てる
   ・長い会話は /compact で圧縮し、フォルダごとに作業を分けて使う
 
-## 合わない（311 本）
+## 合わない（317 本）
+
+### How to Build a Fully Functional Web App with Claude AI (No Code)
+- 動画：https://www.youtube.com/watch?v=MZ3hEzqjJTg（9分10秒・音・リストから・2026-12-23 23:23）
+- 見分け：合わない — 別の有料 SaaS（Softer）と Mac 前提の操作が要る
+  ・Softer の MCP 連携で、チャットから DB・ユーザー権限・ワークフロー付きの社内 Web アプリを作る動画。
+  ・Kanban は vibe coding のブロック、権限は管理者・チーム・顧客の 3 群で分ける。
+  ・公開後は新規顧客アカウントでチャットから承認まで確かめられる。
+
+### フリー音源やめました。AIに作曲させて動画のBGMを全部自前にした話
+- 動画：https://www.youtube.com/watch?v=yPefjZZs5Nw（13分48秒・ja・リストから・2026-12-23 23:22）
+- 見分け：合わない — Mac前提（VAIOはWindows・メモリ4GB）
+  ・AIに一発で曲を出させず、テンポと調から、リズム、ベース、和音、旋律の順に組む
+  ・設計図をプログラムで音にするので、同じ設定なら同じ曲になり、パート単位で直せる
+  ・ループBGMと短い効果音を作るキットを公開。Claude Code/Codex向けで、動作確認はApple SiliconのMacのみ
+
+### ClaudeやChatGPTに読めないページを読ませる「Firecrawl」
+- 動画：https://www.youtube.com/watch?v=tbAtJg_oLtc（13分48秒・ja・リストから・2026-12-23 23:22）
+- 見分け：合わない — 有料の別の口とクレジットが要り、今の困り事に関わらない
+  ・Firecrawlは、Webページ・PDF・動画を読める文章にして返すAPI・ツール群
+  ・WebFetchが読めない論文PDFやレビューページも、全文を取れることがある
+  ・クラウドは毎月1,000クレジットの無料枠。手元版では一部のページが読めない
+
+### Claude Duet・ChatGPT dot・Grok Bot どれ使う？常駐AIエージェントは利用枠の食い方が違う！
+- 動画：https://www.youtube.com/watch?v=zvXV6lVIwSA（11分52秒・ja・リストから・2026-12-23 23:22）
+- 見分け：合わない — 別の有料プランが要り、Duetは米国のみ待ち
+  ・常駐AIはクラウドPCで動き、閉じても定期実行を続けられる
+  ・dot・Duet・Grok Bot・Geminiタスクは作業環境がどれも似ている
+  ・差は料金プランと利用枠の食い方。Grok Botは裏の作業で枠が速く減る
+  ・dotとの会話は枠に数えないが、発表から1か月だけの扱い
+
+### 【衝撃比較】ChatGPT 5.2 vs Claude Opus 4.5｜右腕にするならどっち？コピーライティング対決の残酷な結末
+- 動画：https://www.youtube.com/watch?v=xIpVJNbtnCE（8分45秒・ja・リストから・2026-12-23 23:22）
+- 見分け：合わない — 文章術の比較で、今の困り事に関わらない
+  ・GPT-5.2 に Threads 投稿を書かせ、Claude Opus 4.5 と比べた
+  ・Claude は字数（1500〜2000字）を守り、少し直すだけで使えた
+  ・GPT-5.2 は500字未満で解決策も無く、読者に響きにくかった
+  ・コピーはまだ Claude が上と結論。GPT は右腕に育てる話
+
+### How to Automate Instagram DMs With Claude AI (Beginner's Guide)
+- 動画：https://www.youtube.com/watch?v=YUxvBstwv9U（12分28秒・音・リストから・2026-12-23 23:21）
+- 見分け：合わない — 別の有料の口が要り、今の困り事に関わらない
+  ・Blotato と Claude をつなぎ、Instagram のコメントに自動で DM を返す
+  ・キーワード付き投稿への返信に、確認ボタンつきの案内を自動で送れる
+  ・Claude に一文で頼むと、表の行ごとに複数の自動返信をまとめて作れる
+  ・投稿で約束した内容と DM のリンクがずれると、読者は離れてしまう
 
 ### Ultimate Jev Tutorial: How to Set Up & Use Jev AI for Beginners
 - 動画：https://www.youtube.com/watch?v=yM8hWPvot-A（18分24秒・音・リストから・2026-12-23 23:20）
