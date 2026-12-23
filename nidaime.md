@@ -18,10 +18,13 @@
 
 今の様子：~/.claude/claude-loop.cmd の窓が「指定されたパスが見つかりません。」を出し、10 秒ごとに起き直し、loop-guard が 6/5 で止めた。
 
+一番の当たり（一代目の記録からの見込み・二代目では確かめていない）：claude-loop.cmd は `call "%CLAUDE_EXE%"` で起こす。その既定が `~/.local/bin/claude.exe` の見込み。二代目の claude は winget で入った見込みで、置き場が違う。まず CLAUDE_EXE の字と `where claude` の答えを比べる。違えば、`where claude` で出た本当の道に CLAUDE_EXE の既定だけを直す。合っていたら、下の順で探す。
+
 1. claude-loop.cmd と、そこから呼ぶ物を読み、開こうとする道（フォルダと、claude の本体）を全部書き出す。
 2. 一つずつ、在るかを確かめる。koushu-handan が実際にどこに在るかと、where claude の答えも見る。
 3. 無かった道だけを、二代目で本当に在る道に直す。一代目の使う人の名や置き場が字のまま入っている見込みがある（まだ確かめていない）。
 4. 同じ間違った道が ~/.claude のほかの台本にも在るかを数える。直さず、名前と数だけ結果に書く。
+   claude-update.ps1 と daily-reboot.ps1 も同じ `~/.local/bin/claude.exe` を呼ぶ見込みなので、在るかを必ず見る。
 5. 確かめは、直した道が全部在る事と、claude --version が通る事まで。claude-loop.cmd そのものは走らせない（窓が二つになり、仕事を取り始めるため）。
 
 ## 2 python
