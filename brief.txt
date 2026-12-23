@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
 subj: 枠 995（12-23 11:3x センコ）：手元の本数の上限を外す（空きメモリ 1.5GB の床も外す）
-sNow: turn-mark.js の本数と床の断りを外す・作り値で通す (0/5)
-mikomi: 36分 開始 11:37 書いた 11:49 終わり 12:25
-omoteEnd: 12:25 (今の仕事 残り5段（始まり 11:37・見込み 36分（11:49 に書いた））・順番待ち0件はまだ始めていないので見込みに入れない（参考：一件 41分＝直近24時間の17枠の中央値・合図2件は数えない）・見込みと実測の比 10.04（直近…)
-uraEnd: 12:06 (下請け 1本（1本 15分＝直近24時間 302本の中央値）・雲 0本)
-rl: s 46% sr 12:00 w 35%
+sNow: ほかの台本の本数の断りと文書の字を揃える (1/5)
+mikomi: 36分 開始 11:37 書いた 11:49 終わり 12:06
+omoteEnd: 12:06 (今の仕事 残り4段（始まり 11:37・見込み 36分（11:49 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 41分＝直近24時間の17枠の中央値・合図3件は数えない）・見込みと実測の比 10.04（直…)
+uraEnd: 12:08 (下請け 6本（1本 15分＝直近24時間 299本の中央値）・雲 0本)
+rl: s 48% sr 12:00 w 36%
 fable: 0% リセット 12/28 20:00（API 11:26）
 card: 12/23 11:43:56 🪟 枠の財布を越えた（枠 994（12-23 … / 「枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の…
-ura: 下請け1本動作中（Align other li…）／直近 11:48 Verify shelf… 終、11:45 Verify shelf… 終、11:43 Verify shelf… 終／雲 走り0・直近 11:48 雲で回す 成功、11:25 公開の後の試し 成功、11:22 自動検査と配信 成功
+ura: 下請け6本動作中（Align other li…・Shelf #101 est…・Shelf #103 dig…・Shelf #100 ser…・Verify redone …・Fix kumo-wait …）／直近 11:48 Verify shelf… 終、11:45 Verify shelf… 終、11:43 V…
 reply: 2026-12-23 11:33:58 枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に…
 replyBody: As of about 11:40 nothing is waiting on you. - **Frame 972 (part of 993):** the live case is now proven. I started one real cloud run with the tag w993live1, and GitHub's run list shows it as "雲で回す（印 
-wait: 2
+wait: 3
