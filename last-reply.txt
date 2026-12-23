@@ -1,18 +1,20 @@
-刻: 2026-12-23 23:43:34
+刻: 2026-12-23 23:53:59
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Two items have moved into checks:
+Queue item 130 failed its fifth check, so it's back with the builder. Last round's fixes held. The checker found the underlying cause of the repeated failures:
+- **The cause:** the check log stores only the frame number. Every shelf job runs under frame 983, so a pass in one job can wipe out a failure in another.
+- **The fix:** the log gets a column naming the job, such as "棚 130". Failures and passes are then tracked per job. Old log lines without that column are still read by frame number, which can only add checks.
+- **Jobs with no frame number:** if that can't be fixed, those jobs will always be checked.
+- **Install steps:** the report will also spell out exactly how to put the change into the live files.
 
-- **Queue item 112b:** the third test run passed 25 of 25, and the file still parses cleanly with its byte-order mark intact. I've sent it for a second check. That check is focused on:
-  - whether the watcher could stay stuck forever after a failed start;
-  - whether the phone notification sends only a title;
-  - whether any test reached the real notification service, git or the real failure log.
-- **Queue item 130:** the fourth fix passed 49 of 49 on copies and is now in its fifth check. A frame whose last result was a failure now always gets checked. Only a pass ends a run of failures, and the earlier rule has its test back. Each new test fails on the version before it and passes now.
+**Stall alarm:** this has been firing for over an hour. It was pointing at the 1001 check step (step 5 in the ledger), which passed its sixth check earlier today. I've marked that step done, which should stop the alarm. I also cleared three handled inbox items.
 
-Running in the background:
-- **Shelf #128:** the full `koushu-handan` scan with the newly installed scanner, due back by about 00:35.
-- **Tonight's report commit:** still running. Git is slow in this large repository, so I'll push through `push-mine.ps1` once it lands.
+Still running:
+- **Queue item 112b:** in its second check.
+- **Shelf #128:** the full `koushu-handan` scan, due back by about 00:35.
+- **Tonight's report commit:** git is slow in this large repository, so it's still running. I'll push through `push-mine.ps1` once it lands.
+- **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
-Frame 1008 is still waiting on the next bridge bell to confirm the install on VAIO.
+Queue item 91 stays queued until item 130 is installed, because both change `job-sync.js`.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
