@@ -1,42 +1,12 @@
-刻: 2026-12-23 12:42:15
-件名: 枠 1000（12-23 12:2x センコ）：手元の下請けが 0 本に止まったのを起こし直し、鈴が来るたびに下請けが止まる元を直す
+刻: 2026-12-23 12:43:55
+件名: 枠 1000・998：今：0 本の異変
 
-Thirteen helpers are running in the background with nothing for me to do until they report, so I'm pausing here. The commit and push of the 994/995 work is also running detached.
+Frame 998 is now on the ledger, merged into frame 1000's job; my first attempt at registering it hadn't gone through. Fifteen helpers are running and nothing more can start until they report back, so I'm pausing.
 
-- **Frame 1000 (helpers stopped, user's urgent fix):**
-  - The bridge receipt gate in `~/.claude/turn-mark.js` now blocks only the window's own tool calls, not helpers'. The gate on the window is unchanged.
-  - I've only checked the syntax; a helper is writing the made-up-value test and the "zero helpers running" alarm.
-  - Every stopped helper was restarted; at 12:31:42 eight were running at once.
-  - Another helper is building the panel change that tells running frames from waiting ones, together with 996's first part (counts and free memory at the panel head).
-- **Frame 972:** now the current job, as 993's addition asked; its 12th check is running.
-- **New frames:**
-  - 998 (sort dug ideas in two stages, move picks to the shelf, no delete button) is merged into 997; the 997 helper is building both.
-  - 999 (the same sorting for the YouTube summaries) is queued after 998.
-- **Pushing:** CLAUDE.md, the skills, three workflows and the reports (frames 994, 995, 992 and the shelf). The pre-push hook, endat.js and horidashi.js stay out because their checks are still open. `git status` took over 15 seconds, so the commit runs detached.
-- **Checks passed:**
-  - Shelf #101 (endat.js); the static panel check still has to run after the panel edits.
-  - Frame 990's fix for the YouTube summary run.
-  - Shelf #124, which I closed on GitHub.
-- **Checks failed, being fixed:**
-  - Shelf #100 failed its third check; the helper fixed it and the tests now pass (14 of 14), but it still needs a fresh check.
-  - Frame 993's nametag failed one condition; that line is removed.
-- **Now being checked:** shelf #103 (tests pass); the kumo-wait run-matching fix for 972/992 (10 of 10 tests pass).
+- **Frame 1000:** the gate step is marked done. A helper is building the "zero helpers running" alarm and its test, and another is building the panel part.
+- **Shelf:** #84 (article check) and #92 (3-point summary procedure) have started.
+  - #63, #88 and #89 wait. #63 touches the game file (koushu-handan.html) and its lines, and #88 and #89 both touch CLAUDE.md, so they can't run side by side.
+  - #91, #97 and #121 wait because they touch job-sync.js or the panel, which other helpers are working on.
+- **994/995 commit and push:** running detached; the result isn't back yet.
 
-Open points:
-- **YouTube runs:** most of them still hit the time limit. The plan in `w990-984.md` says to switch to 3 parallel downloads once that keeps happening, and it now has. I haven't made that change yet.
-- **inbox-watch:** it needs a restart for the 993 changes to take effect. I'll restart it once after the kumo-wait check.
-
-残り:
-1. 1000: finish the zero-helper alarm, run the gate test, finish the panel part, check, card.
-2. 972: 12th check; then close #102 and card.
-3. 993: parked-frame alarm fix; restart inbox-watch; card.
-4. 995: push result, per-count table, check, card.
-5. 991, 992, 994: check after the kumo-wait fix; cards.
-6. 997 and 998: build; panel part; check; card.
-7. 999: start after 998's sorting.
-8. 996: the two buttons (stalled-frame bell, run-first).
-9. 983 and 988: #100 recheck, #103 check, the static panel check for #101, then the rest of the shelf.
-10. 990: card.
-11. 984: summaries still running.
-12. 985: add the 12-24 05:30 reboot result.
-13. 963: pending.
+残り: the same 13 items as my last report.
