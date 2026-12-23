@@ -1,5 +1,5 @@
 # 枠ごとの刻の突き合わせ（枠 974）
-書いた刻：2026-12-23 18:33:28
+書いた刻：2026-12-23 18:48:11
 元：鈴＝台帳 orders-open.tsv の行の印と frames-in.jsonl の senko-bell・受信箱の「橋（合図）」／受領＝uketori-anchors.tsv（橋の見出しの下に受領を書いた刻）／始まり＝frame-flow.tsv の最初の frame-in／札＝bridge-cards.log（分まで・無ければ frame-flow.tsv の card-out）／受けたかの判じ＝uketori.js。分からない所は「記録なし」。
 
 ## 受領の無いまま 5 分を過ぎた枠（黒い窓にそのまま打つ一行）
