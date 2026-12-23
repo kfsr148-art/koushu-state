@@ -1,23 +1,13 @@
-刻: 2026-12-23 13:12:15
+刻: 2026-12-23 13:13:03
 件名: 枠 1000・998：今：0 本の異変
 
-The 997/998 fixes are done, and all 8 test stages pass, including 2 new ones. A second independent check of them is running now.
-
-- **Shelf leak fixed:** the seen-items list now covers only shelf issues that came from digging, and keeps only hashes. The written file contains no notification or GitHub text.
-- **Report corrected** to match the output:
-  - 2 sources stopped at the point the previous dig had reached.
-  - 2 dug to their last page.
-  - 7 aren't in the made-up data.
-  - The 3 items moved to the shelf weren't added again.
-- **Stopping early:** only the 4 sources known to list newest first (GitHub releases, Hacker News, Reddit, Zenn) stop at the point the previous dig reached. The rest dig to their last page; in the test, 30 items added to npm's later pages were picked up with no duplicates.
-- **Notice when not finished:** if all 12 legs run without exhausting the sources, one notice says it isn't done and will continue on the next press.
-- **Leg order:** a leg that runs after the dig has already finished now does nothing.
-- **Still open:** if the 12th leg itself fails, no notice goes out. Nothing gathered is lost, and the next press continues from there. I've asked the checker whether the always-run push step should send that notice.
+Every open step in the current job is now waiting on a helper or a check, and each line in the step list says which. The stop check only accepts cloud or decision markers as waits, so they're all marked `[雲]`.
 
 Still running:
-- The frame 1000 panel work.
-- Frame 993's parked-frame rework.
-- The checks of shelf #92 and #84.
-- Frame 972's tagged cloud run.
+- **Frame 1000:** the panel work.
+- **Frames 997/998:** the second check of the build fixes.
+- **Frame 993:** the parked-frame rework.
+- **Shelf #92 and #84:** the independent check.
+- **Frame 972:** its tagged cloud run.
 
 残り: the same 13 items as before.
