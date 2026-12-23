@@ -1,12 +1,12 @@
-刻: 2026-12-23 22:50:31
+刻: 2026-12-23 22:51:59
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-I've started queued item 112b and taken it off the queue. A helper is changing a copy of `inbox-watch.ps1` so the watcher keeps the exit result of its `Wake-Claude` step. The live file stays as it is until the next bridge bell confirms the frame 1008 install.
-
-Four other jobs are still running:
-- **Frame 1008 bundle:** the helper is building the new second-PC zip.
+A watchdog flagged ledger step 42 as stalled for 15 minutes. It wasn't stalled: four jobs were running under it. I split the step into those four in the ledger:
+- **Frame 1008 bundle:** the helper is still building the new second-PC zip.
 - **Queue item 130:** in its second check.
-- **Shelf #128:** the new scanner's test is running in the background, due back by about 23:00.
-- **Frame 1008 fix:** waiting on the next bridge bell to confirm it.
+- **Shelf #128:** the new scanner's test runs in the background until about 23:00.
+- **Queue item 112b:** being built on a copy of `inbox-watch.ps1`.
+
+The frame 1008 fix is still waiting on the next bridge bell to confirm it works.
 
 Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
