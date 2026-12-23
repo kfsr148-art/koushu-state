@@ -1,13 +1,16 @@
-刻: 2026-12-24 04:56:04
+刻: 2026-12-24 05:04:46
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The frame 998 commit is very slow, not dead. `git commit` started at 04:38, holds its own `index.lock`, runs no hook process, and is using a little CPU. I've extended its wait to 05:10. I'm not killing it, because that would leave `index.lock` behind, and removing it would mean deleting a file. If it still hasn't finished by 05:10, I'll log it as a stall and look for the cause.
+Frame 998, panel version 373, is committed and pushed as `c5f62ea7b8`, and the cloud check-and-deploy run is going now. The public `panel-ver.txt` still says 372, so I'm waiting on that run (about 05:20). After that I'll confirm 373 is live, read the check results, and write the card. The slow commit did finish on its own; the push returned 0.
 
-Queue item 91 is in its fourth review. The frame 978 restart fix gets its first real run at 05:30.
+Queue item 91 failed its fourth review. The three real problems are back with its builder:
+- **Wrongly closed frame:** the cleanup would close frame 999, which is parked and still has open steps.
+- **Queue blocking:** a frame with no files listed would block every frame after it, even ones that list their files.
+- **Timing:** the review says the two timing results were settled by picking one. The earlier one (fix slower in 18 of 21 pairs) is unlikely to be chance, and "0 killed runs" was wrong. Timing isn't a pass condition in the original issue, so the fix only has to record what's known and what isn't.
 
 Remaining:
-1. Frame 998: commit and push, then the public version check and card.
-2. Queue item 91: fourth review, then install.
+1. Frame 998: public version and cloud check, then the card.
+2. Queue item 91: fourth fix, then a fifth review.
 3. Frame 978: confirm the 05:30 restart from the 05:40 log.
 4. Second PC: the frame 1015 fixes need someone at that machine.
 
