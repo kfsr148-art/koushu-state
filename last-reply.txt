@@ -1,23 +1,11 @@
-刻: 2026-12-23 20:10:36
+刻: 2026-12-23 20:15:47
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-Since my last update:
-- **Background tests:** all passed.
-  - shelf #127: 4 of 4, and 1 of 1 on a copy of the real data
-  - all 26 `queue-next.js` tests: passed again on the newest helper-count script
-  - shelf #97: 33 passed, 0 failed
-- **w848 cloud run (frame 1011):** the rerun succeeded (run `51314667693`), so the failed-run red alert should clear by itself.
-- **Shelf #128 secret scan:** it is being watched again.
+I've handed the open "check and fix" step in the job ledger to the fourth check of the step-mark readers (frame 1002). The step reopens by itself when that check finishes.
 
-Checks now running:
-- **Shelves #97 and #127:** one check covering both.
-- **Cloud-wait fix (frame 1007), third check.** The builder closed the last gap: an "acknowledged" wait can no longer overwrite a live run's wait.
-- **Second-PC role-check fix (frame 1008).** Install on VAIO comes after it passes.
-- **Step-mark readers (frame 1002).** Fourth check.
-- **Hook speed-up (frame 1005).**
-
-Once these pass, there are four things left to finish together:
-1. Install the role-check fix on VAIO.
-2. Restart the watcher once, so the live system picks up today's fixes.
-3. Commit and push everything.
-4. Write the closing cards.
+Five checks are still running, plus the shelf #128 secret scan:
+- the fourth check of the second-PC role-check fix (frame 1008)
+- the combined check for shelves #97 and #127
+- the third check of the cloud-wait fix (frame 1007)
+- the check of the hook speed-up (frame 1005)
+- the fourth check of the step-mark readers (frame 1002)
