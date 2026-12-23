@@ -1,13 +1,11 @@
-刻: 2026-12-24 00:36:22
+刻: 2026-12-24 00:38:41
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-I've started queue item 91 and taken it off the queue, so the watcher will stop asking.
-- **What it does:** when a frame arrives, it records which files the frame will touch and which frames it has to wait for.
-- **How it's built:** on copies only. The builder stays clear of the lines in `job-sync.js` that item 130 is changing.
-- **Install:** after item 130 is installed, using exact before-and-after text for each changed line.
+Nothing new to report. I've ticked the inbox notice for the `heiretsu-check.js` check, which I'd already reported on. It passed.
 
 Still running:
 - **Queue item 130:** its seventh fix.
+- **Queue item 91:** being built on copies.
 - **Queue item 112b:** its tests against the old and new copies.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
