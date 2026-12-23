@@ -1,13 +1,20 @@
-刻: 2026-12-24 00:28:09
+刻: 2026-12-24 00:31:41
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-The queue watcher asked again to start item 91. It stays queued, because it changes `job-sync.js`, the same file as item 130, and item 130 isn't installed yet.
+Queue item 130 failed its seventh check. The sixth fix created a new gap:
+- **The gap:** a job's failed check is wiped out when a different job under the same frame number passes, unless both jobs have shelf-number titles. A retry could then skip its check.
+- **The pattern:** the fifth and sixth fixes each closed one gap and reopened the opposite one.
 
-I've used the free helper slot for open item 2 on frame 1001's card instead. A checker is comparing `heiretsu-check.js` as it is now against the version that passed at 18:41. It's tracing who rewrote it at 20:25 and whether the helper-count logic still holds.
+So I've told the builder to stop adjusting how jobs are matched and split the rule in two:
+- **Finding failures (broad):** any job with the same frame number counts.
+- **Clearing a failure with a pass (narrow):** only a pass from a job with exactly the same title counts.
+
+Either way an unclear case now means the check runs. Two new tests cover the case the checker found, and the install steps will be rewritten to match.
 
 Still running:
-- **Queue item 130:** its seventh check.
 - **Queue item 112b:** its tests against the old and new copies.
+- **Frame 1001's card, item 2:** the check on `heiretsu-check.js`.
+- **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
 
 Two things need you:
 
