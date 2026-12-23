@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 待機中、、、。
 subj: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・…
 sNow: 1時間の本数の記録（下請けが作っている） (33/42)
 mikomi: 106分 開始 12/23 12:21 書いた 03:03 終わり 05:31
 omoteEnd: 05:31 (今の仕事 残り9段（始まり 12:21・見込み 106分（03:03 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 26.7分＝直近24時間の4枠の中央値）・見込みと実測の比 0.11（直近24時間 1組・…)
-uraEnd: なし (下請け 0本（1本 4.8分＝直近24時間 194本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 4.8分＝直近24時間 195本の中央値）・雲 0本)
 rl: s 13% sr 08:00 w 64%
 fable: 0% リセット 12/28 20:00（API 04:06）
 card: 12/24 05:31:29 🪟 入力欄の止まりを送り直した / 入力欄の止まりを送り直した
 ura: 下請け動作0／直近 05:21 Shelf 91 fix… 終、05:01 Fourth check… 終、04:07 Third check … 終／雲 走り0・直近 05:15 公開の後の試し 成功、05:10 雲で回す 成功、05:03 w848 訳す・要点を WebKit で押して知らせまで 成功
-reply: 2026-12-24 05:25:23 枠 1000・998・1001・1002・1003・1004・1005・1006…
-replyBody: I cleared the "start the next waiting frame" item without starting a helper. The 05:30 restart is 5 minutes away, and the 05:20 cutoff blocks new work, so any helper started now would run into the res
+reply: 2026-12-24 05:34:05 枠 1000・998・1001・1002・1003・1004・1005・1006…
+replyBody: Frame 978's fix worked: at 05:32:09 the restart check found nothing holding it back ("三つとも空" – all three hold checks empty). So it went ahead at the first slot instead of putting it off. It saved wher
 wait: 0
