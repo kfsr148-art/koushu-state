@@ -1,11 +1,19 @@
-刻: 2026-12-23 22:38:24
+刻: 2026-12-23 22:45:49
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 127 is closed. I reread its rerun record myself: both tests pass (2 of 2), and `reports/w983-127.md` points to that record. I marked step 41 done in the ledger.
+The second-PC role-check fix (frame 1008) is now installed in your live `~/.claude` folder, and the watcher is running on the new code.
 
-Three helpers are still running:
-- **Frame 1008:** installing the second-PC role-check fix on VAIO.
-- **Queue item 130:** being reworked on copies after its first check failed.
-- **Shelf #128:** rebuilding the secret scan on a copy.
+**Frame 1008, role-check fix:**
+- All 22 changed files, plus `.gitignore`, match their backups except for the added lines. I rechecked the 23 file hashes myself and all match.
+- The helper's first check failed on 4 files where it had dropped a space next to the added line. It put the spaces back, and the second check passed. That's a fair correction, since the error was its own.
+- The marker files `machine-role.txt` and `bell-claim-on.txt` were not placed on VAIO, as planned.
+- I restarted the watcher at 22:41:58. Exactly one copy is running now, started after the install.
+- **Not yet confirmed:** the fix itself. That needs the next bridge bell.
+
+**Frame 1008, bundle:** the helper is rebuilding the second-PC bundle from the updated files. The new zip goes into `C:\Users\user\nidaime-taba\` under a new name. The 17:19 zip and the three `stage-…` folders stay untouched. It runs the secret scan on the bundle before reporting.
+
+**Queue item 130:** fixed on copies and its tests pass (25 of 25). It's in its second check now. The live files still hold the version from before item 130.
+
+**Shelf #128:** the new scanner's test took longer than a foreground command allows. It's running in the background now, due back by about 23:00.
 
 Still open for you: should the `turn-mark.js` hook timeout in `settings.json` go from 10 to 30 seconds?
