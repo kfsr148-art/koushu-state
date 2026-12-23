@@ -1,13 +1,15 @@
-刻: 2026-12-23 13:22:16
+刻: 2026-12-23 13:25:14
 件名: 枠 1000・998：今：0 本の異変
 
-I marked the inbox line for the failed second check of the 997/998 build fixes done; the fix is already back with the helper. The inbox is empty.
+Three independent checks came back failed, and each is back with its helper with the fixes listed.
 
-Still waiting:
-- **Frame 1000:** the static panel check (detached) and the panel's independent check.
-- **Frame 993:** the second check.
+- **Frame 993 (parked-frame alert):** two of the three earlier problems are fixed. When a helper's progress log is missing or empty, the alert still counts it as working for up to 45 minutes. The fix treats a missing log as stopped after the stale limit, and uses the record of helpers stopped by hand. Two tests are added for those cases.
+- **Shelf #92 (pasted-article summaries):** some summary points and dates in the notes file appear in none of the sources given. The helper will check them against shelf issues #87–#92 and either correct them or mark them as its own reading. It will also mark two points as single-source and save the test output unedited.
+- **Shelf #84 (the article on checking 27 helpers):** the comparison sentence added to the mawashi skill rests on the article alone; the paper only says summaries generalise more than their sources. The helper will save copies of both sources, cut the sentence down to what both support, and label the article-only parts as single-source.
+
+Still running:
+- **Frame 1000:** the static panel check and the panel's independent check.
 - **Frames 997/998:** the helper's fixes for the missing notice when the dig isn't exhausted.
-- **Shelf #92 and #84:** the independent check.
-- **Frame 972:** the tagged cloud run, still not closed by the watcher. The last log line is still its 12:55 start.
+- **Frame 972:** its tagged cloud run.
 
 残り: the same 13 items as before.
