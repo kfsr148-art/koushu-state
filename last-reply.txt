@@ -1,19 +1,23 @@
-刻: 2026-12-23 20:05:13
+刻: 2026-12-23 20:10:36
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-Three of the readers that missed the new "being worked by a helper" step mark are now fixed:
-- `foot-stats.js` (the panel footer's counts)
-- `hayaku-ban.js`
-- the helper-count script, fixed by the #127 builder
+Since my last update:
+- **Background tests:** all passed.
+  - shelf #127: 4 of 4, and 1 of 1 on a copy of the real data
+  - all 26 `queue-next.js` tests: passed again on the newest helper-count script
+  - shelf #97: 33 passed, 0 failed
+- **w848 cloud run (frame 1011):** the rerun succeeded (run `51314667693`), so the failed-run red alert should clear by itself.
+- **Shelf #128 secret scan:** it is being watched again.
 
-Before the fix, a test job with only finished and helper-held steps showed 0 open in the footer. It now correctly shows 2. Matching a helper's description to its step also now works when the description is cut off partway through a number.
+Checks now running:
+- **Shelves #97 and #127:** one check covering both.
+- **Cloud-wait fix (frame 1007), third check.** The builder closed the last gap: an "acknowledged" wait can no longer overwrite a live run's wait.
+- **Second-PC role-check fix (frame 1008).** Install on VAIO comes after it passes.
+- **Step-mark readers (frame 1002).** Fourth check.
+- **Hook speed-up (frame 1005).**
 
-That makes four checks on this fix so far (frame 1002), and the fourth is running now.
-
-Still running:
-- the background tests for shelves #127 and #97, plus all 26 `queue-next.js` tests
-- the final check of the second-PC role-check fix (frame 1008)
-- the cloud-wait fix (frame 1007)
-- the hook speed-up check (frame 1005)
-- the w848 cloud rerun
-- the shelf #128 secret scan
+Once these pass, there are four things left to finish together:
+1. Install the role-check fix on VAIO.
+2. Restart the watcher once, so the live system picks up today's fixes.
+3. Commit and push everything.
+4. Write the closing cards.
