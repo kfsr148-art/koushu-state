@@ -1,18 +1,13 @@
-刻: 2026-12-23 13:18:57
+刻: 2026-12-23 13:22:16
 件名: 枠 1000・998：今：0 本の異変
 
-The second check of the 997/998 build fixes failed on one point, so it went back to the helper.
+I marked the inbox line for the failed second check of the 997/998 build fixes done; the fix is already back with the helper. The inbox is empty.
 
-- **Passed:** all five earlier fixes, plus no keys or private text in public files, and the dig unchanged when the switch is off.
-- **Failed:** no notice goes out if the 12th leg itself fails. The same happens when an earlier leg fails before its dig starts, because the leg count then never reaches 12. A leg can really fail this way: one source's 60-second spacing can push a leg past its 8-minute time limit.
-- **Fixes requested, as the checker recommended:**
-  - Add a closing step that always runs after the legs, reads the saved progress, and sends "not exhausted yet" once if the dig isn't finished.
-  - Before waiting out a source's spacing, check whether the leg's time would run out, and if so leave that source for the next leg.
-
-Still running:
-- **Frame 1000:** the static panel check and the panel's independent check.
+Still waiting:
+- **Frame 1000:** the static panel check (detached) and the panel's independent check.
 - **Frame 993:** the second check.
+- **Frames 997/998:** the helper's fixes for the missing notice when the dig isn't exhausted.
 - **Shelf #92 and #84:** the independent check.
-- **Frame 972:** its tagged cloud run.
+- **Frame 972:** the tagged cloud run, still not closed by the watcher. The last log line is still its 12:55 start.
 
 残り: the same 13 items as before.
