@@ -1,8 +1,19 @@
-刻: 2026-12-24 02:17:37
+刻: 2026-12-24 02:22:40
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014：今出ている異変二つを対処して消す
 
-The search for frame 978's text is still running in the background; git is slow while the commit runs. I'll start frame 978 once its text comes back.
+I've started frame 978: making sure tonight's 05:30 restart won't be wrongly held back. Nothing has been restarted or changed.
 
-I marked the queue alarm done. Everything else is still running: the commit and push, frame 998's panel check and review, and queue item 91's fix.
+- **Right now:** if the restart fired this moment, it would hold for two real reasons. My turn is open, and a local job (the panel check) is running. The 52 leftover ledger steps would only produce a "resume from here" note, not a hold.
+- **Built-in limit:** the restart script holds at most 3 times, then moves to the next scheduled slot.
+- **Yesterday:** the 12-23 restart happened at 06:00, not 05:30.
+
+A helper is now running the restart script with every action faked (restart, notifications, update) against a copy of `~/.claude`. It will check:
+- each likely 05:30 situation, including the 20-plus finished cloud waits still listed;
+- why yesterday's restart came at 06:00;
+- the scheduled trigger times (read only).
+
+If it finds a way the restart could be held when it shouldn't be, it will bring at least two fix options.
+
+Also still running: the commit and push, frame 998's panel check and review, and queue item 91's fix.
 
 Remaining question: should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
