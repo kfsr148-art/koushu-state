@@ -1,7 +1,10 @@
-刻: 2026-12-24 00:34:24
+刻: 2026-12-24 00:36:22
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Nothing has changed since my last message. Queue item 130's seventh-check result is already with the builder for its seventh fix, so I've just ticked that inbox notice.
+I've started queue item 91 and taken it off the queue, so the watcher will stop asking.
+- **What it does:** when a frame arrives, it records which files the frame will touch and which frames it has to wait for.
+- **How it's built:** on copies only. The builder stays clear of the lines in `job-sync.js` that item 130 is changing.
+- **Install:** after item 130 is installed, using exact before-and-after text for each changed line.
 
 Still running:
 - **Queue item 130:** its seventh fix.
