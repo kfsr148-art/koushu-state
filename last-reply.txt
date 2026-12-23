@@ -1,13 +1,11 @@
-刻: 2026-12-24 04:22:59
+刻: 2026-12-24 04:29:13
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-I cleared four inbox items. Three were already handled: the two review results and the stall flag on step 42, which I relabelled to "panel installed, panel check running until 04:43".
-
-The fourth asked me to start the next waiting frame. The queue lists 23 waiting frames but has no item to start, and the first two (972 and 978) are each waiting only on a real event. So I didn't start a new helper.
+The notice watcher (`watch-notify`) had stopped for 7 minutes; the monitor restarted it at 04:26 and it came back up fine. I'll note it on the next card, as I did for the restarts at 02:36 and 03:03 (10 and 17 minutes).
 
 Still running:
-- **Frame 998 panel check:** runs until about 04:43. If it passes, I'll commit, push, and confirm the public version 373.
+- **Frame 998:** the panel check runs until about 04:43. Then I commit, push, and confirm the public version 373.
 - **Queue item 91:** its third fix is with the builder.
-- **Frame 978:** the 05:30 restart is the first real run.
+- **Frame 978:** the restart fix gets its first real run at 05:30.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
