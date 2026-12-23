@@ -1,16 +1,22 @@
-刻: 2026-12-23 21:05:15
-件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
+刻: 2026-12-23 21:47:56
+件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011：今：中身の確かめと元の直し（下請け）〔手：Third check of #127 終わった 12-2
 
-Two checks are now in progress:
-- **Second-PC role-check install steps (frame 1008):** the eighth check is reading the comparison fixes:
-  - exact, case-sensitive comparison
-  - byte-order-mark check
-  - no fingerprint file if anything differs, so the restore skips every file
+I posted the frame 1012 card on the bridge at 21:46. Since my last update, these are done:
+- **The refused-test red alert** cleared at 21:11.
+- **Shelf #128 secret scan:** it had been hung since 17:49. I stopped it at 21:12 and recorded the hang. The `koushu-state` repository was scanned with 0 hits, and the `koushu-handan` repository was never scanned.
+- **Stale ledger text:**
+  - the old `hataraki-2` "running" line is marked done
+  - 8 of 22 cloud-wait steps are marked done; the rest stay open because no record shows them finished
+  - frames 1007–1011 are registered
+  - the inbox is down from 44 open items to 4
+- **Why the stale text stayed:** I hadn't been running the closing commands. I've put proposed code fixes on the card; they need a check before going in.
+- **Why the notification watcher keeps stalling:** its scheduled task starts at low priority and took 135–434 seconds to start each of the four times it stalled. A health check in `inbox-watch.ps1` then discards a run that started late, which made one gap 13 minutes. Both fixes are on the card. The `inbox-watch.ps1` one waits until the role-check fix (frame 1008) is installed, because it edits the same file.
 
-  All four test cases came out as expected. Nothing is installed on VAIO yet.
-- **Shelf #127:** its builder is re-running the one test set (c) whose saved result predates the latest code change.
+Still waiting:
+- **Hook speed-up check (frame 1005):** the first check never reported back, so I restarted it. Its result gates the frame 1008 install.
+- **Queue item 130:** its first check is running.
+- **Frame 1008:** once 1005 passes, I install it on VAIO, restart the watcher and rebuild the second-PC bundle, around 22:30.
 
-Also in progress:
-- **Queue item 130:** being built.
-- **Hook speed-up (frame 1005):** check still running.
-- **Shelf #128:** secret scan still running.
+One thing for you: hooks that run when you send a message time out at 10 seconds. That limit comes from one setting in `settings.json`, which only you can change.
+
+Do you want the hook timeout for `turn-mark.js` in `settings.json` raised from 10 to 30 seconds?
