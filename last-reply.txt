@@ -1,23 +1,23 @@
-刻: 2026-12-23 13:40:28
+刻: 2026-12-23 14:25:45
 件名: 枠 1000・998・1001：今：棚をまとめて起こす
 
-Frame 1001 is received and underway: 21 helpers are running now, up from 5 at 13:25.
+Helpers are at about 25. Every time one finishes, I start the next job before reading its result.
 
-Launched at about 13:39:
-- **Shelf idea assessments, 13 of them:** #74–#77 and #104–#112. Each only writes its own report.
-- **Two cause investigations:** why the count fell from 10 to 4 at 12:53–12:57, and why the YouTube summary runs on the cloud (frame 984) come in sparse batches.
-- **A build helper for the frame's mechanism:**
-  - a per-minute check that raises an alarm after 5 minutes of startable waits;
-  - an idle-wake nudge to start the next queued job when the count drops;
-  - a per-minute log of the count and the startable waits, for the hour-long record the frame asks for.
-- **Three repeat checks:** the frame 993 alarm fix, and shelf items #92 and #84.
+- **Shelf assessments returned:** #74, #75, #76, #105, #106, #107, #108, #110, #111 and #112. In most, the idea is already built here or doesn't fit, so nothing gets installed.
+  - **#75 is being built:** a check that scans every script that starts a worker. It flags the flags that skip all permission checks.
+  - **#112 has one useful point:** `inbox-watch.ps1` doesn't record why a worker started with `claude -p` exited. Since Claude Code v2.1.337, such a worker exits with code 1 when auto mode hits an action it can't verify. That build is queued until the panel fix is done with that file.
+- **Why the YouTube summaries (984) were sparse:** the cause is on this PC, not YouTube or GitHub limits.
+  - While the PC is busy, fetches run past their 150-second time limit, and 104 of the 128 failures since 11:00 were timeouts. A batch of 6 gets cut off together, and cut-off videos never start a cloud run.
+  - Each video also rereads the whole summary store, about 2 seconds per read, which delays each round's start by 40 seconds to 13.7 minutes.
+  - A helper is putting in the fix: one read per round, and halving the number of parallel fetches after a batch fails, then raising it again.
+- **Frames 997/998 (the dig):** the fourth check passed the workflow itself. It only flagged two wrong statements in the report, and I corrected both.
 
-Two helpers were already running: the panel fix (frame 1000) and the dig notice fix (997/998).
+Still running:
+- **Waiting on these to finish:** 12 shelf assessments, the 12:53–12:57 drop investigation, the frame 1001 mechanism build, the panel fix, the #92 fix, the #100 check and the #101 close list.
+- **Queued:** #89 (after #88) and the #112 build.
 
-A queue of 15 more shelf assessments is ready in `~/.claude/sub-queue.tsv`. As each helper finishes, I start the top of the queue before reading what it returned.
-
-Shelf items #113–#120 aren't closed yet. The frame says to card and close them because their assessment is done; I'll do that from `w998-ten.md` once the counts are steady.
-
-The 997/998 third check failed on one point. If a dig step sends its notice and then fails to push its record, a second, contradicting notice goes out, and the failed push doesn't even show as a failure. It's back with that helper: a failed push will now count as a failure, and only a step whose push worked will send.
+Not started yet:
+- **Shelf #113–#120:** the cards and closing.
+- **Frame 1001 record:** the 10-minute count log for the hour starts once the builder's per-minute log is in.
 
 残り: frame 1001 items 2–7 and the card, plus the 13 items from before.
