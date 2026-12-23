@@ -1,24 +1,23 @@
-刻: 2026-12-23 12:51:42
+刻: 2026-12-23 13:01:21
 件名: 枠 1000・998：今：0 本の異変
 
-The build side of frames 997 and 998 is finished, and its 13 made-up-value tests all pass. The tests never touched the real dig sources, notifications or GitHub.
+The commit of the 994/995 work has been running for 19 minutes. It is `git commit` itself, with no hook process underneath, so the slowness is in git on this repo, not in anything the commit runs. I'm letting it finish rather than stopping it partway.
 
-- **997:**
-  - The made-up dig gathered 1,570 items and resumed across 6 separate 10-minute legs.
-  - A drop on the third page lost nothing. After hitting the source's rate limit (error 429) it waited and carried on.
-  - It stopped on the stop signal.
-  - With the switch off, the output matches the old version except for the timestamp line.
-  - There are 11 deep dig sources: the old 6 merged, plus new ones.
-- **998:**
-  - Moving 3 items to the shelf left all 1,570 in place, and a second dig added none.
-  - Stage 1 removed 28 items: 14 that only run on Mac and 14 repeats from the same repository. Each removal keeps its reason.
-  - There is no delete function.
-- **One decision the helper made:** the dig runs up to 12 ten-minute legs, one after another, inside a single cloud run. Having the run start its own next run would need a new GitHub Actions permission, which the frame rules out.
-- **Now running:**
-  - An independent check of the build side.
-  - Stage 2 on the real dig records: reading each item's actual contents and scoring it against current problems and earlier rejections. Nothing gets moved to the shelf; you pick.
-- **Waiting:** the panel's dig list and its buttons start after the frame 1000 panel helper finishes, since both edit the same panel files.
-
-Nothing here is committed yet.
+- **Frame 1000:** the receipt gate and the zero-helper alarm are both built; an independent check of them is running.
+- **Frames 997/998:** the independent check failed on two points.
+  - The list of shelf items it had already seen would have copied link text from private shelf issues into a public file, including the notification topic name. The fix is to keep only items that came from digging, stored as hashes.
+  - The report's line about the second dig doesn't match the test output.
+  - I also sent back three faults the checker spotted outside its list:
+    - The "already dug this far" stop assumes newest-first order, which some sources don't use.
+    - No notice goes out when 12 legs run out before the dig is exhausted.
+    - Nothing stops leg 1 from starting a fresh dig if it runs after leg 2.
+- **Frame 993:** the parked-frame alert fix failed its check. It doesn't link every helper to the frame it is fixing, the clock-only time check has no date, and any helper whose text mentions "枠 972" would silence the alert. The helper is reworking it; the nametag fix passed.
+- **Frame 972:** one real tagged cloud run started after the fixes (run 51242130564, mark w972live2). This time I'm leaving it for the watcher to close.
+- **Frame 995 table:** done.
+  - Helpers finished 9.1 per hour before the limit came off and 26.4 per hour after.
+  - The most at once was 10, with 2,967MB free; the lowest free memory was 1,350MB, at 6 helpers.
+  - No hook timeouts were logged, but only frame-in's hook logs timeouts at all.
+  - The after-period covers only 1.3 hours, so those rows are thin.
+- **Shelf:** #84 is done (the article partly applies; a rule was added to the mawashi skill), and #103 is closed.
 
 残り: the same 13 items as before.
