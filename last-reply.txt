@@ -1,21 +1,12 @@
-刻: 2026-12-23 09:51:16
+刻: 2026-12-23 09:57:44
 件名: 枠 986：棚を枠で受けたら自動で枠の残りへ
 
-At 09:51, frames 986 and 987 are done and carded, and frames 989–991 are in progress. Nothing is waiting on you; frame 991 also settled the earlier question about 983's 8-helper limit.
+Four shelf helpers are running (#127, #126, #125 and #124), the last started at 09:52. Nothing is waiting on you.
 
-- **986 (shelf counts on the panel):** done. The card is on the bridge.
-  - A frame that takes shelf items now gets them marked automatically, and they move from the shelf and idea counts to that frame's 「棚の残り N 件」.
-  - The panel now adds up to the 44 open shelf issues: shelf 1 (#122), ideas 0, and 43 left under frame 983.
-- **987 (red alarms):** done. The card is on the bridge.
-  - All three alarms are closed with proof.
-  - A stop that carries proof now clears itself and its alarm once the proof holds, and malformed proof is refused.
-- **991 (no helper limits):** both limits are removed: helpers at once, and 8 per frame.
-  - In their place, no new helper starts when free memory is below 1,500 MB. I chose that floor from today's measurements (2,800–3,100 MB free with 3–5 helpers), so it leaves room for about 5 more.
-  - Made-up test: 1,000 and 1,499 MB are refused, 1,500 and 3,000 MB are allowed.
-- **990 (keep the shelf moving):** four more shelf items started at 09:49 (#132, #127, #126, #125). Free memory 2,956 MB, CPU at 100%.
+Shelf #132 needed no code changes because frames 965 and 986 had already built it. Its counts match GitHub: shelf 1, ideas 0, and 43 left under frame 983, for 44. The only open item is a screenshot of the two lists on the panel, which nobody has taken yet.
 
 Remaining:
-1. 983 / 988 / 990: four shelf helpers running; #128's long scan; check #129 after the 12-24 04:10 run; the remaining ~35 items, as memory allows; find why 984 slowed down
+1. 983 / 988 / 990: four shelf helpers running (#127, #126, #125, #124); #128's long scan; #132's screenshot; check #129 after the 12-24 04:10 run; the remaining ~34 items, as memory allows; find why 984 slowed down
 2. 989 / 991: more measurements → update 「同時 3 本」 in CLAUDE.md → card
 3. Commit and push of the reports (the 09:55 run; a second push for the 986/987/991 records)
 4. 984: summaries running (about 35 hours)
