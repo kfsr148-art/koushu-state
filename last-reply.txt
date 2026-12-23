@@ -1,12 +1,10 @@
-刻: 2026-12-23 18:43:03
+刻: 2026-12-23 18:56:11
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976：今：中身の確かめと元の直し（下請け）
 
-Two of the three checks that came back failed. I've sent their fixes to builders and nothing new has been installed. The third (the stale-alarm fix) passed, and I've closed both stale alarm items.
+The helper-count fix (frame 1001) is now built, and its sixth check is running. At the same time, all 26 `queue-next.js` tests are running on the new version, including one added for the case the last check caught.
 
-- **Stale 14:58 urgent alarm (frame 1006):** the fix passed its check, including that it doesn't weaken the watchers. I've attached the 14:58 item to the current job instead of marking it done, because its actual repair isn't finished. It closes with this job's card.
-- **04:26 alarm item (frame 976):** that work was really finished with frame 976's card at 04:28. I've merged the leftover row into the current job, so it closes with the same card instead of sitting open forever.
-- **Helper-count fix (frame 1001), fifth check: failed.** It found two cases where the script misreads which frame a helper belongs to. In one, a frame number inside parentheses gets picked up by mistake, so a frame that is still waiting can be hidden. In the other, a helper assigned two frames gets credited with only one. The builder has the fixes. `queue-next.js` depends on this script, so the Stop line isn't ready for you to add yet.
-- **Step-mark fixes (frame 1002), second check: failed.** The notification script still doesn't count the new `[下]` step mark. So it can treat a job as fully done and stop the overrun warning. A new builder is fixing that, correcting the report's facts, and recording the first three bytes of each edited PowerShell script to confirm the encoding mark (BOM) is still there.
-- **Still running:** the 14:25:40 warning trace (frame 1007), second-PC role checks (frame 1008), hook speed-up (frame 1005), and the fourth check of the shelf #97 fix.
+The second-PC role-check fix (frame 1008, part 2) is also built. It changes 21 copies by adding one line each, plus 3 new scripts. All of its tests passed on copies, and its independent check is running. Nothing is installed on VAIO until that check passes.
+
+I've left shelf item 112b, next in the helper queue, waiting on purpose. It edits `inbox-watch.ps1`, which the role-check install will also touch, and two hands must not edit the same file.
 
 The frame 1008 progress card goes up at 19:30.
