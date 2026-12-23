@@ -1,32 +1,42 @@
-刻: 2026-12-23 11:33:58
-件名: 枠 994（12-23 10:3x センコ）：手元の本数を 5 本から 8 本に替える（992 の数だけの直し）
+刻: 2026-12-23 12:42:15
+件名: 枠 1000（12-23 12:2x センコ）：手元の下請けが 0 本に止まったのを起こし直し、鈴が来るたびに下請けが止まる元を直す
 
-As of about 11:40 nothing is waiting on you.
+Thirteen helpers are running in the background with nothing for me to do until they report, so I'm pausing here. The commit and push of the 994/995 work is also running detached.
 
-- **Frame 972 (part of 993):** the live case is now proven. I started one real cloud run with the tag w993live1, and GitHub's run list shows it as "雲で回す（印 w993live1）" (run 51227929140). That was the piece the last check said was missing.
-  - The report's 4 mistakes are corrected (10 places).
-  - The 11th independent check is running.
-  - One part is still unproven on a real run: that an untraceable alarm clears itself. No such alarm has happened since the 06:28 restart, so it can only be seen the next time one occurs. I've written it down as not yet run.
-- **Shelf #100:** the check that catches the two script copies drifting apart now runs before every push, but only when the push includes the game file or its script files.
-  - The copies match right now.
-  - It passed 8 of 8 tests with made-up values, without a real push.
-  - One concern: on this PC the check takes 25 to 28 seconds, and longer when the machine is busy. So the independent check is also looking at whether a slow check could make a push fail.
+- **Frame 1000 (helpers stopped, user's urgent fix):**
+  - The bridge receipt gate in `~/.claude/turn-mark.js` now blocks only the window's own tool calls, not helpers'. The gate on the window is unchanged.
+  - I've only checked the syntax; a helper is writing the made-up-value test and the "zero helpers running" alarm.
+  - Every stopped helper was restarted; at 12:31:42 eight were running at once.
+  - Another helper is building the panel change that tells running frames from waiting ones, together with 996's first part (counts and free memory at the panel head).
+- **Frame 972:** now the current job, as 993's addition asked; its 12th check is running.
+- **New frames:**
+  - 998 (sort dug ideas in two stages, move picks to the shelf, no delete button) is merged into 997; the 997 helper is building both.
+  - 999 (the same sorting for the YouTube summaries) is queued after 998.
+- **Pushing:** CLAUDE.md, the skills, three workflows and the reports (frames 994, 995, 992 and the shelf). The pre-push hook, endat.js and horidashi.js stay out because their checks are still open. `git status` took over 15 seconds, so the commit runs detached.
+- **Checks passed:**
+  - Shelf #101 (endat.js); the static panel check still has to run after the panel edits.
+  - Frame 990's fix for the YouTube summary run.
+  - Shelf #124, which I closed on GitHub.
+- **Checks failed, being fixed:**
+  - Shelf #100 failed its third check; the helper fixed it and the tests now pass (14 of 14), but it still needs a fresh check.
+  - Frame 993's nametag failed one condition; that line is removed.
+- **Now being checked:** shelf #103 (tests pass); the kumo-wait run-matching fix for 972/992 (10 of 10 tests pass).
 
-Remaining:
-1. 993:
-   - 972: check running.
-   - Panel label: being redone.
-   - After those: check the label fix, restart the panel's watcher, close #102, write the card.
-2. 991 / 992 / 994: second check running → push → cards.
-3. 990: check of the 984 fix running → card.
-4. 983 / 988:
-   - #100: check running.
-   - #103 and #101: fixes running.
-   - #124 and #127: cards.
-   - #123: check again.
-   - #121, #129, #126, #128, #132.
-   - About 15 more.
-5. 984: summaries running.
-6. 985: 12-24 05:30 reboot result.
-7. 963.
-8. 978 and the 04:26 row: close in the ledger.
+Open points:
+- **YouTube runs:** most of them still hit the time limit. The plan in `w990-984.md` says to switch to 3 parallel downloads once that keeps happening, and it now has. I haven't made that change yet.
+- **inbox-watch:** it needs a restart for the 993 changes to take effect. I'll restart it once after the kumo-wait check.
+
+残り:
+1. 1000: finish the zero-helper alarm, run the gate test, finish the panel part, check, card.
+2. 972: 12th check; then close #102 and card.
+3. 993: parked-frame alarm fix; restart inbox-watch; card.
+4. 995: push result, per-count table, check, card.
+5. 991, 992, 994: check after the kumo-wait fix; cards.
+6. 997 and 998: build; panel part; check; card.
+7. 999: start after 998's sorting.
+8. 996: the two buttons (stalled-frame bell, run-first).
+9. 983 and 988: #100 recheck, #103 check, the static panel check for #101, then the rest of the shelf.
+10. 990: card.
+11. 984: summaries still running.
+12. 985: add the 12-24 05:30 reboot result.
+13. 963: pending.
