@@ -1,22 +1,20 @@
-刻: 2026-12-23 23:02:06
+刻: 2026-12-23 23:11:02
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013：今：中身の確かめと元の直し（下請け）〔手：Third check of #127
 
-Queue item 130 has been fixed again on copies, and I've sent it for a third check. The live files still hold the version from before item 130.
+Both checks came back failed, so I've sent both items back to their builders to fix on copies. Nothing went into the live files.
 
-The problem from the second check was that a frame could be logged under only one kind (research or document), so a failure didn't count against the other. Now:
-- A frame whose title and step text suggest different kinds is logged under both kinds.
-- A failure counts against both kinds.
-- A pass counts toward neither, so these frames can only add checks, never skip them.
+**Queue item 130 (third check):** last round's fix holds, but one case is left. If the same frame is retried with a different file list, the failure and the later pass can be logged under different kinds. That kind could then drop back to spot checks too soon. The builder is fixing it so a pass that follows a failure in the same frame counts as a failure for the earlier kind as well. That can only add checks.
 
-The builder reports 35 of 35 tests passing. Both failure cases the checker described fail on the old version and pass on the new one.
-
-If the check passes, I'll do two things:
-- **`job-sync.js`:** change only the two lines item 130 touches, so the frame 1008 line at line 52 stays.
-- **`ura-pick.js`:** replace the whole file with the new version.
+**Queue item 112b (first check):** the change only paused the worker for one 15-second round. The shelf note says it shouldn't be restarted with the same prompt. I chose to follow the note. The builder is reworking it so that:
+- after a failed start, the watcher won't restart the worker on the same prompt; it waits for a new inbox line or for the failure note to be closed;
+- it records the failure as a permission problem only when the worker's log shows a permission refusal; anything else is recorded as unknown;
+- it adds an inbox line and sends a title-only phone notification, instead of failing silently;
+- it saves a record showing the file still parses cleanly and keeps the byte-order mark at the start of the file.
 
 Still running:
-- **Queue item 112b:** in its first check.
 - **Shelf #128:** the new scanner's test, due back around 23:00.
 - **Frame 1008:** waiting on the next bridge bell to confirm the install on VAIO.
+
+`git status` came back clean even though several reports and `tools/nidaime/ireru.ps1` changed tonight, so I haven't committed anything yet. I'll find out why before committing and pushing.
 
 Should I raise the `turn-mark.js` hook timeout in `settings.json` from 10 to 30 seconds?
