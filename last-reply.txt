@@ -1,18 +1,13 @@
-刻: 2026-12-23 13:10:42
+刻: 2026-12-23 13:11:26
 件名: 枠 1000・998：今：0 本の異変
 
-The 994/995 commit and push finished: the repo is at `995d80d85c` and matches GitHub.
+Marked the two new inbox lines done (shelf #92 finished, and the frame 1000 check that passed); the inbox is empty.
 
-- **Frame 1000:**
-  - The receipt gate and the zero-helper alarm passed their independent check.
-  - I corrected the gate's comment: it applies to every caller without a helper ID, which means the window and `claude -p` workers.
-  - The checker warned that old unreceived rows left on the ledger (for example 963, 972, 978) may set the zero-helper alarm off too often, so I'll watch the first real alarms.
-  - The panel part is still being built.
-- **Frame 972:**
-  - The tagged run (51242130564) was matched by its mark this time, through the fixed path.
-  - It has been in progress for about 15 minutes; the usual run takes 8.
-  - The watcher, not me, will close the wait.
-- **Shelf #92:** the 3-point summary procedure is built, and its made-up-value tests pass. It is now being checked independently together with #84.
-- **Frame 993:** I told the helper reworking it to edit only its own section of `tsumari-ban.js`, so the new zero-helper alarm block isn't overwritten.
+Still running:
+- The frame 1000 panel work.
+- Frame 993's parked-frame rework.
+- The 997/998 fixes.
+- The independent check of shelf #92 and #84.
+- Frame 972's tagged cloud run.
 
 残り: the same 13 items as before.
