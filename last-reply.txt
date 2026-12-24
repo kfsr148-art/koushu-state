@@ -1,14 +1,20 @@
-刻: 2026-12-24 23:55:02
+刻: 2026-12-25 00:03:35
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Paper 4 passed review, the helper added the two extra fixes, and it's now uploading to the second machine's branch. The final version passed all tests with fake values: 31 of 31 for the restart task and 7 of 7 for the runner. I checked all the file hashes myself and they match. It still hasn't been run on the second machine itself.
+I've written the receipt for 1044 addition 1 and started helpers as it asks.
 
-The same helper is now building paper 5 for additions 6 and 7, in a separate folder so paper 4 stays as uploaded:
-- **Low memory doesn't stop work:** the runner frees memory first, closing only windowless Edge and its own leftover processes. It measures again over a short time and starts light papers even when memory is low. The 600 MB floor will be lowered based on the recorded data.
-- **A slow job list doesn't lose a round:** the runner retries once, then works from a saved copy of the list. The alive marker is still posted, or kept and posted later.
+**Your question about only 2 helpers running:**
+- **What I found so far:** the queue that starts the next helper was empty. The watcher counted 16 frames as startable, but none of them had been put in the queue. So the "start the next one" message reached me with nothing in the queue to start.
+- **What I did:** I started three helpers for waiting frames myself, so five are running now.
+- **The real fix:** a helper is tracing the five "start the next one" messages between 23:11 and 23:51. It will also make "the window is only waiting for helpers" count as idle, and clear the stale "usage 100%" marker once the reset time has passed.
 
-Still running:
-- fixes to the third machine's four bugs;
-- the panel static check rerun.
+**Running now:**
+- **1044 addition 1:** the fix described above.
+- **1046 item 4 and 1047 item 3:** a table of every rule that's read on every turn, marked keep, shorten, removal candidate, or move to `.claude/rules`. Safety rules and rules you set stay as they are; nothing is written into the real rule files yet.
+- **1046 items 1 and 2:** read-only checks: the Claude Code version for cross-session messages, and where helper reasoning depth can be set.
+- **Third machine:** fixes to the four bugs from the end-to-end test.
+- **Second machine:** paper 5. It covers working on through low memory and a slow job list. The sentence to paste should be ready around 01:00.
 
-Nothing has been pushed to the main repo yet.
+**Already out:**
+- **Paper 4:** on the second machine's branch with all four hashes matching. Its card is on the bridge with the sentence to paste at the top.
+- **Panel v376:** still not pushed. Its static check failed again, only on the same timing-drift test. A third run is going. If the same test fails again, I'll make the test read the clock the same way in both places instead of rerunning.
