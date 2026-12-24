@@ -1,24 +1,14 @@
-刻: 2026-12-25 00:45:17
+刻: 2026-12-25 00:50:27
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-I've sent paper 5's maker three changes from the second machine's first round after paper 4:
-- always post the alive marker;
-- don't skip a round over a few MB of swing around the 600 MB line;
-- match the startup hash check to the paper 4 files.
+Two things are done since my last update:
 
-**2-helpers fix:** the reviewer confirmed it doesn't weaken the overseer, but asked for two proofs that were missing. I checked both:
-- the `inbox-watch.ps1` script still has its byte-order mark and has 0 syntax errors;
-- each of the four wake-ups after the fix started a helper within about 2 minutes.
+- **Card for 1044 is on the bridge.** The average number of my helpers running rose from 2.0 to 4.0, and the share of time with 2 or fewer fell from 72% to 20%. It lists the counts every 10 minutes and pairs each wake-up message with the helper it started.
+- **The /goal draft for the second machine (1047 item 1) is written.** `claude -p` does support /goal, but the second machine's runner puts its rules text at the very start of the input. So a /goal line at the top of a paper wouldn't be read as a command, and the runner needs a small change. That change will go in after paper 5, alongside it.
 
-The reviewer also counted 16 tests, not 17. My count fell to 2 at 00:43 only because several helpers finished together.
-
-**Comparing two plans with authors hidden (1046 item 3):** the usage rule is drafted and used once. The current "name the waiting frames" approach won over the "fill a queue" draft, so the draft won't be adopted. It found two small gaps in the current approach.
-
-**Panel v376 static check:** still running with no failures so far. Once it finishes clean I'll push v376.
+**Panel v376 static check:** it's about 85% through with no failures, but its log hasn't moved since 00:40. Its wait is registered, so I'll be notified when it ends.
 
 Running now:
 - the third machine's bug fixes;
 - the paper 5 fixes;
-- the hook drafts against repeated mistakes;
-- the before/after helper-count table (1044 step 4);
-- the /goal paper drafts for the second machine (1047 item 1).
+- the hook drafts against repeated mistakes.
