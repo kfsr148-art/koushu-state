@@ -1,25 +1,33 @@
-刻: 2026-12-24 10:02:29
+刻: 2026-12-24 10:06:52
 件名: 枠 1017・1018・1019・1020：commit の上限と v374・二代目の仕事の紙・commit が遅い元
 
-Why commits take 20 minutes here (枠 1020) has a likely cause, but it isn't confirmed yet, so no fix has gone in.
+Four helpers are running now, up from two at 10:01. Nothing else can move until they report.
 
-- **Likely cause:** the repo has 94 pack files (git's default limit is 50) and about 64,000 loose objects (default trigger 6,700). So every commit starts git's automatic cleanup on a slow HDD.
-  - Two leftover temporary packs, 1.1 GB together, show that earlier cleanups were killed partway through. My reading is that each cut-off leaves the backlog in place, so the next commit starts the cleanup again.
-  - For comparison, the second machine has a fully packed copy of the repo, and the same commit takes 5.5 to 50 seconds there.
-- **How I'll confirm it:** 1020 says not to fix anything until the cause is confirmed. So the next real commit (v375 for 枠 996) will run with git's timing trace written to a file, which shows how long the cleanup takes inside the commit.
-  - If that's the cause, I'll turn off automatic cleanup and schedule a manual cleanup for a quiet hour (1020 requires both together), then time a commit before and after.
-  - The findings are saved in `C:\Users\user\AppData\Local\Temp\claude\s\348859911649\scratchpad\w1020-moto.md`.
-- **Ledger slip:** I marked the 1019-card step done by mistake. The card isn't written yet, and I'll note the slip on it.
-- **Ledger write error:** a ledger write failed once on a file lock (`EPERM`). I logged it, and the retry worked.
+**The four helpers:**
+1. Fixing the 1019 bugs in the scratch copy.
+2. Finding out why the queue stalls at 2 helpers (枠 1021).
+3. Listing what each of the 14 queued or parked frames still needs, and whether a helper can take it.
+4. Drafting the 枠 996 button.
 
-Two helpers are still running: the checker on the second-machine files (for the 1019 card) and the 枠 996 button draft. The inbox has 0 open items.
+When the list comes back, I'll put a helper on every frame that can take one.
+
+**1019 check failed:**
+- **Bug:** if fetching the results list fails, the script can run an already-finished paper again.
+- **Leaky filter:** the filter for papers that name the game or panel misses words like 「本体」 and `panel-core.js`.
+- **Not run:** the checker couldn't call `gh` itself to see that `ireru2.md` is on the branch, and the finish-time line wasn't on a card yet.
+
+So far nothing has run on the second machine, so the fixes go in before you send it the sentence. Please hold off on sending it until I say so.
+
+**Other cards:** 972, 992 and 993 are on the bridge. 992 and 993 are done; 972 is still waiting on a real alert.
+
+**Count for the 1021 card:** 2 helpers at 10:01:50 (3,131 MB free), 4 helpers at 10:06:33 (3,146 MB free).
 
 残り8件
-1. 枠 1019: write the card once the checker reports, including whether the files passed.
-2. 枠 1020: confirm the cause with the timing trace on the v375 commit. If confirmed, apply the paired fix, time it before and after, and write the card.
-3. 枠 996: check the helper's draft, run `panel-check --static`, commit as v375 with the trace, and confirm it's public.
-4. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
-5. 枠 999: resume the parked YouTube summary job.
-6. 枠 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-7. 枠 972, 978, 992 and 993: put the findings on a card and check the 12-25 05:30 restart for 978.
-8. 棚91: add a line to the "これまで崩れた所" log.
+1. 枠 1019: re-check the fixed script, re-publish both files, and write the card with the finish time.
+2. 枠 1021: put helpers on every queued frame that can take one, fix the cause of the stall, and write the card with the before/after counts.
+3. 枠 1020: confirm the cause with the timing trace on the v375 commit, then apply the paired fix if it's confirmed.
+4. 枠 996: check the draft, run `panel-check --static`, commit v375 with the trace, and confirm it's public.
+5. 枠 997: after 996, add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
+6. 枠 999: resume the parked YouTube summary job.
+7. 枠 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
+8. 枠 978 and 棚91: check the 12-25 05:30 restart, and add a line to the "これまで崩れた所" log.
