@@ -1,17 +1,19 @@
-刻: 2026-12-24 10:29:27
-件名: 枠 1017・1018・1019・1020：commit の上限と v374・二代目の仕事の紙・commit が遅い元
+刻: 2026-12-24 10:34:23
+件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023：今：1020 元に合う直しを1つ・前後の刻
 
-I've started a separate measurement for 枠 1020: it times `git status` with and without the untracked-file scan, recording a timing trace for each. It may take up to 22 minutes, and the result goes to `C:\Users\user\AppData\Local\Temp\claude\s\348859911649\scratchpad\w1020-st-out.txt`.
+All eight of this morning's frames (1017 to 1024) are now joined into one job, so the ledger no longer counts them as received but not started.
 
-The clue that set this off: a plain `git status` in the main repository has been running for 14 minutes. The status command never starts git's automatic cleanup, so the cleanup idea from earlier this morning looks less likely now. I won't change any git setting until the trace shows the cause.
-
-The 枠 999 prep is back. It turned up one open decision: the YouTube results would go in the public `reports/` folder, where the video addresses and titles would be visible to anyone. I'll pick the private-side option when I build it.
+The 枠 983 helper came back:
+- The shelf is down to 41 open items, 2 fewer than the last count.
+- Item #104 is resolved: its claimed source turned out not to exist.
+- Item #118 is done: Windows is confirmed out of scope, and no new script is needed. Whether to build one is still my call to make.
+- Item #77 has its entry drafted and tested on a copy. Next, I add it to the real list, push, and close the issue.
 
 Still running:
 - the check on the second-machine files (1019, 1022, 1024);
 - the queue fix (1021, 1023);
 - the 996 button changes;
-- the 983 shelf items.
+- the git status timing for 1020.
 
 Please still hold off on sending the second machine anything.
 
@@ -21,6 +23,6 @@ Please still hold off on sending the second machine anything.
 3. 1020: read the status trace when it finishes, pick a fix that matches the cause, and time it before and after.
 4. 996: review the button drafts, run `panel-check --static`, commit v375, and confirm it's public.
 5. 997: after 996, add the panel switch and stop button.
-6. 999: build it after 997.
+6. 999: build it after 997, keeping the YouTube results out of the public folder.
 7. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-8. 978, 972 and 983: check the 12-25 05:30 restart, wait for a real red alert on 972, and continue the 983 shelf items.
+8. 983: add #77 to the real list, push, and close it; then the next shelf items. Also 978 (12-25 05:30 restart) and 972 (waiting on a real red alert).
