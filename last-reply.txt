@@ -1,18 +1,25 @@
-刻: 2026-12-24 12:50:13
+刻: 2026-12-24 13:04:15
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-作業中（12:50）. I've cleared the inbox. Frames 1027 to 1032 are blocked on one thing only you can do on the second machine.
+I've put papers 0020 to 0022 on the second machine's branch (commit `d5bf5ee12`). The second machine finished 0018 at 12:57 and is waiting, so it should pick them up next.
 
-- **Inbox:** all five open items are marked done.
-  - The two "crashed helper" alerts were rechecks of paper b left over from before the conversation was cut. Paper b already ran as paper 0005 and came back at 12:41, so neither needed to run again.
-  - The two prompts to start the next queued helper found the queue empty.
-  - The fifth item was the note about the conversation being cut; I've picked up from there.
-- **Frames 1027 to 1032 (second machine):** the card is on the bridge at 12:47. Everything is in except the scheduled task `ClaudeNidaime`, which the auto-mode safety check refused to register; it hasn't been retried or worked around. The step that leaves one thing picking up papers and test paper 0006 come after it. Separately, closing the old loop window and the restart test are waiting for more free memory on the second machine.
-- **Frame 1020 (slow commits):** still unsolved. Reading file details seems slow across the disk, not just in git. This is the next thing I'll work on.
+Frames 1033 and 1034 have their receipts on the bridge and are recorded in the ledger.
 
-残り3件
-1. 1027〜1032: register `ClaudeNidaime` once you allow it in the second machine's window.
-2. 1020: find why reading file details is slow and fix that cause.
-3. The rest of the 1017 group (1019, 1021 to 1026) and 996.
+Here's how I split the work:
+
+| Frame | Machine | Why |
+|---|---|---|
+| 1020 (slow `git status`) | Second machine gathers public guidance on causes and fixes (0020) and times `git status` on itself for comparison (0021). This machine applies the fix and times it. | The research is read-only; the fix touches this machine's git. |
+| 1021, 1023 (spotting stalled helpers) | Second machine gathers public guidance on telling when a helper has stalled (0022). This machine changes the scripts. | Same: research there, script changes here. |
+| 996, 997 (panel) | This machine | Only this machine touches the panel. |
+| 983, 984, 999, 1026 | Not decided yet | I haven't re-read these frames. 999 needs video links, which papers on the public branch mustn't contain, so it will likely stay here. |
+
+The registration of `ClaudeNidaime` stays blocked until you allow it in the second machine's window; nothing has been retried or worked around.
+
+残り4件
+1. 1034: build the automatic top-up, so the queue goes back to 2 or 3 papers whenever 1 or fewer are left. It goes in the check that already looks for idle helpers (1023).
+2. 1033: re-read 983, 984, 999 and 1026, decide which machine takes each, attach helpers, and post the card with the table.
+3. 1027〜1032: register `ClaudeNidaime` once you allow it in the second machine's window.
+4. 1020: take the results of 0020 and 0021, apply a fix that matches the cause, and time `git status` before and after.
 
 Will you allow the scheduled task `ClaudeNidaime` in the second machine's window, so it can register it?
