@@ -1,6 +1,8 @@
-刻: 2026-12-24 22:56:52
+刻: 2026-12-24 23:00:12
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The something's-off role's last two holes are fixed: an exception no longer wipes out an earlier part's result, and "no result yet" no longer counts as "nothing waiting". Its tests pass 13 of 13, and it's back with its reviewer for a check of just these changes. If that passes, every third-machine role will have passed review, and the end-to-end run can start.
+Every third-machine role has now passed review. The base, the morning summary, the cleanup role, the missed-alert role, leak watch, and the something's-off role are all through. The last role gets one small hardening fix: it will rebuild its kept list completely before swapping it in, so an error midway can't erase that list. After that, the end-to-end run starts. The user sheet draft is ready; I'll fill in the SHA256 values after the end-to-end run.
 
-Still running: the third machine's user sheet, paper 4 for the second machine, and the v376 static check. Nothing has been pushed to the main repo yet.
+The v376 static check is still running. It has 3 ✗ so far, all from timing drift on this overloaded machine (two panel views 2 minutes apart). Run d passed all three. If those are the only failures, I'll run it once more with fewer helpers going before pushing.
+
+Nothing has been pushed to the main repo yet.
