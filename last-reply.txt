@@ -1,18 +1,20 @@
-刻: 2026-12-25 08:42:36
+刻: 2026-12-25 08:46:40
 件名: 枠 996（12-23 11:4x センコ）：返事パネルに「今何本走っているかと空きメモリ」の表示と、「止まった枠に鈴を鳴らし直す」釦を足す
 
-**作業中**（08:44 VAIO）：996・997 は、4 度目の裏取りで合格しました。残りは push だけですが、`.git/index.lock` のせいで止まっています。
+I still haven't pushed panel v378. The stale `.git/index.lock` in koushu-handan, left over since 06:36, is blocking every commit and push, and I won't delete files without your word.
 
-**本人に訊く一行：** `.git/index.lock` は 06:36 から残ったままです。
+- **Done but not committed:**
+  - **Panel v378 (frames 996 and 997):** passed its fourth review. All 48 tests pass and the four changed scripts pass the syntax check.
+  - **Three parts sheets in `docs/buhin/`:** explain the panel's "done" button handling, its trouble list, and the line beside the cat.
+- **Frame 1049:** the mystery game prototype is ready to try on your phone at https://claude.ai/artifact/6ofVc4FZUdRYoQHQQWfqY2 (only you can open it). Nothing went into the main game.
+  - In 6,300 machine-played rounds, every round narrowed to a single culprit.
+  - Action points are set to 14, 13 and 12 for the three levels. That is looser than the "twice the shortest" rule from addition 1-4. Using that rule's 8, 6 and 5 instead, a human-like player wins only about 47%, 19% and 13%. I recommend keeping 14, 13 and 12, and changing them is just a number swap.
+- **Frame 992:** closed. Later frames had already replaced it, so nothing needed changing.
+- **Second machine:** two new read-only tasks are queued, one on why the update install failed and one on boot times.
+- **Waiting on you:**
+  - Frame 1038: installing the boot-recovery draft on the second machine, then a restart.
+  - Frame 1043: the USB steps for the third machine.
 
-- **996・997：** 直した四つの台本は、窓が自分でも構文検査を通しました。試しは 48 件すべて通っています（働き手は 47 件と言っていましたが、数え違いでした）。
-- static は回し直していません。今回直した台本を panel-check は読まず、3 回目の static（✓296 ✗0）の後にパネルのファイルは変わっていないので、その結果のままです。
-- 残っているのは、パネル v378 を push して公開の版が 378 になったのを確かめる所と、札だけです。push は錠が片付いた時点で、まとめて一度でします。
-
-残り：4件
-1. index.lock：本人の一言を待っています。
-2. 996・997：push して公開の 378 を確かめ、札を出します（錠が片付いてから）。
-3. 1038：二代目に入れるのは本人の手です。
-4. 1043：三代目の残りは本人の手（USB）だけです。
+Once the lock is cleared, I'll commit everything in one go, push panel v378, and check that the public page shows version 378.
 
 Want me to delete the stale lock file `.git/index.lock` in the koushu-handan repository so commits and pushes can resume?
