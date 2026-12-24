@@ -1,19 +1,31 @@
-刻: 2026-12-24 17:39:10
-件名: 枠 983・988：今：札
+刻: 2026-12-24 17:57:45
+件名: 枠 984・1039：今：#116 の表（もう入っている行／無い）と入れる物
 
-作業中（17:38）. The inbox is clear. The three new items were all things already handled: the stall warning was about the sort step that finished at 17:36, and the other two were the sort and the 999 review, both already taken in.
+The receiver needs no restart: the resident watcher starts it fresh every 30 seconds, so the new code is already in use.
 
-Four helpers are running, and nothing needs your hand:
-- **983:** the reviewer checking the 13 issues that look finished before any get closed, and the helper building #123's last piece on copies only.
-- **999:** the fixes to the draft.
-- **1037:** waiting for the first real daily fix, which can't start before about 17:48.
+作業中（18:05）. Here is where each frame stands; the next steps are in 残り below.
+
+- **983, the shelf:** 7 issues are closed: #110, #109, #108, #106, #77, #76 and #84.
+  - **Reviewer's results:** the reviewer checked each one's done conditions against the files. #84's change was already in commit `c21a358e4a`.
+  - **#101 and #100:** these close through a commit in the background run below.
+  - **#131, #92 and #74 stay open:**
+    - #131's third done condition is cut off in the issue;
+    - #92's notes were never committed to the state repository;
+    - #74's report calls one tool usable but never adds it.
+  - **#104 and #116 stay open,** as 1039 asks.
+  - **#123:** its helper found the cause of 10 frames missing from the ledger. The real fix touches `bridge-ledger.js`, which the helper didn't change. That's next.
+- **999, the YouTube button:** it passed its second review and is installed in the working copy as panel version 375. A background run is doing the static check, two commits (999, and #101/#100), and the push.
+- **984:** closed. Its last condition was met: all 71 skipped videos were fetched, 8 were given up, and 1 is still pending.
+- **1039 (new, added to 1038):**
+  - **#104, the cross-machine message:** the second machine's session shows up in the agent list. One session is "running" and three are "offline", so offline is easy to tell apart. The test line went out at 17:52:32. No reply yet, and delivery is unconfirmed.
+  - **#116:** a helper is checking the article's safety mechanisms against the second machine's paper runner.
 
 残り8件
-1. 983: take the reviewer's result and close the ones that are really done. Take #123's build. Then work through the rest of the 14 can-do-now issues one at a time, and write a card for each.
-2. 1037: catch the first real daily fix and a record of a reappearance going to fix-now, then write the card.
-3. 999: take the fixed draft and have it checked again, install it, score the 170 summaries properly, run the static check, push, confirm the public version 375, and write the card.
+1. 999: read the background run, confirm the public panel version is 375, and write the card.
+2. 983: confirm the #101/#100 commit pushed, decide #123's real fix, and work through the remaining can-do-now issues (#97, #75, #91, #132 next). Write the card.
+3. 1039 (with 1038): record the second machine's reply time, or that none came. Take the #116 table, add only what fits today's problems, and get it checked. Write the card.
 4. 1038: take the `0018z` result. When 0028 comes back, separate the network drops from the 20-minute timeout. Then do the self-recovery fixes, the alive marker and the network wait, and get a record of a real restart while you're at the second machine.
-5. 1036 (closes 1035 and 1034 with it): write the card for the second machine's return and close all three frames.
-6. 1035 and 1034: confirm the refused and passed papers and each one's time against the 20-minute limit.
+5. 1037: catch the first real daily fix and a record of a reappearance going to fix-now, then write the card.
+6. 1036 (closes 1035 and 1034 with it): write the card for the second machine's return and close all three frames.
 7. 1017 group and 978's ledger row: write the card and close them.
 8. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and parse-check `local-run.ps1`.
