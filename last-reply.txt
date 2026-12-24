@@ -1,25 +1,21 @@
-刻: 2026-12-24 19:12:43
+刻: 2026-12-24 19:16:27
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-1043's leak-watch role is built and passes 23 of 23 tests, but it hasn't run on real PowerShell 2.0 yet: on this machine `powershell -Version 2` didn't return within 120 seconds. Because it caught the user-name path in the second machine's 0019e result file, I sent its three requests to the base helper:
+The second-machine status file now matches what the panel reads, and a test with fake data showed real values on the panel.
 
-- add the Japanese alert line it needs to the base's text table;
-- raise the base's JSON size limit, which is 2MB by default and too small for large reads;
-- if possible, use ETags so repeat GitHub reads don't count against the 60-an-hour limit.
+One part doesn't show yet: the panel reads the current paper as a number, so it gets only the leading digits and not the name 1041 asks for. That fix waits for the panel check that's running now, so I don't edit the panel while it's being checked.
 
-Expect many alerts when it starts. Paths of the form `C:/Users/<name>/` are already common in the public repos, so this kind of alert will fire often. The base's "say it once" record should keep it to one alert per file and type. I've asked the base helper to confirm that works.
+To keep helper count up, I started a read-only search for 1038 step 2. It sorts the second machine's stops into network drops and 20-minute timeouts. It also checks your guess that turning off the screen or closing the remote view drops the Wi-Fi, comparing against result 0003.
 
-The inbox has 0 open items. The queue nudge was answered by starting the 983 #123 fix: the bridge-row rename always stops because it never sees a recent bridge read, and 10 frames are missing from the ledger.
-
-6 helpers are running:
+The inbox is empty and 7 helpers are running. Besides that search:
 
 | Frame | Work |
 |---|---|
-| 1043 | base plus stop/recover alerts, due 20:30 |
+| 1041 | check of the v376 panel draft |
+| 1039/1042 | second check of the second machine's runner |
+| 1043 | shared base plus stop/recover alerts, due 20:30 |
 | 1043 | the "something's off" role |
 | 1043 | the morning note, done-check and missed-alert roles |
-| 1041 | independent check of the v376 panel draft |
-| 1039/1042 | second independent check of the second-machine runner |
-| 983 | #123 fix |
+| 983 | #123 (the bridge-row rename that always gets blocked) |
 
-The heartbeat format fix for 1041/1042 is also running. Separately, the 999 push job is committing 983's files, with the push after that.
+The 999 push job is still committing 983's files and will push after that.
