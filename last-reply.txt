@@ -1,14 +1,11 @@
-刻: 2026-12-25 00:50:27
+刻: 2026-12-25 00:59:55
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Two things are done since my last update:
+Both reviews are now running: one for the third machine's fixes and one for the two hook drafts.
 
-- **Card for 1044 is on the bridge.** The average number of my helpers running rose from 2.0 to 4.0, and the share of time with 2 or fewer fell from 72% to 20%. It lists the counts every 10 minutes and pairs each wake-up message with the helper it started.
-- **The /goal draft for the second machine (1047 item 1) is written.** `claude -p` does support /goal, but the second machine's runner puts its rules text at the very start of the input. So a /goal line at the top of a paper wouldn't be read as a command, and the runner needs a small change. That change will go in after paper 5, alongside it.
+Still running:
+- the paper 5 fixes for the second machine;
+- the fix for two gaps in how wake-up messages list waiting frames;
+- the panel v376 static check.
 
-**Panel v376 static check:** it's about 85% through with no failures, but its log hasn't moved since 00:40. Its wait is registered, so I'll be notified when it ends.
-
-Running now:
-- the third machine's bug fixes;
-- the paper 5 fixes;
-- the hook drafts against repeated mistakes.
+Some third-machine tests didn't finish because this PC is near 100% CPU. I'll run them after the review, as a registered background job here. Next I'll post the owed cards for 1036–1039 to the bridge.
