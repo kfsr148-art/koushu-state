@@ -1,26 +1,24 @@
-刻: 2026-12-24 17:23:37
+刻: 2026-12-24 17:24:21
 件名: 枠 983・988：今：棚の一覧を今できる物と待ちに分ける（#122 は外す）
 
-作業中（17:23）. The 1037 commit is made, and its push to the project repository is running in the background with the wait registered. Meanwhile 983 is back in progress.
+作業中（17:24）. Three things are running in the background, and none of them needs your hand.
 
-- **1037:** commit `e880aea472`.
-  - It also took in two report files someone else had already staged: `report-latest.md` and `reports/r1224-0605-2.md`. They're ordinary report files, so I left them in rather than rewriting history.
-  - The push goes through the pre-push gate, which runs heavy checks. When it finishes I'll read the cloud check, then run the daily fix once for real.
-- **983, the shelf:** 40 issues are open, not counting #122, and 44 shelf reports already exist. A read-only helper is sorting each issue into one of three groups:
-  - done but not closed;
-  - can do now on this machine;
-  - waiting, and on what.
-
-  It also picks 5 small ones to start with. After that I'll take them one at a time.
-
-The inbox is clear.
+- **1037:** the push to the project repository, with its gate checks.
+- **983:** the read-only helper sorting the 40 shelf issues. Working through them one at a time starts once its list comes back.
+- **999:** an independent reviewer started on the YouTube-button draft. It checks the draft against the frame's conditions:
+  - the existing buttons are unchanged and 掘り出し still works as before;
+  - a second press adds only new items, and moving to the shelf was tried with fake data;
+  - no video or playlist numbers appear anywhere public, and nothing runs on its own;
+  - the version is set in all 5 places;
+  - where the draft conflicts with the 1037 change;
+  - the 170 placeholder scores don't look like real ones.
 
 残り8件
 1. 1037: read the push and the cloud check, run the daily fix once for real, record a clearing and a reappearance, and write the card.
 2. 983: take the sorted list, close the ones already done, work through the rest one at a time, and write a card for each.
-3. 999: put the draft in after 1037, redo the 170 placeholder scores properly, install the receiving side in `~/.claude`, run the static check, push, confirm the public version 375, and write the card.
+3. 999: take the reviewer's result, put the draft in after 1037, redo the 170 placeholder scores properly, install the receiving side, run the static check, push, confirm the public version 375, and write the card.
 4. 1038: take the `0018z` result. When 0028 comes back, separate the network drops from the 20-minute timeout. Then do the self-recovery fixes, the alive marker and the network wait, and get a record of a real restart while you're at the second machine.
 5. 1036 (closes 1035 and 1034 with it): write the card for the second machine's return and close all three frames.
 6. 1035 and 1034: confirm the refused and passed papers and each one's time against the 20-minute limit.
 7. 1017 group and 978's ledger row: write the card and close them.
-8. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after (`git add` took 8 minutes today), and parse-check `local-run.ps1`.
+8. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and parse-check `local-run.ps1`.
