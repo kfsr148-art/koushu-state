@@ -4,11 +4,12 @@ subj: 枠 1017・1018・1019・1020：commit の上限と v374・二代目の仕
 sNow: 1020 元に合う直しを1つ・前後の刻 (6/8)
 mikomi: 41分 開始 08:48 書いた 09:55 終わり 10:16
 omoteEnd: 10:16 (今の仕事 残り2段（始まり 08:48・見込み 41分（09:55 に書いた））・順番待ち 7件はまだ始めていないので見込みに入れない（参考：一件 1308.5分＝直近24時間の1枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考…)
-uraEnd: 10:30 (下請け 4本（1本 1.1分＝直近24時間 190本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+uraEnd: 10:35 (下請け 4本（1本 0.8分＝直近24時間 191本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
 rl: s 24% sr 13:10 w 68%
 fable: 0% リセット 12/28 20:00（API 09:35）
 card: 12/24 10:13:34 ✅ 終わりました（返事不要） / 走らせた手：見極め＝Opus（Verify frame 972 conditions）／書き替え＝O…
 ura: 下請け4本動作中（Draft 996 re-r…・983 next shelf…・1021/1023 fix …・Verify 1019/10…）／直近 10:27 999 read-onl… 終、10:21 1024 read VA… 終、10:18 1021 why que… 終／雲 走り0・直近 09:37 公開…
+temoto: 手元：枠 1020：git status の遅さを刻で測る（-uno と全部）・見込み 10:50
 reply: 2026-12-24 10:29:27 枠 1017・1018・1019・1020：commit の上限と v374・二…
-replyBody: I've started a separate measurement for 枠 1020: it times `git status` with and without the untracked-file scan, recording a timing trace for each. It may take up to 22 minutes, and the result goes to 
+replyBody: I've started a separate measurement for 枠 1020: it times `git status` with and without the untracked-file scan, recording a timing trace for each. It may 
 wait: 7
