@@ -1,16 +1,18 @@
-刻: 2026-12-24 14:07:22
+刻: 2026-12-24 14:08:44
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:07）. Frame 1033's last split is decided, and a helper has started on 1026. The second machine still hasn't sent anything back since 13:29.
+作業中（14:08）. The independent check failed the paper-runner draft, and the helper is now fixing it.
 
-- **Where 984, 999 and 1026 go (1033):** all three stay on this machine. 984 and 999 each have one light research piece that could go to the second machine. I'm holding those back because 7 papers are already waiting there.
-- **1026 (two leftover alerts):** its fixes for two scripts were drafted on 12-23 but never installed. The plan was to install them once the second machine was finished, which it now is. A helper is comparing each draft with the current script first, since the live files may have changed since then.
-- **Second machine:** センコ put up a paper at 13:51 asking about its state after the power loss.
-- **Running:** 2 helpers, the checker for the paper-runner draft (1036) and the 1026 comparison.
-- **Inbox:** nothing open.
+- **Rerun and locks (1036):** these passed. A paper cut off mid-run is rerun once, then marked as failed. A dead lock, or one from before the last boot, is freed early, and a live lock is left alone.
+- **Guard words (1035):** failed. With the read-only marker, some write commands that are refused today would have got through.
+
+  I've told the helper that a marked paper must keep the whole original guard-word list, minus just the four English words that wrongly catch research: `git`, `commit`, `push` and `branch`. Its checks for actual command forms also get the checker's fixes. The helper will send back test results for both cases: a research line about git must pass, and the commands that slipped through must now be refused.
+- **Also added:** before writing "failed" on a paper, the runner re-checks that its result really is missing. This protects against the results list being cut off at 1000 entries.
+- **Syntax check:** the checker couldn't run it, because it has read-only tools. The helper will run it after the fix, and I'll check its output myself.
+- **Still running:** the helper comparing 1026's drafts with the current scripts.
 
 残り7件
-1. 1036: take the checker's verdict, then hand the runner to the second machine as a paper.
+1. 1036: check the guard fix again independently, then hand the runner to the second machine as a paper.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
 3. 1026: install the two fixes, adjusted if the helper finds the scripts have changed, and note when each alert disappears.
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
