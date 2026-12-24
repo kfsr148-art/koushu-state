@@ -1,18 +1,15 @@
-刻: 2026-12-24 17:38:06
+刻: 2026-12-24 17:39:10
 件名: 枠 983・988：今：札
 
-作業中（17:37）. The shelf (983) is sorted, and work has started on both the issues that look finished and the ones that can be done now.
+作業中（17:38）. The inbox is clear. The three new items were all things already handled: the stall warning was about the sort step that finished at 17:36, and the other two were the sort and the 999 review, both already taken in.
 
-- **The sort, of 40 open issues (not counting #122):**
-  - **Look finished but are still open:** 13.
-  - **Can be done now on this machine:** 14.
-  - **Waiting:** 13. Ten of those wait on you, mostly ideas whose cards say not to take them in unless you say "やる". The other three wait on other frames.
-- **Before any of the 13 get closed:** a reviewer is checking each one's done conditions against the actual files and commits. The sorter had only read the report headings. Nothing has been closed yet.
-- **Can-do-now, #123 first:** the sorter rated it small, but its own report says it can't be closed until one small piece is built. A writing helper is building that on copies only.
-- **Also running:** the fixes to the 999 draft. 1037 is live, and its two remaining records come from the live system.
+Four helpers are running, and nothing needs your hand:
+- **983:** the reviewer checking the 13 issues that look finished before any get closed, and the helper building #123's last piece on copies only.
+- **999:** the fixes to the draft.
+- **1037:** waiting for the first real daily fix, which can't start before about 17:48.
 
 残り8件
-1. 983: take the reviewer's result and close the ones that are really done (the 13 that looked finished). Take #123's build. Then work through the rest of the 14 can-do-now issues one at a time, and write a card for each.
+1. 983: take the reviewer's result and close the ones that are really done. Take #123's build. Then work through the rest of the 14 can-do-now issues one at a time, and write a card for each.
 2. 1037: catch the first real daily fix and a record of a reappearance going to fix-now, then write the card.
 3. 999: take the fixed draft and have it checked again, install it, score the 170 summaries properly, run the static check, push, confirm the public version 375, and write the card.
 4. 1038: take the `0018z` result. When 0028 comes back, separate the network drops from the 20-minute timeout. Then do the self-recovery fixes, the alive marker and the network wait, and get a record of a real restart while you're at the second machine.
