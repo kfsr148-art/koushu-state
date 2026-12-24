@@ -1,24 +1,7 @@
-刻: 2026-12-24 12:19:16
+刻: 2026-12-24 12:20:06
 件名: 枠 1027・1028・1029・1030・1031・1032：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力〔手：a021401b60ff650ce 終わった 12-24 12:00・次は裏取り〕
 
-Test paper 0006 is written and none of the filter's words appear in it. Nothing has gone to the second machine's branch yet. The joint check of papers a and b is running.
-
-**What the joint check covers.** The last failures of both papers came from the two disagreeing about the old waiting script. Both now follow one rule:
-- After 0004 is taken, the waiting script picks up nothing except 0005, and never writes to the done list.
-- Only paper a stops it, and only once the new paper runner has picked up test paper 0006 and successfully returned it. Failed, refused or low-memory runs don't count.
-- Paper b leaves the waiting script alone.
-- Both writers' self-tests show no failures.
-
-**What follows if it passes:**
-1. Upload paper a with `put-a.js`.
-2. Place 0004.
-3. Place 0006 right after it.
-4. Watch until 0006 comes back without being picked up twice.
-5. Write the time on the bridge.
-
-Paper b and the window script go next, as 0005.
-
-**Budget.** The urgent job went over its cap: 1.6% used against 1.5%, and the week is at 72.5%. I posted a one-line card on the bridge saying so, as the rule asks, and I'm carrying on.
+I've handed the current step to the joint check of papers a and b, which is still running. Nothing has gone to the second machine's branch yet. If it passes, the upload and test paper 0006 are ready to go.
 
 残り9件
 1. 1019, 1022, 1024, 1025 and 1027 to 1032: when the joint check passes, run the upload, place 0004 and test paper 0006, watch until 0006 comes back without being picked up twice, and write the time on the bridge. Then place paper b and the window script as 0005, and write the card.
