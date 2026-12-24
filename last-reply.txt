@@ -1,15 +1,4 @@
-刻: 2026-12-25 04:09:00
+刻: 2026-12-25 04:09:36
 件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-The clock-drift test is fixed. The failures came from the test harness, not the third-machine scripts. A test run timed out partway through, which killed the watcher before it had written anything, and the test then recorded that round as a failure. Now a run that gets cut off is marked as "cut" and not counted. Results after the fix:
-
-- **Clock-drift test:** 10 passes in a row.
-- **Other tests:** all 12 pass.
-- **Third-machine scripts:** not a character changed.
-
-Your one-page sheet failed its second review on two points, and I've sent it back to the writer:
-
-1. **Lid-test time:** the sheet still tells you to work out the test time as "the clock + 2 minutes." It needs to use the time the install script now shows on screen. Otherwise the sheet can read as if it's fine to close the lid after the test has already run.
-2. **Checksum row:** the row for the install script still has its old checksum, because I edited that script. The other two main scripts are unchanged.
-
-Still waiting on the second review of the cloud-wait fix. Other frames are still on hold.
+I've marked the sheet step in the step list as back with the writer. Two helpers are still working on 1043: one fixing the sheet's lid-test time and checksum row, and one re-reviewing the cloud-wait fix.
