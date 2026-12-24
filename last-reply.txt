@@ -1,25 +1,18 @@
-刻: 2026-12-24 12:48:08
+刻: 2026-12-24 12:50:13
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-I've posted the 1027 card to the bridge (12:47), with the question for you at the top.
+作業中（12:50）. I've cleared the inbox. Frames 1027 to 1032 are blocked on one thing only you can do on the second machine.
 
-**One thing needs you:** on the second machine, registering the scheduled task `ClaudeNidaime` was refused by the auto-mode safety check ("Undermining Oversight"). That task picks up one work paper every 10 minutes. Nobody has retried it or worked around it. It only goes through if you allow it yourself in the second machine's window.
-
-**Frames 1027 to 1032 are not finished.** The ledger marked them done automatically at 12:32, which was too early.
-- **Done:** the second machine returned results for papers 0004 and 0005 at 12:37 and 12:41.
-  - Power settings: on mains power, sleep, the lid and the power button now do nothing. The old values are saved, so this can be undone.
-  - Startup: the black window now starts at logon, and it waits instead of picking up papers.
-- **Waiting on the refused task:** the step that leaves one thing picking up papers, and test paper 0006. Until then, the old temporary waiting script is still running, and there's only one copy of it.
-- **Held back by low memory:** the second machine had 334 MB free, under its 600 MB limit. So it hasn't closed the old loop window or tried a restart. It will do both when more memory is free.
-- **Not tried yet:** the second machine judged that the blue window can be closed, but nobody has actually closed it.
-
-**Frame 1020 (slow commits) is still unsolved.** At 12:41 a 25-second `git status` didn't finish, and git hasn't saved its index since 10:35. A plain `ls` of `reports/` also took more than 2 minutes, so I now suspect reading file details on disk is slow in general. Earlier the fix was thought to be git's index; that's still possible. I haven't fixed it.
-
-I also didn't resend the crashed paper b recheck: papers 0004 to 0006 were already placed on the branch at 12:29 and 12:30, so the recheck isn't needed.
+- **Inbox:** all five open items are marked done.
+  - The two "crashed helper" alerts were rechecks of paper b left over from before the conversation was cut. Paper b already ran as paper 0005 and came back at 12:41, so neither needed to run again.
+  - The two prompts to start the next queued helper found the queue empty.
+  - The fifth item was the note about the conversation being cut; I've picked up from there.
+- **Frames 1027 to 1032 (second machine):** the card is on the bridge at 12:47. Everything is in except the scheduled task `ClaudeNidaime`, which the auto-mode safety check refused to register; it hasn't been retried or worked around. The step that leaves one thing picking up papers and test paper 0006 come after it. Separately, closing the old loop window and the restart test are waiting for more free memory on the second machine.
+- **Frame 1020 (slow commits):** still unsolved. Reading file details seems slow across the disk, not just in git. This is the next thing I'll work on.
 
 残り3件
-1. 1027〜1032: register `ClaudeNidaime` on the second machine once you allow it there.
-2. 1020: find why reading file details is slow, apply a fix that matches the cause, and time `git status` before and after.
-3. The other frames in the 1017 group (1019, 1021 to 1026) and the waiting 996.
+1. 1027〜1032: register `ClaudeNidaime` once you allow it in the second machine's window.
+2. 1020: find why reading file details is slow and fix that cause.
+3. The rest of the 1017 group (1019, 1021 to 1026) and 996.
 
 Will you allow the scheduled task `ClaudeNidaime` in the second machine's window, so it can register it?
