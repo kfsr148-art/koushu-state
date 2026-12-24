@@ -9,6 +9,6 @@ rl: s 36% sr 18:10 w 77%
 fable: 0% リセット 12/28 20:00（API 16:16）
 card: 12/24 16:21:18 🪟 枠の財布を越えた（（橋）枠 1037（12… / 「（橋）枠 1037（12-24 14:4x センコ）：止まりの元になる異変だけすぐ直し、残りは見張…
 ura: 下請け動作0／直近 16:58 Draft frame … 終、16:46 Full check o… 終、16:43 Draft 1037 a… 終／雲 走り0・直近 12:44 止まりの鈴 成功、09:37 公開の後の試し 成功、09:36 自動検査と配信 成功
-reply: 2026-12-24 16:52:07 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
-replyBody: 作業中（16:51）. The static panel check is still running in the background; it's registered, so I'll be woken when it finishes. Meanwhile I cleared out parked jobs that were already finished. - **Par
+reply: 2026-12-24 17:01:55 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
+replyBody: 作業中（17:01）. The 1037 static panel check passed. The commit to the project repository is still running: `git status` takes over 2 minutes here, and the job was moved to the background. I'll push 
 wait: 0
