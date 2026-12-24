@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T01:32:42+09:00",
-    "free_mb":  753,
+    "t":  "2026-12-25T01:42:39+09:00",
+    "free_mb":  769,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 01:32:40 gh list kekka begin (cut after 120 s)",
+    "last_skip":  "2026-12-25 01:42:37 gh list kekka begin (cut after 120 s)",
     "log_tail":  [
-                     "2026-12-25 01:22:43 put iki/iki-log.tsv (25 rows)",
-                     "2026-12-25 01:32:35 gh list shigoto begin (cut after 120 s)",
-                     "2026-12-25 01:32:40 gh list shigoto done (exit 0)",
-                     "2026-12-25 01:32:40 gh list kekka begin (cut after 120 s)",
-                     "2026-12-25 01:32:42 gh list kekka done (exit 0)"
+                     "2026-12-25 01:32:55 put iki/iki-log.tsv (27 rows)",
+                     "2026-12-25 01:42:32 gh list shigoto begin (cut after 120 s)",
+                     "2026-12-25 01:42:37 gh list shigoto done (exit 0)",
+                     "2026-12-25 01:42:37 gh list kekka begin (cut after 120 s)",
+                     "2026-12-25 01:42:39 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -19,16 +19,16 @@
                "bridge":  "session_012aGgAKV9vcJLDCCLU5sLgM"
            },
     "claude_n":  2,
-    "matsu":  0,
+    "matsu":  1,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  10,
+                  "gap_s":  11,
                   "late_s":  null,
-                  "last_run_wall_s":  17,
-                  "last_run_sw_s":  17
+                  "last_run_wall_s":  29,
+                  "last_run_sw_s":  29
               },
     "ms":  77,
-    "lap":  "mem=26 loop=56 tail=65 lock=69 log=74 rc=77",
+    "lap":  "mem=23 loop=53 tail=63 lock=67 log=73 rc=77",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
