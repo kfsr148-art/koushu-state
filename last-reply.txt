@@ -1,26 +1,18 @@
-刻: 2026-12-24 14:16:34
+刻: 2026-12-24 14:21:58
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:16）. 1026's two fixes are now in the live scripts, and the guard part of the paper runner (1036/1035) failed a second check, so I've sent the helper a stricter design.
+作業中（14:24）. The guard words for marked papers (1035) failed a third time. I've moved to a design whose safety doesn't depend on getting a pattern right.
 
-**1026 (two leftover alerts)**
-- **Stall-alert script:** installed as drafted. A wait with no frame number no longer inherits the previous frame's number, which is how frame 998 picked up its two false failures.
-- **Intake script:** I put in only the line that keeps test runs out of the live record. I left out the other drafted change, because the helper found it would also hide a real missed registration: one real frame (1014) would already have been missed.
-- **Checks:** both pass `node --check`, and each file has a backup ending `.bak-w1026`.
-- **Alerts:** the frame-998 message is not one of the red alerts. The red alert for the dropped registration should clear around 16:35–17:05, once its test stamps pass 6 hours old. I'll write when it actually goes on the card.
-
-**Guard words (1036/1035)**
-- **Second check:** the line-by-line comparison with the original and the marker handling passed. But removing those four words still lets many write forms through on a marked paper, such as `git init`, writing into `.git/hooks`, or a command split across lines. Adding blocked forms one at a time won't close that.
-- **New design:** marked papers keep every original guard word except bare `git`. `git` is allowed only when what follows is a read-only command (`status`, `log`, `diff` and similar) or Japanese prose. Any other use of `git` is refused, so a marked paper is checked less strictly than now in that one case only.
-- **Paper 0021:** it would still be refused, because it contains "commit" and "push". I'll reword that paper rather than loosen the guard.
-
-**Second machine:** still nothing back since 13:29.
+- **Third failure:** the git allow-list still let three write routes through. Options on the allowed read commands (`--output`, `-O`), `GIT_` environment variables, and "git" followed by Japanese text. Each round of loosening a pattern has left a new gap, so I've stopped down that path.
+- **New design:** for a marked paper, the runner first deletes six exact, backtick-quoted read commands (`` `git status` ``, `` `git version` `` and similar). Then it runs the full original guard list on the rest, including the bare word `git`, plus one extra check for `GIT_`. Anything left that mentions git is refused, so a marked paper is never checked less strictly than an unmarked one, apart from those six exact strings. The helper is building it now.
+- **Papers:** I've rewritten 0020 and 0021 as new papers 0026 and 0027. Each starts with the read-only marker, and "git" appears only inside the six allowed commands. In prose it's spelled ギット. I checked that with those six removed, neither paper contains "git" anywhere. Neither has gone to the second machine yet.
+- **Old papers:** 0020 and 0021 stay on the branch unchanged. When the current runner picks them up, it should refuse them, which is the result 1035 asked us to confirm.
 
 残り7件
-1. 1036: check the new guard design independently, then hand the runner to the second machine as a paper, along with a reworded 0021.
+1. 1036: check the new guard design independently, then put the runner and papers 0026 and 0027 on the second machine's branch.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
 3. 1026: note on the card when the red alert clears (expected 16:35–17:05).
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 5. 983: work through the 37 shelf items that stay on this machine.
 6. 1034: compare the start and end times on the returned results against the 20-minute limit.
-7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
+7. 1020: decide the fix from the 0026 and 0027 results (the rewrites of 0020 and 0021), time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
