@@ -1,14 +1,19 @@
-刻: 2026-12-24 16:49:32
+刻: 2026-12-24 16:52:07
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（16:49）. 1037 is installed. The independent check passed on its fourth round, and the static panel check is now running in the background.
+作業中（16:51）. The static panel check is still running in the background; it's registered, so I'll be woken when it finishes. Meanwhile I cleared out parked jobs that were already finished.
 
-- **Installed:** the new stuck-work watcher in `~/.claude` and the new `panel-view.js` in the project.
-  - Neither live file had changed since the drafts were made from them.
-  - Both were backed up first, and both pass the syntax check.
-  - Their backups are `tsumari-ban.js.bak-w1037` in `~/.claude` and `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1037\panel-view.live-bak-w1037.js`.
-- **Static panel check:** it takes over 2 minutes here, too long for the foreground. Per the refusal's instructions, it's running detached with its wait registered (about 16:54). When it finishes I'll read its log. If it passes, I commit and push `panel-view.js`, which starts the cloud check; if it fails, I fix it in place.
-- **Still to do for 1037:** run the daily fix once for real, record an alert clearing on its own and an alert coming back and going to fix-now, and write the card.
+- **Parked jobs, from 16 down to 9:**
+  - **972:** its 13:32 card already closed all three items. Only its check and card steps were never ticked off, so I dropped them with that reason.
+  - **989 to 995 (7 frames):** the 07:39 card had already finished each one, with commits and paths. The leftover steps are dropped with the same reason.
+  - **Still to confirm:** that card left one thing unchecked for 992 and 993: that the receiver was restarted after their fixes. It's a small point that should be confirmed eventually.
+- **Still parked, with real work left:**
+  - 984: the Claude-video summaries.
+  - 969: research that stalled.
+  - 983/988: the shelf.
+  - 996 and 997: panel buttons. These wait until 1037 and 999 are in the panel.
+  - 999: the YouTube button.
+  - 1036 and 1038: these wait on the second machine.
 
 The inbox is clear.
 
@@ -19,5 +24,5 @@ The inbox is clear.
 4. 1036 (closes 1035 and 1034 with it): the runner install is confirmed by 0019e. What's left is the card: when the second machine came back, what restarted by itself, which papers were lost, then close all three frames.
 5. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
 6. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
-7. 983: work through the 37 shelf items that stay on this machine.
+7. 983: work through the 37 shelf items that stay on this machine. 984, 969, 996 and 997 are parked behind it.
 8. 1020: decide the fix from the 0026 and 0027 results once the second machine returns them, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
