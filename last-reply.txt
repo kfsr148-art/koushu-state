@@ -1,12 +1,10 @@
-刻: 2026-12-24 22:39:44
+刻: 2026-12-24 22:47:36
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The leak-watch role failed its 7th review on one point. Lines saved in the older format would be read back as "leak found", which could set off a false leak alarm. Nothing has been installed on the third machine yet, so no such old lines exist there today. I'm having a small fallback added anyway: an old-format line gets its type from the shape of its key.
+The check on the something's-off role's changes found two holes, and its maker is fixing them:
+- **Exception swallowing earlier results:** if one part of the role throws an exception, it can wipe out a result an earlier part had already settled. Decisions will now be held inside the function and recorded only when the function finishes cleanly.
+- **Wrong verdict when a result hasn't arrived:** if a result is missing but the last 40 commits all fall within 60 minutes, the role wrongly concludes "nothing is waiting". That case now counts as "can't tell yet".
 
-Still running:
-- that fallback;
-- the something's-off role's three recommendations;
-- paper 4 for the second machine;
-- the v376 static check.
+That reviewer also wants the second half of its tests re-run.
 
-Nothing has been pushed to the main repo yet.
+Still running: the leak-watch fallback, paper 4 for the second machine, and the v376 static check. Nothing has been pushed to the main repo yet.
