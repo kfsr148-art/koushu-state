@@ -1,9 +1,4 @@
-刻: 2026-12-25 04:13:18
+刻: 2026-12-25 04:13:54
 件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-The cloud-wait fix passed its second review, all six conditions. The background watcher only loads its scripts when it starts, and it's been running since 06:00 yesterday. So until it restarts, only part of the fix is working. When one wait overwrites another, the earlier wait is kept, but it only comes back once the current wait is cleared. The watcher can't put it back by itself yet. I'm not restarting the watcher now, because that would stop it for a while. The 05:30 reboot is 78 minutes away and will load the fix then. After the reboot I'll check that the watcher really did reload it.
-
-Also done for 1043:
-
-- **USB staging folder:** created at `~\sandaime-usb\sandaime\` with exactly the 20 files. All 20 checksums match the table on your sheet.
-- **Full review:** a full review of the whole set is now running: your sheet, the USB folder, the test results, and the safety rules.
+I've updated the step list. Five of the six 1043 steps are done; the only one left is the full review of the whole set, which is still running. Once its results are in, I'll write the 1043 card.
