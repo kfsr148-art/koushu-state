@@ -15,7 +15,15 @@ param(
   [string]$Root = (Join-Path $env:USERPROFILE '.claude'),
   [int]$Matsu = -1,
   [string]$SessDir = '',      # where sessions/<pid>.json live; default <Root>/sessions
-  [switch]$NoTitle            # proof run only: skip way 1 of the window check
+  [switch]$NoTitle,           # proof run only: skip way 1 of the window check
+  # w1042 tashi 3-2: how heavy the machine is (iki/iki-omosa.tsv + "omosa" in iki.json)
+  #   -Stage head (default when -Matsu is not given) / list (default with -Matsu) / end (the caller's
+  #   finally, with -RunWallS / -RunSwS: wall clock and Stopwatch seconds of the whole run; with
+  #   -Stage end ONLY the row is added, nothing else is read or written).
+  [string]$Stage = '',
+  [double]$RunWallS = -1,
+  [double]$RunSwS = -1,
+  [double]$FakeAt = -1         # proof run only: epoch seconds that stand for "now" in iki-omosa.tsv
 )
 $ErrorActionPreference = 'Continue'
 $U8 = New-Object System.Text.UTF8Encoding($false)
@@ -69,6 +77,48 @@ try {
     Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
     $freeMb = [int]([double](New-Object Microsoft.VisualBasic.Devices.ComputerInfo).AvailablePhysicalMemory / 1MB)
   } catch { $why.free_mb = 'ComputerInfo failed: ' + $_.Exception.Message }
+
+  # ---- w1042 tashi 3-2: how heavy the machine is ----
+  #   iki/iki-omosa.tsv, one row per call: at (epoch s), t, stage, free_mb, gap_s, late_s, run_wall_s, run_sw_s, pid
+  #   head: gap_s = s since the previous head row (ClaudeNidaime runs every 600 s, so ~600; 1200 = one
+  #         start missed), late_s = s after the 10-minute grid. The grid is not read from the task
+  #         (Get-ScheduledTask is CIM): its phase is taken from the earlier head rows (the phase that
+  #         makes the sum of lateness smallest), so late_s is right only when most starts were on time.
+  #   list: gap_s = s since this run's head row (how long the two gh listings took).
+  #   end : run_wall_s / run_sw_s from the caller (a run cut at 20 min of claude that took 78 min of
+  #         wall clock shows as a large run_wall_s; wall much larger than Stopwatch = the clock jumped
+  #         or the machine slept: which of the two counts sleep is not checked here).
+  $omosa = $null
+  try {
+    if (-not $Stage) { $Stage = $(if ($Matsu -ge 0) { 'list' } else { 'head' }) }
+    $at = [double][Math]::Floor(([DateTime]::UtcNow - (New-Object DateTime 1970, 1, 1, 0, 0, 0, ([DateTimeKind]::Utc))).TotalSeconds)
+    if ($FakeAt -ge 0) { $at = $FakeAt }
+    $omF = Join-Path $iki 'iki-omosa.tsv'
+    $rows = @()
+    if (Test-Path -LiteralPath $omF) { try { $tl = Tail-Lines $omF 65536; $rows = @($tl | Where-Object { $_ -match '^[0-9]' } | ForEach-Object { ,($_ -split "`t") }) } catch { $rows = @() } }
+    $gap = $null; $late = $null; $lastWall = $null; $lastSw = $null
+    $heads = @($rows | Where-Object { $_.Count -ge 9 -and $_[2] -eq 'head' })
+    if ($Stage -eq 'head') {
+      if ($heads.Count -gt 0) { $gap = [int]($at - [double]$heads[$heads.Count - 1][0]) }
+      $ms = @($heads | Select-Object -Last 50 | ForEach-Object { [int]([double]$_[0] % 600) }) + @([int]($at % 600))
+      if ($ms.Count -ge 4) {
+        $bestP = 0; $bestS = [double]::MaxValue
+        foreach ($p in $ms) { $s = 0; foreach ($m in $ms) { $s += (($m - $p + 600) % 600) }; if ($s -lt $bestS) { $bestS = $s; $bestP = $p } }
+        $late = [int](([int]($at % 600) - $bestP + 600) % 600)
+      } else { $why.late_s = 'fewer than 4 head rows: the grid is not known yet' }
+    } elseif ($Stage -eq 'list') {
+      $mine = @($rows | Where-Object { $_.Count -ge 9 -and $_[2] -eq 'head' -and $_[8] -eq [string]$PID })
+      if ($mine.Count -gt 0) { $gap = [int]($at - [double]$mine[$mine.Count - 1][0]) }
+    }
+    $ends = @($rows | Where-Object { $_.Count -ge 9 -and ($_[2] -eq 'end' -or $_[2] -eq 'run-cut') })
+    if ($ends.Count -gt 0) { $e = $ends[$ends.Count - 1]; if ($e[6]) { $lastWall = [double]$e[6] }; if ($e[7]) { $lastSw = [double]$e[7] } }
+    if (-not (Test-Path -LiteralPath $omF)) { [IO.File]::WriteAllText($omF, "at`tt`tstage`tfree_mb`tgap_s`tlate_s`trun_wall_s`trun_sw_s`tpid`n", $U8) }
+    $rw = $(if ($RunWallS -ge 0) { [string][int]$RunWallS } else { '' }); $rs = $(if ($RunSwS -ge 0) { [string][int]$RunSwS } else { '' })
+    $orow = @([string][long]$at, (Now-Jst), $Stage, $(if ($null -ne $freeMb) { [string]$freeMb } else { '' }), $(if ($null -ne $gap) { [string]$gap } else { '' }), $(if ($null -ne $late) { [string]$late } else { '' }), $rw, $rs, [string]$PID)
+    [IO.File]::AppendAllText($omF, (($orow -join "`t") + "`n"), $U8)
+    $omosa = [ordered]@{ stage = $Stage; gap_s = $gap; late_s = $late; last_run_wall_s = $lastWall; last_run_sw_s = $lastSw }
+  } catch { $why.omosa = 'omosa failed: ' + $_.Exception.Message }
+  if ($Stage -eq 'end') { exit 0 }   # end: only the row
 
   $lap = 'mem=' + $sw.ElapsedMilliseconds
   # ---- claude.exe count ----
@@ -191,6 +241,7 @@ public static class IkiPar {
     rc = $rc
     claude_n = $claudeN
     matsu = $matsuV
+    omosa = $omosa
     ms = $ms
     lap = $lap
     null_why = $why
