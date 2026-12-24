@@ -1,22 +1,6 @@
-刻: 2026-12-24 22:54:03
+刻: 2026-12-24 22:56:52
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The paper you pasted on the second machine is working: its first report came back at 22:46. Two things stand out:
-- **Free memory dropped** from 664 MB to 194 MB.
-- **The runner went quiet because it couldn't fetch its job list:** gh failed four times between 21:42 and 22:13, and the runner never got as far as its low-memory check.
+The something's-off role's last two holes are fixed: an exception no longer wipes out an earlier part's result, and "no result yet" no longer counts as "nothing waiting". Its tests pass 13 of 13, and it's back with its reviewer for a check of just these changes. If that passes, every third-machine role will have passed review, and the end-to-end run can start.
 
-I've written the receipt for 1042 addition 5 and passed its four new items to the paper 4 helper:
-- log gh's failure code and the start of its error output;
-- check memory before calling gh;
-- report the top 12 memory users;
-- list the first machine's scheduled tasks that still wake every minute on the second machine.
-
-Paper 4 only reads and reports. You'll decide what to stop.
-
-Still running:
-- something's-off role: two fixes;
-- the third machine's user sheet draft;
-- paper 4;
-- the v376 static check.
-
-Nothing has been pushed to the main repo yet.
+Still running: the third machine's user sheet, paper 4 for the second machine, and the v376 static check. Nothing has been pushed to the main repo yet.
