@@ -1,21 +1,19 @@
-刻: 2026-12-24 14:32:08
+刻: 2026-12-24 14:36:36
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:40）. The fifth check found one more gap in the guard for marked papers. I've fixed it, and a short sixth check is now looking at it.
+作業中（14:48）. The fixed runner and three papers are now on the second machine's branch in commit `d8665fce9`. They take effect once the second machine is running again, which it still isn't: nothing has come back since 13:29.
 
-- **The gap:** the runner deleted the six allowed commands one after another. Fragments left around one deleted command could then join into another allowed command, which was also deleted. Example: `` `git`git version`status` ``. Removing `` `git version` `` left `` `git status` ``, which then went too, and nothing was flagged.
-- **The fix:** one regular-expression pass now replaces all six at once, each with a single space and with case kept exact, so no text gets a second look.
-- **Tests on the real guard code:** all pass.
-  - The two reassembly examples are now refused, and so is an upper-case `` `GIT STATUS` ``.
-  - Every earlier refused case is still refused.
-  - Papers 0026 and 0027 still pass with 0 hits.
-  - The file is still pure ASCII with no CR characters.
+**What's on the branch:**
+- **The runner:** a paper that was cut off mid-run gets retried once, and is marked failed on the second try. A lock is taken back early only if its owner process is dead or the lock predates the last boot; a live lock is never removed. Papers marked read-only go through the full original guard, with only six exact read-only commands such as `` `git status` `` allowed through. Unmarked papers are checked exactly as before.
+- **Checking:** the guard took six independent checks, each of which found a gap that I then fixed. The sixth found the behavior correct; its only finding was an out-of-date comment, now fixed. My own runs of the real guard code on 11 test texts all came out as expected. The runner on the branch has the same SHA256 as the checked copy.
+- **0019e (install paper):** it's numbered so the second machine takes it before 0020. It copies the new runner into place after checking its size and SHA256, keeps a backup of the old one, and restores the backup if the syntax check fails. It passes the current guard with 0 hits.
+- **0026 and 0027:** these are 0020 and 0021 rewritten with the read-only marker, and both pass the new guard with 0 hits. The old 0020 and 0021 stay as they are. They should be refused when they come up, which is the check 1035 asked for.
 
-I also corrected a bookkeeping slip: I had marked step 3 as handed to a placeholder name instead of the real check. The inbox is clear, and the second machine has still sent nothing back since 13:29.
+The inbox is clear.
 
 残り7件
-1. 1036: take the sixth check's verdict, then put the runner and papers 0026 and 0027 on the second machine's branch.
-2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
+1. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close the job.
+2. 1035: confirm from the returned results that 0020 and 0021 were refused and that 0026 and 0027 went through.
 3. 1026: note on the card when the red alert clears (expected 16:35–17:05).
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 5. 983: work through the 37 shelf items that stay on this machine.
