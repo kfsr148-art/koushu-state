@@ -1,15 +1,9 @@
-刻: 2026-12-24 21:42:21
+刻: 2026-12-24 21:44:21
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The leak-role (1043) check failed its third review on two points, and both are back with the builder:
-- **It can get stuck.** If the same file keeps getting cut off part-way, the role never moves forward on that branch, so later pushes there are never checked. The fix: after 3 runs stuck in the same place, it flags the files it couldn't read and moves on.
-- **Nothing caps the size of an API reply.** One very large reply could push a single run past 20 seconds. The fix: stop reading at 1MB and flag it instead of reading on.
+The third machine's "something's off" role (1043) failed review on three points. Most of its logic passed, and the three are back with its builder:
+- **It can miss a failure.** It remembers each second-machine result by name only, so if a result is re-uploaded under the same name and now says "failed", it won't notice. It will now re-read whenever the upload time changes.
+- **One test ran against an old copy of the base.** The edge-case run used an outdated base copy and must be re-run against the current base.
+- **Two days were only reasoned through, never replayed.** For 12-22 and 12-23, "no wrong alerts with the 60-minute limit" was worked out on paper. It will now be replayed against those days' logs.
 
-Meanwhile, a helper is drafting the second-machine install paper for the runner fix that passed review. The paper tells the second machine to send back its runner log and free memory before installing anything. I'll check the paper and push it to the second machine's branch myself.
-
-Still running:
-- v376 static check, fourth run;
-- review of the third machine's "something's off" role;
-- the third machine's base fix (retrying failed JSON reads).
-
-Nothing has been pushed this turn.
+The v376 static check (fourth run) is still going. Its wait is registered, so I'll be woken when it ends. The inbox is empty and nothing has been pushed.
