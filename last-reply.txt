@@ -1,25 +1,19 @@
-刻: 2026-12-24 13:56:00
-件名: 橋（文書の枠を読む）
+刻: 2026-12-24 13:59:44
+件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（13:55）. Frames 1027〜1032 have their card on the bridge (13:54), and I've received 1036 with two helpers working on it.
+作業中（14:00）. I've fixed why the stall alert kept firing: the job it was watching had no open steps left. Every step in the 1017-group job was closed, so the current-step record stayed at 12:35. The alert kept counting from then.
 
-- **1027〜1032 (finishing the second machine):** everything that can go in is in.
-  - **Registration and first paper:** `ClaudeNidaime` was registered and switched on, and it ran its first paper in about 6 minutes.
-  - **Restart:** the black window came back by itself 2 minutes 50 seconds after being stopped.
-  - **Still waiting on free memory (600 MB):** closing the old loop window.
-  - **Not tried yet:** closing the blue window, which the second machine judged is safe to close.
-- **1036 (possible power loss on the second machine):** its last result was 0019c at 13:29. I haven't confirmed whether it's down. One helper is drafting, in a copy of the second machine's paper runner, two changes that touch the same file:
-  - **Power loss:** a paper cut off by a power loss gets rerun once. If it fails again, it's marked as failed and the next paper starts. A lock left by a dead process, or from before the last boot, is freed without waiting 60 minutes.
-  - **Read-only papers (1035):** a marker lets read-only papers past the guard words. The guard still checks those papers for actual command forms. I asked it not to drop the guard or let one marker skip every check.
+Frame 1036 now has its own job with 6 steps, and the 1017-group job is set aside to come back to.
+- **Steps 1 and 2:** marked as handed to the two helpers already running. One is drafting the paper-runner changes, the other is deciding which machine takes 984, 999 and 1026.
+- **Next:** the independent check of the paper-runner draft once it comes back.
 
-  The other helper is deciding which machine takes 984, 999 and 1026.
-- **Inbox:** nothing open.
+The inbox has nothing open.
 
 残り7件
 1. 1036: check the paper-runner draft independently, then hand it to the second machine as a paper.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
 3. 1033: take the helper's sorting of 984, 999 and 1026.
-4. 1017 group: write the card and close the job, along with 978's ledger row. Its unfinished frames (1020, 1021, 1023, 1026) have to come out of the card's frame list first, so they don't get closed by mistake.
+4. 1017 group: resume it, write its card and close the job, along with 978's ledger row. Its unfinished frames (1020, 1021, 1023, 1026) have to come out of the card's frame list first.
 5. 983: work through the 37 shelf items that stay on this machine.
 6. 1034: compare the start and end times on the returned results against the 20-minute limit.
 7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` from the 1017 stall fix is still to do as well.
