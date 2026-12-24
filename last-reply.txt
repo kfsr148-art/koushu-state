@@ -1,4 +1,8 @@
-刻: 2026-12-24 23:08:05
+刻: 2026-12-24 23:09:01
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Your usage limit has been reached, so I'm stopping here. The inbox is now empty: I've marked the second-machine fix (paper 4) as picked up, and it's waiting for review. What's still to do is unchanged from my last message, and the handoff note is at `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1043\tsuzuki.md`.
+Your usage limit has been reached, so I'm stopping here.
+
+The panel v376 static check failed with 3 errors, so nothing was pushed. I'm not putting these down to timing drift any more. The earlier run, before my latest guard change, had none. That change, added so the check could run outside a browser, may be producing differently formatted time text. Before pushing, I'll compare the check's output from before and after the change and fix it.
+
+The rest of the list is unchanged from my last message: review paper 4 for the second machine, run the third machine's end-to-end test, and the frames not yet started. Everything is written in the handoff note at `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1043\tsuzuki.md`.
