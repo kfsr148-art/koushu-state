@@ -1,6 +1,22 @@
-刻: 2026-12-24 22:50:44
+刻: 2026-12-24 22:54:03
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The leak-watch role passed its 8th review. For the third machine, these have now passed: the base, the morning summary, the cleanup role, the missed-alert role, and leak watch. Only the something's-off role is left; its maker is fixing the last two holes. The v376 static check is past its earlier crash point and still running. Paper 4 for the second machine is still being built.
+The paper you pasted on the second machine is working: its first report came back at 22:46. Two things stand out:
+- **Free memory dropped** from 664 MB to 194 MB.
+- **The runner went quiet because it couldn't fetch its job list:** gh failed four times between 21:42 and 22:13, and the runner never got as far as its low-memory check.
+
+I've written the receipt for 1042 addition 5 and passed its four new items to the paper 4 helper:
+- log gh's failure code and the start of its error output;
+- check memory before calling gh;
+- report the top 12 memory users;
+- list the first machine's scheduled tasks that still wake every minute on the second machine.
+
+Paper 4 only reads and reports. You'll decide what to stop.
+
+Still running:
+- something's-off role: two fixes;
+- the third machine's user sheet draft;
+- paper 4;
+- the v376 static check.
 
 Nothing has been pushed to the main repo yet.
