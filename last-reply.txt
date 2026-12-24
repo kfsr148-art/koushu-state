@@ -1,13 +1,13 @@
-刻: 2026-12-24 22:33:30
+刻: 2026-12-24 22:36:13
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Here's where things stand:
+The something's-off role passed its review, and its maker is applying the reviewer's three recommendations.
 
-- **1042 addition 3, urgent:** the card is posted on the bridge. The first line on the card is the one sentence for you to paste into the second machine. The reviewed install paper and both scripts are already on its branch, and the hashes match the reviewed versions. That install already puts a 2-minute timeout on every gh call. One helper is building the next paper (paper 4). It will restart the second machine's Claude when it's stuck, not just when it's missing. It will also add an overall time limit for the runner, record when the whole machine is running slow, and bring back the second machine's logs to show why it didn't restart itself between 20:2x and 21:17.
-- **1041 panel v376:** the third review found the date/time formatting (`mdhm`) call unguarded at two spots, plus a guard that could never fail. All of them now use the same PanelCore check, and the panel scripts parse cleanly. The static check is running again. When it passes, I'll copy only the 11 panel files into the repo, push, and check that the public version reads 376.
-- **1043 third machine:**
-  - passed: the base, the morning summary, and the missed-alert role (on its 8th review);
-  - leak watch: one hole left (when a branch has never been read, a failed read is reported as a leak). It's being fixed;
-  - something's-off role: its four fixes are back under review.
+The v376 static check crashed after my guard fix. The check copies `etaLineText` out of the page and runs it in node, where `window` doesn't exist, so my new guard failed there. All four guards now check that `window` exists first. The static check is running again, and the watcher will wake me when it finishes.
+
+In flight:
+- leak watch: the hole where a branch that was never read raises a false leak alarm;
+- something's-off role: the three recommendations;
+- 1042 paper 4: the second machine's restart-when-stuck and logs.
 
 Nothing has been pushed to the main repo yet.
