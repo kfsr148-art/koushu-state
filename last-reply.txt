@@ -1,27 +1,26 @@
-刻: 2026-12-24 15:49:42
+刻: 2026-12-24 15:54:57
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（15:51）. I can't reach the second machine from here. Its name doesn't resolve, it doesn't answer ping, and the file-share, remote-command and remote-desktop ports are closed. Its four Remote Control sessions are all offline. I posted that as the short card for the 15:41 addition at 15:44.
+I've posted the 1038 card for the 15:30 correction. Starting the second machine needs your hands on its screen; there's no route from this machine. The 1037 fix is with the checker for a third time. 作業中（15:54）
 
-- **Undone (1038 correction at 15:30):** I'd missed the correction for 10 minutes and acted on items it cancels.
-  - **Papers 0022 to 0026:** I'd already done them on this machine and pushed the results to the second machine's branch. I've pushed a new commit that puts the branch back exactly as it was, so the second machine's papers are untouched.
-  - **Self-recovery fixes (items 2 to 4):** I stopped the startup and runner drafts. They wait until the second machine is back and has returned results.
-- **Now running (read-only):** a checker is reading the second machine's startup script, its role and revive scripts, and its results. It will:
-  - narrow down why the window stays black;
-  - write one action you can take from the phone's remote screen to start it;
-  - find how many minutes ClaudeRevive takes to open a new window after the black one is closed.
-- **1037:** the second check passed the five earlier failures. A new problem it found:
-  - **Risk:** if the alert record file gets corrupted, nothing ever rewrites it, so the panel stops showing red alerts.
-  - **Fix underway:** save the broken file aside and start a fresh one, show red alerts while broken, and send the daily line only once.
-  - Nothing is installed yet.
+**To start the second machine from your phone's remote screen:** close the black window with its ×, press Win+R, type `schtasks /run /tn ClaudeCodeAtLogon` and press Enter. This is the same command ClaudeRevive uses to restart the window. Close the old window first, or the new one sees Claude still running there and shuts itself.
 
-The inbox is clear.
+**If you only close the window:** ClaudeRevive should open a new one in about 2 to 3 minutes. It checks every minute and restarts once Claude has been missing for 2 minutes; last time this took about 2 minutes 50 seconds. If the black window is left open, it never restarts, because it sees something still running.
+
+**Why the window is black:** the startup script prints nothing until Claude itself draws, so a black window by itself is expected. It's stuck in one of two ways, and I can't tell which from here:
+- **A:** Claude has started but is too slow to draw on a 4GB machine with a hard disk. Warm, it took about 86 seconds. Right after the power cut, the paper runner may also be retrying papers alongside it.
+- **B:** one of the two PowerShell checks before Claude starts hung, so Claude never started. Neither check has a time limit.
+- **To tell them apart:** in Task Manager on the second machine, if `claude.exe` sits under the black window, it's A; if not, it's B.
+
+**Cancelled per the correction:** I'd already pushed papers 0022 to 0026, done here, to the second machine's branch. I put the branch back with a new commit and nothing was deleted. I changed nothing in this machine's scripts or settings for 1038.
+
+**1037:** the alert split now passes 54 test items with none failing. The checker is looking only at the broken-file recovery fix before I install anything.
 
 残り7件
-1. 1038: take the checker's findings and write the card with why the window stays black, the one action from the phone, and ClaudeRevive's restart time. The self-recovery fixes start after the second machine returns results.
-2. 1037: take the broken-file fix, check it again, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
+1. 1038: once the second machine returns results, start the self-recovery fixes (items 2 to 4). The time-limit draft I stopped would fix cause B.
+2. 1037: take the third check's result, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
 3. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
 4. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
 5. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 6. 983: work through the 37 shelf items that stay on this machine.
-7. 1020: decide the fix from the 0026 and 0027 results once the second machine returns them, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well. This machine's draft research for 0026 is kept in the scratchpad for reference.
+7. 1020: decide the fix from the 0026 and 0027 results once the second machine returns them, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
