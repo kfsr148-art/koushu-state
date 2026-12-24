@@ -1,11 +1,8 @@
-刻: 2026-12-25 03:19:54
+刻: 2026-12-25 03:44:43
 件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-Found why the 1043 test result went unnoticed. The list of waits I'm told about holds only one entry. Registering the v376 deploy wait at 02:10 silently overwrote the 1043 test-rerun wait registered at 02:09. So when the rerun finished at 02:13, nothing woke me. The 1043 card said I didn't know yet; this is the answer.
+The fix for the overwritten waits didn't fully pass review. The checker could only confirm the simple case: two waits, with the set-aside one finishing first. It found no record of tests with three or more waits, or with the same wait registered twice. It also found a test where one wait just disappeared. I've sent it back to the helper to add those tests and fix the disappearing case if it's a real gap. I confirmed the other open point myself: both scripts are encoded correctly and parse with no errors.
 
-- **Fix:** a helper changed that code so an earlier wait gets set aside, not deleted, and both get picked up when they finish. It passed all 7 synthetic tests. It's already in place in two scripts in `~/.claude`, and the originals are backed up. A second-opinion check is reviewing it now.
-- **Still to do after the check passes:** the background process that watches for finished waits only reads that code at startup, so it has to be restarted before the fix takes full effect.
+The fix is already in the two scripts, and it's an improvement over before, when the earlier wait was just lost. I won't restart the background process that reads them until the review passes.
 
-The helper fixing the clock-drift test and the one finishing your one-page sheet are still working.
-
-Shelf #126 (the per-minute watcher keeps stopping): the review passed except for one missing piece of evidence, which I checked myself (the file encoding is correct and it parses with no errors). Its scheduled task is running at low priority, so when the CPU is busy it waits 1–4 minutes before starting and wake-ups get dropped. The fix raises that priority to normal. It's ready, but putting it in waits until 1043 is done, as you said.
+Still running: the clock-drift test fix. Next up is the 04:00 card for 1043.
