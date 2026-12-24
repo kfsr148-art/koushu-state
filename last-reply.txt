@@ -1,24 +1,22 @@
-刻: 2026-12-24 10:48:12
+刻: 2026-12-24 10:49:40
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023：今：1020 元に合う直しを1つ・前後の刻
 
-All three main fixes are now drafted in scratch copies, and each is with a checker. Nothing is installed yet.
+Step 7 of 枠 1020 is now marked in the ledger as handed off to the background index refresh. I used the "handed to a helper" mark, since the ledger has no mark for a background run. That mark is normally cleared when a helper finishes, which won't happen for a background run, so I'll close the step myself once the refresh finishes.
 
-| Frame | Draft | Check |
-|---|---|---|
-| 996 (panel buttons) | Both buttons are drafted, plus the "let this frame go first" button that was missing before. The re-ring button now sits after the existing buttons. A frame counts as stuck once it has gone past its estimated finish time with no step moving for 10 minutes. | Running |
-| 1021 / 1023 (helper queue) | Waiting frames now go into the queue automatically. A reminder comes every 10 minutes while waiting frames have no helper. The second machine gets flagged at 25 minutes for not collecting a paper, with an alert at 60. In a test built to match the 10:01 situation, 11 frames went into the queue. | Running |
-| 1019 / 1022 / 1024 (second machine) | All of the last check's failures are fixed. A crashed or timed-out paper now always leaves a "failed" record. | Third check running |
+Still running:
+- **1020:** the index refresh.
+- **996:** the check on the button drafts.
+- **1021 / 1023:** the check on the queue fix.
+- **1019 / 1022 / 1024:** the third check on the second-machine files.
 
-Two drafts change the same ledger script, `job-sync.js`: the 996 draft and the queue fix. I'll merge them into the real file one after the other.
-
-**Panel blocked by 1020:** the 996 commit can't go through until git works again. The index refresh for 1020 is still running.
+The system will wake me when each one finishes.
 
 Please still hold off on sending the second machine anything.
 
 残り8件
 1. 1019, 1022 and 1024: after the third check passes, publish to the second machine's branch and write one card with the single sentence.
 2. 1021 and 1023: after the check passes, install the fix, test it once on real logs, and write the card with the before/after helper counts.
-3. 1020: read the refresh result, compare `git status` times before and after, then write the card.
+3. 1020: read the refresh result, compare `git status` times before and after, close step 7, then write the card.
 4. 996: after the check, install the drafts, run `panel-check --static`, commit v375 once git works, and confirm it's public.
 5. 997: after 996, add the panel switch and stop button.
 6. 999: build it after 997, keeping the YouTube results out of the public folder.
