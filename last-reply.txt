@@ -1,16 +1,17 @@
-刻: 2026-12-24 16:02:11
+刻: 2026-12-24 16:03:55
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（16:04）. 1037 has been rebuilt so only one script writes collected-alert state. The panel only reads it, and if it can't, it shows everything as fix-now. All 44 tests pass with none failing.
+作業中（16:03）. The 1037 draft is finished, and an independent checker is now reviewing all of it. Nothing is installed yet; the live watchers haven't changed.
 
-Going back to the original panel code also dropped the line written to the cleared-alerts record when a red alert clears. The frame needs that record, so I've asked the helper to put that one line back. It's an append to that record and doesn't touch the shared hold file.
-
-Once that's in, the design has changed enough that the checker will go over the whole draft again. Then I install both scripts together. Nothing is installed yet, and the live watchers haven't changed.
+- **The rebuilt draft:** only the stuck-work watcher writes collected-alert state, kept in that watcher's existing state file. The panel only reads it. If it can't read it, everything shows as fix-now and no collected count appears. The panel's red-alert hold is back exactly to how it works today.
+- **The one addition to the hold:** when a red alert clears, a line now goes into the existing cleared-alerts record. It only ever appends to that record, and the 4 tests on it passed.
+- **Earlier tests:** 44 items for the rebuilt draft, none failing.
+- **Why a full review:** the design changed, so the checker is covering the whole draft, not only the lines that changed. It is also checking that the other watchers reading these files aren't affected.
 
 The inbox is clear.
 
 残り7件
-1. 1037: take the restored cleared-alert line, have the whole draft checked again, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
+1. 1037: take the full review's result, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
 2. 1038: once the second machine returns results, start the self-recovery fixes (items 2 to 4).
 3. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
 4. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
