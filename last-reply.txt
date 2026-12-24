@@ -1,16 +1,14 @@
-刻: 2026-12-24 19:07:52
+刻: 2026-12-24 19:09:55
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The 1041 panel draft (v376) is finished. It also includes 997's "dig until done" switch and stop button, and its 15 tests all pass. Two things run before it goes out:
+The second-machine runner fixes for 1039 and 1042 are finished in the copy, and a second independent check has started. Results so far:
 
-- **Independent check:** started now. It focuses on the helper's edits to `panel-check.js`, to make sure they didn't weaken the check.
-- **Heartbeat format fix:** the panel reads the second machine's status from `nidaime-iki.json`, but the 1042 heartbeat script writes a different file with different field names. A helper is making the heartbeat also write the file the panel reads.
+- **1039 (runner fixes):** all five points from the first check's failure are fixed. A short real answer that mentions words like "rate limit" is no longer counted as an outside failure.
+- **1042 (timeouts and heartbeat):** when a paper times out or goes silent, what it had done so far is saved to `partial.md` with names, paths and addresses hidden. A paper whose output hasn't grown for 8 minutes while using under 2 seconds of CPU is cut. The heartbeat file is pushed to the `nidaime` branch.
+- **Tests:** the latest two rounds passed 36 of 36. Across all rounds it's 77 OK and 1 failure, and that failure was a test timed too short, fixed and re-passed.
 
-Once the check passes and 999's push lands, I'll run the static check, push v376, and confirm the public `panel-ver.txt` shows 376.
+One risk only the real machine can settle: the 8-minute silence cut could wrongly stop a paper whose tool is still quietly working. The second check is looking at that.
 
-- **999 push:** the v375 commit went in at 18:50. The job is now committing 983's files (#101/#100) and pushing after that. It isn't stuck, just slow in this repo, so it's left running.
-- **983/988 card:** waits until that push lands.
-- **1039:** the runner fixes are still with the helper. I've added the heartbeat call and the "keep partial output on timeout" change to the same copy.
-- **1043:** four helpers are building the watcher roles. The base is due 20:30 and checks by 08:30.
+Once it passes, I'll write one install paper for the second machine. It checks the old file's fingerprint first, keeps a backup, and restores it if anything fails.
 
-Inbox has 0 open items. Helpers running: 7.
+Still running: the check on the v376 panel draft (1041, with 997's dig switch and stop button), the heartbeat-to-panel format fix, the four 1043 watcher roles (base due 20:30), and the 999 push.
