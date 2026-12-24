@@ -1,8 +1,18 @@
-刻: 2026-12-24 20:57:33
+刻: 2026-12-24 21:02:23
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The v376 static layout check is running again, detached, and the watcher will wake me when it finishes (due around 21:00). The first run crashed before it could pass or fail: the panel copy was missing `koushu-handan.html`.
+Status at 21:02. Nothing has been installed or pushed this turn.
 
-The builder has since added the 70 files the check reads to the copy. All of them are taken from the last committed version, not your uncommitted edits. If it passes, the panel goes to its third independent review. If it fails, it goes back to the builder.
+**v376 panel:** the static layout check failed again. This time it actually ran, and three things are wrong:
+1. **The end-time change crashes the check.** The new month-and-day format calls a function (`core().mdhm`) that doesn't exist when the check loads that code on its own.
+2. **Two tests fail:** the background-task count, and the pointing feature's "send and read channels differ" check. I don't know yet whether these come from the copy being set up differently or from the v376 changes.
 
-The fixes for the third machine (1043) and for items 3, 6 and 8 of the 1045 repeated-failure list are still with their builders. Nothing has been pushed this turn.
+All three are back with the builder. After that I'll run the check again.
+
+**1045 gate fixes (items 3, 6, 8):**
+- **Done:** the builder's 31 tests pass. Read-only commands that mention the background-run script are no longer blocked, every block that existed before still applies, and the bridge-result reader works.
+- **Not installing yet:** it also made those read-only commands skip the guard against long foreground commands, so a long command could slip through that way. That would weaken a guard, so it's being fixed first.
+
+**1043 third machine:** the done-check role is fixed and passes 31 tests. It's waiting on two small readers being added to the base: one that tells a "not found" reply apart from a server error, and one for checking commits on other branches. The base, the "something's off" role and the leak role are still being fixed.
+
+The inbox is empty.
