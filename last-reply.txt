@@ -1,25 +1,26 @@
-刻: 2026-12-24 09:34:28
+刻: 2026-12-24 09:43:38
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-v374 is committed and pushed. I'm waiting on two things before the next step.
+The v374 panel update is live: the public `panel-ver.txt` returned 374 at 09:41, and all four cloud runs on commit `c21a358e4a` passed. The 1017/1018 card is on the bridge.
 
-- **v374:** commit `c21a358e4a` is on GitHub's main branch.
-  - The script logged a 20-second push timeout at 09:24, but the push had in fact gone through.
-  - The follow-up pull timed out without changing anything: no rebase was left and HEAD is on main.
-  - The stale lock is gone; the script cleared it as designed, and I never touched it by hand.
-  - The cloud check started at 09:28. The public `panel-ver.txt` still returns 373 until delivery finishes. That wait is registered with an ETA of about 09:47.
-- **1000–1006 card:** the second check failed too. Six claims on the 09:20 correction were still wrong; the biggest is that the 1001 tests really passed 26/26 on the current version. I've confirmed each point in the records myself.
-  - I've written a second correction, but the checker is reviewing it before it goes on the bridge, because a third failure would stop the ledger.
-- **Inbox:** 0 open items. The helper queue is empty.
+- **Commit cap:** I raised it in `~/.claude/git-push.ps1` from 20 seconds to 25 minutes. The backup is `git-push.ps1.bak-20261224-1017`.
+- **Stale lock:** I never touched it by hand; the script cleared it itself.
+- **Push timeout:** the script logged a timeout on the push, but the push had gone through. It also left no half-finished rebase.
+- **To confirm on the phone:** in the panel's 「くわしく」 frame list, frames that have a link should show it (for example 「1017 の続き」) in the same small text as 「今：」.
 
-残り10件
-1. 枠 1017 / 1018: once the cloud check passes and the public `panel-ver.txt` returns 374, write the card.
-2. 枠 1000–1006: if the check passes, post the second correction card and close the ledger, then start 1017, 1018 and 1019 in the ledger.
-3. 枠 1019: write the card. The files are on branch `nidaime`; the second machine only needs your one sentence asking it to read `ireru2.md`.
-4. 枠 996: add the "ring the bell again for a stalled frame" button, now that v374 is in.
-5. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
-6. 枠 999: start from scratch.
-7. 枠 992 and 993: check whether the receiver restarts were done.
-8. 枠 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-9. 枠 972 and 978: close the 972 ledger row and check the 12-25 05:30 restart.
-10. 棚91: add a line to the "これまで崩れた所" log.
+**1000–1006 card:** still not passed. The two cards I posted at 09:09 and 09:20 had wrong claims, which the checker caught both times. I've written a second correction and fixed the one point the pre-check flagged (the count of `hand-end` calls comes from `hand-end.log`: 59 calls, 12 of which wrote to the ledger). A final narrow check is running, and I'll post the correction only if it passes, because a third failure stops the ledger.
+
+**Second machine (枠 1019):** `nidaime-shigoto.ps1` and `ireru2.md` are on branch `nidaime`. Nothing runs there until you send the second machine one sentence asking it to read `ireru2.md`.
+
+The inbox has 0 open items.
+
+残り9件
+1. 枠 1000–1006: if the final check passes, post the second correction card and close the ledger. Then start 1017, 1018 and 1019 in the ledger.
+2. 枠 1019: write the card.
+3. 枠 996: add the "ring the bell again for a stalled frame" button, now unblocked by v374.
+4. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
+5. 枠 999: start from scratch.
+6. 枠 992 and 993: check whether the receiver restarts were done.
+7. 枠 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
+8. 枠 972 and 978: close the 972 ledger row and check the 12-25 05:30 restart.
+9. 棚91: add a line to the "これまで崩れた所" log.
