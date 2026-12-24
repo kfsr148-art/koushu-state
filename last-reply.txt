@@ -1,26 +1,15 @@
-刻: 2026-12-24 21:38:31
+刻: 2026-12-24 21:42:21
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Status at 21:38. One change is live. Nothing has been pushed.
+The leak-role (1043) check failed its third review on two points, and both are back with the builder:
+- **It can get stuck.** If the same file keeps getting cut off part-way, the role never moves forward on that branch, so later pushes there are never checked. The fix: after 3 runs stuck in the same place, it flags the files it couldn't read and moves on.
+- **Nothing caps the size of an API reply.** One very large reply could push a single run past 20 seconds. The fix: stop reading at 1MB and flag it instead of reading on.
 
-**Live now: the guard fix (1045 items 3, 6, 8).** It passed its fourth independent review, so it's installed.
-- **Guard:** a command that only reads the background-run script now gets through. The rule for when that applies is strict: a single read command (`cat`, `grep`, `sed -n 1,5p`, `node --check` and similar) with no special characters at all. Everything the guard blocked before is still blocked. The old version is backed up as `~/.claude/block-wait.js.bak-w1045`.
-- **Bridge-result reader:** `docs-result.js` is a new read-only file.
-- **Usage line:** the background-run script's instructions now show `-Sha local`. The original line is saved in `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1045\local-run-line5-before.txt`. The file encoding is unchanged.
+Meanwhile, a helper is drafting the second-machine install paper for the runner fix that passed review. The paper tells the second machine to send back its runner log and free memory before installing anything. I'll check the paper and push it to the second machine's branch myself.
 
-Right after installing, a read command on that script went through, which the old guard would have blocked. Then the new guard blocked my git check on the same script: `git ls-files` isn't on its read-only list. I didn't retry it another way; that goes on the card.
+Still running:
+- v376 static check, fourth run;
+- review of the third machine's "something's off" role;
+- the third machine's base fix (retrying failed JSON reads).
 
-**1042 additions:** card posted.
-- I sent the "are you awake?" message to the second machine at 17:52:32. No reply since.
-- Its last returned paper was 18:24 (a 20-minute timeout), and nothing has come back since.
-- The card lists six possible reasons and which log line tells each apart.
-- The next step needs your hands or the second machine's reply: the last 20 lines of its runner log and its free memory figure.
-
-**Still running:**
-- **v376:** the fourth static check, after fixes to the three failures.
-- **1043 third machine:**
-  - the base passed its own checks and now has one more fix: retrying the JSON parsing that sometimes fails on old PowerShell;
-  - the "something's off" role is with a reviewer;
-  - the leak role's 20-second-limit fix is in its third review.
-
-After that come the second-machine install paper and cards. 1047 waits until 1041 and 1043 are done.
+Nothing has been pushed this turn.
