@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T01:13:26+09:00",
-    "free_mb":  661,
+    "t":  "2026-12-25T01:22:35+09:00",
+    "free_mb":  797,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 01:13:21 gh list kekka begin (cut after 120 s)",
+    "last_skip":  "2026-12-25 01:22:34 gh list kekka begin (cut after 120 s)",
     "log_tail":  [
-                     "2026-12-25 01:05:47 gh put kekka/0027-hakari.md done (exit 0)",
-                     "2026-12-25 01:13:15 gh list shigoto begin (cut after 120 s)",
-                     "2026-12-25 01:13:21 gh list shigoto done (exit 0)",
-                     "2026-12-25 01:13:21 gh list kekka begin (cut after 120 s)",
-                     "2026-12-25 01:13:26 gh list kekka done (exit 0)"
+                     "2026-12-25 01:17:12 gh put kekka/0028-projects-shirabe.md done (exit 0)",
+                     "2026-12-25 01:22:31 gh list shigoto begin (cut after 120 s)",
+                     "2026-12-25 01:22:34 gh list shigoto done (exit 0)",
+                     "2026-12-25 01:22:34 gh list kekka begin (cut after 120 s)",
+                     "2026-12-25 01:22:35 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -19,16 +19,16 @@
                "bridge":  "session_012aGgAKV9vcJLDCCLU5sLgM"
            },
     "claude_n":  2,
-    "matsu":  1,
+    "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  17,
+                  "gap_s":  8,
                   "late_s":  null,
-                  "last_run_wall_s":  201,
-                  "last_run_sw_s":  201
+                  "last_run_wall_s":  278,
+                  "last_run_sw_s":  276
               },
-    "ms":  111,
-    "lap":  "mem=20 loop=58 tail=71 lock=83 log=107 rc=111",
+    "ms":  105,
+    "lap":  "mem=35 loop=73 tail=90 lock=94 log=101 rc=105",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
