@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-24T23:05:55+09:00",
-    "free_mb":  743,
+    "t":  "2026-12-24T23:13:54+09:00",
+    "free_mb":  829,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-24 23:05:53 gh list kekka begin (cut after 120 s)",
+    "last_skip":  "2026-12-24 23:13:52 gh list kekka begin (cut after 120 s)",
     "log_tail":  [
-                     "2026-12-24 22:56:42 low-mem 495MB skip",
-                     "2026-12-24 23:05:44 gh list shigoto begin (cut after 120 s)",
-                     "2026-12-24 23:05:53 gh list shigoto done (exit 0)",
-                     "2026-12-24 23:05:53 gh list kekka begin (cut after 120 s)",
-                     "2026-12-24 23:05:54 gh list kekka done (exit 0)"
+                     "2026-12-24 23:06:06 refuse 0021-git-hakari.md hit=\\bgit\\b \\bcommit \\bpush",
+                     "2026-12-24 23:12:39 gh list shigoto begin (cut after 120 s)",
+                     "2026-12-24 23:13:52 gh list shigoto done (exit 0)",
+                     "2026-12-24 23:13:52 gh list kekka begin (cut after 120 s)",
+                     "2026-12-24 23:13:53 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -19,9 +19,9 @@
                "bridge":  "session_012aGgAKV9vcJLDCCLU5sLgM"
            },
     "claude_n":  2,
-    "matsu":  7,
-    "ms":  77,
-    "lap":  "mem=36 loop=57 tail=61 lock=66 log=73 rc=77",
+    "matsu":  6,
+    "ms":  44,
+    "lap":  "mem=4 loop=22 tail=26 lock=30 log=39 rc=44",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
