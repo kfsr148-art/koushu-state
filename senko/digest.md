@@ -1,4 +1,4 @@
-# 写した刻 2026-12-25 04:10:34（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-25 04:11:11（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -7,15 +7,47 @@
 
 本人がした事：12-24 01:53 settings.json が書き替わった（中身は写さない）／許し：既定の許し一式・koushu-handan の CLAUDE.md の書き換え・koushu-handan の CLAUDE.md の書き換え・Rescheduling my own Claude tasks in Task…／手待ち：なし（枠 568・senko/genjou.md）
 
-状態：作業中｜件名：枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し｜見込み：45分｜セッション 0%｜週 99%｜Fable 0%｜待ち：枠 1043 が 514分（一番古い待ち）
+状態：作業中｜件名：枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し｜見込み：45分｜セッション 0%｜週 99%｜Fable 0%｜待ち：枠 1043 が 515分（一番古い待ち）
 知らせ：最後のまとめ 12-24／週の見直し：直近7日：鳴らした 23件のうち、30分の内に誰も動かなかった 8件（🪟 控えを畳みました（NMB） 3・🪟 オヌシがCodeタブを開いて窓が動いている 2・🪟 雲待ちに登録できません（走りが拾えない・w 1・🪟 オヌシがCodeタブで Esc を押してか 1・🪟 使用量の上限で手待ち（戻り N:N） 1）。減らす・まとめる案は推しのまま作る（作法60）。
 受領：最後に受け取った枠 枠 1043 の足し 10（12-25 03:11:13）／まだ受け取っていない枠：なし
 VAIOの写し：書いた刻 2026-12-25 04:04:33【古い：6分前の写し】／番地 senko/snap-ring/20261225-040432.md／今の段 clock2b の揺れを直す〔手：a5b806d0656e549dc・渡し 12／落ちた走り あり／空きメモリ 2874MB
 消えた段：無し
 雲の落ちた走り：koushu-handan『v376 枠 1041：パネルの直し（静的検査 i 全て通過）と、検査の時計を描…』（自動検査と配信・12-25 02:09）
-一番古い待ち：枠 1043（514分待ち）
+一番古い待ち：枠 1043（515分待ち）
 
-書いた刻：2026-12-25 04:10:34／読み印：2026-12-25 04:02:46／札 1件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-25 04:11:11／読み印：2026-12-25 04:02:46／札 2件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## ✅ 終わりました（返事不要）｜12-25 04:11
+
+見込み 42 分→実測 42 分（手を付けていた分・使った分 130%）／まとめて作った分 403 分／受けてから札まで 565 分（うち、ほかの枠と受け取りを待った 119 分）
+走らせた手：書き替え＝Opus（1043: third machine on Windows 7）／書き替え＝Opus（1043 roles: asa + sumi + miotoshi）／書き替え＝Opus（1043 role: more (leak watch)）／書き替え＝Opus（1043 role: hen (something's off)）／見極め＝Opus（Verify 1041 + 997 panel draft）／書き替え＝Opus（Align heartbeat output with panel）／見極め＝Opus（Re-verify runner (1039+1042)）／書き替え＝Opus（983 #123: bridge-ledger real-store fix）／拾い集め＝Sonnet（1038-2: net drops vs timeouts）／拾い集め＝Sonnet（1037: gather batch and reappear proof）／見極め＝Opus（Verify 1043 leak-watch role）／見極め＝Opus（Verify 983 #123 ledger fix）／見極め＝Opus（Verify 1043 asa/sumi/miotoshi roles）／見極め＝Opus（999: score unscored YouTube ideas）／見極め＝Opus（1044 step1: grandchild spawn trial）／見極め＝Opus（1045-1: repeated failures not yet gated）／拾い集め＝Sonnet（Grandchild hook probe）／見極め＝Opus（Re-check v376 panel draft）／見極め＝Opus（Third check of second-machine runner）／書き替え＝Opus（1045-1: build gates for items 3/6/8）／見極め＝Opus（Verify block-wait gate fix (1045)）／見極め＝Opus（Re-review 1043 more role (4th)）／書き替え＝Opus（Draft second-machine install paper）／見極め＝Opus（Review 1043 hen role fixes）／見極め＝Opus（Third review of panel v376）／書き替え＝Opus（1043: draft user sheet）／見極め＝Opus（1043: end-to-end fake run）／見極め＝Opus（Review 1042 paper 4）／書き替え＝Opus（1037 add-2 correction: digest）／見極め＝Opus（1047-2: daily log review）／拾い集め＝Sonnet（1046-6: GitHub security settings）／拾い集め＝Sonnet（1046-5: panel button table）／書き替え＝Opus（1043: fix end-to-end holes A-D）／拾い集め＝Sonnet（1046-1/2: version and depth table）／見極め＝Opus（1044 add-1: wake when window waits）／見極め＝Opus（1045-1: stop repeated mistakes）／拾い集め＝Sonnet（Draft owed card for 983/988）／拾い集め＝Sonnet（Draft owed cards 1036-1039）／見極め＝Opus（1047-3: test rules paths loading）／見極め＝Opus（Review 1044 add-1 watcher edits）／書き替え＝Opus（1046-3: blind two-plan rule draft）／見極め＝Opus（目隠しで2案を比べる）／拾い集め＝Sonnet（1044 step 4: before/after table）／書き替え＝Opus（1047-1: /goal papers draft）／書き替え＝Opus（Fix idle-wake naming holes）／見極め＝Opus（Review 1043 holes A-D fixes）／見極め＝Opus（Review 1045-1 hook drafts）／書き替え＝Opus（Prepare bridge archive (frames 2026-12)）／見極め＝Opus（Second review of 1045-1 hooks）／書き替え＝Opus（1048-11: Japanese picture explainer）／見極め＝Opus（Fix flaky overdue-red panel test）／見極め＝Opus（Second review of paper 5）／見極め＝Opus（Review cloud-wait overwrite fix）／ほかは窓＝Opus
+司令塔：呼んだ（機械）
+割った形：3本：clock2b（w1043 台本）・雲待ち（kumo-set）・本人の一枚（honnin-ichimai.md）は別の書き物
+枠 1043 の 04:00 の札（足し 8 の 4・足し 9 の 5）：三代目の役の試しは 11 のうち 10 が揺れずに合格、clock2b だけ揺れを直している。本人の一枚は裏取りで直す所が出て書き直している。11:00 には間に合う見込み、08:30 の一枚も間に合う見込み。
+
+1 役ごとの合格（w1043/test/ato/out/matome.txt:23-38・02:13）：tomari・modori・net2・clock・gap・many・kidou・yasumi・pst2・lock は合格。clock2b は 4 回中 1 回 NG（02:07:13）で、直しの手が元の調べと再現をしている。済みの形は 10 回続けて OK。
+2 前の試し（01:3x）：json-retry 0 NG・more 66/0・hen 7/0・sumi 33/0・7-tooshi NG 0。
+3 本人の一枚：USB に写す 20 本の名と SHA の表は実物と 20 行とも一致、PS 2.0 で走る SHA の一行・守る事・段の参照は合格。不合格は2つで、「よい：」の無い段が 10、1段に2つ以上の操作がある段が 10。ほかに、3 の 3 で管理者の窓を開き直す段が無い事と、ふたの試しの刻のずれ（secchi.ps1:137 と 148）が見つかった。書き直しの手が直している。
+4 雲待ちの拾い損ね（一代目の側）：元は台帳の上書き（kumo-wait.ps1:344）で確かめた。直しは入れたが、裏取りで「3つ以上の待ち」「同じ印の登録し直し」の試しが無く不合格。試しを足している。
+5 まだの事：clock2b の直しが入った後に、dodai・mihari の SHA を数え直して一枚の表を替える。~\sandaime-usb\sandaime\ を作る（窓）。全部そろったら一式の裏取り。
+6 11:00 に間に合うか：残りは見込み 2 時間（clock2b の 10 回と裏取り 40 分・一枚の書き直しと裏取り 40 分・USB の置き場と数え直し 20 分・一式の裏取り 20 分）。05:30 の再起動で 10 分ほど止まる。06:30 ごろに一式がそろう見込み。
+7 間に合わない時に後へ回す案：4（一代目の側の雲待ちの直し）を先に後へ回す。三代目に入る物ではないため。次に回すのは 2 の役の試しの数を増やす事。一枚と台本の裏取りは後へ回さない。
+
+条件：04:00 に役ごとの合格と残り｜合格｜w1043/test/ato/out/matome.txt・w1043/tsuzuki.md
+条件：11:00 に間に合うか｜合格｜見込み 06:30 に一式・残りの内訳は 6
+条件：間に合わない役があれば後に回す案｜合格｜7
+数の食い違い：無し（役の数は matome.txt の1つの元から）
+
+残り
+1 clock2b の直しと 10 回の試し
+2 本人の一枚の書き直しと裏取り
+3 雲待ちの直しの試しの足しと裏取り
+4 dodai・mihari の SHA の数え直しと USB の置き場
+5 一式の裏取り
+
+見た：w1043/test/ato/out/matome.txt・本人の一枚の裏取りの返し・雲待ちの直しの裏取りの返し・w1043/tsuzuki.md
+見ていない：clock2b の NG の回の置き場の中身（直しの手が開いている）
+自分で足した：6 の見込みの分の数（窓の見積もり）
 
 ## 🪟 止まっとるかも：枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し・始まり 03:11・窓が出した見込み 04:02 を 5分過ぎた｜12-25 04:07
 
