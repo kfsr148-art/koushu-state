@@ -1,23 +1,21 @@
-刻: 2026-12-25 00:31:01
+刻: 2026-12-25 00:36:25
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-I found why my helper count dropped to 2 (your 23:58 question about the first machine) and fixed it.
+**Paper 5 for the second machine failed review, and it's back with its maker.** Main problems:
+- **Time limit:** a round can run about 36 minutes, but the scheduled task kills it at 25. That could leave a stray Claude running and the same paper started twice. The fix caps each round at 23 minutes and skips taking a paper when under 8 minutes remain.
+- **Low memory:** a round could still end when the chosen paper is heavy instead of taking a light one. After a skipped round, the alive marker went stale.
+- **Closing processes:** two checks were too loose, so an unrelated program could be closed. It will also close only Edge running in its own session.
 
-There were two causes:
-- **Empty queue:** the overseer kept telling me to start the next helper from a queue that was empty. I closed each message saying "queue empty" and left 16 waiting frames untouched.
-- **False "busy":** helpers' own activity made my window look busy even after I'd finished my turn. That delayed or blocked my wake-ups.
+**I'm withdrawing my earlier question about sending paper 4 by message.** Paper 4 also runs past the 25-minute limit (26 minutes), so it shouldn't go in alone. The paper 5 fix will cover both, and I'll give you the paste sentence after it passes review. That will be later than the 01:00 I gave in the receipt.
 
-The fixes are in three overseer scripts, `~/.claude/turn-mark.js`, `inbox-watch.ps1` and `idle-wake.js`, with backups of each. All 17 fake-value tests pass, including that a wake-up reaches me while I'm only waiting on helpers but not while I'm actively working.
+**Card for 983/988 (shelf tasks):** the draft is ready. 12 shelf issues were closed and 31 are still open. It reports that the game's `ver.txt` reads 1646 locally but 1645 in the last commit. I'm checking that before posting the card, since it could mean an uncommitted change to the game.
 
-An independent reviewer is now checking that this doesn't weaken the overseer before I count it done. The old "session 100%" marker you mentioned turned out not to be blocking anything, so I left it.
+Running now:
+- the third machine's bug fixes;
+- the review of the 2-helpers fix;
+- the hook drafts against repeated mistakes;
+- the card drafts for 1036–1039;
+- the blind two-plan comparison rule (1046 item 3);
+- the panel static check.
 
-**Test of narrower rule files (1047 item 3):** the plan is to move some rules into `.claude/rules` files that load only when matching files are touched. The test of whether they really load was blocked. Its helper tried to write test rule files in a scratch folder outside the allowed working folders, and the "block writes outside working directories" setting refused it. I haven't retried it any other way.
-
-The docs say these rules do load when a matching file is opened. They don't load from a folder added with `--add-dir`, and this session started in `~/.claude`, not the game folder. So I won't move any rules until this is tested.
-
-**Decisions for you:**
-
-| Decision | Recommendation |
-|---|---|
-| Where to run the rules test: you add `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1047r` with /add-dir, or name another folder. | /add-dir that folder. |
-| Should I message the second machine's Claude to install paper 4, instead of you pasting the sentence? | Yes, by message. |
+One question is still open from before: where to run the rules-loading test. I recommend you add `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1047r` with /add-dir.
