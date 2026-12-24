@@ -1,12 +1,10 @@
-刻: 2026-12-24 09:12:20
+刻: 2026-12-24 09:14:13
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-I'm pausing again: the commit and two helpers are still running, and the next step depends on them.
-
-- **v374 commit:** started at 09:01 once no other git process was running, and still in progress. The cap is now 25 minutes and the ETA is 09:41.
-- **1000–1006 card:** on the bridge at 09:09. It lists the six checks still to be done on the real system as not yet run.
-- **Closing the bundle:** the ledger won't close it until the checker reviews the card's claims, so I've started the checker.
-- **枠 1019:** the helper is still drafting the second-machine job mechanism in the scratch folder.
+The inbox is clear: both new items are marked done, and the helper queue is empty. Three things are still running and I'm waiting on them:
+- **v374 commit:** ETA 09:41.
+- **Checker on the 1000–1006 card:** the ledger needs its result before it will close the bundle.
+- **枠 1019 draft:** the helper is still writing it in the scratch folder.
 
 残り10件
 1. 枠 1017 / 1018: when the commit finishes, confirm the cloud check and the public 374, then write the card.
