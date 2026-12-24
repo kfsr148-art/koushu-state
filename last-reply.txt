@@ -1,25 +1,29 @@
-刻: 2026-12-24 11:20:48
-件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
+刻: 2026-12-24 11:35:14
+件名: 枠 1027・1028・1029：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力
 
-The 996 panel fixes are drafted in a scratch copy, and tested with stand-in files from button press to inbox.
-- **Buttons now use the working route.** The "ring again" and "let this frame go first" buttons send through the same route as the dig and shelf buttons, since the browser blocks the direct route. In the test, pressing twice sent once, and the inbox got one line.
-- **Urgent frames stay first.** If an urgent frame is waiting, "let this frame go first" now places the frame after it and says so in grey ("急ぎ 999 の後に前へ").
-- **Free memory on the panel header** matches the state file: 3.1 GB at 11:09.
+I'm working on the second-machine setup (frames 1027 to 1029, all urgent). Nothing has gone to the second machine yet.
 
-One count didn't match. The header showed 4 helpers. That's what the state file said at 11:13:45, and the header reads that file. A different counter's log said 5 at 11:13:00, 45 seconds earlier. The two count differently and were taken at different moments, so neither is wrong. I'm leaving the header as it is and will list both counts on the card.
+**What the official docs say about the remote window's name:**
+- The name the phone shows is the one passed to `--remote-control`. That's how this machine already names its window. So the second machine's `--remote-control koushu-nidaime` is the right way, with no guessed options.
+- The `koushu-handan-74` name stored on this machine is only the local default: the folder name plus a short suffix. The checks were wrong to treat it as the remote name.
+- Starting the window in a folder that hasn't been trusted would stop it on a "trust this folder?" question, so the black window has to start in a folder the second machine already trusts. If none is trusted, the setup records that and doesn't count step 5 as done. It never changes trust settings.
 
-I can't install it yet: git in the main repository still doesn't save, so nothing can be committed (枠 1020). Three checks are running:
-- the second machine's window name;
-- the queue fix's second pass;
-- why the index never saves (1020).
+**What's changing:**
+- Step 5's check now looks for two things, before and after the restart test: the name in the window's start command, and an active phone link. If either is missing, step 5 isn't counted as done.
+- The setup paper is split, as frame 1028 asks. Paper 0004 installs everything except the black window. Paper 0005 (`0005-ireru2b.md`) adds the window after its own check passes. 0005 has a fixed name and is listed as done in advance, so only the setup window can take it, not the second machine's paper runner.
 
-The 1026 helper is also still tracing its two warnings.
+**Frame 1029:** a helper is putting every failed check so far into one table, with what failed, the fix, and whether that fix caused the next failure. I'll then write a single list of conditions that both the writer and the checker work from.
+
+**Held back** because frame 1028 says the second machine comes first:
+- The queue fix (1021, 1023) failed its second check on one point. The stall warning still counts the frame I'm working on, so it can fire when nothing is waiting.
+- The 1026 false-warning fixes are ready to install. It's a two-script swap with backups.
+- The git slowness (1020) has a confirmed cause and a fix drafted, but nothing has been run.
 
 残り9件
-1. 1019, 1022, 1024 and 1025: if the name check passes, publish to the second machine's branch, put paper 0004 there, and write the card from the second machine's result.
-2. 1021 and 1023: if the second check passes, install into this machine's scripts, test once on real logs, and write the card.
-3. 1026: clear the two warnings once their causes are found, and note when each disappeared.
-4. 1020: find why the index never saves, apply a fix that matches the cause, and time it before and after.
+1. 1019, 1022, 1024, 1025, 1027, 1028 and 1029: build the failure table and one condition list, re-check paper a, publish it to the second machine's branch as 0004, then check, publish and place 0005. Write the card with when and under what name the black window came up.
+2. 1021 and 1023: fix the stall check so it ignores the current frame, re-check, install (after the second machine).
+3. 1026: install the two fixes, then note when each warning disappeared (after the second machine).
+4. 1020: cause found. Re-sync the voice files from the last commit, then time `git status` before and after (after the second machine).
 5. 996: once git works, re-check, install, run `panel-check --static`, commit v375, and confirm it's public.
 6. 997: after 996, build the panel switch and stop button from the prep.
 7. 999: build it after 997, keeping the YouTube results out of the public folder.
