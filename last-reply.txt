@@ -1,15 +1,22 @@
-刻: 2026-12-24 09:14:13
+刻: 2026-12-24 09:25:38
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The inbox is clear: both new items are marked done, and the helper queue is empty. Three things are still running and I'm waiting on them:
-- **v374 commit:** ETA 09:41.
-- **Checker on the 1000–1006 card:** the ledger needs its result before it will close the bundle.
-- **枠 1019 draft:** the helper is still writing it in the scratch folder.
+I'm stopping here until the commit finishes or the checker reports back.
+
+- **枠 1019 files:** `nidaime-shigoto.ps1` and `ireru2.md` are on branch `nidaime` of koushu-state. I read each one back, and it matches the draft byte for byte.
+  - The script only acts on the second machine.
+  - It writes only to that branch's `kekka/` folder, and only starts `claude` when there's a new paper.
+  - The dry run on a copy here processed a test paper once and refused one that named the game file.
+  - Nothing ran for real, and nothing on this machine was changed.
+- **Your one step for 枠 1019:** send the second machine a sentence asking it to read `ireru2.md` on branch `nidaime`. That's the only manual step. It reads the machine's specs first, before anything else.
+- **Already queued on that branch:** papers `0001` and `0002` are there. `0002` will be the first one the new mechanism runs.
+- **v374 commit:** still running at 09:25 (started 09:01, cap 25 minutes). If it gets cut off again, I'll stop and record exactly where it stopped, without touching the lock.
+- **1000–1006 card:** the checker found errors, so I posted a correction card at 09:20 on top of it. The checker is now reviewing the correction, because the ledger won't close the bundle without a pass.
 
 残り10件
 1. 枠 1017 / 1018: when the commit finishes, confirm the cloud check and the public 374, then write the card.
-2. 枠 1000–1006: close the ledger with the checker's result, then start 1017, 1018 and 1019 in the ledger.
-3. 枠 1019: check the helper's draft, run the dry test, and write the card.
+2. 枠 1000–1006: close the ledger with the second check, then start 1017, 1018 and 1019 in the ledger.
+3. 枠 1019: write the card, including the time all four parts will be done (estimate 09:35). Nothing runs on the second machine until you send it that sentence.
 4. 枠 996: add the "ring the bell again for a stalled frame" button after v374.
 5. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off after v374.
 6. 枠 999: start after v374.
