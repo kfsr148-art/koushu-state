@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 待機中、、、。
 subj: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 sNow:  (8/8)
 mikomi: 16分 開始 08:48 書いた 12:35 終わり 12:51
 omoteEnd: なし (今の仕事なし・順番待ち 4件はまだ始めていないので見込みに入れない（参考：一件 35.5分＝直近24時間の4枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 2.1分＝直近24時間 228本の中央値）・雲 0本)
-rl: s 2% sr 18:10 w 73%
+uraEnd: なし (下請け 0本（1本 2分＝直近24時間 229本の中央値）・雲 0本)
+rl: s 3% sr 18:10 w 73%
 fable: 0% リセット 12/28 20:00（API 13:06）
 card: 12/24 13:22:17 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
 ura: 下請け動作0／直近 13:27 Verify frame… 終、12:48 Check rewrit… 打ち切り、12:38 Recheck pape… 打ち切り／雲 走り0・直近 12:44 止まりの鈴 成功、09:37 公開の後の試し 成功、09:36 自動検査と配信 成功
-reply: 2026-12-24 13:26:27 枠 1017・1018・1019・1020・1022・1024・1021・102…
-replyBody: 作業中（13:30）. I've found and fixed why frame 1017 ran 31 minutes past its estimate, but I couldn't run the parse check on the fixed script. **Cause:** a step handed to a local run, here the 1020 index r
+reply: 2026-12-24 13:28:33 枠 1017・1018・1019・1020・1022・1024・1021・102…
+replyBody: 作業中（13:35）. I've fixed the 1034 refill count, and it now handles results whose names don't match their paper. - **Counting:** a paper now counts as done if a result has its exact name, or if any resul
 wait: 4
