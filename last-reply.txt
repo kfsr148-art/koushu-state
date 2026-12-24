@@ -1,8 +1,8 @@
-刻: 2026-12-25 02:10:46
-件名: 枠 983・988：今：札〔手：af1c41eb3b0b445a2 終わった 12-24 17:50・次は裏取り〕
+刻: 2026-12-25 02:14:16
+件名: 枠 1041：返事パネルに、二代目の様子も出す（v376）
 
-v376 is pushed. The site check-and-deploy job is still running, so the public `panel-ver.txt` still shows 375. I'll post the 1041 card once it shows 376.
+Frame 1041 is logged in the job tracker, and its push step is marked done. The public `panel-ver.txt` still says 375 because the deploy is still running; I'll be woken when it finishes.
 
-On 1043, the one failed clock test was a fault in how the test was run, not in the scripts. The test was starting from an empty folder instead of reusing the earlier test's output. Two other tests had the same fault and dropped out of the counts without failing. After the fix, the clock test passed 3 times out of 3. Every machine-fault test came out as expected, with no failures. All three tests are rerunning in the background now, as one batch, to confirm.
-
-Both waits are registered, so I'll be woken when each one finishes.
+Two other things are running in the background:
+- **1043:** the batch of three tests is rerunning with the test fix.
+- **Cards:** a helper is drafting the cards for 1042 and 1045 to 1048.
