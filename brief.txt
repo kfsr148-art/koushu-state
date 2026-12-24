@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 997（12-23 11:5x センコ）：掘り出しに「尽きるまで掘り続ける」設定を足す
 sNow: パネルの切り替え・件数・止め釦（パネルの手が空いてから） (1/6)
 mikomi: 30分 開始 12/23 11:54 書いた 12/23 11:54 終わり 04:41
-omoteEnd: 04:41 (今の仕事 残り5段（始まり 11:45・見込みを 11:54 に 30分へ書き替え）・順番待ち 8件はまだ始めていないので見込みに入れない（参考：一件 33.9分＝直近24時間の8枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考…)
-uraEnd: 03:08 (下請け 3本（1本 3.5分＝直近24時間 135本の中央値）・雲 0本)
-rl: s 60% sr 04:10 w 99%
+omoteEnd: 04:41 (今の仕事 残り5段（始まり 11:45・見込みを 11:54 に 30分へ書き替え）・順番待ち 8件はまだ始めていないので見込みに入れない（参考：一件 33.9分＝直近24時間の8枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近…)
+uraEnd: 03:10 (下請け 4本（1本 3.5分＝直近24時間 135本の中央値）・雲 0本)
+rl: s 61% sr 04:10 w 99%
 fable: 0% リセット 12/28 20:00（API 03:06）
 card: 12/25 02:37:56 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
-ura: 下請け3本動作中（Frame 1037 add…・1043 clock2b f…・Cloud-wait ove…）／直近 03:06 Shelf 126 wa… 終、03:03 Review waiti… 終、03:00 Frame 1049 d… 終／雲 走り0・直近 02:39 止まりの鈴 成功、02:14 公開の…
+ura: 下請け4本動作中（Frame 1037 add…・1043 clock2b f…・Cloud-wait ove…・Review shelf 1…）／直近 03:06 Shelf 126 wa… 終、03:03 Review waiti… 終、03:00 Frame 1049 d… 終／雲 走り0・直近 02:39 止ま…
 reply: 2026-12-25 03:00:21 枠 997（12-23 11:5x センコ）：掘り出しに「尽きるまで掘り続ける」…
 replyBody: Here's where things stand: - **Frame 1046 addition 1 (needs you):** I couldn't remove the two lines that let `rm` and `git rm` run without review. Claude Code blocked my edit to `.claude/settings.json
-wait: 8
+wait: 9
