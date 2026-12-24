@@ -1,12 +1,17 @@
-刻: 2026-12-24 21:45:35
+刻: 2026-12-24 21:50:50
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The third machine's base now retries the JSON read that sometimes fails on old PowerShell, up to three times. It also tells "zero results" apart from "couldn't read". On old PowerShell, 8 of 8 tests passed, and one real read failure was recovered by retrying. It's with the reviewer now. I asked the reviewer to also list where each role needs to check that new "couldn't read" signal, so none of them mistakes a failed read for "nothing found".
+The v376 static check isn't stuck. Its process (started 21:33) is still running, but it has used only 84 seconds of CPU in 16 minutes because the machine is fully loaded. The step it's on runs every combination of test inputs and was slow last time too, so I'm leaving it alone. The wait is registered and the watcher will wake me when it finishes.
 
-Also in progress:
-- the leak role's two fixes;
-- the "something's off" role's three fixes;
-- the v376 static check;
-- the second-machine install paper.
+The second-machine install paper failed review on one point, and that's being fixed now. As written, the paper had the second machine read and upload its log before confirming it's the second machine. Four smaller fixes from the review go in at the same time:
+- hide every form of user path, user name and machine name in what it sends back;
+- clearer wording for blocked commands;
+- how to wait after installing without being blocked;
+- what to do if the rollback doesn't take.
 
-Nothing has been pushed.
+The third machine's base (1043) has one more fix going in. Its new "couldn't read" signal wasn't reaching the roles: each role works on its own copy of the shared settings, and the signal was only set on the original. Three role fixes are being sent the signal's name so those roles stay quiet instead of treating a failed read as "nothing found":
+- the morning summary;
+- the missed-alert check;
+- the "something's off" role.
+
+Nothing has been pushed this turn.
