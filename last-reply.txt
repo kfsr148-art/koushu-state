@@ -1,15 +1,16 @@
-刻: 2026-12-24 19:01:26
+刻: 2026-12-24 19:07:52
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The 999 commit landed at 18:50 (v375). The ship job is now on the 983 commit, and the push comes after that. Its wait was registered earlier, so the watcher will wake me when it finishes.
+The 1041 panel draft (v376) is finished. It also includes 997's "dig until done" switch and stop button, and its 15 tests all pass. Two things run before it goes out:
 
-- **1040:** done and posted. I added the 8 newly usable videos to the bundle file and the total comes to 439. The helper said it had written no video numbers, but I found 4 in the lines it added and took them out before pushing.
-- **1040 addition (more helpers at once):** card posted. While this window is busy, nothing outside it starts the next helper. My recommended fix: let the watcher start separate `claude -p` workers for queued jobs that don't touch the same files. Proposal only, not built.
-- **1042:** the video numbers already in the bundle file are now written as bundle/position (e.g. 14-3) and pushed; the file has 0 video numbers left. The heartbeat script is drafted and passed 4 of 4 tests. It still has to go into the second machine's runner copy, along with saving partial output when a paper times out.
-- **1039 (runner fixes):** the independent check failed one point. Short real answers that mention words like "limit" were wrongly counted as outside failures. Back with the helper for fixing.
-- **1041 / 997:** the panel draft (v376) is still being written. I added 997's "dig until done" switch and stop button to it so both go out in one release. Per the 作法61 rule, the real "dig until done" run starts only when you press it.
-- **1043 (third machine, watcher only, Windows 7):** I wrote a shared base spec, then split it into 4 helpers working at once: base plus stop/recover alerts, "something's off", leak watch, and morning note / done-check / missed-alert. Target is 08:30 for checks and your one-page steps.
+- **Independent check:** started now. It focuses on the helper's edits to `panel-check.js`, to make sure they didn't weaken the check.
+- **Heartbeat format fix:** the panel reads the second machine's status from `nidaime-iki.json`, but the 1042 heartbeat script writes a different file with different field names. A helper is making the heartbeat also write the file the panel reads.
 
-Two helpers broke the "don't delete files" rule, each deleting only something it had made. The 1042 heartbeat helper deleted its own test folder. The 1040 helper said it deleted only a test log. Both will be noted on their cards.
+Once the check passes and 999's push lands, I'll run the static check, push v376, and confirm the public `panel-ver.txt` shows 376.
 
-Several helpers still running: 6.
+- **999 push:** the v375 commit went in at 18:50. The job is now committing 983's files (#101/#100) and pushing after that. It isn't stuck, just slow in this repo, so it's left running.
+- **983/988 card:** waits until that push lands.
+- **1039:** the runner fixes are still with the helper. I've added the heartbeat call and the "keep partial output on timeout" change to the same copy.
+- **1043:** four helpers are building the watcher roles. The base is due 20:30 and checks by 08:30.
+
+Inbox has 0 open items. Helpers running: 7.
