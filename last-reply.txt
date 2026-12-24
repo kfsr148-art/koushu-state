@@ -1,25 +1,24 @@
-刻: 2026-12-24 09:25:38
+刻: 2026-12-24 09:34:28
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-I'm stopping here until the commit finishes or the checker reports back.
+v374 is committed and pushed. I'm waiting on two things before the next step.
 
-- **枠 1019 files:** `nidaime-shigoto.ps1` and `ireru2.md` are on branch `nidaime` of koushu-state. I read each one back, and it matches the draft byte for byte.
-  - The script only acts on the second machine.
-  - It writes only to that branch's `kekka/` folder, and only starts `claude` when there's a new paper.
-  - The dry run on a copy here processed a test paper once and refused one that named the game file.
-  - Nothing ran for real, and nothing on this machine was changed.
-- **Your one step for 枠 1019:** send the second machine a sentence asking it to read `ireru2.md` on branch `nidaime`. That's the only manual step. It reads the machine's specs first, before anything else.
-- **Already queued on that branch:** papers `0001` and `0002` are there. `0002` will be the first one the new mechanism runs.
-- **v374 commit:** still running at 09:25 (started 09:01, cap 25 minutes). If it gets cut off again, I'll stop and record exactly where it stopped, without touching the lock.
-- **1000–1006 card:** the checker found errors, so I posted a correction card at 09:20 on top of it. The checker is now reviewing the correction, because the ledger won't close the bundle without a pass.
+- **v374:** commit `c21a358e4a` is on GitHub's main branch.
+  - The script logged a 20-second push timeout at 09:24, but the push had in fact gone through.
+  - The follow-up pull timed out without changing anything: no rebase was left and HEAD is on main.
+  - The stale lock is gone; the script cleared it as designed, and I never touched it by hand.
+  - The cloud check started at 09:28. The public `panel-ver.txt` still returns 373 until delivery finishes. That wait is registered with an ETA of about 09:47.
+- **1000–1006 card:** the second check failed too. Six claims on the 09:20 correction were still wrong; the biggest is that the 1001 tests really passed 26/26 on the current version. I've confirmed each point in the records myself.
+  - I've written a second correction, but the checker is reviewing it before it goes on the bridge, because a third failure would stop the ledger.
+- **Inbox:** 0 open items. The helper queue is empty.
 
 残り10件
-1. 枠 1017 / 1018: when the commit finishes, confirm the cloud check and the public 374, then write the card.
-2. 枠 1000–1006: close the ledger with the second check, then start 1017, 1018 and 1019 in the ledger.
-3. 枠 1019: write the card, including the time all four parts will be done (estimate 09:35). Nothing runs on the second machine until you send it that sentence.
-4. 枠 996: add the "ring the bell again for a stalled frame" button after v374.
-5. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off after v374.
-6. 枠 999: start after v374.
+1. 枠 1017 / 1018: once the cloud check passes and the public `panel-ver.txt` returns 374, write the card.
+2. 枠 1000–1006: if the check passes, post the second correction card and close the ledger, then start 1017, 1018 and 1019 in the ledger.
+3. 枠 1019: write the card. The files are on branch `nidaime`; the second machine only needs your one sentence asking it to read `ireru2.md`.
+4. 枠 996: add the "ring the bell again for a stalled frame" button, now that v374 is in.
+5. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
+6. 枠 999: start from scratch.
 7. 枠 992 and 993: check whether the receiver restarts were done.
 8. 枠 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
 9. 枠 972 and 978: close the 972 ledger row and check the 12-25 05:30 restart.
