@@ -1,15 +1,21 @@
-刻: 2026-12-25 08:56:40
+刻: 2026-12-25 08:57:50
 件名: 枠 1043：今：足し 16 の札
 
-Every frame is closed, and nothing is parked in the ledger any more. Three things are left, and all three need you.
+I added two new read-only tasks for the second machine and read the results that came back for 0050 and 0051.
 
-- **Frame 1043 add-on 16** ("move both forward"): done. Every parked frame was brought back in order and given a card on the bridge. The second machine has three read-only tasks queued.
-- **Not yet committed or pushed:** panel v378, the three parts sheets and the report files. The stale `.git/index.lock` in koushu-handan, left since 06:36, blocks every commit and push, and I won't delete files without your word. The public panel still shows 377.
-- **Loose end:** the ledger's summary line still says 2 frames are waiting in line, but I couldn't get it to list them, so I haven't checked what they are. Next step: look up those 2 lines in the ledger.
+- **New tasks:**
+  - 0052 lists the machine's update history, oldest first.
+  - 0053 reads its reliability record (crashes and stops) for the last 14 days.
+- **0050 (why the update failed):**
+  - KB5066791 failed on 12-24 at 16:21 with error 0x800F0835, which comes from the stage that installs update components. The second machine says it has not confirmed what that code means.
+  - It started installing again at 20:49 and no result has been recorded since. At that same moment, the update log shows it could not unpack the downloaded update package.
+  - My read, not proven: the downloaded copy of the update may be broken.
+- **0051 (boot times):** the 12-24 13:38 start has no proper shutdown recorded before it, which matches the earlier finding that a power loss came first.
+- **Frame 1038:** these findings belong to it, but its card is already on the bridge and they are not on it. Nothing has been changed on either machine.
 
 Remaining: 3
-1. index.lock: once it's gone, I'll commit everything in one go, push, and check that the public panel shows 378.
-2. Frame 1038: install the boot-recovery draft on the second machine and restart it. The instructions are in `research\w1038\kami.md`.
-3. Frame 1043: the USB steps for the third machine.
+1. index.lock: panel v378, the parts sheets and the reports can't be committed or pushed until it's gone. The public panel still shows 377.
+2. Frame 1038: install the boot-recovery draft on the second machine and restart it (your hands, using `research\w1038\kami.md`).
+3. Frame 1043: the USB steps for the third machine (your hands).
 
 Want me to delete the stale lock file `.git/index.lock` in the koushu-handan repository so commits and pushes can resume?
