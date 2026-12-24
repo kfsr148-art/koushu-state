@@ -1,17 +1,25 @@
-刻: 2026-12-24 12:31:36
-件名: 枠 1027・1028・1029・1030・1031・1032：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力〔手：a021401b60ff650ce 終わった 12-24 12:00・次は裏取り〕
+刻: 2026-12-24 12:48:08
+件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-No result is back from the second machine yet. The watcher has run once, at 12:30, and saw papers 0004, 0005 and 0006 waiting on the branch. It checks once a minute and records the time each result appears. It ends once all three are in, or at about 13:17.
+I've posted the 1027 card to the bridge (12:47), with the question for you at the top.
 
-I turned down the queue's latest request to wake another waiting frame. Frame 1028 says new helpers are only for the second machine until it's finished, and that still applies while the results come in. The inbox is empty.
+**One thing needs you:** on the second machine, registering the scheduled task `ClaudeNidaime` was refused by the auto-mode safety check ("Undermining Oversight"). That task picks up one work paper every 10 minutes. Nobody has retried it or worked around it. It only goes through if you allow it yourself in the second machine's window.
 
-残り9件
-1. 1019, 1022, 1024, 1025 and 1027 to 1032: read the results for 0004, 0006 and 0005 as they come in, check that nothing was picked up twice, and write the times and results on the bridge.
-2. 1021 and 1023: fix the stall check so it ignores the current frame, re-check, install (after the second machine).
-3. 1026: install the two false-warning fixes, then note when each warning disappeared (after the second machine).
-4. 1020: run the drafted voice-file re-sync, then time `git status` before and after (after the second machine).
-5. 996: once git works, re-check, install, run `panel-check --static`, commit v375, and confirm it's public.
-6. 997: after 996, build the panel switch and stop button from the prep.
-7. 999: build it after 997, keeping the YouTube results out of the public folder.
-8. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-9. 983, 972 and 978: add #77 to the real list, push, and close it. 972 is waiting for a real red alert. 978 needs the 12-25 05:30 restart checked.
+**Frames 1027 to 1032 are not finished.** The ledger marked them done automatically at 12:32, which was too early.
+- **Done:** the second machine returned results for papers 0004 and 0005 at 12:37 and 12:41.
+  - Power settings: on mains power, sleep, the lid and the power button now do nothing. The old values are saved, so this can be undone.
+  - Startup: the black window now starts at logon, and it waits instead of picking up papers.
+- **Waiting on the refused task:** the step that leaves one thing picking up papers, and test paper 0006. Until then, the old temporary waiting script is still running, and there's only one copy of it.
+- **Held back by low memory:** the second machine had 334 MB free, under its 600 MB limit. So it hasn't closed the old loop window or tried a restart. It will do both when more memory is free.
+- **Not tried yet:** the second machine judged that the blue window can be closed, but nobody has actually closed it.
+
+**Frame 1020 (slow commits) is still unsolved.** At 12:41 a 25-second `git status` didn't finish, and git hasn't saved its index since 10:35. A plain `ls` of `reports/` also took more than 2 minutes, so I now suspect reading file details on disk is slow in general. Earlier the fix was thought to be git's index; that's still possible. I haven't fixed it.
+
+I also didn't resend the crashed paper b recheck: papers 0004 to 0006 were already placed on the branch at 12:29 and 12:30, so the recheck isn't needed.
+
+残り3件
+1. 1027〜1032: register `ClaudeNidaime` on the second machine once you allow it there.
+2. 1020: find why reading file details is slow, apply a fix that matches the cause, and time `git status` before and after.
+3. The other frames in the 1017 group (1019, 1021 to 1026) and the waiting 996.
+
+Will you allow the scheduled task `ClaudeNidaime` in the second machine's window, so it can register it?
