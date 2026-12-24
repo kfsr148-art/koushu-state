@@ -15,7 +15,7 @@
    - 大きさは 17712 バイトで、紙の値と同じです。
    - SHA256 は `DAADBF1574450A5FC4579CED241CAEB1CB1B8729D9DA01714F32ADFAD8B3460F` で、紙の値と同じです。
    - 改行は LF だけ（CR は 0 個）で、先頭に BOM はありません。
-2. **予定の仕事が走らせている道：** ClaudeNidaime は wscript で run-hidden.vbs を通し、PowerShell に `-File "C:\Users\kokoa\.claude\nidaime-shigoto.ps1"` を渡しています。中身を読んだだけで、予定の仕事には触っていません。
+2. **予定の仕事が走らせている道：** ClaudeNidaime は wscript で run-hidden.vbs を通し、PowerShell に `-File "~\.claude\nidaime-shigoto.ps1"` を渡しています。中身を読んだだけで、予定の仕事には触っていません。
 3. **写し：** 入れ替える前のファイルを、同じ置き場に `nidaime-shigoto.ps1.bak-w1036` の名で写しました。
    - 大きさは 11993 バイトです。
    - SHA256 は `A4574E4623AA7399C4B7B39F57A42F57A074DD8801082D329212C2D02F5B8B0F` です。
