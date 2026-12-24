@@ -1,23 +1,14 @@
-刻: 2026-12-24 23:51:02
+刻: 2026-12-24 23:55:02
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The third machine's end-to-end test found four bugs, and a helper is fixing them now. The test ran the runner and all six roles together 30 times with fake values, sending nothing out for real; 27 runs passed. One round took 3 to 44 seconds, well inside the 4-minute limit. No role damaged another's files, and when one role crashed, the rest kept running.
+Paper 4 passed review, the helper added the two extra fixes, and it's now uploading to the second machine's branch. The final version passed all tests with fake values: 31 of 31 for the restart task and 7 of 7 for the runner. I checked all the file hashes myself and they match. It still hasn't been run on the second machine itself.
 
-The four bugs:
-- **A:** an empty list is treated the same as "couldn't read". Because of this, the missed-alert role stays silent, and after 09:00 the morning message has a "?" in it.
-- **B:** a crashed role isn't treated as skipped, so after it recovers it sends the same alert again. The crash itself is never reported to your phone.
-- **C:** roles have no time limit of their own. On a slow network, one round could miss sending its alerts entirely.
-- **D:** in testing, one role reads fake data from the wrong folder.
+The same helper is now building paper 5 for additions 6 and 7, in a separate folder so paper 4 stays as uploaded:
+- **Low memory doesn't stop work:** the runner frees memory first, closing only windowless Edge and its own leftover processes. It measures again over a short time and starts light papers even when memory is low. The 600 MB floor will be lowered based on the recorded data.
+- **A slow job list doesn't lose a round:** the runner retries once, then works from a saved copy of the list. The alive marker is still posted, or kept and posted later.
 
-The fixes:
-- **Crashed role:** keep its state and send one "this role keeps crashing" message after 3 crashes in a row.
-- **Sending time:** cut roles off 200 seconds into a round so there's always time left to send.
-- **Order:** run the stall role first.
+Still running:
+- fixes to the third machine's four bugs;
+- the panel static check rerun.
 
-After the fixes, everything gets retested and reviewed.
-
-**Also:**
-- **Bridge:** I wrote the receipt for 1042 addition 7. The second machine's gap after 23:18 came from a slow gh call, not low memory. The second machine will keep working from a saved copy of its job list when that call times out. This goes in with addition 6.
-- **1046 item 5:** the post-deploy test only opens the main page, so none of the panel's 48 clickable items are covered. Adding tests waits until v376 is out.
-
-Still running: the panel static check rerun and the last two paper 4 fixes.
+Nothing has been pushed to the main repo yet.
