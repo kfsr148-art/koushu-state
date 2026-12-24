@@ -1,14 +1,25 @@
-刻: 2026-12-24 19:09:55
+刻: 2026-12-24 19:12:43
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The second-machine runner fixes for 1039 and 1042 are finished in the copy, and a second independent check has started. Results so far:
+1043's leak-watch role is built and passes 23 of 23 tests, but it hasn't run on real PowerShell 2.0 yet: on this machine `powershell -Version 2` didn't return within 120 seconds. Because it caught the user-name path in the second machine's 0019e result file, I sent its three requests to the base helper:
 
-- **1039 (runner fixes):** all five points from the first check's failure are fixed. A short real answer that mentions words like "rate limit" is no longer counted as an outside failure.
-- **1042 (timeouts and heartbeat):** when a paper times out or goes silent, what it had done so far is saved to `partial.md` with names, paths and addresses hidden. A paper whose output hasn't grown for 8 minutes while using under 2 seconds of CPU is cut. The heartbeat file is pushed to the `nidaime` branch.
-- **Tests:** the latest two rounds passed 36 of 36. Across all rounds it's 77 OK and 1 failure, and that failure was a test timed too short, fixed and re-passed.
+- add the Japanese alert line it needs to the base's text table;
+- raise the base's JSON size limit, which is 2MB by default and too small for large reads;
+- if possible, use ETags so repeat GitHub reads don't count against the 60-an-hour limit.
 
-One risk only the real machine can settle: the 8-minute silence cut could wrongly stop a paper whose tool is still quietly working. The second check is looking at that.
+Expect many alerts when it starts. Paths of the form `C:/Users/<name>/` are already common in the public repos, so this kind of alert will fire often. The base's "say it once" record should keep it to one alert per file and type. I've asked the base helper to confirm that works.
 
-Once it passes, I'll write one install paper for the second machine. It checks the old file's fingerprint first, keeps a backup, and restores it if anything fails.
+The inbox has 0 open items. The queue nudge was answered by starting the 983 #123 fix: the bridge-row rename always stops because it never sees a recent bridge read, and 10 frames are missing from the ledger.
 
-Still running: the check on the v376 panel draft (1041, with 997's dig switch and stop button), the heartbeat-to-panel format fix, the four 1043 watcher roles (base due 20:30), and the 999 push.
+6 helpers are running:
+
+| Frame | Work |
+|---|---|
+| 1043 | base plus stop/recover alerts, due 20:30 |
+| 1043 | the "something's off" role |
+| 1043 | the morning note, done-check and missed-alert roles |
+| 1041 | independent check of the v376 panel draft |
+| 1039/1042 | second independent check of the second-machine runner |
+| 983 | #123 fix |
+
+The heartbeat format fix for 1041/1042 is also running. Separately, the 999 push job is committing 983's files, with the push after that.
