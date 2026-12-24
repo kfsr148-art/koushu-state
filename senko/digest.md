@@ -1,4 +1,4 @@
-# 写した刻 2026-12-25 07:09:44（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-25 07:11:35（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -7,15 +7,46 @@
 
 本人がした事：12-24 01:53 settings.json が書き替わった（中身は写さない）／許し：既定の許し一式・koushu-handan の CLAUDE.md の書き換え・koushu-handan の CLAUDE.md の書き換え・Rescheduling my own Claude tasks in Task…／手待ち：なし（枠 568・senko/genjou.md）
 
-状態：待ち｜件名：枠 1043：今：二代目の 0037・0038 の返りを一枚へ｜見込み：38分｜セッション 19%｜週 2%｜Fable 0%｜待ち：枠 1043 が 693分（一番古い待ち）
+状態：待ち｜件名：枠 1043：今：二代目の 0037・0038 の返りを一枚へ｜見込み：38分｜セッション 19%｜週 2%｜Fable 0%｜待ち：枠 1043 が 695分（一番古い待ち）
 知らせ：最後のまとめ 12-24／週の見直し：直近7日：鳴らした 23件のうち、30分の内に誰も動かなかった 8件（🪟 控えを畳みました（NMB） 3・🪟 オヌシがCodeタブを開いて窓が動いている 2・🪟 雲待ちに登録できません（走りが拾えない・w 1・🪟 オヌシがCodeタブで Esc を押してか 1・🪟 使用量の上限で手待ち（戻り N:N） 1）。減らす・まとめる案は推しのまま作る（作法60）。
 受領：最後に受け取った枠 枠 1043 の足し 15（12-25 06:14:45）／まだ受け取っていない枠：なし
 VAIOの写し：書いた刻 2026-12-25 07:07:45／番地 senko/snap-ring/20261225-070744.md／今の段 —／落ちた走り 無し／空きメモリ 3474MB
 消えた段：無し
 雲の落ちた走り：無し
-一番古い待ち：枠 1043（693分待ち）
+一番古い待ち：枠 1043（695分待ち）
 
-書いた刻：2026-12-25 07:09:44／読み印：2026-12-25 04:02:46／札 15件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）（うち札にならない押し通知 3件）
+書いた刻：2026-12-25 07:11:35／読み印：2026-12-25 04:02:46／札 16件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）（うち札にならない押し通知 3件）
+
+## ✅ 終わりました（返事不要）｜12-25 07:11
+
+見込み 42 分→実測 224 分（手を付けていた分・使った分 約154%）／まとめて作った分 403 分／受けてから札まで 747 分（うち、ほかの枠と受け取りを待った 119 分）
+走らせた手：書き替え＝Opus（1043: third machine on Windows 7）／書き替え＝Opus（1043 roles: asa + sumi + miotoshi）／書き替え＝Opus（1043 role: more (leak watch)）／書き替え＝Opus（1043 role: hen (something's off)）／見極め＝Opus（Verify 1041 + 997 panel draft）／書き替え＝Opus（Align heartbeat output with panel）／見極め＝Opus（Re-verify runner (1039+1042)）／書き替え＝Opus（983 #123: bridge-ledger real-store fix）／拾い集め＝Sonnet（1038-2: net drops vs timeouts）／拾い集め＝Sonnet（1037: gather batch and reappear proof）／見極め＝Opus（Verify 1043 leak-watch role）／見極め＝Opus（Verify 983 #123 ledger fix）／見極め＝Opus（Verify 1043 asa/sumi/miotoshi roles）／見極め＝Opus（999: score unscored YouTube ideas）／見極め＝Opus（1044 step1: grandchild spawn trial）／見極め＝Opus（1045-1: repeated failures not yet gated）／拾い集め＝Sonnet（Grandchild hook probe）／見極め＝Opus（Re-check v376 panel draft）／見極め＝Opus（Third check of second-machine runner）／書き替え＝Opus（1045-1: build gates for items 3/6/8）／見極め＝Opus（Verify block-wait gate fix (1045)）／見極め＝Opus（Re-review 1043 more role (4th)）／書き替え＝Opus（Draft second-machine install paper）／見極め＝Opus（Review 1043 hen role fixes）／見極め＝Opus（Third review of panel v376）／書き替え＝Opus（1043: draft user sheet）／見極め＝Opus（1043: end-to-end fake run）／見極め＝Opus（Review 1042 paper 4）／書き替え＝Opus（1037 add-2 correction: digest）／見極め＝Opus（1047-2: daily log review）／拾い集め＝Sonnet（1046-6: GitHub security settings）／拾い集め＝Sonnet（1046-5: panel button table）／書き替え＝Opus（1043: fix end-to-end holes A-D）／拾い集め＝Sonnet（1046-1/2: version and depth table）／見極め＝Opus（1044 add-1: wake when window waits）／見極め＝Opus（1045-1: stop repeated mistakes）／拾い集め＝Sonnet（Draft owed card for 983/988）／拾い集め＝Sonnet（Draft owed cards 1036-1039）／見極め＝Opus（1047-3: test rules paths loading）／見極め＝Opus（Review 1044 add-1 watcher edits）／書き替え＝Opus（1046-3: blind two-plan rule draft）／見極め＝Opus（目隠しで2案を比べる）／拾い集め＝Sonnet（1044 step 4: before/after table）／書き替え＝Opus（1047-1: /goal papers draft）／書き替え＝Opus（Fix idle-wake naming holes）／見極め＝Opus（Review 1043 holes A-D fixes）／見極め＝Opus（Review 1045-1 hook drafts）／書き替え＝Opus（Prepare bridge archive (frames 2026-12)）／見極め＝Opus（Second review of 1045-1 hooks）／書き替え＝Opus（1048-11: Japanese picture explainer）／見極め＝Opus（Fix flaky overdue-red panel test）／見極め＝Opus（Second review of paper 5）／見極め＝Opus（Review cloud-wait overwrite fix）／見極め＝Opus（Re-review cloud-wait fix）／見極め＝Opus（Re-check sheet condition 6）／見極め＝Opus（Final sheet check b）／見極め＝Opus（Sheet check after last edits）／見極め＝Opus（Review 1037 add-4 anomaly fixes）／書き替え＝Opus（Draft 1047 rules split）／拾い集め＝Sonnet（PS2 audit: dodai script）／拾い集め＝Sonnet（PS2 audit: mihari and roles）／拾い集め＝Sonnet（PS2 audit: yousu and secchi）／拾い集め＝Sonnet（Sheet troubleshooting coverage check）／拾い集め＝Sonnet（Fresh-eyes read of user sheet）／書き替え＝Opus（Dry-run sheet in empty folder）／書き替え＝Opus（Fix screen texts pointing to missing files）／見極め＝Opus（Verify the five TLS fixes）／書き替え＝Opus（Test WebException under PS2）／書き替え＝Opus（Draft new troubleshooting rows）／書き替え＝Opus（Draft before-leaving checklist）／書き替え＝Opus（Split multi-action steps proposal）／拾い集め＝Sonnet（Research CRD on Windows 7）／拾い集め＝Sonnet（Research Win7 TLS 1.2 updates）／書き替え＝Opus（Shorten the long one-liner idea）／拾い集め＝Sonnet（つまずき表の行の下書き）／拾い集め＝Sonnet（帰る前に用意する物の下書き）／拾い集め＝Sonnet（Win7 正式名の差し替え表）／拾い集め＝Sonnet（二操作以上の段の割り方）／書き替え＝Opus（画面の字の直し）／見極め＝Opus（TLS 直し5本の裏取り）／拾い集め＝Sonnet（109行の長い一行の短縮案）／書き替え＝Opus（PS2 の WebException 試し）／書き替え＝Opus（一枚へ下書きをまとめる）／見極め＝Opus（取り込んだ一枚の裏取り）／書き替え＝Opus（一枚の裏取り不合格の直し）／見極め＝Opus（一枚の裏取り 2 回目）／拾い集め＝Sonnet（CRD が Win7 に入るか調べ）／拾い集め＝Sonnet（Win7 画面の名前の裏付け）／書き替え＝Opus（一枚の裏取り 2 回目の直し）／見極め＝Opus（一枚の裏取り 3 回目）／見極め＝Opus（一枚の裏取り 4 回目）／ほかは窓＝Opus
+司令塔：呼んだ（機械）
+割った形：10本：下書き 6（つまずき行・帰る前・正式名・1段1操作・109 行・WebException）と画面の字・TLS の裏取りを一代目で同時に／調べ 2（CRD・TLS の更新番号）は二代目の紙 0037・0038／順：一枚への取り込みは hataraki-3 1本→SHA の数え直し→07:00 の札
+枠 1043 の足し 15（終わりの札）：本人の一枚が裏取りに合格した。場所と初めの一手
+
+場所：C:\Users\user\research\w1043\ の honnin-ichimai.md（本人の一枚・520 行）と sandaime\（USB に入れる一式 20 本）。
+初めの一手：一枚の U1「一代目に USB メモリを挿す」。U1〜U18 で一式と一枚を USB へ写してから、三代目で 1 の 1 から始める。
+
+1 一枚の裏取り：1 回目（06:35）・2 回目（06:46）・3 回目（06:55）は不合格、4 回目（07:00）で 10 条件とも合格した。直したのは 3 回で、hataraki-3 が 2 回・窓が 1 回。主な直しは「よい：」の抜け、一手に2つの操作、やり直しの終わりの段の 3 つ。
+2 3 回目で見つかった大事な 2 つを直した：C ドライブの空きの行にディスクのクリーンアップ（ファイルを消す手）が入っていて、守る事「三代目の中身を消す手は無い」とぶつかっていたので外した。名の形の行の「3 回まで」は「あと 3 回」とも読め、4 回目を打つと名が画面に出て写真に写るので、「1 回目を入れて全部で 3 回・頭の字に戻ったら打たない」に直した（secchi.ps1:110-119 と合う）。
+3 4 回目の後に、条件の外の気付き（「見つかりません」の時に「開く」の窓が残って先へ進めない）を窓が直した（⑨a〜⑨c）。SHA は足した後も 20/20。
+4 Windows 7 の画面の名前は 9 つのうち 1 つが違った（無線の欄は「このネットワークが接続範囲内に入ると自動的に接続する」）。元 2 つで直した。
+5 TLS 1.2 に要る物（二代目の 0038）：.NET 3.5.1 の更新 KB3154518 と、レジストリの 4 つの値。一式（yousu.ps1:57-60・texts\yousu.txt:8）と合っていて、直す所は無い。
+6 二代目の紙：0040（Windows Update が進まない時に先に入れる物）と 0041（Windows 7 の画面をスマホで見る無償の道具）は待ち。どちらも推しを作るための調べで、一枚の仕上げは待たない。0039 は門の字に当たる見込み（同じ調べは一代目で済んだ）。
+7 後回し：手つかずの 5 枠（1044 から）・列の 1036・994・997 の預けは、足し 13・15 のとおり 10:30 の後に上から起こす。
+
+まだ確かめていない物：Windows 7 の実機の画面の字・PowerShell 2.0 での本物の https・Win7 の powershell.exe.config の uri の節（どれも本人の手）。
+
+条件：10 本それぞれの「出来ていた・起こし直した・走っていた」と刻｜合格｜07:00 の札の 1・2
+条件：起こし直した後の同時の本数と空きメモリ｜合格｜07:00 の札の 3（06:29・一代目 8 本・3691MB）
+条件：三代目の残りと 10:30 に間に合うか｜合格｜07:00 に一枚の裏取りが合格。残りは本人の手（USB へ写す U1〜）だけ
+
+数の食い違い：無し（SHA は 06:33 に直してからは、06:42・06:50・06:55・07:00 の窓の数え直しで全部 20/20）
+
+見た：裏取り 4 回の返し（4 回目は research\w1043\ura-4.md）・sha256 の数え直し・secchi.ps1:110-119・yousu.ps1:57-60・二代目の kekka/0038
+見ていない：Windows 7 の実機・二代目の 0040・0041 の返し（まだ）
+自分で足した：一枚の ⑨a〜⑨c・U9a・U9b ほか 3 回目の直し（写し .bak-w1043f・g）
 
 ## ✅ 終わりました（返事不要）｜12-25 06:57
 
