@@ -1,4 +1,8 @@
-刻: 2026-12-24 20:33:35
+刻: 2026-12-24 20:39:04
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-That inbox item was the v376 panel review, which I'd already sent back to its builder with the three fixes. It's marked done, and the inbox is empty again.
+I updated the ledger so 1043's step now points at the helper checking the base and the "something's off" role.
+
+The hook asked me to start frame 978 next. I didn't start anything for it: its only open item is checking `reboot.log` after the 05:30 restart on 12-25. The queue now reports itself empty (`left 0`). I can't tell from that output whether 978's entry was removed or was already gone.
+
+The inbox is empty. The only thing that needs you is still the second machine: someone at it has to type `/tui default`, because the runner rule refused the paper that would have done it.
