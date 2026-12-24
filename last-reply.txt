@@ -1,21 +1,24 @@
-刻: 2026-12-25 00:36:25
+刻: 2026-12-25 00:45:17
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-**Paper 5 for the second machine failed review, and it's back with its maker.** Main problems:
-- **Time limit:** a round can run about 36 minutes, but the scheduled task kills it at 25. That could leave a stray Claude running and the same paper started twice. The fix caps each round at 23 minutes and skips taking a paper when under 8 minutes remain.
-- **Low memory:** a round could still end when the chosen paper is heavy instead of taking a light one. After a skipped round, the alive marker went stale.
-- **Closing processes:** two checks were too loose, so an unrelated program could be closed. It will also close only Edge running in its own session.
+I've sent paper 5's maker three changes from the second machine's first round after paper 4:
+- always post the alive marker;
+- don't skip a round over a few MB of swing around the 600 MB line;
+- match the startup hash check to the paper 4 files.
 
-**I'm withdrawing my earlier question about sending paper 4 by message.** Paper 4 also runs past the 25-minute limit (26 minutes), so it shouldn't go in alone. The paper 5 fix will cover both, and I'll give you the paste sentence after it passes review. That will be later than the 01:00 I gave in the receipt.
+**2-helpers fix:** the reviewer confirmed it doesn't weaken the overseer, but asked for two proofs that were missing. I checked both:
+- the `inbox-watch.ps1` script still has its byte-order mark and has 0 syntax errors;
+- each of the four wake-ups after the fix started a helper within about 2 minutes.
 
-**Card for 983/988 (shelf tasks):** the draft is ready. 12 shelf issues were closed and 31 are still open. It reports that the game's `ver.txt` reads 1646 locally but 1645 in the last commit. I'm checking that before posting the card, since it could mean an uncommitted change to the game.
+The reviewer also counted 16 tests, not 17. My count fell to 2 at 00:43 only because several helpers finished together.
+
+**Comparing two plans with authors hidden (1046 item 3):** the usage rule is drafted and used once. The current "name the waiting frames" approach won over the "fill a queue" draft, so the draft won't be adopted. It found two small gaps in the current approach.
+
+**Panel v376 static check:** still running with no failures so far. Once it finishes clean I'll push v376.
 
 Running now:
 - the third machine's bug fixes;
-- the review of the 2-helpers fix;
+- the paper 5 fixes;
 - the hook drafts against repeated mistakes;
-- the card drafts for 1036–1039;
-- the blind two-plan comparison rule (1046 item 3);
-- the panel static check.
-
-One question is still open from before: where to run the rules-loading test. I recommend you add `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1047r` with /add-dir.
+- the before/after helper-count table (1044 step 4);
+- the /goal paper drafts for the second machine (1047 item 1).
