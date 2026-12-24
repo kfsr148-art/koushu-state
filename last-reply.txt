@@ -1,11 +1,26 @@
-刻: 2026-12-25 00:59:55
-件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
+刻: 2026-12-25 02:05:57
+件名: 枠 983・988：今：札
 
-Both reviews are now running: one for the third machine's fixes and one for the two hook drafts.
+The other work is either running or done. Right now the v376 panel commit is the only thing waiting: git has been adding the files for about 11 minutes on this slow repo. When it finishes I'll push, confirm the public `panel-ver.txt` shows 376, and then post the 1041 card.
 
-Still running:
-- the paper 5 fixes for the second machine;
-- the fix for two gaps in how wake-up messages list waiting frames;
-- the panel v376 static check.
+Since your last message:
 
-Some third-machine tests didn't finish because this PC is near 100% CPU. I'll run them after the review, as a registered background job here. Next I'll post the owed cards for 1036–1039 to the bridge.
+- **Bridge cleared:** I moved 333 finished frames and 382 cards into the koushu-state archive and checked that every moved item matches the original exactly. Then I deleted them from the bridge.
+  - Frame 984 was not moved and stays on the bridge, because it contains a playlist link and the push check refused to publish it.
+  - The four overdue cards (1036–1039) are now posted.
+- **Paper 5 (second machine):** passed its third review, with 25 of 25 tests OK. The script, the watcher script and the paste page are on the nidaime branch, and their hashes match.
+- **1045 hooks:** passed their second review and are installed in `~/.claude`, with backups of the old files.
+- **1048-11 picture:** the Japanese diagram of how the three machines, the bridge and the bell connect is drawn and checked: no overlapping text, and no secrets or names in it.
+- **Red alerts (1037 addition 3):**
+
+  | Alert | What happened |
+  |---|---|
+  | 1043 "stuck 209 min" | False alarm: the watcher ignored helpers' progress. The fix passed review and is installed; a stage that truly stalls still alerts within 6 hours. |
+  | Rules test (`w1047-rules-try`) | Closed. The official docs already answer the question, so no permission is needed and the refused write was not retried. |
+  | w848 cloud job | Re-run once; it succeeded and the alert is cleared. |
+  | v376 static check | The test's clock problem is fixed, and run i passed every item. Some items couldn't be measured. |
+
+  The display half of the false-alarm fix (`panel-view.js`) is not in the repo yet. It needs another panel check before it can go in.
+- **1043 (third machine):** every remaining test passed except one clock test, which a helper is fixing. It looks like a mistake in how the test is run, not in the scripts. Your one-page sheet is filled in, with two points I still have to settle: which folder to copy onto the USB stick, and re-checking the hashes on the USB copy.
+- **Second machine queue:** I added three read-only papers (0029–0031).
+- **1049 (detective game rework):** received along with its four additions. As the frame says, it starts after everything else.
