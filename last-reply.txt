@@ -1,20 +1,9 @@
-刻: 2026-12-24 12:31:02
+刻: 2026-12-24 12:31:36
 件名: 枠 1027・1028・1029・1030・1031・1032：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力〔手：a021401b60ff650ce 終わった 12-24 12:00・次は裏取り〕
 
-Papers 0004, 0005 and 0006 are on the second machine's branch, but there's no result back from the second machine yet.
+No result is back from the second machine yet. The watcher has run once, at 12:30, and saw papers 0004, 0005 and 0006 waiting on the branch. It checks once a minute and records the time each result appears. It ends once all three are in, or at about 13:17.
 
-**What's there:**
-- **At 12:29:** paper a went up as `ireru2.md` and the paper `shigoto/0004-ireru2.md`, along with its paper runner script.
-- **At 12:30:** the window script, paper b as `shigoto/0005-ireru2b.md`, and test paper `shigoto/0006-tameshi.md`.
-
-All six files read back identical, and a scan for secrets found nothing. The watcher's first check at 12:30 shows all three papers in the branch's list.
-
-**What happens next on the second machine:**
-1. The black window picks up 0004. It installs the paper runner, turns it on, and writes its result.
-2. The new runner picks up 0006 by itself. Once 0006 comes back finished, the black window stops its old temporary waiting script.
-3. The black window then picks up 0005 and sets up the restart path.
-
-**The watch:** it checks the branch once a minute for those three results and logs the time each one appears. It ends once all three are in, or at about 13:17. Then I write the times and results on the bridge.
+I turned down the queue's latest request to wake another waiting frame. Frame 1028 says new helpers are only for the second machine until it's finished, and that still applies while the results come in. The inbox is empty.
 
 残り9件
 1. 1019, 1022, 1024, 1025 and 1027 to 1032: read the results for 0004, 0006 and 0005 as they come in, check that nothing was picked up twice, and write the times and results on the bridge.
