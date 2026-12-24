@@ -1,23 +1,16 @@
-刻: 2026-12-24 13:14:55
+刻: 2026-12-24 13:21:42
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-作業中（13:15）. The second machine is now set up as you allowed: since 13:01 it picks up papers by itself, every 10 minutes. The card for 1033 to 1035 went on the bridge at 13:13, and the inbox has nothing open.
+作業中（13:24）. The automatic paper refill for 1034 is installed and running, but not marked done yet: the independent checker is reviewing it now.
 
-- **Registration:** `ClaudeNidaime` was registered at 12:59 and switched on at 13:01. It took test paper 0006 at 13:01 and finished it at 13:08, about 6 minutes for one paper. The old temporary waiting script has stopped, so `ClaudeNidaime` is now the only thing picking up papers.
-- **How the work is split:**
-
-| Frame | Machine | Why |
-|---|---|---|
-| 1020 (slow `git status`) | Second machine gathers public guidance and times `git status` on itself (papers 0020, 0021). This machine applies the fix. | Research is read-only; the fix touches this machine's git. |
-| 1021, 1023 (spotting stalled helpers) | Second machine gathers public guidance (0022). This machine changes the scripts. | Same reason. |
-| 996, 997 (panel) | This machine | Only this machine touches the panel. |
-| 983, 984, 999, 1026 | Not decided yet | I haven't re-read these frames yet. |
-
-- **Expected snag:** papers 0020 and 0021 will most likely be refused. The second machine's script rejects any paper containing the words "git", "commit" or "push", and both papers do. 0022 doesn't, so it should run. Once a refusal comes back, I'll add a way for read-only research papers to get through without removing the guard, and have that change checked. I won't reword the papers to slip past the guard.
+- **What it does:** this machine's every-minute check now starts a new small script, `nidaime-hojuu.js`. Every 5 minutes the script counts papers on the second machine's branch that have no result yet. If 1 or fewer are left, it adds one line to the inbox telling me to add papers. I still choose what goes on each paper; the script only counts and reminds.
+- **Tests:** four cases with made-up data behaved as intended: 2 waiting → no line, 1 waiting → one line, a second run within 15 minutes → no line, the 05:25–06:15 restart window → no line. On the real branch it found 5 waiting and stayed quiet.
+- **Undo:** remove the 4 added lines from `idle-wake.js`, or restore the copy `idle-wake.js.bak-w1034`.
+- **Second machine:** the restart test (0019b) found the black window's Claude process already gone, so it stopped nothing. センコ's follow-up paper 0019c ("did it come back?") hasn't been answered yet.
 
 残り5件
-1. 1034: make the queue refill itself when 1 or fewer papers are left.
+1. 1034: take the checker's verdict and fix anything it finds.
 2. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
 3. 1033: re-read 983, 984, 999 and 1026, decide which machine takes each, and attach helpers.
-4. 1027〜1032: read the result of the restart test (the paper put up at 13:11) and write the card.
+4. 1027〜1032: read the 0019c result and write the card.
 5. 1020: decide the fix from the 0020 and 0021 results, and time `git status` before and after.
