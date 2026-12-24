@@ -1,18 +1,19 @@
-刻: 2026-12-24 14:21:58
+刻: 2026-12-24 14:24:47
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:24）. The guard words for marked papers (1035) failed a third time. I've moved to a design whose safety doesn't depend on getting a pattern right.
+作業中（14:29）. The new guard design is built and parses. A fourth independent check is now looking at it.
 
-- **Third failure:** the git allow-list still let three write routes through. Options on the allowed read commands (`--output`, `-O`), `GIT_` environment variables, and "git" followed by Japanese text. Each round of loosening a pattern has left a new gap, so I've stopped down that path.
-- **New design:** for a marked paper, the runner first deletes six exact, backtick-quoted read commands (`` `git status` ``, `` `git version` `` and similar). Then it runs the full original guard list on the rest, including the bare word `git`, plus one extra check for `GIT_`. Anything left that mentions git is refused, so a marked paper is never checked less strictly than an unmarked one, apart from those six exact strings. The helper is building it now.
-- **Papers:** I've rewritten 0020 and 0021 as new papers 0026 and 0027. Each starts with the read-only marker, and "git" appears only inside the six allowed commands. In prose it's spelled ギット. I checked that with those six removed, neither paper contains "git" anywhere. Neither has gone to the second machine yet.
-- **Old papers:** 0020 and 0021 stay on the branch unchanged. When the current runner picks them up, it should refuse them, which is the result 1035 asked us to confirm.
+- **How it works:** for a paper marked read-only, the runner deletes six exact, backtick-quoted read commands such as `` `git status` ``. Then it runs the full original guard list on what's left, plus one extra check for `GIT_`.
+- **Helper's tests:** the two research lines passed with 0 hits. Everything that got through the last design is refused now, including "git の init", `` `git status --output=x` ``, a second git command after an allowed one, `GIT_EXTERNAL_DIFF` and `` `git log` ``.
+- **What the check covers:** whether deleting text could ever make an existing match disappear; whether all six commands really only read; whether papers 0026 and 0027 pass; and whether the rerun and lock parts, which passed before, are still intact.
+
+The inbox is clear, and the second machine has sent nothing back since 13:29.
 
 残り7件
-1. 1036: check the new guard design independently, then put the runner and papers 0026 and 0027 on the second machine's branch.
+1. 1036: take the fourth check's verdict, then put the runner and papers 0026 and 0027 on the second machine's branch.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
 3. 1026: note on the card when the red alert clears (expected 16:35–17:05).
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 5. 983: work through the 37 shelf items that stay on this machine.
 6. 1034: compare the start and end times on the returned results against the 20-minute limit.
-7. 1020: decide the fix from the 0026 and 0027 results (the rewrites of 0020 and 0021), time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
+7. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
