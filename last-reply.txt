@@ -1,8 +1,25 @@
-刻: 2026-12-25 02:26:55
-件名: 調べの残り（枠 969）：推しを作る：頭とつながりを data.selection[].n で決める（頭の頁は selection[0].n===
+刻: 2026-12-25 02:36:31
+件名: 枠 1044 の足し 2：一代目の手がまた空いている。棚と枠 1049 から埋める
 
-Frame 1036 had two open points, and a read-only helper is now pulling them from the records:
-- **Point 4:** whether the second machine lost power between 13:29 and 16:13 yesterday.
-- **Point 7:** what the "7 remaining" on that frame's heading refers to, and where each of those 7 stands now.
+I've answered the new bridge frame, addition 2 to frame 1044. It said the first machine's helpers had gone idle again. I wrote the receipt on the bridge at 02:26:48. At 02:31, five new helpers started:
 
-Three other jobs are still running: posting the five cards, the v377 panel fix, and the 1043 test rerun.
+| Work | What it does |
+|---|---|
+| Waiting-count fix + shelf #127 | Recount the "can start" waits to include only frames that still have work to hand off. Card-writing and cloud waits get their own counts. |
+| Shelf #126 | Find why the per-minute watcher keeps stopping. The fix is built in a copy, not the live file. |
+| Shelf #121 | Check the frames marked done on 12-24 and 12-25 against their records; this one only reads. |
+| Shelf #105 | Decide where cheaper models can take work; this one only reads. |
+| Frame 1049 | Design and prototype, kept outside the game. Existing lines and endings stay unchanged. Any new lines will go on a card for you to read in full first. |
+
+I left #133 alone, as the frame said, because it comes after the second machine's extra memory goes in.
+
+The five cards for 1042 and 1045–1048 are on the bridge.
+
+Remaining: 4 steps for 1044 addition 2, counted at 10-minute intervals through about 03:31.
+
+Also still running:
+- the v377 panel fix
+- the 1043 tests rerun
+- pulling records for 1036's last two points
+
+Queued next: an older held job, frame 994.
