@@ -1,14 +1,14 @@
-刻: 2026-12-24 10:38:21
+刻: 2026-12-24 10:39:41
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023：今：1020 元に合う直しを1つ・前後の刻
 
-I've put a helper on 枠 972. It's checking the logs for the real red alert that 972 is waiting on, which is the top item in the queue.
+I've cleared all five inbox items. Each was a helper that had already reported back, or a repeat of the step 7 stall notice, so none needed new work.
 
-The 枠 1020 git status timing is still running. Its wait is already registered, so the system will wake me when it finishes. I tried to mark step 7 as waiting directly in the step ledger, but a hook rejected it: that file may only be written through the ledger tool. I didn't try again.
-
-Also still running:
-- fixes to the second-machine files (1019, 1022, 1024);
-- the queue fix (1021, 1023);
-- the 996 button changes.
+Nothing else can move until the waits finish:
+- **枠 1020:** the git status timing, which has a registered wait and will wake me when it finishes.
+- **Second-machine fixes (1019, 1022, 1024):** two helpers are still on them.
+- **Queue fix (1021, 1023):** one helper.
+- **枠 996 buttons:** one helper.
+- **972 red alert:** a helper is checking the logs for it.
 
 Please still hold off on sending the second machine anything.
 
@@ -20,4 +20,4 @@ Please still hold off on sending the second machine anything.
 5. 997: after 996, add the panel switch and stop button.
 6. 999: build it after 997, keeping the YouTube results out of the public folder.
 7. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-8. 983 and 972: add #77 to the real list, push, and close it, then the next shelf items. 972 gets a line once the helper reports. 978 needs the 12-25 05:30 restart checked.
+8. 983, 972 and 978: add #77 to the real list, push, and close it, then the next shelf items. 972 gets a line once its helper reports. 978 needs the 12-25 05:30 restart checked.
