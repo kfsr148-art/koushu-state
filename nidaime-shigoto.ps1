@@ -85,6 +85,9 @@ param(
   [int]$StallMin = 12,         # w1039 (1042-2): claude is cut when nothing moved for this many minutes
                                #   (12 > the 10-minute cap of one Bash tool command)
   [int]$StallSec = 0,          # proof run only: >0 overrides StallMin
+  [int]$RunMaxMin = 0,         # w1042 tashi 3-1: the whole run ends itself after this many minutes
+                               #   (0 = TimeoutMin + 2 gh cuts + 2 = 26 with the defaults)
+  [int]$RunMaxSec = 0,         # proof run only: >0 overrides RunMaxMin
   [switch]$SkipRole
 )
 # w1039 (7): words of an outside fall (usage limit / network). Case-insensitive regex. ONE place.
@@ -114,6 +117,16 @@ $lock = Join-Path $Root 'nidaime-shigoto.lock'
 $retry = Join-Path $Root 'nidaime-retry.txt'   # w1036: papers taken a second time
 function Log([string]$m) { [IO.File]::AppendAllText($log, ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $m + "`r`n"), $U8) }
 
+# w1039: not WMI / CIM (a stuck CIM read can hold the exit); ComputerInfo reads it directly.
+#   Proof run only: env NIDAIME_FAKE_FREE_MB stands for the free memory. -1 = could not read.
+function Get-FreeMb {
+  if ($env:NIDAIME_FAKE_FREE_MB) { return [int]$env:NIDAIME_FAKE_FREE_MB }
+  try {
+    Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
+    return [int]([double](New-Object Microsoft.VisualBasic.Devices.ComputerInfo).AvailablePhysicalMemory / 1MB)
+  } catch { return -1 }
+}
+
 # ---- role: second machine only ----
 if (-not $SkipRole) {
   $r = Join-Path $Root 'role.ps1'
@@ -121,8 +134,76 @@ if (-not $SkipRole) {
   . $r
   if (-not (Test-SecondMachine)) { exit 0 }
 }
+# ---- w1042 tashi 3-1: the whole run ends itself (ClaudeNidaime is IgnoreNew) ----
+#   Why: a run that stood still (18:36 take -> 19:54 timeout, lock 169 min) held the task, and the
+#   60-minute stale-lock rule only helps a NEW run, which IgnoreNew does not start while the old one
+#   holds the task. A .NET timer in this process (no extra powershell on the 4GB machine) fires after
+#   RunMaxMin: it writes "run-cut" to the log and a "run-cut" row to iki/iki-omosa.tsv, stops claude
+#   (its children started after claude first, deepest first, one at a time; never taskkill /T),
+#   lets go of the lock if it still holds this PID, and ends this process (exit code 3).
+#   Default 26 min = claude 20 + two gh cuts (2 x 120 s) + 2 (after claude: the kekka sha + PUT,
+#   each cut at 120 s). The class is built once into iki/NidaimeCut.dll and loaded after that.
+#   If it cannot be built or loaded, the run goes on as before (log: run-cut not armed).
+$runT0 = Get-Date
+$runSw = [Diagnostics.Stopwatch]::StartNew()
+$runMaxMs = $(if ($RunMaxSec -gt 0) { $RunMaxSec * 1000 } elseif ($RunMaxMin -gt 0) { $RunMaxMin * 60000 } else { ($TimeoutMin + [int][Math]::Ceiling(2 * $GhSec / 60) + 2) * 60000 })
+try {
+  $cdll = Join-Path $Root 'iki\NidaimeCut.dll'
+  if (-not ('NidaimeCut' -as [type]) -and (Test-Path -LiteralPath $cdll)) { try { Add-Type -Path $cdll -ErrorAction Stop } catch {} }
+  if (-not ('NidaimeCut' -as [type])) {
+    $cdir = Join-Path $Root 'iki'; if (-not (Test-Path -LiteralPath $cdir)) { New-Item -ItemType Directory -Force -Path $cdir | Out-Null }
+    Add-Type -OutputAssembly $cdll -TypeDefinition @'
+using System; using System.IO; using System.Threading; using System.Diagnostics; using System.Collections.Generic; using System.Runtime.InteropServices;
+public static class NidaimeCut {
+  [StructLayout(LayoutKind.Sequential)] struct PBI { public IntPtr a; public IntPtr b; public IntPtr c; public IntPtr d; public IntPtr id; public IntPtr parent; }
+  [DllImport("ntdll.dll")] static extern int NtQueryInformationProcess(IntPtr h, int c, ref PBI p, int l, out int r);
+  static int Parent(Process p) { try { PBI b = new PBI(); int r; if (NtQueryInformationProcess(p.Handle, 0, ref b, Marshal.SizeOf(b), out r) != 0) return -1; return b.parent.ToInt32(); } catch { return -1; } }
+  static Timer t; static string logP, lockP, omP; static string shown;
+  public static volatile int Child = 0;
+  public static DateTime Since = DateTime.MinValue;
+  public static DateTime T0 = DateTime.Now;
+  public static void Arm(int ms, string log, string lk, string om, string shownMin) { logP = log; lockP = lk; omP = om; shown = shownMin; T0 = DateTime.Now; t = new Timer(Fire, null, ms, Timeout.Infinite); }
+  static void W(string m) { try { File.AppendAllText(logP, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + m + "\r\n"); } catch {} }
+  static void Stop(int top) {
+    Process[] all = Process.GetProcesses();
+    var kids = new Dictionary<int, List<Process>>();
+    foreach (Process q in all) { if (q.Id == top) continue; int pp = Parent(q); if (pp <= 0) continue; DateTime st; try { st = q.StartTime; } catch { continue; } if (st < Since) continue; if (!kids.ContainsKey(pp)) kids[pp] = new List<Process>(); kids[pp].Add(q); }
+    var order = new List<Process>(); var lvl = new List<int> { top }; var seen = new HashSet<int> { top };
+    for (int d = 0; d < 20 && lvl.Count > 0; d++) { var nx = new List<int>(); foreach (int id in lvl) { if (!kids.ContainsKey(id)) continue; foreach (Process k in kids[id]) { if (seen.Add(k.Id)) { order.Add(k); nx.Add(k.Id); } } } lvl = nx; }
+    order.Reverse();
+    foreach (Process k in order) { if (k.ProcessName.ToLower() == "conhost") continue; try { k.Kill(); W("run-cut stopped " + k.ProcessName + " " + k.Id); } catch {} }
+    // the top too only if it started after Since (claude's id may have been used again by another process)
+    try { Process tp = Process.GetProcessById(top); if (tp.StartTime >= Since) { tp.Kill(); W("run-cut stopped claude " + top); } else { W("run-cut left pid " + top + " (started before this claude)"); } } catch {}
+  }
+  static void Fire(object o) {
+    int me = Process.GetCurrentProcess().Id;
+    W("run-cut after " + shown + ": this run ends itself (pid " + me + ")");
+    int c = Child; if (c > 0) Stop(c);
+    try { if (File.Exists(lockP) && File.ReadAllText(lockP).Trim() == me.ToString()) { File.Delete(lockP); W("run-cut let go of the lock"); } } catch {}
+    try {
+      double at = Math.Floor((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds);
+      double wall = Math.Floor((DateTime.Now - T0).TotalSeconds);
+      if (File.Exists(omP)) File.AppendAllText(omP, at + "\t" + DateTime.UtcNow.AddHours(9).ToString("yyyy-MM-ddTHH:mm:ss") + "+09:00\trun-cut\t\t\t\t" + wall + "\t\t" + me + "\n");
+    } catch {}
+    Environment.Exit(3);
+  }
+}
+'@ -ErrorAction Stop
+    Add-Type -Path $cdll -ErrorAction Stop
+  }
+  [NidaimeCut]::Arm([int]$runMaxMs, $log, $lock, (Join-Path $Root 'iki\iki-omosa.tsv'), ([string][int]($runMaxMs / 1000) + ' s'))
+} catch { Log ('run-cut not armed: ' + $_.Exception.Message) }
+
 # w1042: the "alive" sheet (iki/iki.json + iki/iki-log.tsv), script only, never stops this run
 try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root } catch {}
+
+# ---- w1042 tashi 5-2: free memory first, before any gh call ----
+#   22:45 the second machine had 194 MB free and four runs in a row ended "list-failed shigoto" before
+#   the 600 MB gate (which stood after the listings) was ever reached. Under 600 MB now: no gh, no
+#   lock, no claude; one log line; the next 10-minute run looks again. -1 (could not read) goes on.
+$headMb = Get-FreeMb
+if ($headMb -ge 0 -and $headMb -lt 600) { Log ('low-mem ' + $headMb + 'MB skip (head, before gh)'); exit 0 }
+
 
 # ---- w1039 (7): outside fall ----
 $script:held = $null      # the paper this run marked in done / retry (set right after marking)
@@ -332,6 +413,13 @@ function Invoke-GhCut([string]$what, [string[]]$a) {
   try { $out = [IO.File]::ReadAllText($oF, $U8) } catch {}
   try { $err = [IO.File]::ReadAllText($eF, $U8) } catch {}
   Log ($what + ' done (exit ' + $p.ExitCode + ')')
+  # w1042 tashi 5-1: a gh that fell leaves its exit code, the free memory and the head of err (masked),
+  #   so a fall from low memory can be told from a network fall
+  if ($p.ExitCode -ne 0) {
+    $eh = (Hide-Private $err) -replace "[`r`n`t]+", ' '
+    if ($eh.Length -gt 200) { $eh = $eh.Substring(0, 200) }
+    Log ($what + ' fell: exit ' + $p.ExitCode + ', free ' + (Get-FreeMb) + 'MB, err: ' + $(if ($eh.Trim()) { $eh.Trim() } else { '(empty)' }))
+  }
   return @{ Code = $p.ExitCode; Out = @($out -split "`r?`n" | Where-Object { $_ }); Err = $err }
 }
 
@@ -452,15 +540,7 @@ try {
   # ---- free memory gate (w1030): under 600 MB -> claude is NOT started, the paper is NOT taken
   #      (not marked done; the lock is let go in finally), the next 10-minute run tries again.
   #      Proof run only: env NIDAIME_FAKE_FREE_MB stands for the free memory.
-  $freeMb = -1
-  if ($env:NIDAIME_FAKE_FREE_MB) { $freeMb = [int]$env:NIDAIME_FAKE_FREE_MB }
-  else {
-    # w1039: not WMI / CIM (a stuck CIM read can hold the exit); ComputerInfo reads it directly.
-    try {
-      Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
-      $freeMb = [int]([double](New-Object Microsoft.VisualBasic.Devices.ComputerInfo).AvailablePhysicalMemory / 1MB)
-    } catch { $freeMb = -1 }
-  }
+  $freeMb = Get-FreeMb   # read again here (the listings took time); the first look is at the head
   Log ('free-mem ' + $freeMb + 'MB')
   if ($freeMb -lt 600) { Log ('low-mem ' + $freeMb + 'MB skip'); exit 0 }
   if ($isRetry) {
@@ -572,6 +652,9 @@ try {
     $p = Start-Process -FilePath $exe -ArgumentList $args0 -WorkingDirectory $job -NoNewWindow -PassThru `
          -RedirectStandardInput $promptFile -RedirectStandardOutput $outFile -RedirectStandardError $errFile
     $null = $p.Handle   # keep the handle, or ExitCode comes back empty (Start-Process -PassThru)
+    try { [NidaimeCut]::Since = $since; [NidaimeCut]::Child = $p.Id } catch {}   # w1042 tashi 3-1
+    if ($env:NIDAIME_FAKE_THROW_AFTER_START) { throw 'proof run: a throw after Start-Process' }   # proof run only
+    $waitWall0 = Get-Date
     $waitMs = $TimeoutMin * 60000; if ($TimeoutSec -gt 0) { $waitMs = $TimeoutSec * 1000 }
     # w1039 (1042-2): wait in steps; cut when nothing moved (out/err size, CPU >= 2 s) for stallMs
     $stallMs = $StallMin * 60000; if ($StallSec -gt 0) { $stallMs = $StallSec * 1000 }
@@ -591,14 +674,21 @@ try {
       if ($ms - $lastMove -ge $stallMs) { $why = 'timeout (stall: nothing moved for ' + [int]($stallMs / 1000) + ' s)'; break }
       if ($ms -ge $waitMs) { $why = 'timeout ' + [int]($waitMs / 1000) + ' s'; break }
     }
+    if ($why) { $why += ' (wall ' + [int]((Get-Date) - $waitWall0).TotalSeconds + ' s)' }   # w1042 tashi 3-2: wall much over the cut = the machine stood still or slept
     if (-not $ended) {
       # w1039c: with its children started after $since only (a tool command left alone would
       #   hold out.txt / run on); never taskkill /T (see Stop-Tree)
       Stop-Tree $p $since
+      try { [NidaimeCut]::Child = 0 } catch {}   # w1042b: claude is gone, its id may be used again
       [void]$p.WaitForExit(15000)   # let the killed process let go of out.txt (proof run 6 F3: file was still held)
     }
     else { $p.WaitForExit(); $code = $p.ExitCode }
-  } catch { $why = 'start failed: ' + $_.Exception.Message }
+    try { [NidaimeCut]::Child = 0 } catch {}   # w1042b: after claude, the run-cut timer stops nothing
+  } catch {
+    try { [NidaimeCut]::Child = 0 } catch {}   # w1042b: a throw after Start-Process must not leave an id for the run-cut timer
+    $why = 'start failed: ' + $_.Exception.Message
+  }
+  if ($env:NIDAIME_FAKE_THROW_AFTER_START) { try { Log ('proof child=' + [NidaimeCut]::Child) } catch {} }   # proof run only
   $ans = ''
   if (Test-Path -LiteralPath $outFile) {
     try { $ans = [IO.File]::ReadAllText($outFile, $U8) }
@@ -661,4 +751,6 @@ try {
   try { $mine = ([IO.File]::ReadAllText($lock)).Trim() } catch { $mine = '' }
   if ($mine -eq [string]$PID) { Remove-Item -LiteralPath $lock -ErrorAction SilentlyContinue }
   elseif ($mine) { Log ('lock left as is (holds pid ' + $mine + ', not mine ' + $PID + ')') }
+  # w1042 tashi 3-2: how long this whole run took (wall clock and Stopwatch) -> iki/iki-omosa.tsv
+  try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Stage end -RunWallS ((Get-Date) - $runT0).TotalSeconds -RunSwS $runSw.Elapsed.TotalSeconds } catch {}
 }
