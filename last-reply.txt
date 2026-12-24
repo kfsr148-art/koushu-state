@@ -1,17 +1,21 @@
-刻: 2026-12-24 14:38:41
+刻: 2026-12-24 14:44:15
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:50）. Frame 1035 will now close together with the 1036 card. Its card already went out at 13:13, and the guard fix it was still waiting on is the one just put on the branch.
+作業中（14:56）. The 1034 card is posted on the bridge.
 
-The card's frame line had picked up 15 older stamps from 12-22 and 12-23. Those frames aren't finished and would have been closed by mistake, so I cut the line back to 1036 and 1035 only.
+**What it reports:**
+- **Working now:** the top-up check counts the waiting papers every 5 minutes. When 1 or fewer are left, it adds a "top up the second machine's papers" line to the inbox. At its last count there were 11 waiting, so it correctly sent nothing.
+- **20-minute limit:** it isn't enforced by the runner. Each paper states it, and I'll check it against each result's start and end times once results come in. None have come back since 13:29, so that check shows as not yet run.
 
-The second machine still hasn't sent anything back since 13:29.
+**Ledger:** I tried to close 1034's row on its own, but the closing tool stopped without doing anything or logging why. Instead, 1034 is now listed on the 1036 card alongside 1035, so all three rows close when that card goes out. Its last open item, the 20-minute check, also depends on the second machine's results.
+
+The inbox is clear.
 
 残り7件
-1. 1036 (closes 1035 with it): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close both frames.
-2. 1035: confirm from the returned results that 0020 and 0021 were refused and that 0026 and 0027 went through.
+1. 1036 (closes 1035 and 1034 with it): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all three frames.
+2. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
 3. 1026: note on the card when the red alert clears (expected 16:35–17:05).
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 5. 983: work through the 37 shelf items that stay on this machine.
-6. 1034: compare the start and end times on the returned results against the 20-minute limit.
+6. 1033: its card is still to write, with the table of frame, machine and reason. 984, 999 and 1026 all stay on this machine.
 7. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
