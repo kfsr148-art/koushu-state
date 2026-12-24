@@ -1,15 +1,13 @@
-刻: 2026-12-24 14:08:44
+刻: 2026-12-24 14:09:50
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:08）. The independent check failed the paper-runner draft, and the helper is now fixing it.
+作業中（14:10）. The inbox is clear, and I've already acted on the check result that alert pointed to.
 
-- **Rerun and locks (1036):** these passed. A paper cut off mid-run is rerun once, then marked as failed. A dead lock, or one from before the last boot, is freed early, and a live lock is left alone.
-- **Guard words (1035):** failed. With the read-only marker, some write commands that are refused today would have got through.
+The guard part of the paper-runner draft failed the check and is back with the helper for fixing. The rerun and lock handling passed.
 
-  I've told the helper that a marked paper must keep the whole original guard-word list, minus just the four English words that wrongly catch research: `git`, `commit`, `push` and `branch`. Its checks for actual command forms also get the checker's fixes. The helper will send back test results for both cases: a research line about git must pass, and the commands that slipped through must now be refused.
-- **Also added:** before writing "failed" on a paper, the runner re-checks that its result really is missing. This protects against the results list being cut off at 1000 entries.
-- **Syntax check:** the checker couldn't run it, because it has read-only tools. The helper will run it after the fix, and I'll check its output myself.
-- **Still running:** the helper comparing 1026's drafts with the current scripts.
+In the ledger, step 4 (handing the runner to the second machine) now shows as waiting on that same helper, because it can't start until the fix is back and checked again.
+
+Still running: the fixing helper, and the helper comparing 1026's drafts with the current scripts.
 
 残り7件
 1. 1036: check the guard fix again independently, then hand the runner to the second machine as a paper.
