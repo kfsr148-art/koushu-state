@@ -1,16 +1,18 @@
-刻: 2026-12-24 14:09:50
+刻: 2026-12-24 14:12:15
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:10）. The inbox is clear, and I've already acted on the check result that alert pointed to.
+作業中（14:12）. The guard fix is back from the helper, and I've checked it myself. It now goes through one more independent check before it's handed to the second machine.
 
-The guard part of the paper-runner draft failed the check and is back with the helper for fixing. The rerun and lock handling passed.
+- **Syntax:** it parses, has no non-ASCII bytes, and is 269 lines.
+- **Unmarked papers:** I compared their guard list with the original line by line, and it's unchanged.
+- **Marked papers:** they keep that same list with only the four bare English words removed (`git`, `commit`, `push`, `branch`), plus checks for actual command forms. The marker counts only when it's the paper's whole first line, and it can't skip the guard.
+- **Helper's tests:** a research line about `git status` passed with 0 hits. All six forms that slipped through before are refused now: `--method=DELETE`, `-fbody=x`, `rm`, `del`, `Clear-Content`, and the Japanese word for "push".
+- **The re-check:** it looks only at the guard. In particular, whether removing those four words opens any other way through, for example a command more than 60 characters after `git` or split across lines.
 
-In the ledger, step 4 (handing the runner to the second machine) now shows as waiting on that same helper, because it can't start until the fix is back and checked again.
-
-Still running: the fixing helper, and the helper comparing 1026's drafts with the current scripts.
+The inbox has nothing open.
 
 残り7件
-1. 1036: check the guard fix again independently, then hand the runner to the second machine as a paper.
+1. 1036: take the re-check's verdict, then hand the runner to the second machine as a paper.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
 3. 1026: install the two fixes, adjusted if the helper finds the scripts have changed, and note when each alert disappears.
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
