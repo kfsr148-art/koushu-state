@@ -1,12 +1,4 @@
-刻: 2026-12-25 03:47:05
+刻: 2026-12-25 03:48:47
 件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-Frame 1037 addition 4: the helper that was already running finished. It cleared 2 of the 3 panel alerts after acting on each cause:
-
-- **"Frame 1043 stuck for 209 minutes, needs your answer":** this one was false. Recounted with the corrected stall count, it had been idle about 10 minutes, so you don't need to answer anything.
-- **v376 cloud check failed:** the fix is ready in v377. The helper added a way to record "action taken" on a failed cloud run, so the alert can be cleared without pretending the run passed.
-- **w848 (left showing on the panel):** that run never started, because GitHub's Mac runner pool had no free machine. It now displays as "waiting for a Mac," not as a script failure. It will rerun when v377 is pushed.
-
-These changes are already in two scripts in `~/.claude`, with backups kept. Their second-opinion review waits until 1043 is done, as you asked.
-
-The inbox is empty. For 1043, two things are still running: the clock-drift test fix, and the extra tests for the wait-overwrite fix. The 04:00 card is next.
+Two automatic prompts came in. One asked me to start helpers on other frames. The other asked me to add papers to the second machine's queue, which is empty. I've held off on both, as you said in addition 10: nothing new on other frames until the third machine is finished. Two 1043 helpers are still running: the clock-drift test fix, and the extra tests for the wait-overwrite fix. The 04:00 card is next.
