@@ -1,11 +1,8 @@
-刻: 2026-12-25 02:09:04
+刻: 2026-12-25 02:10:46
 件名: 枠 983・988：今：札〔手：af1c41eb3b0b445a2 終わった 12-24 17:50・次は裏取り〕
 
-The inbox is empty. The 983/988 job is closed (its card was already posted at 00:39).
+v376 is pushed. The site check-and-deploy job is still running, so the public `panel-ver.txt` still shows 375. I'll post the 1041 card once it shows 376.
 
-I'm now waiting on two things that will wake me when they finish:
+On 1043, the one failed clock test was a fault in how the test was run, not in the scripts. The test was starting from an empty folder instead of reusing the earlier test's output. Two other tests had the same fault and dropped out of the counts without failing. After the fix, the clock test passed 3 times out of 3. Every machine-fault test came out as expected, with no failures. All three tests are rerunning in the background now, as one batch, to confirm.
 
-- **v376 push:** the panel commit `bdbddd25e4` is pushing in the background. Once it lands I'll check that the public `panel-ver.txt` shows 376, then post the 1041 card.
-- **1043 clock test:** the helper is fixing how the clock test is run. Once it reports back I can write the 1043 card.
-
-After that, the next items are 1046-5 (testing the panel buttons on v376) and the remaining cards.
+Both waits are registered, so I'll be woken when each one finishes.
