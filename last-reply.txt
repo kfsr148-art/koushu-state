@@ -1,9 +1,12 @@
-刻: 2026-12-24 21:44:21
+刻: 2026-12-24 21:45:35
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The third machine's "something's off" role (1043) failed review on three points. Most of its logic passed, and the three are back with its builder:
-- **It can miss a failure.** It remembers each second-machine result by name only, so if a result is re-uploaded under the same name and now says "failed", it won't notice. It will now re-read whenever the upload time changes.
-- **One test ran against an old copy of the base.** The edge-case run used an outdated base copy and must be re-run against the current base.
-- **Two days were only reasoned through, never replayed.** For 12-22 and 12-23, "no wrong alerts with the 60-minute limit" was worked out on paper. It will now be replayed against those days' logs.
+The third machine's base now retries the JSON read that sometimes fails on old PowerShell, up to three times. It also tells "zero results" apart from "couldn't read". On old PowerShell, 8 of 8 tests passed, and one real read failure was recovered by retrying. It's with the reviewer now. I asked the reviewer to also list where each role needs to check that new "couldn't read" signal, so none of them mistakes a failed read for "nothing found".
 
-The v376 static check (fourth run) is still going. Its wait is registered, so I'll be woken when it ends. The inbox is empty and nothing has been pushed.
+Also in progress:
+- the leak role's two fixes;
+- the "something's off" role's three fixes;
+- the v376 static check;
+- the second-machine install paper.
+
+Nothing has been pushed.
