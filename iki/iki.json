@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T06:12:26+09:00",
-    "free_mb":  775,
+    "t":  "2026-12-25T06:22:27+09:00",
+    "free_mb":  772,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 06:12:26 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-25 06:22:26 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-25 06:12:25 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-25 06:12:25 gh-split gh list shigoto: dns 19 ms, tcp 23 ms, spawn 22 ms, whole call 716 ms",
-                     "2026-12-25 06:12:25 gh list shigoto done (exit 0)",
-                     "2026-12-25 06:12:26 gh list kekka begin (cut after 240 s)",
-                     "2026-12-25 06:12:26 gh list kekka done (exit 0)"
+                     "2026-12-25 06:22:25 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-25 06:22:26 gh-split gh list shigoto: dns 30 ms, tcp 33 ms, spawn 23 ms, whole call 817 ms",
+                     "2026-12-25 06:22:26 gh list shigoto done (exit 0)",
+                     "2026-12-25 06:22:26 gh list kekka begin (cut after 240 s)",
+                     "2026-12-25 06:22:27 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -22,16 +22,16 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  2,
+                  "gap_s":  3,
                   "late_s":  null,
-                  "last_run_wall_s":  8,
-                  "last_run_sw_s":  8
+                  "last_run_wall_s":  9,
+                  "last_run_sw_s":  9
               },
     "list_state":  "ok",
     "rest_n":  0,
     "push_pending":  0,
-    "ms":  99,
-    "lap":  "mem=38 loop=60 tail=82 lock=84 log=92 rc=99",
+    "ms":  202,
+    "lap":  "mem=120 loop=155 tail=180 lock=182 log=194 rc=202",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
