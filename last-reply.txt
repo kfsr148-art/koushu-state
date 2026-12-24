@@ -1,20 +1,9 @@
-刻: 2026-12-24 16:27:52
+刻: 2026-12-24 16:31:02
 件名: 枠 999（12-23 12:1x センコ）：YouTube の要点を、掘り出しと同じ二段の仕分けに通して案に出す、YouTube 用の釦を作る
 
-作業中（16:27）. 1037 failed its second check, so I've made it smaller. Frame 999, the new YouTube button, is now being drafted alongside it.
+I didn't restart the 1038 startup-fix helper. The watcher flagged it as crashed, but I stopped it myself at 15:41. The 15:30 correction says that work starts only after the second machine is back up and has returned results. Its draft is kept in `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1038\`.
 
-**1037:**
-- **Collected list now:** only three kinds are collected: shelf trial-run noise, the restart record, and a voice alert whose fix is already under way. Everything else goes to fix-now. That includes "not running in parallel", which could still hide a stall where zero helpers are running.
-- **New rule:** once an alert has shown red, it stays red until its cause actually goes away. It can't slip back into collected, including after the watcher itself was stopped for a while.
-- **Next:** the helper reruns every test on the current version and keeps the output, then it gets checked again. Nothing is installed yet.
-- **Usage:** 1037 has used 2.1% of the week's limit against an estimate of 0.8% (the week went from 75% to 77.1%), because of four rounds of failed checks. It'll go on the card.
-
-**999 (YouTube button), picked up after your "next":**
-- **What it does:** a new button after the current ones. It sends saved YouTube summaries through 998's two-stage sort, and the results appear in the ideas list with a YouTube mark and a "to shelf" option.
-- **Now:** a helper is mapping how 998's sort works, then building the button in a scratch copy and testing it on test data.
-- **Waiting on 1037:** both edit `panel-view.js`, so 999 goes in after 1037 is installed.
-
-The inbox is clear.
+作業中（16:29）. Two helpers are running: the smaller 1037 draft with a full test rerun, and the 999 YouTube-button draft. Neither is installed yet. The inbox is clear.
 
 残り8件
 1. 1037: take the smaller draft and its full test run, have it checked again, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card with the usage line.
