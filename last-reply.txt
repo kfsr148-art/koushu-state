@@ -1,12 +1,17 @@
-刻: 2026-12-24 16:31:02
+刻: 2026-12-24 16:33:30
 件名: 枠 999（12-23 12:1x センコ）：YouTube の要点を、掘り出しと同じ二段の仕分けに通して案に出す、YouTube 用の釦を作る
 
-I didn't restart the 1038 startup-fix helper. The watcher flagged it as crashed, but I stopped it myself at 15:41. The 15:30 correction says that work starts only after the second machine is back up and has returned results. Its draft is kept in `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1038\`.
+作業中（16:33）. The smaller 1037 draft passes all 58 test items with none failing, and the full run output is saved. The checker is looking at it for a third time; nothing is installed yet.
 
-作業中（16:29）. Two helpers are running: the smaller 1037 draft with a full test rerun, and the 999 YouTube-button draft. Neither is installed yet. The inbox is clear.
+- **Collected now:** only shelf trial-run noise, the restart record, and a voice alert whose fix is already under way. Everything else goes to fix-now.
+- **Red stays red:** once an alert shows red, it stays red until its cause goes away. It can't slip back into collected, even after the watcher itself was stopped for a while.
+- **One trade-off I accepted:** after the 05:30 restart, the watcher's last output is more than 5 minutes old, so that morning even the three collected kinds count as fix-now. That's the safe side of "if in doubt, fix now", and they clear on their own within 30 minutes. I've asked the checker to judge whether it fits the frame.
+- **The run output:** `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1037\test\run-log-20261224-1629-final.txt`
+
+The 999 YouTube-button draft is still with its helper. The inbox is clear.
 
 残り8件
-1. 1037: take the smaller draft and its full test run, have it checked again, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card with the usage line.
+1. 1037: take the third check's result, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card with the usage line.
 2. 999: take the helper's draft, check it, add it after 1037, run the static panel check, push, confirm the public panel version, and write the card.
 3. 1038: once the second machine returns results, start the self-recovery fixes (items 2 to 4).
 4. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
