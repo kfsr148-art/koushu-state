@@ -1,10 +1,23 @@
-刻: 2026-12-24 23:47:15
+刻: 2026-12-24 23:51:02
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-1046 item 6 is done: both public repos have secret scanning, push protection and Dependabot alerts turned on. Dependabot security updates, the automatic fix pull requests, are off on both. I didn't change anything, since settings are yours to change; I'll name the off setting on the card.
+The third machine's end-to-end test found four bugs, and a helper is fixing them now. The test ran the runner and all six roles together 30 times with fake values, sending nothing out for real; 27 runs passed. One round took 3 to 44 seconds, well inside the 4-minute limit. No role damaged another's files, and when one role crashed, the rest kept running.
 
-Still running:
-- the panel static check rerun;
-- the third machine's end-to-end test;
-- the last two paper 4 fixes;
-- the panel button table.
+The four bugs:
+- **A:** an empty list is treated the same as "couldn't read". Because of this, the missed-alert role stays silent, and after 09:00 the morning message has a "?" in it.
+- **B:** a crashed role isn't treated as skipped, so after it recovers it sends the same alert again. The crash itself is never reported to your phone.
+- **C:** roles have no time limit of their own. On a slow network, one round could miss sending its alerts entirely.
+- **D:** in testing, one role reads fake data from the wrong folder.
+
+The fixes:
+- **Crashed role:** keep its state and send one "this role keeps crashing" message after 3 crashes in a row.
+- **Sending time:** cut roles off 200 seconds into a round so there's always time left to send.
+- **Order:** run the stall role first.
+
+After the fixes, everything gets retested and reviewed.
+
+**Also:**
+- **Bridge:** I wrote the receipt for 1042 addition 7. The second machine's gap after 23:18 came from a slow gh call, not low memory. The second machine will keep working from a saved copy of its job list when that call times out. This goes in with addition 6.
+- **1046 item 5:** the post-deploy test only opens the main page, so none of the panel's 48 clickable items are covered. Adding tests waits until v376 is out.
+
+Still running: the panel static check rerun and the last two paper 4 fixes.
