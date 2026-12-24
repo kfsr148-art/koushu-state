@@ -1,35 +1,12 @@
-刻: 2026-12-25 00:23:49
+刻: 2026-12-25 00:26:37
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The rules table for 1046 item 4 and 1047 item 3 is done, and it turned up something you should know about.
+Nothing is waiting in the inbox now, and 7 helpers are running. One more started: a safe test in a scratch folder of whether rules scoped to certain files actually load when one of those files is touched. I'll only move any of the 16 rules into `.claude/rules` if this passes.
 
-**The project settings allow file deletion.** `.claude/settings.json` in the koushu-handan repo allows `Bash(rm *)` (line 14) and `Bash(git rm *)` (line 18). That conflicts with the "never delete files" rule in CLAUDE.md. I haven't changed it, because permission rules are yours to change. If you want them gone, removing those two lines in `.claude/settings.json` is enough.
-
-**What the table found:**
-- **78 rules are read on every turn:** keep 37, shorten 16, removal candidates 9, move to `.claude/rules` 16.
-- **The 16 to move** go into 7 draft files scoped by `paths`: game, panel, voice, checks, cloud scripts, reports, and `.ps1`.
-- **The always-shown rules summary** can be cut from about 3,100 characters to about 1,400 by keeping only the safety rules.
-- **7 of your rules have no recorded reason.** They won't be deleted; I'll list them on the card.
-- **Four rules contradict each other:**
-  - the foreground time limit is 3 minutes in CLAUDE.md but 30 seconds in the hook;
-  - "one action per reply" is at odds with running helpers in parallel;
-  - "one frame at a time" is at odds with the parallel-steps rule;
-  - the number of places the panel version must be updated is 3 in one place and 5 in another.
-
-**What's left:**
-- **Nothing applied yet:** CLAUDE.md, the skills and the rules folder are unchanged.
-- **Test first:** before moving anything, I'll check that `.claude/rules` files actually load when a matching file is touched. Per the docs they don't load in a folder added with `--add-dir`, and this session started in `~/.claude`.
-
-Still running:
-- the third machine's bug fixes;
-- the paper 5 review;
-- the 2-helpers fix;
-- the repeated-mistakes hook drafts;
-- the card drafts for 983/988 and 1036–1039;
-- the panel static check, with no failures so far.
+The panel v376 static check has no failures so far. When it finishes clean, I'll push v376 and confirm the public version reads 376.
 
 **Decision for you:**
 
 | Decision | Recommendation |
 |---|---|
-| Should I message the second machine's Claude to install paper 4, instead of you pasting the sentence? It reached that Claude and got a reply at about 00:05. | Yes, by message: the paper passed review twice and the branch hashes match. |
+| Should I message the second machine's Claude to install paper 4, instead of you pasting the sentence? | Yes, by message: it passed review twice and the branch hashes match. |
