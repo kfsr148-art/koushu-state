@@ -1,15 +1,7 @@
-刻: 2026-12-24 11:44:58
+刻: 2026-12-24 11:45:36
 件名: 枠 1027・1028・1029・1030：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力
 
-Paper a (0004) failed its check on a real problem, and the fix is being written now. Nothing has gone to the second machine yet.
-
-**What blocked it:** the paper skipped the main install steps when free memory was under 1 GB. Those steps install the paper runner, register its task and turn it on. The second machine has 942 MB free, so they would never have run. The checker also found no record that the writer had tested the paper against the shared list of conditions, which is one of the habits frame 1029 named.
-
-**The fix:**
-- **Lower cutoff:** I've set the cutoff to 500 MB. The second machine is already running a Claude session in its setup window at 942 MB free, and that session picked up a paper on its own at 11:31. The skipped steps only register a task and copy small files, so they aren't heavy.
-- **Self-test:** the writer has to test the paper against every condition on the list and record the results. That includes running the memory check with stand-in values of 942 MB (should install) and 400 MB (should skip), with the output pasted in.
-
-Everything else in paper a passed, or belongs to paper b. Paper b's check is still running.
+I've handed the current step to the helper fixing paper a. It's lowering the memory cutoff to 500 MB and testing the paper against the shared list of conditions. Paper b's check is still running. Nothing has gone to the second machine yet.
 
 残り9件
 1. 1019, 1022, 1024, 1025 and 1027 to 1030: after the memory fix and self-test, re-check paper a, put it on the second machine's branch as 0004 and watch for its result. When paper b passes, publish it as 0005, then write the card with when and under what name the black window came up.
