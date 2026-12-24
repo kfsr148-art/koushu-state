@@ -1,26 +1,24 @@
-刻: 2026-12-24 19:51:08
+刻: 2026-12-24 20:31:32
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The ledger notice was a false alarm: all 8 helpers are still running, so nothing was resumed and 1043's step stays with them. None has returned yet.
+The runner (1039/1042) and the v376 panel (1041) are both back with their builders for fixes. Neither can be installed or pushed yet.
 
-New in this turn, the second-machine messaging test for 1039 #104:
+**Runner:** the third check failed on just one item, and that's now cleared: I checked the two files myself and neither has a BOM. A real risk came up, though, and I'm requiring a fix for it. When the runner cuts a stalled job, it could kill the second machine's black window if Windows has reused a process ID. Frame 1039 forbids closing that window. The fix kills only processes started after the job began, and adds a test that proves the window survives.
 
-- **Sent:** the line 「起きていますか。一言だけ返してください」 went out at 17:52:32 and the tool reported success.
-- **No reply:** nothing came back by 19:50.
-- **Now offline:** the second machine's session is listed as offline. At 17:52 it showed as running. The list doesn't show when it went offline.
-- **What this tells us:** the session list does tell running from offline, and a line can be sent. But no reply came back, and messaging can't wake a window that has gone offline.
+**v376 panel:** the second check failed on three things:
+- **Layout check (static mode, which passed before):** the hidden progress box makes it measure zero height. It also expects the old end-time format without month and day.
+- **Missing 320-px screenshots:** there are none of the new controls at phone width.
+- **Clipped labels at 390 px:** the input box's placeholder is cut off, and 「尽きるまで」 wraps onto two lines.
 
-The result is saved for the 1039 card.
+For the placeholder I've had it built with the shortest candidate, 「一言」. Other candidates will be listed on the card, since wording is your call.
 
-The 8 running helpers:
+**YouTube scoring (999):** all 189 ideas are scored and none reached 80. The highest scored 70, and almost everything near the top is about usage or helper counts. Very little bears on the second machine, network drops, `git add` speed or the third machine. The summary, without titles or links, is at `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w999-ten-2024.md`.
 
-| Frame | Work |
-|---|---|
-| 1041 / 997 | v376 panel fixes |
-| 1039 / 1042 | second-machine runner fixes |
-| 1043 | the shared base, due 20:30 |
-| 1043 | the "something's off" role |
-| 1043 | independent check of the leak role |
-| 1043 | independent check of the morning / done-check / missed-alert roles |
-| 983 | independent check of the #123 ledger fix |
-| 999 | scoring the 189 new YouTube ideas |
+Still running:
+- **1043 (third machine):**
+  - fixes to the "something's off" and leak roles;
+  - a check of the base and the "something's off" role;
+  - a re-check of the morning, done-check and missed-alert roles.
+- **1045:** the two read-only surveys.
+
+The inbox is empty.
