@@ -2,7 +2,7 @@
 
 **作業中** — 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-未処理 3 件 ／ 2026-12-25 01:12:49 書き出し（VAIOの時計）
+未処理 3 件 ／ 2026-12-25 01:13:17 書き出し（VAIOの時計）
 
 ＊この頁は知らせが出るたびに書き直されます。話題名は載せません。
 ＊押し送り（ntfy）へ出るのは本人の手が要る物だけです（ヨシ待ち・済んだ仕事の札・手が要る異常。決めは push-plan.ps1）。使用量の敷居など手が要らない物は、押し送らず札にもしません。
@@ -12,6 +12,31 @@
 ## 送った知らせ（新しい順に二十件まで）
 
 ### 1. ✅ 終わりました（返事不要）
+
+```
+走らせた手：見極め＝Opus（Verify paper-runner resume and guard draft）／見極め＝Opus（Compare frame 1026 drafts with live scripts）／見極め＝Opus（Re-verify the fixed guard in paper runner）／見極め＝Opus（Third check of the allow-list guard）／見極め＝Opus（Fourth check: strip-then-full-list guard）／見極め＝Opus（Fifth check: space replacement only）／見極め＝Opus（Sixth check: one-pass replacement）／拾い集め＝Sonnet（Table of last 3 days' alerts, split two ways）／ほかは窓＝Opus
+枠 1036（二代目の紙が電源の落ちで抜けない形）：直しは二代目に入り、戻った後に実物で「古い錠の取り直し」と「返りの無い紙の取り直し」が一度ずつ動いた。閉じる時は 1035・1034 も同じ札で扱う。
+
+1 返りの無い紙は一度だけ取り直し、二度目は「落ちた」と書いて次へ：済み（台本を枝 nidaime に d8665fce9 で置き、二代目で 0019e により入れ替えた。16:35）
+2 持ち主の死んだ錠・起動より前の錠は 60 分を待たずに取り直す。生きている錠は消さない：済み
+3 紙にする前の確かめ：済み（裏取りは不合格を直して回し直した）
+4 戻った刻：残り：一部。回し手の記録では 13:29 の後、次に紙を取ったのは 16:13（0019d）。電源が落ちたかどうか、何がひとりでに起きたかは確かめていない
+5 抜けた紙：0019d（16:13 の回・時間切れ）・0019f（17:52 時間切れ）・0019g（18:23 時間切れ）。0019h は 19:54 の時間切れの後、21:29 に取り直して済み
+6 二代目が居ない間もほかの仕事を進める：済み（1037・1038・1039 などを進めた）
+7 枠の頭の「残り7件」の中身：残り：この下書きでは一件ずつの突き合わせをしていない
+
+見た：回し手の台本の直しの要約・枝 nidaime の kekka/0019c・0019d・0019e・0019h と回し手の記録（kekka/ireru3-0-modori）・orders-open.tsv の行
+見ていない：二代目の画面・二代目の起動の記録・橋の枠の本文の全文
+自分で足した：回し手の記録から戻った刻と抜けた紙を読み取った事
+
+条件：返りの無い紙が一度だけ取り直される｜合格｜kekka/ireru3-0-modori の記録「21:29:12 retake 0019h-wifi.md (in done, no result)」→「21:31:44 sumi」
+条件：二度目も返らなければ「落ちた」を書いて次へ｜未実行｜実物では起きていない（作り値の試しは w1039/test/results.txt の t2）
+条件：死んだ錠を待たずに取り直す｜合格｜同じ記録「21:25:18 stale-lock taken (age 169 min, pid 6992)」。60 分より前の取り直しは実物で起きていないので、この条件は 60 分を超えた錠の分だけ
+条件：渡す前に確かめる｜合格｜d8665fce9 の前の裏取り（窓の会話の記録 12-24 14:08〜14:40）
+条件：戻った刻・ひとりでに起きた物・抜けた紙を札に書く｜不合格｜刻と紙は書いた。ひとりでに起きた物は確かめていない
+```
+
+### 2. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：全部 窓＝Opus（下請け無し）
@@ -37,7 +62,7 @@
 条件：本人が居る時に本物の再起動をする｜未実行｜記録無し
 ```
 
-### 2. ✅ 終わりました（返事不要）
+### 3. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：全部 窓＝Opus（下請け無し）
@@ -69,7 +94,7 @@
 覚え：試しの数は作り手の言い分の 17 でなく 16（裏取りの指摘）。30 分を超えた下請けは help-count.js:21 で「不明」に落ち、その間は働き手が起きうる（前からの形のまま）。拾い集めの手が ~/.claude を丸ごと探す grep -r を鉤に弾かれた（やり直していない）
 ```
 
-### 3. ✅ 終わりました（返事不要）
+### 4. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：拾い集め＝Sonnet（Sort shelf issues by doability）／書き替え＝Opus（Shelf #131 horidashi to ideas）／書き替え＝Opus（Shelf #130 sampling checks）／書き替え＝Opus（Shelf #129 memory auto-tidy）／書き替え＝Opus（Shelf #128 okiba and push watch）／見極め＝Opus（Re-verify 969 after fix）／見極め＝Opus（Verify frame 986）／見極め＝Opus（Re-verify 969 third time）／書き替え＝Opus（Shelf #132 panel shelf buttons）／書き替え＝Opus（Shelf #126 watch-notify stalls）／書き替え＝Opus（Shelf #125 frame 967 remainder）／書き替え＝Opus（Shelf #124 senko handover sheet）／書き替え＝Opus（Shelf #123 refusals vs receipts）／書き替え＝Opus（Shelf #121 recheck closed frames）／見極め＝Opus（Verify shelf #127 and #124）／拾い集め＝Sonnet（Shelf #120 idea assessment）／見極め＝Opus（Verify shelf #124 and #123）／拾い集め＝Sonnet（Shelf #119 idea assessment）／拾い集め＝Sonnet（Shelf #118 idea assessment）／拾い集め＝Sonnet（Shelf #117 idea assessment）／見極め＝Opus（Second verify of shelf #127）／見極め＝Opus（Third verify of shelf #127）／拾い集め＝Sonnet（Shelf #107 assessment）／拾い集め＝Sonnet（Shelf #106 assessment）／書き替え＝Opus（Build #107's prohibited-list table）／拾い集め＝Sonnet（Shelf #103 assessment）／書き替え＝Opus（Shelf #103 digest fix）／拾い集め＝Sonnet（Shelf #101 assessment）／書き替え＝Opus（Shelf #100 serifu check fix）／書き替え＝Opus（Shelf #101 estimate chaining fix）／見極め＝Opus（Verify shelf #100 pre-push check）／見極め＝Opus（Verify shelf #103 digest fix）／見極め＝Opus（Verify shelf #100 pre-push fix）／見極め＝Opus（Recheck #101 endat and 984 yt fixes）／見極め＝Opus（Recheck shelf #103 digest fix）／拾い集め＝Sonnet（List next shelf items and files）／書き替え＝Opus（Shelf #84 article check）／書き替え＝Opus（Shelf #92 three-point summary）／見極め＝Opus（Verify shelf #92 and #84）／見極め＝Opus（Assess shelf #74）／見極め＝Opus（Assess shelf #75）／見極め＝Opus（Assess shelf #76）／見極め＝Opus（Assess shelf #77）／見極め＝Opus（Assess shelf #104）／見極め＝Opus（Assess shelf #105）／見極め＝Opus（Assess shelf #106）／見極め＝Opus（Assess shelf #107）／見極め＝Opus（Assess shelf #108）／見極め＝Opus（Assess shelf #109）／見極め＝Opus（Assess shelf #110）／見極め＝Opus（Assess shelf #111）／見極め＝Opus（Assess shelf #112）／見極め＝Opus（Second check of shelf #92）／見極め＝Opus（Second check of shelf #84）／見極め＝Opus（Assess shelf #121）／見極め＝Opus（Third check of shelf #84）／見極め＝Opus（Assess shelf #123）／見極め＝Opus（Assess shelf #125）／見極め＝Opus（Assess shelf #127）／見極め＝Opus（Assess shelf #126）／見極め＝Opus（Assess shelf #128）／見極め＝Opus（Assess shelf #129）／見極め＝Opus（Assess shelf #130）／見極め＝Opus（Assess shelf #131）／見極め＝Opus（Assess shelf #132）／見極め＝Opus（Assess shelf #97）／見極め＝Opus（Assess shelf #91）／書き替え＝Opus（Build #75 permission-flag check）／見極め＝Opus（Assess shelf #63）／見極め＝Opus（Assess shelf #88）／拾い集め＝Sonnet（Gather close conditions for #101）／見極め＝Opus（Fourth check of shelf #100 hook）／書き替え＝Opus（Build #129 yume-run exit code fix）／書き替え＝Opus（Build #97 patrol gate fix）／見極め＝Opus（Third check of shelf #92）／見極め＝Opus（Assess shelf #89）／見極め＝Opus（Check the #129 yume-run fix）／見極め＝Opus（Check the #97 patrol gate fix）／書き替え＝Opus（Build #121 plan A）／書き替え＝Opus（Build #123 uketori audit）／書き替え＝Opus（Build #63 simple-mode round button）／見極め＝Opus（Check the #121 and #123 builds）／見極め＝Opus（Second check of #97 patrol fix）／書き替え＝Opus（Build #128 secret scan script）／書き替え＝Opus（Build #131 re-run tests and write w964）／書き替え＝Opus（Shelf 127: build plan A）／見極め＝Opus（Fifth check of #97 and check of #127）／見極め＝Opus（Second check of #127）／見極め＝Opus（Third check of #127）／書き替え＝Opus（Shelf 130: build plan A+C）／見極め＝Opus（Shelf 128: where the scan hangs）／見極め＝Opus（Second check of shelf 130）／書き替え＝Opus（Shelf 112b on a copy of inbox-watch）／見極め＝Opus（First check of shelf 112b）／見極め＝Opus（Third check of shelf 130）／見極め＝Opus（Fourth check of shelf 130）／見極め＝Opus（First check of shelf 128 plan 1）／見極め＝Opus（Fifth check of shelf 130）／見極め＝Opus（Second check of shelf 112b）／見極め＝Opus（Triage the 25 scan hits）／見極め＝Opus（Third check of shelf 112b）／見極め＝Opus（Sixth check of shelf 130）／見極め＝Opus（Seventh check of shelf 130）／書き替え＝Opus（Shelf 91: build on copies）／見極め＝Opus（Eighth check of shelf 130）／見極め＝Opus（First check of shelf 91）／見極め＝Opus（Ninth check of shelf 130）／見極め＝Opus（Tenth check of shelf 130）／見極め＝Opus（Second check of shelf 91）／書き替え＝Opus（Shelf 91 fix 2 on copies）／見極め＝Opus（Third check of shelf 91 fix）／見極め＝Opus（Fourth check of shelf 91 fix）／拾い集め＝Sonnet（待ちの枠 988〜999 の仕分け）／拾い集め＝Sonnet（Sort 40 open shelf issues）／見極め＝Opus（Verify frame 999 YouTube draft）／見極め＝Opus（Verify 13 shelf issues before closing）／書き替え＝Opus（Continue shelf #123 small build）／ほかは窓＝Opus
@@ -126,14 +151,14 @@
 条件：棚の数から外し枠の残りに出す（986）｜対象外｜986 は札が出て済み・bridge-card-bodies/986-1797986763.txt
 ```
 
-### 4. 🪟 止まっとるかも：雲の走りが 42 分たっても終わりません（w1041-static376h）
+### 5. 🪟 止まっとるかも：雲の走りが 42 分たっても終わりません（w1041-static376h）
 
 ```
 件名: 枠 1041：v376 の静的検査 h
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 5. ✅ 終わりました（返事不要）
+### 6. ✅ 終わりました（返事不要）
 
 ```
 **本人へ（二代目の窓に貼る一文）**：「枝 nidaime の根にある ireru4.md を gh api で読んで、書いてある通り段 0 から順に入れて。結果は kekka/ireru4.md と、紙に書いてある kekka/ireru4-*.md に載せて。」
@@ -159,7 +184,7 @@
 条件：再起動・門・見張り・許し・Defender・外の受け口を変えない｜合格｜紙と台本にその手は無い（裏取りが Grep で 0 件）
 ```
 
-### 6. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 1）
+### 7. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 1）
 
 ```
 
@@ -169,14 +194,14 @@
 一覧は senko/hotspots.md と senko/cochange.md。
 ```
 
-### 7. 🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w1041-static376g）
+### 8. 🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w1041-static376g）
 
 ```
 件名: 枠 1041：v376 の静的検査 g（f の ✗3 が刻のずれかを見る）
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 8. 🪟 Stop の hook の失敗（queue-next.js）
+### 9. 🪟 Stop の hook の失敗（queue-next.js）
 
 ```
 Stop の hook「queue-next.js」が失敗したので、止めにせず通しました。
@@ -184,7 +209,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 記録：~/.claude/stop-gate.log
 ```
 
-### 9. 🪟 使用量の上限で手待ち（戻り 23:10）
+### 10. 🪟 使用量の上限で手待ち（戻り 23:10）
 
 ```
 セッション が 100% に達しました。受信箱から枠を取らずに手待ちにします。
@@ -194,28 +219,28 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 ＊この知らせは、同じ上限のあいだ一度だけです。
 ```
 
-### 10. 🪟 届いた先の食い違い：合図と受領（8分）
+### 11. 🪟 届いた先の食い違い：合図と受領（8分）
 
 ```
 🪟 届いた先の食い違い：合図と受領（8分）
 合図 21:46／受領 ?（閾値 3分・compare-dest.js）
 ```
 
-### 11. 🪟 届いた先の食い違い：合図と受領（6分）
+### 12. 🪟 届いた先の食い違い：合図と受領（6分）
 
 ```
 🪟 届いた先の食い違い：合図と受領（6分）
 合図 21:34／受領 ?（閾値 3分・compare-dest.js）
 ```
 
-### 12. 🪟 届いた先の食い違い：合図と受領（6分）
+### 13. 🪟 届いた先の食い違い：合図と受領（6分）
 
 ```
 🪟 届いた先の食い違い：合図と受領（6分）
 合図 21:05／受領 20:12（閾値 3分・compare-dest.js）
 ```
 
-### 13. ✅ 終わりました（返事不要）
+### 14. ✅ 終わりました（返事不要）
 
 ```
 状態：枠 999（返事パネルに YouTube の釦）が公開まで済んだ。公開の panel-ver.txt は 375（19:3x に ?_=乱数 付きで読んだ）。commit 37ea12cf39（18:50）・押し e880aea472..6d282953b0。雲の「自動検査と配信」「雲で回す」「公開の後の試し」は 6d282953b0 で三つとも成功。
@@ -246,20 +271,20 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 待ち: なし
 ```
 
-### 14. 🪟 枠の財布を越えた（枠 1043：三代目を Windows 7 のまま手として使）
+### 15. 🪟 枠の財布を越えた（枠 1043：三代目を Windows 7 のまま手として使）
 
 ```
 「枠 1043：三代目を Windows 7 のまま手として使う準備」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 80.2→81.8）。
 ```
 
-### 15. 🪟 止まっとるかも：枠 1043：三代目を Windows 7 のまま手として使う準備・始まり 18:34・窓が出した見込み 18:49 を 21分過ぎた
+### 16. 🪟 止まっとるかも：枠 1043：三代目を Windows 7 のまま手として使う準備・始まり 18:34・窓が出した見込み 18:49 を 21分過ぎた
 
 ```
 止まっとるかも：枠 1043：三代目を Windows 7 のまま手として使う準備・始まり 18:34・窓が出した見込み 18:49 を 21分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 16. ✅ 終わりました（返事不要）
+### 17. ✅ 終わりました（返事不要）
 
 ```
 状態：枠 1040 の足し（17:59・本人「1台目のさ、手元2本になってんだけど、これもうちょっと増やせないの？」）の 30 分の記録が取れた。直しは案まで（作っていない）。
@@ -297,14 +322,14 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 待ち: なし
 ```
 
-### 17. 🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w999-ship）
+### 18. 🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w999-ship）
 
 ```
 件名: 枠 999・983：static・commit 二つ・押す
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 18. ✅ 終わりました（返事不要）
+### 19. ✅ 終わりました（返事不要）
 
 ```
 状態：枠 1040（本人が優先と言った分）が済んだ。後から取れた 71 本を束ねに足した（koushu-state commit db2718494・押せた）。足しの「手元の本数を増やす」は本数の記録が 18:35 まで続くので、別の札にする。
@@ -334,7 +359,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 待ち: なし
 ```
 
-### 19. ✅ 終わりました（返事不要）
+### 20. ✅ 終わりました（返事不要）
 
 ```
 見込み 65 分（拾うまで 40・手 16・雲の待ち 9）→実測 2082 分（拾うまで 40・手 2・雲の待ち 0・ほかの枠に譲った 2040）・差 +2017 分・使った分 0%
@@ -361,41 +386,41 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 待ち: なし
 ```
 
-### 20. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 17:13 を 5分過ぎた
+### 21. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 17:13 を 5分過ぎた
 
 ```
 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 17:13 を 5分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 21. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 17:13 を 0分過ぎた
+### 22. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 17:13 を 0分過ぎた
 
 ```
 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 17:13 を 0分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 22. 🪟 枠の財布を越えた（（橋）枠 1037（12-24 14:4x センコ）：止まり）
+### 23. 🪟 枠の財布を越えた（（橋）枠 1037（12-24 14:4x センコ）：止まり）
 
 ```
 「（橋）枠 1037（12-24 14:4x センコ）：止まりの元になる異変だけすぐ直し、残りは見張りが自動で溜めて、一日」は見込みの使用量 0.8% の2.5倍＝上限 2% を越えて 2.1% 使った（週 75→77.1）。
 ```
 
-### 23. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 21分過ぎた
+### 24. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 21分過ぎた
 
 ```
 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 21分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 24. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 16分過ぎた
+### 25. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 16分過ぎた
 
 ```
 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 16分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 25. ✅ 終わりました（返事不要）
+### 26. ✅ 終わりました（返事不要）
 
 ```
 枠 1038 の訂正（15:30・二代目の黒い窓が真っ黒のまま止まっている元と、本人が一手で立ち上げる道）
@@ -417,14 +442,14 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 条件：一代目の設定と台本を変えない｜合格｜この枠で一代目の台本・設定に書き込みは無い
 ```
 
-### 26. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 11分過ぎた
+### 27. 🪟 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 11分過ぎた
 
 ```
 止まっとるかも：枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す・始まり 14:45・窓が出した見込み 15:48 を 11分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 27. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 1）
+### 28. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 1）
 
 ```
 
@@ -434,14 +459,14 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 一覧は senko/hotspots.md と senko/cochange.md。
 ```
 
-### 28. 🪟 止まっとるかも：枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札・始まり 08:48・窓が出した見込み 12:51 を 59分過ぎた
+### 29. 🪟 止まっとるかも：枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札・始まり 08:48・窓が出した見込み 12:51 を 59分過ぎた
 
 ```
 止まっとるかも：枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札・始まり 08:48・窓が出した見込み 12:51 を 59分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 29. ✅ 終わりました（返事不要）
+### 30. ✅ 終わりました（返事不要）
 
 ```
 枠 972（異変に残っている三つを片づける）：三つとも閉じた。直しは無し（前の回に入っている）。
@@ -458,20 +483,20 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 条件：946 の止まりが閉じてある｜合格｜tomari.jsonl 36・37 行
 ```
 
-### 30. ✅ 終わりました（返事不要）
+### 31. ✅ 終わりました（返事不要）
 
 ```
 写せます（11件）
 ```
 
-### 31. 🪟 止まっとるかも：枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札・始まり 08:48・窓が出した見込み 12:51 を 48分過ぎた
+### 32. 🪟 止まっとるかも：枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札・始まり 08:48・窓が出した見込み 12:51 を 48分過ぎた
 
 ```
 止まっとるかも：枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札・始まり 08:48・窓が出した見込み 12:51 を 48分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 32. ✅ 終わりました（返事不要）
+### 33. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：拾い集め＝Sonnet（Table of all second-machine check failures）／見極め＝Opus（Check paper a for second machine）／見極め＝Opus（Recheck paper a memory gate）／書き替え＝Opus（Memory gate in second machine paper runner）／見極め＝Opus（Check rewritten paper b）／見極め＝Opus（Third check of paper a and script）／見極め＝Opus（Check paper b after frame 1032）／見極め＝Opus（Fourth check of paper a changes）／見極め＝Opus（Joint check of papers a and b）／見極め＝Opus（Narrow check of paper a final fixes）／見極め＝Opus（Confirm paper a keep-lines fix）／ほかは窓＝Opus
@@ -498,13 +523,13 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 条件：起こし直しの試し・輪の窓を閉じる｜未実行｜空き 334 MB で門 600 MB 未満（kekka/0005 段5-3・5-4）
 ```
 
-### 33. 🪟 枠の財布を越えた（枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一）
+### 34. 🪟 枠の財布を越えた（枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一）
 
 ```
 「枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 70.9→72.5）。
 ```
 
-### 34. ✅ 終わりました（返事不要）
+### 35. ✅ 終わりました（返事不要）
 
 ```
 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
@@ -512,13 +537,13 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 26分）。刻：着手 12:21／最初の書き込み 12:21（考え 0分）／commit 13:00〜09:22（書き込み 1261分）／札 09:54。袋：513件読んだ（w993-nafuda.md・e2e-digest.js・horidashi-sources.json・horidashi-okiba.js）。割った形：割らない：段42 は1つの写しを作り手が裏取りの往復（3回目の不合格→直し3）で直している所で、同じ書き物を2つの手で触れないので割れない（割り直し 03:54・前は 割らない：998 のパネルは panel.html・panel-core.js・）。裏取り：合格（書き換えの道具を持たない裏取り係・条件 0 合格）。枠 1000〜1006 の札：09:09 に出し、裏取りの指摘で 09:20 と 09:52 に直しの札。最後の裏取りは合格。残りは 1005 の済みの条件 5 つと 1001 の --every10 のまとめ
 ```
 
-### 35. 🪟 枠の財布を越えた（枠 1017・1018・1019・1020：commit の）
+### 36. 🪟 枠の財布を越えた（枠 1017・1018・1019・1020：commit の）
 
 ```
 「枠 1017・1018・1019・1020：commit の上限と v374・二代目の仕事の紙・commit が遅い元」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 67.6→69.2）。
 ```
 
-### 36. ✅ 終わりました（返事不要）
+### 37. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：見極め＝Opus（Verify frame 972 conditions）／書き替え＝Opus（Frame 972 bango self-clear fix）／見極め＝Opus（Re-verify frame 972）／見極め＝Opus（Re-verify frame 972 (3rd)）／見極め＝Opus（Re-verify frame 972 (4th)）／見極め＝Opus（Re-verify frame 972 (5th)）／見極め＝Opus（Verify 972 (6th) and 975 (2nd)）／見極め＝Opus（Re-verify frame 972 (7th)）／見極め＝Opus（Re-verify frame 972 (8th)）／見極め＝Opus（Re-verify frame 972 (9th)）／見極め＝Opus（Re-verify frame 972 (10th)）／見極め＝Opus（Verify 972/991-994 kumo-wait fixes）／書き替え＝Opus（枠 972 の残りを片づける）／ほかは窓＝Opus
@@ -541,7 +566,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：無し
 ```
 
-### 37. ✅ 終わりました（返事不要）
+### 38. ✅ 終わりました（返事不要）
 
 ```
 見込み 29 分（拾うまで 3・手 22・雲の待ち 4）→実測 1291 分（拾うまで 4・手 109・雲の待ち 62・ほかの枠に譲った 1116）・差 +1262 分・使った分 43%
@@ -577,28 +602,18 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：無し
 ```
 
-### 38. 🪟 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る・始まり 12:21・窓が出した見込み 09:45 を 3分過ぎた
+### 39. 🪟 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る・始まり 12:21・窓が出した見込み 09:45 を 3分過ぎた
 
 ```
 止まっとるかも：枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る・始まり 12:21・窓が出した見込み 09:45 を 3分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 39. 🪟 入力欄の止まりを送り直した
+### 40. 🪟 入力欄の止まりを送り直した
 
 ```
 入力欄の止まりを送り直した
 窓は手番が閉じたまま（合図 idle_prompt）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。
 入力欄の字：限を延ばして v374 を入れて、1000〜1006 の札を先に
 送りの答え：sent 2 pid=6684
-```
-
-### 40. 🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 1）
-
-```
-
-一緒に変わる組の片方だけ変わった直し（直近3日）：1 件。先頭：
-・v373 枠 998：パネルに「置き場 N件」の釦・上の10件・棚へ（落ちた後の押し直しも通す）（c5f62ea7b）：panel-core.js は変わったが panel-check.js は変わっていない（いつもは 86%）
-
-一覧は senko/hotspots.md と senko/cochange.md。
 ```
