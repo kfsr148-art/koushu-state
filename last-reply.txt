@@ -1,11 +1,20 @@
-刻: 2026-12-25 04:59:18
-件名: 橋（文書の枠を読む）
+刻: 2026-12-25 05:12:50
+件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-I've done four things this round:
+The finishing checks have found and fixed one real problem. Two more fixes were blocked by the pre-reboot rule, and they start after 05:30.
 
-- **Posted the 1043 card on the bridge.** The set is ready. Your first step is to plug the USB stick into the first machine (step U1). The sheet is at `~\sandaime-usb\honnin-ichimai.md`, kept local and not published. The USB files are next to it in `sandaime\`.
-- **Handled additions 11–13.** You've moved the deadline to 10:30, so everything is going into finishing the third machine. Two helpers were cut off by the weekly limit: the 1047 rules draft and the 1037 review. Both are on hold now, with the other deferred frames. The usage note still read 100% at 04:42. New helpers now start normally, so your reset took effect.
-- **Started six finishing helpers for addition 13.** Three check the scripts for anything Windows 7's PowerShell 2.0 can't run. One checks the sheet covers the likely problems: old security settings, clock drift, Chrome Remote Desktop, USB. One reads the sheet with fresh eyes for Windows 7 button names. One follows the sheet in an empty folder. You asked for about 10. Six covered every check without repeating one, so I stopped there. Every helper writes its result to `~\sandaime-usb\kiroku\`, so nothing is lost if the 05:30 reboot interrupts it.
-- **Committed v377 of the panel (frame 1041).** git is slow again, so the commit hasn't finished. It isn't pushed yet, and I haven't checked the public version.
+**Fixed:** Five scripts set the newer secure connection (TLS 1.2) in a way Windows 7's PowerShell 2.0 rejects. It would have stopped silently, with no connection to GitHub or notifications. I tested the old form and the replacement under PowerShell 2.0 on this machine. The old one was rejected and the new one sets the value. All five now read without errors under 2.0. I've updated their hashes in the sheet's table. A real secure download under 2.0 still fails here with a .NET settings error, and the empty-folder test hit the same one. I think that's this machine, not Windows 7, but only the third machine can confirm it.
 
-The continuation notes for after 05:30 are in `~\sandaime-usb\tsuzuki-w1043.md`. Next are the 07:00 and 09:00 cards. Papers for the second machine are still to write. It can't read the local scripts, so I need to work out what it can usefully check.
+**New location:** helpers can't write to `~\sandaime-usb\`, so the working set and sheet now live in `C:\Users\user\research\w1043\`. Nothing in the old folder was deleted. The USB copy should be made from the new folder.
+
+**What the other checks found:**
+- No other PowerShell 3.0+ commands in any of the 20 files. The scheduled task definitions use the format Windows 7 reads.
+- The sheet has nothing for a USB stick that won't show up, and nothing on Chrome Remote Desktop. It only half-covers Wi-Fi and the security updates. A fresh reader also found some steps with two actions, and a few wrong Windows 7 button names.
+- Some on-screen messages point to files that aren't on the USB.
+- Your sheet doesn't list everything to prepare before leaving. It's missing the Wi-Fi and admin passwords, a pen, and the free-space check.
+
+**Blocked by the rule against starting helpers in the 30 minutes before the 05:30 reboot:** one helper to fix the sheet, one to fix the on-screen messages. Each fixes different files. Their instructions are saved in `C:\Users\user\research\w1043\tsuzuki.md`, and I'll start them right after the reboot.
+
+**Other:**
+- The v377 panel commit is done; its push is running in the background, and I'll check the public version after.
+- The 07:00 and 09:00 cards and the second machine's papers come next.
