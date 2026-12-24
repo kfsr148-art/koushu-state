@@ -1,19 +1,20 @@
-刻: 2026-12-24 11:11:47
+刻: 2026-12-24 11:15:38
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-I've cleared the inbox again. The one new item was the 996 check result, which I'd already sent back to its helper for fixes.
+The fourth check on the second-machine set failed on one real point: the window's name.
+- On this Claude version (2.1.357), `--remote-control koushu-nidaime` doesn't set the name your phone shows. The name comes out like koushu-handan-74, the same pattern as this machine's.
+- Only `--name=` sets it. I'd measured that on 2026-09-12, and this machine's current session file shows the same pattern.
 
-In the ledger, the 1020 card step is now waiting on the helper looking into why git never saves the index. That card can't be written until the cause is known.
+Everything else passed, including no steps for you. Three other points were marked not done, but those are steps that only come after publishing.
 
-Helpers still running:
-- **1019, 1022, 1024, 1025:** the fourth check on the second-machine set.
-- **1026:** tracing the two warnings.
-- **1020:** reading the index file details.
-- **996:** fixing the three check failures.
-- **1021, 1023:** fixing the queue-fix failures.
+**What I changed:**
+- The window script now adds `--name=koushu-nidaime`, on the second machine only. It still uses Windows line endings and plain ASCII.
+- A helper is adding a step to `ireru2.md`: read the window's session file and confirm the name is koushu-nidaime and was set by us. If it isn't, the second machine writes "name not set" instead of "done".
+
+**枠 1020:** two more status checks after the refresh both hit their 5-minute limit, so the refresh didn't help. The helper reading the index file details is still on it.
 
 残り9件
-1. 1019, 1022, 1024 and 1025: if the fourth check passes, publish to the second machine's branch, put paper 0004 there, and write the card from the second machine's result.
+1. 1019, 1022, 1024 and 1025: after the name-check step is in, check it once more, publish to the second machine's branch, put paper 0004 there, and write the card from the second machine's result.
 2. 1026: clear the two warnings once their causes are found, and note when each disappeared.
 3. 1020: find why the index never saves, apply a fix that matches the cause, and time it before and after.
 4. 1021 and 1023: re-check the queue fix, install it, test once on real logs, and write the card.
