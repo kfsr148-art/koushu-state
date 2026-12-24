@@ -1,19 +1,21 @@
-刻: 2026-12-24 13:59:44
+刻: 2026-12-24 14:00:56
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:00）. I've fixed why the stall alert kept firing: the job it was watching had no open steps left. Every step in the 1017-group job was closed, so the current-step record stayed at 12:35. The alert kept counting from then.
+I've sent the helper back to change one thing in the second machine's paper-runner draft. That completion notice is from its first pass; I'm waiting for the second.
 
-Frame 1036 now has its own job with 6 steps, and the 1017-group job is set aside to come back to.
-- **Steps 1 and 2:** marked as handed to the two helpers already running. One is drafting the paper-runner changes, the other is deciding which machine takes 984, 999 and 1026.
-- **Next:** the independent check of the paper-runner draft once it comes back.
+The first draft covers both changes and parses, but has a hole that would undo the power-loss fix:
+- **The hole:** it counts a paper as returned when any result starts with the same number. The second machine also writes side files, such as a "started" note when it picks up a paper. So a paper cut off mid-run would look returned and never be rerun.
+- **The change:** a result counts only when it has the paper's exact name. The runner always writes results that way, so nothing real is lost.
 
-The inbox has nothing open.
+Two other things from the draft:
+- **Guard words:** a paper marked read-only is still checked, but only for actual command forms such as `git push`, so research that merely mentions git gets through. In the helper's test, a research line about git passed, while `git push origin main` and a `gh api ... -X PUT` call were both refused. Unmarked papers are checked exactly as before. A paper that names `git config` is still refused; the helper kept it that way to stay on the safe side.
+- **Still untested:** nobody has run the actual rerun path or the stale-lock path; only the syntax check has passed. That's for the independent check, next.
 
 残り7件
-1. 1036: check the paper-runner draft independently, then hand it to the second machine as a paper.
+1. 1036: take the corrected draft, run the independent check, then hand it to the second machine as a paper.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
-3. 1033: take the helper's sorting of 984, 999 and 1026.
-4. 1017 group: resume it, write its card and close the job, along with 978's ledger row. Its unfinished frames (1020, 1021, 1023, 1026) have to come out of the card's frame list first.
+3. 1033: take the helper's sorting of 984, 999 and 1026; that helper is still running.
+4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 5. 983: work through the 37 shelf items that stay on this machine.
 6. 1034: compare the start and end times on the returned results against the 20-minute limit.
-7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` from the 1017 stall fix is still to do as well.
+7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
