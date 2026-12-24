@@ -1,21 +1,28 @@
-刻: 2026-12-24 14:44:15
+刻: 2026-12-24 14:51:57
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:56）. The 1034 card is posted on the bridge.
+作業中（14:52）. Frame 1037 and its two additions from 14:46 and 14:48 are received, with receipts on the bridge and in the ledger. As the 14:48 addition asked, I dealt first with the two red alerts that had been stuck on. Both causes were already handled, but neither alert had been told.
 
-**What it reports:**
-- **Working now:** the top-up check counts the waiting papers every 5 minutes. When 1 or fewer are left, it adds a "top up the second machine's papers" line to the inbox. At its last count there were 11 waiting, so it correctly sent nothing.
-- **20-minute limit:** it isn't enforced by the runner. Each paper states it, and I'll check it against each result's start and end times once results come in. None have come back since 13:29, so that check shows as not yet run.
+- **`framein-drop`:** its three stamps from 10:20 to 10:22 were test runs.
+  - **Check:** none of them is in the ledger or the job log. The one other mention, in the frame-arrivals log, is a helper's report quoting the stamp.
+  - **Clearing:** I marked the three stamps done in the inbox, which is the existing way to tell this alert to skip a stamp. The drop check now returns an empty list.
+  - **Stopping new ones:** the test-run exclusion installed for 1026 keeps future test stamps out of the live record.
+- **`tomari` (refused command):**
+  - The two refused bridge reads at 13:12 and 13:13 aren't needed: later reads went through.
+  - The refused push at 13:42 was retried once because the permission checker itself asked for one identical retry, and it landed: commit `6383b65cc` is on the branch. Nothing was sent by another route.
+  - I closed the record with that reason, and it's gone from the open list.
+- **Clock slip:** I had written "14:58" by guesswork when the clock said 14:50. I fixed the inbox lines; the record file only takes appended lines, so its text keeps "14:58", but its own timestamp says 14:50.
 
-**Ledger:** I tried to close 1034's row on its own, but the closing tool stopped without doing anything or logging why. Instead, 1034 is now listed on the 1036 card alongside 1035, so all three rows close when that card goes out. Its last open item, the 20-minute check, also depends on the second machine's results.
+The panel state was written just before these changes, so it still shows both reds. I'll confirm both have cleared at the watcher's next write. A helper is building the 3-day alert table, the first of 1037's done conditions.
 
-The inbox is clear.
+The bigger part of 1037 waits until 1036 is done: alerts split into fix-now and collect, a daily batch fix, and automatic clearing once a fix is in.
 
-残り7件
-1. 1036 (closes 1035 and 1034 with it): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all three frames.
-2. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
-3. 1026: note on the card when the red alert clears (expected 16:35–17:05).
-4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
-5. 983: work through the 37 shelf items that stay on this machine.
-6. 1033: its card is still to write, with the table of frame, machine and reason. 984, 999 and 1026 all stay on this machine.
-7. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
+残り8件
+1. 1037: confirm both reds have gone from the panel, then build the rest once 1036 is done. That's the alert split, the daily batch, auto-clearing after a fix, moving a repeat straight to fix-now, and the tests on test data.
+2. 1036 (closes 1035 and 1034 with it): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all three frames.
+3. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
+4. 1026: its red alert is cleared now (above); write its card.
+5. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
+6. 983: work through the 37 shelf items that stay on this machine.
+7. 1033: its card is still to write, with the table of frame, machine and reason. 984, 999 and 1026 all stay on this machine.
+8. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
