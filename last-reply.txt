@@ -1,20 +1,11 @@
-刻: 2026-12-25 05:12:50
+刻: 2026-12-25 05:15:41
 件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-The finishing checks have found and fixed one real problem. Two more fixes were blocked by the pre-reboot rule, and they start after 05:30.
+The second machine had no test papers waiting, so I've added two. Both are read-only tests, and the results will show whether the secure-download error is specific to this machine.
 
-**Fixed:** Five scripts set the newer secure connection (TLS 1.2) in a way Windows 7's PowerShell 2.0 rejects. It would have stopped silently, with no connection to GitHub or notifications. I tested the old form and the replacement under PowerShell 2.0 on this machine. The old one was rejected and the new one sets the value. All five now read without errors under 2.0. I've updated their hashes in the sheet's table. A real secure download under 2.0 still fails here with a .NET settings error, and the empty-folder test hit the same one. I think that's this machine, not Windows 7, but only the third machine can confirm it.
+- **0035:** under PowerShell 2.0, it tries the three ways of setting TLS 1.2, then one HTTPS download from GitHub.
+- **0036:** it checks whether the .NET 2 settings files exist and can be read.
 
-**New location:** helpers can't write to `~\sandaime-usb\`, so the working set and sheet now live in `C:\Users\user\research\w1043\`. Nothing in the old folder was deleted. The USB copy should be made from the new folder.
+**v377 panel push:** the push succeeded, but the public site still shows panel version 375, so even v376 isn't up. The site may just be slow, or the publishing workflow may have failed. I'll re-check after the reboot and look at the workflow runs if it's still old.
 
-**What the other checks found:**
-- No other PowerShell 3.0+ commands in any of the 20 files. The scheduled task definitions use the format Windows 7 reads.
-- The sheet has nothing for a USB stick that won't show up, and nothing on Chrome Remote Desktop. It only half-covers Wi-Fi and the security updates. A fresh reader also found some steps with two actions, and a few wrong Windows 7 button names.
-- Some on-screen messages point to files that aren't on the USB.
-- Your sheet doesn't list everything to prepare before leaving. It's missing the Wi-Fi and admin passwords, a pen, and the free-space check.
-
-**Blocked by the rule against starting helpers in the 30 minutes before the 05:30 reboot:** one helper to fix the sheet, one to fix the on-screen messages. Each fixes different files. Their instructions are saved in `C:\Users\user\research\w1043\tsuzuki.md`, and I'll start them right after the reboot.
-
-**Other:**
-- The v377 panel commit is done; its push is running in the background, and I'll check the public version after.
-- The 07:00 and 09:00 cards and the second machine's papers come next.
+After the 05:30 reboot I'll start the two blocked helpers, one fixing the sheet and one fixing the on-screen messages. The steps are in `C:\Users\user\research\w1043\tsuzuki.md`.
