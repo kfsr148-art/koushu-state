@@ -1,26 +1,21 @@
-刻: 2026-12-24 09:43:38
+刻: 2026-12-24 09:45:37
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-The v374 panel update is live: the public `panel-ver.txt` returned 374 at 09:41, and all four cloud runs on commit `c21a358e4a` passed. The 1017/1018 card is on the bridge.
+I'm waiting on three read-only helpers:
 
-- **Commit cap:** I raised it in `~/.claude/git-push.ps1` from 20 seconds to 25 minutes. The backup is `git-push.ps1.bak-20261224-1017`.
-- **Stale lock:** I never touched it by hand; the script cleared it itself.
-- **Push timeout:** the script logged a timeout on the push, but the push had gone through. It also left no half-finished rebase.
-- **To confirm on the phone:** in the panel's 「くわしく」 frame list, frames that have a link should show it (for example 「1017 の続き」) in the same small text as 「今：」.
+- **1000–1006 card:** the checker is re-reviewing the second correction card. I'll post it and close the ledger only if it passes.
+- **枠 972:** a helper is checking whether the real "can't find the run number" red alert has fired since 12-22.
+- **枠 992 and 993:** a helper is checking whether the receivers were restarted after their scripts changed. It only reads process start times and won't stop anything.
 
-**1000–1006 card:** still not passed. The two cards I posted at 09:09 and 09:20 had wrong claims, which the checker caught both times. I've written a second correction and fixed the one point the pre-check flagged (the count of `hand-end` calls comes from `hand-end.log`: 59 calls, 12 of which wrote to the ledger). A final narrow check is running, and I'll post the correction only if it passes, because a third failure stops the ledger.
-
-**Second machine (枠 1019):** `nidaime-shigoto.ps1` and `ireru2.md` are on branch `nidaime`. Nothing runs there until you send the second machine one sentence asking it to read `ireru2.md`.
-
-The inbox has 0 open items.
+In the ledger, the five earlier helper reports are marked handled. The "fix the failed check" step is marked done, and the next step is the re-check. The inbox has 0 open items, and v374 is live.
 
 残り9件
-1. 枠 1000–1006: if the final check passes, post the second correction card and close the ledger. Then start 1017, 1018 and 1019 in the ledger.
+1. 枠 1000–1006: if the re-check passes, post the second correction card and close the ledger. Then start 1017, 1018 and 1019 in the ledger.
 2. 枠 1019: write the card.
-3. 枠 996: add the "ring the bell again for a stalled frame" button, now unblocked by v374.
+3. 枠 996: add the "ring the bell again for a stalled frame" button.
 4. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
 5. 枠 999: start from scratch.
-6. 枠 992 and 993: check whether the receiver restarts were done.
+6. 枠 992 and 993: check whether the receiver restarts were done (helper running).
 7. 枠 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-8. 枠 972 and 978: close the 972 ledger row and check the 12-25 05:30 restart.
+8. 枠 972 and 978: check for the red alert (helper running), close the 972 ledger row, and check the 12-25 05:30 restart.
 9. 棚91: add a line to the "これまで崩れた所" log.
