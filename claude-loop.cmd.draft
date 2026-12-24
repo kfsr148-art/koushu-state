@@ -1,0 +1,69 @@
+@echo off
+rem claude-loop.cmd -- keep the Claude Code window alive (2026-09-21).
+rem   * When claude exits, wait 10 seconds and start it again IN THE SAME WINDOW.
+rem   * NODE_OPTIONS caps V8's old space so a long conversation cannot balloon the heap.
+rem     2026-09-27: 1024 -> 2048 (the machine now has 8GB).
+rem   * loop-guard.ps1 counts restarts within the last hour. Exit code 2 = stop.
+rem     Up to 5 per hour are fine; the 6th stops the loop and rings a notice.
+rem   * 'call' is required: without it, a .cmd target would never return control.
+rem   * KEEP THIS FILE ASCII-ONLY WITH CRLF. cmd reads it as the ANSI codepage,
+rem     and a Japanese comment saved as UTF-8 would be mangled (same trap as the .vbs).
+rem   * CLAUDE_EXE / LOOP_SLEEP / LOOP_TAG may be preset by the caller (used by the proof
+rem     run so it can drive a decoy instead of the real claude). GUARD may be overridden too.
+setlocal
+rem   * W1031: drop the parent claude variables (harmless from a task; matters if started from a claude).
+set "CLAUDECODE="
+for /f "tokens=1 delims==" %%v in ('set CLAUDE_CODE_ 2^>nul') do set "%%v="
+if not defined CLAUDE_EXE set "CLAUDE_EXE=%USERPROFILE%\.local\bin\claude.exe"
+if not defined LOOP_SLEEP set "LOOP_SLEEP=10"
+if not defined LOOP_TAG set "LOOP_TAG=koushu"
+rem   * W1019 (2026-12-24): Remote Control name per machine. machine-role.txt first word 'second'
+rem     -> koushu-nidaime (so the phone's Code list tells the two apart). missing/other -> koushu-handan.
+rem     The role is read by role.ps1 (Get-MachineRole), which drops a UTF-8 BOM; cmd's for /f does not.
+if not defined ROLEPS set "ROLEPS=%USERPROFILE%\.claude\role.ps1"
+set "ROLE1="
+if exist "%ROLEPS%" for /f "usebackq delims=" %%r in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ". '%ROLEPS%'; Get-MachineRole"`) do set "ROLE1=%%r"
+if not defined RC_NAME if /i "%ROLE1%"=="second" set "RC_NAME=koushu-nidaime"
+if not defined RC_NAME set "RC_NAME=koushu-handan"
+set "NODE_OPTIONS=--max-old-space-size=2048"
+rem   * DISABLE_AUTOUPDATER (2026-09-24): claude does not update itself while the window runs.
+rem     daily-reboot.ps1 runs "claude update" once, right before it reboots the machine.
+set "DISABLE_AUTOUPDATER=1"
+if not defined GUARD set "GUARD=%USERPROFILE%\.claude\loop-guard.ps1"
+rem   * W1031: second machine only. If its black window already runs, do not start a second one.
+if /i not "%ROLE1%"=="second" goto loop
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "if (Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'claude.exe' -and $_.CommandLine -like '*--remote-control koushu-nidaime*' }) { exit 3 }"
+if errorlevel 3 goto dup
+:loop
+rem   * RESUME (2026-09-23): pick-resume.ps1 prints "--resume <id>" of the newest transcript that holds
+rem     a bridge-session record, so the restarted window reconnects to the same Remote Control
+rem     conversation. It prints nothing (= fresh start) when that transcript is over 20MB.
+if not defined PICK set "PICK=%USERPROFILE%\.claude\pick-resume.ps1"
+set "RESUME="
+rem   * second machine (w1025): always a fresh start, so it never resumes the old blue-window talk.
+if /i not "%ROLE1%"=="second" for /f "usebackq delims=" %%a in (`powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%PICK%"`) do set "RESUME=%%a"
+rem   * BOOT (2026-11-19 23:00): pass a first prompt so one turn runs and its Stop hook starts the
+rem     rewake waiter. rewake is NOT hooked on SessionStart (asyncRewake there can hold the startup,
+rem     anthropics/claude-code #89960). BOOT_PROMPT may be preset (empty = no first prompt). ASCII only.
+rem   * W1019: the second machine must not take the first machine's inbox.
+if not defined BOOT_PROMPT if /i "%ROLE1%"=="second" set "BOOT_PROMPT=boot: this is the second machine (koushu-nidaime). do not read inbox.txt or the bridge. do not take shigoto papers and do not follow tsugi.md. wait for the user."
+if not defined BOOT_PROMPT set "BOOT_PROMPT=boot: read ~/.claude/inbox.txt and take every unprocessed [ ] item oldest first, then proceed with each one (do not stop after reading)"
+rem   * W721 (2026-12-15): stamp when claude is called, to measure the slow first turn after the 03:00 reboot.
+rem   * W1029: the shown name is the argument of --remote-control (official doc: remote-control).
+rem     --name= is NOT used: on 2026-09-12 it could not connect and the user withdrew it.
+echo %date% %time% call claude %RESUME%>>"%USERPROFILE%\.claude\claude-loop-start.log"
+call "%CLAUDE_EXE%" %RESUME% --permission-mode auto --remote-control %RC_NAME% "%BOOT_PROMPT%"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%GUARD%" -Tag "%LOOP_TAG%"
+if errorlevel 2 goto stop
+echo.
+echo [claude-loop] restarting in %LOOP_SLEEP% seconds ... (Ctrl-C to stop)
+timeout /t %LOOP_SLEEP% /nobreak >nul
+goto loop
+:stop
+echo.
+echo [claude-loop] too many restarts in the last hour. the loop is stopped.
+echo [claude-loop] start it again by hand, or let ClaudeRevive pick it up.
+exit /b
+:dup
+echo %date% %time% dup: already running, not started>>"%USERPROFILE%\.claude\claude-loop-start.log"
+exit
