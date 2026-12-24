@@ -1,32 +1,27 @@
-刻: 2026-12-24 16:20:42
-件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
+刻: 2026-12-24 16:27:52
+件名: 枠 999（12-23 12:1x センコ）：YouTube の要点を、掘り出しと同じ二段の仕分けに通して案に出す、YouTube 用の釦を作る
 
-作業中（16:24）. The 1037 draft has all the full review's fixes and passes 53 test items with none failing. It's back with the checker, and nothing is installed yet.
+作業中（16:27）. 1037 failed its second check, so I've made it smaller. Frame 999, the new YouTube button, is now being drafted alongside it.
 
-**What collects now (everything else is fix-now):**
-- **Shelf trial-run noise:** the real work keeps moving, so it's only about the trial runs.
-- **The restart record:** the restart already happened.
-- **A voice alert:** only while its fix is already under way.
-- **"Not running in parallel":** only when there's queued work that could start but none started for 5 minutes. When the window has stopped with zero helpers, it's fix-now.
+**1037:**
+- **Collected list now:** only three kinds are collected: shelf trial-run noise, the restart record, and a voice alert whose fix is already under way. Everything else goes to fix-now. That includes "not running in parallel", which could still hide a stall where zero helpers are running.
+- **New rule:** once an alert has shown red, it stays red until its cause actually goes away. It can't slip back into collected, including after the watcher itself was stopped for a while.
+- **Next:** the helper reruns every test on the current version and keeps the output, then it gets checked again. Nothing is installed yet.
+- **Usage:** 1037 has used 2.1% of the week's limit against an estimate of 0.8% (the week went from 75% to 77.1%), because of four rounds of failed checks. It'll go on the card.
 
-**Moved to fix-now:** a frame's due reminder, because collecting it would stall that frame. The zero-helpers alert too, because helpers may have stopped.
-
-**Other behaviour now in the draft:**
-- **Daily fix:** runs after 06:10 when the window is idle, even on days the 05:30 restart was skipped.
-- **Broken or missing state file, and the first run after install:** nothing is collected that run, and alerts that first appear in the next 60 minutes go to fix-now.
-- **Watcher output more than 5 minutes old:** the panel shows everything as fix-now and drops the collected count.
-- **"Red alert cleared" line:** written only when the alert's cause went away, not when it moved to collected.
-- **Tests:** the run output is saved in `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1037\test\run-log-20261224-w1037-4.txt`.
-
-**What the checker is looking at:** only the points that failed and the lines that changed. It's also checking that the cleared-alerts record's new 4-column lines don't break the scripts that read it.
+**999 (YouTube button), picked up after your "next":**
+- **What it does:** a new button after the current ones. It sends saved YouTube summaries through 998's two-stage sort, and the results appear in the ideas list with a YouTube mark and a "to shelf" option.
+- **Now:** a helper is mapping how 998's sort works, then building the button in a scratch copy and testing it on test data.
+- **Waiting on 1037:** both edit `panel-view.js`, so 999 goes in after 1037 is installed.
 
 The inbox is clear.
 
-残り7件
-1. 1037: take the check result, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
-2. 1038: once the second machine returns results, start the self-recovery fixes (items 2 to 4).
-3. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
-4. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
-5. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
-6. 983: work through the 37 shelf items that stay on this machine.
-7. 1020: decide the fix from the 0026 and 0027 results once the second machine returns them, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
+残り8件
+1. 1037: take the smaller draft and its full test run, have it checked again, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card with the usage line.
+2. 999: take the helper's draft, check it, add it after 1037, run the static panel check, push, confirm the public panel version, and write the card.
+3. 1038: once the second machine returns results, start the self-recovery fixes (items 2 to 4).
+4. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
+5. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
+6. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
+7. 983: work through the 37 shelf items that stay on this machine.
+8. 1020: decide the fix from the 0026 and 0027 results once the second machine returns them, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
