@@ -1,25 +1,16 @@
-刻: 2026-12-24 11:10:03
+刻: 2026-12-24 11:11:47
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-Git in the main repository still doesn't work, so I can't commit anything yet (枠 1020). The one-time index refresh I ran didn't fix it:
-- It re-read 35,687 files over 17.5 minutes and found no real changes.
-- Even so, it never saved the result. The index file is still stamped 10:35:23.
-- The status check afterwards ran past its 5-minute limit again.
+I've cleared the inbox again. The one new item was the 996 check result, which I'd already sent back to its helper for fixes.
 
-So "the index never gets saved" is right, but the reason isn't a time limit. A helper is now comparing the index's recorded file details against the real files, to find which detail keeps mismatching and why the save never happens. It only reads; it doesn't write anything to git.
+In the ledger, the 1020 card step is now waiting on the helper looking into why git never saves the index. That card can't be written until the cause is known.
 
-New frame 枠 1026 (received at 11:04): two warnings to clear from the alert list.
-1. A ledger entry stamped 10:20 that isn't in the job log.
-2. Two failed cloud runs on 枠 998 with no card.
-
-A helper is tracing both.
-
-You asked at 11:04 why the second-machine work hadn't moved. The rework finished just before 11:00, but I didn't start its check until a little after, once I'd fixed four lines in the window script. That check is running now. If it passes, I'll publish to the second machine's branch and put paper 0004 there right away.
-
-The 996 check failed on three points, and its helper is fixing them:
-- The new buttons sent their signal in a way the browser blocks. They're switching to the route the other buttons use.
-- "Let this frame go first" didn't say when an urgent frame was still ahead of it.
-- The helper and machine counts on the panel hadn't been compared against a log.
+Helpers still running:
+- **1019, 1022, 1024, 1025:** the fourth check on the second-machine set.
+- **1026:** tracing the two warnings.
+- **1020:** reading the index file details.
+- **996:** fixing the three check failures.
+- **1021, 1023:** fixing the queue-fix failures.
 
 残り9件
 1. 1019, 1022, 1024 and 1025: if the fourth check passes, publish to the second machine's branch, put paper 0004 there, and write the card from the second machine's result.
