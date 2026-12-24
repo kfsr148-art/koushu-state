@@ -1,23 +1,29 @@
-刻: 2026-12-24 10:39:41
+刻: 2026-12-24 10:42:31
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023：今：1020 元に合う直しを1つ・前後の刻
 
-I've cleared all five inbox items. Each was a helper that had already reported back, or a repeat of the step 7 stall notice, so none needed new work.
+I've found the cause of 枠 1020's slow commits, and the fix is ready to run.
 
-Nothing else can move until the waits finish:
-- **枠 1020:** the git status timing, which has a registered wait and will wake me when it finishes.
-- **Second-machine fixes (1019, 1022, 1024):** two helpers are still on them.
-- **Queue fix (1021, 1023):** one helper.
-- **枠 996 buttons:** one helper.
-- **972 red alert:** a helper is checking the logs for it.
+**Cause:** the main repository tracks 65,876 files. On every `git` command, git re-checks every file whose time stamp no longer matches the index. Checking the time stamps alone took 13 seconds. The re-check after that was still unfinished after 10 minutes, when my timing run cut it off. Every git command here is cut off before then (commit after 20 seconds), so the index is never updated and the next command starts the same re-check over. This isn't git's automatic cleanup, which was this morning's guess.
+
+**Fix:** a one-time full index refresh with no time limit, then two timed status checks to compare against.
+- It doesn't run git's cleanup, change any setting, or delete anything.
+- It stops without doing anything if an index lock is present.
+- It starts as soon as the current timing run finishes its second measurement, in about 8 minutes.
+
+I'm still not sure why so many time stamps changed. The trace from the refresh may show that.
+
+**枠 972:** the real red alert hasn't appeared today; the last one was 12-22, and the red list is empty. Shelf #102 is already closed. So 972 just waits for one to occur on its own.
+
+**Second machine:** the setup page fixes are in, including the single sentence at the top. You'll close and open the lid twice during the check. The script fix is still with its helper.
 
 Please still hold off on sending the second machine anything.
 
 残り8件
-1. 1019, 1022 and 1024: re-check both fixes, publish to the second machine's branch, and write one card with the single sentence you send.
+1. 1019, 1022 and 1024: after the script fix, check everything once more, publish to the second machine's branch, and write one card with the single sentence.
 2. 1021 and 1023: install the queue fix, test it on real logs, and write the card with the before/after helper counts.
-3. 1020: read the status trace when it finishes, pick a fix that matches the cause, and time it before and after.
+3. 1020: run the one-time index refresh, time `git status` before and after, then write the card.
 4. 996: review the button drafts, run `panel-check --static`, commit v375, and confirm it's public.
 5. 997: after 996, add the panel switch and stop button.
 6. 999: build it after 997, keeping the YouTube results out of the public folder.
 7. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-8. 983, 972 and 978: add #77 to the real list, push, and close it, then the next shelf items. 972 gets a line once its helper reports. 978 needs the 12-25 05:30 restart checked.
+8. 983, 972 and 978: add #77 to the real list, push, and close it. 972 is waiting for a real red alert. 978 needs the 12-25 05:30 restart checked.
