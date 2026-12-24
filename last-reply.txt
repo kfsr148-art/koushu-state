@@ -1,6 +1,19 @@
-刻: 2026-12-24 14:05:28
+刻: 2026-12-24 14:07:22
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-That slow folder search I'd started earlier finished. It found nothing that writes `step-now.json` in the folders it could reach. That matters less now: 1036's ledger job has open steps, so the false stall alert should stop by itself.
+作業中（14:07）. Frame 1033's last split is decided, and a helper has started on 1026. The second machine still hasn't sent anything back since 13:29.
 
-Still running: the independent check of the paper-runner draft, and the helper sorting 984, 999 and 1026.
+- **Where 984, 999 and 1026 go (1033):** all three stay on this machine. 984 and 999 each have one light research piece that could go to the second machine. I'm holding those back because 7 papers are already waiting there.
+- **1026 (two leftover alerts):** its fixes for two scripts were drafted on 12-23 but never installed. The plan was to install them once the second machine was finished, which it now is. A helper is comparing each draft with the current script first, since the live files may have changed since then.
+- **Second machine:** センコ put up a paper at 13:51 asking about its state after the power loss.
+- **Running:** 2 helpers, the checker for the paper-runner draft (1036) and the 1026 comparison.
+- **Inbox:** nothing open.
+
+残り7件
+1. 1036: take the checker's verdict, then hand the runner to the second machine as a paper.
+2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
+3. 1026: install the two fixes, adjusted if the helper finds the scripts have changed, and note when each alert disappears.
+4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
+5. 983: work through the 37 shelf items that stay on this machine.
+6. 1034: compare the start and end times on the returned results against the 20-minute limit.
+7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
