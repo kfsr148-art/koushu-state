@@ -1,34 +1,15 @@
-刻: 2026-12-24 18:16:36
-件名: 枠 984・1039：今：#116 の表（もう入っている行／無い）と入れる物
+刻: 2026-12-24 19:01:26
+件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The check is still running. Its last output was at 18:08, after the part that loads the panel scripts, and it hasn't failed. I'll leave it until the 25-minute limit I gave it.
+The 999 commit landed at 18:50 (v375). The ship job is now on the 983 commit, and the push comes after that. Its wait was registered earlier, so the watcher will wake me when it finishes.
 
-Helper count for 1040's record: 4 helpers plus 1 background job at 18:15. The 4 are the 1040 bundle, the 1038 network wait, the 1041 panel draft, and the 1039 review.
+- **1040:** done and posted. I added the 8 newly usable videos to the bundle file and the total comes to 439. The helper said it had written no video numbers, but I found 4 in the lines it added and took them out before pushing.
+- **1040 addition (more helpers at once):** card posted. While this window is busy, nothing outside it starts the next helper. My recommended fix: let the watcher start separate `claude -p` workers for queued jobs that don't touch the same files. Proposal only, not built.
+- **1042:** the video numbers already in the bundle file are now written as bundle/position (e.g. 14-3) and pushed; the file has 0 video numbers left. The heartbeat script is drafted and passed 4 of 4 tests. It still has to go into the second machine's runner copy, along with saving partial output when a paper times out.
+- **1039 (runner fixes):** the independent check failed one point. Short real answers that mention words like "limit" were wrongly counted as outside failures. Back with the helper for fixing.
+- **1041 / 997:** the panel draft (v376) is still being written. I added 997's "dig until done" switch and stop button to it so both go out in one release. Per the 作法61 rule, the real "dig until done" run starts only when you press it.
+- **1043 (third machine, watcher only, Windows 7):** I wrote a shared base spec, then split it into 4 helpers working at once: base plus stop/recover alerts, "something's off", leak watch, and morning note / done-check / missed-alert. Target is 08:30 for checks and your one-page steps.
 
-作業中（18:16）. The 5 fixes to the second machine's paper runner (1039, #116) are built and are being reviewed independently before anything goes into an install paper:
-- remove only its own lock;
-- time limits on the network and CIM calls;
-- one retry after a timeout;
-- network and usage-limit failures don't use up the paper (落ちた only after 3 in a row);
-- reuse an answer already on the second machine.
+Two helpers broke the "don't delete files" rule, each deleting only something it had made. The 1042 heartbeat helper deleted its own test folder. The 1040 helper said it deleted only a test log. Both will be noted on their cards.
 
-Four things are still on the builder's or my word:
-- **Builder's choice:** it counts a failure as outside only when Claude exited badly, returned nothing, or returned under 500 characters.
-- **One open issue:** if a CIM call never comes back, the runner itself might not exit. The second machine's 25-minute task limit would stop it.
-- **The reply test:** no reply from the second machine yet, since the 17:52 message.
-- **You:** typing `/tui default` on the second machine is still yours to do.
-
-残り8件
-1. 1040: take the bundle result, commit and push it to the state repository, and write the card.
-2. 999: read the background run (the static check is slow), confirm the public panel version is 375, and write the card.
-3. 1041 (additions 1 to 5): take the draft, have it checked, run the static check, push it as version 376 after 999, and write the card. Record the helper count again at 18:25.
-4. 1039 and 1038:
-   - take the review, make the install paper, and record whether the second machine replied;
-   - take the network-wait draft;
-   - you type `/tui default`;
-   - when 0028 comes back, separate the network drops from the 20-minute timeout;
-   - get a record of a real restart while you're there.
-5. 983: confirm the #101/#100 push, decide #123's real fix, and work through #97, #75, #91 and #132. Write the card.
-6. 1037: catch the first real daily fix and a record of a reappearance going to fix-now, then write the card.
-7. 1036 (closes 1035 and 1034): write the card for the second machine's return and close all three frames.
-8. 1017 group, 978's ledger row, and 1020 (the `git status` slowness fix and the `local-run.ps1` parse check).
+Several helpers still running: 6.
