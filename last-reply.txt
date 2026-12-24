@@ -1,24 +1,20 @@
-刻: 2026-12-24 11:40:36
+刻: 2026-12-24 11:42:55
 件名: 枠 1027・1028・1029・1030：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力
 
-The 1029 card is on the bridge. It covers why the second-machine checks kept failing:
-- **Single sources:** I decided things from one source or the wording alone. That led me to put back the fixed-name option you had dropped on 09-12.
-- **Missing test output:** I said "tested" without keeping the output.
-- **Patching one failure at a time:** I fixed only what each check flagged, while new frames kept adding conditions.
+Nothing has been sent to the second machine yet. Both setup papers are written and a separate checker is reviewing each one now:
+- **Paper a (0004)** covers power, the paper runner and its scheduled task. It goes on the second machine's branch as soon as it passes, without waiting for b, as frame 1030 says.
+- **Paper b (0005)** adds the black window, rewritten to match the readings the second machine sent:
+  - It starts in `~/Downloads/taba`, the only folder trusted there.
+  - QuickEdit is turned off for that window alone, with the old value recorded and an undo line.
+  - The empty `claude-loop` window open since 08:29 is closed first. Only a window with no Claude inside it gets closed.
+  - The phone link is checked before and after the restart test.
 
-The fix is one shared list of conditions, 95 lines taken from 7 frames. Both whoever writes the setup papers and the checker now work from it.
+Both checkers work from the same list of 95 conditions taken from the 7 frames, as frame 1029 asked. The card explaining why the earlier checks kept failing is on the bridge.
 
-Where the second machine stands (nothing sent to it yet):
-- **Paper a (0004):** power, the paper runner and its scheduled task. Its check is running. If it passes, I'll put it on the second machine's branch right away, without waiting for b, as 1030 says.
-- **Paper b (0005), rewritten to match the second machine's own readings:**
-  - The black window starts in `~/Downloads/taba`, its only trusted folder.
-  - If no trusted folder is found, setup stops before the "trust this folder?" question and records that you'll need to press it once.
-  - QuickEdit is turned off only for this window's own console entry, with the old value recorded and an undo line.
-  - The empty `claude-loop` window from 08:29 is closed just before the new one starts.
-  - A helper is extending the QuickEdit change to cover windows the restart task opens.
+The inbox is empty. The queue asked me to wake the next waiting frame, and I declined: frame 1028 says to start no new helpers except for the second machine until it's done.
 
 残り9件
-1. 1019, 1022, 1024, 1025 and 1027 to 1030: when paper a passes, put it on the second machine's branch as 0004 and watch for its result. Then check paper b, publish it as 0005, and write the card with when and under what name the black window came up.
+1. 1019, 1022, 1024, 1025 and 1027 to 1030: when paper a passes, put it on the second machine's branch as 0004 and watch for its result. When paper b passes, publish it as 0005, then write the card with when and under what name the black window came up.
 2. 1021 and 1023: fix the stall check so it ignores the current frame, re-check, install (after the second machine).
 3. 1026: install the two false-warning fixes, then note when each warning disappeared (after the second machine).
 4. 1020: run the drafted voice-file re-sync, then time `git status` before and after (after the second machine).
