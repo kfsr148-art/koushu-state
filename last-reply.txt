@@ -1,20 +1,20 @@
-刻: 2026-12-24 14:29:23
+刻: 2026-12-24 14:32:08
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:35）. The fourth check found one gap in the guard for read-only papers, and I've fixed it. A short fifth check is looking at that one change before anything goes to the second machine.
+作業中（14:40）. The fifth check found one more gap in the guard for marked papers. I've fixed it, and a short sixth check is now looking at it.
 
-- **Gap:** the runner deleted the allowed commands outright, so the text on either side could join. For example, `` git`git status`push `` became `gitpush`, which slipped past the word checks.
-- **Fix:** each deleted command is now replaced with a single space instead. No guard pattern can match a backtick, and a space and a backtick look the same to the word-edge checks. So nothing outside an allowed command can stop matching.
-- **Tested on the real code:** I pulled the guard section out of the actual runner and ran it.
-  - The two joining cases are now refused.
-  - A second git command after an allowed one, `GIT_EXTERNAL_DIFF`, and an unmarked paper mentioning `` `git status` `` are refused too.
-  - Papers 0026 and 0027 pass with 0 hits.
-- **The rest:** the fourth check passed everything else. That covers unmarked papers being checked exactly as before, the six allowed commands, both papers, and the rerun and lock handling. One note from it: `git status` can rewrite the git index file in the folder it runs in. That stays on the second machine and doesn't reach the shared branch or this machine.
+- **The gap:** the runner deleted the six allowed commands one after another. Fragments left around one deleted command could then join into another allowed command, which was also deleted. Example: `` `git`git version`status` ``. Removing `` `git version` `` left `` `git status` ``, which then went too, and nothing was flagged.
+- **The fix:** one regular-expression pass now replaces all six at once, each with a single space and with case kept exact, so no text gets a second look.
+- **Tests on the real guard code:** all pass.
+  - The two reassembly examples are now refused, and so is an upper-case `` `GIT STATUS` ``.
+  - Every earlier refused case is still refused.
+  - Papers 0026 and 0027 still pass with 0 hits.
+  - The file is still pure ASCII with no CR characters.
 
-The inbox is clear, and the second machine has sent nothing back since 13:29.
+I also corrected a bookkeeping slip: I had marked step 3 as handed to a placeholder name instead of the real check. The inbox is clear, and the second machine has still sent nothing back since 13:29.
 
 残り7件
-1. 1036: take the fifth check's verdict, then put the runner and papers 0026 and 0027 on the second machine's branch.
+1. 1036: take the sixth check's verdict, then put the runner and papers 0026 and 0027 on the second machine's branch.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
 3. 1026: note on the card when the red alert clears (expected 16:35–17:05).
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
