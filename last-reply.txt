@@ -1,21 +1,16 @@
-刻: 2026-12-24 13:28:33
+刻: 2026-12-24 13:30:51
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-作業中（13:35）. I've fixed the 1034 refill count, and it now handles results whose names don't match their paper.
+作業中（13:32）. The inbox is clear, and every step in the 1017 group's ledger is now closed.
 
-- **Counting:** a paper now counts as done if a result has its exact name, or if any result starts with the same number and letter. I tested it with made-up names:
-  - `0005-ireru2b.md` with only `kekka/0005-ireru2.md` → counted done.
-  - `0019-a.md` with `kekka/0019-a-x.md` → counted done.
-  - `0019c` stays separate from `0019` and is still counted as waiting.
+- **Stall alerts:** the 13:26 and 13:29 alerts were repeats about the 1020 step I'd already closed. The ledger shows nothing left open, so they should stop.
+- **Idle helpers:** the helper queue was empty, but 16 frames were waiting with no helper. I started one helper on frame 972, which asks to clear three leftover alerts (two "cloud-wait number can't be picked up" ones, including shelf item 102, and a stall from frame 946). The helper only reads: it will say for each whether it can be closed, with evidence. The 12-24 card already says the cloud-wait alert hasn't appeared since 12-22 09:07.
+- **1034 checker report:** marked handled; I fixed the counting earlier.
 
-  With 1 left waiting, it sent its one line. On the real branch it still counts 5 waiting (0019, 0019c, 0020, 0021, 0022), which is correct: none of those has a result yet.
-- **Where the checker was wrong:** it said a result for 0019 already exists. There is none on the branch, so the 5 count was right all along.
-- **Still not enforced:** the 20-minute size limit is only a written instruction, both in the alert line and in each paper I write. Nothing checks it, but I can check it afterwards from the start and end times on each result.
-- **Still unconfirmed:** the checker couldn't confirm that `idle-wake.js` is the "check that looks for idle helpers" frame 1034 points to. It did confirm that `idle-wake.js` runs every minute from the background loop.
-
-残り5件
-1. 1034: compare the start and end times on the results for 0020, 0021 and 0022 against the 20-minute limit.
-2. 1017 stall fix: run the parse check on `local-run.ps1` once a way through the hook exists, or confirm it on the next real local run.
-3. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
-4. 1033 and 1027〜1032: assign 983, 984, 999 and 1026, and write the card from the 0019c result.
-5. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card.
+残り6件
+1. 972: close or fix the three leftover alerts based on the helper's report.
+2. 1034: compare the start and end times on the results for 0020, 0021 and 0022 against the 20-minute limit.
+3. 1017 stall fix: run the parse check on `local-run.ps1` once a way through the hook exists, or confirm it on the next real local run.
+4. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
+5. 1033 and 1027〜1032: assign 983, 984, 999 and 1026, and write the card from the 0019c result.
+6. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card.
