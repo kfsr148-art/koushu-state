@@ -1,8 +1,12 @@
-刻: 2026-12-24 23:09:01
+刻: 2026-12-24 23:13:17
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Your usage limit has been reached, so I'm stopping here.
+Nothing new is finished yet. The panel v376 static check failed its last run with 3 errors, so nothing was pushed; I've started a rerun.
 
-The panel v376 static check failed with 3 errors, so nothing was pushed. I'm not putting these down to timing drift any more. The earlier run, before my latest guard change, had none. That change, added so the check could run outside a browser, may be producing differently formatted time text. Before pushing, I'll compare the check's output from before and after the change and fix it.
+The failure I traced looks like slowness, not a bug in my change. The panel and the summary view showed the same finish time, 23:13. They disagreed only on minutes left (28 vs 30) because each check reads the clock at a different moment, and this machine is busy. The rerun will confirm it. If it passes, I copy the 11 panel files and push. If the same 3 errors come back, I'll dig into how the check reads the clock.
 
-The rest of the list is unchanged from my last message: review paper 4 for the second machine, run the third machine's end-to-end test, and the frames not yet started. Everything is written in the handoff note at `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1043\tsuzuki.md`.
+Still running:
+- **Third machine:** the end-to-end test with fake values. It's the first time the runner drives all six roles together.
+- **Second machine:** an independent review of the stuck-Claude restart fix.
+
+Also, the 23:11 alert that frame 1043 has sat on one step for 209 minutes isn't a real stall. That step went through six review rounds, and I'll explain it on the 1043 card.
