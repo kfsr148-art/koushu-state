@@ -9,10 +9,16 @@
 #   * Same paper is never run twice: the name goes into nidaime-done.txt BEFORE claude starts,
 #     and a paper whose kekka/<name> already exists is skipped.
 #   * If claude fails / times out / gives nothing, kekka/<name> says "ochita" (in Japanese).
-#   * A paper that names the game file / panel / a push / stable is refused and
-#     kekka/<name> says so. claude is not started. (Papers are research / summary only.)
+#   * First guard only: a paper whose TEXT contains words for the game file / panel / push /
+#     commit / stable / another branch is refused (kekka/<name> says so, claude is not started).
+#     This is a plain word match and can be slipped past by other wording. The last guard is
+#     the rules text given to claude ($rules below) plus --permission-mode auto.
+#   * If listing shigoto/ or kekka/ fails (gh error other than 404), exit without starting claude.
+#   * Lock: a lock whose PID is alive is honored only if it is younger than 60 minutes;
+#     an older lock is treated as left over (killed run, PID reused) and taken over.
 #   * Fake values for the proof run: -FakeBranch <dir> (a folder that stands for the branch:
-#     reads and writes go there, gh is never called), -FakeClaude <ps1> (stands for claude),
+#     reads and writes go there, gh is never called; a file <dir>/<list>.fail makes that
+#     listing fail), -FakeClaude <ps1> (stands for claude),
 #     -Root <dir> (where done/lock/log live), -SkipRole.
 param(
   [string]$FakeBranch = '',
@@ -20,6 +26,7 @@ param(
   [string]$Root = (Join-Path $env:USERPROFILE '.claude'),
   [string]$ClaudeExe = (Join-Path $env:USERPROFILE '.local\bin\claude.exe'),
   [int]$TimeoutMin = 20,
+  [int]$TimeoutSec = 0,        # proof run only: >0 overrides TimeoutMin
   [switch]$SkipRole
 )
 $ErrorActionPreference = 'Continue'
@@ -45,15 +52,22 @@ if (-not $SkipRole) {
 }
 
 # ---- branch access: real = gh api contents on branch nidaime / fake = a folder ----
+# Returns an array (possibly empty, kept by the leading comma) or $null when the listing failed.
 function Get-Names([string]$dir) {
   if ($FakeBranch) {
+    if (Test-Path -LiteralPath (Join-Path $FakeBranch ($dir + '.fail'))) { return $null }
     $p = Join-Path $FakeBranch $dir
-    if (-not (Test-Path -LiteralPath $p)) { return @() }
-    return @(Get-ChildItem -LiteralPath $p -File | ForEach-Object { $_.Name })
+    if (-not (Test-Path -LiteralPath $p)) { return ,@() }
+    return ,@(Get-ChildItem -LiteralPath $p -File | ForEach-Object { $_.Name })
   }
-  $out = & gh api ('repos/' + $Repo + '/contents/' + $dir + '?ref=' + $Branch) --jq '.[].name' 2>$null
-  if ($LASTEXITCODE -ne 0) { return $null }
-  return @($out | Where-Object { $_ })
+  $errs = @()
+  $out = & gh api ('repos/' + $Repo + '/contents/' + $dir + '?ref=' + $Branch) --jq '.[].name' 2>&1 |
+    ForEach-Object { if ($_ -is [System.Management.Automation.ErrorRecord]) { $errs += [string]$_ } else { $_ } }
+  if ($LASTEXITCODE -ne 0) {
+    if (($errs -join ' ') -match 'Not Found|HTTP 404') { return ,@() }   # folder not made yet = empty
+    return $null
+  }
+  return ,@($out | Where-Object { $_ })
 }
 function Get-Text([string]$path) {
   if ($FakeBranch) { return [IO.File]::ReadAllText((Join-Path $FakeBranch $path), $U8) }
@@ -66,9 +80,17 @@ function Put-Text([string]$path, [string]$text, [string]$msg) {
     $p = Join-Path $FakeBranch $path
     $d = Split-Path -Parent $p
     if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
+    if (Test-Path -LiteralPath $p) { Log ('put overwrites existing ' + $path) }   # stands for the sha path below
     [IO.File]::WriteAllText($p, $text, $U8); return $true
   }
-  $body = @{ message = $msg; branch = $Branch; content = [Convert]::ToBase64String($U8.GetBytes($text)) } | ConvertTo-Json -Compress
+  # GET the sha first: if the file is already there (e.g. claude put it), overwrite WITH the sha,
+  # so the script's own record (ochita / sumi) always lands.
+  $sha = & gh api ('repos/' + $Repo + '/contents/' + $path + '?ref=' + $Branch) --jq '.sha' 2>$null
+  if ($LASTEXITCODE -ne 0) { $sha = '' }
+  $obj = @{ message = $msg; branch = $Branch; content = [Convert]::ToBase64String($U8.GetBytes($text)) }
+  $sha = (($sha -join '') -replace '\s','')
+  if ($sha) { $obj.sha = $sha; Log ('put overwrites existing ' + $path) }
+  $body = $obj | ConvertTo-Json -Compress
   $tmp = Join-Path $Root 'nidaime-put.json'
   [IO.File]::WriteAllText($tmp, $body, $U8)
   & gh api -X PUT ('repos/' + $Repo + '/contents/' + $path) --input $tmp 2>$null | Out-Null
@@ -80,13 +102,16 @@ function Put-Text([string]$path, [string]$text, [string]$msg) {
 # ---- one at a time ----
 if (Test-Path -LiteralPath $lock) {
   $old = ([IO.File]::ReadAllText($lock)).Trim()
-  if ($old -match '^[0-9]+$' -and (Get-Process -Id ([int]$old) -ErrorAction SilentlyContinue)) { exit 0 }
+  $age = ((Get-Date) - (Get-Item -LiteralPath $lock).LastWriteTime).TotalMinutes
+  if ($age -ge 60) { Log ('stale-lock taken (age ' + [int]$age + ' min, pid ' + $old + ')') }
+  elseif ($old -match '^[0-9]+$' -and (Get-Process -Id ([int]$old) -ErrorAction SilentlyContinue)) { exit 0 }
 }
 [IO.File]::WriteAllText($lock, [string]$PID, $U8)
 try {
   $papers = Get-Names 'shigoto'
-  if ($null -eq $papers) { Log 'list-failed (gh)'; exit 0 }
-  $results = @(Get-Names 'kekka'); if ($null -eq $results) { $results = @() }
+  if ($null -eq $papers) { Log 'list-failed shigoto'; exit 0 }
+  $results = Get-Names 'kekka'
+  if ($null -eq $results) { Log 'list-failed kekka'; exit 0 }   # cannot tell what is done: do not start claude
   $doneList = @(); if (Test-Path -LiteralPath $done) { $doneList = @(Get-Content -LiteralPath $done -Encoding UTF8) }
   $pick = $null
   foreach ($n in @($papers | Where-Object { $_ -like '*.md' } | Sort-Object)) {
@@ -95,6 +120,13 @@ try {
     $pick = $n; break
   }
   if (-not $pick) { exit 0 }            # nothing new: claude is NOT started
+  # ---- free memory gate (w1030): under 600 MB -> claude is NOT started, the paper is NOT taken
+  #      (not marked done; the lock is let go in finally), the next 10-minute run tries again.
+  #      Proof run only: env NIDAIME_FAKE_FREE_MB stands for the free memory.
+  $freeMb = -1
+  if ($env:NIDAIME_FAKE_FREE_MB) { $freeMb = [int]$env:NIDAIME_FAKE_FREE_MB }
+  else { try { $freeMb = [int]((Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).FreePhysicalMemory / 1024) } catch { $freeMb = -1 } }
+  if ($freeMb -lt 600) { Log ('low-mem ' + $freeMb + 'MB skip'); exit 0 }
   [IO.File]::AppendAllText($done, ($pick + "`r`n"), $U8)   # mark BEFORE running: never twice
   Log ('take ' + $pick)
 
@@ -105,16 +137,31 @@ try {
     [void](Put-Text ('kekka/' + $pick) ($head + $W_OCHITA + ': paper could not be read' + "`n") ('kekka ' + $pick))
     Log ('ochita read ' + $pick); exit 0
   }
-  $touch  = ($paper -match 'koushu-handan\.html|panel[-a-z]*\.html|parts/koushu-handan|git\s+push|stable')
-  if ($touch) {
-    [void](Put-Text ('kekka/' + $pick) ($head + $W_UKENAI + ': the paper names the game file / panel / push / stable' + "`n") ('kekka ' + $pick))
-    Log ('refuse ' + $pick); exit 0
+  # first guard only (plain word match, case-insensitive). Japanese words are \u escapes.
+  $deny = @(
+    'koushu-handan',                      # the game file, its parts, its repo / folder path
+    'panel[-A-Za-z0-9_]*\.(html|js|css)', # panel.html, panel-core.js ...
+    'parts[/\\]panel',
+    '\bgit\b', '\bcommit', '\bpush', '\bstable\b', '\bmerge\b', '\brebase\b',
+    '-X\s*(PUT|POST|PATCH|DELETE)', '--method\s+(PUT|POST|PATCH|DELETE)',
+    '\bbranch\b', '\bref(s)?\b\s*[:=/]', 'heads/',
+    (J '\u672c\u4f53'),                   # hontai (the game file)
+    (J '\u30d1\u30cd\u30eb'),             # paneru (panel)
+    (J '\u30d7\u30c3\u30b7\u30e5'),       # pusshu (push)
+    (J '\u30b3\u30df\u30c3\u30c8'),       # komitto (commit)
+    (J '\u679d'),                         # eda (branch)
+    (J '\u5b89\u5b9a\u7248')              # anteiban (stable)
+  )
+  $hit = @($deny | Where-Object { $paper -match $_ })
+  if ($hit.Count -gt 0) {
+    [void](Put-Text ('kekka/' + $pick) ($head + $W_UKENAI + ': the paper names the game file / panel / git / push / commit / stable / a branch (first guard, word match)' + "`n") ('kekka ' + $pick))
+    Log ('refuse ' + $pick + ' hit=' + ($hit -join ' ')); exit 0
   }
 
   # ---- run claude -p in its own empty folder ----
   $job = Join-Path $Root ('nidaime-jobs\' + ($pick -replace '\.md$',''))
   New-Item -ItemType Directory -Force -Path $job | Out-Null
-  $rules = 'Rules: this is the second machine. Only research / summary. Do not edit koushu-handan.html, the panel, or any repository you did not make for this paper. Do not git push anywhere. If the paper asks for an extra file under kekka/, put it ONLY under kekka/ of repo kfsr148-art/koushu-state branch nidaime with gh api contents (PUT), nothing else. Do not change settings, permissions, hooks, scheduled tasks or Defender. Never print keys, tokens, notice names or addresses. Your whole answer is printed to stdout and becomes the result paper. Answer in Japanese.'
+  $rules = 'Rules: this is the second machine. Only research / summary. Do not edit koushu-handan.html, the panel, or any repository you did not make for this paper. Do not git push anywhere. Do NOT put kekka/' + $pick + ' yourself: write your whole answer to stdout and this script puts it there. If the paper asks for an extra file, put it ONLY as kekka/' + ($pick -replace '\.md$','') + '-<extra>.md of repo kfsr148-art/koushu-state branch nidaime with gh api contents (PUT), nothing else; never use the name of any other paper. Do not commit or PUT to any other branch or repository. Do not change settings, permissions, hooks, scheduled tasks or Defender. Never print keys, tokens, notice names or addresses. Your whole answer is printed to stdout and becomes the result paper. Answer in Japanese.'
   $promptFile = Join-Path $job 'prompt.txt'
   [IO.File]::WriteAllText($promptFile, ($rules + "`n`n----- paper -----`n" + $paper), $U8)
   $outFile = Join-Path $job 'out.txt'; $errFile = Join-Path $job 'err.txt'
@@ -128,10 +175,19 @@ try {
     $p = Start-Process -FilePath $exe -ArgumentList $args0 -WorkingDirectory $job -NoNewWindow -PassThru `
          -RedirectStandardInput $promptFile -RedirectStandardOutput $outFile -RedirectStandardError $errFile
     $null = $p.Handle   # keep the handle, or ExitCode comes back empty (Start-Process -PassThru)
-    if (-not $p.WaitForExit($TimeoutMin * 60000)) { try { $p.Kill() } catch {} ; $why = 'timeout ' + $TimeoutMin + ' min' }
+    $waitMs = $TimeoutMin * 60000; if ($TimeoutSec -gt 0) { $waitMs = $TimeoutSec * 1000 }
+    if (-not $p.WaitForExit($waitMs)) {
+      try { $p.Kill() } catch {}
+      [void]$p.WaitForExit(15000)   # let the killed process let go of out.txt (proof run 6 F3: file was still held)
+      $why = 'timeout ' + [int]($waitMs / 1000) + ' s'
+    }
     else { $p.WaitForExit(); $code = $p.ExitCode }
   } catch { $why = 'start failed: ' + $_.Exception.Message }
-  $ans = ''; if (Test-Path -LiteralPath $outFile) { $ans = [IO.File]::ReadAllText($outFile, $U8) }
+  $ans = ''
+  if (Test-Path -LiteralPath $outFile) {
+    try { $ans = [IO.File]::ReadAllText($outFile, $U8) }
+    catch { if (-not $why) { $why = 'answer file could not be read' }; Log ('read-out failed ' + $pick + ': ' + $_.Exception.Message) }
+  }
   if ($why -or $code -ne 0 -or -not $ans.Trim()) {
     if (-not $why) { $why = 'exit ' + $code + $(if (-not $ans.Trim()) { ', empty answer' } else { '' }) }
     $text = $head + $W_OCHITA + ': ' + $why + "`n"
