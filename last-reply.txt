@@ -1,25 +1,13 @@
-刻: 2026-12-25 02:36:31
-件名: 枠 1044 の足し 2：一代目の手がまた空いている。棚と枠 1049 から埋める
+刻: 2026-12-25 03:00:21
+件名: 枠 997（12-23 11:5x センコ）：掘り出しに「尽きるまで掘り続ける」設定を足す
 
-I've answered the new bridge frame, addition 2 to frame 1044. It said the first machine's helpers had gone idle again. I wrote the receipt on the bridge at 02:26:48. At 02:31, five new helpers started:
+Here's where things stand:
 
-| Work | What it does |
-|---|---|
-| Waiting-count fix + shelf #127 | Recount the "can start" waits to include only frames that still have work to hand off. Card-writing and cloud waits get their own counts. |
-| Shelf #126 | Find why the per-minute watcher keeps stopping. The fix is built in a copy, not the live file. |
-| Shelf #121 | Check the frames marked done on 12-24 and 12-25 against their records; this one only reads. |
-| Shelf #105 | Decide where cheaper models can take work; this one only reads. |
-| Frame 1049 | Design and prototype, kept outside the game. Existing lines and endings stay unchanged. Any new lines will go on a card for you to read in full first. |
+- **Frame 1046 addition 1 (needs you):** I couldn't remove the two lines that let `rm` and `git rm` run without review. Claude Code blocked my edit to `.claude/settings.json` with this message: "Writes to Claude Code settings files are blocked while permissions.blockWritesOutsideWorkingDirectories is on". As the frame says, I didn't retry or try another way.
+- **Waiting-count fix (1044 addition 2):** the first version failed the second-opinion check. It could hide a frame that really was stuck, and cloud waits were getting counted as card-writing. The helper narrowed it. On today's job log the count is now 12 under both the old and new rules, and synthetic tests show the alert still fires when a frame really has work and no helper. I've asked the checker to review it a second time.
+- **Frame 997:** the "keep digging" code was already in the repo from 12-23. All 4 tests on a copy passed. The urgent "2303 minutes overdue" alert was false. The job had been set aside since 12-23, and when it was resumed it kept its original 30-minute estimate.
+- **v377 panel:** a quick local check of the fixed copy is running in the background. If it passes, I'll put it in the real repo and push.
+- **Second machine:** I added another read-only paper to its queue.
+- **Frame 1037 addition 4** (three alerts on the panel): a helper is working out what caused each one.
 
-I left #133 alone, as the frame said, because it comes after the second machine's extra memory goes in.
-
-The five cards for 1042 and 1045–1048 are on the bridge.
-
-Remaining: 4 steps for 1044 addition 2, counted at 10-minute intervals through about 03:31.
-
-Also still running:
-- the v377 panel fix
-- the 1043 tests rerun
-- pulling records for 1036's last two points
-
-Queued next: an older held job, frame 994.
+Can you delete lines 14 and 18 (`"Bash(rm *)"` and `"Bash(git rm *)"`) from `koushu-handan/.claude/settings.json` yourself?
