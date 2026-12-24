@@ -1,23 +1,30 @@
-刻: 2026-12-24 10:49:40
-件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023：今：1020 元に合う直しを1つ・前後の刻
+刻: 2026-12-24 10:58:50
+件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025：今：1020 の札
 
-Step 7 of 枠 1020 is now marked in the ledger as handed off to the background index refresh. I used the "handed to a helper" mark, since the ledger has no mark for a background run. That mark is normally cleared when a helper finishes, which won't happen for a background run, so I'll close the step myself once the refresh finishes.
+I received 枠 1025 and added it to the current job. It asks for the second machine to run in the same black command window this machine uses, not the blue PowerShell window, and for you not to type anything.
 
-Still running:
-- **1020:** the index refresh.
-- **996:** the check on the button drafts.
-- **1021 / 1023:** the check on the queue fix.
-- **1019 / 1022 / 1024:** the third check on the second-machine files.
+**What I found on this machine:**
+- The command window doesn't freeze when clicked because its click-to-select mode (QuickEdit) is switched off for this user. The second machine gets the same setting, with the old value saved first.
+- The three power settings the last check couldn't trace are now recorded in `C:\Users\user\AppData\Local\Temp\claude\s\348859911649\scratchpad\w1019\test\powercfg-3rows.txt`. They match the table: hybrid sleep off, sleep button does nothing, USB suspend on.
 
-The system will wake me when each one finishes.
+**New plan for the second machine:**
+- I'll put a paper, `0004-ireru2.md`, on the second machine's branch. The temporary waiter there picks it up and installs everything from `ireru2.md`.
+- It then starts the black window the same way this machine does, connected under the name koushu-nidaime.
+- To test the restart, it stops only that window's Claude and checks a new one starts within 30 seconds.
+- Only then does it stop the temporary waiter, so only one thing ever picks up papers.
+- The lid-closing and 「続けて」 steps are gone. The screen-off check uses paper 0003's record instead: no sleep, network drop or window loss between 08:26 and 10:27.
 
-Please still hold off on sending the second machine anything.
+**Queue fix (1021, 1023):** the check failed. It found that the frame currently being worked on can get into the queue, that finished frames never leave it, and that several of the tests hadn't actually been run. The helper is fixing those now.
+
+This job has gone over its token budget; I'll note that on the card.
+
+Nothing for you to do yet. You won't need to send the second machine anything; I'll put the paper on its branch myself once the check passes.
 
 残り8件
-1. 1019, 1022 and 1024: after the third check passes, publish to the second machine's branch and write one card with the single sentence.
-2. 1021 and 1023: after the check passes, install the fix, test it once on real logs, and write the card with the before/after helper counts.
-3. 1020: read the refresh result, compare `git status` times before and after, close step 7, then write the card.
-4. 996: after the check, install the drafts, run `panel-check --static`, commit v375 once git works, and confirm it's public.
+1. 1019, 1022, 1024 and 1025: rework `ireru2.md` for the black window, check it, publish it and the scripts to the second machine's branch, put paper 0004 there, then write the card from the second machine's result.
+2. 1021 and 1023: fix the check failures, re-check, install, test once on real logs, and write the card.
+3. 1020: read the refresh result, compare `git status` times before and after, close step 7, and write the card.
+4. 996: after its check, install the drafts, run `panel-check --static`, commit v375 once git works, and confirm it's public.
 5. 997: after 996, add the panel switch and stop button.
 6. 999: build it after 997, keeping the YouTube results out of the public folder.
 7. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
