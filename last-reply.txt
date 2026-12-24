@@ -1,18 +1,25 @@
-刻: 2026-12-24 13:46:01
-件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
+刻: 2026-12-24 13:56:00
+件名: 橋（文書の枠を読む）
 
-作業中（13:46）. Three more papers are on the second machine's queue, and its automatic restart is now confirmed to work.
+作業中（13:55）. Frames 1027〜1032 have their card on the bridge (13:54), and I've received 1036 with two helpers working on it.
 
-- **983 (the shelf):** a helper sorted the 40 open shelf items. Only 3 suit the second machine: #120 (Parallel), #110 (ORCA) and #89 (the official guide's sections on hooks and where instructions live). I've put them up as papers 0023 to 0025 (commit `6383b65cc`), after checking each against the second machine's guard words. The other 37 either need edits or git here, or only need a decision to close.
-- **Restart test (0019c):** the second machine's black window was stopped on purpose at about 13:11:40. The revive task brought it back by itself at 13:14:30, about 2 minutes 50 seconds later. Only one copy is running, and it's waiting normally, not stuck on a question. This is the result 1027〜1032 was waiting on.
-- **False stall alert:** the alert keeps firing because the file it reads (`step-now.json`) was last written at 12:35 and still names the closed 1020 step. I couldn't find what writes that file, because searching folders hits the same slow file reads behind 1020. Closing the 1017-group job with its card should stop the alert.
+- **1027〜1032 (finishing the second machine):** everything that can go in is in.
+  - **Registration and first paper:** `ClaudeNidaime` was registered and switched on, and it ran its first paper in about 6 minutes.
+  - **Restart:** the black window came back by itself 2 minutes 50 seconds after being stopped.
+  - **Still waiting on free memory (600 MB):** closing the old loop window.
+  - **Not tried yet:** closing the blue window, which the second machine judged is safe to close.
+- **1036 (possible power loss on the second machine):** its last result was 0019c at 13:29. I haven't confirmed whether it's down. One helper is drafting, in a copy of the second machine's paper runner, two changes that touch the same file:
+  - **Power loss:** a paper cut off by a power loss gets rerun once. If it fails again, it's marked as failed and the next paper starts. A lock left by a dead process, or from before the last boot, is freed without waiting 60 minutes.
+  - **Read-only papers (1035):** a marker lets read-only papers past the guard words. The guard still checks those papers for actual command forms. I asked it not to drop the guard or let one marker skip every check.
+
+  The other helper is deciding which machine takes 984, 999 and 1026.
 - **Inbox:** nothing open.
 
 残り7件
-1. 1027〜1032: write the card. Everything except the low-memory items is in: the restart test passed and `ClaudeNidaime` is picking up papers.
-2. 1017 group: write the card and close the job, which should also stop the false stall alert. 978's ledger row closes with this card too.
-3. 983: work through the 37 shelf items that stay on this machine.
-4. 1034: compare the start and end times on the results for 0020 to 0025 against the 20-minute limit.
-5. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
-6. 1033: assign 984, 999 and 1026.
+1. 1036: check the paper-runner draft independently, then hand it to the second machine as a paper.
+2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
+3. 1033: take the helper's sorting of 984, 999 and 1026.
+4. 1017 group: write the card and close the job, along with 978's ledger row. Its unfinished frames (1020, 1021, 1023, 1026) have to come out of the card's frame list first, so they don't get closed by mistake.
+5. 983: work through the 37 shelf items that stay on this machine.
+6. 1034: compare the start and end times on the returned results against the 20-minute limit.
 7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` from the 1017 stall fix is still to do as well.
