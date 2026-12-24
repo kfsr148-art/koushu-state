@@ -1,6 +1,18 @@
-刻: 2026-12-25 05:26:19
-件名: 橋（文書の枠を読む）
+刻: 2026-12-25 06:31:38
+件名: 枠 1043：今：二代目の 0037・0038 の返りを一枚へ
 
-I haven't restarted the 1037 addition 4 review, even though the inbox asked for it. It's the one that stopped on the weekly limit. Addition 13 puts it behind the third-machine work, and helpers can't start before the 05:30 reboot anyway. I'll restart it from `C:/Users/user/.claude/helper-redo/728ba765dacf.txt` once 1043 has nothing left to hand out.
+**作業中**（06:31）枠 1043（三代目・締め 10:30）を、再起動の後の続きから回しています。
 
-After the reboot, I'll start the 10 finishing helpers listed in `C:\Users\user\research\w1043\tsuzuki.md`.
+- **05:32 の 10 本：** 書き出した物が一つも無かったので、出来ていた物は 0 本でした。06:19 に 8 本を一代目で起こし直し、06:24〜06:30 に全部戻りました。調べだけの 2 本（Chrome リモート デスクトップが Windows 7 に入るか・TLS 1.2 に要る更新の番号）は、06:28 に二代目の紙 0037・0038 に載せました。空きメモリは 3691MB です。
+- **戻った物：**
+  - TLS の直し 5 本の裏取りは合格です。
+  - 画面の字は 2 ファイル・9 行を直しました。そのため 20 本の SHA は 2 本（texts\secchi.txt・texts\yousu.txt）だけ変わりました。
+  - PowerShell 2.0 の試しでは、通信の誤りを細かく受ける形（型つき catch）が、powershell.exe.config に `<uri>` 節があると働かないと分かりました。この機械にはその節があります。Windows 7 の実機の config にあるかは、まだ確かめていません。
+- **今やっている所：** hataraki-3 が下書き 5 つを本人の一枚にまとめています。戻ったら SHA の表の 2 行を差し替え、07:00 の札を出します。
+- **後回しにした物：** 994・997 の預けを戻す件は、本人の決め（足し 13・15「後回しの枠を前へ出さない」）に従い、10:30 の後に回しました。受信箱は未処理 0 件です。
+
+残り4件：
+1. 一枚への取り込み（hataraki-3 が作業中）
+2. 二代目の 0037・0038 が戻ったら、その中身を一枚へ入れる
+3. SHA の表の差し替え
+4. 07:00 の札
