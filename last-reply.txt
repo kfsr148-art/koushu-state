@@ -1,21 +1,26 @@
-刻: 2026-12-24 19:16:27
+刻: 2026-12-24 19:26:45
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The second-machine status file now matches what the panel reads, and a test with fake data showed real values on the panel.
+The 999 and 983 changes are pushed, but v376 and the second-machine runner both failed their checks, so both are back with their helpers.
 
-One part doesn't show yet: the panel reads the current paper as a number, so it gets only the leading digits and not the name 1041 asks for. That fix waits for the panel check that's running now, so I don't edit the panel while it's being checked.
+**Pushed (999 and 983):** two commits went out together: v375 (999's YouTube button) and 983's #101/#100. The commit-time syntax check passed with 0 failures. The cloud check and publish job is still running. The public `panel-ver.txt` still said 374 just after the push, so I've registered a wait and will read it again before calling 999 done.
 
-To keep helper count up, I started a read-only search for 1038 step 2. It sorts the second machine's stops into network drops and 20-minute timeouts. It also checks your guess that turning off the screen or closing the remote view drops the Wi-Fi, comparing against result 0003.
+**v376 panel (1041 and 997) failed its check.** Five fixes went back to the helper:
+- **Paper name:** the panel shows only the current paper's number; it needs the name.
+- **Branch match:** the numbers aren't yet checked against the second machine's branch.
+- **Stop button (997):** pressing it has no way to reach the cloud. I've asked for it to add a line to the inbox, and I push the stop.
+- **Layout check:** the check measures a layout v376 never shows. It needs to measure the opened くわしく view at 390, 375 and 320 widths.
+- **Branch fetch:** the second-machine fetch could stall the watcher for up to about 70 seconds. It's moving to a separate process, and I've asked for timings.
 
-The inbox is empty and 7 helpers are running. Besides that search:
+The current paper and last return stay inside くわしく, not the main screen, to match additions 1–4. That's my choice, and it'll go on the card.
 
-| Frame | Work |
-|---|---|
-| 1041 | check of the v376 panel draft |
-| 1039/1042 | second check of the second machine's runner |
-| 1043 | shared base plus stop/recover alerts, due 20:30 |
-| 1043 | the "something's off" role |
-| 1043 | the morning note, done-check and missed-alert roles |
-| 983 | #123 (the bridge-row rename that always gets blocked) |
+**Second-machine runner (1039 and 1042) failed its second check.** I checked the two scripts' first bytes and fingerprints myself: no BOM, and the runner's fingerprint matches what its helper reported. Three fixes went back:
+- the network-error messages Claude actually prints;
+- a way a failed answer could get pushed back as done;
+- the 8-minute silence cut missing a busy tool process. It now counts that process's CPU too and waits 12 minutes.
 
-The 999 push job is still committing 983's files and will push after that.
+**Smaller items:**
+- **1038 step 2:** none of the second machine's stops can be shown to be a network drop. Three were 20-minute timeouts. The papers meant to read the Wi-Fi records were the ones that timed out, so there's no Wi-Fi record after 13:25. Your screen-off guess can't be checked yet.
+- **1043:** the shared base and the stop/recover role are done, and the 7 fake-data tests pass. The leak role is being fixed so one file doesn't alert again on every commit. The cloud stall bell isn't broken: GitHub delays scheduled runs when busy. The 9-minute estimate predated the additions, so I re-split 1043 into 5 steps toward 08:30.
+
+The inbox is empty. 6 helpers are running: v376 fixes, runner fixes, the 1043 base, its "something's off" role, its leak-role fix, and 983's #123 ledger fix.
