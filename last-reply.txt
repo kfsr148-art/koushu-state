@@ -1,14 +1,18 @@
-刻: 2026-12-24 13:30:51
+刻: 2026-12-24 13:34:16
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-作業中（13:32）. The inbox is clear, and every step in the 1017 group's ledger is now closed.
+作業中（13:35）. Frame 972 is closed and its card is on the bridge (13:32). A helper is now looking into frame 978.
 
-- **Stall alerts:** the 13:26 and 13:29 alerts were repeats about the 1020 step I'd already closed. The ledger shows nothing left open, so they should stop.
-- **Idle helpers:** the helper queue was empty, but 16 frames were waiting with no helper. I started one helper on frame 972, which asks to clear three leftover alerts (two "cloud-wait number can't be picked up" ones, including shelf item 102, and a stall from frame 946). The helper only reads: it will say for each whether it can be closed, with evidence. The 12-24 card already says the cloud-wait alert hasn't appeared since 12-22 09:07.
-- **1034 checker report:** marked handled; I fixed the counting earlier.
+- **972 (three leftover alerts):** all three can be closed, and nothing needed fixing. I checked the helper's main evidence myself before writing the card.
+  - **The two "cloud-wait number can't be picked up" alerts from frame 941:** the last time this happened in the cloud-wait log was 12-22 09:07. There were none after that, up to the log's latest entry at 12-24 13:12. The failed-runs list is empty.
+  - **Shelf item 102:** the issue was closed on 12-23. The fix that clears the alert by itself has never been seen working, because the alert hasn't come up again since.
+  - **The frame 946 stall:** it was closed on 12-22 at 18:45, and the same refusal hasn't happened since.
+  - **One thing that looked related but isn't:** the "102" in the stall alert showing now isn't shelf 102. It's a frame number cut short by a 40-character label limit, left over from a different refusal today.
+- **978 (test whether the 05:30 restart gets skipped):** a helper is finding out whether this was already done and, if not, how to test it without waiting for 05:30. It only reads: no restarts and no scheduled-task changes.
+- **Inbox:** nothing open.
 
 残り6件
-1. 972: close or fix the three leftover alerts based on the helper's report.
+1. 978: act on the helper's report.
 2. 1034: compare the start and end times on the results for 0020, 0021 and 0022 against the 20-minute limit.
 3. 1017 stall fix: run the parse check on `local-run.ps1` once a way through the hook exists, or confirm it on the next real local run.
 4. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
