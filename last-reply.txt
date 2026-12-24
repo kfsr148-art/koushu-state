@@ -1,14 +1,18 @@
-刻: 2026-12-24 23:25:52
+刻: 2026-12-24 23:35:36
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The panel v376 rerun is down to one failure, and that one is timing drift too, not a bug. The check expects "10 minutes overdue". It reads the clock at the start of a long batch of tests, so on this busy machine the panel can be drawn more than a minute later and show "11 minutes". My guard change doesn't touch that part of the panel; the code that builds the text is correct.
+The second-machine restart paper is fixed and back with the reviewer for a second check. The helper fixed all five review findings:
+- Stuck-at-startup cases are now killed only when Claude is marked busy, after two checks 2 minutes apart.
+- A process started before its supposed parent is never treated as that parent's child, so a reused process number can't make an unrelated program look like a child.
+- The runner resets its record of which process to kill once Claude ends, and it won't kill any process that started before the round began.
+- Only the runner's own window is ever closed, never your own Claude window.
+- The 26-minute cutoff now starts at the very beginning of each round.
 
-Two of the three earlier failures already went away on this rerun. I'll run it again once fewer helpers are busy, and push v376 when it comes back with no failures.
+On the current files, the restart task passed 29 of 29 tests and the runner passed 6 of 6, all with fake values. I calculated the file hashes myself and they match the helper's: revive 5bef6e7e…, runner 5e9da0b6…, alive marker c51f88ac…, install paper 3125eb7b…. None of the files starts with a byte-order mark.
 
-Also started: the first daily log review for 1047 item 2. It reads today's logs for where work got stuck or mistakes repeated, records only the pattern, and picks one fix. The record stays on this PC and is never pushed. The same helper is also drafting how to add the review to 1037's daily batch.
+If the reviewer passes it, I'll put the files on the second machine's branch and write the card. It still hasn't run on the second machine itself.
 
 Still running:
 - the third machine's end-to-end test;
-- fixes to the second-machine restart paper after its failed review.
-
-Nothing has been pushed to the main repo yet.
+- the daily log review;
+- the panel static check rerun.
