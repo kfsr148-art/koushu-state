@@ -86,8 +86,12 @@ param(
                                #   (12 > the 10-minute cap of one Bash tool command)
   [int]$StallSec = 0,          # proof run only: >0 overrides StallMin
   [int]$RunMaxMin = 0,         # w1042 tashi 3-1: the whole run ends itself after this many minutes
-                               #   (0 = TimeoutMin + 2 gh cuts + 2 = 26 with the defaults)
+                               #   (0 = 23 minutes, fixed: before the task's own limit PT25M, w1042c fix 3)
   [int]$RunMaxSec = 0,         # proof run only: >0 overrides RunMaxMin
+  [int]$MemWaitSec = 30,        # w1042c: seconds between memory measurements when it is low (proof run: 0)
+  [int]$MinLeftSec = 480,      # w1042c fix 3: under this many seconds left in the run, no paper is taken
+  [int]$TailSec = 240,         # w1042c fix 3: the claude wait ends this many seconds before the run's end (240 = the kekka sha + put, each cut at 120 s)
+                               #   (proof run only: other values)
   [switch]$SkipRole
 )
 # w1039 (7): words of an outside fall (usage limit / network). Case-insensitive regex. ONE place.
@@ -119,12 +123,27 @@ function Log([string]$m) { [IO.File]::AppendAllText($log, ((Get-Date -Format 'yy
 
 # w1039: not WMI / CIM (a stuck CIM read can hold the exit); ComputerInfo reads it directly.
 #   Proof run only: env NIDAIME_FAKE_FREE_MB stands for the free memory. -1 = could not read.
+#   w1042c: the fake may be a list "400,450,700" read one value per call (the last one repeats).
+#   Every read also keeps the run's first and smallest value (for iki-log.tsv).
+$script:fakeIdx = 0; $script:freeStart = $null; $script:freeMin = $null
 function Get-FreeMb {
-  if ($env:NIDAIME_FAKE_FREE_MB) { return [int]$env:NIDAIME_FAKE_FREE_MB }
-  try {
-    Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
-    return [int]([double](New-Object Microsoft.VisualBasic.Devices.ComputerInfo).AvailablePhysicalMemory / 1MB)
-  } catch { return -1 }
+  $v = -1
+  if ($env:NIDAIME_FAKE_FREE_MB) {
+    $l = @($env:NIDAIME_FAKE_FREE_MB -split ',')
+    $v = [int]$l[[Math]::Min($script:fakeIdx, $l.Count - 1)]; $script:fakeIdx++
+  } else {
+    try {
+      Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
+      $v = [int]([double](New-Object Microsoft.VisualBasic.Devices.ComputerInfo).AvailablePhysicalMemory / 1MB)
+    } catch { $v = -1 }
+  }
+  if ($v -ge 0) {
+    if ($null -eq $script:freeStart) { $script:freeStart = $v }
+    if ($null -eq $script:freeMin -or $v -lt $script:freeMin) { $script:freeMin = $v }
+    # w1042c fix 5: the run-cut timer writes the end row from these (it can not call this script)
+    try { [NidaimeCut2]::FreeStart = [int]$script:freeStart; [NidaimeCut2]::FreeMin = [int]$script:freeMin } catch {}
+  }
+  return $v
 }
 
 # ---- role: second machine only ----
@@ -141,20 +160,26 @@ if (-not $SkipRole) {
 #   RunMaxMin: it writes "run-cut" to the log and a "run-cut" row to iki/iki-omosa.tsv, stops claude
 #   (its children started after claude first, deepest first, one at a time; never taskkill /T),
 #   lets go of the lock if it still holds this PID, and ends this process (exit code 3).
-#   Default 26 min = claude 20 + two gh cuts (2 x 120 s) + 2 (after claude: the kekka sha + PUT,
-#   each cut at 120 s). The class is built once into iki/NidaimeCut.dll and loaded after that.
+#   w1042c fix 3: default 23 min, FIXED (before the task's own limit PT25M, so this timer, not the task,
+#   ends a run that stands still). The claude wait is min(TimeoutMin, time left - TailSec), and with
+#   under MinLeftSec left no paper is taken (not marked done).
+#   w1042c fix 5: the timer also adds an "end" row (13 columns, outcome run-cut) to iki/iki-log.tsv,
+#   with the first / smallest free memory copied into the class by every Get-FreeMb.
+#   The class is built once into iki/NidaimeCut2.dll (a new name: a NidaimeCut.dll of the 4th paper
+#   has no end row and is left as it is) and loaded after that.
 #   If it cannot be built or loaded, the run goes on as before (log: run-cut not armed).
 $runT0 = Get-Date
 $runSw = [Diagnostics.Stopwatch]::StartNew()
-$runMaxMs = $(if ($RunMaxSec -gt 0) { $RunMaxSec * 1000 } elseif ($RunMaxMin -gt 0) { $RunMaxMin * 60000 } else { ($TimeoutMin + [int][Math]::Ceiling(2 * $GhSec / 60) + 2) * 60000 })
+$armSw = $runSw   # w1042c fix 3: time left is counted from the run-cut timer's start (set again right after Arm)
+$runMaxMs = $(if ($RunMaxSec -gt 0) { $RunMaxSec * 1000 } elseif ($RunMaxMin -gt 0) { $RunMaxMin * 60000 } else { 23 * 60000 })
 try {
-  $cdll = Join-Path $Root 'iki\NidaimeCut.dll'
-  if (-not ('NidaimeCut' -as [type]) -and (Test-Path -LiteralPath $cdll)) { try { Add-Type -Path $cdll -ErrorAction Stop } catch {} }
-  if (-not ('NidaimeCut' -as [type])) {
+  $cdll = Join-Path $Root 'iki\NidaimeCut2.dll'
+  if (-not ('NidaimeCut2' -as [type]) -and (Test-Path -LiteralPath $cdll)) { try { Add-Type -Path $cdll -ErrorAction Stop } catch {} }
+  if (-not ('NidaimeCut2' -as [type])) {
     $cdir = Join-Path $Root 'iki'; if (-not (Test-Path -LiteralPath $cdir)) { New-Item -ItemType Directory -Force -Path $cdir | Out-Null }
     Add-Type -OutputAssembly $cdll -TypeDefinition @'
 using System; using System.IO; using System.Threading; using System.Diagnostics; using System.Collections.Generic; using System.Runtime.InteropServices;
-public static class NidaimeCut {
+public static class NidaimeCut2 {
   [StructLayout(LayoutKind.Sequential)] struct PBI { public IntPtr a; public IntPtr b; public IntPtr c; public IntPtr d; public IntPtr id; public IntPtr parent; }
   [DllImport("ntdll.dll")] static extern int NtQueryInformationProcess(IntPtr h, int c, ref PBI p, int l, out int r);
   static int Parent(Process p) { try { PBI b = new PBI(); int r; if (NtQueryInformationProcess(p.Handle, 0, ref b, Marshal.SizeOf(b), out r) != 0) return -1; return b.parent.ToInt32(); } catch { return -1; } }
@@ -162,7 +187,10 @@ public static class NidaimeCut {
   public static volatile int Child = 0;
   public static DateTime Since = DateTime.MinValue;
   public static DateTime T0 = DateTime.Now;
-  public static void Arm(int ms, string log, string lk, string om, string shownMin) { logP = log; lockP = lk; omP = om; shown = shownMin; T0 = DateTime.Now; t = new Timer(Fire, null, ms, Timeout.Infinite); }
+  public static volatile int FreeStart = -1;
+  public static volatile int FreeMin = -1;
+  static string ikiLogP, restP;
+  public static void Arm(int ms, string log, string lk, string om, string shownMin, string ikiLog, string restF) { logP = log; lockP = lk; omP = om; shown = shownMin; ikiLogP = ikiLog; restP = restF; T0 = DateTime.Now; t = new Timer(Fire, null, ms, Timeout.Infinite); }
   static void W(string m) { try { File.AppendAllText(logP, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + m + "\r\n"); } catch {} }
   static void Stop(int top) {
     Process[] all = Process.GetProcesses();
@@ -185,24 +213,30 @@ public static class NidaimeCut {
       double wall = Math.Floor((DateTime.Now - T0).TotalSeconds);
       if (File.Exists(omP)) File.AppendAllText(omP, at + "\t" + DateTime.UtcNow.AddHours(9).ToString("yyyy-MM-ddTHH:mm:ss") + "+09:00\trun-cut\t\t\t\t" + wall + "\t\t" + me + "\n");
     } catch {}
+    // w1042c fix 5: the same 13 columns as the script's end row (t free_mb loop paper claude_n matsu ms
+    //   stage free_start free_min run_min outcome rest_n), outcome run-cut
+    try {
+      if (File.Exists(ikiLogP)) {
+        string rn = ""; try { if (File.Exists(restP)) rn = File.ReadAllText(restP).Trim(); } catch {}
+        string rm = Math.Round((DateTime.Now - T0).TotalMinutes, 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        string[] er = { DateTime.UtcNow.AddHours(9).ToString("yyyy-MM-ddTHH:mm:ss") + "+09:00", "", "", "", "", "", "", "end",
+                        FreeStart >= 0 ? FreeStart.ToString() : "", FreeMin >= 0 ? FreeMin.ToString() : "", rm, "run-cut", rn };
+        File.AppendAllText(ikiLogP, String.Join("\t", er) + "\n");
+      }
+    } catch {}
     Environment.Exit(3);
   }
 }
 '@ -ErrorAction Stop
     Add-Type -Path $cdll -ErrorAction Stop
   }
-  [NidaimeCut]::Arm([int]$runMaxMs, $log, $lock, (Join-Path $Root 'iki\iki-omosa.tsv'), ([string][int]($runMaxMs / 1000) + ' s'))
+  [NidaimeCut2]::Arm([int]$runMaxMs, $log, $lock, (Join-Path $Root 'iki\iki-omosa.tsv'), ([string][int]($runMaxMs / 1000) + ' s'), (Join-Path $Root 'iki\iki-log.tsv'), (Join-Path $Root 'nidaime-rest.txt'))
+  $armSw = [Diagnostics.Stopwatch]::StartNew()
 } catch { Log ('run-cut not armed: ' + $_.Exception.Message) }
 
 # w1042: the "alive" sheet (iki/iki.json + iki/iki-log.tsv), script only, never stops this run
 try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root } catch {}
 
-# ---- w1042 tashi 5-2: free memory first, before any gh call ----
-#   22:45 the second machine had 194 MB free and four runs in a row ended "list-failed shigoto" before
-#   the 600 MB gate (which stood after the listings) was ever reached. Under 600 MB now: no gh, no
-#   lock, no claude; one log line; the next 10-minute run looks again. -1 (could not read) goes on.
-$headMb = Get-FreeMb
-if ($headMb -ge 0 -and $headMb -lt 600) { Log ('low-mem ' + $headMb + 'MB skip (head, before gh)'); exit 0 }
 
 
 # ---- w1039 (7): outside fall ----
@@ -224,6 +258,7 @@ function Soto-Ochi([string]$why) {
   $script:inSoto = $true
   [IO.File]::AppendAllText($retry, ('#soto ' + $n + "`r`n"), $U8)
   $cnt = @(Get-Content -LiteralPath $retry -Encoding UTF8 | Where-Object { $_ -eq ('#soto ' + $n) }).Count
+  $script:outcome = 'soto'
   Log ('soto-ochi ' + $W_SOTO + ' ' + $n + ' (' + $cnt + '/' + $SOTO_MAX + '): ' + $why)
   if ($cnt -ge $SOTO_MAX) {
     $t = '# kekka ' + $n + "`n`n" + (Get-Date -Format 'yyyy-MM-dd HH:mm') + ' / machine: second' + "`n`n" + $W_OCHITA + ': ' + $W_SOTO + ' x' + $cnt + ' (' + (Hide-Private $why) + ')' + "`n" + (Get-Partial $n)
@@ -375,6 +410,9 @@ function Invoke-CimCut([string]$what, [string]$code) {
   if (-not $h.AsyncWaitHandle.WaitOne($CutSec * 1000)) {
     Log ($what + ' CUT after ' + $CutSec + ' s: this run does nothing more')
     try { [void]$ps.BeginStop($null, $null) } catch {}
+    # w1042c fix 5: the boot-time read is outside the try / finally, so the end row is written here
+    #   (End-Row writes once per run, so a call inside the try does not give two rows)
+    $script:outcome = 'cim-cut'; End-Row
     Soto-Ochi ($what + ' CUT after ' + $CutSec + ' s')
   }
   $o = $null
@@ -384,6 +422,21 @@ function Invoke-CimCut([string]$what, [string]$code) {
   if ($null -eq $o -or $o.Count -eq 0 -or $bad) { Log ($what + ' done (no value)'); return $null }
   Log ($what + ' done')
   return $o[0]
+}
+# w1042c (tashi 7-6): name lookup and TCP connect of the API host, each in its own runspace cut at
+#   20 s (same shape as Invoke-CimCut). Proof run: env NIDAIME_NET_HOST stands for the host.
+function Measure-Net {
+  $hostN = 'api.github.com'; if ($env:NIDAIME_NET_HOST) { $hostN = $env:NIDAIME_NET_HOST }
+  $code = '$h = "' + $hostN + '"; $sw = [Diagnostics.Stopwatch]::StartNew(); $a = $null; try { $a = [Net.Dns]::GetHostAddresses($h) } catch { }; $d = $sw.ElapsedMilliseconds; ' +
+          'if (-not $a) { return "dns fail " + $d + " ms" }; $sw.Restart(); $t = New-Object Net.Sockets.TcpClient; $ok = $false; ' +
+          'try { $ok = $t.ConnectAsync($a[0], 443).Wait(20000) } catch { }; $c = $sw.ElapsedMilliseconds; try { $t.Close() } catch { }; ' +
+          'return ("dns " + $d + " ms, tcp " + $(if ($ok) { [string]$c + " ms" } else { "fail " + $c + " ms" }))'
+  try {
+    $ps = [powershell]::Create(); [void]$ps.AddScript($code); $h = $ps.BeginInvoke()
+    if (-not $h.AsyncWaitHandle.WaitOne(45000)) { try { [void]$ps.BeginStop($null, $null) } catch {}; return 'dns+tcp not back in 45 s' }
+    $o = @($ps.EndInvoke($h)); $ps.Dispose()
+    if ($o.Count -gt 0) { return [string]$o[0] } else { return 'dns+tcp no value' }
+  } catch { return ('dns+tcp not measured: ' + $_.Exception.Message) }
 }
 # A gh call runs as its own process with stdout / stderr in files. Returns @{ Code; Out; Err }.
 # Not back after GhSec s -> killed, CUT, exit.
@@ -400,15 +453,30 @@ function Invoke-GhCut([string]$what, [string[]]$a) {
   # nidaime-gh.out / .err are left in place (not removed): the next call overwrites them, and the
   #   last pair shows what gh said when a run stood still or fell.
   $oF = Join-Path $Root 'nidaime-gh.out'; $eF = Join-Path $Root 'nidaime-gh.err'
+  # w1042c (tashi 7-6): the FIRST gh of a run was slow (23:35 cut at 120 s, 23:43 112 s, the next one
+  #   2 s). Its time is split: name lookup (DNS) and TCP connect of the API host, measured right
+  #   before it (each cut at 20 s, no WMI), the process start (spawn) and the whole call.
+  $first = -not $script:ghSeen; $script:ghSeen = $true
+  $net = ''
+  if ($first) { $net = Measure-Net }
+  $swg = [Diagnostics.Stopwatch]::StartNew()
   $p = Start-Process -FilePath $ghFile -ArgumentList $q -NoNewWindow -PassThru `
        -RedirectStandardOutput $oF -RedirectStandardError $eF
   $null = $p.Handle   # keep the handle, or ExitCode comes back empty
+  $spawnMs = $swg.ElapsedMilliseconds
   if (-not $p.WaitForExit($GhSec * 1000)) {
     try { $p.Kill() } catch {}
+    if ($first) { Log ('gh-split ' + $what + ': ' + $net + ', spawn ' + $spawnMs + ' ms, whole call CUT at ' + $swg.ElapsedMilliseconds + ' ms') }
+    if ($script:ghSoft) {
+      # w1042c (tashi 7-7/8): a listing / alive-sheet put that is cut does not end the run
+      Log ($what + ' CUT after ' + $GhSec + ' s (soft: the run goes on)')
+      return @{ Code = -9; Out = @(); Err = 'CUT'; Cut = $true }
+    }
     Log ($what + ' CUT after ' + $GhSec + ' s: this run does nothing more')
     Soto-Ochi ($what + ' CUT after ' + $GhSec + ' s')
   }
   $p.WaitForExit()
+  if ($first) { Log ('gh-split ' + $what + ': ' + $net + ', spawn ' + $spawnMs + ' ms, whole call ' + $swg.ElapsedMilliseconds + ' ms') }
   $out = ''; $err = ''
   try { $out = [IO.File]::ReadAllText($oF, $U8) } catch {}
   try { $err = [IO.File]::ReadAllText($eF, $U8) } catch {}
@@ -470,18 +538,203 @@ function Put-Text([string]$path, [string]$text, [string]$msg) {
 }
 
 # w1042: put iki/iki.json and iki/iki-log.tsv (only its header + last 500 lines) on branch nidaime
+#   w1042c (tashi 7-8): soft (a cut does not end the run). The rows stay in the local iki-log.tsv, so a
+#   put that failed is carried by the next put that goes through (it sends the last 500 rows);
+#   iki/iki-pending.txt counts the puts that did not go through since the last good one.
 function Push-Iki {
-  $ij = Join-Path $Root 'iki\iki.json'; $il = Join-Path $Root 'iki\iki-log.tsv'
-  if (Test-Path -LiteralPath $ij) {
-    $t = ''; try { $t = [IO.File]::ReadAllText($ij, $U8) } catch { $t = '' }
-    if ($t) { if (Put-Text 'iki/iki.json' $t 'iki') { Log 'put iki/iki.json' } else { Log 'put-failed iki/iki.json' } }
+  $ij = Join-Path $Root 'iki\iki.json'; $il = Join-Path $Root 'iki\iki-log.tsv'; $pf = Join-Path $Root 'iki\iki-pending.txt'
+  $pend = 0; if (Test-Path -LiteralPath $pf) { try { $pend = [int](([IO.File]::ReadAllText($pf)).Trim()) } catch { $pend = 0 } }
+  $script:ghSoft = $true
+  $okAll = $true
+  try {
+    if (Test-Path -LiteralPath $ij) {
+      $t = ''; try { $t = [IO.File]::ReadAllText($ij, $U8) } catch { $t = '' }
+      if ($t) { if (Put-Text 'iki/iki.json' $t 'iki') { Log 'put iki/iki.json' } else { $okAll = $false; Log 'put-failed iki/iki.json' } }
+    }
+    if ($okAll -and (Test-Path -LiteralPath $il)) {
+      $ls = @()
+      try { $ls = @(Get-Content -LiteralPath $il -Encoding UTF8 -TotalCount 1) + @(Get-Content -LiteralPath $il -Encoding UTF8 -Tail 500) } catch { $ls = @() }
+      if ($ls.Count -gt 1 -and $ls[1] -eq $ls[0]) { $ls = @($ls | Select-Object -Skip 1) }   # short file: header read twice
+      if ($ls.Count -gt 0) {
+        if (Put-Text 'iki/iki-log.tsv' (($ls -join "`n") + "`n") 'iki') { Log ('put iki/iki-log.tsv (' + ($ls.Count - 1) + ' rows' + $(if ($pend -gt 0) { ', carries ' + $pend + ' put(s) that did not go through' } else { '' }) + ')') }
+        else { $okAll = $false; Log 'put-failed iki/iki-log.tsv' }
+      }
+    }
+  } finally { $script:ghSoft = $false }
+  try { [IO.File]::WriteAllText($pf, [string]$(if ($okAll) { 0 } else { $pend + 1 }), $U8) } catch {}
+}
+
+# ---- w1042c (tashi 6): low memory does not stop the work at once ----
+#   The user (23:41): stopping at once for low memory leaves no work done. So, before any gh call:
+#   (2) make room first: close ONLY (a) Edge when NO Edge process has a window (as kekka/0018) and
+#       (b) this script's own left-over claude -p (recorded in nidaime-children.txt with its start
+#       time) whose runner (the run that started it) is gone, with its children started after it.
+#       Never: the black window, the remote screen, Defender, McAfee, anything with a window, any
+#       claude not recorded here (a name list below refuses them even if a record pointed at them).
+#   (3) measure again: MEM_WAIT_N times, MEM_WAIT_SEC apart. Back over the gate -> the whole list.
+#       Not back but over MEM_HARD_MB -> light papers only (first lines hold <!-- karui --> or
+#       <!-- yomu-dake -->; any other paper counts heavy and waits in the list, the list goes on).
+#       Why this mark: yomu-dake already means "only read and write the answer", and the first
+#       machine writes it; an unmarked paper may do more, so it is the safe side to call it heavy.
+#   (5) under MEM_HARD_MB even after that: make room and measure again (MEM_ROUNDS rounds in this run,
+#       not the next 10-minute run). Still under: "rest", nidaime-rest.txt counts rests in a row (0
+#       again when a paper is taken); iki.json shows it.
+#   (4) the numbers are the lines below; nidaime-mem.txt (one line "gate=500 hard=250") overrides them,
+#       so they can be lowered to what iki-log.tsv shows without touching this script.
+#   (tashi 9-2) a swing of a few MB around the gate (00:2x: 605 MB at the head, 598 MB after the lists)
+#       does not change anything: free memory counts as "over the gate" from MEM_GATE_MB - MEM_SLACK_MB.
+#       The rest rule (under MEM_HARD_MB after MEM_ROUNDS rounds) is not changed by this.
+#   (tashi 9-1) a run that rests still writes and puts the alive sheet (see Rest-Now): it uses gh only,
+#       never claude.
+$MEM_GATE_MB = 600
+$MEM_HARD_MB = 250
+$MEM_SLACK_MB = 30
+$MEM_WAIT_N = 3
+$MEM_ROUNDS = 2
+$memF = Join-Path $Root 'nidaime-mem.txt'
+if (Test-Path -LiteralPath $memF) {
+  try {
+    $ml = [IO.File]::ReadAllText($memF)
+    if ($ml -match 'gate\s*=\s*([0-9]+)') { $MEM_GATE_MB = [int]$Matches[1] }
+    if ($ml -match 'hard\s*=\s*([0-9]+)') { $MEM_HARD_MB = [int]$Matches[1] }
+    if ($ml -match 'slack\s*=\s*([0-9]+)') { $MEM_SLACK_MB = [int]$Matches[1] }
+  } catch {}
+}
+$MEM_OK_MB = $MEM_GATE_MB - $MEM_SLACK_MB   # "over the gate" from here (570 with the defaults)
+$kidsF = Join-Path $Root 'nidaime-children.txt'
+$restF = Join-Path $Root 'nidaime-rest.txt'
+$script:outcome = 'none'; $script:mode = 'full'
+function Get-RestN { if (Test-Path -LiteralPath $restF) { try { return [int](([IO.File]::ReadAllText($restF)).Trim()) } catch {} }; return 0 }
+function Set-RestN([int]$n) { try { [IO.File]::WriteAllText($restF, [string]$n, $U8) } catch {} }
+function Get-Procs {
+  # [pscustomobject]{ Id; Ppid; Name; Win (has a window); Ticks (start, UTC ticks or 0); Sess (session id) }
+  if ($env:NIDAIME_FAKE_PROCS) { $fj = ConvertFrom-Json ([IO.File]::ReadAllText($env:NIDAIME_FAKE_PROCS, $U8)); return ,@($fj) }
+  try { [void](Get-TreeCpu $PID (Get-Date)) } catch {}   # loads IkiPar
+  $o = @()
+  foreach ($p in [Diagnostics.Process]::GetProcesses()) {
+    $pp = -1; try { $pp = [IkiPar]::Parent($p.Handle) } catch { $pp = -1 }
+    $tk = 0; try { $tk = $p.StartTime.ToUniversalTime().Ticks } catch { $tk = 0 }
+    $w = $false; try { $w = ($p.MainWindowHandle -ne [IntPtr]::Zero) } catch { }
+    $se = -1; try { $se = $p.SessionId } catch { $se = -1 }
+    $o += [pscustomobject]@{ Id = $p.Id; Ppid = $pp; Name = $p.ProcessName; Win = $w; Ticks = $tk; Sess = $se }
   }
-  if (Test-Path -LiteralPath $il) {
-    $ls = @()
-    try { $ls = @(Get-Content -LiteralPath $il -Encoding UTF8 -TotalCount 1) + @(Get-Content -LiteralPath $il -Encoding UTF8 -Tail 500) } catch { $ls = @() }
-    if ($ls.Count -gt 1 -and $ls[1] -eq $ls[0]) { $ls = @($ls | Select-Object -Skip 1) }   # short file: header read twice
-    if ($ls.Count -gt 0) { if (Put-Text 'iki/iki-log.tsv' (($ls -join "`n") + "`n") 'iki') { Log ('put iki/iki-log.tsv (' + ($ls.Count - 1) + ' rows)') } else { Log 'put-failed iki/iki-log.tsv' } }
+  return ,$o
+}
+function Get-MySess {
+  # w1042c fix 2c: the session this run is in (proof run: env NIDAIME_FAKE_SESSION)
+  if ($env:NIDAIME_FAKE_SESSION) { return [int]$env:NIDAIME_FAKE_SESSION }
+  try { return [Diagnostics.Process]::GetCurrentProcess().SessionId } catch { return -2 }
+}
+function Get-NowTicks([int]$id) {
+  # w1042c fix 2b: the start time of process $id RIGHT NOW (UTC ticks), 0 = gone / not readable.
+  #   Proof run: env NIDAIME_FAKE_PROCS_NOW (a second fake list = the machine at stop time), else the
+  #   fake list itself.
+  if ($env:NIDAIME_FAKE_PROCS) {
+    $nf = $env:NIDAIME_FAKE_PROCS; if ($env:NIDAIME_FAKE_PROCS_NOW) { $nf = $env:NIDAIME_FAKE_PROCS_NOW }
+    $fj = ConvertFrom-Json ([IO.File]::ReadAllText($nf, $U8)); $l = @($fj)
+    $hit = @($l | Where-Object { [int]$_.Id -eq $id }); if ($hit.Count -gt 0) { return [long]$hit[0].Ticks } else { return 0 }
   }
+  try { $g = Get-Process -Id $id -ErrorAction Stop; return [long]$g.StartTime.ToUniversalTime().Ticks } catch { return 0 }
+}
+$NEVER = '(?i)^(cmd|conhost|powershell|pwsh|wscript|explorer|dwm|csrss|winlogon|lsass|services|svchost|msmpeng|nissrv|mpdefendercoreservice|securityhealth.*|remoting.*|mc.*|mfe.*|mmsshost|modulecoreservice|.*mcafee.*)$'
+function Stop-One($q, [string]$why) {
+  if ($q.Id -eq $PID -or $q.Id -le 4) { return $false }
+  if ([string]$q.Name -match $NEVER) { Log ('room: refused ' + $q.Name + ':' + $q.Id + ' (never closed)'); return $false }
+  # w1042c fix 2b: right before the stop, the process must still have the start time seen in the list
+  #   (a number used again by another process in between is not closed)
+  $nt = Get-NowTicks ([int]$q.Id)
+  if ([long]$q.Ticks -le 0 -or $nt -ne [long]$q.Ticks) { Log ('room: left ' + $q.Name + ':' + $q.Id + ' (start time changed or gone: ' + $q.Ticks + ' -> ' + $nt + ')'); return $false }
+  if ($env:NIDAIME_FAKE_PROCS) { Log ('room: (fake) would stop ' + $q.Name + ':' + $q.Id + ' ' + $why); return $true }
+  try { Stop-Process -Id $q.Id -Force -ErrorAction Stop; Log ('room: stopped ' + $q.Name + ':' + $q.Id + ' ' + $why); return $true } catch { return $false }
+}
+function Make-Room([switch]$LeftOnly) {
+  # -LeftOnly (w1042c fix 3): only (b), the left-over claude -p, whatever the free memory is
+  $ps = Get-Procs; $n = 0
+  $alive = @{}; foreach ($q in $ps) { $alive[[int]$q.Id] = $q }
+  # (a) Edge without any window, in THIS run's session only (w1042c fix 2c: a task started in another
+  #     session sees the user's Edge with MainWindowHandle 0 too, so other sessions are never touched)
+  $mySess = Get-MySess
+  $edgeAll = @($ps | Where-Object { $_.Name -eq 'msedge' })
+  $edge = @($edgeAll | Where-Object { $null -ne $_.Sess -and [int]$_.Sess -eq $mySess })
+  if ($LeftOnly) { $edge = @() }
+  elseif ($edgeAll.Count -gt $edge.Count) { Log ('room: ' + ($edgeAll.Count - $edge.Count) + ' edge process(es) in another session, left alone') }
+  if ($edge.Count -gt 0) {
+    if (@($edge | Where-Object { $_.Win }).Count -gt 0) { Log ('room: edge has a window (' + $edge.Count + ' processes), left alone') }
+    else {
+      $ids = @{}; foreach ($q in $edge) { $ids[[int]$q.Id] = 1 }
+      $kids = @($edge | Where-Object { $ids.ContainsKey([int]$_.Ppid) }); $tops = @($edge | Where-Object { -not $ids.ContainsKey([int]$_.Ppid) })
+      foreach ($q in @($kids + $tops)) { if (Stop-One $q '(edge, no window)') { $n++ } }
+    }
+  }
+  # (b) own left-over claude -p: "claudePid|claudeTicks|runnerPid|runnerTicks" per line
+  if (Test-Path -LiteralPath $kidsF) {
+    $keep = @()
+    foreach ($l in @(Get-Content -LiteralPath $kidsF -Encoding UTF8)) {
+      $f = $l -split '\|'; if ($f.Count -lt 4) { continue }
+      $c = $alive[[int]$f[0]]
+      if (-not $c -or [string]$c.Ticks -ne $f[1]) { continue }            # gone (or the id is someone else now): drop the line
+      $r = $alive[[int]$f[2]]
+      if ($r -and [string]$r.Ticks -eq $f[3]) { $keep += $l; continue }   # its run is still there: not a left-over
+      if ([string]$c.Name -ne 'claude' -or $c.Win) { $keep += $l; continue }
+      # its children started after it, deepest first, then the claude
+      $order = @(); $lvl = @($c); $seen = @{ [int]$c.Id = 1 }
+      for ($d = 0; $d -lt 20 -and $lvl.Count -gt 0; $d++) {
+        $nx = @()
+        # w1042c fix 2a: a child must have started at or after ITS parent $x (as Get-Tree, w1039d)
+        foreach ($x in $lvl) { foreach ($k in @($ps | Where-Object { $_.Ppid -eq $x.Id -and [long]$_.Ticks -ge [long]$x.Ticks -and -not $seen.ContainsKey([int]$_.Id) })) { $seen[[int]$k.Id] = 1; $nx += $k; $order = @($k) + $order } }
+        $lvl = $nx
+      }
+      foreach ($k in $order) { if ($k.Win) { continue }; if (Stop-One $k '(child of a left-over claude -p)') { $n++ } }
+      if (Stop-One $c '(left-over claude -p, its run is gone)') { $n++ }
+    }
+    try { [IO.File]::WriteAllText($kidsF, $(if ($keep.Count -gt 0) { ($keep -join "`r`n") + "`r`n" } else { '' }), $U8) } catch {}
+  }
+  Log ('room: ' + $n + ' process(es) closed' + $(if ($LeftOnly) { ' (left-over claude -p only)' } else { '' }))
+}
+function Wait-Mem([int]$line = $MEM_OK_MB) {
+  $m = Get-FreeMb
+  for ($i = 1; $i -le $MEM_WAIT_N -and $m -lt $line; $i++) {
+    if ($MemWaitSec -gt 0) { Start-Sleep -Seconds $MemWaitSec }
+    $m = Get-FreeMb
+    Log ('free-mem again ' + $m + 'MB (' + $i + '/' + $MEM_WAIT_N + ')')
+  }
+  return $m
+}
+function Add-KeptKekka([string]$n) { $f = Join-Path $Root 'nidaime-list-kekka.txt'; if (Test-Path -LiteralPath $f) { try { [IO.File]::AppendAllText($f, ($n + "`r`n"), $U8) } catch {} } }
+function Is-Light([string]$t) {
+  if (-not $t) { return $false }
+  $top = (@($t -split "`r?`n" | Select-Object -First 3) -join ' ')
+  return ($top -match '<!--\s*(karui|yomu-dake)\s*-->')
+}
+$script:endDone = $false
+function End-Row {
+  if ($script:endDone) { return }; $script:endDone = $true   # one end row per run
+  try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Stage end -RunWallS ((Get-Date) - $runT0).TotalSeconds -RunSwS $runSw.Elapsed.TotalSeconds -FreeStart $(if ($null -ne $script:freeStart) { $script:freeStart } else { -1 }) -FreeMin $(if ($null -ne $script:freeMin) { $script:freeMin } else { -1 }) -Outcome $script:outcome -RestN (Get-RestN) } catch {}
+}
+function Rest-Now([string]$why) {
+  $rn = (Get-RestN) + 1; Set-RestN $rn
+  $script:outcome = 'rest'
+  Log ('rest ' + $why + ' (rests in a row: ' + $rn + ')')
+  # w1042c fix 1b: the alive sheet was written before this rest (rest_n one behind) and a resting run
+  #   called no gh, so the branch kept an old sheet: write it again now and put it (soft; a put that
+  #   does not go through is counted in iki/iki-pending.txt and carried by the next good one)
+  try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Stage rest } catch {}
+  Push-Iki
+}
+$m0 = Get-FreeMb
+# fix 9-2 (2nd): a run that was over the line at the head keeps a band at the claude gate: there the
+#   line is MEM_OK_MB - MEM_SLACK_MB (540), so 575 at the head and 566 before claude changes nothing
+$script:gateMb = $(if ($m0 -lt 0 -or $m0 -ge $MEM_OK_MB) { $MEM_OK_MB - $MEM_SLACK_MB } else { $MEM_OK_MB })
+if ($m0 -ge 0 -and $m0 -lt $MEM_OK_MB) {
+  $m = $m0
+  for ($round = 1; $round -le $MEM_ROUNDS; $round++) {
+    Log ('low-mem ' + $m + 'MB (gate ' + $MEM_GATE_MB + ', hard ' + $MEM_HARD_MB + ', slack ' + $MEM_SLACK_MB + '): make room and measure again, round ' + $round)
+    Make-Room
+    $m = Wait-Mem
+    if ($m -ge $MEM_OK_MB) { Log ('free-mem back ' + $m + 'MB: the whole list'); break }
+    if ($m -ge $MEM_HARD_MB) { $script:mode = 'light'; Log ('free-mem ' + $m + 'MB: light papers only'); break }
+  }
+  if ($m -ge 0 -and $m -lt $MEM_HARD_MB) { Rest-Now ('free-mem ' + $m + 'MB under ' + $MEM_HARD_MB + ' after ' + $MEM_ROUNDS + ' rounds (head, before gh)'); End-Row; exit 0 }
 }
 
 # ---- one at a time ----
@@ -502,23 +755,64 @@ if (Test-Path -LiteralPath $lock) {
 }
 [IO.File]::WriteAllText($lock, [string]$PID, $U8)
 try {
+  # w1042c fix 3: a left-over claude -p of an earlier run (run-cut / killed, recorded in
+  #   nidaime-children.txt, its run gone) is closed first, whatever the free memory is, so a retake
+  #   never runs next to the old one
+  if ((Test-Path -LiteralPath $kidsF) -and ([IO.File]::ReadAllText($kidsF)).Trim()) { Make-Room -LeftOnly }
+  # w1042c (tashi 7-7): a listing that falls or is cut does not throw the run away. It is tried once
+  #   more in this run; still no list -> the lists kept from the last good listing
+  #   (nidaime-list-shigoto.txt / nidaime-list-kekka.txt). From a kept list, a paper already in
+  #   nidaime-done.txt is never taken (no retake, no "ochita twice"): the kept kekka list may be old,
+  #   so done + the lock are what keep a paper from running twice.
+  $lsF = Join-Path $Root 'nidaime-list-shigoto.txt'; $lkF = Join-Path $Root 'nidaime-list-kekka.txt'
+  $script:ghSoft = $true
   $papers = Get-Names 'shigoto'
-  if ($null -eq $papers) { Log 'list-failed shigoto'; exit 0 }
-  $results = Get-Names 'kekka'
-  if ($null -eq $results) { Log 'list-failed kekka'; exit 0 }   # cannot tell what is done: do not start claude
+  if ($null -eq $papers) { Log 'list shigoto again (same run)'; $papers = Get-Names 'shigoto' }
+  $results = $null
+  if ($null -ne $papers) { $results = Get-Names 'kekka'; if ($null -eq $results) { Log 'list kekka again (same run)'; $results = Get-Names 'kekka' } }
+  $script:ghSoft = $false
+  $fromKept = $false; $listState = 'ok'
+  if ($null -eq $papers -or $null -eq $results) {
+    if ((Test-Path -LiteralPath $lsF) -and (Test-Path -LiteralPath $lkF)) {
+      $papers = @(Get-Content -LiteralPath $lsF -Encoding UTF8 | Where-Object { $_ }); $results = @(Get-Content -LiteralPath $lkF -Encoding UTF8 | Where-Object { $_ })
+      $fromKept = $true; $listState = 'kept (listing cut/failed, kept ' + (Get-Item -LiteralPath $lsF).LastWriteTime.ToString('MM-dd HH:mm') + ')'
+      Log ('list-failed twice: using the kept lists (' + $listState + ')')
+    } else {
+      $listState = 'failed (no kept list)'
+      Log 'list-failed shigoto/kekka twice and no kept list'
+      $script:outcome = 'list-failed'
+      try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -ListState $listState } catch {}
+      Push-Iki
+      exit 0
+    }
+  } else {
+    try { [IO.File]::WriteAllText($lsF, (($papers -join "`r`n") + "`r`n"), $U8); [IO.File]::WriteAllText($lkF, (($results -join "`r`n") + "`r`n"), $U8) } catch {}
+  }
   # w1042: the alive sheet once more with the number of waiting papers, then put iki/ on the
-  #   branch (same Put-Text = gh with the time cut; a cut is an outside fall with no paper held)
+  #   branch (w1042c: soft, a cut does not end the run; see Push-Iki)
   $matsuN = @($papers | Where-Object { $_ -like '*.md' -and ($results -notcontains $_) }).Count
-  try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Matsu $matsuN } catch {}
+  try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Matsu $matsuN -ListState $listState } catch {}
   Push-Iki
   $doneList = @(); if (Test-Path -LiteralPath $done) { $doneList = @(Get-Content -LiteralPath $done -Encoding UTF8) }
   $retryList = @(); if (Test-Path -LiteralPath $retry) { $retryList = @(Get-Content -LiteralPath $retry -Encoding UTF8) }
   # w1036: "a result came back" = kekka/<same name> only. No head-number match: extra files
   #   (kekka/<name>-<extra>.md, a "started" note) would look like a result and the paper that
   #   fell mid-run would never be taken again.
-  $pick = $null; $isRetry = $false
+  # w1042c fix 1a: the pick and the memory gate are one pass; a heavy pick with 250-600 MB free turns
+  #   the run to light and picks again (the heavy one waits in the list). Two passes at most.
+  for ($pass = 1; $pass -le 2; $pass++) {
+  $pick = $null; $isRetry = $false; $script:pre = $null; $heavyLater = 0
   foreach ($n in @($papers | Where-Object { $_ -like '*.md' } | Sort-Object)) {
+    $script:pre = $null
     if ($results -contains $n) { continue }
+    if ($fromKept -and ($doneList -contains $n -or $retryList -contains $n)) { continue }   # w1042c: kept list -> never a paper in done
+    if ($script:mode -eq 'light') {
+      # w1042c (tashi 6-3): low memory -> only a light paper; a heavy one waits in the list
+      $tx = Get-Text ('shigoto/' + $n)
+      if ($null -eq $tx) { Log ('light check: could not read ' + $n + ', left for later'); continue }
+      if (-not (Is-Light $tx)) { $heavyLater++; Log ('heavy paper left for later (low memory): ' + $n); continue }
+      $script:pre = $tx
+    }
     if ($doneList -contains $n) {
       # taken before but no result came back (power loss / killed run)
       if ($retryList -contains $n) {
@@ -529,20 +823,45 @@ try {
         if ($null -ne $back) { Log ('result found by direct read ' + $n); continue }
         $st2 = Get-Date -Format 'yyyy-MM-dd HH:mm'
         $t2 = '# kekka ' + $n + "`n`n" + $st2 + ' / machine: second' + "`n`n" + $W_OCHITA + $W_NIDO + "`n" + (Get-Partial $n)   # w1039: how far it got
-        if (Put-Text ('kekka/' + $n) $t2 ('kekka ' + $n)) { Log ('ochita twice ' + $n) } else { Log ('put-failed ochita-twice ' + $n) }
+        if (Put-Text ('kekka/' + $n) $t2 ('kekka ' + $n)) { Log ('ochita twice ' + $n); $results = @($results) + @($n) } else { Log ('put-failed ochita-twice ' + $n) }
         continue
       }
       $pick = $n; $isRetry = $true; break
     }
     $pick = $n; break
   }
-  if (-not $pick) { exit 0 }            # nothing new: claude is NOT started
-  # ---- free memory gate (w1030): under 600 MB -> claude is NOT started, the paper is NOT taken
-  #      (not marked done; the lock is let go in finally), the next 10-minute run tries again.
+  if (-not $pick) {                     # nothing new (or only heavy papers in light mode): claude is NOT started
+    if ($heavyLater -gt 0) { Rest-Now ('only heavy papers waiting (' + $heavyLater + ') and memory is low') }
+    else { Set-RestN 0 }                # w1042c fix 1c: no paper waiting is not a rest
+    exit 0
+  }
+  # ---- free memory gate (w1030; w1042c): read again (the listings took time). Under the gate:
+  #      make room and measure again once; over MEM_HARD_MB with a light paper -> go on; else the
+  #      paper is NOT taken (not marked done; the lock is let go in finally) and the run rests.
   #      Proof run only: env NIDAIME_FAKE_FREE_MB stands for the free memory.
-  $freeMb = Get-FreeMb   # read again here (the listings took time); the first look is at the head
-  Log ('free-mem ' + $freeMb + 'MB')
-  if ($freeMb -lt 600) { Log ('low-mem ' + $freeMb + 'MB skip'); exit 0 }
+  $freeMb = Get-FreeMb
+  Log ('free-mem ' + $freeMb + 'MB (line here ' + $script:gateMb + ')')
+  if ($freeMb -ge 0 -and $freeMb -lt $script:gateMb -and -not ($script:mode -eq 'light' -and $freeMb -ge $MEM_HARD_MB)) {
+    Make-Room
+    $freeMb = Wait-Mem $script:gateMb
+    if ($freeMb -lt $script:gateMb) {
+      if ($freeMb -ge $MEM_HARD_MB) {
+        if ($null -eq $script:pre) { $script:pre = Get-Text ('shigoto/' + $pick) }
+        if (-not (Is-Light $script:pre)) {
+          if ($script:mode -ne 'light') { $script:mode = 'light'; Log ('free-mem ' + $freeMb + 'MB and ' + $pick + ' is heavy: pick again, light papers only (the heavy one waits)'); continue }
+          Rest-Now ('free-mem ' + $freeMb + 'MB and ' + $pick + ' is heavy'); exit 0
+        }
+        $script:mode = 'light'; Log ('free-mem ' + $freeMb + 'MB: ' + $pick + ' is light, goes on')
+      } else { Rest-Now ('free-mem ' + $freeMb + 'MB under ' + $MEM_HARD_MB + ' before claude'); exit 0 }
+    }
+  }
+  break
+  }
+  # w1042c fix 3: with under MinLeftSec left before the run-cut, the paper is not taken (not marked
+  #   done, no retake used up); the next run takes it with a whole run in front of it
+  $leftMs = $runMaxMs - $armSw.ElapsedMilliseconds
+  if ($leftMs -lt $MinLeftSec * 1000) { $script:outcome = 'no-time'; Log ('no time: ' + [int]($leftMs / 1000) + ' s left in this run (under ' + $MinLeftSec + ' s), ' + $pick + ' not taken'); exit 0 }
+  Set-RestN 0
   if ($isRetry) {
     [IO.File]::AppendAllText($retry, ($pick + "`r`n"), $U8)   # mark BEFORE running: one retry only
     Log ('retake ' + $pick + ' (in done, no result)')
@@ -574,18 +893,18 @@ try {
     if ($o6.Trim() -and -not $e6.Trim() -and -not $w6 -and -not $cut6) {
       $st6 = Get-Date -Format 'yyyy-MM-dd HH:mm'
       $t6 = '# kekka ' + $pick + "`n`n" + $st6 + ' / machine: second' + "`n`n" + $W_SUMI + "`n`n" + $o6.TrimEnd() + "`n"
-      if (Put-Text ('kekka/' + $pick) $t6 ('kekka ' + $pick)) { Log ('sumi from out.txt, claude not started ' + $pick) }
+      if (Put-Text ('kekka/' + $pick) $t6 ('kekka ' + $pick)) { $script:outcome = 'sumi'; Add-KeptKekka $pick; Log ('sumi from out.txt, claude not started ' + $pick) }
       else { Soto-Ochi ('put failed (answer from out.txt) ' + $pick) }
       exit 0
     }
   }
 
-  $paper = Get-Text ('shigoto/' + $pick)
+  $paper = $(if ($null -ne $script:pre) { $script:pre } else { Get-Text ('shigoto/' + $pick) })   # w1042c: read once in light mode
   $stamp = Get-Date -Format 'yyyy-MM-dd HH:mm'
   $head  = '# kekka ' + $pick + "`n`n" + $stamp + ' / machine: second' + "`n`n"
   if ($null -eq $paper) {
     [void](Put-Text ('kekka/' + $pick) ($head + $W_OCHITA + ': paper could not be read' + "`n") ('kekka ' + $pick))
-    Log ('ochita read ' + $pick); exit 0
+    $script:outcome = 'ochita'; Log ('ochita read ' + $pick); exit 0
   }
   # first guard only (plain word match, case-insensitive). Japanese words are \u escapes.
   $deny = @(
@@ -629,6 +948,7 @@ try {
   $hit = @($deny | Where-Object { $checkText -match $_ })
   if ($hit.Count -gt 0) {
     [void](Put-Text ('kekka/' + $pick) ($head + $W_UKENAI + ': the paper names the game file / panel / git / push / commit / stable / a branch (first guard, word match)' + "`n") ('kekka ' + $pick))
+    $script:outcome = 'refuse'
     Log ('refuse ' + $pick + $(if ($yomuDake) { ' (yomu-dake)' } else { '' }) + ' hit=' + ($hit -join ' ')); exit 0
   }
 
@@ -652,10 +972,15 @@ try {
     $p = Start-Process -FilePath $exe -ArgumentList $args0 -WorkingDirectory $job -NoNewWindow -PassThru `
          -RedirectStandardInput $promptFile -RedirectStandardOutput $outFile -RedirectStandardError $errFile
     $null = $p.Handle   # keep the handle, or ExitCode comes back empty (Start-Process -PassThru)
-    try { [NidaimeCut]::Since = $since; [NidaimeCut]::Child = $p.Id } catch {}   # w1042 tashi 3-1
+    try { [NidaimeCut2]::Since = $since; [NidaimeCut2]::Child = $p.Id } catch {}   # w1042 tashi 3-1
+    # w1042c (tashi 6-2): record it, so a later run can close it if this run dies and leaves it
+    try { $ct = $p.StartTime.ToUniversalTime().Ticks; $me = [Diagnostics.Process]::GetCurrentProcess(); [IO.File]::AppendAllText($kidsF, ([string]$p.Id + '|' + $ct + '|' + $PID + '|' + $me.StartTime.ToUniversalTime().Ticks + "`r`n"), $U8) } catch {}
     if ($env:NIDAIME_FAKE_THROW_AFTER_START) { throw 'proof run: a throw after Start-Process' }   # proof run only
     $waitWall0 = Get-Date
     $waitMs = $TimeoutMin * 60000; if ($TimeoutSec -gt 0) { $waitMs = $TimeoutSec * 1000 }
+    # w1042c fix 3: the claude wait ends TailSec before the run-cut (room for the kekka put)
+    $capMs = [long]$runMaxMs - $armSw.ElapsedMilliseconds - $TailSec * 1000
+    if ($capMs -lt $waitMs) { $waitMs = [int][Math]::Max(1000, $capMs); Log ('claude wait ' + [int]($waitMs / 1000) + ' s (run-cut at ' + [int]($runMaxMs / 1000) + ' s, ' + $TailSec + ' s kept for the put)') }
     # w1039 (1042-2): wait in steps; cut when nothing moved (out/err size, CPU >= 2 s) for stallMs
     $stallMs = $StallMin * 60000; if ($StallSec -gt 0) { $stallMs = $StallSec * 1000 }
     $stepMs = [Math]::Min(15000, [Math]::Max(500, [int]([Math]::Min($stallMs, $waitMs) / 4)))
@@ -664,6 +989,7 @@ try {
     while ($true) {
       if ($p.WaitForExit($stepMs)) { $ended = $true; break }
       $ms = $sw.ElapsedMilliseconds
+      [void](Get-FreeMb)   # w1042c: keeps the smallest free memory of the run (no WMI)
       $size = 0; foreach ($f in @($outFile, $errFile)) { try { $size += (Get-Item -LiteralPath $f -ErrorAction Stop).Length } catch {} }
       # w1039b: claude.exe AND its children (a tool command runs as a child)
       $cpu = $lastCpu; $cpuHow = 'tree'
@@ -679,16 +1005,16 @@ try {
       # w1039c: with its children started after $since only (a tool command left alone would
       #   hold out.txt / run on); never taskkill /T (see Stop-Tree)
       Stop-Tree $p $since
-      try { [NidaimeCut]::Child = 0 } catch {}   # w1042b: claude is gone, its id may be used again
+      try { [NidaimeCut2]::Child = 0 } catch {}   # w1042b: claude is gone, its id may be used again
       [void]$p.WaitForExit(15000)   # let the killed process let go of out.txt (proof run 6 F3: file was still held)
     }
     else { $p.WaitForExit(); $code = $p.ExitCode }
-    try { [NidaimeCut]::Child = 0 } catch {}   # w1042b: after claude, the run-cut timer stops nothing
+    try { [NidaimeCut2]::Child = 0 } catch {}   # w1042b: after claude, the run-cut timer stops nothing
   } catch {
-    try { [NidaimeCut]::Child = 0 } catch {}   # w1042b: a throw after Start-Process must not leave an id for the run-cut timer
+    try { [NidaimeCut2]::Child = 0 } catch {}   # w1042b: a throw after Start-Process must not leave an id for the run-cut timer
     $why = 'start failed: ' + $_.Exception.Message
   }
-  if ($env:NIDAIME_FAKE_THROW_AFTER_START) { try { Log ('proof child=' + [NidaimeCut]::Child) } catch {} }   # proof run only
+  if ($env:NIDAIME_FAKE_THROW_AFTER_START) { try { Log ('proof child=' + [NidaimeCut2]::Child) } catch {} }   # proof run only
   $ans = ''
   if (Test-Path -LiteralPath $outFile) {
     try { $ans = [IO.File]::ReadAllText($outFile, $U8) }
@@ -713,6 +1039,7 @@ try {
     #   (6) does not put an out.txt that is older than this file.
     try { [IO.File]::WriteAllText($toFile, ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $why + "`r`n"), $U8) }
     catch { Log ('timeout.txt write failed ' + $pick + ': ' + $_.Exception.Message) }
+    $script:outcome = 'timeout'
     Log ('timeout ' + $pick + ' ' + $why + ': kekka not written, left in done' + $(if ($isRetry) { ' (2nd time)' } else { ' (for the retake)' }))
     exit 0
   }
@@ -738,12 +1065,12 @@ try {
   if ($why -or $code -ne 0 -or -not $ans.Trim()) {
     if (-not $why) { $why = 'exit ' + $code + $(if (-not $ans.Trim()) { ', empty answer' } else { '' }) }
     $text = $head + $W_OCHITA + ': ' + $why + "`n"
-    Log ('ochita ' + $pick + ' ' + $why)
+    $script:outcome = 'ochita'; Log ('ochita ' + $pick + ' ' + $why)
   } else {
     $text = $head + $W_SUMI + "`n`n" + $ans.TrimEnd() + "`n"
-    Log ('sumi ' + $pick)
+    $script:outcome = 'sumi'; Log ('sumi ' + $pick)
   }
-  if (-not (Put-Text ('kekka/' + $pick) $text ('kekka ' + $pick))) { Log ('put-failed ' + $pick) }
+  if (-not (Put-Text ('kekka/' + $pick) $text ('kekka ' + $pick))) { Log ('put-failed ' + $pick) } else { Add-KeptKekka $pick }
 } finally {
   # w1039 (3): let go of the lock only while it still holds THIS run's PID (another run may
   #   have taken it over as stale; its lock must stay).
@@ -752,5 +1079,5 @@ try {
   if ($mine -eq [string]$PID) { Remove-Item -LiteralPath $lock -ErrorAction SilentlyContinue }
   elseif ($mine) { Log ('lock left as is (holds pid ' + $mine + ', not mine ' + $PID + ')') }
   # w1042 tashi 3-2: how long this whole run took (wall clock and Stopwatch) -> iki/iki-omosa.tsv
-  try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Stage end -RunWallS ((Get-Date) - $runT0).TotalSeconds -RunSwS $runSw.Elapsed.TotalSeconds } catch {}
+  End-Row   # w1042c: + first / smallest free memory, outcome, rests in a row
 }
