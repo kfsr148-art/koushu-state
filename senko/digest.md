@@ -1,4 +1,4 @@
-# 写した刻 2026-12-25 00:49:31（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-25 00:49:58（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -15,7 +15,57 @@ VAIOの写し：書いた刻 2026-12-25 00:48:30／番地 senko/snap-ring/202612
 雲の落ちた走り：koushu-handan『枠 983：棚 #101（見込みに待つ分を足す）と #100（台詞2冊の突き合わ…』（w848 訳す・要点を WebKit で…・12-24 19:21）
 一番古い待ち：枠 1041（407分待ち）
 
-書いた刻：2026-12-25 00:49:31／読み印：2026-12-24 20:09:06／札 11件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-25 00:49:58／読み印：2026-12-24 20:09:06／札 12件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## ✅ 終わりました（返事不要）｜12-25 00:49
+
+走らせた手：拾い集め＝Sonnet（Sort shelf issues by doability）／書き替え＝Opus（Shelf #131 horidashi to ideas）／書き替え＝Opus（Shelf #130 sampling checks）／書き替え＝Opus（Shelf #129 memory auto-tidy）／書き替え＝Opus（Shelf #128 okiba and push watch）／見極め＝Opus（Re-verify 969 after fix）／見極め＝Opus（Verify frame 986）／見極め＝Opus（Re-verify 969 third time）／書き替え＝Opus（Shelf #132 panel shelf buttons）／書き替え＝Opus（Shelf #126 watch-notify stalls）／書き替え＝Opus（Shelf #125 frame 967 remainder）／書き替え＝Opus（Shelf #124 senko handover sheet）／書き替え＝Opus（Shelf #123 refusals vs receipts）／書き替え＝Opus（Shelf #121 recheck closed frames）／見極め＝Opus（Verify shelf #127 and #124）／拾い集め＝Sonnet（Shelf #120 idea assessment）／見極め＝Opus（Verify shelf #124 and #123）／拾い集め＝Sonnet（Shelf #119 idea assessment）／拾い集め＝Sonnet（Shelf #118 idea assessment）／拾い集め＝Sonnet（Shelf #117 idea assessment）／見極め＝Opus（Second verify of shelf #127）／見極め＝Opus（Third verify of shelf #127）／拾い集め＝Sonnet（Shelf #107 assessment）／拾い集め＝Sonnet（Shelf #106 assessment）／書き替え＝Opus（Build #107's prohibited-list table）／拾い集め＝Sonnet（Shelf #103 assessment）／書き替え＝Opus（Shelf #103 digest fix）／拾い集め＝Sonnet（Shelf #101 assessment）／書き替え＝Opus（Shelf #100 serifu check fix）／書き替え＝Opus（Shelf #101 estimate chaining fix）／見極め＝Opus（Verify shelf #100 pre-push check）／見極め＝Opus（Verify shelf #103 digest fix）／見極め＝Opus（Verify shelf #100 pre-push fix）／見極め＝Opus（Recheck #101 endat and 984 yt fixes）／見極め＝Opus（Recheck shelf #103 digest fix）／拾い集め＝Sonnet（List next shelf items and files）／書き替え＝Opus（Shelf #84 article check）／書き替え＝Opus（Shelf #92 three-point summary）／見極め＝Opus（Verify shelf #92 and #84）／見極め＝Opus（Assess shelf #74）／見極め＝Opus（Assess shelf #75）／見極め＝Opus（Assess shelf #76）／見極め＝Opus（Assess shelf #77）／見極め＝Opus（Assess shelf #104）／見極め＝Opus（Assess shelf #105）／見極め＝Opus（Assess shelf #106）／見極め＝Opus（Assess shelf #107）／見極め＝Opus（Assess shelf #108）／見極め＝Opus（Assess shelf #109）／見極め＝Opus（Assess shelf #110）／見極め＝Opus（Assess shelf #111）／見極め＝Opus（Assess shelf #112）／見極め＝Opus（Second check of shelf #92）／見極め＝Opus（Second check of shelf #84）／見極め＝Opus（Assess shelf #121）／見極め＝Opus（Third check of shelf #84）／見極め＝Opus（Assess shelf #123）／見極め＝Opus（Assess shelf #125）／見極め＝Opus（Assess shelf #127）／見極め＝Opus（Assess shelf #126）／見極め＝Opus（Assess shelf #128）／見極め＝Opus（Assess shelf #129）／見極め＝Opus（Assess shelf #130）／見極め＝Opus（Assess shelf #131）／見極め＝Opus（Assess shelf #132）／見極め＝Opus（Assess shelf #97）／見極め＝Opus（Assess shelf #91）／書き替え＝Opus（Build #75 permission-flag check）／見極め＝Opus（Assess shelf #63）／見極め＝Opus（Assess shelf #88）／拾い集め＝Sonnet（Gather close conditions for #101）／見極め＝Opus（Fourth check of shelf #100 hook）／書き替え＝Opus（Build #129 yume-run exit code fix）／書き替え＝Opus（Build #97 patrol gate fix）／見極め＝Opus（Third check of shelf #92）／見極め＝Opus（Assess shelf #89）／見極め＝Opus（Check the #129 yume-run fix）／見極め＝Opus（Check the #97 patrol gate fix）／書き替え＝Opus（Build #121 plan A）／書き替え＝Opus（Build #123 uketori audit）／書き替え＝Opus（Build #63 simple-mode round button）／見極め＝Opus（Check the #121 and #123 builds）／見極め＝Opus（Second check of #97 patrol fix）／書き替え＝Opus（Build #128 secret scan script）／書き替え＝Opus（Build #131 re-run tests and write w964）／書き替え＝Opus（Shelf 127: build plan A）／見極め＝Opus（Fifth check of #97 and check of #127）／見極め＝Opus（Second check of #127）／見極め＝Opus（Third check of #127）／書き替え＝Opus（Shelf 130: build plan A+C）／見極め＝Opus（Shelf 128: where the scan hangs）／見極め＝Opus（Second check of shelf 130）／書き替え＝Opus（Shelf 112b on a copy of inbox-watch）／見極め＝Opus（First check of shelf 112b）／見極め＝Opus（Third check of shelf 130）／見極め＝Opus（Fourth check of shelf 130）／見極め＝Opus（First check of shelf 128 plan 1）／見極め＝Opus（Fifth check of shelf 130）／見極め＝Opus（Second check of shelf 112b）／見極め＝Opus（Triage the 25 scan hits）／見極め＝Opus（Third check of shelf 112b）／見極め＝Opus（Sixth check of shelf 130）／見極め＝Opus（Seventh check of shelf 130）／書き替え＝Opus（Shelf 91: build on copies）／見極め＝Opus（Eighth check of shelf 130）／見極め＝Opus（First check of shelf 91）／見極め＝Opus（Ninth check of shelf 130）／見極め＝Opus（Tenth check of shelf 130）／見極め＝Opus（Second check of shelf 91）／書き替え＝Opus（Shelf 91 fix 2 on copies）／見極め＝Opus（Third check of shelf 91 fix）／見極め＝Opus（Fourth check of shelf 91 fix）／拾い集め＝Sonnet（待ちの枠 988〜999 の仕分け）／拾い集め＝Sonnet（Sort 40 open shelf issues）／見極め＝Opus（Verify frame 999 YouTube draft）／見極め＝Opus（Verify 13 shelf issues before closing）／書き替え＝Opus（Continue shelf #123 small build）／ほかは窓＝Opus
+枠 983・988（棚を今できる物から回す）：棚 43 件のうち 11 件を 983 で閉じ、#102 は枠 972 の仕上げで閉じた。残り 31 件は開いたまま（#122 は別に外してある）。
+
+番号ごと
+閉じた
+- #76・#77：済み（入れない判定）
+- #84：済み（mawashi の決めに1節・commit c21a358e4a）
+- #100・#101：済み（commit 6d282953b0）
+- #103：済み（945 の札がまとめに出なかった元を直した）
+- #106・#108・#109・#110：済み（調べ・判定だけ）
+- #124：済み（job-sync.js の書き方を直した）
+- #102：済み（枠 972 の仕上げで閉じた）
+
+開いたまま
+- #63：残り：本体の ver.txt が作業の木で 1646・HEAD は 1645（最後の commit 12-19 v1645）。窓は触っていない（誰の作りかけかを確かめてから）。声の部品は未作成
+- #74：残り：丸ごとは合わないという判定。閉じるかが未処理
+- #75：残り：点検の台本は作ったが、本物の所の合格は未見
+- #88：残り：見極め（作る）まで。作った記録は見ていない
+- #89：残り：見極め（小さく作る）まで。作った記録は見ていない
+- #91：残り：案1を写しで作り、裏取り 1 回目の不合格を直した所まで。本物に入った記録は見ていない
+- #92：残り：控え2枚の commit・push と閉じ（報告の「残り」の字。今の状態は見ていない）
+- #97：残り：見極めまで（mimawari-w953.js を直す案）
+- #104・#105：残り：見極め済み。札と閉じが未処理
+- #107：残り：案。本人の「やる」が要る
+- #111・#112：残り：判定は済み。控えへの追加などが窓の手に残る（112b の exit 記録が本物に入ったかは見ていない）
+- #113〜#117・#119・#120：残り：入れない推し。案のまま開いている
+- #118：残り：入れない推し。向こうの手引きと台本は未読
+- #121：残り：跡が無い枠などを裏取りに通す
+- #123：残り：台帳の直しは本物へ入れて監査 0（inbox.txt 12-24 20:06・21:06）。棚は開いたまま
+- #125：残り：裏取り 4 回目、フックの切れの元の測り
+- #126：残り：予定表の優先度の件と、直した後の丸1日の数え直し
+- #127：残り：報告に作りの直しの節あり。本物に入ったかは見ていない
+- #128：残り：1 件（題は裏取り 2 回不合格）
+- #129：残り：条件 5 が不合格。12-24 04:10 の回の結果は見ていない
+- #130：残り：案 A＋C は作った。条件 5（使った分の比べ）はこれから
+- #131：残り：作る物はほぼ無いという判定。閉じが未処理
+- #132：残り：見極めまで
+
+枠の足し
+- 982 の commit と押しを先に：981 の commit c093f1988e は 12-23 07:18 にある。966 の 2 本と GitHub に出たかは見ていない（枠 982 の札の時点では未押し）
+- 988（今すぐ 3 本）：済み。12-23 09:05 に #131・#130・#129 を同時に回した（reports/w989.md。988 の札は 988〜995 の組で出ている）
+
+見た：gh の棚の開き・閉じと閉じのコメント、reports/w983-*.md の見出し・判定・残りの行（全文ではない）、w989.md の頭、札 982・1012・1017・1033・988〜995 の組、git log、ver.txt（作業の木と HEAD）
+見ていない：各報告の全文、枠 983・986・988 の橋の本文（手元で当たらず、頭の行は orders-open.tsv だけ）、開いたままの棚で報告の後に入った直しがあるか、w983sort の仕分けの返し、公開の版
+自分で足した：11 件と 31 件の数え分け（43 は枠 986 の札の数）
+
+条件：棚の今できる
 
 ## 🪟 止まっとるかも：雲の走りが 42 分たっても終わりません（w1041-static376h）｜12-25 00:45
 
