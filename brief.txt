@@ -5,10 +5,10 @@ sNow: 1020 元に合う直しを1つ・前後の刻 (6/8)
 mikomi: 41分 開始 08:48 書いた 10:33 終わり 10:53
 omoteEnd: 10:53 (今の仕事 残り2段（始まり 08:48・見込み 41分（10:33 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 1308.5分＝直近24時間の1枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考…)
 uraEnd: 10:45 (下請け 3本（1本 0.8分＝直近24時間 193本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
-rl: s 26% sr 13:10 w 68%
+rl: s 27% sr 13:10 w 68%
 fable: 0% リセット 12/28 20:00（API 10:35）
 card: 12/24 10:13:34 ✅ 終わりました（返事不要） / 走らせた手：見極め＝Opus（Verify frame 972 conditions）／書き替え＝O…
 ura: 下請け3本動作中（Draft 996 re-r…・1021/1023 fix …・Fix 1019 scrip…）／直近 10:40 972 check fo… 終、10:39 1024 read VA… 終、10:35 1021 triage … 終／雲 走り0・直近 09:37 公開の後の試し 成功、09:36 自…
-reply: 2026-12-24 10:39:41 枠 1017・1018・1019・1020・1022・1024・1021・102…
-replyBody: I've cleared all five inbox items. Each was a helper that had already reported back, or a repeat of the step 7 stall notice, so none needed new work. Nothing else can move until the waits finish: - **
+reply: 2026-12-24 10:42:31 枠 1017・1018・1019・1020・1022・1024・1021・102…
+replyBody: I've found the cause of 枠 1020's slow commits, and the fix is ready to run. **Cause:** the main repository tracks 65,876 files. On every `git` command, git re-checks every file whose time stamp no lon
 wait: 0
