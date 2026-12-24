@@ -1,21 +1,15 @@
-刻: 2026-12-25 00:08:28
+刻: 2026-12-25 00:11:37
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-**Messaging between the two machines works (1046 item 1).** I sent the second machine's Claude a one-line test, and it replied 「受け取った」. That meets the frame's done condition: "one round trip from the first machine to the second."
+Seven helpers are running now. The two new ones are for frame 1045:
+- **Item 1:** list the mistakes that have happened three or more times and that nothing automatic stops yet. It starts from tonight's log review, whose top problem is commands running past their time limit. For each one that a hook can reliably catch, it drafts a hook addition and tests it with fake values. The real hook scripts stay untouched until I've checked the drafts.
+- **Items 3 and 4 (read-only):** which routine steps could move into scripts, and a table of which model each helper role uses compared with the newest models.
 
-So paper 4 can go over by message instead of you pasting the sentence in. Paper 4 installs new scripts on the second machine, so it needs your go-ahead first; a message from me can't stand in for your OK.
-
-The same check answered item 2: this PC runs Claude Code version 2.1.358, new enough for messaging. Helper thinking depth can be set per role or when the helper is started, and the start-time setting wins.
-
-Still running:
-- third machine bug fixes;
-- paper 5 for the second machine;
+Also still running:
+- the third machine's bug fixes;
+- paper 5 for the second machine (paste sentence around 01:00);
 - the 2-helpers fix;
 - the rules table;
 - the panel static check.
 
-**Decision for you:**
-
-| Decision | Recommendation |
-|---|---|
-| Should I message the second machine's Claude to install paper 4 and report back, instead of you pasting the sentence? This puts the new restart task, runner and alive marker on the second machine. | Yes, by message: the paper was reviewed twice and its hashes on the branch are checked. |
+My last message still needs your answer: should I tell the second machine's Claude to install paper 4 by message?
