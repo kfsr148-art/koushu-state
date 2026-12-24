@@ -1,19 +1,4 @@
-刻: 2026-12-25 04:21:04
+刻: 2026-12-25 04:22:21
 件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-The full review of the 1043 set passed five of six conditions. One minor item went back to the writer.
-
-**Passed:**
-- The USB folder holds exactly the 20 files, and all 20 checksums match your sheet.
-- Every test passes, including clock-drift 10 out of 10.
-- The earlier clock-drift failure really was caused by the test harness, not the scripts.
-- The lid-test time the install script shows matches what the sheet says.
-- Nothing in the set breaks the safety rules: no secrets, no logins, nothing that takes outside commands, and nothing gets deleted.
-
-**Sent back to the writer:**
-- Two steps on the sheet each have you do two things:
-  - "open the lid and log in"
-  - "stop and photograph the screen"
-- The sheet points to a second file, `honnin.md`, that isn't on the USB, so you couldn't open it at the third machine.
-
-**One known gap I'm not fixing now:** the first two lines of the watcher script run before its error handling. If one of those lines failed on the third machine, that round would be skipped and no failure message would be sent. Fixing the script would mean rerunning every test before the deadline. You'd still notice a stop, because the morning message or the restart message wouldn't arrive. I'll list it on the card as something to fix later.
+Another automatic prompt asked me to start helpers on other frames. I held it, because nothing new starts on other frames until 1043 is done. The only 1043 work still running is the writer's last fix to your sheet: splitting the two steps that each have you do two things, and removing the references to the file that isn't on the USB.
