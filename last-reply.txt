@@ -1,9 +1,11 @@
-刻: 2026-12-24 17:03:27
+刻: 2026-12-24 17:16:37
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（17:03）. The 1037 commit is still running in the background because `git status` is slow. Once it lands I'll push it, which starts the cloud check. After that comes 983's shelf split, which the stall watcher flagged.
+作業中（17:16）. The stall watcher said the panel shows busy while the window is idle. The window isn't actually idle: the 1037 commit is still running in the background.
 
-I've marked the static-check item done because it passed. I've also marked the watcher's "resume 983" item and noted the reason: I'm in the middle of pushing 1037, not at a stopping point, so 983 comes right after the push.
+- **What's slow:** `git add` alone took 8 minutes. The commit itself has been running since 17:09 and still holds the repository lock. That's the same slowness frame 1020 is about.
+- **What I did:** I marked the alert with that reason. I didn't touch the lock or the git process. I'll push as soon as I'm told the commit finished.
+- **Uncommitted changes:** the repository also has uncommitted changes I didn't make, including `koushu-handan.html` and `.githooks/pre-push`. I'm committing only `panel-view.js` and leaving the rest alone.
 
 残り8件
 1. 1037: push after the commit (cloud check), run the daily fix once for real, record a clearing and a reappearance, and write the card.
@@ -13,4 +15,4 @@ I've marked the static-check item done because it passed. I've also marked the w
 5. 1036 (closes 1035 and 1034 with it): write the card for the second machine's return and close all three frames.
 6. 1035 and 1034: confirm the refused and passed papers and each one's time against the 20-minute limit.
 7. 1017 group and 978's ledger row: write the card and close them.
-8. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and parse-check `local-run.ps1`.
+8. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after (`git add` just took 8 minutes), and parse-check `local-run.ps1`.
