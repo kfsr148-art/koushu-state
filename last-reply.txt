@@ -1,20 +1,16 @@
-刻: 2026-12-24 14:00:56
+刻: 2026-12-24 14:03:57
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-I've sent the helper back to change one thing in the second machine's paper-runner draft. That completion notice is from its first pass; I'm waiting for the second.
+作業中（14:03）. The corrected draft of the second machine's paper runner is with the independent checker, and the inbox is clear.
 
-The first draft covers both changes and parses, but has a hole that would undo the power-loss fix:
-- **The hole:** it counts a paper as returned when any result starts with the same number. The second machine also writes side files, such as a "started" note when it picks up a paper. So a paper cut off mid-run would look returned and never be rerun.
-- **The change:** a result counts only when it has the paper's exact name. The runner always writes results that way, so nothing real is lost.
-
-Two other things from the draft:
-- **Guard words:** a paper marked read-only is still checked, but only for actual command forms such as `git push`, so research that merely mentions git gets through. In the helper's test, a research line about git passed, while `git push origin main` and a `gh api ... -X PUT` call were both refused. Unmarked papers are checked exactly as before. A paper that names `git config` is still refused; the helper kept it that way to stay on the safe side.
-- **Still untested:** nobody has run the actual rerun path or the stale-lock path; only the syntax check has passed. That's for the independent check, next.
+- **The draft:** a paper now counts as returned only when a result has its exact name. That way a paper cut off mid-run gets rerun once instead of being skipped. The draft is 265 lines and still passes the syntax check; nothing has been run.
+- **The independent check:** it compares the draft with the original. It looks at the rerun, the lock handling, what happens when listing results fails, and whether papers without the read-only marker are checked exactly as before. It will also confirm the draft adds no restarts, scheduled-task changes or Defender changes.
+- **Helpers running:** 2, the checker and the helper sorting 984, 999 and 1026.
 
 残り7件
-1. 1036: take the corrected draft, run the independent check, then hand it to the second machine as a paper.
+1. 1036: take the checker's verdict, then hand the runner to the second machine as a paper.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
-3. 1033: take the helper's sorting of 984, 999 and 1026; that helper is still running.
+3. 1033: take the helper's sorting of 984, 999 and 1026.
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 5. 983: work through the 37 shelf items that stay on this machine.
 6. 1034: compare the start and end times on the returned results against the 20-minute limit.
