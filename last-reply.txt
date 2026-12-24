@@ -1,31 +1,25 @@
-刻: 2026-12-24 10:58:50
+刻: 2026-12-24 10:59:53
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025：今：1020 の札
 
-I received 枠 1025 and added it to the current job. It asks for the second machine to run in the same black command window this machine uses, not the blue PowerShell window, and for you not to type anything.
+I've started a read-only helper on 枠 997 (the panel switch and stop button). It's mapping which files each remaining piece touches, so 997 can start right after 996.
 
-**What I found on this machine:**
-- The command window doesn't freeze when clicked because its click-to-select mode (QuickEdit) is switched off for this user. The second machine gets the same setting, with the old value saved first.
-- The three power settings the last check couldn't trace are now recorded in `C:\Users\user\AppData\Local\Temp\claude\s\348859911649\scratchpad\w1019\test\powercfg-3rows.txt`. They match the table: hybrid sleep off, sleep button does nothing, USB suspend on.
+There are now four helpers running, plus the background index refresh for 1020:
 
-**New plan for the second machine:**
-- I'll put a paper, `0004-ireru2.md`, on the second machine's branch. The temporary waiter there picks it up and installs everything from `ireru2.md`.
-- It then starts the black window the same way this machine does, connected under the name koushu-nidaime.
-- To test the restart, it stops only that window's Claude and checks a new one starts within 30 seconds.
-- Only then does it stop the temporary waiter, so only one thing ever picks up papers.
-- The lid-closing and 「続けて」 steps are gone. The screen-off check uses paper 0003's record instead: no sleep, network drop or window loss between 08:26 and 10:27.
+| Helper | Frames | Working on |
+|---|---|---|
+| Setup page rework | 1025 | Rewriting `ireru2.md` for the black window. |
+| Queue fix | 1021 / 1023 | Fixing what the check failed on. |
+| Check | 996 | Checking the panel button drafts. |
+| Read-only prep | 997 | Mapping the files the remaining pieces touch. |
 
-**Queue fix (1021, 1023):** the check failed. It found that the frame currently being worked on can get into the queue, that finished frames never leave it, and that several of the tests hadn't actually been run. The helper is fixing those now.
-
-This job has gone over its token budget; I'll note that on the card.
-
-Nothing for you to do yet. You won't need to send the second machine anything; I'll put the paper on its branch myself once the check passes.
+The inbox is clear.
 
 残り8件
-1. 1019, 1022, 1024 and 1025: rework `ireru2.md` for the black window, check it, publish it and the scripts to the second machine's branch, put paper 0004 there, then write the card from the second machine's result.
-2. 1021 and 1023: fix the check failures, re-check, install, test once on real logs, and write the card.
+1. 1019, 1022, 1024 and 1025: check the reworked `ireru2.md`, publish it and the scripts to the second machine's branch, put paper 0004 there, then write the card from the second machine's result.
+2. 1021 and 1023: re-check the queue fix, install it, test once on real logs, and write the card.
 3. 1020: read the refresh result, compare `git status` times before and after, close step 7, and write the card.
 4. 996: after its check, install the drafts, run `panel-check --static`, commit v375 once git works, and confirm it's public.
-5. 997: after 996, add the panel switch and stop button.
+5. 997: after 996, build the panel switch and stop button from the prep.
 6. 999: build it after 997, keeping the YouTube results out of the public folder.
 7. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
 8. 983, 972 and 978: add #77 to the real list, push, and close it. 972 is waiting for a real red alert. 978 needs the 12-25 05:30 restart checked.
