@@ -1,24 +1,26 @@
-刻: 2026-12-24 11:15:38
+刻: 2026-12-24 11:20:48
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-The fourth check on the second-machine set failed on one real point: the window's name.
-- On this Claude version (2.1.357), `--remote-control koushu-nidaime` doesn't set the name your phone shows. The name comes out like koushu-handan-74, the same pattern as this machine's.
-- Only `--name=` sets it. I'd measured that on 2026-09-12, and this machine's current session file shows the same pattern.
+The 996 panel fixes are drafted in a scratch copy, and tested with stand-in files from button press to inbox.
+- **Buttons now use the working route.** The "ring again" and "let this frame go first" buttons send through the same route as the dig and shelf buttons, since the browser blocks the direct route. In the test, pressing twice sent once, and the inbox got one line.
+- **Urgent frames stay first.** If an urgent frame is waiting, "let this frame go first" now places the frame after it and says so in grey ("急ぎ 999 の後に前へ").
+- **Free memory on the panel header** matches the state file: 3.1 GB at 11:09.
 
-Everything else passed, including no steps for you. Three other points were marked not done, but those are steps that only come after publishing.
+One count didn't match. The header showed 4 helpers. That's what the state file said at 11:13:45, and the header reads that file. A different counter's log said 5 at 11:13:00, 45 seconds earlier. The two count differently and were taken at different moments, so neither is wrong. I'm leaving the header as it is and will list both counts on the card.
 
-**What I changed:**
-- The window script now adds `--name=koushu-nidaime`, on the second machine only. It still uses Windows line endings and plain ASCII.
-- A helper is adding a step to `ireru2.md`: read the window's session file and confirm the name is koushu-nidaime and was set by us. If it isn't, the second machine writes "name not set" instead of "done".
+I can't install it yet: git in the main repository still doesn't save, so nothing can be committed (枠 1020). Three checks are running:
+- the second machine's window name;
+- the queue fix's second pass;
+- why the index never saves (1020).
 
-**枠 1020:** two more status checks after the refresh both hit their 5-minute limit, so the refresh didn't help. The helper reading the index file details is still on it.
+The 1026 helper is also still tracing its two warnings.
 
 残り9件
-1. 1019, 1022, 1024 and 1025: after the name-check step is in, check it once more, publish to the second machine's branch, put paper 0004 there, and write the card from the second machine's result.
-2. 1026: clear the two warnings once their causes are found, and note when each disappeared.
-3. 1020: find why the index never saves, apply a fix that matches the cause, and time it before and after.
-4. 1021 and 1023: re-check the queue fix, install it, test once on real logs, and write the card.
-5. 996: re-check after the fixes, install, run `panel-check --static`, commit v375 once git works, and confirm it's public.
+1. 1019, 1022, 1024 and 1025: if the name check passes, publish to the second machine's branch, put paper 0004 there, and write the card from the second machine's result.
+2. 1021 and 1023: if the second check passes, install into this machine's scripts, test once on real logs, and write the card.
+3. 1026: clear the two warnings once their causes are found, and note when each disappeared.
+4. 1020: find why the index never saves, apply a fix that matches the cause, and time it before and after.
+5. 996: once git works, re-check, install, run `panel-check --static`, commit v375, and confirm it's public.
 6. 997: after 996, build the panel switch and stop button from the prep.
 7. 999: build it after 997, keeping the YouTube results out of the public folder.
 8. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
