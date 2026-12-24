@@ -1,18 +1,24 @@
-刻: 2026-12-24 23:35:36
+刻: 2026-12-24 23:45:39
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The second-machine restart paper is fixed and back with the reviewer for a second check. The helper fixed all five review findings:
-- Stuck-at-startup cases are now killed only when Claude is marked busy, after two checks 2 minutes apart.
-- A process started before its supposed parent is never treated as that parent's child, so a reused process number can't make an unrelated program look like a child.
-- The runner resets its record of which process to kill once Claude ends, and it won't kill any process that started before the round began.
-- Only the runner's own window is ever closed, never your own Claude window.
-- The 26-minute cutoff now starts at the very beginning of each round.
+**Daily log review (1047 item 2): done.**
+- The first review of today's logs found 19 recurring problems. The most frequent: a foreground command runs over its time limit and gets pushed to the background, 17 times today.
+- The review lives only in `~/.claude/furikaeri/`. I added that folder to `~/.claude`'s `.gitignore` so it never reaches the backup repo.
+- I added the review to the once-a-day batch, after backing up the watcher script. In a fake-home test at 06:11, the watcher posted the "review yesterday's log" line once.
 
-On the current files, the restart task passed 29 of 29 tests and the runner passed 6 of 6, all with fake values. I calculated the file hashes myself and they match the helper's: revive 5bef6e7e…, runner 5e9da0b6…, alive marker c51f88ac…, install paper 3125eb7b…. None of the files starts with a byte-order mark.
+**New bridge frame (1042 addition 6):** I wrote the receipt. You asked that the second machine not skip a round just because free memory is low:
+- free up memory first (only windowless Edge and its own orphaned processes);
+- measure again over a short time;
+- start light papers even when memory is low;
+- lower the 600 MB floor based on recorded data.
 
-If the reviewer passes it, I'll put the files on the second machine's branch and write the card. It still hasn't run on the second machine itself.
+The frame lets paper 4 go out first, so after paper 4's last two fixes the same helper takes this on.
 
-Still running:
+**Started (both read-only):**
+- **1046 item 5:** a table of panel buttons and whether the post-deploy test covers each one.
+- **1046 item 6:** whether secret scanning, push protection and Dependabot are on for both public repos. Nothing gets changed.
+
+**Still running:**
 - the third machine's end-to-end test;
-- the daily log review;
+- the last two paper 4 fixes;
 - the panel static check rerun.
