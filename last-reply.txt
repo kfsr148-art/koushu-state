@@ -1,20 +1,21 @@
-刻: 2026-12-24 13:34:16
+刻: 2026-12-24 13:37:52
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-作業中（13:35）. Frame 972 is closed and its card is on the bridge (13:32). A helper is now looking into frame 978.
+作業中（13:38）. Frame 978 turned out to be already done. Its ledger row is still open, though, because I couldn't find a way to close it short of editing the ledger file by hand, which this setup doesn't allow.
 
-- **972 (three leftover alerts):** all three can be closed, and nothing needed fixing. I checked the helper's main evidence myself before writing the card.
-  - **The two "cloud-wait number can't be picked up" alerts from frame 941:** the last time this happened in the cloud-wait log was 12-22 09:07. There were none after that, up to the log's latest entry at 12-24 13:12. The failed-runs list is empty.
-  - **Shelf item 102:** the issue was closed on 12-23. The fix that clears the alert by itself has never been seen working, because the alert hasn't come up again since.
-  - **The frame 946 stall:** it was closed on 12-22 at 18:45, and the same refusal hasn't happened since.
-  - **One thing that looked related but isn't:** the "102" in the stall alert showing now isn't shelf 102. It's a frame number cut short by a 40-character label limit, left over from a different refusal today.
-- **978 (test whether the 05:30 restart gets skipped):** a helper is finding out whether this was already done and, if not, how to test it without waiting for 05:30. It only reads: no restarts and no scheduled-task changes.
+- **978 (test whether the 05:30 restart gets skipped):**
+  - Two cards for it already exist, the later one from 12-24 07:02 with all 3 conditions passed.
+  - The restart ran on 12-23 at 06:00 and on 12-24 at 05:34; Windows' own log shows each shutdown and startup.
+  - I checked both cards and the 12-24 lines of the restart log myself.
+  - The ledger should close the row when the next card goes out.
+- **983 (the shelf):** a helper is sorting the open shelf items into "light reading, fits the second machine" and "needs edits or git, stays here". It will also draft papers for the top 3 second-machine items. That also settles where 983 goes, which 1033 asked me to decide.
 - **Inbox:** nothing open.
 
-残り6件
-1. 978: act on the helper's report.
-2. 1034: compare the start and end times on the results for 0020, 0021 and 0022 against the 20-minute limit.
-3. 1017 stall fix: run the parse check on `local-run.ps1` once a way through the hook exists, or confirm it on the next real local run.
-4. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
-5. 1033 and 1027〜1032: assign 983, 984, 999 and 1026, and write the card from the 0019c result.
-6. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card.
+残り7件
+1. 983: act on the helper's sorting, put the top items on the second machine's branch, and work through the rest here.
+2. 978: close its ledger row with the next card.
+3. 1034: compare the start and end times on the results for 0020, 0021 and 0022 against the 20-minute limit.
+4. 1017 stall fix: run the parse check on `local-run.ps1` once a way through the hook exists, or confirm it on the next real local run.
+5. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
+6. 1033 and 1027〜1032: assign 984, 999 and 1026, and write the card from the 0019c result.
+7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card.
