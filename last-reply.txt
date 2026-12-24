@@ -1,15 +1,23 @@
-刻: 2026-12-24 16:34:08
+刻: 2026-12-24 16:38:26
 件名: 枠 999（12-23 12:1x センコ）：YouTube の要点を、掘り出しと同じ二段の仕分けに通して案に出す、YouTube 用の釦を作る
 
-I've marked frame 999's last two steps, the check and the card, as waiting on its helper. All five steps of 999 now wait on that helper's draft. Nothing new has come in since 16:33.
+作業中（16:37）. The 1037 draft failed its third check, but only on a trade-off I'd accepted. After the 05:30 restart, every collected alert would have moved to fix-now each morning. That would skip the daily fix and show shelf trial-run noise in red, against what you asked for.
 
-作業中（16:34）. Two things are still running: the third check of the smaller 1037 draft, and the 999 YouTube-button draft. Neither is installed. The inbox is clear.
+- **The fix:** if the machine has restarted since the watcher's last output, it's treated as a reboot, not a stall, and nothing moves. If only the watcher stopped, collected alerts still move to fix-now.
+- **Status:** the helper is adding this with a test of both cases, then rerunning everything and keeping the run output. Every other point passed this check. Nothing is installed yet.
+
+**Ledger:**
+- **1033:** its ledger row is closed; its card went out at 15:17. The second machine's results are tracked under 1036.
+- **1038:** now registered as a job. Its first step is waiting on you to start the second machine from its screen.
+- **Current job:** 999 (the YouTube button), with its draft still with the helper.
+
+The inbox is clear.
 
 残り8件
-1. 1037: take the third check's result, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card with the usage line.
+1. 1037: take the restart fix and its test run, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card with the usage line.
 2. 999: take the helper's draft, check it, add it after 1037, run the static panel check, push, confirm the public panel version, and write the card.
-3. 1038: once the second machine returns results, start the self-recovery fixes (items 2 to 4).
-4. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
+3. 1038: waiting on you to start the second machine (close the black window with its ×, press Win+R, then run `schtasks /run /tn ClaudeCodeAtLogon`). After it returns results, do the self-recovery fixes and the install paper.
+4. 1036 (closes 1035 and 1034 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all three frames.
 5. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
 6. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 7. 983: work through the 37 shelf items that stay on this machine.
