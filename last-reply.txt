@@ -1,20 +1,17 @@
-刻: 2026-12-25 08:46:40
-件名: 枠 996（12-23 11:4x センコ）：返事パネルに「今何本走っているかと空きメモリ」の表示と、「止まった枠に鈴を鳴らし直す」釦を足す
+刻: 2026-12-25 08:53:28
+件名: 枠 997：今：裏取り
 
-I still haven't pushed panel v378. The stale `.git/index.lock` in koushu-handan, left over since 06:36, is blocking every commit and push, and I won't delete files without your word.
+Frames 996 and 997 are closed with a bridge card. Panel v378 is finished but not committed or pushed, and the public panel still shows 377. A stale `.git/index.lock` in koushu-handan, left over since 06:36, blocks every commit and push, and I won't delete files without your word.
 
-- **Done but not committed:**
-  - **Panel v378 (frames 996 and 997):** passed its fourth review. All 48 tests pass and the four changed scripts pass the syntax check.
-  - **Three parts sheets in `docs/buhin/`:** explain the panel's "done" button handling, its trouble list, and the line beside the cat.
-- **Frame 1049:** the mystery game prototype is ready to try on your phone at https://claude.ai/artifact/6ofVc4FZUdRYoQHQQWfqY2 (only you can open it). Nothing went into the main game.
-  - In 6,300 machine-played rounds, every round narrowed to a single culprit.
-  - Action points are set to 14, 13 and 12 for the three levels. That is looser than the "twice the shortest" rule from addition 1-4. Using that rule's 8, 6 and 5 instead, a human-like player wins only about 47%, 19% and 13%. I recommend keeping 14, 13 and 12, and changing them is just a number swap.
-- **Frame 992:** closed. Later frames had already replaced it, so nothing needed changing.
-- **Second machine:** two new read-only tasks are queued, one on why the update install failed and one on boot times.
-- **Waiting on you:**
-  - Frame 1038: installing the boot-recovery draft on the second machine, then a restart.
-  - Frame 1043: the USB steps for the third machine.
+- **Panel v378:** passed its fourth review. All 48 tests and the syntax checks pass. It adds the running-helper count, free memory, the "do first" and "put back" buttons, and the dig-out counter with its stop button.
+- **Card:** marks the push as waiting on you because of the lock, and says the public version is still 377. I closed the frames this way to stop the watcher re-sending the same push step every few minutes. The push itself is still owed.
+- **Also waiting on the lock:** the three parts sheets in `docs/buhin/` and the report files.
 
-Once the lock is cleared, I'll commit everything in one go, push panel v378, and check that the public page shows version 378.
+Once the lock is gone, I'll commit everything in one go, push, and check that the public `panel-ver.txt` says 378.
+
+Remaining: 3
+1. index.lock: waiting for your word.
+2. Frame 1038: installing the boot-recovery draft on the second machine, then a restart. That's your hands.
+3. Frame 1043: the USB steps for the third machine. That's your hands.
 
 Want me to delete the stale lock file `.git/index.lock` in the koushu-handan repository so commits and pushes can resume?
