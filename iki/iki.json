@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-24T23:45:32+09:00",
-    "free_mb":  762,
+    "t":  "2026-12-25T00:04:36+09:00",
+    "free_mb":  715,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-24 23:45:30 gh list kekka begin (cut after 120 s)",
+    "last_skip":  "2026-12-25 00:04:32 gh list kekka begin (cut after 120 s)",
     "log_tail":  [
-                     "2026-12-24 23:35:13 soto-ochi 外の落ち (no paper held): gh list shigoto CUT after 120 s",
-                     "2026-12-24 23:43:37 gh list shigoto begin (cut after 120 s)",
-                     "2026-12-24 23:45:29 gh list shigoto done (exit 0)",
-                     "2026-12-24 23:45:30 gh list kekka begin (cut after 120 s)",
-                     "2026-12-24 23:45:32 gh list kekka done (exit 0)"
+                     "2026-12-24 23:52:49 gh put kekka/0023-parallel-shirabe.md done (exit 0)",
+                     "2026-12-25 00:02:49 gh list shigoto begin (cut after 120 s)",
+                     "2026-12-25 00:04:32 gh list shigoto done (exit 0)",
+                     "2026-12-25 00:04:32 gh list kekka begin (cut after 120 s)",
+                     "2026-12-25 00:04:36 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -19,9 +19,9 @@
                "bridge":  "session_012aGgAKV9vcJLDCCLU5sLgM"
            },
     "claude_n":  2,
-    "matsu":  5,
-    "ms":  319,
-    "lap":  "mem=4 loop=221 tail=286 lock=292 log=313 rc=319",
+    "matsu":  4,
+    "ms":  50,
+    "lap":  "mem=3 loop=25 tail=33 lock=39 log=47 rc=50",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
