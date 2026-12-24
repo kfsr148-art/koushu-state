@@ -1,21 +1,18 @@
-刻: 2026-12-24 13:37:52
+刻: 2026-12-24 13:46:01
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-作業中（13:38）. Frame 978 turned out to be already done. Its ledger row is still open, though, because I couldn't find a way to close it short of editing the ledger file by hand, which this setup doesn't allow.
+作業中（13:46）. Three more papers are on the second machine's queue, and its automatic restart is now confirmed to work.
 
-- **978 (test whether the 05:30 restart gets skipped):**
-  - Two cards for it already exist, the later one from 12-24 07:02 with all 3 conditions passed.
-  - The restart ran on 12-23 at 06:00 and on 12-24 at 05:34; Windows' own log shows each shutdown and startup.
-  - I checked both cards and the 12-24 lines of the restart log myself.
-  - The ledger should close the row when the next card goes out.
-- **983 (the shelf):** a helper is sorting the open shelf items into "light reading, fits the second machine" and "needs edits or git, stays here". It will also draft papers for the top 3 second-machine items. That also settles where 983 goes, which 1033 asked me to decide.
+- **983 (the shelf):** a helper sorted the 40 open shelf items. Only 3 suit the second machine: #120 (Parallel), #110 (ORCA) and #89 (the official guide's sections on hooks and where instructions live). I've put them up as papers 0023 to 0025 (commit `6383b65cc`), after checking each against the second machine's guard words. The other 37 either need edits or git here, or only need a decision to close.
+- **Restart test (0019c):** the second machine's black window was stopped on purpose at about 13:11:40. The revive task brought it back by itself at 13:14:30, about 2 minutes 50 seconds later. Only one copy is running, and it's waiting normally, not stuck on a question. This is the result 1027〜1032 was waiting on.
+- **False stall alert:** the alert keeps firing because the file it reads (`step-now.json`) was last written at 12:35 and still names the closed 1020 step. I couldn't find what writes that file, because searching folders hits the same slow file reads behind 1020. Closing the 1017-group job with its card should stop the alert.
 - **Inbox:** nothing open.
 
 残り7件
-1. 983: act on the helper's sorting, put the top items on the second machine's branch, and work through the rest here.
-2. 978: close its ledger row with the next card.
-3. 1034: compare the start and end times on the results for 0020, 0021 and 0022 against the 20-minute limit.
-4. 1017 stall fix: run the parse check on `local-run.ps1` once a way through the hook exists, or confirm it on the next real local run.
+1. 1027〜1032: write the card. Everything except the low-memory items is in: the restart test passed and `ClaudeNidaime` is picking up papers.
+2. 1017 group: write the card and close the job, which should also stop the false stall alert. 978's ledger row closes with this card too.
+3. 983: work through the 37 shelf items that stay on this machine.
+4. 1034: compare the start and end times on the results for 0020 to 0025 against the 20-minute limit.
 5. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
-6. 1033 and 1027〜1032: assign 984, 999 and 1026, and write the card from the 0019c result.
-7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card.
+6. 1033: assign 984, 999 and 1026.
+7. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` from the 1017 stall fix is still to do as well.
