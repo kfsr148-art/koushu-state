@@ -1,24 +1,18 @@
-刻: 2026-12-24 17:33:34
+刻: 2026-12-24 17:35:09
 件名: 枠 983・988：今：棚の一覧を今できる物と待ちに分ける（#122 は外す）
 
-作業中（17:33）. The 999 YouTube-button draft failed its independent review on 2 points, and the fixes are with the drafting helper.
+作業中（17:34）. The 1037 alert split has passed the cloud check and is live: the check-and-deploy run and the test after publishing both succeeded on `e880aea472`.
 
-- **Video titles:** when a summary is moved to the shelf, its title goes into the shelf issue unfiltered. Today's 904 summaries contain no links, so nothing has leaked, but a future title with a link or video number would show up in public. The fix runs titles through the same filter as the summary text.
-- **Placeholder scores:** the 170 placeholder scores look exactly like real ones in the panel and are counted as scored, so nothing would ask for them to be scored properly. The fix I recommended: leave them unscored and show "unscored N", so the window is asked to score them.
-- **Also in the same pass:** the draft is being redone on top of the 1037 change I just pushed. One line clashed, in `panel-view.js`.
+What's left for 1037 is two records that come from the live system:
+- **The daily fix:** it will run on its own for the first time once alerts can be collected, which starts at about 17:48, and the machine is idle.
+- **A reappearance:** an alert that comes back after being cleared, and goes to fix-now.
 
-Everything else passed the review:
-- the existing buttons are unchanged;
-- the sort code is shared with 掘り出し, which still behaves as before;
-- a second press adds only new items;
-- the shelf move was tried with fake data;
-- nothing runs on its own;
-- the version is set in all 5 places.
+I'll write its card once both are logged.
 
-Still running: the 1037 cloud check and the shelf sort (983).
+Still running: the shelf sort (983) and the fixes to the 999 draft.
 
 残り8件
-1. 1037: read the cloud check, then catch the first real daily fix, plus a record of an alert coming back and going to fix-now, and write the card.
+1. 1037: catch the first real daily fix and a record of a reappearance going to fix-now, then write the card.
 2. 983: take the sorted list, close the ones already done, work through the rest one at a time, and write a card for each.
 3. 999: take the fixed draft and have it checked again, install it, score the 170 summaries properly, run the static check, push, confirm the public version 375, and write the card.
 4. 1038: take the `0018z` result. When 0028 comes back, separate the network drops from the 20-minute timeout. Then do the self-recovery fixes, the alive marker and the network wait, and get a record of a real restart while you're at the second machine.
