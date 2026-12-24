@@ -1,33 +1,28 @@
-刻: 2026-12-24 10:06:52
+刻: 2026-12-24 10:19:44
 件名: 枠 1017・1018・1019・1020：commit の上限と v374・二代目の仕事の紙・commit が遅い元
 
-Four helpers are running now, up from two at 10:01. Nothing else can move until they report.
+I found why only 2 helpers were running (枠 1021). Nothing feeds the helper queue: the queue script can take items off but has no way to add them, so every "start the next helper" notice arrived with an empty queue. On top of that, once the count drops to 0 the notice stops coming at all; that's how it sat at 0 from 07:38 to 09:03.
 
-**The four helpers:**
-1. Fixing the 1019 bugs in the scratch copy.
-2. Finding out why the queue stalls at 2 helpers (枠 1021).
-3. Listing what each of the 14 queued or parked frames still needs, and whether a helper can take it.
-4. Drafting the 枠 996 button.
+**Now running (5 helpers):**
+- **Queue fix (1021 and 1023), in a scratch copy:**
+  - put waiting frames into the queue automatically;
+  - keep the notice coming even at 0 helpers;
+  - flag when the second machine hasn't collected a paper after 25 minutes, and raise an alert after 60.
+- **Power settings for the second machine (1022 and 1024):** adding a step to `ireru2.md` that copies this machine's plugged-in settings.
+  - This machine never turns the screen off or sleeps, and the lid and power button do nothing.
+  - Only the plugged-in values change; battery settings stay as they are.
+  - The step records the old values first and says how to put them back.
+- **枠 996:** adding the "let this frame go first" button, which the first draft missed when I compared it against the real frame text.
+- **Backlog:** the next shelf items from 枠 983, and read-only prep for 999.
 
-When the list comes back, I'll put a helper on every frame that can take one.
-
-**1019 check failed:**
-- **Bug:** if fetching the results list fails, the script can run an already-finished paper again.
-- **Leaky filter:** the filter for papers that name the game or panel misses words like 「本体」 and `panel-core.js`.
-- **Not run:** the checker couldn't call `gh` itself to see that `ireru2.md` is on the branch, and the finish-time line wasn't on a card yet.
-
-So far nothing has run on the second machine, so the fixes go in before you send it the sentence. Please hold off on sending it until I say so.
-
-**Other cards:** 972, 992 and 993 are on the bridge. 992 and 993 are done; 972 is still waiting on a real alert.
-
-**Count for the 1021 card:** 2 helpers at 10:01:50 (3,131 MB free), 4 helpers at 10:06:33 (3,146 MB free).
+**Second-machine script (1019):** all five holes are fixed in the scratch copy and its tests pass. One thing to know: the stricter filter would now reject papers 0001 and 0002, but they were already finished under the temporary setup, so they get skipped either way. Paper 0003, the next one waiting, passes. Please still hold off on sending the second machine anything. I'll publish the files and tell you once the power step is in and the whole thing is re-checked.
 
 残り8件
-1. 枠 1019: re-check the fixed script, re-publish both files, and write the card with the finish time.
-2. 枠 1021: put helpers on every queued frame that can take one, fix the cause of the stall, and write the card with the before/after counts.
-3. 枠 1020: confirm the cause with the timing trace on the v375 commit, then apply the paired fix if it's confirmed.
-4. 枠 996: check the draft, run `panel-check --static`, commit v375 with the trace, and confirm it's public.
-5. 枠 997: after 996, add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
-6. 枠 999: resume the parked YouTube summary job.
-7. 枠 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-8. 枠 978 and 棚91: check the 12-25 05:30 restart, and add a line to the "これまで崩れた所" log.
+1. 1019, 1022 and 1024: add the power step to `ireru2.md`, re-check everything, publish to the second machine's branch, and write one card that gives the single sentence you send.
+2. 1021 and 1023: install the queue fix, test it on real logs, and write the card with the before/after helper counts.
+3. 1020: confirm the cause with the timing trace on the v375 commit, then apply the fix if it's confirmed.
+4. 996: review the button drafts, run `panel-check --static`, commit v375, and confirm it's public.
+5. 997: after 996, add the panel switch and stop button.
+6. 999: build it after 997.
+7. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
+8. 978, 972 and 983: check the 12-25 05:30 restart, wait for a real red alert on 972, and continue the 983 shelf items.
