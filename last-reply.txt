@@ -1,30 +1,22 @@
-刻: 2026-12-24 15:16:10
+刻: 2026-12-24 15:18:24
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（15:17）. 1037's revised draft is back, and the independent check is now reading it.
+作業中（15:20）. The 1033 card is posted on the bridge with its table of frame, machine and reason. The checker for 1037 is still running.
 
-- **Revised draft:** `spin`, `statmis` and `bellnoframe` are fix-now again. Their inbox lines and wake-ups work exactly as before. The helper's 37 test items all passed, and none of them wrote to a live file.
-- **What gets collected:** six kinds:
-  - helper-count alerts;
-  - "not running in parallel";
-  - shelf runs;
-  - side jobs;
-  - watcher restarts;
-  - fix jobs already under way.
-- **Before the check:** both drafts pass `node --check`. Neither live script has changed since the copies were made, so they can go in as they are.
-- **What the checker will confirm:**
-  - nothing outside those six can be collected;
-  - collected alerts are still noticed and recorded, just not acted on until the daily fix;
-  - the fix-now actions are unchanged from the original;
-  - the two scripts can't overwrite each other's lines in the shared hold file.
+**What the card says:**
+- **Second machine (read-only research papers):** 1020 as papers 0026 and 0027, 1022 as paper 0022, and 3 of 983's 40 shelf items as papers 0023 to 0025.
+- **This machine:** the other 37 shelf items, 984, 999, 1026, 1034 to 1036 and 1037, because each touches the game, the panel, the watchers or local records.
+- **Held back:** 984 and 999 could each give the second machine one light research paper. I haven't added them because 11 papers are already waiting there. The top-up check will flag it once 1 or fewer are left.
+- **The card builder:** it rejected the first condition line, because the line used the same `｜` mark the builder puts between fields. I reworded that line.
 
-The inbox is clear. The second machine has still sent nothing back since 13:29. The last commit on its branch is mine from 14:35.
+**Ledger:** 1033's only open item is the second machine's results, so its stamp is now on the frame line saved for 1036. When 1036's card goes out, it will close 1033, 1034 and 1035 along with it.
 
-残り7件
+The inbox is clear.
+
+残り6件
 1. 1037: take the checker's verdict, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
-2. 1036 (closes 1035 and 1034 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all three frames.
+2. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
 3. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 5. 983: work through the 37 shelf items that stay on this machine.
-6. 1033: its card is still to write, with the table of frame, machine and reason. 984, 999 and 1026 all stay on this machine.
-7. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
+6. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
