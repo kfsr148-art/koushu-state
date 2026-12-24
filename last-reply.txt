@@ -1,27 +1,26 @@
-刻: 2026-12-24 19:48:11
+刻: 2026-12-24 19:51:08
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-999 is public: `panel-ver.txt` reads 375 and all three cloud runs on `6d282953b0` succeeded. The card is posted.
+The ledger notice was a false alarm: all 8 helpers are still running, so nothing was resumed and 1043's step stays with them. None has returned yet.
 
-Its "real device" line is for you: on the iPhone, the reply panel should show 「YouTube N件」. Pressing it should list the top 10 (score, title, 「棚へ」, YouTube mark) with the rest below, and no video numbers or links in the titles. On the card I also explained the late push: `git add` takes 8–20 minutes on this machine. The watcher's 40-minute alarm also went unnoticed for a while, because I was busy writing bridge receipts.
+New in this turn, the second-machine messaging test for 1039 #104:
 
-**YouTube button:** your press added 904 videos, and 189 ideas are waiting for their second-stage score. A helper is scoring them against today's problems, without moving anything to the shelf.
+- **Sent:** the line 「起きていますか。一言だけ返してください」 went out at 17:52:32 and the tool reported success.
+- **No reply:** nothing came back by 19:50.
+- **Now offline:** the second machine's session is listed as offline. At 17:52 it showed as running. The list doesn't show when it went offline.
+- **What this tells us:** the session list does tell running from offline, and a line can be sent. But no reply came back, and messaging can't wake a window that has gone offline.
 
-**1043 (third machine):** the shared base (the code all six roles run on) is due 20:30. Its status:
-- **Done:** the base itself, the stop/recover role, the leak role, and three more roles (morning note, done-check, missed-alert), all with 0 test failures.
-- **Not yet run on real PowerShell 2.0:** `powershell -Version 2` doesn't start on this machine.
-- **Independent checks:** running on the leak role and on the three new roles. The "something's off" role is still being built.
+The result is saved for the 1039 card.
 
-The repeated stall alarm came from a 9-minute estimate left over from before additions 2–7. It's now 780 minutes, to match 08:30, and the step is marked as handed to helpers.
+The 8 running helpers:
 
-**983 #123 (ledger fix):** passes its tests in a copy, and an independent check is running before it touches the live ledger. One decision is mine on the card: whether frame 981 counts as done. There's no record of a card for it, so I'll leave it open.
-
-**1037:** both remaining conditions are still waiting for real events. The daily batch hasn't run, because nothing is collected right now. No cleared alert has come back yet.
-
-One more helper broke the "don't delete files" rule: the morning/done-check/missed-alert helper deleted its own debug scripts. That goes on the 1043 card.
-
-The inbox is empty. 8 helpers are running:
-- v376 panel fixes and second-machine runner fixes;
-- the 1043 base and its "something's off" role;
-- independent checks on the 1043 leak role, the 1043 three roles, and #123;
-- YouTube scoring.
+| Frame | Work |
+|---|---|
+| 1041 / 997 | v376 panel fixes |
+| 1039 / 1042 | second-machine runner fixes |
+| 1043 | the shared base, due 20:30 |
+| 1043 | the "something's off" role |
+| 1043 | independent check of the leak role |
+| 1043 | independent check of the morning / done-check / missed-alert roles |
+| 983 | independent check of the #123 ledger fix |
+| 999 | scoring the 189 new YouTube ideas |
