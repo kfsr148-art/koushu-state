@@ -1,37 +1,34 @@
-刻: 2026-12-24 18:09:18
+刻: 2026-12-24 18:16:36
 件名: 枠 984・1039：今：#116 の表（もう入っている行／無い）と入れる物
 
-作業中（18:08）. Five new bells came in, two frames and several additions, and all have receipts. One thing needs your hand:
+The check is still running. Its last output was at 18:08, after the part that loads the panel scripts, and it hasn't failed. I'll leave it until the 25-minute limit I gave it.
 
-**The fullscreen fix on the second machine (1038).** The second machine's own rules forbid changing settings, so it refused my paper. No backup was made and its `settings.json` is unchanged. I won't push the same change through another route. To make it start in the classic screen from next time, type `/tui default` in the second machine's window.
+Helper count for 1040's record: 4 helpers plus 1 background job at 18:15. The 4 are the 1040 bundle, the 1038 network wait, the 1041 panel draft, and the 1039 review.
 
-Running now (4 helpers and 1 background job), all on copies or single files:
-- **1040 (your priority):** adding the 71 videos fetched later into the summary bundle, recounting so the total comes to 439, giving reasons for the 8 given up and the 3 with no summary, and picking 3 usable ideas.
-- **1041 and additions 1 to 5:** one panel draft, version 376, built on top of 999. It covers:
-  - the second machine's status beside this machine's;
-  - a "二代目" button that opens the second machine's session;
-  - every progress box and gauge moved into "くわしく";
-  - month and day on every end-time estimate.
+作業中（18:16）. The 5 fixes to the second machine's paper runner (1039, #116) are built and are being reviewed independently before anything goes into an install paper:
+- remove only its own lock;
+- time limits on the network and CIM calls;
+- one retry after a timeout;
+- network and usage-limit failures don't use up the paper (落ちた only after 3 in a row);
+- reuse an answer already on the second machine.
 
-  It goes in after 999 is pushed, all in one release.
-- **1039:** the 5 #116 fixes, on a copy of the second machine's paper runner. The #104 test message went out at 17:52 and has had no reply yet. Delivery was never confirmed.
-- **1038:** the startup draft waits for the network and shows it in the window.
-- **999 plus shelf #101 and #100:** static check, commits and push, running in the background. The static check is taking longer than last time.
-
-Helper count, which 1040's addition asked for: 4 at 18:05 and 4 at 18:08, plus the background push job. I'll record it again at 18:15 and 18:25.
+Four things are still on the builder's or my word:
+- **Builder's choice:** it counts a failure as outside only when Claude exited badly, returned nothing, or returned under 500 characters.
+- **One open issue:** if a CIM call never comes back, the runner itself might not exit. The second machine's 25-minute task limit would stop it.
+- **The reply test:** no reply from the second machine yet, since the 17:52 message.
+- **You:** typing `/tui default` on the second machine is still yours to do.
 
 残り8件
 1. 1040: take the bundle result, commit and push it to the state repository, and write the card.
-2. 999: read the background run, confirm the public panel version is 375, and write the card.
-3. 1041 (additions 1 to 5): take the draft, have it checked, run the static check, push it as version 376 after 999, confirm the public version, and write the card. It also needs the helper counts at 10-minute intervals.
+2. 999: read the background run (the static check is slow), confirm the public panel version is 375, and write the card.
+3. 1041 (additions 1 to 5): take the draft, have it checked, run the static check, push it as version 376 after 999, and write the card. Record the helper count again at 18:25.
 4. 1039 and 1038:
-   - record whether the second machine replied;
-   - get the runner fixes checked and make the install paper;
+   - take the review, make the install paper, and record whether the second machine replied;
    - take the network-wait draft;
-   - you type `/tui default` on the second machine;
+   - you type `/tui default`;
    - when 0028 comes back, separate the network drops from the 20-minute timeout;
-   - get a record of a real restart while you're at the second machine.
-5. 983: confirm the #101/#100 push, decide #123's real fix (in `bridge-ledger.js`), and work through #97, #75, #91 and #132. Write the card.
+   - get a record of a real restart while you're there.
+5. 983: confirm the #101/#100 push, decide #123's real fix, and work through #97, #75, #91 and #132. Write the card.
 6. 1037: catch the first real daily fix and a record of a reappearance going to fix-now, then write the card.
 7. 1036 (closes 1035 and 1034): write the card for the second machine's return and close all three frames.
 8. 1017 group, 978's ledger row, and 1020 (the `git status` slowness fix and the `local-run.ps1` parse check).
