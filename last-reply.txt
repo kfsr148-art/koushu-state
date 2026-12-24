@@ -1,13 +1,4 @@
-刻: 2026-12-24 22:36:13
+刻: 2026-12-24 22:38:28
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The something's-off role passed its review, and its maker is applying the reviewer's three recommendations.
-
-The v376 static check crashed after my guard fix. The check copies `etaLineText` out of the page and runs it in node, where `window` doesn't exist, so my new guard failed there. All four guards now check that `window` exists first. The static check is running again, and the watcher will wake me when it finishes.
-
-In flight:
-- leak watch: the hole where a branch that was never read raises a false leak alarm;
-- something's-off role: the three recommendations;
-- 1042 paper 4: the second machine's restart-when-stuck and logs.
-
-Nothing has been pushed to the main repo yet.
+I've pointed the 1043 step at the leak-watch role's reviewer, which is running its 7th check now. The something's-off role's recommendations, paper 4 for the second machine, and the v376 static check are also still running. I'll take each result as it comes in.
