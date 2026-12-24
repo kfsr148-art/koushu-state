@@ -1,28 +1,22 @@
-刻: 2026-12-24 08:52:37
+刻: 2026-12-24 09:04:04
 件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
 
-I couldn't start 枠 1017 in the job ledger. `job-sync frame-in` refused it with exit 8:
+Two waits are registered and two helpers are running, so I'm pausing here until one of them reports back.
 
-> 今の仕事「枠 1000・998・1001・1002・1003・1004・1005・1006」は急ぎ…札がまだ。急ぎでない枠を上に積まない（急ぎの札の後に frame-in・枠 967）。--force で通す
+- **Commit cap raised:** `~/.claude/git-push.ps1` line 418 now gives a commit 25 minutes (1,500,000 ms) instead of 20 seconds. The backup is `~/.claude/git-push.ps1.bak-20261224-1017`. The script still parses and still has its BOM.
+- **v374 commit:** running detached as pid 7996 (wait `cp374e`, ETA 09:41). It waits for the 2 running git processes to finish, then commits through the existing script; the lock from 07:19 is never touched by hand. Then I'll check the cloud run and whether the public `panel-ver.txt` returns 374.
+- **Bridge:** frames 1018 and 1019 are received. The inbox has 0 open items.
+- **1000–1006 card:** a read-only helper is pulling the conclusions out of the seven existing reports so I can write it. That card has to be out before the ledger will take 1017.
+- **枠 1019 (second machine):** a helper is drafting the job-queue mechanism and `ireru2.md` in a scratch folder only. Nothing goes onto the real files or git until I check its work.
 
-The current job is an urgent bundle (1000–1006) whose card hasn't been written. The ledger won't put a non-urgent frame on top until that card is out. The tool offers `--force`, but I haven't used it, because that would override the ledger's own ordering rule. 枠 1017's "今すぐ" wording came from センコ, not from you, so I'm not treating it as urgent.
-
-So the Stop hook's "start 枠 1017 now" and the ledger's refusal contradict each other. What stays true either way:
-- The receipt is written and the inbox is empty (0 open).
-- v374 is still uncommitted and `git-push.ps1` is unchanged.
-- The public panel is still on 373.
-
-残り9件
-1. 棚91 / 枠 1017: once you answer, commit and push v374 and the three reports, check the public 374, and write the card.
-2. 枠 996: after v374 is in, add the "ring the bell again for a stalled frame" button.
-3. 枠 997: after v374 is in, add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
-4. 枠 999: after v374 is in, start from scratch.
-5. 枠 992 and 993: check whether the receiver restarts were done.
-6. 枠 984: after the next `ClaudeYtList` run, count how many of the 71 still failed.
-7. 枠 972 and 978: close the 972 ledger row and check the 12-25 05:30 restart.
-8. 枠 1000, 1002, 1004, 1005: start the 9 cloud-wait steps again, then write the bundle's card. That card is what unblocks the ledger.
-9. 棚91: add a line to the "これまで崩れた所" log.
-
-Two questions for you:
-- May I back up `~/.claude/git-push.ps1`, raise its commit cap from 20 seconds to about 25 minutes, and then commit and push v374 to the game repo?
-- Should I start 枠 1017 in the ledger with `--force` now, or first finish and card the 1000–1006 bundle?
+残り10件
+1. 枠 1017 / 1018: when the commit finishes, confirm the cloud check and the public 374, then write the card.
+2. 枠 1000–1006: write the bundle card from the helper's findings, then start 1017 in the ledger.
+3. 枠 1019: check the helper's draft, run the dry test, and write the card. It also asks for the time all four parts will be done.
+4. 枠 996: add the "ring the bell again for a stalled frame" button after v374.
+5. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off after v374.
+6. 枠 999: start after v374.
+7. 枠 992 and 993: check whether the receiver restarts were done.
+8. 枠 984: after the next `ClaudeYtList` run, count how many of the 71 still failed.
+9. 枠 972 and 978: close the 972 ledger row and check the 12-25 05:30 restart.
+10. 棚91: add a line to the "これまで崩れた所" log.
