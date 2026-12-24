@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T01:02:41+09:00",
-    "free_mb":  652,
+    "t":  "2026-12-25T01:13:26+09:00",
+    "free_mb":  661,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 01:02:35 gh list kekka begin (cut after 120 s)",
+    "last_skip":  "2026-12-25 01:13:21 gh list kekka begin (cut after 120 s)",
     "log_tail":  [
-                     "2026-12-25 00:56:04 gh put kekka/0026-osoi-shirabe.md done (exit 0)",
-                     "2026-12-25 01:02:30 gh list shigoto begin (cut after 120 s)",
-                     "2026-12-25 01:02:35 gh list shigoto done (exit 0)",
-                     "2026-12-25 01:02:35 gh list kekka begin (cut after 120 s)",
-                     "2026-12-25 01:02:40 gh list kekka done (exit 0)"
+                     "2026-12-25 01:05:47 gh put kekka/0027-hakari.md done (exit 0)",
+                     "2026-12-25 01:13:15 gh list shigoto begin (cut after 120 s)",
+                     "2026-12-25 01:13:21 gh list shigoto done (exit 0)",
+                     "2026-12-25 01:13:21 gh list kekka begin (cut after 120 s)",
+                     "2026-12-25 01:13:26 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -22,13 +22,13 @@
     "matsu":  1,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  14,
+                  "gap_s":  17,
                   "late_s":  null,
-                  "last_run_wall_s":  218,
-                  "last_run_sw_s":  218
+                  "last_run_wall_s":  201,
+                  "last_run_sw_s":  201
               },
-    "ms":  67,
-    "lap":  "mem=18 loop=43 tail=52 lock=59 log=64 rc=67",
+    "ms":  111,
+    "lap":  "mem=20 loop=58 tail=71 lock=83 log=107 rc=111",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
