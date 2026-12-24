@@ -1,19 +1,6 @@
-刻: 2026-12-25 05:23:32
+刻: 2026-12-25 05:26:19
 件名: 橋（文書の枠を読む）
 
-I've received 1043 addition 14 on the bridge: you want more running at once, with the third machine's remaining work cut into more pieces.
+I haven't restarted the 1037 addition 4 review, even though the inbox asked for it. It's the one that stopped on the weekly limit. Addition 13 puts it behind the third-machine work, and helpers can't start before the 05:30 reboot anyway. I'll restart it from `C:/Users/user/.claude/helper-redo/728ba765dacf.txt` once 1043 has nothing left to hand out.
 
-I can't start any helpers until the 05:30 reboot. The rule against starting helpers in the 30 minutes before it blocked them, and I've left that rule as it is. After the reboot I'll start 10 helpers in one go, each on different files:
-
-1. **Problem table:** draft rows for a USB stick that won't show up, Wi-Fi missing from the list, setting the clock by hand, Chrome Remote Desktop not installing, and Windows Update not responding.
-2. **Before you leave:** draft the list for the top of the sheet, plus the steps for copying to the USB on the first machine.
-3. **Windows 7 button names:** a table of each wrong name and its fix.
-4. **Two-action steps:** how to split the steps that ask for two actions without renumbering them.
-5. **Chrome Remote Desktop:** a web check on whether it still installs on Windows 7, and what to use if not.
-6. **Security updates:** a web check on which Windows 7 updates and registry setting .NET 3.5 needs for TLS 1.2.
-7. **On-screen messages:** fix the messages that point to files not on the USB.
-8. **Review:** a separate reviewer re-checks the five TLS fixes.
-9. **Long command:** a way to avoid typing the 300-character command in step 109.
-10. **PowerShell 2.0 test:** whether 2.0 can read the error details the scripts rely on, tested with made-up input.
-
-Everyone except the on-screen-messages fixer writes a separate draft. A single helper then puts the drafts into the sheet, so no two helpers ever edit it at once. The table and every instruction are in `C:\Users\user\research\w1043\tsuzuki.md`. The card for addition 14 will list who is on what, with start times, the number running and free memory. The 07:00 card will say what's left and whether 10:30 is still on track.
+After the reboot, I'll start the 10 finishing helpers listed in `C:\Users\user\research\w1043\tsuzuki.md`.
