@@ -1,10 +1,22 @@
-刻: 2026-12-24 11:46:21
+刻: 2026-12-24 11:49:07
 件名: 枠 1027・1028・1029・1030：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力
 
-I've cleared the inbox notice for paper a's check. Its result is already being acted on: the helper is lowering the memory cutoff to 500 MB and recording its own test of the paper against the shared list. Paper b's check is still running. Nothing has gone to the second machine yet.
+Nothing has gone to the second machine yet. Paper a (0004) has been fixed and is being re-checked. Paper b (0005) failed its check, and its fixes are being written.
+
+**Paper a:** the memory cutoff is now 500 MB. The writer's own test of the paper against the full list of conditions found no failures. That includes a run of the memory check with stand-in values: 942 MB installs, 400 MB skips. A separate checker is going over the two points that failed before. If it passes, paper a goes on the second machine's branch right away.
+
+**Paper b failed on four points:**
+1. **Memory:** it started a second Claude window without checking free memory. One Claude window here uses about 340 MB, so the window now only starts with at least 600 MB free. The second machine has 942 MB.
+2. **No trusted folder:** frame 1030 says to go as far as the "trust this folder?" question so you press it once. The paper stopped before the question appeared. Now it starts the window where the setup window runs and records that the question is waiting for you.
+3. **Leftovers from the split:** step numbers and line ranges were still wrong.
+4. **Self-test:** like paper a, it needed its own self-test record.
+
+**A conflicting source:** `revive-claude.ps1` on this machine notes that `--remote-control <name>` didn't take effect on Claude version 2.1.268. The current docs say that name is the title the phone shows. I'm staying with the docs, since it's what this machine uses now. Only you can see the phone's list to confirm, so the setup records that as unknown.
+
+The inbox is empty. The queue asked me to wake another waiting frame, and I declined: frame 1028 says the second machine comes first.
 
 残り9件
-1. 1019, 1022, 1024, 1025 and 1027 to 1030: after the memory fix and self-test, re-check paper a, put it on the second machine's branch as 0004 and watch for its result. When paper b passes, publish it as 0005, then write the card with when and under what name the black window came up.
+1. 1019, 1022, 1024, 1025 and 1027 to 1030: when paper a's re-check passes, put it on the second machine's branch as 0004 and watch for its result. Re-check paper b once its four fixes are in, publish it as 0005, then write the card with when and under what name the black window came up.
 2. 1021 and 1023: fix the stall check so it ignores the current frame, re-check, install (after the second machine).
 3. 1026: install the two false-warning fixes, then note when each warning disappeared (after the second machine).
 4. 1020: run the drafted voice-file re-sync, then time `git status` before and after (after the second machine).
