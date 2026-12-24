@@ -1,28 +1,28 @@
-刻: 2026-12-24 16:52:07
+刻: 2026-12-24 17:01:55
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（16:51）. The static panel check is still running in the background; it's registered, so I'll be woken when it finishes. Meanwhile I cleared out parked jobs that were already finished.
+作業中（17:01）. The 1037 static panel check passed. The commit to the project repository is still running: `git status` takes over 2 minutes here, and the job was moved to the background. I'll push as soon as it finishes, and that starts the cloud check.
 
-- **Parked jobs, from 16 down to 9:**
-  - **972:** its 13:32 card already closed all three items. Only its check and card steps were never ticked off, so I dropped them with that reason.
-  - **989 to 995 (7 frames):** the 07:39 card had already finished each one, with commits and paths. The leftover steps are dropped with the same reason.
-  - **Still to confirm:** that card left one thing unchecked for 992 and 993: that the receiver was restarted after their fixes. It's a small point that should be confirmed eventually.
-- **Still parked, with real work left:**
-  - 984: the Claude-video summaries.
-  - 969: research that stalled.
-  - 983/988: the shelf.
-  - 996 and 997: panel buttons. These wait until 1037 and 999 are in the panel.
-  - 999: the YouTube button.
-  - 1036 and 1038: these wait on the second machine.
+**999 (YouTube button):** the helper's draft is back. Nothing has been written to the real files yet.
+- **The button:** it adds a third button to the panel's fifth row, labelled "YouTube N件". It sorts saved video summaries with the same code as 掘り出し, just fed from the YouTube summaries.
+- **Test-data presses:** I haven't verified these numbers myself yet.
+  - **First press:** 850 summaries went in. 179 became ideas and 671 were dropped by the earlier marks: 373 were already in, 298 didn't fit.
+  - **Second press:** only the 54 new summaries were added.
+  - **Third press:** added nothing.
+- **Scores:** 19 of the second-stage scores were really read and scored. The other 170 are placeholder scores that I still need to redo properly.
+- **Shelf button and public text:** the shelf button was tried with fake data, and no video or playlist numbers or links appear in the public panel data.
+- **Phone-width screenshot:** taken at 390px wide.
+- **Version and what's left:** the draft sets the panel version to 375. It goes in after 1037 is pushed: static check, push, then confirm the public version.
+- **Refused:** the helper's static panel check was refused for running too long, so it wasn't retried. I'll run it in the background.
 
-The inbox is clear.
+The inbox is clear once I mark the static-check item, which is done.
 
 残り8件
-1. 1037: read the static check, commit and push the panel file (cloud check), run the daily fix once for real, record a clearing and a reappearance, and write the card with the usage line and the deleted-log note.
-2. 999: take the helper's draft, check it, add it after 1037, run the static panel check, push, confirm the public panel version, and write the card.
+1. 1037: push after the commit (cloud check), run the daily fix once for real, record a clearing and a reappearance, and write the card.
+2. 999: put the draft in after 1037, redo the 170 placeholder scores properly, install the receiving side in `~/.claude`, run the static check, push, confirm the public version 375, and write the card.
 3. 1038: take the `0018z` result. When 0028 comes back, separate the network drops from the 20-minute timeout. Then do the self-recovery fixes, the alive marker and the network wait, and get a record of a real restart while you're at the second machine.
-4. 1036 (closes 1035 and 1034 with it): the runner install is confirmed by 0019e. What's left is the card: when the second machine came back, what restarted by itself, which papers were lost, then close all three frames.
-5. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
-6. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
-7. 983: work through the 37 shelf items that stay on this machine. 984, 969, 996 and 997 are parked behind it.
-8. 1020: decide the fix from the 0026 and 0027 results once the second machine returns them, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
+4. 1036 (closes 1035 and 1034 with it): write the card for the second machine's return and close all three frames.
+5. 1035 and 1034: confirm the refused and passed papers and each one's time against the 20-minute limit.
+6. 1017 group and 978's ledger row: write the card and close them.
+7. 983: work through the 37 shelf items that stay on this machine.
+8. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and parse-check `local-run.ps1`.
