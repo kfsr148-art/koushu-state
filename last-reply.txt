@@ -1,19 +1,31 @@
-刻: 2026-12-24 15:00:04
+刻: 2026-12-24 15:10:08
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（15:01）. The 1026 card is posted on the bridge.
+作業中（15:05）. 1037's first draft of the alert split is back, and I've sent it back for one change: three kinds move from "collect" to "fix now".
 
-- **What it says:** both causes are fixed, and both alerts cleared by themselves.
-  - `framein-drop` went at the 14:53 count.
-  - The frame-998 message had disappeared by 14:57.
-  - Nobody touched either alert.
-- **Left out:** I didn't install the drafted change that would ignore stamps found in no record. It would also have hidden a real missed registration, so the alert would have been weaker.
-- **Panel now:** no red alerts and no calm ones.
+**First draft (helper's tests):** 31 items in 5 groups, all passed, and none of them wrote to a live file.
+- **Collected kinds:** don't add inbox lines, wake the window or start helpers. The panel shows only a count.
+- **Missed frame registrations:** still show red at once.
+- **Moving to fix-now:** a collected alert moves over after 65 minutes with the step not moving, or when it reappears within 24 hours of being cleared.
+- **Daily fix line:** appears exactly once after 06:10, and not when nothing is collected, there's been no 05:30 restart, or the window is busy.
+- **Clearing:** an alert cleared after 30 minutes without a repeat gets one line saying when and why.
+- **Constraints:** no new background program, no new record file and no new environment variable.
 
-1037's helper is still building and testing the alert split.
+**My change before checking:** `spin`, `statmis` and `bellnoframe` go to fix-now, because each can stop work:
+- **`spin`:** a step that isn't moving.
+- **`statmis`:** showing "working" while stopped, so the idle wake-up never fires.
+- **`bellnoframe`:** a bell with no frame, which is about frames being received.
+
+That leaves six collected kinds: helper-count alerts, "not running in parallel", shelf runs, side jobs, watcher restarts, and fix jobs already under way. Their inbox lines and wake-ups for those three come back too.
+
+**One thing to note:** the helper's single 200-second test was refused as too long for one foreground command. It reran the tests as four commands under 60 seconds each, which is the limit that refusal names.
+
+**Before installing:** the two scripts have to go in together. Because the panel's view script changes, the static panel check and the cloud check both have to pass before it's pushed.
+
+The inbox is clear.
 
 残り7件
-1. 1037: take the helper's draft and test results, run the independent check, install it, run the daily fix once for real, and write the card.
+1. 1037: take the revised draft, run the independent check, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
 2. 1036 (closes 1035 and 1034 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all three frames.
 3. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
