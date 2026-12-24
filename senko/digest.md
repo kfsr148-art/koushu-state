@@ -1,4 +1,4 @@
-# 写した刻 2026-12-25 06:56:50（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-25 06:58:00（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -7,15 +7,50 @@
 
 本人がした事：12-24 01:53 settings.json が書き替わった（中身は写さない）／許し：既定の許し一式・koushu-handan の CLAUDE.md の書き換え・koushu-handan の CLAUDE.md の書き換え・Rescheduling my own Claude tasks in Task…／手待ち：なし（枠 568・senko/genjou.md）
 
-状態：作業中｜件名：枠 1043：今：二代目の 0037・0038 の返りを一枚へ｜見込み：38分｜セッション 18%｜週 2%｜Fable 0%｜待ち：枠 1043 が 680分（一番古い待ち）
+状態：作業中｜件名：枠 1043：今：二代目の 0037・0038 の返りを一枚へ｜見込み：38分｜セッション 18%｜週 2%｜Fable 0%｜待ち：枠 1043 が 682分（一番古い待ち）
 知らせ：最後のまとめ 12-24／週の見直し：直近7日：鳴らした 23件のうち、30分の内に誰も動かなかった 8件（🪟 控えを畳みました（NMB） 3・🪟 オヌシがCodeタブを開いて窓が動いている 2・🪟 雲待ちに登録できません（走りが拾えない・w 1・🪟 オヌシがCodeタブで Esc を押してか 1・🪟 使用量の上限で手待ち（戻り N:N） 1）。減らす・まとめる案は推しのまま作る（作法60）。
 受領：最後に受け取った枠 枠 1043 の足し 15（12-25 06:14:45）／まだ受け取っていない枠：なし
 VAIOの写し：書いた刻 2026-12-25 06:56:32／番地 senko/snap-ring/20261225-065631.md／今の段 2代目の 0037・0038 の返りを一枚へ〔手：一枚の裏取り 4 回目・渡し ／落ちた走り 無し／空きメモリ 3468MB
 消えた段：無し
 雲の落ちた走り：無し
-一番古い待ち：枠 1043（680分待ち）
+一番古い待ち：枠 1043（682分待ち）
 
-書いた刻：2026-12-25 06:56:50／読み印：2026-12-25 04:02:46／札 14件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）（うち札にならない押し通知 3件）
+書いた刻：2026-12-25 06:58:00／読み印：2026-12-25 04:02:46／札 15件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）（うち札にならない押し通知 3件）
+
+## ✅ 終わりました（返事不要）｜12-25 06:57
+
+見込み 42 分→実測 211 分（手を付けていた分・使った分 約152%）／まとめて作った分 403 分／受けてから札まで 733 分（うち、ほかの枠と受け取りを待った 119 分）
+走らせた手：書き替え＝Opus（1043: third machine on Windows 7）／書き替え＝Opus（1043 roles: asa + sumi + miotoshi）／書き替え＝Opus（1043 role: more (leak watch)）／書き替え＝Opus（1043 role: hen (something's off)）／見極め＝Opus（Verify 1041 + 997 panel draft）／書き替え＝Opus（Align heartbeat output with panel）／見極め＝Opus（Re-verify runner (1039+1042)）／書き替え＝Opus（983 #123: bridge-ledger real-store fix）／拾い集め＝Sonnet（1038-2: net drops vs timeouts）／拾い集め＝Sonnet（1037: gather batch and reappear proof）／見極め＝Opus（Verify 1043 leak-watch role）／見極め＝Opus（Verify 983 #123 ledger fix）／見極め＝Opus（Verify 1043 asa/sumi/miotoshi roles）／見極め＝Opus（999: score unscored YouTube ideas）／見極め＝Opus（1044 step1: grandchild spawn trial）／見極め＝Opus（1045-1: repeated failures not yet gated）／拾い集め＝Sonnet（Grandchild hook probe）／見極め＝Opus（Re-check v376 panel draft）／見極め＝Opus（Third check of second-machine runner）／書き替え＝Opus（1045-1: build gates for items 3/6/8）／見極め＝Opus（Verify block-wait gate fix (1045)）／見極め＝Opus（Re-review 1043 more role (4th)）／書き替え＝Opus（Draft second-machine install paper）／見極め＝Opus（Review 1043 hen role fixes）／見極め＝Opus（Third review of panel v376）／書き替え＝Opus（1043: draft user sheet）／見極め＝Opus（1043: end-to-end fake run）／見極め＝Opus（Review 1042 paper 4）／書き替え＝Opus（1037 add-2 correction: digest）／見極め＝Opus（1047-2: daily log review）／拾い集め＝Sonnet（1046-6: GitHub security settings）／拾い集め＝Sonnet（1046-5: panel button table）／書き替え＝Opus（1043: fix end-to-end holes A-D）／拾い集め＝Sonnet（1046-1/2: version and depth table）／見極め＝Opus（1044 add-1: wake when window waits）／見極め＝Opus（1045-1: stop repeated mistakes）／拾い集め＝Sonnet（Draft owed card for 983/988）／拾い集め＝Sonnet（Draft owed cards 1036-1039）／見極め＝Opus（1047-3: test rules paths loading）／見極め＝Opus（Review 1044 add-1 watcher edits）／書き替え＝Opus（1046-3: blind two-plan rule draft）／見極め＝Opus（目隠しで2案を比べる）／拾い集め＝Sonnet（1044 step 4: before/after table）／書き替え＝Opus（1047-1: /goal papers draft）／書き替え＝Opus（Fix idle-wake naming holes）／見極め＝Opus（Review 1043 holes A-D fixes）／見極め＝Opus（Review 1045-1 hook drafts）／書き替え＝Opus（Prepare bridge archive (frames 2026-12)）／見極め＝Opus（Second review of 1045-1 hooks）／書き替え＝Opus（1048-11: Japanese picture explainer）／見極め＝Opus（Fix flaky overdue-red panel test）／見極め＝Opus（Second review of paper 5）／見極め＝Opus（Review cloud-wait overwrite fix）／見極め＝Opus（Re-review cloud-wait fix）／見極め＝Opus（Re-check sheet condition 6）／見極め＝Opus（Final sheet check b）／見極め＝Opus（Sheet check after last edits）／見極め＝Opus（Review 1037 add-4 anomaly fixes）／書き替え＝Opus（Draft 1047 rules split）／拾い集め＝Sonnet（PS2 audit: dodai script）／拾い集め＝Sonnet（PS2 audit: mihari and roles）／拾い集め＝Sonnet（PS2 audit: yousu and secchi）／拾い集め＝Sonnet（Sheet troubleshooting coverage check）／拾い集め＝Sonnet（Fresh-eyes read of user sheet）／書き替え＝Opus（Dry-run sheet in empty folder）／書き替え＝Opus（Fix screen texts pointing to missing files）／見極め＝Opus（Verify the five TLS fixes）／書き替え＝Opus（Test WebException under PS2）／書き替え＝Opus（Draft new troubleshooting rows）／書き替え＝Opus（Draft before-leaving checklist）／書き替え＝Opus（Split multi-action steps proposal）／拾い集め＝Sonnet（Research CRD on Windows 7）／拾い集め＝Sonnet（Research Win7 TLS 1.2 updates）／書き替え＝Opus（Shorten the long one-liner idea）／拾い集め＝Sonnet（つまずき表の行の下書き）／拾い集め＝Sonnet（帰る前に用意する物の下書き）／拾い集め＝Sonnet（Win7 正式名の差し替え表）／拾い集め＝Sonnet（二操作以上の段の割り方）／書き替え＝Opus（画面の字の直し）／見極め＝Opus（TLS 直し5本の裏取り）／拾い集め＝Sonnet（109行の長い一行の短縮案）／書き替え＝Opus（PS2 の WebException 試し）／書き替え＝Opus（一枚へ下書きをまとめる）／見極め＝Opus（取り込んだ一枚の裏取り）／書き替え＝Opus（一枚の裏取り不合格の直し）／見極め＝Opus（一枚の裏取り 2 回目）／拾い集め＝Sonnet（CRD が Win7 に入るか調べ）／拾い集め＝Sonnet（Win7 画面の名前の裏付け）／書き替え＝Opus（一枚の裏取り 2 回目の直し）／ほかは窓＝Opus
+司令塔：呼んだ（機械）
+割った形：10本：下書き 6（つまずき行・帰る前・正式名・1段1操作・109 行・WebException）と画面の字・TLS の裏取りを一代目で同時に／調べ 2（CRD・TLS の更新番号）は二代目の紙 0037・0038／順：一枚への取り込みは hataraki-3 1本→SHA の数え直し→07:00 の札
+枠 1043 の足し 15（07:00 の札・途中）：再起動の後、足し 14 の 10 本を続きから回した。締め 10:30 には間に合う見込み
+
+割り：10本（下書き 6・画面の字・TLS の裏取りを一代目で同時に／調べ 2 本は二代目の紙 0037・0038）／順：一枚への取り込みは hataraki-3 1本→SHA の数え直し→札
+帳：やり方帳は引いていない（足し 14 の表をそのまま使った）
+
+1 05:32 の 10 本：どれも書き出し先（draft\・t-webex\・texts の写し）が無かったので、出来ていた 0・走っていた 0。一覧の「動作中」は 06:31 に 0 行（見張りが 05:32 の 10 行を「落ちた」に閉じた）。
+2 起こし直し（06:19・一代目 8 本を同時に）と返り：つまずきの行 06:24・帰る前に用意する物 06:24・正式名 06:24・1段1操作 06:24・TLS の裏取り 06:25（合格）・109 行の短縮 06:25（推しの A1 を入れた）・画面の字 06:26（2 ファイル 9 行）・WebException の試し 06:30。調べ 2 本（CRD・TLS の更新番号）は 06:28 に二代目の 0037・0038 へ。
+3 同時の本数と空きメモリ：06:19〜06:30 は一代目 8 本と窓・二代目 1 枚。空きメモリ 3691MB（06:29）。
+4 一枚：06:32 に下書き 5 枚を取り込んだ（389→509 行）。裏取り 1 回目（06:35）と 2 回目（06:46）は不合格だった。手に「よい：」が無い所と、やり直しの終わりの段が無い所が残った。直しは 3 回目を回している（hataraki-3）。指し先・USB に無い物・秘密・SHA・ふたの刻は 2 回とも合格。
+5 SHA の食い違いを1つ直した：TLS で直した 5 本は表の頭 16 字だけが新しく、後ろの 48 字が古いままだった。前の札の「20 行とも同じ」は頭 16 字だけの比べ。06:33 に全部の字で直し、窓が sha256 を取って 20/20（06:42）。
+6 二代目：0037 を「受けない」で返した（紙の「Chrome 本体」の「本体」が門の字に当たった）。0039（Windows 7 の画面の名前）も「コントロール パネル」で当たる見込み。受信箱の決め「門の字に当てない書き方ではなく、本当に読むだけの物を選ぶ」に従い、言い換えて出し直していない。同じ調べは一代目の下請けで回した（tomari に控えた）。0038 は二代目で待ち。
+7 CRD：今のホストは Windows 7 に入らない見込み。元は Google 公式の「Chrome 109 が Win7 の最後」と、非公式の 2 件（ホスト終了の Google 公式の文は見つからず未確かめ）。代わりの候補は TightVNC・UltraVNC・AnyDesk（公式の対応一覧に Win7 がある）。一枚は「入らなければ先へ進む」のまま。代わりの道具を入れるのは枠に無いので入れていない。
+8 WebException：型つき catch で Response・Status は取れる。ただし powershell.exe.config に uri の節があると、CLR 2.0 が先に構成の誤りを出す（この機械には有る）。Win7 の実機に有るかは未確かめなので、一枚の「困った時」に見るだけの手を 1 行足した。
+9 後回し：手つかずの 5 枠（1044 から）、列の先頭の 1036、994・997 の預けを戻す件（受信箱 06:05）は、足し 13・15「後回しの枠を前へ出さない」で 10:30 の後に回す。
+
+三代目の残り：一枚の 3 回目の直しと裏取り／Windows 7 の画面の名前の裏付け（一代目で調べ中）を一枚へ／0038 の返りを一枚へ／USB へ写す手は本人（一枚の U1〜U18）。10:30 に間に合うか：間に合う見込み。一枚の直しと裏取りの一回りは 10〜15 分。
+
+数の元：前の札｜20 行とも同じ｜SHA の頭 16 字だけ｜12-25 04:55｜kiroku/usb-sha.txt と一枚の表
+数の元：窓の数え直し｜15 行同じ・5 行違う（直して 20/20）｜SHA の全部の字｜12-25 06:33（06:42 に再び）｜research\w1043\sandaime の 20 本と一枚の表
+ずれた所：頭 16 字は同じで、後ろの 48 字が 5 本（dodai・yousu・hen・more・sumi）で違った。前の回は頭 16 字だけを差し替えていた。今は全部の字で 20/20。
+
+条件：10 本それぞれの「出来ていた・起こし直した・走っていた」と刻｜合格｜上の 1・2
+条件：起こし直した後の同時の本数と空きメモリを刻と一緒に｜合格｜上の 3（06:29 の 3691MB）
+条件：三代目の残りと 10:30 に間に合うか｜合格｜上の「三代目の残り」
+
+見た：裏取り 2 回の返し・sha256 の数え直し（06:31・06:33・06:42）・二代目の kekka/0037・nidaime-shigoto.ps1 の門の一覧（910〜922 行）
+見ていない：Windows 7 の実機の画面・0038 の返し（まだ）
+自分で足した：tsuzuki.md の足し 15 
 
 ## ⏳ 命令が長く回っています（39分）｜12-25 06:12
 
