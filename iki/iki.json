@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-24T22:56:33+09:00",
-    "free_mb":  507,
+    "t":  "2026-12-24T23:05:55+09:00",
+    "free_mb":  743,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-24 22:56:30 gh list kekka begin (cut after 120 s)",
+    "last_skip":  "2026-12-24 23:05:53 gh list kekka begin (cut after 120 s)",
     "log_tail":  [
-                     "2026-12-24 22:47:54 low-mem 422MB skip",
-                     "2026-12-24 22:56:24 gh list shigoto begin (cut after 120 s)",
-                     "2026-12-24 22:56:30 gh list shigoto done (exit 0)",
-                     "2026-12-24 22:56:30 gh list kekka begin (cut after 120 s)",
-                     "2026-12-24 22:56:33 gh list kekka done (exit 0)"
+                     "2026-12-24 22:56:42 low-mem 495MB skip",
+                     "2026-12-24 23:05:44 gh list shigoto begin (cut after 120 s)",
+                     "2026-12-24 23:05:53 gh list shigoto done (exit 0)",
+                     "2026-12-24 23:05:53 gh list kekka begin (cut after 120 s)",
+                     "2026-12-24 23:05:54 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -20,8 +20,8 @@
            },
     "claude_n":  2,
     "matsu":  7,
-    "ms":  69,
-    "lap":  "mem=4 loop=29 tail=45 lock=57 log=66 rc=69",
+    "ms":  77,
+    "lap":  "mem=36 loop=57 tail=61 lock=66 log=73 rc=77",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
