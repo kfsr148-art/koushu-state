@@ -1,5 +1,11 @@
 [
     {
+        "title":  "🪟 見張りが止まっていました（00:19〜00:31・12分）",
+        "time":  1797953513,
+        "message":  "見張りの巡回（watch-notify）が前回から 12分空いていました。\n前回の記録 2026-12-23 00:19:41／今回 2026-12-23 00:31:42\n\n＊どの段で止まったかは ~/.claude/watch-step-log.txt の足跡にあります。\n",
+        "eid":  ""
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797953363,
         "message":  "見込み 805 分（拾うまで 764・手 36・雲の待ち 5）→実測 767 分（拾うまで 764・手 2・雲の待ち 0・ほかの枠に譲った 1）・差 -38 分・使った分 1%\n走らせた手：書き替え＝Opus（Frame 952 write-scope survey）／ほかは窓＝Opus\n司令塔：呼んだ（機械）\n本人の一行（人手待ち）：~/.claude/settings.json の \"permissions\": { の中、\"defaultMode\": \"auto\" の後ろに「,」を一つ足してから、次の一行を足す。\n\"blockWritesOutsideWorkingDirectories\": true, \"additionalDirectories\": [\"C:/Users/user/.claude\", \"C:/Users/user/research\", \"C:/Users/user/Desktop/mahjong/koushu-state\", \"C:/Users/user/Desktop/mahjong/koushu-voice\", \"C:/Users/user/AppData/Local/uxplay-extra\"]\n戻し方：足した一行を消して「,」を外す。\n状態：作業中（途中の札）。調べは済み、本人の一行待ち。足されたら作り値の置き場で断られる記録・ふつうの枠が通る記録・裏取り・札（Closes #95）へ進む。\n1. 書いた決めだけで止めていた物の一覧：reports/w952-kakikomi.md の最後の表（10 行。待つ命令と段の台帳は block-wait.js で済み。ほかは Write・Edit の分だけ上の一行で止まる。Bash・MCP・フックの台本の書き込みは止まらない（公の頁 permission-modes）。checkout -f・git clean・消す・Defender・再起動・掘り出しは許しの決まりが要るので足さず、同じ表に一行ずつ書いた）。\n2. 通す置き場は 7 日の実測から 5 か所（同じファイルの表）。家の直下（C:/Users/user/wNNN-stage）は通さない。research・koushu-state・koushu-voice・uxplay-extra の 4 つは足すと分類器を通らずに書けるようになる：通さないと Bash で書く形に流れて見張りが粗くなるので通す側を取った。外したい時はこの 4 つを一行から外す。\n3. 断られた記録・ふつうの枠が通った記録：一行が足されるまで取れない（未了）。\n4. Windows でじかに効くかは公の頁に書いていない。3 の試しで確かめる（今は確かめたに数えない）。\n5. 任意の二つ目の一行（checkout -f・git clean・再起動・Defender・掘り出し・card-out --ask の deny）も同じファイルの「本人の二つ目の一行」にある。足すかは本人の手。\n見た：reports/w952-kakikomi.md（135 行を全部）・橋の枠 952 の本文（全文）。\n見ていない：公の頁そのもの（働き手が 12-22 14:2x に読んだ記録だけで、窓は開いていない）・~/.claude/settings.json の今の中身。\n自分で足した：無し（札は調べの記録の写しと段の状態だけ）。\n条件：書いた決めだけで止めていた物の一覧と、止めたか・止められない訳｜合格｜reports/w952-kakikomi.md「書いた決めだけで止めていた物の一覧」の表\n条件：外の置き場へ書こうとして断られた記録（作り値の置き場で・Edit と Bash）｜未実行｜本人の一行が足されるまで取れない（人手待ち）\n条件：ふつうの枠一つが止められずに最後まで通った記録｜未実行｜同上\n条件：戻し方｜合格｜reports/w952-kakikomi.md「戻し方」の節とこの札の 3 行目\n条件：仕上げの commit に Closes kfsr148-art/koushu-ops#95｜未実行｜上の二つの後\n",
@@ -292,11 +298,5 @@
         "time":  1797717483,
         "message":  "\n一緒に変わる組の片方だけ変わった直し（直近3日）：5 件。先頭：\n・枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告（e186ca835）：serifu-adv.txt は変わったが serifu.txt は変わっていない（いつもは 99%）\n・枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告（e186ca835）：serifu-adv.txt は変わったが koushu-handan.html は変わっていない（いつもは 98%）\n・枠 934：直しが重なる部品の一枚を二枚・知らせから一枚を作る決め・枠 933 の報告（e186ca835）：serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 96%）\n・枠 927・928：終了予定に雲の待ちの残りを足す・ほかの枠の待ちは数えない／札の前の門の報告（b9ed9196e）：panel-check.js は変わったが panel.html は変わっていない（いつもは 86%）\n・枠 927・928：終了予定に雲の待ちの残りを足す・ほかの枠の待ちは数えない／札の前の門の報告（b9ed9196e）：panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 84%）\n\n先に読む一枚：serifu.txt＝docs/buhin/serifu-futatsu.md\n\n一覧は senko/hotspots.md と senko/cochange.md。\n",
         "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797715698,
-        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n窓は止まっているのにパネルが作業中（詰まり番）\n司令塔：呼ばない（元が分かっていて触るのは block-wait.js だけ）。刻：着手 06:22／札 06:26。袋：0件読んだ。割った形：割らない：元が分かっていて触るのは block-wait.js だけ。窓は止まっているのにパネルが作業中だった元：窓が 06:11 に打った記録調べ（~/.claude を丸ごと探す grep -r）が裏に回り、06:23 まで終わらず「裏の命令1本」と数えられていた。命令はもう終わっている。同じ打ち方は、打つ前に関門で弾くようにした。パネルの判定は、裏の命令が本当に残っていたので変えていない\nファイル: ~/.claude/block-wait.js（写し block-wait.js.bak-20261220-tsumari）\n実測: 関門の試し 7件 PASS（弾く 2・通す 5）\n\n［✅ 終わりました（返事不要）］\n写せます（4件）",
-        "eid":  "e1797715696"
     }
 ]
