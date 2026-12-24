@@ -1,13 +1,6 @@
-刻: 2026-12-24 22:49:07
+刻: 2026-12-24 22:50:44
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The leak-watch fallback for old-format lines is in, and its tests pass (82 OK, 0 NG). It's with its reviewer for an 8th check now.
-
-One thing to know: a test file in the scratchpad holds a real name, `test-more-real0019e.tmp`. It hasn't been published anywhere, and it won't go into anything I push.
-
-Still running:
-- something's-off role: two fixes;
-- paper 4 for the second machine;
-- the v376 static check.
+The leak-watch role passed its 8th review. For the third machine, these have now passed: the base, the morning summary, the cleanup role, the missed-alert role, and leak watch. Only the something's-off role is left; its maker is fixing the last two holes. The v376 static check is past its earlier crash point and still running. Paper 4 for the second machine is still being built.
 
 Nothing has been pushed to the main repo yet.
