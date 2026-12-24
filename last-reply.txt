@@ -1,12 +1,20 @@
-刻: 2026-12-24 12:21:42
+刻: 2026-12-24 12:24:48
 件名: 枠 1027・1028・1029・1030・1031・1032：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力〔手：a021401b60ff650ce 終わった 12-24 12:00・次は裏取り〕
 
-I'm not re-running the sixth check. The inbox flagged it as a crashed helper and asked for a redo. It didn't crash: I stopped it around 11:30. It was checking the plan to name the black window after its start folder, which I dropped after reading the official docs. I've closed the notice with that reason.
+Paper b (0005) passed its check. Paper a (0004) is one narrow re-check away. Nothing has gone to the second machine's branch yet.
 
-The joint check of papers a and b is still running. Nothing has gone to the second machine's branch yet.
+**Paper a's last two faults**, which I fixed myself:
+1. **Wrong condition for the old way:** the setup could fall back to the old way of picking up papers whenever step 6 was unfinished. Step 6 can stay unfinished even after the new paper runner is switched on, which would leave two pickers running. Now the fallback is allowed only while the runner is off, and the window records the runner's state either way. This also breaks a loop: step 6's last part was waiting inside step 7's two hours, but step 7 only began after step 6 finished.
+2. **0005 taken twice:** nothing stopped the window picking up 0005 twice. Now the first check to find it takes it, and every check stops looking.
+
+I also made sure an early note in the results can't be overwritten later: later lines are only added at the end.
+
+A checker is reviewing only these changed lines. It's also confirming that no path is left where two pickers run at once.
+
+The queue asked again to wake another waiting frame, and I declined, because frame 1028 says the second machine comes first. The inbox is empty.
 
 残り9件
-1. 1019, 1022, 1024, 1025 and 1027 to 1032: when the joint check passes, run the upload, place 0004 and test paper 0006, watch until 0006 comes back without being picked up twice, and write the time on the bridge. Then place paper b and the window script as 0005, and write the card.
+1. 1019, 1022, 1024, 1025 and 1027 to 1032: when paper a's narrow check passes, run the upload, place 0004 and test paper 0006, watch until 0006 comes back without being picked up twice, and write the time on the bridge. Then place paper b and the window script as 0005, and write the card.
 2. 1021 and 1023: fix the stall check so it ignores the current frame, re-check, install (after the second machine).
 3. 1026: install the two false-warning fixes, then note when each warning disappeared (after the second machine).
 4. 1020: run the drafted voice-file re-sync, then time `git status` before and after (after the second machine).
