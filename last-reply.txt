@@ -1,21 +1,8 @@
-刻: 2026-12-24 20:51:25
+刻: 2026-12-24 20:57:33
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Status at 20:50. Nothing new has been installed or pushed this turn.
+The v376 static layout check is running again, detached, and the watcher will wake me when it finishes (due around 21:00). The first run crashed before it could pass or fail: the panel copy was missing `koushu-handan.html`.
 
-**v376 panel:** the static layout check I started crashed before its last section. It hadn't failed a check: the panel copy it ran on has no `koushu-handan.html`, and `panel-check` reads that file. The builder is now adding every file the check reads to the copy, from the last committed version only, not your uncommitted edits. Then I'll run it again.
+The builder has since added the 70 files the check reads to the copy. All of them are taken from the last committed version, not your uncommitted edits. If it passes, the panel goes to its third independent review. If it fails, it goes back to the builder.
 
-**1043 (third machine):** all three checks so far failed, so there's more to fix before the 07:00 full run.
-- **Base:** your home folder path shows up in one test log and one comment. The clock-drift alert would repeat every hour if Windows can't fix the time. Setup changes the time service's startup type without saving the old value, so uninstalling can't put it back. Not every script's BOM was recorded.
-- **"Something's off" role:** its cloud-stall limit (9 hours) is shorter than a real 9.5-hour gap already in the records, so it would alert wrongly. One "real" alert it counted (the 999 publish wait) had already finished. Its tests need re-running on the current version.
-- **Done-check role:** it can mistake a GitHub server error for a missing commit. Old commit hashes can get stuck. Its memory of checked commits grows forever. I'm also adding a small piece to the base so it can tell "not found" apart from "server error". Short commit hashes do work with raw GitHub links: I checked a real one, and a fake one returned 404.
-- **Leak role:** one remaining hole. With two or more known names in `shitte.txt`, it would neither recognise nor hide them in file names. It's being fixed, along with the home path in its comment.
-
-**1045 item 1:** the survey found 8 repeated failures that no rule blocks yet. A helper is building fixes for the three simplest, on copies. Two of them (items 6 and 8) are guard bugs I hit myself this hour:
-- **Item 8:** the guard refuses any command that merely mentions the background-run script, even read-only ones. It blocked me twice this hour.
-- **Item 6:** the script's usage line leaves out an option the wait-registration step requires. I hit that too.
-- **Item 3:** a small reader for the bridge-document results that keeps failing to parse.
-
-The full list is at `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1045\1-shikujiri.md`.
-
-The inbox is empty.
+The fixes for the third machine (1043) and for items 3, 6 and 8 of the 1045 repeated-failure list are still with their builders. Nothing has been pushed this turn.
