@@ -1,4 +1,4 @@
-# 写した刻 2026-12-25 05:03:07（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-25 05:03:56（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -7,15 +7,55 @@
 
 本人がした事：12-24 01:53 settings.json が書き替わった（中身は写さない）／許し：既定の許し一式・koushu-handan の CLAUDE.md の書き換え・koushu-handan の CLAUDE.md の書き換え・Rescheduling my own Claude tasks in Task…／手待ち：なし（枠 568・senko/genjou.md）
 
-状態：作業中｜件名：枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し｜見込み：45分｜セッション 5%｜週 1%｜Fable 0%｜待ち：枠 1043 が 567分（一番古い待ち）
+状態：作業中｜件名：枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し｜見込み：45分｜セッション 5%｜週 1%｜Fable 0%｜待ち：枠 1043 が 568分（一番古い待ち）
 知らせ：最後のまとめ 12-24／週の見直し：直近7日：鳴らした 23件のうち、30分の内に誰も動かなかった 8件（🪟 控えを畳みました（NMB） 3・🪟 オヌシがCodeタブを開いて窓が動いている 2・🪟 雲待ちに登録できません（走りが拾えない・w 1・🪟 オヌシがCodeタブで Esc を押してか 1・🪟 使用量の上限で手待ち（戻り N:N） 1）。減らす・まとめる案は推しのまま作る（作法60）。
 受領：最後に受け取った枠 枠 1043 の足し 13（12-25 04:54:21）／まだ受け取っていない枠：なし
 VAIOの写し：書いた刻 2026-12-25 05:02:10／番地 senko/snap-ring/20261225-050209.md／今の段 —／落ちた走り あり／空きメモリ 2902MB
 消えた段：無し
 雲の落ちた走り：koushu-handan『v376 枠 1041：パネルの直し（静的検査 i 全て通過）と、検査の時計を描…』（自動検査と配信・12-25 02:09）
-一番古い待ち：枠 1043（567分待ち）
+一番古い待ち：枠 1043（568分待ち）
 
-書いた刻：2026-12-25 05:03:07／読み印：2026-12-25 04:02:46／札 7件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-25 05:03:56／読み印：2026-12-25 04:02:46／札 8件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## ✅ 終わりました（返事不要）｜12-25 05:03
+
+見込み 42 分→実測 99 分（手を付けていた分・使った分 約138%）／まとめて作った分 403 分／受けてから札まで 621 分（うち、ほかの枠と受け取りを待った 119 分）
+走らせた手：書き替え＝Opus（1043: third machine on Windows 7）／書き替え＝Opus（1043 roles: asa + sumi + miotoshi）／書き替え＝Opus（1043 role: more (leak watch)）／書き替え＝Opus（1043 role: hen (something's off)）／見極め＝Opus（Verify 1041 + 997 panel draft）／書き替え＝Opus（Align heartbeat output with panel）／見極め＝Opus（Re-verify runner (1039+1042)）／書き替え＝Opus（983 #123: bridge-ledger real-store fix）／拾い集め＝Sonnet（1038-2: net drops vs timeouts）／拾い集め＝Sonnet（1037: gather batch and reappear proof）／見極め＝Opus（Verify 1043 leak-watch role）／見極め＝Opus（Verify 983 #123 ledger fix）／見極め＝Opus（Verify 1043 asa/sumi/miotoshi roles）／見極め＝Opus（999: score unscored YouTube ideas）／見極め＝Opus（1044 step1: grandchild spawn trial）／見極め＝Opus（1045-1: repeated failures not yet gated）／拾い集め＝Sonnet（Grandchild hook probe）／見極め＝Opus（Re-check v376 panel draft）／見極め＝Opus（Third check of second-machine runner）／書き替え＝Opus（1045-1: build gates for items 3/6/8）／見極め＝Opus（Verify block-wait gate fix (1045)）／見極め＝Opus（Re-review 1043 more role (4th)）／書き替え＝Opus（Draft second-machine install paper）／見極め＝Opus（Review 1043 hen role fixes）／見極め＝Opus（Third review of panel v376）／書き替え＝Opus（1043: draft user sheet）／見極め＝Opus（1043: end-to-end fake run）／見極め＝Opus（Review 1042 paper 4）／書き替え＝Opus（1037 add-2 correction: digest）／見極め＝Opus（1047-2: daily log review）／拾い集め＝Sonnet（1046-6: GitHub security settings）／拾い集め＝Sonnet（1046-5: panel button table）／書き替え＝Opus（1043: fix end-to-end holes A-D）／拾い集め＝Sonnet（1046-1/2: version and depth table）／見極め＝Opus（1044 add-1: wake when window waits）／見極め＝Opus（1045-1: stop repeated mistakes）／拾い集め＝Sonnet（Draft owed card for 983/988）／拾い集め＝Sonnet（Draft owed cards 1036-1039）／見極め＝Opus（1047-3: test rules paths loading）／見極め＝Opus（Review 1044 add-1 watcher edits）／書き替え＝Opus（1046-3: blind two-plan rule draft）／見極め＝Opus（目隠しで2案を比べる）／拾い集め＝Sonnet（1044 step 4: before/after table）／書き替え＝Opus（1047-1: /goal papers draft）／書き替え＝Opus（Fix idle-wake naming holes）／見極め＝Opus（Review 1043 holes A-D fixes）／見極め＝Opus（Review 1045-1 hook drafts）／書き替え＝Opus（Prepare bridge archive (frames 2026-12)）／見極め＝Opus（Second review of 1045-1 hooks）／書き替え＝Opus（1048-11: Japanese picture explainer）／見極め＝Opus（Fix flaky overdue-red panel test）／見極め＝Opus（Second review of paper 5）／見極め＝Opus（Review cloud-wait overwrite fix）／見極め＝Opus（Re-review cloud-wait fix）／見極め＝Opus（Re-check sheet condition 6）／見極め＝Opus（Final sheet check b）／見極め＝Opus（Sheet check after last edits）／見極め＝Opus（Review 1037 add-4 anomaly fixes）／書き替え＝Opus（Draft 1047 rules split）／ほかは窓＝Opus
+司令塔：呼んだ（機械）
+割った形：3本：clock2b（w1043 台本）・雲待ち（kumo-set）・本人の一枚（honnin-ichimai.md）は別の書き物
+枠 1043（足し 8〜12）：三代目の一式がそろった。本人の一枚・USB の置き場・試し・裏取りが全部合格。本人が初めにやる一手は「一代目に USB を挿す」（一枚の U1）。
+
+本人が初めにやる一手：一代目に USB を挿す（一枚の U1）。その後は一枚を上から1段ずつ、各段の「よい：」を見てから次へ進む。
+一枚の在りか：一代目の ~\sandaime-usb\honnin-ichimai.md（60 段・SHA の頭 a966562a120a2eb1）。USB に写す元は ~\sandaime-usb\sandaime\（20 本）。どちらも公開の置き場には置いていない。
+
+1 役の試し：tomari・modori・net2・clock・clock2b・gap・many・kidou・yasumi・pst2・lock の 11 役が OK。clock2b は 10 回続けて OK。ほかに json-retry 0 NG・more 66/0・hen 7/0・sumi 33/0・7-tooshi NG 0。
+2 clock2b の前の NG（02:07:13）：元は試しの手だった。前面の時間切れで見張りの起こし手が殺され、回っていない回を NG と書いていた。三代目の台本は一字も変えていない。試しの手は直した（切られた回は CUT と書いて数えない。本当に回った回の NG は今も NG と出る）。
+3 USB の置き場：20 本だけ。SHA の頭 16 字は一枚の表と 20 行とも同じ（kiroku/usb-sha.txt）。
+4 ふたの試しの刻：secchi.ps1:148 を直し、予定を作った時の刻（137 行の ＄at）を 5/5 に出すようにした。一枚は 5/5 の HH:mm を書き留めて、その刻より前にふたを閉じる形にした。
+5 本人の一枚：裏取りを 5 回回した。最後の回で全 7 条件が合格（全段に「よい：」・1段1操作・参照・USB に無い物を開けと書かない・秘密が無い・SHA の表・ふたの刻）。
+6 雲待ちの拾い損ね（足し 8 の 2）：後の登録が前の待ちを上書きしていた（kumo-wait.ps1:344）。退けの台帳を足して直し、2回目の裏取りで合格。常駐は起きた時にだけ台本を読むので、05:30 の再起動で新しい台本が効く。再起動の前は、見張りが自分で戻す所は効かず、clear で戻す所だけが効く。
+7 手が付かなかった 02:09〜03:04 の元は 6 だった。窓は段 2 の終わりを自分で見に行かなかった（03:14 の札の 8）。
+8 残している穴（直していない）：sandaime-mihari.ps1:12・16 は try の外にある。ここで落ちると、その回は黙って抜ける。直すと役の試しを全部回し直す事になるので、今は直さない。止まった事は、朝の一通か起きた時の知らせが来ない事で本人が気づける。
+9 足し 11〜13：足し 13（04:5x）で締めは 10:30、手は全部三代目の仕上げに使う形になった。足し 11 の 2・足し 12 の 3 は後へ。週の上限で落ちた2本（1047 の下書き・1037 の足し 4 の裏取り）も後へ。使用量の控えは 04:42 の「週枠 100%（12/28 20:00）」のまま（本人は 04:48 に戻したと言っている。次の下請けが通るかで確かめる）。
+10 パネル v377（枠 1041）：本物へ入れて commit した。押しと公開の版を確かめるのはこの後。
+
+条件：役ごとの合格と残り｜合格｜kiroku/matome.txt・test/dodai/results.txt:62-72
+条件：本人の一枚が仕上がった｜合格｜最後の裏取りで 7 条件とも合格
+条件：置き場と一枚の突き合わせ｜合格｜usb-sha.txt と一枚の表が 20 行とも同じ
+条件：本人が初めにやる一手｜合格｜一枚の U1
+条件：05:30 の前の続きの控え｜合格｜~\sandaime-usb\tsuzuki-w1043.md
+数の食い違い：無し（SHA は窓が数えた usb-sha.txt と一枚の表の2つで、20 行とも同じ）
+
+残り
+1 足し 13 の仕上げ（空の場所で一枚を頭から辿る試し・PS 2.0 で読めない書き方・つまずきの代わりの道・別の手の読み・帰る前の用意を紙の頭に・二代目の紙）。札は 07:00・09:00、締め 10:30
+2 v377 の押しと公開の panel-ver.txt の確かめ
+3 落ちた2本（1047 の下書き・1037 の足し 4 の裏取り）を続きから起こし直す（使用量が戻っていれば）
+4 後回しの枠を上から（1036・1038・1042・1044・1045・1046・1048・1049・997）
+5 sandaime-mihari.ps1:12・16 の穴（候補・直していない）
+
+見た：一枚の最後の裏取りの返し・一式の裏取りの返し・雲待ちの2回目の裏取りの返し・matome.txt・usb-sha.txt・使用量の控え
+見ていない：三代目の実物（Windows 7）での一枚の走り
+自分で足した：8 の「今は直さない」の決めと訳
 
 ## ⏳ 命令が長く回っています（11分）｜12-25 04:50
 
