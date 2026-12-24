@@ -40,7 +40,7 @@
 #   * w1039 (#116):
 #     (3) finally lets go of the lock ONLY when the lock still holds this run's $PID.
 #     (4) every gh api call (list x2 kinds, read, sha, PUT) and the boot-time CIM read are cut
-#         by time (Invoke-GhCut -GhSec 120 s / Invoke-CimCut -CutSec 60 s, taken from w1038).
+#         by time (Invoke-GhCut -GhSec 240 s / Invoke-CimCut -CutSec 60 s, taken from w1038).
 #         A cut is an "outside fall" (soto-ochi, same as 7 below). The free memory is read
 #         without WMI (Microsoft.VisualBasic ComputerInfo), so a stuck CIM cannot hold it.
 #     (1) claude timed out: kekka is NOT written, the name stays in done, so the w1036 retake
@@ -81,7 +81,7 @@ param(
   [int]$TimeoutMin = 20,
   [int]$TimeoutSec = 0,        # proof run only: >0 overrides TimeoutMin
   [int]$CutSec = 60,           # w1038: a CIM read is cut after this many seconds
-  [int]$GhSec = 120,           # w1038: a gh call is cut after this many seconds
+  [int]$GhSec = 240,           # w1038: a gh call is cut after this many seconds
   [int]$StallMin = 12,         # w1039 (1042-2): claude is cut when nothing moved for this many minutes
                                #   (12 > the 10-minute cap of one Bash tool command)
   [int]$StallSec = 0,          # proof run only: >0 overrides StallMin
