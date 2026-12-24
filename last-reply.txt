@@ -1,19 +1,19 @@
-刻: 2026-12-24 17:35:09
-件名: 枠 983・988：今：棚の一覧を今できる物と待ちに分ける（#122 は外す）
+刻: 2026-12-24 17:38:06
+件名: 枠 983・988：今：札
 
-作業中（17:34）. The 1037 alert split has passed the cloud check and is live: the check-and-deploy run and the test after publishing both succeeded on `e880aea472`.
+作業中（17:37）. The shelf (983) is sorted, and work has started on both the issues that look finished and the ones that can be done now.
 
-What's left for 1037 is two records that come from the live system:
-- **The daily fix:** it will run on its own for the first time once alerts can be collected, which starts at about 17:48, and the machine is idle.
-- **A reappearance:** an alert that comes back after being cleared, and goes to fix-now.
-
-I'll write its card once both are logged.
-
-Still running: the shelf sort (983) and the fixes to the 999 draft.
+- **The sort, of 40 open issues (not counting #122):**
+  - **Look finished but are still open:** 13.
+  - **Can be done now on this machine:** 14.
+  - **Waiting:** 13. Ten of those wait on you, mostly ideas whose cards say not to take them in unless you say "やる". The other three wait on other frames.
+- **Before any of the 13 get closed:** a reviewer is checking each one's done conditions against the actual files and commits. The sorter had only read the report headings. Nothing has been closed yet.
+- **Can-do-now, #123 first:** the sorter rated it small, but its own report says it can't be closed until one small piece is built. A writing helper is building that on copies only.
+- **Also running:** the fixes to the 999 draft. 1037 is live, and its two remaining records come from the live system.
 
 残り8件
-1. 1037: catch the first real daily fix and a record of a reappearance going to fix-now, then write the card.
-2. 983: take the sorted list, close the ones already done, work through the rest one at a time, and write a card for each.
+1. 983: take the reviewer's result and close the ones that are really done (the 13 that looked finished). Take #123's build. Then work through the rest of the 14 can-do-now issues one at a time, and write a card for each.
+2. 1037: catch the first real daily fix and a record of a reappearance going to fix-now, then write the card.
 3. 999: take the fixed draft and have it checked again, install it, score the 170 summaries properly, run the static check, push, confirm the public version 375, and write the card.
 4. 1038: take the `0018z` result. When 0028 comes back, separate the network drops from the 20-minute timeout. Then do the self-recovery fixes, the alive marker and the network wait, and get a record of a real restart while you're at the second machine.
 5. 1036 (closes 1035 and 1034 with it): write the card for the second machine's return and close all three frames.
