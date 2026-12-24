@@ -1,22 +1,12 @@
-刻: 2026-12-24 23:15:15
+刻: 2026-12-24 23:15:57
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-I've cleared the inbox and put a fourth helper to work.
+I've pointed the 1043 step at the helper now running the third machine's end-to-end test. It had still been pointing at the helper that finished at 23:01.
 
-**New:** a helper is making the last two pieces of the 1037 addition 2 correction:
-- when a bell comes back without a receipt, the digest's 「受領」 line shows which frame numbers came back and which are missing;
-- the 「合図と受領の食い違い」 notice says why it was sent back.
+Four things are still running:
+- the third machine's end-to-end test;
+- the review of the second machine's fix;
+- the 1037 correction;
+- the rerun of the panel v376 static check.
 
-It's backing up both files first and testing with fake values only.
-
-**Inbox notes I closed:**
-- **The "1043 stuck 209 minutes" alert:** not a stall. That step went through six review rounds; the 1043 card will explain it.
-- **The "helpers dropped from 3 to 2" note:** answered by this new helper.
-- **The 983/988 cards:** after 1041 and 1043, as you asked.
-
-**Still running:**
-- the third machine's end-to-end test with fake values;
-- the review of the second machine's fix (paper 4);
-- the rerun of the panel v376 static check, with no failures so far.
-
-When the check finishes clean I'll push v376. Nothing has been pushed to the main repo yet.
+Nothing has been pushed to the main repo yet.
