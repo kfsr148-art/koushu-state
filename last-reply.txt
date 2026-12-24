@@ -1,12 +1,6 @@
-刻: 2026-12-25 00:26:37
+刻: 2026-12-25 00:28:32
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Nothing is waiting in the inbox now, and 7 helpers are running. One more started: a safe test in a scratch folder of whether rules scoped to certain files actually load when one of those files is touched. I'll only move any of the 16 rules into `.claude/rules` if this passes.
+The notification watcher (watch-notify) stopped for 8 minutes. The automatic overseer restarted it, and it is running again. I've recorded this for the next card. The inbox is empty again, and the 7 helpers plus the panel static check are still running.
 
-The panel v376 static check has no failures so far. When it finishes clean, I'll push v376 and confirm the public version reads 376.
-
-**Decision for you:**
-
-| Decision | Recommendation |
-|---|---|
-| Should I message the second machine's Claude to install paper 4, instead of you pasting the sentence? | Yes, by message: it passed review twice and the branch hashes match. |
+Do you want me to message the second machine's Claude asking it to install paper 4 (its restart task, job runner and alive marker), instead of you pasting the sentence?
