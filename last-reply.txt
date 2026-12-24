@@ -1,19 +1,15 @@
-刻: 2026-12-25 00:18:23
+刻: 2026-12-25 00:21:05
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-**1045 items 3 and 4 are back. Neither needs a change from you.**
-- **Item 3:** 22 routine steps were listed. 16 already have a script, and 9 more could move into one.
-- **Item 4:** my window's default model is set to Opus 5.5 in `~/.claude/settings.json`, and the newest is Opus 5.6. The helper roles use model aliases such as "opus". The frame says to switch only after comparing the same job before and after, so I haven't changed anything.
+Paper 5 for the second machine is built and its hashes match. It's now with an independent reviewer. What's in it:
+- **Low memory doesn't stop the round right away:** below 600 MB it first frees memory. It closes only Edge when Edge has no open window, and its own leftover `claude -p` processes from earlier rounds whose round has ended. Then it measures again 3 times, 30 seconds apart.
+- **Light papers still run:** above 250 MB it takes papers marked light, and heavier ones wait in the queue. It skips the round only when memory stays below 250 MB, and it records how many rounds in a row it skipped.
+- **Never closed:** the shell window, the remote-screen session, Defender, McAfee, anything with a window open, and any Claude whose round is still running.
+- **A slow job list doesn't lose the round:** the runner retries once, then works from a saved copy of the list, without running the same paper twice. Alive markers that can't be posted are kept and sent together later.
+- **Recorded for later:** the start, lowest memory and length of each round, and a breakdown of the first gh call's time. The memory thresholds can be changed with a one-line file.
 
-**983/988:** the card for these frames (work through the shelf tasks in order) is about 41 hours overdue. A helper is collecting what was done and what's left, so I can write it.
+13 of 13 fake-value tests pass. The restart task is byte-for-byte the same as in paper 4.
 
-Running now:
-- the third machine's bug fixes;
-- paper 5 for the second machine;
-- the 2-helpers fix;
-- the rules table;
-- the repeated-mistakes hook drafts;
-- the 983/988 card draft;
-- the panel static check.
+**One risk I asked the reviewer to check:** the runner now cuts itself off at 33 minutes, but the scheduled task kills it at 25. Paper 4's 26-minute cutoff was already past that limit. If the scheduler kills the runner first, it may leave a lock or a half-written record. The likely fix is to keep the runner's own cutoff under 25 minutes, without touching the scheduled task.
 
-My earlier question still stands: should I tell the second machine's Claude to install paper 4 by message?
+The sentence to paste for paper 5 comes after the review passes, probably a little after 01:00. My earlier question still stands: should I tell the second machine's Claude to install paper 4 by message?
