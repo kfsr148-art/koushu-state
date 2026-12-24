@@ -9,6 +9,6 @@ rl: s 0% sr 09:10 w 99%
 fable: 0% リセット 12/28 20:00（API 03:06）
 card: 12/25 04:11:08 ✅ 終わりました（返事不要） / 見込み 42 分→実測 42 分（手を付けていた分・使った分 130%）／まとめて作った分 403 …
 ura: 下請け1本動作中（Full 1043 set …）／直近 04:11 Re-review cl… 終、04:10 1043 finish … 終、04:06 Re-review 10… 終／雲 走り0・直近 02:39 止まりの鈴 成功、02:14 公開の後の試し 飛ばし、02:24 w848 訳す・要点を WebKi…
-reply: 2026-12-25 04:09:36 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
-replyBody: I've marked the sheet step in the step list as back with the writer. Two helpers are still working on 1043: one fixing the sheet's lid-test time and checksum row, and one re-reviewing the cloud-wait f
+reply: 2026-12-25 04:13:18 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
+replyBody: The cloud-wait fix passed its second review, all six conditions. The background watcher only loads its scripts when it starts, and it's been running since 06:00 yesterday. So until it restarts, only p
 wait: 8
