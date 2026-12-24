@@ -1,21 +1,11 @@
-刻: 2026-12-24 12:13:38
+刻: 2026-12-24 12:14:29
 件名: 枠 1027・1028・1029・1030・1031・1032：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力〔手：a021401b60ff650ce 終わった 12-24 12:00・次は裏取り〕
 
-Nothing has gone to the second machine's branch yet. Paper a (0004) is in its fourth check, and paper b's check is still running.
+Waiting on two checks: paper a's fourth and paper b's. Nothing has gone to the second machine's branch yet.
 
-**Paper a's latest fixes:**
-- The count of Claudes that can run at once now includes the black window. The lowest free memory measured, 666 MB, was with all three running.
-- Every "setup window" now means the window doing the paper.
-- Until the old temporary waiting script stops, it skips any paper that's already done or has a result. That stops the same paper being picked up twice.
+I handed the current step to paper a's checker. The queue asked again to wake another waiting frame, and I declined: frame 1028 says the second machine comes first. The inbox is empty.
 
-**The upload is ready.** The script `put-a.js` places three files on the second machine's branch, in this order:
-1. the paper runner script;
-2. paper a, as `ireru2.md`;
-3. paper a again, as the paper `shigoto/0004-ireru2.md`, last of all, so the runner is already there when the paper is picked up.
-
-Each file is read back afterwards to confirm it matches. A scan for secrets in the three files found nothing.
-
-**After 0004:** I'll place a small read-only test paper, 0006, as frame 1031 asks. Watching a real paper come back also confirms nobody picks it up twice. And it lets the old waiting script stop, because papers 0001 to 0005 are all marked done in advance.
+When paper a passes, `put-a.js` uploads it and the script it starts, then I place test paper 0006.
 
 残り9件
 1. 1019, 1022, 1024, 1025 and 1027 to 1032: when paper a's check passes, run the upload, place test paper 0006, watch until it comes back without being picked up twice, and write the time on the bridge. When paper b passes, place it and the window script as 0005, and write the card.
