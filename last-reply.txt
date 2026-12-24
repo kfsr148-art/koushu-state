@@ -1,20 +1,11 @@
-刻: 2026-12-25 03:15:56
-件名: 枠 997（12-23 11:5x センコ）：掘り出しに「尽きるまで掘り続ける」設定を足す
+刻: 2026-12-25 03:19:54
+件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-You said the third machine (1043) comes first, so I've stopped starting work on any other frame. Helpers already running on other frames (1037 addition 4, the review of shelf #126, the v377 panel check) will finish, but I won't continue those frames until 1043 is done. Nothing set aside will be marked done.
+Found why the 1043 test result went unnoticed. The list of waits I'm told about holds only one entry. Registering the v376 deploy wait at 02:10 silently overwrote the 1043 test-rerun wait registered at 02:09. So when the rerun finished at 02:13, nothing woke me. The 1043 card said I didn't know yet; this is the answer.
 
-**Where 1043 stands:**
-- **Tests:** the test rerun actually finished at 02:13, and all 11 tests passed. One weak spot: the clock-drift test failed once in four runs (at 02:07:13 it warned about the drift but never reported the clock coming back). A helper is fixing it and has to get 10 passes in a row.
-- **Missed wake-up:** the rerun finished, but nothing woke me. A second helper is checking whether registering a later wait wiped out the earlier one.
-- **Your one-page sheet:** a third helper is filling the last two gaps:
-  - which folder to copy onto the USB stick
-  - how to re-check the file checksums on the USB copy, in a way that works on Windows 7
+- **Fix:** a helper changed that code so an earlier wait gets set aside, not deleted, and both get picked up when they finish. It passed all 7 synthetic tests. It's already in place in two scripts in `~/.claude`, and the originals are backed up. A second-opinion check is reviewing it now.
+- **Still to do after the check passes:** the background process that watches for finished waits only reads that code at startup, so it has to be restarted before the fix takes full effect.
 
-  It is also adding a "this is what you should see" line to every step.
-- **Notes for after the 05:30 restart:** written, with file locations and the next step.
+The helper fixing the clock-drift test and the one finishing your one-page sheet are still working.
 
-**Why nothing happened on 1043 from 02:09 to 03:04:** the rerun finished at 02:13 and nothing woke me, and I never went to check it myself. I spent that time on the failed v376 deploy, five overdue cards, idle helpers for 1044 addition 2, and old held jobs. I still don't know why the wake-up failed.
-
-I posted the short card the frame asked for, with the times each helper started. The 04:00 card will give pass/fail for each test and whether 11:00 still looks reachable.
-
-One thing still needs you: removing the two `rm` lines from `.claude/settings.json` (lines 14 and 18). Claude Code blocks me from editing that file.
+Shelf #126 (the per-minute watcher keeps stopping): the review passed except for one missing piece of evidence, which I checked myself (the file encoding is correct and it parses with no errors). Its scheduled task is running at low priority, so when the CPU is busy it waits 1–4 minutes before starting and wake-ups get dropped. The fix raises that priority to normal. It's ready, but putting it in waits until 1043 is done, as you said.
