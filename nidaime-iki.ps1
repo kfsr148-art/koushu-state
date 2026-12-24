@@ -1,0 +1,242 @@
+# nidaime-iki.ps1 (w1042) -- second machine: write ONE "alive" sheet, script only (claude is NOT started).
+#   * KEEP THIS FILE ASCII-ONLY, NO BOM. Japanese words are built with \u escapes.
+#   * Called at the head of nidaime-shigoto.ps1 (every 10 minutes), one line:
+#       try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root } catch {}
+#   * Writes <Root>/iki/iki.json (whole sheet, overwritten) and adds one line to <Root>/iki/iki-log.tsv.
+#     w1042: it also writes <Root>/nidaime-iki.json (the panel's shape, see near the end).
+#     It writes NOTHING else: pushing them to branch nidaime is the caller's job (its own gh path).
+#   * Never stops the caller: the whole body is in try; a fall adds one line to <Root>/iki/iki-err.txt.
+#   * No WMI / CIM (a stuck CIM read can stand still). Target: under 5 s.
+#   * Secrets: the log tail is masked ($env:USERPROFILE -> ~, $env:USERNAME / $env:COMPUTERNAME / mail / IPv4 -> (fuse)).
+#     The Remote Control part carries only name / pid / bridgeSessionId, never keys or tokens
+#     (sessions/*.key is never opened).
+#   * -Matsu <n>: waiting papers, if the caller knows it (it lists shigoto/ later); else null + why.
+param(
+  [string]$Root = (Join-Path $env:USERPROFILE '.claude'),
+  [int]$Matsu = -1,
+  [string]$SessDir = '',      # where sessions/<pid>.json live; default <Root>/sessions
+  [switch]$NoTitle            # proof run only: skip way 1 of the window check
+)
+$ErrorActionPreference = 'Continue'
+$U8 = New-Object System.Text.UTF8Encoding($false)
+$iki = Join-Path $Root 'iki'
+$errF = Join-Path $iki 'iki-err.txt'
+$sw = [Diagnostics.Stopwatch]::StartNew()
+function Now-Jst {
+  try {
+    $tz = [TimeZoneInfo]::FindSystemTimeZoneById('Tokyo Standard Time')
+    return ([TimeZoneInfo]::ConvertTimeFromUtc([DateTime]::UtcNow, $tz)).ToString('yyyy-MM-ddTHH:mm:ss') + '+09:00'
+  } catch { return ([DateTime]::UtcNow.AddHours(9)).ToString('yyyy-MM-ddTHH:mm:ss') + '+09:00' }
+}
+try {
+  if (-not (Test-Path -LiteralPath $iki)) { New-Item -ItemType Directory -Force -Path $iki | Out-Null }
+  $FUSE = [regex]::Unescape('\uff08\u4f0f\u305b\uff09')   # (fuse) = masked
+  $why = [ordered]@{}   # field -> why it is null
+  $sd = $SessDir; if (-not $sd) { $sd = Join-Path $Root 'sessions' }
+
+  function Mask([string]$s) {
+    if ($null -eq $s) { return $null }
+    $t = $s
+    $up = $env:USERPROFILE
+    if ($up) {
+      foreach ($v in @($up, ($up -replace '\\', '/'), ($up -replace '\\', '\\'))) {
+        $t = [regex]::Replace($t, [regex]::Escape($v), '~', 'IgnoreCase')
+      }
+    }
+    $t = [regex]::Replace($t, '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', $FUSE)
+    $t = [regex]::Replace($t, '\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b', $FUSE)
+    if ($env:USERNAME) { $t = [regex]::Replace($t, [regex]::Escape($env:USERNAME), $FUSE, 'IgnoreCase') }
+    if ($env:COMPUTERNAME) { $t = [regex]::Replace($t, [regex]::Escape($env:COMPUTERNAME), $FUSE, 'IgnoreCase') }   # w1039b: machine name too
+    return $t
+  }
+  function Tail-Lines([string]$path, [int]$maxBytes) {
+    # read only the last $maxBytes of the file (the log grows), split to lines
+    $fs = [IO.File]::Open($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    try {
+      $n = [int][Math]::Min([long]$maxBytes, $fs.Length)
+      [void]$fs.Seek(-$n, [IO.SeekOrigin]::End)
+      $b = New-Object byte[] $n
+      $r = 0; while ($r -lt $n) { $k = $fs.Read($b, $r, $n - $r); if ($k -le 0) { break }; $r += $k }
+      $lines = @($U8.GetString($b, 0, $r) -split "`r?`n" | Where-Object { $_ -ne '' })
+      if ($n -lt $fs.Length -and $lines.Count -gt 0) { $lines = @($lines | Select-Object -Skip 1) }  # first may be cut
+      return ,$lines
+    } finally { $fs.Dispose() }
+  }
+
+  # ---- free memory (no WMI) ----
+  $freeMb = $null
+  try {
+    Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
+    $freeMb = [int]([double](New-Object Microsoft.VisualBasic.Devices.ComputerInfo).AvailablePhysicalMemory / 1MB)
+  } catch { $why.free_mb = 'ComputerInfo failed: ' + $_.Exception.Message }
+
+  $lap = 'mem=' + $sw.ElapsedMilliseconds
+  # ---- claude.exe count ----
+  # one process snapshot for the whole run (live-pid checks use $ids, no Get-Process -Id per pid)
+  $all = @([Diagnostics.Process]::GetProcesses())
+  $ids = New-Object 'System.Collections.Generic.HashSet[int]'
+  foreach ($q in $all) { [void]$ids.Add($q.Id) }
+  $cl = @($all | Where-Object { $_.ProcessName -eq 'claude' })
+  $claudeN = $cl.Count
+
+  # ---- black window (claude-loop) ----
+  # way 1: a cmd.exe whose window title has 'claude-loop' (cmd shows "<title> - ...\claude-loop.cmd").
+  # way 2 (window hidden / title changed): a claude.exe whose parent is cmd.exe and whose
+  #   sessions/<pid>.json says kind=interactive (claude -p runs are kind sdk-cli, not the loop).
+  $loop = $false; $loopHow = $null; $loopPid = $null
+  foreach ($c in @($all | Where-Object { $_.ProcessName -eq 'cmd' })) {
+    if ($c.MainWindowTitle -match 'claude-loop') { $loop = $true; $loopHow = 'title'; $loopPid = $c.Id; break }
+  }
+  if ($NoTitle) { $loop = $false; $loopHow = $null; $loopPid = $null }   # proof run only: try way 2
+  if (-not $loop -and $claudeN -gt 0) {
+    try {
+      # compiling C# costs seconds on a busy machine: compile once into iki/IkiPar.dll, load it after
+      $dll = Join-Path $iki 'IkiPar.dll'
+      if (-not ('IkiPar' -as [type]) -and (Test-Path -LiteralPath $dll)) { try { Add-Type -Path $dll -ErrorAction Stop } catch {} }
+      if (-not ('IkiPar' -as [type])) {
+        Add-Type -OutputAssembly $dll -TypeDefinition @'
+using System; using System.Runtime.InteropServices;
+public static class IkiPar {
+  [StructLayout(LayoutKind.Sequential)] struct PBI { public IntPtr a; public IntPtr b; public IntPtr c; public IntPtr d; public IntPtr id; public IntPtr parent; }
+  [DllImport("ntdll.dll")] static extern int NtQueryInformationProcess(IntPtr h, int c, ref PBI p, int l, out int r);
+  public static int Parent(IntPtr h) { PBI p = new PBI(); int r; if (NtQueryInformationProcess(h, 0, ref p, Marshal.SizeOf(p), out r) != 0) return -1; return p.parent.ToInt32(); }
+}
+'@ -ErrorAction Stop
+        Add-Type -Path $dll -ErrorAction Stop
+      }
+      foreach ($p in $cl) {
+        $pp = -1; try { $pp = [IkiPar]::Parent($p.Handle) } catch { $pp = -1 }
+        if ($pp -le 0) { continue }
+        $par = $all | Where-Object { $_.Id -eq $pp } | Select-Object -First 1
+        if (-not $par -or $par.ProcessName -ne 'cmd') { continue }
+        $sf = Join-Path $sd ([string]$p.Id + '.json')
+        $kind = ''
+        if (Test-Path -LiteralPath $sf) { try { $kind = [string]((ConvertFrom-Json ([IO.File]::ReadAllText($sf, $U8))).kind) } catch {} }
+        if ($kind -eq 'interactive') { $loop = $true; $loopHow = 'parent-cmd+interactive'; $loopPid = $pp; break }
+      }
+    } catch { $why.loop = 'parent check failed: ' + $_.Exception.Message }
+  }
+
+  $lap += ' loop=' + $sw.ElapsedMilliseconds
+  # ---- the paper being worked now (caller's lock + log) ----
+  $lockF = Join-Path $Root 'nidaime-shigoto.lock'
+  $logF = Join-Path $Root 'nidaime-shigoto.log'
+  $logLines = @()
+  if (Test-Path -LiteralPath $logF) { try { $logLines = Tail-Lines $logF 262144 } catch { $why.log = 'log read failed: ' + $_.Exception.Message } }
+  else { $why.log = 'no nidaime-shigoto.log' }
+  $lap += ' tail=' + $sw.ElapsedMilliseconds
+  $paper = $null; $lockPid = $null
+  if (Test-Path -LiteralPath $lockF) {
+    try { $lockPid = ([IO.File]::ReadAllText($lockF)).Trim() } catch {}
+    $alive = ($lockPid -match '^[0-9]+$' -and $ids.Contains([int]$lockPid))
+    if ($alive -and [string]$lockPid -ne [string]$PID) {
+      for ($i = $logLines.Count - 1; $i -ge 0; $i--) {
+        if ($logLines[$i] -match '^\S+ \S+ (re)?take (\S+\.md)') { $paper = $Matches[2]; break }
+      }
+      if (-not $paper) {
+        # no take line in the tail: the newest job folder
+        $jd = Join-Path $Root 'nidaime-jobs'
+        if (Test-Path -LiteralPath $jd) {
+          $j = Get-ChildItem -LiteralPath $jd -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if ($j) { $paper = $j.Name + '.md' }
+        }
+      }
+      if (-not $paper) { $why.paper = 'lock held (pid ' + $lockPid + ') but no take line / job folder' }
+    } elseif ($alive) { $why.paper = 'lock is this run (called at the head, nothing taken yet)' }
+    else { $why.paper = 'lock left over (pid ' + $lockPid + ' gone)' }
+  } else { $why.paper = 'no lock: not working' }
+
+  $lap += ' lock=' + $sw.ElapsedMilliseconds
+  # ---- last skip reason (last skip-like line of the caller's log) ----
+  $skip = $null
+  for ($i = $logLines.Count - 1; $i -ge 0; $i--) {
+    if ($logLines[$i] -match '(?i)\bskip\b|list-failed|soto-ochi|\brefuse\b|CUT after') { $skip = Mask $logLines[$i]; break }
+  }
+  if (-not $skip -and -not $why.log) { $why.last_skip = 'no skip line in the log tail' }
+  $tail = @($logLines | Select-Object -Last 5 | ForEach-Object { Mask $_ })
+
+  $lap += ' log=' + $sw.ElapsedMilliseconds
+  # ---- Remote Control (sessions/<pid>.json, live pid, has bridgeSessionId; never the .key) ----
+  $rc = $null; $rcAt = 0
+  if (Test-Path -LiteralPath $sd) {
+    $best = $null; $bestT = -1
+    foreach ($f in @(Get-ChildItem -LiteralPath $sd -Filter '*.json' -File -ErrorAction SilentlyContinue)) {
+      try {
+        $o = ConvertFrom-Json ([IO.File]::ReadAllText($f.FullName, $U8))
+        if (-not $o.bridgeSessionId) { continue }
+        if (-not $ids.Contains([int]$o.pid)) { continue }
+        $t = 0; try { $t = [double]$o.updatedAt } catch {}
+        if ($t -gt $bestT) { $best = $o; $bestT = $t }
+      } catch {}
+    }
+    if ($best) { $rc = [ordered]@{ name = [string]$best.name; pid = [int]$best.pid; bridge = [string]$best.bridgeSessionId }; $rcAt = $bestT }
+    else { $why.rc = 'no live session record with bridgeSessionId in sessions/' }
+  } else { $why.rc = 'no sessions/ folder' }
+
+  # ---- waiting papers ----
+  $matsuV = $null
+  if ($Matsu -ge 0) { $matsuV = $Matsu } else { $why.matsu = 'not given (-Matsu): this script does not call gh' }
+
+  $lap += ' rc=' + $sw.ElapsedMilliseconds
+  $ms = [int]$sw.ElapsedMilliseconds
+  $sheet = [ordered]@{
+    t = Now-Jst
+    free_mb = $freeMb
+    loop_window = $loop
+    loop_how = $loopHow
+    loop_pid = $loopPid
+    paper = $paper
+    last_skip = $skip
+    log_tail = $tail
+    rc = $rc
+    claude_n = $claudeN
+    matsu = $matsuV
+    ms = $ms
+    lap = $lap
+    null_why = $why
+  }
+  $js = $sheet | ConvertTo-Json -Depth 4
+  [IO.File]::WriteAllText((Join-Path $iki 'iki.json'), $js + "`n", $U8)
+  $logT = Join-Path $iki 'iki-log.tsv'
+  if (-not (Test-Path -LiteralPath $logT)) { [IO.File]::WriteAllText($logT, "t`tfree_mb`tloop`tpaper`tclaude_n`tmatsu`tms`n", $U8) }
+  $row = @($sheet.t, $freeMb, $loop, $paper, $claudeN, $matsuV, $ms) | ForEach-Object { if ($null -eq $_) { '' } else { ([string]$_) -replace "[`t`r`n]", ' ' } }
+  [IO.File]::AppendAllText($logT, (($row -join "`t") + "`n"), $U8)
+
+  # ---- w1042: <Root>/nidaime-iki.json in the shape the panel reads (panel-view.js nidaimeView) ----
+  #   { at (epoch s), run, runName, freeMb, kuroimado, skip, rc:{ name, pid, url, at } }
+  #   run: the panel does Number(j.run), so it is the paper's leading number (0007-shirabe.md -> 7) or null;
+  #        the paper name itself goes to runName (the panel does not read it).
+  #   rc.url: only https://claude.ai/code/session_<id>; any other shape -> null. No keys / tokens.
+  $runN = $null
+  if ($paper -and ($paper -match '^([0-9]+)')) { $runN = [int]$Matches[1] }
+  $skipS = $null
+  if ($skip) {
+    $skipS = ($skip -replace '^[0-9]{4}-[0-9]{2}-[0-9]{2}[ T][0-9:]+ ', '') -replace "[`t`r`n]", ' '
+    if ($skipS.Length -gt 80) { $skipS = $skipS.Substring(0, 80) }
+  }
+  $rc2 = $null
+  if ($rc) {
+    $url = $null
+    if ([string]$rc.bridge -match '^session_[A-Za-z0-9]+$') { $url = 'https://claude.ai/code/' + [string]$rc.bridge }
+    $ra = [double]$rcAt; if ($ra -gt 1e12) { $ra = $ra / 1000 }
+    $rc2 = [ordered]@{ name = $rc.name; pid = $rc.pid; url = $url; at = [long][Math]::Floor($ra) }
+  }
+  $panel = [ordered]@{
+    at = [long][Math]::Floor(([DateTime]::UtcNow - (New-Object DateTime 1970, 1, 1, 0, 0, 0, ([DateTimeKind]::Utc))).TotalSeconds)
+    run = $runN
+    runName = $paper
+    freeMb = $freeMb
+    kuroimado = [bool]$loop
+    skip = $skipS
+    rc = $rc2
+  }
+  [IO.File]::WriteAllText((Join-Path $Root 'nidaime-iki.json'), ($panel | ConvertTo-Json -Depth 4) + "`n", $U8)
+} catch {
+  try {
+    if (-not (Test-Path -LiteralPath $iki)) { New-Item -ItemType Directory -Force -Path $iki | Out-Null }
+    $em = $_.Exception.Message -replace "[`r`n]", ' '
+    if (Get-Command Mask -CommandType Function -ErrorAction SilentlyContinue) { $em = Mask $em }   # the message can hold the home path
+    [IO.File]::AppendAllText($errF, ((Now-Jst) + ' ' + $em + "`n"), $U8)
+  } catch {}
+}
+exit 0
