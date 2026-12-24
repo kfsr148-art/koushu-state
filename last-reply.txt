@@ -1,24 +1,4 @@
-刻: 2026-12-24 20:31:32
+刻: 2026-12-24 20:33:35
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The runner (1039/1042) and the v376 panel (1041) are both back with their builders for fixes. Neither can be installed or pushed yet.
-
-**Runner:** the third check failed on just one item, and that's now cleared: I checked the two files myself and neither has a BOM. A real risk came up, though, and I'm requiring a fix for it. When the runner cuts a stalled job, it could kill the second machine's black window if Windows has reused a process ID. Frame 1039 forbids closing that window. The fix kills only processes started after the job began, and adds a test that proves the window survives.
-
-**v376 panel:** the second check failed on three things:
-- **Layout check (static mode, which passed before):** the hidden progress box makes it measure zero height. It also expects the old end-time format without month and day.
-- **Missing 320-px screenshots:** there are none of the new controls at phone width.
-- **Clipped labels at 390 px:** the input box's placeholder is cut off, and 「尽きるまで」 wraps onto two lines.
-
-For the placeholder I've had it built with the shortest candidate, 「一言」. Other candidates will be listed on the card, since wording is your call.
-
-**YouTube scoring (999):** all 189 ideas are scored and none reached 80. The highest scored 70, and almost everything near the top is about usage or helper counts. Very little bears on the second machine, network drops, `git add` speed or the third machine. The summary, without titles or links, is at `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w999-ten-2024.md`.
-
-Still running:
-- **1043 (third machine):**
-  - fixes to the "something's off" and leak roles;
-  - a check of the base and the "something's off" role;
-  - a re-check of the morning, done-check and missed-alert roles.
-- **1045:** the two read-only surveys.
-
-The inbox is empty.
+That inbox item was the v376 panel review, which I'd already sent back to its builder with the three fixes. It's marked done, and the inbox is empty again.
