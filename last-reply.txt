@@ -1,21 +1,21 @@
-刻: 2026-12-24 13:26:27
+刻: 2026-12-24 13:28:33
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023・1025・1026：今：1020 の札
 
-作業中（13:30）. I've found and fixed why frame 1017 ran 31 minutes past its estimate, but I couldn't run the parse check on the fixed script.
+作業中（13:35）. I've fixed the 1034 refill count, and it now handles results whose names don't match their paper.
 
-**Cause:** a step handed to a local run, here the 1020 index refresh, could only be closed by the hook that fires when a helper agent stops. That refresh finished OK at 11:11, but it isn't a helper agent, so nothing closed its step. The ledger then counted it as still running for 47 minutes.
+- **Counting:** a paper now counts as done if a result has its exact name, or if any result starts with the same number and letter. I tested it with made-up names:
+  - `0005-ireru2b.md` with only `kekka/0005-ireru2.md` → counted done.
+  - `0019-a.md` with `kekka/0019-a-x.md` → counted done.
+  - `0019c` stays separate from `0019` and is still counted as waiting.
 
-**Fix:** `local-run.ps1` now calls `job-sync.js hand-end` with the run's name when it finishes, whether it succeeded or failed. That sets the step back to "finished, check next". If no step carries that name, the call writes nothing. The backup copy is `local-run.ps1.bak-w1017stall`.
-
-**Not verified:** the parse check couldn't run. The hook blocks every command that mentions `local-run` as a "waiting" command, PowerShell included, and I didn't route around it. I re-read the edited line by eye: the quotes balance, and the call sits after `fi` in the same command string. The next real local run will test it.
-
-**Ledger:** I closed step 7 and re-split what's left of 1020. My first `step-done` closed step 8, the 1020 card, by mistake; that card hasn't been written yet.
-
-The independent check of the 1034 refill script is still running, and the inbox has nothing open.
+  With 1 left waiting, it sent its one line. On the real branch it still counts 5 waiting (0019, 0019c, 0020, 0021, 0022), which is correct: none of those has a result yet.
+- **Where the checker was wrong:** it said a result for 0019 already exists. There is none on the branch, so the 5 count was right all along.
+- **Still not enforced:** the 20-minute size limit is only a written instruction, both in the alert line and in each paper I write. Nothing checks it, but I can check it afterwards from the start and end times on each result.
+- **Still unconfirmed:** the checker couldn't confirm that `idle-wake.js` is the "check that looks for idle helpers" frame 1034 points to. It did confirm that `idle-wake.js` runs every minute from the background loop.
 
 残り5件
-1. 1034: take the checker's verdict on the refill script and fix anything it finds.
+1. 1034: compare the start and end times on the results for 0020, 0021 and 0022 against the 20-minute limit.
 2. 1017 stall fix: run the parse check on `local-run.ps1` once a way through the hook exists, or confirm it on the next real local run.
-3. 1035: once papers 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
+3. 1035: once 0020 and 0021 come back, change how the guard tells read-only research from real work, and have it checked.
 4. 1033 and 1027〜1032: assign 983, 984, 999 and 1026, and write the card from the 0019c result.
 5. 1020: decide the fix from the 0020 and 0021 results, time `git status` before and after, and write the card.
