@@ -1,12 +1,28 @@
-刻: 2026-12-24 23:15:57
+刻: 2026-12-24 23:21:24
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-I've pointed the 1043 step at the helper now running the third machine's end-to-end test. It had still been pointing at the helper that finished at 23:01.
+The 1037 correction is done. Paper 4, the second machine's restart fix, failed review and has gone back to its maker.
 
-Four things are still running:
+**1037 correction:**
+- When a bell is sent back, the digest's 「受領」 line now shows which bell came back and which frame numbers were missing.
+- The 「合図と受領の食い違い」 notice now ends with one line giving the reason.
+- I read both changes, and the helper's fake-value tests passed 9 of 9. Backups of both files were taken first.
+- The notice text itself is built in `compare-dest.js`. That file wasn't named in the frame, so I added the line where the notice is sent instead.
+
+**Paper 4: what the review found**
+- **Unsafe restart cases:** in two cases the restart task could close a Claude that isn't stuck: one waiting for input after a clear, or one waiting on a startup question. It did this without the busy check or the second look.
+- **Wrong child processes:** it collects child processes by parent process number alone. If Windows reuses a number, an unrelated program could be closed, even another Claude.
+- **Runner's 26-minute cutoff:** if it fired at the wrong moment, it could kill an unrelated process that had reused the number of a Claude that had already ended.
+- **Stale tests:** most of the tests that check working processes are left alone were run before the last edit. There's also no record of file hashes or of the files' first bytes.
+
+I sent all of these back, plus the reviewer's two suggestions:
+- match only the runner's own window title, so your own Claude window is never closed;
+- start the 26-minute cutoff at the very beginning of each round.
+
+Every test is to be rerun on the current files.
+
+**Still running:**
 - the third machine's end-to-end test;
-- the review of the second machine's fix;
-- the 1037 correction;
-- the rerun of the panel v376 static check.
+- the panel v376 static check rerun.
 
 Nothing has been pushed to the main repo yet.
