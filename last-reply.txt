@@ -1,20 +1,25 @@
-刻: 2026-12-24 09:48:17
-件名: 枠 1000・998・1001・1002・1003・1004・1005・1006・976・1008・1007・1009・1010・1011・1012・1013・1014・1015・1016：二代目を、本人が何も打たずに直せる道があるかを見る
+刻: 2026-12-24 10:02:29
+件名: 枠 1017・1018・1019・1020：commit の上限と v374・二代目の仕事の紙・commit が遅い元
 
-I'm waiting on the checker, which is confirming the one fixed line number on the 1000–1006 correction card.
+Why commits take 20 minutes here (枠 1020) has a likely cause, but it isn't confirmed yet, so no fix has gone in.
 
-- **1000–1006 card:** the last check found every fix correct except one line number (`tashikame.md:37` should be `:35`). I've fixed it and checked the file myself.
-  - If the checker passes it, I'll post the card, close the ledger, and start 1017–1019 in the ledger.
-- **枠 972:** no real red alert since 12-22 09:07 (it last appears at `kumo-wait.log:6476`). The ledger row is still open, so the "fired after the fix" check stays not run.
-- **枠 992 and 993:** both receiver restarts are done.
-- **Inbox:** 0 open items, and the helper queue is empty.
+- **Likely cause:** the repo has 94 pack files (git's default limit is 50) and about 64,000 loose objects (default trigger 6,700). So every commit starts git's automatic cleanup on a slow HDD.
+  - Two leftover temporary packs, 1.1 GB together, show that earlier cleanups were killed partway through. My reading is that each cut-off leaves the backlog in place, so the next commit starts the cleanup again.
+  - For comparison, the second machine has a fully packed copy of the repo, and the same commit takes 5.5 to 50 seconds there.
+- **How I'll confirm it:** 1020 says not to fix anything until the cause is confirmed. So the next real commit (v375 for 枠 996) will run with git's timing trace written to a file, which shows how long the cleanup takes inside the commit.
+  - If that's the cause, I'll turn off automatic cleanup and schedule a manual cleanup for a quiet hour (1020 requires both together), then time a commit before and after.
+  - The findings are saved in `C:\Users\user\AppData\Local\Temp\claude\s\348859911649\scratchpad\w1020-moto.md`.
+- **Ledger slip:** I marked the 1019-card step done by mistake. The card isn't written yet, and I'll note the slip on it.
+- **Ledger write error:** a ledger write failed once on a file lock (`EPERM`). I logged it, and the retry worked.
+
+Two helpers are still running: the checker on the second-machine files (for the 1019 card) and the 枠 996 button draft. The inbox has 0 open items.
 
 残り8件
-1. 枠 1000–1006: post the second correction card if the check passes, close the ledger, and start 1017, 1018 and 1019 in the ledger.
-2. 枠 1019: write the card.
-3. 枠 996: add the "ring the bell again for a stalled frame" button.
+1. 枠 1019: write the card once the checker reports, including whether the files passed.
+2. 枠 1020: confirm the cause with the timing trace on the v375 commit. If confirmed, apply the paired fix, time it before and after, and write the card.
+3. 枠 996: check the helper's draft, run `panel-check --static`, commit as v375 with the trace, and confirm it's public.
 4. 枠 997: add the panel switch and stop button and the `yoshi-btn-recv.js` hand-off.
-5. 枠 999: start from scratch.
+5. 枠 999: resume the parked YouTube summary job.
 6. 枠 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-7. 枠 972, 978, 992 and 993: put the results above on a card, close the 972 ledger row, and check the 12-25 05:30 restart for 978.
+7. 枠 972, 978, 992 and 993: put the findings on a card and check the 12-25 05:30 restart for 978.
 8. 棚91: add a line to the "これまで崩れた所" log.
