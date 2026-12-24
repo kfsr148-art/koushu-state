@@ -1,24 +1,10 @@
-刻: 2026-12-24 11:58:02
-件名: 枠 1027・1028・1029・1030・1031：二代目で黒い窓が本当に起きた形を使う
+刻: 2026-12-24 12:09:22
+件名: 枠 1027・1028・1029・1030・1031・1032：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力〔手：a021401b60ff650ce 終わった 12-24 12:00・次は裏取り〕
 
-Nothing has been placed on the second machine's branch yet. Paper b (0005) is rewritten and its check is running. Paper a (0004) is still being fixed.
-
-**What paper b now does:** the black window has been running on the second machine since 11:45. Paper b makes sure it comes back the same way after a crash or a logon, and never stops or closes that window. Its window script changed in two ways:
-- **Clears inherited settings:** it drops the parent Claude's environment settings before starting, as the second machine did at 11:45.
-- **No second window:** on the second machine it won't start a window if the black window is already running. A test of that check on this machine came back "running" for a name that is running and "not running" for one that isn't.
-
-The writer's self-test of paper b found no failures across 31 lines.
-
-What hasn't been run anywhere yet:
-- **Restart test:** whether the restart task, when run, leaves the existing window alone.
-- **Recovery:** whether the window comes back after a real crash.
-
-The paper records both as unknown. The new duplicate check only works once the script is placed on the second machine's branch with paper b.
-
-**Paper a:** the helper is still adding the 600 MB memory check to the second machine's paper runner. It's also rewriting paper a's self-test with line numbers for every condition.
+I've cleared the inbox notice for paper a's third check. Its one failure, the count of Claudes that can run at once, is being fixed by the paper-a helper. Paper b's check is still running. Nothing has been placed on the second machine's branch yet.
 
 残り9件
-1. 1019, 1022, 1024, 1025 and 1027 to 1031: check paper a, place it as 0004, watch until a real paper comes back without being picked up twice, and write the time on the bridge. When paper b passes, place it and the window script as 0005, and write the card.
+1. 1019, 1022, 1024, 1025 and 1027 to 1032: after paper a's fix, re-check those lines, place it as 0004, watch until a real paper comes back without being picked up twice, and write the time on the bridge. When paper b passes, place it and the window script as 0005, and write the card.
 2. 1021 and 1023: fix the stall check so it ignores the current frame, re-check, install (after the second machine).
 3. 1026: install the two false-warning fixes, then note when each warning disappeared (after the second machine).
 4. 1020: run the drafted voice-file re-sync, then time `git status` before and after (after the second machine).
