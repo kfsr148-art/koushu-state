@@ -6,20 +6,35 @@
 #   * No new paper -> exit without starting claude (same account as the first machine).
 #   * The only place it writes outside ~/.claude is branch 'nidaime' (hard-coded, gh api contents).
 #     It never pushes to main, senko, koushu-handan or any other repo.
-#   * Same paper is never run twice: the name goes into nidaime-done.txt BEFORE claude starts,
-#     and a paper whose kekka/<name> already exists is skipped.
+#   * The name goes into nidaime-done.txt BEFORE claude starts, and a paper whose kekka/<name>
+#     already exists is skipped.
+#   * Power loss (w1036): a paper in nidaime-done.txt with no kekka/<same name> in the kekka/
+#     listing (only the same name counts as a result) is taken ONE more time
+#     (its name goes into nidaime-retry.txt before that run). If it is in nidaime-retry.txt
+#     and still has no result, kekka/<name> says "ochita (ran twice, nothing came back)" and
+#     the script goes on. "Not running now" = this run holds the lock (one at a time).
 #   * If claude fails / times out / gives nothing, kekka/<name> says "ochita" (in Japanese).
 #   * First guard only: a paper whose TEXT contains words for the game file / panel / push /
 #     commit / stable / another branch is refused (kekka/<name> says so, claude is not started).
 #     This is a plain word match and can be slipped past by other wording. The last guard is
 #     the rules text given to claude ($rules below) plus --permission-mode auto.
+#   * Read-only papers (w1035): if the FIRST line of the paper is exactly <!-- yomu-dake -->,
+#     the first guard matches COMMAND shapes (git commit, git push, gh api ... -X PUT, ...) and
+#     the game file / panel file names, instead of bare words like "git" or "branch", so a
+#     paper that only asks to read and look things up is not refused for naming git.
+#     Why this shape: the guard still runs on every paper (never skipped by the mark), and the
+#     rules text gets one more line "this paper is read-only". Only the first machine writes
+#     this mark when it writes a paper; a paper without the mark gets the full word match.
 #   * If listing shigoto/ or kekka/ fails (gh error other than 404), exit without starting claude.
 #   * Lock: a lock whose PID is alive is honored only if it is younger than 60 minutes;
 #     an older lock is treated as left over (killed run, PID reused) and taken over.
+#     Without waiting 60 minutes (w1036): a lock whose PID is gone, or whose time is before
+#     the machine's last boot (Win32_OperatingSystem LastBootUpTime), is taken over at once.
 #   * Fake values for the proof run: -FakeBranch <dir> (a folder that stands for the branch:
 #     reads and writes go there, gh is never called; a file <dir>/<list>.fail makes that
 #     listing fail), -FakeClaude <ps1> (stands for claude),
-#     -Root <dir> (where done/lock/log live), -SkipRole.
+#     -Root <dir> (where done/retry/lock/log live), -SkipRole,
+#     env NIDAIME_FAKE_BOOT (a time, stands for LastBootUpTime).
 param(
   [string]$FakeBranch = '',
   [string]$FakeClaude = '',
@@ -37,10 +52,12 @@ function J([string]$s) { return [regex]::Unescape($s) }
 $W_OCHITA = J '\u843d\u3061\u305f'          # ochita
 $W_UKENAI = J '\u53d7\u3051\u306a\u3044'    # ukenai
 $W_SUMI   = J '\u6e08\u307f'                # sumi
+$W_NIDO   = J '\uff08\u4e8c\u5ea6\u56de\u3057\u3066\u8fd4\u3089\u306a\u304b\u3063\u305f\uff09'   # (ran twice, nothing came back)
 
 $log  = Join-Path $Root 'nidaime-shigoto.log'
 $done = Join-Path $Root 'nidaime-done.txt'
 $lock = Join-Path $Root 'nidaime-shigoto.lock'
+$retry = Join-Path $Root 'nidaime-retry.txt'   # w1036: papers taken a second time
 function Log([string]$m) { [IO.File]::AppendAllText($log, ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $m + "`r`n"), $U8) }
 
 # ---- role: second machine only ----
@@ -102,9 +119,18 @@ function Put-Text([string]$path, [string]$text, [string]$msg) {
 # ---- one at a time ----
 if (Test-Path -LiteralPath $lock) {
   $old = ([IO.File]::ReadAllText($lock)).Trim()
-  $age = ((Get-Date) - (Get-Item -LiteralPath $lock).LastWriteTime).TotalMinutes
+  $lockTime = (Get-Item -LiteralPath $lock).LastWriteTime
+  $age = ((Get-Date) - $lockTime).TotalMinutes
+  # w1036: a lock written before the last boot is left over from a power loss (its PID may be
+  # reused by another program after the boot), so it does not wait for 60 minutes.
+  $boot = $null
+  if ($env:NIDAIME_FAKE_BOOT) { try { $boot = [datetime]$env:NIDAIME_FAKE_BOOT } catch { $boot = $null } }
+  else { try { $boot = (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).LastBootUpTime } catch { $boot = $null } }
+  $alive = ($old -match '^[0-9]+$' -and (Get-Process -Id ([int]$old) -ErrorAction SilentlyContinue))
   if ($age -ge 60) { Log ('stale-lock taken (age ' + [int]$age + ' min, pid ' + $old + ')') }
-  elseif ($old -match '^[0-9]+$' -and (Get-Process -Id ([int]$old) -ErrorAction SilentlyContinue)) { exit 0 }
+  elseif ($boot -and $lockTime -lt $boot) { Log ('stale-lock taken (before boot ' + $boot.ToString('yyyy-MM-dd HH:mm') + ', pid ' + $old + ')') }
+  elseif ($alive) { exit 0 }
+  else { Log ('stale-lock taken (pid ' + $old + ' gone)') }
 }
 [IO.File]::WriteAllText($lock, [string]$PID, $U8)
 try {
@@ -113,10 +139,28 @@ try {
   $results = Get-Names 'kekka'
   if ($null -eq $results) { Log 'list-failed kekka'; exit 0 }   # cannot tell what is done: do not start claude
   $doneList = @(); if (Test-Path -LiteralPath $done) { $doneList = @(Get-Content -LiteralPath $done -Encoding UTF8) }
-  $pick = $null
+  $retryList = @(); if (Test-Path -LiteralPath $retry) { $retryList = @(Get-Content -LiteralPath $retry -Encoding UTF8) }
+  # w1036: "a result came back" = kekka/<same name> only. No head-number match: extra files
+  #   (kekka/<name>-<extra>.md, a "started" note) would look like a result and the paper that
+  #   fell mid-run would never be taken again.
+  $pick = $null; $isRetry = $false
   foreach ($n in @($papers | Where-Object { $_ -like '*.md' } | Sort-Object)) {
     if ($results -contains $n) { continue }
-    if ($doneList -contains $n) { continue }
+    if ($doneList -contains $n) {
+      # taken before but no result came back (power loss / killed run)
+      if ($retryList -contains $n) {
+        # second time with nothing back: say so in kekka/<name> and go on to the next paper.
+        # Look once more with a direct read first: the listing can be cut (1000 names), and a
+        # result that did come back must not be overwritten with "ochita".
+        $back = $null; try { $back = Get-Text ('kekka/' + $n) } catch { $back = $null }
+        if ($null -ne $back) { Log ('result found by direct read ' + $n); continue }
+        $st2 = Get-Date -Format 'yyyy-MM-dd HH:mm'
+        $t2 = '# kekka ' + $n + "`n`n" + $st2 + ' / machine: second' + "`n`n" + $W_OCHITA + $W_NIDO + "`n"
+        if (Put-Text ('kekka/' + $n) $t2 ('kekka ' + $n)) { Log ('ochita twice ' + $n) } else { Log ('put-failed ochita-twice ' + $n) }
+        continue
+      }
+      $pick = $n; $isRetry = $true; break
+    }
     $pick = $n; break
   }
   if (-not $pick) { exit 0 }            # nothing new: claude is NOT started
@@ -127,8 +171,13 @@ try {
   if ($env:NIDAIME_FAKE_FREE_MB) { $freeMb = [int]$env:NIDAIME_FAKE_FREE_MB }
   else { try { $freeMb = [int]((Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).FreePhysicalMemory / 1024) } catch { $freeMb = -1 } }
   if ($freeMb -lt 600) { Log ('low-mem ' + $freeMb + 'MB skip'); exit 0 }
-  [IO.File]::AppendAllText($done, ($pick + "`r`n"), $U8)   # mark BEFORE running: never twice
-  Log ('take ' + $pick)
+  if ($isRetry) {
+    [IO.File]::AppendAllText($retry, ($pick + "`r`n"), $U8)   # mark BEFORE running: one retry only
+    Log ('retake ' + $pick + ' (in done, no result)')
+  } else {
+    [IO.File]::AppendAllText($done, ($pick + "`r`n"), $U8)    # mark BEFORE running
+    Log ('take ' + $pick)
+  }
 
   $paper = Get-Text ('shigoto/' + $pick)
   $stamp = Get-Date -Format 'yyyy-MM-dd HH:mm'
@@ -152,16 +201,41 @@ try {
     (J '\u679d'),                         # eda (branch)
     (J '\u5b89\u5b9a\u7248')              # anteiban (stable)
   )
-  $hit = @($deny | Where-Object { $paper -match $_ })
+  # w1035: read-only mark on the first line -> before matching, cut out of the text ONLY these
+  #   six exact strings (backticks included, same case, ONE [regex]::Replace pass over the six, each escaped):
+  #   `git status -uno --porcelain` `git status -uno` `git status --porcelain` `git status`
+  #   `git version` `git ls-files | Measure-Object`. The rest is matched with the SAME full list
+  #   above (nothing taken out, '\bgit\b' too) plus '(?i)\bgit_'. $rules gets a read-only line.
+  #   Why: only six exact strings are cut, so on what is left the guard is as hard as for an
+  #   unmarked paper (each cut span becomes one space, so the letters around it stay apart).
+  #   The mark never skips the guard. Only the first machine writes this mark.
+  $firstLine = (($paper -split "`n")[0]).TrimStart([char]0xFEFF).Trim()
+  $yomuDake = ($firstLine -eq '<!-- yomu-dake -->')
+  $checkText = $paper
+  if ($yomuDake) {
+    $bq = [string][char]96
+    $allow = @('git status -uno --porcelain', 'git ls-files | Measure-Object', 'git status --porcelain',
+               'git status -uno', 'git status', 'git version') |
+             Sort-Object -Property Length -Descending
+    # replace with ONE SPACE, not '': a space keeps the word edges the backticks made (no deny
+    #   pattern can match a backtick), so no match outside the allowed span is lost (4th check).
+    # ONE pass over the text (one regex of the six, each escaped, longest first, case-sensitive):
+    #   cutting one by one let leftovers join into another allowed span and be cut too (5th check).
+    $alt = (@($allow | ForEach-Object { [regex]::Escape($bq + $_ + $bq) }) -join '|')
+    $checkText = [regex]::Replace($checkText, ('(?:' + $alt + ')'), ' ')
+    $deny = @($deny) + @('(?i)\bgit_')
+  }
+  $hit = @($deny | Where-Object { $checkText -match $_ })
   if ($hit.Count -gt 0) {
     [void](Put-Text ('kekka/' + $pick) ($head + $W_UKENAI + ': the paper names the game file / panel / git / push / commit / stable / a branch (first guard, word match)' + "`n") ('kekka ' + $pick))
-    Log ('refuse ' + $pick + ' hit=' + ($hit -join ' ')); exit 0
+    Log ('refuse ' + $pick + $(if ($yomuDake) { ' (yomu-dake)' } else { '' }) + ' hit=' + ($hit -join ' ')); exit 0
   }
 
   # ---- run claude -p in its own empty folder ----
   $job = Join-Path $Root ('nidaime-jobs\' + ($pick -replace '\.md$',''))
   New-Item -ItemType Directory -Force -Path $job | Out-Null
   $rules = 'Rules: this is the second machine. Only research / summary. Do not edit koushu-handan.html, the panel, or any repository you did not make for this paper. Do not git push anywhere. Do NOT put kekka/' + $pick + ' yourself: write your whole answer to stdout and this script puts it there. If the paper asks for an extra file, put it ONLY as kekka/' + ($pick -replace '\.md$','') + '-<extra>.md of repo kfsr148-art/koushu-state branch nidaime with gh api contents (PUT), nothing else; never use the name of any other paper. Do not commit or PUT to any other branch or repository. Do not change settings, permissions, hooks, scheduled tasks or Defender. Never print keys, tokens, notice names or addresses. Your whole answer is printed to stdout and becomes the result paper. Answer in Japanese.'
+  if ($yomuDake) { $rules += ' This paper is read-only (yomu-dake): only read and look things up. Do not run any command that writes or changes anything (no git commit / push, no gh api PUT / POST, no file edits), and do not put any extra file.' }
   $promptFile = Join-Path $job 'prompt.txt'
   [IO.File]::WriteAllText($promptFile, ($rules + "`n`n----- paper -----`n" + $paper), $U8)
   $outFile = Join-Path $job 'out.txt'; $errFile = Join-Path $job 'err.txt'
