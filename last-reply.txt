@@ -1,20 +1,25 @@
-刻: 2026-12-24 14:12:15
+刻: 2026-12-24 14:16:34
 件名: 枠 1036：二代目の紙が電源の落ちで抜けない形＋門の見分け（1035）
 
-作業中（14:12）. The guard fix is back from the helper, and I've checked it myself. It now goes through one more independent check before it's handed to the second machine.
+作業中（14:16）. 1026's two fixes are now in the live scripts, and the guard part of the paper runner (1036/1035) failed a second check, so I've sent the helper a stricter design.
 
-- **Syntax:** it parses, has no non-ASCII bytes, and is 269 lines.
-- **Unmarked papers:** I compared their guard list with the original line by line, and it's unchanged.
-- **Marked papers:** they keep that same list with only the four bare English words removed (`git`, `commit`, `push`, `branch`), plus checks for actual command forms. The marker counts only when it's the paper's whole first line, and it can't skip the guard.
-- **Helper's tests:** a research line about `git status` passed with 0 hits. All six forms that slipped through before are refused now: `--method=DELETE`, `-fbody=x`, `rm`, `del`, `Clear-Content`, and the Japanese word for "push".
-- **The re-check:** it looks only at the guard. In particular, whether removing those four words opens any other way through, for example a command more than 60 characters after `git` or split across lines.
+**1026 (two leftover alerts)**
+- **Stall-alert script:** installed as drafted. A wait with no frame number no longer inherits the previous frame's number, which is how frame 998 picked up its two false failures.
+- **Intake script:** I put in only the line that keeps test runs out of the live record. I left out the other drafted change, because the helper found it would also hide a real missed registration: one real frame (1014) would already have been missed.
+- **Checks:** both pass `node --check`, and each file has a backup ending `.bak-w1026`.
+- **Alerts:** the frame-998 message is not one of the red alerts. The red alert for the dropped registration should clear around 16:35–17:05, once its test stamps pass 6 hours old. I'll write when it actually goes on the card.
 
-The inbox has nothing open.
+**Guard words (1036/1035)**
+- **Second check:** the line-by-line comparison with the original and the marker handling passed. But removing those four words still lets many write forms through on a marked paper, such as `git init`, writing into `.git/hooks`, or a command split across lines. Adding blocked forms one at a time won't close that.
+- **New design:** marked papers keep every original guard word except bare `git`. `git` is allowed only when what follows is a read-only command (`status`, `log`, `diff` and similar) or Japanese prose. Any other use of `git` is refused, so a marked paper is checked less strictly than now in that one case only.
+- **Paper 0021:** it would still be refused, because it contains "commit" and "push". I'll reword that paper rather than loosen the guard.
+
+**Second machine:** still nothing back since 13:29.
 
 残り7件
-1. 1036: take the re-check's verdict, then hand the runner to the second machine as a paper.
+1. 1036: check the new guard design independently, then hand the runner to the second machine as a paper, along with a reworded 0021.
 2. 1036: when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost.
-3. 1026: install the two fixes, adjusted if the helper finds the scripts have changed, and note when each alert disappears.
+3. 1026: note on the card when the red alert clears (expected 16:35–17:05).
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
 5. 983: work through the 37 shelf items that stay on this machine.
 6. 1034: compare the start and end times on the returned results against the 20-minute limit.
