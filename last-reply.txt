@@ -1,20 +1,21 @@
-刻: 2026-12-25 00:03:35
+刻: 2026-12-25 00:08:28
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-I've written the receipt for 1044 addition 1 and started helpers as it asks.
+**Messaging between the two machines works (1046 item 1).** I sent the second machine's Claude a one-line test, and it replied 「受け取った」. That meets the frame's done condition: "one round trip from the first machine to the second."
 
-**Your question about only 2 helpers running:**
-- **What I found so far:** the queue that starts the next helper was empty. The watcher counted 16 frames as startable, but none of them had been put in the queue. So the "start the next one" message reached me with nothing in the queue to start.
-- **What I did:** I started three helpers for waiting frames myself, so five are running now.
-- **The real fix:** a helper is tracing the five "start the next one" messages between 23:11 and 23:51. It will also make "the window is only waiting for helpers" count as idle, and clear the stale "usage 100%" marker once the reset time has passed.
+So paper 4 can go over by message instead of you pasting the sentence in. Paper 4 installs new scripts on the second machine, so it needs your go-ahead first; a message from me can't stand in for your OK.
 
-**Running now:**
-- **1044 addition 1:** the fix described above.
-- **1046 item 4 and 1047 item 3:** a table of every rule that's read on every turn, marked keep, shorten, removal candidate, or move to `.claude/rules`. Safety rules and rules you set stay as they are; nothing is written into the real rule files yet.
-- **1046 items 1 and 2:** read-only checks: the Claude Code version for cross-session messages, and where helper reasoning depth can be set.
-- **Third machine:** fixes to the four bugs from the end-to-end test.
-- **Second machine:** paper 5. It covers working on through low memory and a slow job list. The sentence to paste should be ready around 01:00.
+The same check answered item 2: this PC runs Claude Code version 2.1.358, new enough for messaging. Helper thinking depth can be set per role or when the helper is started, and the start-time setting wins.
 
-**Already out:**
-- **Paper 4:** on the second machine's branch with all four hashes matching. Its card is on the bridge with the sentence to paste at the top.
-- **Panel v376:** still not pushed. Its static check failed again, only on the same timing-drift test. A third run is going. If the same test fails again, I'll make the test read the clock the same way in both places instead of rerunning.
+Still running:
+- third machine bug fixes;
+- paper 5 for the second machine;
+- the 2-helpers fix;
+- the rules table;
+- the panel static check.
+
+**Decision for you:**
+
+| Decision | Recommendation |
+|---|---|
+| Should I message the second machine's Claude to install paper 4 and report back, instead of you pasting the sentence? This puts the new restart task, runner and alive marker on the second machine. | Yes, by message: the paper was reviewed twice and its hashes on the branch are checked. |
