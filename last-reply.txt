@@ -1,20 +1,15 @@
-刻: 2026-12-25 08:54:41
-件名: 枠 1038（12-24 15:2x センコ）：二代目が戻るまで一代目だけで回す。二代目が立ち上げの後に真っ黒のまま止まる所を直す物を作っておく
+刻: 2026-12-25 08:56:40
+件名: 枠 1043：今：足し 16 の札
 
-I closed frame 1038 in the ledger and put its card on the bridge. What's left needs your hands.
+Every frame is closed, and nothing is parked in the ledger any more. Three things are left, and all three need you.
 
-- **Second machine:** it came back by itself after the 05:30 restart and has been returning its read-only tasks.
-- **Why it sat on a black screen for so long on 12-24 at 13:38:** the logs show a power loss came first. After that it waited about 16 minutes on update installation and took about 27.5 minutes to reach logon.
-  - Update KB5066791 has failed twice and is still waiting for a restart.
-  - My guess, not proven: the next restart will also sit black for a long time.
-  - Two new read-only tasks on the second machine are looking into why the update fails and how long past boots took.
-- **Boot-recovery draft:** it reads its role before starting, and moves on if it can't read it or runs out of time. It passed its second review, with 17 tests that each show expected and actual results.
-  - Nothing on the first machine was changed.
-  - Installing it on the second machine and checking after a restart is your job. The instructions are in `research\w1038\kami.md`.
+- **Frame 1043 add-on 16** ("move both forward"): done. Every parked frame was brought back in order and given a card on the bridge. The second machine has three read-only tasks queued.
+- **Not yet committed or pushed:** panel v378, the three parts sheets and the report files. The stale `.git/index.lock` in koushu-handan, left since 06:36, blocks every commit and push, and I won't delete files without your word. The public panel still shows 377.
+- **Loose end:** the ledger's summary line still says 2 frames are waiting in line, but I couldn't get it to list them, so I haven't checked what they are. Next step: look up those 2 lines in the ledger.
 
 Remaining: 3
-1. index.lock: commits and pushes for panel v378, the three parts sheets and the reports are all stuck behind it.
-2. Frame 1038: install the draft on the second machine and restart.
+1. index.lock: once it's gone, I'll commit everything in one go, push, and check that the public panel shows 378.
+2. Frame 1038: install the boot-recovery draft on the second machine and restart it. The instructions are in `research\w1038\kami.md`.
 3. Frame 1043: the USB steps for the third machine.
 
 Want me to delete the stale lock file `.git/index.lock` in the koushu-handan repository so commits and pushes can resume?
