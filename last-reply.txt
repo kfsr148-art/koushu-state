@@ -1,17 +1,10 @@
-刻: 2026-12-25 02:18:36
-件名: 枠 984・1039：今：#116 の表（もう入っている行／無い）と入れる物
+刻: 2026-12-25 02:21:48
+件名: 調べの残り（枠 969）：推しを作る：頭とつながりを data.selection[].n で決める（頭の頁は selection[0].n===
 
-The v376 panel didn't reach the public site, so it still shows 375. The cloud's full panel check failed 6 items and blocked the deploy. The quick local check had passed; this full check runs in the cloud.
+While I wait for the reworked cards, three other things are still running:
 
-- **The 6 failures:** five are the same problem. The new "second machine: not available yet" line shows up where the yellow banner was, and the check expects that spot to be empty. The sixth: on a 320×568 screen, the summary-copy button's name and id don't match what the check looks for.
-- **What I'm doing:** a helper is fixing this as v377, in a copy and not in the real repo. It will compare two approaches:
-  1. Show the second machine's line somewhere else.
-  2. Change what the check expects for that line.
+- the v377 panel fix
+- the 1043 tests rerun
+- the second machine's papers
 
-  Either way it keeps the second-machine status the frame asked for, and the check still fails if stray text appears in the banner spot. If the fix moves the line on screen, I'll list the place options on the card instead of choosing one.
-- **Other housekeeping:**
-  - The old 984/1039 job is closed; all its remaining steps were already covered by the 1039 card posted at 02:05.
-  - I added paper 0032 to the second machine's queue.
-  - The inbox is empty.
-
-Still waiting on: the v377 fix, the 1043 tests rerun, and the drafts of the five remaining cards.
+Separately, I closed another stale held job (969): its fix was already done on 12-22.
