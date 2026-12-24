@@ -1,18 +1,30 @@
-刻: 2026-12-24 21:02:23
+刻: 2026-12-24 21:29:16
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-Status at 21:02. Nothing has been installed or pushed this turn.
+Status at 21:28. Nothing has been installed or pushed this turn.
 
-**v376 panel:** the static layout check failed again. This time it actually ran, and three things are wrong:
-1. **The end-time change crashes the check.** The new month-and-day format calls a function (`core().mdhm`) that doesn't exist when the check loads that code on its own.
-2. **Two tests fail:** the background-task count, and the pointing feature's "send and read channels differ" check. I don't know yet whether these come from the copy being set up differently or from the v376 changes.
+**Bridge:** receipts are written under frame 1047 and both 1042 additions. Per your order, 1047 waits until 1041 and 1043 are done.
 
-All three are back with the builder. After that I'll run the check again.
+The two 1042 additions are read-only checks that the frame says to answer early, so I started a helper on them. It's pulling three things:
+- when the "are you awake?" message went to the second machine, and whether anything came back;
+- the second machine's last results and the time of its last returned paper;
+- the reasons in its runner script why it might stop taking papers, and which log lines would tell them apart.
 
-**1045 gate fixes (items 3, 6, 8):**
-- **Done:** the builder's 31 tests pass. Read-only commands that mention the background-run script are no longer blocked, every block that existed before still applies, and the bridge-result reader works.
-- **Not installing yet:** it also made those read-only commands skip the guard against long foreground commands, so a long command could slip through that way. That would weaken a guard, so it's being fixed first.
+I couldn't log these three in the ledger. Your mid-turn message didn't create a ledger row, so the logging script found nothing to attach them to. I'll register them when I start each one.
 
-**1043 third machine:** the done-check role is fixed and passes 31 tests. It's waiting on two small readers being added to the base: one that tells a "not found" reply apart from a server error, and one for checking commits on other branches. The base, the "something's off" role and the leak role are still being fixed.
+**1041 panel v376:** the static check now runs to the end, with 292 passing and 3 failing. All three look caused by the v376 changes:
+- a missing open/close control for the three-line box;
+- the end-time text in the state summary file, which wasn't updated to the new month-and-day format;
+- what the details button does when pressed.
 
-The inbox is empty.
+The failed background-task count from the last run is gone. The builder is fixing the three.
+
+**1043 third machine:**
+- **Base:** fixes are in and back with its reviewer for a third pass.
+- **Three roles:** retested against the base at 21:19, with 0 failures. The base has changed since, so they'll need one more run.
+- **Leak role:** one item left. Its 20-second per-run limit isn't actually enforced yet.
+- **"Something's off" role:** still being fixed.
+
+**Second-machine runner (1039/1042):** passed its fifth review. The install paper is next.
+
+**1045 guard fix:** now uses the strict rule. A command is allowed through only if it's a single read command with no special characters at all. 63 tests pass. It's in its third review.
