@@ -1,11 +1,4 @@
-刻: 2026-12-25 03:52:20
+刻: 2026-12-25 04:06:37
 件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
 
-A second helper had free capacity, so I gave it more 1043 work. It is checking your one-page sheet against the actual third-machine scripts. It's checking that:
-
-- every step says what you should see
-- the 20 file names and checksums match the real files
-- the checksum check works on Windows 7
-- nothing on the sheet breaks the 1043 rules (no secrets, no logins, no way for outside commands to get in, nothing deleted)
-
-Still running are the clock-drift test fix and the extra tests for the wait-overwrite fix. Every other frame stays on hold. The 04:00 card is next.
+I'm not starting frame 1044 or the four other frames that came in after it. In addition 10 you said to start nothing new on other frames until 1043 is finished, and to leave alerts like this one up with the reason 「1043 を先にしている」. Three helpers are working on 1043 now: the clock-drift test fix, the second review of the cloud-wait fix, and the second review of your sheet. Once 1043 is done, I'll start with 1044.
