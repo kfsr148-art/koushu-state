@@ -1,4 +1,11 @@
-刻: 2026-12-25 04:30:31
-件名: 枠 1043 の足し 8〜10：三代目を最優先・ほかは後回し
+刻: 2026-12-25 04:59:18
+件名: 橋（文書の枠を読む）
 
-I've marked the review step as handed to the reviewer that's checking the one-action-per-step fix. All the other 1043 steps are done. When this review is in, I'll write the 1043 card.
+I've done four things this round:
+
+- **Posted the 1043 card on the bridge.** The set is ready. Your first step is to plug the USB stick into the first machine (step U1). The sheet is at `~\sandaime-usb\honnin-ichimai.md`, kept local and not published. The USB files are next to it in `sandaime\`.
+- **Handled additions 11–13.** You've moved the deadline to 10:30, so everything is going into finishing the third machine. Two helpers were cut off by the weekly limit: the 1047 rules draft and the 1037 review. Both are on hold now, with the other deferred frames. The usage note still read 100% at 04:42. New helpers now start normally, so your reset took effect.
+- **Started six finishing helpers for addition 13.** Three check the scripts for anything Windows 7's PowerShell 2.0 can't run. One checks the sheet covers the likely problems: old security settings, clock drift, Chrome Remote Desktop, USB. One reads the sheet with fresh eyes for Windows 7 button names. One follows the sheet in an empty folder. You asked for about 10. Six covered every check without repeating one, so I stopped there. Every helper writes its result to `~\sandaime-usb\kiroku\`, so nothing is lost if the 05:30 reboot interrupts it.
+- **Committed v377 of the panel (frame 1041).** git is slow again, so the commit hasn't finished. It isn't pushed yet, and I haven't checked the public version.
+
+The continuation notes for after 05:30 are in `~\sandaime-usb\tsuzuki-w1043.md`. Next are the 07:00 and 09:00 cards. Papers for the second machine are still to write. It can't read the local scripts, so I need to work out what it can usefully check.
