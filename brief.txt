@@ -4,12 +4,11 @@ subj: 枠 1043：三代目を Windows 7 のまま手として使う準備
 sNow: 枠 1043：三代目を Windows 7 のまま手として使う準備（19:1x：下請け 4 本へ渡した・土台 20:30… (0/1)
 mikomi: 780分 開始 18:34 書いた 19:42 終わり 12/25 08:42
 omoteEnd: 08:42 (今の仕事 残り1段（始まり 18:34・見込みを 19:42 に 780分へ書き替え）・順番待ち 6件はまだ始めていないので見込みに入れない（参考：一件 42分＝直近24時間の9枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: 23:00 (下請け 1本（1本 2.2分＝直近24時間 115本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
-rl: s 97% sr 23:10 w 91%
+uraEnd: 22:58 (下請け 2本（1本 2.1分＝直近24時間 114本の中央値）・雲 0本)
+rl: s 99% sr 23:10 w 91%
 fable: 0% リセット 12/28 20:00（API 21:20）
 card: 12/24 22:36:58 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
-ura: 下請け2本動作中（1042-3/4: seco…・1043: draft us…）／直近 22:56 1043 role: h… 終、22:49 Re-review 10… 終、22:48 1043 role: m… 終／雲 走り0・直近 19:58 止まりの鈴 成功、19:31 公開の後の試し 成功、19:36 w8…
-temoto: 手元：枠 1041：v376 の静的検査（守りに typeof window を足した後）・見込み 23:00
-reply: 2026-12-24 22:54:03 枠 1043：三代目を Windows 7 のまま手として使う準備
-replyBody: The paper you pasted on the second machine is working: its first report came back at 22:46. Two things
+ura: 下請け3本動作中（1042-3/4: seco…・1043: draft us…・Review 1043 he…）／直近 22:56 1043 role: h… 終、22:49 Re-review 10… 終、22:48 1043 role: m… 終／雲 走り0・直近 19:58 止まりの鈴 成功、19:31 公開の…
+reply: 2026-12-24 22:56:52 枠 1043：三代目を Windows 7 のまま手として使う準備
+replyBody: The something's-off role's last two holes are fixed: an exception no longer wipes out an earlier part's result, and "no result yet" no longer counts as "nothing waiting". Its tests pass 13 of 13, and 
 wait: 6
