@@ -1,17 +1,11 @@
-刻: 2026-12-24 11:42:55
+刻: 2026-12-24 11:43:27
 件名: 枠 1027・1028・1029・1030：今：枠 1027・1028（急ぎ）：二代目の仕上げを一番先に・一代目は二代目に全力
 
-Nothing has been sent to the second machine yet. Both setup papers are written and a separate checker is reviewing each one now:
-- **Paper a (0004)** covers power, the paper runner and its scheduled task. It goes on the second machine's branch as soon as it passes, without waiting for b, as frame 1030 says.
-- **Paper b (0005)** adds the black window, rewritten to match the readings the second machine sent:
-  - It starts in `~/Downloads/taba`, the only folder trusted there.
-  - QuickEdit is turned off for that window alone, with the old value recorded and an undo line.
-  - The empty `claude-loop` window open since 08:29 is closed first. Only a window with no Claude inside it gets closed.
-  - The phone link is checked before and after the restart test.
+I've marked the current step of the second-machine job as handed to the checker. The two hook messages are dealt with:
+- **The finished 1020 helper:** it was still listed as unhandled, so I marked it handled. The git fix it drafted stays unrun until the second machine is finished.
+- **The queue's request to wake frame 972:** I'm not doing it. Frame 1028 says to start new helpers only for the second machine until it's done.
 
-Both checkers work from the same list of 95 conditions taken from the 7 frames, as frame 1029 asked. The card explaining why the earlier checks kept failing is on the bridge.
-
-The inbox is empty. The queue asked me to wake the next waiting frame, and I declined: frame 1028 says to start no new helpers except for the second machine until it's done.
+Nothing has gone to the second machine yet. The checks on paper a (0004) and paper b (0005) are both still running. Paper a goes on the second machine's branch as soon as it passes, without waiting for b.
 
 残り9件
 1. 1019, 1022, 1024, 1025 and 1027 to 1030: when paper a passes, put it on the second machine's branch as 0004 and watch for its result. When paper b passes, publish it as 0005, then write the card with when and under what name the black window came up.
