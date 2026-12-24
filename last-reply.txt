@@ -1,14 +1,9 @@
-刻: 2026-12-24 16:33:30
+刻: 2026-12-24 16:34:08
 件名: 枠 999（12-23 12:1x センコ）：YouTube の要点を、掘り出しと同じ二段の仕分けに通して案に出す、YouTube 用の釦を作る
 
-作業中（16:33）. The smaller 1037 draft passes all 58 test items with none failing, and the full run output is saved. The checker is looking at it for a third time; nothing is installed yet.
+I've marked frame 999's last two steps, the check and the card, as waiting on its helper. All five steps of 999 now wait on that helper's draft. Nothing new has come in since 16:33.
 
-- **Collected now:** only shelf trial-run noise, the restart record, and a voice alert whose fix is already under way. Everything else goes to fix-now.
-- **Red stays red:** once an alert shows red, it stays red until its cause goes away. It can't slip back into collected, even after the watcher itself was stopped for a while.
-- **One trade-off I accepted:** after the 05:30 restart, the watcher's last output is more than 5 minutes old, so that morning even the three collected kinds count as fix-now. That's the safe side of "if in doubt, fix now", and they clear on their own within 30 minutes. I've asked the checker to judge whether it fits the frame.
-- **The run output:** `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1037\test\run-log-20261224-1629-final.txt`
-
-The 999 YouTube-button draft is still with its helper. The inbox is clear.
+作業中（16:34）. Two things are still running: the third check of the smaller 1037 draft, and the 999 YouTube-button draft. Neither is installed. The inbox is clear.
 
 残り8件
 1. 1037: take the third check's result, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card with the usage line.
