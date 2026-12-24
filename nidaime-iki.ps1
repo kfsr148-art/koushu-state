@@ -23,7 +23,16 @@ param(
   [string]$Stage = '',
   [double]$RunWallS = -1,
   [double]$RunSwS = -1,
-  [double]$FakeAt = -1         # proof run only: epoch seconds that stand for "now" in iki-omosa.tsv
+  [double]$FakeAt = -1,        # proof run only: epoch seconds that stand for "now" in iki-omosa.tsv
+  # w1042c (tashi 6-4 / 7-8): with -Stage end the caller also gives the first and the smallest free
+  #   memory of the run, how it ended and the rests in a row; they go to iki-log.tsv as an "end" row.
+  #   -ListState: ok / kept (...) / failed (...) -> iki.json list_state, so a reader can tell "the
+  #   listing is slow / cut" from "stopped" (t is fresh in both; list_state says which).
+  [int]$FreeStart = -1,
+  [int]$FreeMin = -1,
+  [string]$Outcome = '',
+  [int]$RestN = -1,
+  [string]$ListState = ''
 )
 $ErrorActionPreference = 'Continue'
 $U8 = New-Object System.Text.UTF8Encoding($false)
@@ -118,7 +127,26 @@ try {
     [IO.File]::AppendAllText($omF, (($orow -join "`t") + "`n"), $U8)
     $omosa = [ordered]@{ stage = $Stage; gap_s = $gap; late_s = $late; last_run_wall_s = $lastWall; last_run_sw_s = $lastSw }
   } catch { $why.omosa = 'omosa failed: ' + $_.Exception.Message }
-  if ($Stage -eq 'end') { exit 0 }   # end: only the row
+  # ---- w1042c: iki-log.tsv carries six more columns (the header of an older file is widened once) ----
+  $LOGHEAD = "t`tfree_mb`tloop`tpaper`tclaude_n`tmatsu`tms`tstage`tfree_start`tfree_min`trun_min`toutcome`trest_n"
+  $logT0 = Join-Path $iki 'iki-log.tsv'
+  try {
+    if (-not (Test-Path -LiteralPath $logT0)) { [IO.File]::WriteAllText($logT0, $LOGHEAD + "`n", $U8) }
+    else {
+      $all = [IO.File]::ReadAllText($logT0, $U8)
+      $nl = $all.IndexOf("`n"); $h0 = $(if ($nl -ge 0) { $all.Substring(0, $nl).TrimEnd("`r") } else { $all.TrimEnd("`r", "`n") })
+      if ($h0 -ne $LOGHEAD -and $h0 -like "t`tfree_mb*") { [IO.File]::WriteAllText($logT0, $LOGHEAD + "`n" + $(if ($nl -ge 0) { $all.Substring($nl + 1) } else { '' }), $U8) }
+    }
+  } catch { $why.log_head = 'iki-log header: ' + $_.Exception.Message }
+  if ($Stage -eq 'end') {
+    # end: one row in iki-omosa.tsv (above) and one "end" row in iki-log.tsv, nothing else
+    $rm = $(if ($RunWallS -ge 0) { [string][Math]::Round($RunWallS / 60, 1) } else { '' })
+    $er = @((Now-Jst), $(if ($null -ne $freeMb) { [string]$freeMb } else { '' }), '', '', '', '', '', 'end',
+            $(if ($FreeStart -ge 0) { [string]$FreeStart } else { '' }), $(if ($FreeMin -ge 0) { [string]$FreeMin } else { '' }), $rm, $Outcome,
+            $(if ($RestN -ge 0) { [string]$RestN } else { '' }))
+    try { [IO.File]::AppendAllText($logT0, (($er -join "`t") + "`n"), $U8) } catch {}
+    exit 0
+  }
 
   $lap = 'mem=' + $sw.ElapsedMilliseconds
   # ---- claude.exe count ----
@@ -227,6 +255,10 @@ public static class IkiPar {
   $matsuV = $null
   if ($Matsu -ge 0) { $matsuV = $Matsu } else { $why.matsu = 'not given (-Matsu): this script does not call gh' }
 
+  # w1042c: rests in a row (caller's nidaime-rest.txt) and alive-sheet puts that did not go through
+  $restV = $null; $pendV = $null
+  try { $rf = Join-Path $Root 'nidaime-rest.txt'; if (Test-Path -LiteralPath $rf) { $restV = [int](([IO.File]::ReadAllText($rf)).Trim()) } else { $restV = 0 } } catch {}
+  try { $pf = Join-Path $iki 'iki-pending.txt'; if (Test-Path -LiteralPath $pf) { $pendV = [int](([IO.File]::ReadAllText($pf)).Trim()) } else { $pendV = 0 } } catch {}
   $lap += ' rc=' + $sw.ElapsedMilliseconds
   $ms = [int]$sw.ElapsedMilliseconds
   $sheet = [ordered]@{
@@ -242,6 +274,9 @@ public static class IkiPar {
     claude_n = $claudeN
     matsu = $matsuV
     omosa = $omosa
+    list_state = $(if ($ListState) { $ListState } else { $null })
+    rest_n = $restV
+    push_pending = $pendV
     ms = $ms
     lap = $lap
     null_why = $why
@@ -249,8 +284,8 @@ public static class IkiPar {
   $js = $sheet | ConvertTo-Json -Depth 4
   [IO.File]::WriteAllText((Join-Path $iki 'iki.json'), $js + "`n", $U8)
   $logT = Join-Path $iki 'iki-log.tsv'
-  if (-not (Test-Path -LiteralPath $logT)) { [IO.File]::WriteAllText($logT, "t`tfree_mb`tloop`tpaper`tclaude_n`tmatsu`tms`n", $U8) }
-  $row = @($sheet.t, $freeMb, $loop, $paper, $claudeN, $matsuV, $ms) | ForEach-Object { if ($null -eq $_) { '' } else { ([string]$_) -replace "[`t`r`n]", ' ' } }
+  if (-not (Test-Path -LiteralPath $logT)) { [IO.File]::WriteAllText($logT, $LOGHEAD + "`n", $U8) }
+  $row = @($sheet.t, $freeMb, $loop, $paper, $claudeN, $matsuV, $ms, $Stage, '', '', '', '', $restV) | ForEach-Object { if ($null -eq $_) { '' } else { ([string]$_) -replace "[`t`r`n]", ' ' } }
   [IO.File]::AppendAllText($logT, (($row -join "`t") + "`n"), $U8)
 
   # ---- w1042: <Root>/nidaime-iki.json in the shape the panel reads (panel-view.js nidaimeView) ----
