@@ -1,19 +1,14 @@
-刻: 2026-12-24 10:36:35
+刻: 2026-12-24 10:38:21
 件名: 枠 1017・1018・1019・1020・1022・1024・1021・1023：今：1020 元に合う直しを1つ・前後の刻
 
-The check on the second-machine files failed again, this time on 8 points. Two helpers are fixing them in the scratch copies:
+I've put a helper on 枠 972. It's checking the logs for the real red alert that 972 is waiting on, which is the top item in the queue.
 
-**Fixes to the script that picks up papers:**
-- If Claude writes the result file before the script does, the script's own write fails. A paper that then crashes ends up with no "failed" or "done" record. The fix: Claude puts its answer on screen, and the script always writes the result file, overwriting it if one is already there.
-- The byte-order-mark test (an invisible marker at the start of a text file) was never run, so I've asked for it to be run and its output saved.
+The 枠 1020 git status timing is still running. Its wait is already registered, so the system will wake me when it finishes. I tried to mark step 7 as waiting directly in the step ledger, but a hook rejected it: that file may only be written through the ledger tool. I didn't try again.
 
-**Fixes to the setup page (`ireru2.md`):**
-- Three settings in the power table (hybrid sleep, the sleep button, USB) had no source. The helper will re-read them on this machine, and drop any it can't confirm.
-- Add the two scheduled tasks that restart the window when it drops, plus the wake-to-run setting.
-- Reorder the check. The new task is registered switched off, you close the lid for 15 minutes, then the page checks that the window is still running before switching the task on. That way paper 0003 isn't picked up before the lid test.
-- Put the single sentence you send the second machine at the top, and keep your hands-on part to: close the lid, open it, and say 「続けて」.
-
-The git status timing for 1020 is still running; there's no output yet.
+Also still running:
+- fixes to the second-machine files (1019, 1022, 1024);
+- the queue fix (1021, 1023);
+- the 996 button changes.
 
 Please still hold off on sending the second machine anything.
 
@@ -25,4 +20,4 @@ Please still hold off on sending the second machine anything.
 5. 997: after 996, add the panel switch and stop button.
 6. 999: build it after 997, keeping the YouTube results out of the public folder.
 7. 984: count how many of the 71 still failed, after the next `ClaudeYtList` run.
-8. 983: add #77 to the real list, push, and close it, then the next shelf items. Also 978 (12-25 05:30 restart) and 972 (waiting on a real red alert).
+8. 983 and 972: add #77 to the real list, push, and close it, then the next shelf items. 972 gets a line once the helper reports. 978 needs the 12-25 05:30 restart checked.
