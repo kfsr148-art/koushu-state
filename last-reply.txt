@@ -1,17 +1,9 @@
-刻: 2026-12-24 21:50:50
+刻: 2026-12-24 22:17:35
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The v376 static check isn't stuck. Its process (started 21:33) is still running, but it has used only 84 seconds of CPU in 16 minutes because the machine is fully loaded. The step it's on runs every combination of test inputs and was slow last time too, so I'm leaving it alone. The wait is registered and the watcher will wake me when it finishes.
+I've pointed the 1043 step at the something's-off role's maker, which is still fixing its four review points. Three more helpers are still running:
+- leak-watch role, 5th review;
+- missed-alert role (M1) fix;
+- third v376 review.
 
-The second-machine install paper failed review on one point, and that's being fixed now. As written, the paper had the second machine read and upload its log before confirming it's the second machine. Four smaller fixes from the review go in at the same time:
-- hide every form of user path, user name and machine name in what it sends back;
-- clearer wording for blocked commands;
-- how to wait after installing without being blocked;
-- what to do if the rollback doesn't take.
-
-The third machine's base (1043) has one more fix going in. Its new "couldn't read" signal wasn't reaching the roles: each role works on its own copy of the shared settings, and the signal was only set on the original. Three role fixes are being sent the signal's name so those roles stay quiet instead of treating a failed read as "nothing found":
-- the morning summary;
-- the missed-alert check;
-- the "something's off" role.
-
-Nothing has been pushed this turn.
+I'll take each result as it comes back.
