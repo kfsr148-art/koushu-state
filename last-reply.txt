@@ -1,20 +1,27 @@
-刻: 2026-12-24 15:18:24
+刻: 2026-12-24 15:24:56
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（15:20）. The 1033 card is posted on the bridge with its table of frame, machine and reason. The checker for 1037 is still running.
+作業中（15:31）. The independent check failed 1037's draft on five points. I've sent all of the checker's fixes back to the helper in one go.
 
-**What the card says:**
-- **Second machine (read-only research papers):** 1020 as papers 0026 and 0027, 1022 as paper 0022, and 3 of 983's 40 shelf items as papers 0023 to 0025.
-- **This machine:** the other 37 shelf items, 984, 999, 1026, 1034 to 1036 and 1037, because each touches the game, the panel, the watchers or local records.
-- **Held back:** 984 and 999 could each give the second machine one light research paper. I haven't added them because 11 papers are already waiting there. The top-up check will flag it once 1 or fewer are left.
-- **The card builder:** it rejected the first condition line, because the line used the same `｜` mark the builder puts between fields. I reworded that line.
-
-**Ledger:** 1033's only open item is the second machine's results, so its stamp is now on the frame line saved for 1036. When 1036's card goes out, it will close 1033, 1034 and 1035 along with it.
+- **The checker passed:**
+  - Collected alerts go silent, and the fix-now actions are unchanged from the original.
+  - The daily fix line works.
+  - The panel shows only the collected count.
+  - No new background program or record file, and nothing that notices alerts was removed.
+  - The tests write nothing to live files.
+- **Fixes going in:**
+  1. A zero-helper alert while the window sits idle with work available counts as fix-now. That situation means work has stopped.
+  2. A collected alert moves to fix-now after 60 minutes without the step moving, counted from the step's last movement. The draft didn't count a stall after a single move.
+  3. An alert that comes back after being cleared moves to fix-now within 7 days, not only within 24 hours. The frame sets no time limit.
+  4. A fix-now alert that clears after showing red also gets a line in the cleared-alerts record. Only collected ones did.
+  5. Messages containing "refused", "denied" or "Permission" are never collected.
+  6. Both scripts write the shared hold file through a temporary copy and swap it in. If the file can't be read, they skip writing, so a half-written file can't wipe out the other script's lines.
+- **Tests:** one new test per fix, and all 37 earlier items run again.
 
 The inbox is clear.
 
 残り6件
-1. 1037: take the checker's verdict, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
+1. 1037: take the fixed draft, check it again, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
 2. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
 3. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
 4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
