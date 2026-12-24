@@ -1,24 +1,24 @@
-刻: 2026-12-24 15:54:57
+刻: 2026-12-24 15:56:11
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-I've posted the 1038 card for the 15:30 correction. Starting the second machine needs your hands on its screen; there's no route from this machine. The 1037 fix is with the checker for a third time. 作業中（15:54）
+作業中（15:57）. 1037 failed its third independent check, so I'm changing the design instead of patching it again. Nothing is installed yet; your live watchers are unchanged.
 
-**To start the second machine from your phone's remote screen:** close the black window with its ×, press Win+R, type `schtasks /run /tn ClaudeCodeAtLogon` and press Enter. This is the same command ClaudeRevive uses to restart the window. Close the old window first, or the new one sees Claude still running there and shuts itself.
+**Why I'm changing it:** both scripts write collected alerts into one shared file. Every fix still left a way for that file to break, for example a half-written file, or both scripts saving a broken copy in the same second. In the worst case, collected alerts would stay hidden instead of turning red.
 
-**If you only close the window:** ClaudeRevive should open a new one in about 2 to 3 minutes. It checks every minute and restarts once Claude has been missing for 2 minutes; last time this took about 2 minutes 50 seconds. If the black window is left open, it never restarts, because it sees something still running.
+**New design:**
+- Only the stuck-work watcher writes collected-alert state. It goes into that watcher's existing state file, so no new file is added.
+- The panel only reads it. If it can't read it, everything shows as fix-now and there's no collected count.
+- The panel's red-alert hold goes back exactly to how it works today.
 
-**Why the window is black:** the startup script prints nothing until Claude itself draws, so a black window by itself is expected. It's stuck in one of two ways, and I can't tell which from here:
-- **A:** Claude has started but is too slow to draw on a 4GB machine with a hard disk. Warm, it took about 86 seconds. Right after the power cut, the paper runner may also be retrying papers alongside it.
-- **B:** one of the two PowerShell checks before Claude starts hung, so Claude never started. Neither check has a time limit.
-- **To tell them apart:** in Task Manager on the second machine, if `claude.exe` sits under the black window, it's A; if not, it's B.
+The helper is rebuilding the drafts and rerunning all the tests. Then the checker reviews them again before I install anything.
 
-**Cancelled per the correction:** I'd already pushed papers 0022 to 0026, done here, to the second machine's branch. I put the branch back with a new commit and nothing was deleted. I changed nothing in this machine's scripts or settings for 1038.
+**1038:** the card is posted. Starting the second machine needs your hands on its screen: close the black window, press Win+R, then run `schtasks /run /tn ClaudeCodeAtLogon`.
 
-**1037:** the alert split now passes 54 test items with none failing. The checker is looking only at the broken-file recovery fix before I install anything.
+The inbox is clear.
 
 残り7件
-1. 1038: once the second machine returns results, start the self-recovery fixes (items 2 to 4). The time-limit draft I stopped would fix cause B.
-2. 1037: take the third check's result, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
+1. 1037: take the rebuilt draft, check it again, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
+2. 1038: once the second machine returns results, start the self-recovery fixes (items 2 to 4).
 3. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
 4. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
 5. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
