@@ -1,29 +1,27 @@
-刻: 2026-12-24 15:24:56
+刻: 2026-12-24 15:28:59
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（15:31）. The independent check failed 1037's draft on five points. I've sent all of the checker's fixes back to the helper in one go.
+作業中（15:36）. Frame 1038 is received and four helpers are on it. 1037's fixes are still being made alongside.
 
-- **The checker passed:**
-  - Collected alerts go silent, and the fix-now actions are unchanged from the original.
-  - The daily fix line works.
-  - The panel shows only the collected count.
-  - No new background program or record file, and nothing that notices alerts was removed.
-  - The tests write nothing to live files.
-- **Fixes going in:**
-  1. A zero-helper alert while the window sits idle with work available counts as fix-now. That situation means work has stopped.
-  2. A collected alert moves to fix-now after 60 minutes without the step moving, counted from the step's last movement. The draft didn't count a stall after a single move.
-  3. An alert that comes back after being cleared moves to fix-now within 7 days, not only within 24 hours. The frame sets no time limit.
-  4. A fix-now alert that clears after showing red also gets a line in the cleared-alerts record. Only collected ones did.
-  5. Messages containing "refused", "denied" or "Permission" are never collected.
-  6. Both scripts write the shared hold file through a temporary copy and swap it in. If the file can't be read, they skip writing, so a half-written file can't wipe out the other script's lines.
-- **Tests:** one new test per fix, and all 37 earlier items run again.
+- **The fix (items 2 to 4):** one helper is drafting changes to the black window's startup script and to the paper runner.
+  - **Startup script:** each step before Claude starts will write a line to the window and to a log, and will stop at a time limit instead of hanging. If the second machine can't read its role, the script won't start with this machine's name and instructions; it waits and reads the role again.
+  - **Paper runner:** it will log each step, and put a time limit on the GitHub listing and the process lookup.
+  - **Testing:** both get tried on test data on this machine, without starting anything real.
+- **Papers done here (item 1):** three helpers are doing 0022 to 0026, since that work has been waiting on the second machine.
+  - **0026:** the `git status` research for 1020.
+  - **0022 and 0023:** stalled-helper detection and parallel work.
+  - **0024 and 0025:** the two shelf research items.
+  - **When they're done:** I'll mark them "done on the first machine" on the branch, so the second machine doesn't repeat them.
+  - **Left for the second machine:** 0027, which measures that machine itself, and its setup papers 0019, 0019d and 0019e.
+- **Later (item 5):** the alert for 30 minutes without a reply touches the same watcher as 1037. I'll add it after 1037 is installed, in the same fix-now style.
 
 The inbox is clear.
 
-残り6件
+残り7件
 1. 1037: take the fixed draft, check it again, install both scripts together (static panel check, then cloud check), run the daily fix once for real, and write the card.
-2. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
-3. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
-4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
-5. 983: work through the 37 shelf items that stay on this machine.
-6. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
+2. 1038: take the startup and runner draft, check it, write it up as an install paper for the second machine, mark papers 0022 to 0026 done on the branch, add the 30-minute alert after 1037, and write the card.
+3. 1036 (closes 1035, 1034 and 1033 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all four frames.
+4. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
+5. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
+6. 983: work through the 37 shelf items that stay on this machine.
+7. 1020: decide the fix from the 0026 results (being done here now) and 0027 (second machine), time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
