@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1017・1018・1019・1020・1022・1024・1021：今：1020 元に合う直しを1つ・前後の刻
+subj: 枠 1017・1018・1019・1020・1022・1024・1021・1023：今：1020 元に合う直しを1つ・前後の刻
 sNow: 1020 元に合う直しを1つ・前後の刻 (6/8)
-mikomi: 41分 開始 08:48 書いた 10:33 終わり 10:52
-omoteEnd: 10:52 (今の仕事 残り2段（始まり 08:48・見込み 41分（10:33 に書いた））・順番待ち 2件はまだ始めていないので見込みに入れない（参考：一件 1308.5分＝直近24時間の1枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考…)
+mikomi: 41分 開始 08:48 書いた 10:33 終わり 10:53
+omoteEnd: 10:53 (今の仕事 残り2段（始まり 08:48・見込み 41分（10:33 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 1308.5分＝直近24時間の1枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考…)
 uraEnd: 10:35 (下請け 3本（1本 1.1分＝直近24時間 192本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
 rl: s 25% sr 13:10 w 68%
 fable: 0% リセット 12/28 20:00（API 09:35）
 card: 12/24 10:13:34 ✅ 終わりました（返事不要） / 走らせた手：見極め＝Opus（Verify frame 972 conditions）／書き替え＝O…
 ura: 下請け3本動作中（Draft 996 re-r…・1021/1023 fix …・Verify 1019/10…）／直近 10:31 983 next she… 終、10:27 999 read-onl… 終、10:21 1024 read VA… 終／雲 走り0・直近 09:37 公開の後の試し 成功、09:36 自…
-reply: 2026-12-24 10:29:27 枠 1017・1018・1019・1020：commit の上限と v374・二…
-replyBody: I've started a separate measurement for 枠 1020: it times `git status` with and without the untracked-file scan, recording a timing trace for each. It may take up to 22 minutes, and the result goes to 
-wait: 2
+reply: 2026-12-24 10:34:23 枠 1017・1018・1019・1020・1022・1024・1021・102…
+replyBody: All eight of this morning's frames (1017 to 1024) are now joined into one job, so the ledger no longer counts them as received but not started. The 枠 983 helper came back: - The shelf is down to 41 op
+wait: 0
