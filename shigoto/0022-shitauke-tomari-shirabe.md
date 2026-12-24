@@ -14,7 +14,3 @@
 書かない物：人の名・鍵・番地・私の置き場の名。
 
 `kekka/0022-shitauke-tomari-shirabe.md` に載せ、待ちに戻る。守る事は tsugi.md の通り。
-
-
-<!-- ichidaime-de-zumi: 2026-12-24 frame 1038 -->
-一代目で済み（枠 1038・二代目が止まっている間に一代目の下請けで先にした。結果は kekka/0022-shitauke-tomari-shirabe.md）。二代目はこの紙を回さない。
