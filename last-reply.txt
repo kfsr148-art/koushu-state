@@ -1,6 +1,23 @@
-刻: 2026-12-25 00:28:32
+刻: 2026-12-25 00:31:01
 件名: 枠 1043：三代目を Windows 7 のまま手として使う準備
 
-The notification watcher (watch-notify) stopped for 8 minutes. The automatic overseer restarted it, and it is running again. I've recorded this for the next card. The inbox is empty again, and the 7 helpers plus the panel static check are still running.
+I found why my helper count dropped to 2 (your 23:58 question about the first machine) and fixed it.
 
-Do you want me to message the second machine's Claude asking it to install paper 4 (its restart task, job runner and alive marker), instead of you pasting the sentence?
+There were two causes:
+- **Empty queue:** the overseer kept telling me to start the next helper from a queue that was empty. I closed each message saying "queue empty" and left 16 waiting frames untouched.
+- **False "busy":** helpers' own activity made my window look busy even after I'd finished my turn. That delayed or blocked my wake-ups.
+
+The fixes are in three overseer scripts, `~/.claude/turn-mark.js`, `inbox-watch.ps1` and `idle-wake.js`, with backups of each. All 17 fake-value tests pass, including that a wake-up reaches me while I'm only waiting on helpers but not while I'm actively working.
+
+An independent reviewer is now checking that this doesn't weaken the overseer before I count it done. The old "session 100%" marker you mentioned turned out not to be blocking anything, so I left it.
+
+**Test of narrower rule files (1047 item 3):** the plan is to move some rules into `.claude/rules` files that load only when matching files are touched. The test of whether they really load was blocked. Its helper tried to write test rule files in a scratch folder outside the allowed working folders, and the "block writes outside working directories" setting refused it. I haven't retried it any other way.
+
+The docs say these rules do load when a matching file is opened. They don't load from a folder added with `--add-dir`, and this session started in `~/.claude`, not the game folder. So I won't move any rules until this is tested.
+
+**Decisions for you:**
+
+| Decision | Recommendation |
+|---|---|
+| Where to run the rules test: you add `C:\Users\user\AppData\Local\Temp\claude\s\689196995256\scratchpad\w1047r` with /add-dir, or name another folder. | /add-dir that folder. |
+| Should I message the second machine's Claude to install paper 4, instead of you pasting the sentence? | Yes, by message. |
