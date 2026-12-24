@@ -1,31 +1,22 @@
-刻: 2026-12-24 14:57:12
+刻: 2026-12-24 15:00:04
 件名: 枠 1037：異変をすぐ直す／溜めるに分け、溜めた分は一日一回まとめて直す
 
-作業中（14:58）. The two stuck reds are gone. A helper is now building 1037's alert split on copies of the two watcher scripts.
+作業中（15:01）. The 1026 card is posted on the bridge.
 
-**Both reds cleared on their own:** at the watcher's next count after my marks, with no one touching the alerts.
-- **`tomari`:** gone at the 14:52 write.
-- **`framein-drop`:** gone at the 14:53 count. My earlier read was from the count made just before I marked the stamps.
+- **What it says:** both causes are fixed, and both alerts cleared by themselves.
+  - `framein-drop` went at the 14:53 count.
+  - The frame-998 message had disappeared by 14:57.
+  - Nobody touched either alert.
+- **Left out:** I didn't install the drafted change that would ignore stamps found in no record. It would also have hidden a real missed registration, so the alert would have been weaker.
+- **Panel now:** no red alerts and no calm ones.
 
-**1036 is parked** until the second machine is back. Everything else in it is done, and it was being flagged as stalled only because of that outside wait. I saved its frame line, so 1035 and 1034 still close with its card.
+1037's helper is still building and testing the alert split.
 
-**What the helper is building (1037):**
-- **The split:** alerts that stop work stay red as now. Anything not on the list counts as fix-now. Missed frames and refused commands are always fix-now.
-- **Collected alerts:** the others are grouped into one line per kind, holding a count and the last time seen. They no longer wake the window or start helpers. The panel shows only how many there are.
-- **Moving to fix-now:** a collected alert moves to fix-now if it lasts over 60 minutes while work isn't moving, or if it comes back within 24 hours of being cleared.
-- **The daily fix:** once a day, after the 05:30 restart and at the first idle moment after 06:10, the watcher adds a single "fix the collected alerts" line. Nothing happens on a day with none collected.
-- **Clearing:** once an alert's cause is gone, the watcher clears it itself and writes one line saying when and why.
-- **Constraints:** no new background program and no new record file. The watchers notice everything exactly as before; only when the fix starts changes.
-- **Tests:** the helper will try all five behaviors on test data before anything is installed.
-
-The inbox is clear.
-
-残り8件
-1. 1037: test the helper's draft on test data, run the independent check, install it, run the daily fix once for real, and write the card.
+残り7件
+1. 1037: take the helper's draft and test results, run the independent check, install it, run the daily fix once for real, and write the card.
 2. 1036 (closes 1035 and 1034 with it; parked): when the second machine is back, write on the card when it came back, what restarted by itself, and which papers were lost. Then confirm from 0019e's result that the runner was installed, write the card, and close all three frames.
 3. 1035 and 1034: from the returned results, confirm that 0020 and 0021 were refused and 0026 and 0027 went through, and check each result's times against the 20-minute limit.
-4. 1026: its red alert has cleared; write its card.
-5. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
-6. 983: work through the 37 shelf items that stay on this machine.
-7. 1033: its card is still to write, with the table of frame, machine and reason. 984, 999 and 1026 all stay on this machine.
-8. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
+4. 1017 group: resume it, write its card and close the job, along with 978's ledger row.
+5. 983: work through the 37 shelf items that stay on this machine.
+6. 1033: its card is still to write, with the table of frame, machine and reason. 984, 999 and 1026 all stay on this machine.
+7. 1020: decide the fix from the 0026 and 0027 results, time `git status` before and after, and write the card. The parse check on `local-run.ps1` is still to do as well.
