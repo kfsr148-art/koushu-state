@@ -1,10 +1,8 @@
-刻: 2026-12-25 19:15:49
+刻: 2026-12-25 19:22:59
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-Both changes are on `main` now: the game's v1651 and panel v380, in commit `48b86979c4`. They aren't public yet. The cloud check has to pass first, due about 19:45.
+I started an independent check on frame 1089's breakdown lookup table. My earlier draft has 25 rows: 5 marked as confirmed by past records and 20 as only expected. A separate checker is labelling each row again from the source records, without looking at my labels, and will list where it disagrees. It's also checking that none of the table's fixes do anything the frame forbids, such as answering a permission prompt automatically, deleting, rebooting during the day, opening a remote command channel or weakening the watchers.
 
-- **When it passes:** I'll confirm the public site shows v1651 and panel v380. Then I'll run the independent check on frame 1051 again and close it.
-- **Session ID in `state.json`:** after that I'll edit `inbox-watch.ps1` so `state.json` records the general Claude Code address instead of a session ID. Panel v380 shows that address as connected.
-- **Second PC:** its queue was empty again, so I added another read-only research task (`60f7bca`). It looks up how to run a script hourly on Windows 7 from Task Scheduler without a window showing, and what usually breaks. That covers the third PC's hourly updater.
-
-The extra "止まり" dig for frame 1080 is still running, due about 20:30.
+Still waiting:
+- **v1651 and panel v380:** pushed, cloud check due about 19:45.
+- **"止まり" dig:** frame 1080, due about 20:30.
