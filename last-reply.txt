@@ -1,10 +1,16 @@
-刻: 2026-12-26 01:41:25
+刻: 2026-12-26 01:42:19
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-The dig engine's third real run (frame 1098) is on its last step: an Opus helper is judging the top results.
+The dig engine (frame 1098) passed its first full real run, on the third attempt.
+- **What passed:** the third run on the USB-eject anomaly went through every step:
+  1. word choice: Opus, with no web access;
+  2. web search: Sonnet at low depth, using only the given words;
+  3. filter: Haiku at low depth;
+  4. judging: Opus at high depth.
+  
+  Each step ran on the model and depth the engine asked for. The final check came back with no failures.
+- **What it found:** the cause is likely that Shell.Application's Eject only unmounts the volume. Windows keeps showing the drive as "USB Device" and never says it is safe to remove. To find what is holding a drive, look up event 225 in the Windows System log; it names the program. This rests on Microsoft Q&A answers from non-staff, and the unmount-only reading comes from a single page.
+- **None of the 3 fixes was applied:** each is marked "ask you first", and none touches permissions, keys or Defender.
+- **One gap:** the filter dropped one page (a PowerShell testers thread), and the judge's check couldn't open it (the site refused). So whether that drop was right is unconfirmed.
 
-- **Filter:** it dropped 2 of the 10 skipped titles, a PowerShell tester call and a LabVIEW thread, and kept the other 8. The engine confirmed it ran on Haiku at low depth.
-- **Judge:** it opens the 5 pages the search read and keeps up to 3. It also opens 1 dropped page to check the filter.
-- **Inbox:** after your "next" I read it. Nothing new can start: the other frames still need main pushed, the third PC run, or later set times.
-
-The repeated "step 10 stalled for 60 minutes" alerts are false. They point at frame 1102, whose steps are all ticked and whose card was posted at 00:53. The alarm keeps reading that finished step list because it was never cleared after the card went out. I ticked the alerts off, but haven't fixed the alarm itself.
+It may now run up to 6 helpers instead of 1. Next I'll post the frame 1098 card on the bridge.
