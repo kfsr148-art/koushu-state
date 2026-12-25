@@ -1,13 +1,15 @@
-刻: 2026-12-25 19:31:42
-件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
+刻: 2026-12-25 19:36:52
+件名: 枠 1055・1054・1056：今：札
 
-I added two read-only research tasks to the second PC's queue, which was empty again:
-- **0074:** how long GitHub's raw file links keep serving the old copy after a push, and how often they can be fetched without a key before GitHub refuses.
-- **0075:** common traps in self-fetching signed updates, such as an old version being republished, a swap cut off midway, or an update that can't roll back.
+Frame 1089's breakdown table failed the independent check, so a helper is correcting it now. The checker relabelled 6 of the 25 rows differently from me, even though the totals stayed at 5 confirmed and 20 expected:
+- **Row 1, the selection-screen fix:** should be "expected". Nothing shows the automatic Esc ever closing a real window; the one recorded close was a manual Esc. The helper is also changing that fix to only detect and send a notice, with no automatic keypress. The text it detects was a guess, so I took the side that doesn't press keys on its own.
+- **Rows 20 and 22:** should be "expected". Some past recurrences were never re-counted, and row 22's own warning sign shows up in 7 of them.
+- **Rows 17, 18 and 19:** should be "confirmed". The records show each fix working. The checker rated row 17's evidence as weak.
 
-Both help check the third PC's updater.
+None of the table's fixes does anything the frame forbids. I'll re-run the table's tests once the helper is done.
+
+Frames 1054–1056 have had their cards on the bridge since this afternoon, but their job was still open in the queue. My first try at closing it hit the 20-second limit, so the same command is now running in the background. Afterwards I'll switch back to frame 1051.
 
 Still running:
 - **v1651 and panel v380:** cloud check, due about 19:45.
-- **Frame 1089:** the independent re-check of the breakdown lookup table.
-- **Frame 1080:** the extra "止まり" dig, due about 20:30.
+- **Frame 1080:** the "止まり" dig, due about 20:30.
