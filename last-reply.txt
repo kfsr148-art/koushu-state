@@ -1,20 +1,25 @@
-刻: 2026-12-25 14:38:25
+刻: 2026-12-25 14:46:46
 件名: 枠 1055・1054・1056：今：札
 
-I topped up the second machine's queue: it had 0 tasks waiting and now has 3, all read-only and about 15 minutes each. They feed the open frames:
+A stuck selection screen like today's should now clear itself without anyone at home. The new watcher `te-auto.js` is live; it first ran at 14:45:02 and saw a normal input box. I've posted the 1054 card on the bridge.
 
-| Task | For | What it researches |
-|---|---|---|
-| `0059-psmux-shirabe.md` | 1056 | psmux on Windows 10 and whether it needs PowerShell 7, compared with how we send keys now (WriteConsoleInput) and one other way |
-| `0060-tomaru-gamen-settei.md` | 1054 | Official list of screens Claude Code can pop up on its own and wait on, plus any setting that turns each one off |
-| `0061-tooku-kara-modosu.md` | 1057 | Official ways to send Esc to a stuck window or reopen it from away from home (Remote Control, Channels, `--continue`/`--resume`) |
+**How it behaves.** The resident watcher runs it every minute, so it works even when the window is frozen.
+- **Selection screen:** at 3 minutes it sends Esc to the Claude Code window itself, whatever window is in front. At 7 minutes it reopens claude on the previous conversation. At 12 minutes it sends one ntfy notice to your phone. Each step fires once per stuck episode.
+- **Permission prompt:** it never sends a key. If the prompt is still up after 15 minutes, it sends one notice.
+- **Normal input box, working window, or no window found:** it does nothing.
+- **Never:** it doesn't type text, pick "Yes"/"Continue", act in the 05:30 reboot window, or run on the second machine.
 
-They contain no names, paths, window titles or keys. I've closed the inbox line.
+**Tested.** A fake timeline gave Esc at 180 seconds, reopen at 420, notice at 720, and recovery at 840. A fake permission prompt got only the 15-minute notice. A dry run on the real screen correctly read a normal input box.
+
+**Not yet confirmed:**
+- **Screen words:** I chose the text that identifies a selection screen ("Enter to select", "Esc to cancel" and similar) and a permission prompt by guesswork. I haven't seen the real text of today's screen. If it doesn't match, that screen falls into the "can't tell" group and only gets the 15-minute notice. Task 0060's answer and the next real occurrence in `te-auto.log` will show whether the words need adding.
+- **Real-window close:** it hasn't yet closed a selection screen on the real window.
+- **Possible Enter risk:** if a selection screen marks its cursor line with ">", the reader would take it for a normal input box. `kumo-wait.ps1` would then press Enter on the box's "text" and could pick an option. Today's evidence (the window typing "next") suggests the reader saw no box, but I haven't checked this.
 
 Remaining (6):
-1. Frame 1055: the automatic escalation (Esc → reopen → ntfy), a real-window "esc" test with another window on top, and the timed "utsusu", which needs Senko to place it on the branch.
-2. Frame 1054: automatic Esc on a selection screen. Task 0060's answer feeds this.
-3. Frame 1056: the four-way table, comparing the three sending methods, and reviewing the 905 summaries. The `settings.json` line still needs your hand.
+1. Frame 1055: a real-window "esc" test with another window on top, and the timed "utsusu", which needs Senko to place it on the branch.
+2. Frame 1054: closing a selection screen on the real window, and the `/imozuru` research.
+3. Frame 1056: the four-way table, comparing the three sending methods, and reviewing the 905 summaries (tasks 0059–0061 are with the second machine). The `settings.json` line still needs your hand.
 4. Frame 1057: crash recovery tests.
 5. Frames 1051, 1052 and 1053.
 6. Frames 1039, 998 and 1017.
