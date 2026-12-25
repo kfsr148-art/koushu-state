@@ -1,15 +1,14 @@
-刻: 2026-12-25 09:00:10
+刻: 2026-12-25 09:07:11
 件名: 枠 1043：今：足し 16 の札
 
-I'm leaving the index.lock alert up. Frame 1043 is finished, but the lock is still there and still blocking work, so the alert is right to stay.
+Nothing is left that I can do without you. Every step in the ledger is done, all helpers have finished, and nothing is parked.
 
-- **Patrol notice:** it reported the alert as a leftover from a finished frame. I closed the notice and changed nothing. Under the rule for alerts, one comes down only once something has been done about it, and nothing has been done about the lock yet.
-- **Ledger:** every frame is closed and nothing is parked.
+- **Ready but not committed or pushed:** panel v378, the three parts sheets and the reports. The stale `.git/index.lock` in koushu-handan, left over since 06:36, blocks every commit and push. I won't delete files without your word. The public panel still shows version 377.
 - **Second machine:** it has two read-only tasks queued, 0052 and 0053.
 
 Remaining: 3
-1. index.lock: panel v378, the three parts sheets and the reports are written but can't be committed or pushed until it's gone. The public panel still shows 377.
-2. Frame 1038: install the boot-recovery draft on the second machine and restart it. That's your hands, and the instructions are in `research\w1038\kami.md`.
-3. Frame 1043: the USB steps for the third machine. That's your hands.
+1. index.lock: once it's gone, I'll commit everything in one go, push, and check that the public panel shows 378.
+2. Frame 1038: install the boot-recovery draft on the second machine and restart it. The instructions are in `research\w1038\kami.md`.
+3. Frame 1043: the USB steps for the third machine.
 
 Want me to delete the stale lock file `.git/index.lock` in the koushu-handan repository so commits and pushes can resume?
