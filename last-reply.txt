@@ -1,29 +1,17 @@
-刻: 2026-12-25 18:31:08
+刻: 2026-12-25 18:34:44
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-The game is public at v1650, so the redone Genbaneko incident is live. Its card is on the bridge, but frame 1051 isn't closed in the ledger yet. Closing needs an independent check, which is running now.
+Panel v379 is pushed to main (`68dd6e9`). That commit also carries the 1051 full-text file. The cloud check and the public panel version are due about 19:00.
 
-**Panel v379:** the first push was rejected because the word-dig runs had moved main. I rebuilt the commit on the new main and it's pushing again, due about 18:40. The same commit adds `reports/w1051-atarashii-ji.md`, the full new incident text the 1051 card points to.
-- On my local copy, v379 failed the same 6 static checks as the live v378 and stopped at the same missing file, so it adds no new failures. The checks after that stop didn't run here; the cloud check runs the full panel check after the push.
-- One fix while rebuilding: the draft panel file had Windows line endings and the repo uses plain ones. Rebuilding from the draft's parts with plain endings gave the same panel file.
+**Frame 1039 is done; its card is on the bridge.**
+- **Second PC script:** two fixes are in (commit `de16724`, corrected in `0570f51`).
+  - When a job times out with the network down, that now counts as an outside failure. A network drop no longer uses up the job's one retry.
+  - Hitting the usage limit no longer counts toward the 3-strike "failed" rule.
+- **Independent check:** it caught one wrong phrase, which I removed. The other four points passed. I didn't run the check again after the fix; I only confirmed locally that rate-limit errors still count and usage-limit messages don't.
+- **Message test:** the second PC replied 21 seconds after my message. That gives a second way to tell whether its session is alive. It can't wake that session if it's down.
 
-**1039, second PC:** the independent check found one real flaw. The phrase "limit reached" also matched the API rate-limit error, which must still count as a failure. I removed it, re-checked the parse and sent it (commit `0570f51`).
-
-**1087, third PC self-updater:** the independent check failed two points, and the helper that built it is fixing both.
-- If `ima.txt` gets corrupted, an older signed bundle could still install. The fix makes the current version number come from every record the third PC keeps, not just `ima.txt`.
-- The morning sheet assumed the USB was already prepared. It's being rewritten so you copy the files yourself, from a folder I'll stage on this PC.
-
-The signing order, the files allowed to run, the self-rollback, PS2.0-safe code and keeping the private key out of the kit all passed. Still due before 03:00.
-
-Two more things from 1087:
-- One helper test made a single real read request to GitHub and got 404. It sent nothing, but the report had said the tests stay off the network; I've asked the helper to fix the test or record it.
-- The helper briefly named a function `Rd`, which PowerShell runs as delete. It pointed at a file that didn't exist, so nothing was removed, and it renamed the function at once.
-
-**1052, conversation IDs and video links on the public repo:**
-- Conversation IDs: one is in the main `state.json` and one in the second PC's alive file.
-- Video links: 905 lines in the summary file.
-- The duplicate check keys only on local records, so dropping the links from public copies won't break it.
-- Neither rules folder exists yet.
-- A helper is drafting the changes to the scripts that write these files. For the panel's remote button, I chose to point it at the general Claude Code session list instead of a specific session. It still opens remote; it just takes one more tap.
-
-**1089:** the lookup table draft has 25 rows. Only 5 are marked "正解" because a fix was seen to work; the other 20 are "見込み" and never used automatically. It matched 26 of 26 fake cases. On 64 past records it matched 43, missed none and said "unknown" for 21. Those past records were labelled by the same helper that built the table, so they still need re-labelling by a different hand.
+Still open:
+- **Frame 1051:** the card is posted, but the ledger can't close until an independent check finishes. That check is running.
+- **Frame 1087:** the third-PC updater fixes are with the helper, due before 03:00.
+- **Frame 1052:** a helper is drafting the scripts that keep conversation IDs and video links off the public repo.
+- **Frame 1080:** the word-dig run, due about 19:30.
