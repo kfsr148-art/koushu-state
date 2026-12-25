@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1100：三代目に入れる一式を、窓が USB へ写す
-sNow:  (2/2)
-mikomi: 22分 開始 23:33 書いた 23:37 終わり 23:59
-omoteEnd: なし (今の仕事なし・順番待ち 22件はまだ始めていないので見込みに入れない（参考：一件 13.1分＝直近24時間の9枠の中央値・合図5件は数えない）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 23:43 (下請け 1本（1本 3.6分＝直近24時間 207本の中央値）・雲 0本)
-rl: s 50% sr 12/26 00:40 w 22%
+subj: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-pa…
+sNow: 窓:panel-check --static・裏取り（異変箱の下書きの返り待ち） (1/4)
+mikomi: 25分 開始 22:13 書いた 23:41 終わり 12/26 02:03
+omoteEnd: 02:03 (今の仕事 残り3段（始まり 22:13・見込み 25分（23:41 に書いた））・順番待ち 22件はまだ始めていないので見込みに入れない（参考：一件 13.1分＝直近24時間の9枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
+uraEnd: 23:43 (下請け 1本（1本 3.6分＝直近24時間 208本の中央値）・雲 0本)
+rl: s 51% sr 12/26 00:40 w 22%
 fable: 0% リセット 12/28 20:00（API 23:32）
 card: 12/25 23:39:46 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
 ura: 下請け1本動作中（1091 outside m…）／直近 23:35 Fourth revie… 終、23:29 1067/1068 wa… 終、23:28 1089 failure… 終／雲 走り0・直近 20:16 公開の後の試し 成功、20:15 自動検査と配信 成功、19:34 公開の後の試し 成功
-reply: 2026-12-25 23:40:24 枠 1100：三代目に入れる一式を、窓が USB へ写す
-replyBody: The third-PC set is copied to the USB stick, and you can pull it out now. - **Copy:** all 27 files went to `E:\sandaime-usb`, and every file matches the original exactly (checked by SHA-256 hash). `as
-wait: 27
+reply: 2026-12-25 23:42:26 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は ma…
+replyBody: I've gone back to frame 1094, the anomaly box. Its next step is the panel check, and that can't run until main is restored. There's nothing more I can do on my side for now. The builder is still fixin
+wait: 22
