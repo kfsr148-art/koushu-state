@@ -1,6 +1,10 @@
-刻: 2026-12-26 07:55:36
+刻: 2026-12-26 07:56:19
 件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-I closed the reminder that frame 1094 is 32 minutes past its estimate without picking it back up. It can't move until main is rolled back on GitHub, which is the push waiting on you (frame 1093). The inbox has no open items.
+I marked one more open decision as done. Like the earlier three, it's another item waiting for main to be rolled back on GitHub. I'm leaving it to wait and not working around it. The inbox has no open items.
 
-The USB still isn't done: the helper is testing the No. 2 package for the 3rd unit. When it finishes I'll copy it to E: (no deletes or overwrites), eject the USB and send "抜いてよい" to your phone. Please leave the USB plugged in until then. Two more helpers are working on frame 1106 part B for the 1st and 2nd units.
+Main can only be fixed by your push (frame 1093):
+
+`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
+
+For the 3rd unit, the No. 2 fix package isn't ready yet; a helper is still testing it. Two more helpers are working on frame 1106 part B. When the package is done I'll copy it to the USB, eject it, and send "抜いてよい" to your phone.
