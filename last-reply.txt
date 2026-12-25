@@ -1,13 +1,10 @@
-刻: 2026-12-25 23:40:24
-件名: 枠 1100：三代目に入れる一式を、窓が USB へ写す
+刻: 2026-12-25 23:47:09
+件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The third-PC set is copied to the USB stick, and you can pull it out now.
+The builder has finished the fix for the third-PC watcher (frame 1092). If its own record or lock file exists but can't be read, it now does nothing and doesn't restart anything. The 4 small points from the last review were also fixed, and all 84 tests pass. I've started a fifth independent review of the fix.
 
-- **Copy:** all 27 files went to `E:\sandaime-usb`, and every file matches the original exactly (checked by SHA-256 hash). `asa.cmd` is at the top of that folder.
-- **No private key:** I checked the set before copying. The key file holds only the public key, and the 2 other matches for key-like text were just comments in scripts.
-- **Your stick:** your own files on it were left untouched, and I only listed the top-level names. No folder of the same name existed, so nothing was renamed or overwritten, and the stick was not formatted.
-- **Ejected:** I safely ejected it at 23:35 and confirmed the drive is gone. `asa.cmd` was not run on this PC.
+I've also put a second helper on frame 1095's "dig" search. It currently counts too many things as matches, and in one earlier run more than half matched only on the word "my". The fix stops counting common short words. That work is being done on a separate copy, so the real files are untouched.
 
-The card for frame 1100 is on the bridge, and the phone notice "一式を USB に写した・抜いてよい" went out.
+Neither change is installed yet. The panel work is still held until main is restored. To restore it, run this in the game repo folder:
 
-Separately, the third-PC watcher (frame 1092) failed its fourth review on one serious point, and the builder is fixing it on the copy. If its own record or lock file exists but can't be read, it would still go ahead and restart. It must leave things alone in that case.
+`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
