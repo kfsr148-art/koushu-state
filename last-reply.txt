@@ -1,9 +1,10 @@
-刻: 2026-12-26 01:39:17
+刻: 2026-12-26 01:41:25
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-The dig engine's third real run (frame 1098) has finished its web search, and the filtering pass is running.
-- **Search:** it stayed in bounds. It used only the two given phrases, with no off-limits words, and ran on the model and depth the engine asked for.
-- **Results:** it read 5 pages, all Microsoft Q&A answers or an old blog post. None is official documentation for this exact problem.
-  - The most useful lead is to check the Windows event log for event 225, which names the program blocking the eject.
-  - Three pages couldn't be loaded, and the helper did not retry them.
-- **Filtering:** a Haiku helper is checking the titles of the 10 results the search skipped. Then an Opus helper judges the top results and spot-checks what the filter dropped.
+The dig engine's third real run (frame 1098) is on its last step: an Opus helper is judging the top results.
+
+- **Filter:** it dropped 2 of the 10 skipped titles, a PowerShell tester call and a LabVIEW thread, and kept the other 8. The engine confirmed it ran on Haiku at low depth.
+- **Judge:** it opens the 5 pages the search read and keeps up to 3. It also opens 1 dropped page to check the filter.
+- **Inbox:** after your "next" I read it. Nothing new can start: the other frames still need main pushed, the third PC run, or later set times.
+
+The repeated "step 10 stalled for 60 minutes" alerts are false. They point at frame 1102, whose steps are all ticked and whose card was posted at 00:53. The alarm keeps reading that finished step list because it was never cleared after the card went out. I ticked the alerts off, but haven't fixed the alarm itself.
