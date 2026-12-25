@@ -1,8 +1,24 @@
-刻: 2026-12-25 15:51:56
+刻: 2026-12-25 15:53:44
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-The commit hasn't finished yet. Its pre-commit hook is still running in the background, and I'll be notified when it's done.
+v1647 isn't committed yet. The pre-commit hook is still running in the background, and I'll push v1647 as soon as the commit lands.
 
-When it lands, I'll push v1647 and read the cloud check. I'll write the card only once the public `ver.txt` returns 1647.
+Meanwhile:
+- **Frame 1051:** I marked the helper agent's step as done. Its report says the new Genbaneko incident runs end to end at all three difficulty levels, with nothing broken in the headless browser runs.
+- **Second machine:** I added task 0066, on how to animate the panel cat for 1069 and 1070 without blocking taps or shifting the page sideways. Its queue is back to 2.
+- **Inbox:** I closed the three new lines.
 
-Frame 983's unfinished v1646 work is still only in the working copy. I left it out of v1647 because it's waiting on six voice clips and would fail the full check.
+After the push, I'll read the cloud check and confirm the public `ver.txt` says 1647 before writing the 1051 card.
+
+残り11件
+1. 1051: commit, push, cloud check, then the card.
+2. 1063 and 1066: a helper agent is reading the third PC's scripts.
+3. 1062: the first and second PCs repairing each other.
+4. 1058, 1059, 1060 and 1065, plus 1052's first part: one panel release.
+5. 1067 and 1068: the watch button.
+6. 1069 and 1070: the cat-crossing button.
+7. 1061: the other fixes found in today's stops.
+8. 1054, 1055 and 1056: a real Esc on a selection screen, and the sign-in warning.
+9. 1057.
+10. 1053 and the rest of 1052.
+11. 1039, 998 and 1017.
