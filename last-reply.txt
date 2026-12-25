@@ -1,10 +1,6 @@
-刻: 2026-12-25 21:43:24
+刻: 2026-12-25 21:43:42
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-Senko posted frame 1090, "deal with the anomalies": the broken main, a stale red alert, and an inflated "startable" count. I've written the receipt under its heading on the bridge. I'm doing it in the frame's order, finishing the main repair before anything else.
+The "20 untouched frames" count is the inflated number frame 1090 asks me to fix. It mixes frames that only need a card, frames waiting on your decision or hands, and shelved ones. A helper is splitting it right now.
 
-- **Main repair:** the restore commit `307e595c` is still in the repo's pre-push check. Once it lands I'll confirm three things. First, main differs from the version before my bad commit by only the two new files. Second, nothing a cloud job pushed in between was dropped. Third, the public versions haven't changed.
-- **Three helpers now running in parallel, all working on copies:**
-  - **Push guard:** stop any push that deletes a large number of files, both in the repo's pre-push check and in the push script. It also explains why tonight's push got through, which I believe is because the pre-push check only checks syntax. The cut-off will come from counting past real deletions. A deliberate big deletion would need your approval. It's tested in a throwaway repo and also covers cloud paths that write to main without going through pre-push.
-  - **Stale red alert:** "frame 1051 is 30 minutes past estimate" should clear itself once a done card exists. Reds for frames still in progress stay.
-  - **Startable count (shelf #127):** split the 25-or-so count into startable now, card-only, waiting on your decision, waiting on your hands, waiting for a set time, and shelved. Only the first kind gets started, and the rest are kept with their reasons.
+The oldest one listed, frame 1067 (with 1068), looks already built: the monitor view went into panel version 379. I'll confirm that once the corrected count comes back, rather than restarting them now. Frame 1090 is in front of everything else, and its first step, the main restore push, is still running.
