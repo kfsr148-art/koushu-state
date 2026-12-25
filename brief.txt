@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 1103（12-26 06:46 センコ）：止まっている。待ちを今すぐ並べて回す
 sNow: 下:4本以上を並べて走らせる（1089・1099・1086/1083/1085・1074） (0/3)
 mikomi: 27分 開始 06:43 書いた 06:48 終わり 07:15
-omoteEnd: 07:15 (今の仕事 残り3段（始まり 06:43・見込み 27分（06:48 に書いた））・順番待ち 22件はまだ始めていないので見込みに入れない（参考：一件 13.2分＝直近24時間の11枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近…)
-uraEnd: なし (下請け 0本（1本 1.4分＝直近24時間 228本の中央値）・雲 0本)
+omoteEnd: 07:15 (今の仕事 残り3段（始まり 06:43・見込み 27分（06:48 に書いた））・順番待ち 21件はまだ始めていないので見込みに入れない（参考：一件 13.2分＝直近24時間の11枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近…)
+uraEnd: 06:50 (下請け 5本（1本 1.4分＝直近24時間 227本の中央値）・雲 0本)
 rl: s 4% sr 11:20 w 26%
 fable: 0% リセット 12/28 20:00（API 06:38）
 card: 12/26 06:38:54 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
-ura: 下請け動作0／直近 06:45 Verify tsuma… 終、06:35 Verify tsuma… 終、02:39 Page-read br… 終／雲 走り0・直近 12/25 20:16 公開の後の試し 成功、12/25 20:15 自動検査と配信 成功、12/25 19:34 公開の後の試し 成功
+ura: 下請け5本動作中（Frame 1089 qui…・Frame 1099 pee…・Frame 1074 run…・Detective chap…・Frame 1098 dig…）／直近 06:45 Verify tsuma… 終、06:35 Verify tsuma… 終、02:39 Page-read br… 終／雲…
 reply: 2026-12-26 06:42:57 【型：急ぎ】おかしい動き：枠 1090 が同じ段に居続け（本人の押し待ちを詰まり…
 replyBody: The urgent fix for frame 1090 (the watcher wrongly flagging it as stuck) is finished and the change is in, but its report isn't written yet. The previous session's verifier result was lost when the co
-wait: 23
+wait: 22
