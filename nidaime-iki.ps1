@@ -270,7 +270,7 @@ public static class IkiPar {
     paper = $paper
     last_skip = $skip
     log_tail = $tail
-    rc = $rc
+    rc = $(if ($rc) { [ordered]@{ name = $rc.name; pid = $rc.pid } } else { $null })   # w1052: no bridge id on the public sheet (no reader)
     claude_n = $claudeN
     matsu = $matsuV
     omosa = $omosa
