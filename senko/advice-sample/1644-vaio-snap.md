@@ -50,7 +50,7 @@ Ran 1 shell command
   ⎿  $ cd C:【伏せ】 && ls reports/ | grep -i
      "w587\|587" ; grep -rln "枠 587" reports/*.md 2>/dev/null | head -5; ls 
     ~/research 2>/dev/null | head -0; ls 
-    C:/Users/user/.【伏せ】 2>/dev/null | tail
+    ~/.【伏せ】 2>/dev/null | tail
     -3 (28s) 
     (ctrl+b to run in background) 
 ✢Wibbling… 49m 11s · ↓ 27.7k tokens)   
