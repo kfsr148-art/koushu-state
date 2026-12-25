@@ -1,20 +1,12 @@
-刻: 2026-12-26 08:54:53
+刻: 2026-12-26 08:58:55
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-Package No. 2 for the 3rd unit failed its independent check, so I haven't put it up. It goes back to the builder first, then gets re-signed and checked again from the start. The 3rd unit keeps running No. 1 in the meantime.
+The 2nd unit had run out of work, so I gave it two more read-only research papers:
+- **0133:** how far the 3rd unit's clock drifts while offline and after a restart. This helps with the "clock looks wrong" checks in package No. 2.
+- **0134:** how reading back stored phone notifications works. This is the method the new 3rd-unit quiet-alert relies on.
 
-What failed is the automatic restart when the network stays down. It could restart more often than the limits allow:
-- **The restart record isn't read back after it's written.** If it doesn't save properly, the twice-a-day limit can be lost.
-- **A leftover outage start time can trigger an immediate restart.** If the network comes back but the 3rd unit can't send a phone message, the old start time stays. The next short outage then counts as long enough to restart right away.
-- **Two clocks are mixed.** One uses the raw clock and one the corrected clock, so the 20-minute and 30-minute limits stop working when the clock is off.
-- **Six safeguards were never actually run:** too soon after the last restart, outage under 20 minutes, router not answering, inside the 5:30–6:00 window, mid-swap, and unable to save the record. The two "skip if the clock looks wrong" tests for the 5:30 restart weren't run either.
+The inbox has no open items. The builder is still fixing package No. 2's restart safeguards; package No. 3 and frame 1052 are also still in progress.
 
-These checks passed: only the 3rd unit's watcher script changed; it doesn't touch any machine or network settings; it runs on PowerShell 2.0; it contains no secrets; a badly signed or incomplete package leaves No. 1 running; and the upload steps don't delete or force-push anything.
-
-For the 5:30 restart (frame 1109), runs passed for "not at 5:29", "once at 5:31", "not twice", "skipped at 6:01" and "doesn't restart if it can't record today's run". Only the clock-looks-wrong case is untested.
-
-I also started a helper on 1052. The session number still showing in the public copy of the 2nd unit's status file comes from a script on the 2nd unit. The helper is finding the line and drafting the fix on a copy.
-
-The rollback of main on GitHub still waits on your push (frame 1093):
+Main on GitHub still needs your push to roll it back (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
