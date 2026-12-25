@@ -1,18 +1,25 @@
-刻: 2026-12-25 15:53:44
+刻: 2026-12-25 15:57:20
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-v1647 isn't committed yet. The pre-commit hook is still running in the background, and I'll push v1647 as soon as the commit lands.
+The draft fix is sound. Times are now filled in safely: a missing value shows as "?" instead of leaving `{0}` in the message, and a failed fill writes a line to the log. Each gap is also logged with dates, so the cause can be read later.
 
-Meanwhile:
-- **Frame 1051:** I marked the helper agent's step as done. Its report says the new Genbaneko incident runs end to end at all three difficulty levels, with nothing broken in the headless browser runs.
-- **Second machine:** I added task 0066, on how to animate the panel cat for 1069 and 1070 without blocking taps or shifting the page sideways. Its queue is back to 2.
-- **Inbox:** I closed the three new lines.
+The v1647 commit is still running. Git process 13184 has been going since 15:50 and is still using CPU, so I'm waiting for it to finish before pushing. I'll be notified when it does.
 
-After the push, I'll read the cloud check and confirm the public `ver.txt` says 1647 before writing the 1051 card.
+**Frame 1063, so far:**
+- **Most likely cause:** after you closed the lid at 13:53, the third PC really was asleep until about 14:3x. A wrong alert after the manual clock fix seems unlikely, because it would have fired at about 13:55, as soon as the network came back.
+- **Why `{0}〜{1}` showed:** the text fill failed and returned the raw text. A draft fix is ready in a scratch copy. I haven't run it on the third PC's PowerShell 2.0, and the USB kit itself is untouched.
+- **Sleep settings:** they only cover running on mains power. On battery, and on battery with the lid closed, nothing stops it sleeping.
+- **"Alive" signal idea (for 1066):** the third PC already posts a quiet ntfy message every 30 minutes. The first PC could read that every 10 minutes and treat anything over 40 minutes old as stopped. Nothing on the third PC would need to change.
+
+Still to do for 1063: the battery sleep fix and the short 10-line sheet for you for tomorrow morning. The sheet will include running the log-collecting script on the third PC.
+
+Two things on your phone or the third PC would settle the cause:
+- Did the notification for the 13:53 lid test arrive, and at what time?
+- Tomorrow, run the log-collecting script on the third PC and bring back the one file it makes.
 
 残り11件
-1. 1051: commit, push, cloud check, then the card.
-2. 1063 and 1066: a helper agent is reading the third PC's scripts.
+1. 1051: commit (running), push, cloud check, then the card.
+2. 1063 and 1066: battery sleep fix, the short sheet for you, and the alive-signal reader.
 3. 1062: the first and second PCs repairing each other.
 4. 1058, 1059, 1060 and 1065, plus 1052's first part: one panel release.
 5. 1067 and 1068: the watch button.
