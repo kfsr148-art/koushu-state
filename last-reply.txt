@@ -1,16 +1,31 @@
-刻: 2026-12-26 07:33:56
+刻: 2026-12-26 07:37:15
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-I followed up the 07:32 bridge signal: it was another addition to frame 1105, with no new frame. The inbox is empty again.
+The 3rd unit's network fix is built and tested on a copy here, but it isn't on the 3rd unit yet. To go further I need the USB stick plugged into this PC. A progress report for frame 1105 is on the bridge.
 
-**The change:** Senko cancelled the firewall clue from 07:27. The firewall prompt in your photo was on the 1st unit (this PC), not the 3rd. The program it named is cloudflared, run from an app-data folder (gate-w625). It asked to accept incoming connections, and you pressed Cancel. So it isn't why the 3rd unit can't get online.
+**Where 1105 stands:**
+- **Likely cause:** Wi-Fi stayed connected, but name lookups stopped getting answers. The last good check was at 20:59; at 21:06 a check cycle took 136 seconds, which matches 9 lookup timeouts. A clock problem and TLS look ruled out. This comes from one older copy of the logs only, so it isn't confirmed. The USB log will settle it.
+- **Self-recovery** (Senko's top priority): built into a copy of the 3rd unit's watcher.
+  - If a check fails, it disconnects and reconnects the Wi-Fi itself, and on later tries also clears the lookup cache and requests a fresh address.
+  - Limits: one attempt per 15 minutes, 16 a day.
+  - When it recovers, it sends one message saying how long the network was down and what fixed it.
+  - All 3 fake-network tests pass under PowerShell 2.0.
+- **Restarting the 3rd unit** is written up as a proposal only, not built in.
+- **Result window:** the first line is now Japanese only.
+- **Getting it onto the 3rd unit:** the fix script can be copied to the USB as is. The watcher change is part of the signed package, so I'll need to build and sign a new package (number 2) before it can go on.
 
-I told the 1105 helper to drop the firewall line of work and go back to the main goal: getting the 3rd unit to recover from network drops on its own.
+The other helpers came back too:
+- **1082:** I couldn't find the record its 07:30 check reads (`days.jsonl`) anywhere on this PC, so that check isn't done.
+- Still running: 1083/1085/1086 as one group, and 1081.
 
-Three helpers are still running: the 1083/1085/1086 group, 1105 and 1081.
+Left: 6
+1. Read the USB log for 1105 (waiting on you).
+2. 1105: wait for the 3rd unit's message after its restart.
+3. 1083/1085/1086, still running.
+4. 1081, still running.
+5. 1104 and 1074, waiting on main being restored.
+6. 1098's fixes, left on copies.
 
-Left: 6. Those 3, plus 1104, 1074 and 1098, which wait on main being restored.
-
-**For you:** please push the main rollback from frame 1093's report. In the koushu-handan repo:
-
-`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
+**Two things for you:**
+- Plug the USB stick into the 1st unit (VAIO). I'll read the log and copy the fix onto it.
+- Push the main rollback from frame 1093's report, in the koushu-handan repo: `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
