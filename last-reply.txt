@@ -1,22 +1,16 @@
-刻: 2026-12-25 20:38:07
+刻: 2026-12-25 20:40:58
 件名: 枠 1057（12-25 14:1x センコ）：訳が何であっても、窓が消えた所から戻れるかを、本当に落として確かめる
 
-I've started frame 1057, the oldest waiting frame: can a window that vanishes for any reason come back on its own, with no one touching it? Two helpers are working on it in parallel, and neither touches the real window or the watchers.
+The research half of frame 1057 is back. Two questions; the helper only looked things up and installed nothing.
 
-- **Seven failure cases:** one helper is building a table for the frame's seven cases.
-  - The window is closed with ×.
-  - Only Claude crashes and the black window stays.
-  - The window is hidden under another one.
-  - It stops on a selection screen.
-  - The watcher itself crashes.
-  - The network drops.
-  - The window doesn't open after a reboot.
+**Could the second PC restart this PC's window if everything here, the watcher included, has stopped?**
+- **Recommended:** the second PC drops a marker file. A separate scheduled script on this PC reads it, and its only possible action is "restart the window". That makes it the narrowest opening, since it can't run anything else.
+- **Runner-up:** the second PC starts a scheduled task on this PC over the network. It still works when the watcher is down, but it needs this PC's admin account and password, and it could be used to create any task. So it becomes an opening for any command.
+- **Rejected:** PowerShell remoting is the widest opening of all. Wake-on-LAN only wakes a sleeping PC and can't bring back a stopped window.
+- **Nothing has been installed.** The frame says you'll be asked before anything goes in. The helper only opened the full text of a few of its sources and wrote some lines from search summaries. I'll open the key pages myself before relying on them.
 
-  For each case: what notices it, how many minutes it takes, whether a second copy could open, and whether the window comes back into the previous conversation. It reads the existing restart scripts and logs, runs whatever can be run on fake data, and drafts fixes for anything that doesn't recover. Nothing gets installed.
-- **Research:** the other helper is looking into two things.
-  - Whether the second PC could restart this PC's window when this PC's own watcher is down. This is only research; you'll be asked before anything goes in.
-  - Which failures can't be fixed remotely, such as a house power cut or a dead router.
+**What can't be fixed remotely?** A power cut, a tripped breaker, a dead router, the BitLocker key screen, a Windows update that hangs, or hardware failure. The only way to notice these from outside is a service outside the house that raises an alarm when regular check-ins stop. Even then, it can't tell a power cut from a network fault. A stuck sign-in screen or a full disk can sometimes be noticed or fixed, but that's mostly the helper's guess.
 
-The frame also asks for one real test: actually close the window once. Per the frame, that only happens at a break in the work, after taking backups, while you're home. It's on the plan as a later step.
+**My slip:** in the ledger I ticked frame 1057's next step, which was the table step, not the research step. The table isn't finished yet. Its helper is still building the seven-case failure table. Also still running: the frame 1078 evidence check.
 
-Still running: the frame 1078 evidence check.
+**Inbox:** I marked all 26 older items done. They were for frames that are already finished (1050, 1051, 1054–1056) or already carded (1066), or they were nudges for those.
