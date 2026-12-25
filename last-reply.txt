@@ -1,8 +1,13 @@
-刻: 2026-12-25 19:03:12
+刻: 2026-12-25 19:14:33
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-Panel check run 2 is still going, so nothing is pushed yet. So far 49 checks pass and none fail; it should finish by about 19:10.
+I'm pushing v1651 (frame 1051) and panel v380 (frame 1052) as one commit, `48b86979c4`. The push should finish by about 19:20.
 
-- **Panel v380 (frame 1052):** the 19:00 "failed" notice was about run 1, which stopped partway because a file was missing. That run failed the same 6 items as v378 and added no new failures.
-- **v1651 (frame 1051):** the fix for the 4px gap between cover buttons is built and measured. It goes out in the same push as v380.
-- **"止まり" dig (frame 1080):** running, due about 20:30.
+- **v1651:** fixes the 4px gap between the cover buttons on the shortest screens. They're back to 8px apart.
+- **Panel v380:** the panel now counts the general Claude Code address, the one with no session ID, as connected.
+- **Panel static check:** run 2 finished with 295 passes and 2 failures. Both failures are image checks; the image isn't in the scratch copy, and v378 failed the same two. Nothing new is broken.
+- **Commit contents:** 14 files. For v1651 that's the one style block, the version number and the extracted line lists. For v380 it's the five version places, the address check and its new test.
+
+Once the push lands I'll watch the cloud check and confirm the public site shows v1651 and panel v380. Then I'll send frame 1051 to an independent check and write its card. After that I'll make the `inbox-watch.ps1` change so `state.json` gets the general address instead of a session ID.
+
+The extra "止まり" dig for frame 1080 is still running, due about 20:30.
