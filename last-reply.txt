@@ -1,16 +1,14 @@
-刻: 2026-12-26 01:04:34
+刻: 2026-12-26 01:08:18
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-The dig engine (frame 1098) failed its sixth review, and this time the gap was serious. When installed for real, the working-copy limit would cover the whole koushu-handan folder, not just a copy. A fix that "only adds a new file" could then create:
-- a cloud workflow file (it would run on the next push);
-- a new skill or agent file;
-- or point at `koushu-handan.html` itself.
+The dig engine (frame 1098) rework is in, and its seventh review is running. This version can't be given a file path at all:
 
-Windows path tricks could also slip past the path check: shortcuts, short 8.3 names like `SETTIN~1.JSO`, and `:` or a trailing dot.
+- **New files:** it never creates one on its own. Those fixes always ask you first.
+- **Settings:** the only thing it can change on its own is one whole number in its own settings file, at a fixed location.
+  - That value must still be what the fix expects.
+  - The new value must be in range.
+  - It checks again right before writing, and writes nothing if anything doesn't line up.
+- **Tests:** 406 pass and none fail. This includes every path trick the last review raised: short names, `:`, `NUL`, trailing dots, workflow and skill paths, and `koushu-handan.html`.
+- **For real, nothing is fixed without asking you.** The only setting allowed is a test one, and the real settings file doesn't have it. I've left it that way (the safe side) rather than adding real settings to the allowed list.
 
-I've told the builder to stop accepting paths at all:
-- **No new files:** it may never add a file on its own, so every new-file fix asks you first.
-- **One setting only:** it may change only one number in its own settings file, at a fixed path. The current value must match what the fix expects, and the new value must be a whole number in the allowed range.
-- **Recheck before writing:** a new write step checks the fix again just before writing. It changes only that one value, and writes nothing if the check fails.
-
-The "stalled step" alarm for frame 1102 was out of date; that frame is closed.
+The stalled-step alarms keep firing for frame 1102, which is already closed. I've ticked them off.
