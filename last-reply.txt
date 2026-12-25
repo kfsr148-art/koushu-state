@@ -1,24 +1,13 @@
-刻: 2026-12-25 20:57:19
+刻: 2026-12-25 21:03:07
 件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-I raised the scheduler priority on the two watcher tasks from 7 to 5. Frame 1073's card is on the bridge as in progress, because I can't tell yet whether the change helped. I'll recount tomorrow evening.
+I've started frame 1075, where anything you read opens with the next step to take and the preamble goes. A helper is drafting:
 
-**The minute-watcher is still stalling about 30 times a day after the earlier fix.**
+- **Rule list:** every existing rule on how things you read get written.
+- **Merged rule:** one version of those rules, with the overlaps cut. The draft only counts as done if the result is shorter than the rules it replaces.
+- **Before/after pairs:** three, each with character counts: a card's one-liner to you, an ntfy notice title, and the morning instruction sheet.
+- **New sheet:** a rewritten copy of the morning sheet for the third PC. Every step and every warning stays.
 
-| Period | Stalls per day | Longest stall |
-|---|---|---|
-| Before trouble started (12-18 to 12-21) | 2 | 747 s |
-| Before the fix (12-22 to 12-23 10:07) | 42 | 1,818 s |
-| After the fix (to tonight) | 30 | 1,075 s |
+The real morning sheet and CLAUDE.md are left untouched. Once the drafts are back, I'll put the merged rule into place.
 
-Of the 74 stalls since the fix, 46 happened on runs where startup took over 2 minutes. The low default priority could explain that part. The other ~30 come from long runs later in the cycle, which priority won't help.
-
-- **What I changed:** priority 7 → 5 on both watcher tasks. The no-double-start setting and the rest were left as they were. It didn't need admin rights.
-- **Backup and undo:** both task settings are saved under `C:\Users\user\AppData\Local\Temp\claude\s\379173945567\scratchpad\w1073\`. To undo, set priority back to 7 or re-import those files.
-- **Not taken:** switching the watcher to an always-on process. It would need its own restart mechanism, and a background waiter has died from low memory before.
-
-**Ledger slip:** another accidental tick. I meant to tick 1073's step but ticked 1076's first step instead, because 1076 was the current ledger job. 1076's first step isn't actually done.
-
-Still running:
-- **Frame 1057:** the seven-case failure table.
-- **Frame 1076:** turning the new Simple-mode voices back into text and comparing them with the script. The tool runs on GitHub's servers, free, and no audio is sent elsewhere.
+Still running: frame 1076, the voice-to-text check.
