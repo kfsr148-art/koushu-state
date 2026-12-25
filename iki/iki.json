@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T11:22:55+09:00",
-    "free_mb":  753,
+    "t":  "2026-12-25T11:40:38+09:00",
+    "free_mb":  723,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 11:22:53 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-25 11:40:33 list-failed twice: using the kept lists (kept (listing cut/failed, kept 12-25 11:22))",
     "log_tail":  [
-                     "2026-12-25 11:22:43 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-25 11:22:53 gh-split gh list shigoto: dns 748 ms, tcp 3002 ms, spawn 66 ms, whole call 5071 ms",
-                     "2026-12-25 11:22:53 gh list shigoto done (exit 0)",
-                     "2026-12-25 11:22:53 gh list kekka begin (cut after 240 s)",
-                     "2026-12-25 11:22:55 gh list kekka done (exit 0)"
+                     "2026-12-25 11:37:44 list shigoto again (same run)",
+                     "2026-12-25 11:37:45 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-25 11:40:20 gh list shigoto done (exit 1)",
+                     "2026-12-25 11:40:31 gh list shigoto fell: exit 1, free 725MB, err: Get \"https://api.github.com/repos/kfsr148-art/koushu-state/contents/shigoto?ref=nidaime\": net/http: TLS handshake timeout",
+                     "2026-12-25 11:40:33 list-failed twice: using the kept lists (kept (listing cut/failed, kept 12-25 11:22))"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -19,19 +19,19 @@
                "bridge":  "session_012aGgAKV9vcJLDCCLU5sLgM"
            },
     "claude_n":  2,
-    "matsu":  1,
+    "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  24,
+                  "gap_s":  484,
                   "late_s":  null,
-                  "last_run_wall_s":  271,
-                  "last_run_sw_s":  272
+                  "last_run_wall_s":  283,
+                  "last_run_sw_s":  283
               },
-    "list_state":  "ok",
+    "list_state":  "kept (listing cut/failed, kept 12-25 11:22)",
     "rest_n":  0,
     "push_pending":  0,
-    "ms":  152,
-    "lap":  "mem=57 loop=83 tail=131 lock=134 log=145 rc=152",
+    "ms":  3434,
+    "lap":  "mem=841 loop=1771 tail=2388 lock=2462 log=2854 rc=3434",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
