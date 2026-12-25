@@ -1,6 +1,27 @@
-刻: 2026-12-25 17:23:36
+刻: 2026-12-25 17:27:50
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-v1649 is on the remote main (commit 875beed1d6). The cloud check is running and I've registered the wait, due around 17:45.
+The sheet for frame 1063 (third PC, tomorrow morning) is drafted, but I'm holding it back. It would need me to put files on the third PC's USB, which the frame tells me not to touch.
 
-When it finishes I'll check that the public `ver.txt` reads 1649, then write the 1051 and 1072 cards. The cards will cover v1647 failing on the screen overflow and the story test, and v1648 failing because no game version used the new voices yet. Nothing else has changed since my last update.
+The draft is 10 lines, opens with the next step, and keeps to one action per line with left- or right-click stated. It's at `C:/Users/user/AppData/Local/Temp/claude/s/379173945567/scratchpad/w1063/asa-kami.md`:
+1. Open the lid, plug in the power and the USB.
+2. Open the command prompt as administrator.
+3. Run the log-collection script from the USB.
+4. On your phone, check when the "lid closed" test notice from yesterday arrived.
+5. Close the window and remove the USB.
+
+Below that are three lines to know:
+- Only the text fix has been tested, and only on a local copy.
+- Keeping the PC awake only applies while it's plugged in; on battery it sleeps when the lid closes.
+- Nothing on the third PC has been changed.
+
+The last line is optional: how to install the fixed text file if you choose to.
+
+**What stops it going out:**
+- Step 3 assumes the script is already on the USB, and the optional line assumes the fixed text file is too. The frame says not to touch the USB kit, so I won't put either there.
+- Before it goes out, I'll rewrite those two lines so you copy the files yourself. The sheet will say where to copy them from.
+- The notice text in step 4 hasn't been checked against the third PC's message list yet. The helper's search was blocked by a timeout rule, so I'll check it myself.
+
+The three before/after examples for frame 1075 are at `C:/Users/user/AppData/Local/Temp/claude/s/379173945567/scratchpad/w1063/mae-ato.md`.
+
+The v1649 cloud check is still running, with the wait registered for about 17:45.
