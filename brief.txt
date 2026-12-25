@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
-sNow: 公開で3行と幅320を見る (2/8)
-mikomi: 53分 開始 15:14 書いた 21:24 終わり 22:08
-omoteEnd: 22:08 (今の仕事 残り5段（始まり 15:14・見込み 53分（21:24 に書いた））・順番待ち 24件はまだ始めていないので見込みに入れない（参考：一件 27.1分＝直近24時間の8枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: なし (下請け 0本（1本 3.6分＝直近24時間 226本の中央値）・雲 0本)
+subj: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
+sNow: main の戻し（307e595c）が入り、52c4baa との違いが2つだけ・後から積まれた物を落としていない・公開の… (0/5)
+mikomi: 30分 開始 21:38 書いた 21:42 終わり 22:08
+omoteEnd: 22:08 (今の仕事 残り5段（始まり 15:14・見込みを 21:42 に 30分へ書き替え）・順番待ち 23件はまだ始めていないので見込みに入れない（参考：一件 27.1分＝直近24時間の8枠の中央値）・見込みと実測の比 1（直近24時間 0組・参…)
+uraEnd: 21:46 (下請け 3本（1本 3.6分＝直近24時間 226本の中央値）・雲 0本)
 rl: s 17% sr 12/26 00:40 w 18%
 fable: 0% リセット 12/28 20:00（API 21:36）
 card: 12/25 21:30:34 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
-ura: 下請け動作0／直近 21:30 1065 adapt m… 終、21:28 1066 fix sil… 終、21:18 1065 panel t… 終／雲 走り0・直近 20:16 公開の後の試し 成功、20:15 自動検査と配信 成功、19:34 公開の後の試し 成功
-reply: 2026-12-25 21:35:12 枠 1065・1066：今：窓:panel-check --static・版の5…
-replyBody: The restore push is in the repo's pre-push check. It has passed the panel-parts and dialogue-file checks so far, and main still points at the bad commit. Repairing main comes first, so I'm holding all
-wait: 24
+ura: 下請け3本動作中（1090 mass-dele…・1090 stale ove…・1090 split the…）／直近 21:30 1065 adapt m… 終、21:28 1066 fix sil… 終、21:18 1065 panel t… 終／雲 走り0・直近 20:16 公開の後の試し 成功、20:15 自…
+reply: 2026-12-25 21:43:24 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたフ…
+replyBody: Senko posted frame 1090, "deal with the anomalies": the broken main, a stale red alert, and an inflated "startable" count. I've written the receipt under its heading on the bridge. I'm doing it in the
+wait: 23
