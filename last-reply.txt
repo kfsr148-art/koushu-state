@@ -1,16 +1,24 @@
-刻: 2026-12-25 20:40:58
-件名: 枠 1057（12-25 14:1x センコ）：訳が何であっても、窓が消えた所から戻れるかを、本当に落として確かめる
+刻: 2026-12-25 20:48:04
+件名: 枠 1073（12-25 16:1x センコ）：毎分の見張りが何度も止まる件を、最後まで直す（棚 #126 の残り）
 
-The research half of frame 1057 is back. Two questions; the helper only looked things up and installed nothing.
+Frame 1078 is done: its card is on the bridge, rebuilt after the independent check failed the first table on two counts. The shelf now has 34 open issues, sorted into three groups. None has been closed or relabelled:
 
-**Could the second PC restart this PC's window if everything here, the watcher included, has stopped?**
-- **Recommended:** the second PC drops a marker file. A separate scheduled script on this PC reads it, and its only possible action is "restart the window". That makes it the narrowest opening, since it can't run anything else.
-- **Runner-up:** the second PC starts a scheduled task on this PC over the network. It still works when the watcher is down, but it needs this PC's admin account and password, and it could be used to create any task. So it becomes an opening for any command.
-- **Rejected:** PowerShell remoting is the widest opening of all. Wake-on-LAN only wakes a sleeping PC and can't bring back a stopped window.
-- **Nothing has been installed.** The frame says you'll be asked before anything goes in. The helper only opened the full text of a few of its sources and wrote some lines from search summaries. I'll open the key pages myself before relying on them.
+| Group | Count | What's in it |
+|---|---|---|
+| Hand to helpers | 9 | The earlier 7, plus 97 and 131 |
+| Drop (close candidates) | 23 | 15 marked "drop", plus items already moved to other frames, already done, or not needed |
+| Yours to decide | 2 | The earlier one, plus #134 |
 
-**What can't be fixed remotely?** A power cut, a tripped breaker, a dead router, the BitLocker key screen, a Windows update that hangs, or hardware failure. The only way to notice these from outside is a service outside the house that raises an alarm when regular check-ins stop. Even then, it can't tell a power cut from a network fault. A stuck sign-in screen or a full disk can sometimes be noticed or fixed, but that's mostly the helper's guess.
+- **97 and 131:** moved out of "already done" because their own reports say they aren't finished.
+- **Issue 91:** a 12-24 commit shows it was finished, so it belongs with the done items.
+- **#134:** the crossing-cat button, added from frame 1088 after the table was made. You said to put it on the shelf, so it's in "yours to decide".
+- **Top 3 to work on next:**
+  - 129, fixing the nightly memory tidy-up, which has stopped partway three nights running;
+  - 128, running the past-content check for leaked keys once;
+  - 121, re-checking that frames marked done really are done.
 
-**My slip:** in the ledger I ticked frame 1057's next step, which was the table step, not the research step. The table isn't finished yet. Its helper is still building the seven-case failure table. Also still running: the frame 1078 evidence check.
+To close any of the 23 drop candidates, tell me which numbers.
 
-**Inbox:** I marked all 26 older items done. They were for frames that are already finished (1050, 1051, 1054–1056) or already carded (1066), or they were nudges for those.
+Still running:
+- **1057:** the seven-case failure table for "can a vanished window come back on its own".
+- **1073:** recounting the minute-watcher's stalls before and after the fix, plus the scheduler-priority question.
