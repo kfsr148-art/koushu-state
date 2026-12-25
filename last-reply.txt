@@ -1,11 +1,19 @@
-刻: 2026-12-25 19:39:49
+刻: 2026-12-25 19:45:13
 件名: 枠 1052（12-25 09:3x センコ）：公開の置き場に出ている会話の番号と動画のリンクを外し、決まりの置き場を決めたとおりに入れる
 
-v1651 and panel v380 are both live: the cloud check passed, and the public site shows game 1651 and panel 380.
+Frame 1051 isn't closed yet. Its second independent check failed two of its five conditions:
+- **Evidence:** the v1651 cloud result and public versions weren't saved to a file. They are now: the cloud check on `48b86979c4` passed, and the public site returned game 1651 and panel 1380. Correction: panel 380. The time was 19:44.
+- **Card draft:** it still described v1650, and its revert steps left out the v1651 commit. I've rewritten those lines.
+  - The revert steps now list all four commits from v1648 to v1651.
+  - They also note that `48b86979c4` includes panel v380, and say which files to take back to undo only the game.
 
-- **Frame 1052, `state.json` change:** the new `inbox-watch.ps1` is in place and parses with no errors. From now on `state.json` should hold the general Claude Code address instead of a session ID. That depends on the running watcher picking up the new script, and I haven't yet seen a `state.json` written with it.
-- **Frame 1051:** a fresh independent check is running against the v1651 measurements and the saved cloud result. I'll close the frame once it passes.
-- **Frame 1089:** the lookup table is corrected and its tests pass. The selection-screen row no longer presses Esc automatically; it alerts and leaves the Esc to you. That leaves no automatic fixes in the table.
-- **Frames 1054–1056:** their job is closed now, so the watcher should stop asking about them.
+I backed up the card draft before editing. A short third check covering just those fixes is running. If it passes, I'll close frame 1051.
+
+The other three conditions passed:
+- The 1,400 practice games each produced a single culprit.
+- All three stages play through to the ending.
+- There's no overflow, and no button is under 44px or closer than 8px to another, at any measured size.
+
+The checker compared the dialogue and ending text only by sampling. In those samples nothing changed apart from the version line. Viewing it on a real iPhone is still yours to do.
 
 The "止まり" dig for frame 1080 is still running, due about 20:30.
