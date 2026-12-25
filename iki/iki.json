@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T11:40:38+09:00",
-    "free_mb":  723,
+    "t":  "2026-12-25T11:42:53+09:00",
+    "free_mb":  787,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 11:40:33 list-failed twice: using the kept lists (kept (listing cut/failed, kept 12-25 11:22))",
+    "last_skip":  "2026-12-25 11:42:47 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-25 11:37:44 list shigoto again (same run)",
-                     "2026-12-25 11:37:45 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-25 11:40:20 gh list shigoto done (exit 1)",
-                     "2026-12-25 11:40:31 gh list shigoto fell: exit 1, free 725MB, err: Get \"https://api.github.com/repos/kfsr148-art/koushu-state/contents/shigoto?ref=nidaime\": net/http: TLS handshake timeout",
-                     "2026-12-25 11:40:33 list-failed twice: using the kept lists (kept (listing cut/failed, kept 12-25 11:22))"
+                     "2026-12-25 11:42:37 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-25 11:42:46 gh-split gh list shigoto: dns 963 ms, tcp 3706 ms, spawn 130 ms, whole call 4420 ms",
+                     "2026-12-25 11:42:47 gh list shigoto done (exit 0)",
+                     "2026-12-25 11:42:47 gh list kekka begin (cut after 240 s)",
+                     "2026-12-25 11:42:53 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -22,16 +22,16 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  484,
+                  "gap_s":  24,
                   "late_s":  null,
-                  "last_run_wall_s":  283,
-                  "last_run_sw_s":  283
+                  "last_run_wall_s":  534,
+                  "last_run_sw_s":  534
               },
-    "list_state":  "kept (listing cut/failed, kept 12-25 11:22)",
+    "list_state":  "ok",
     "rest_n":  0,
     "push_pending":  0,
-    "ms":  3434,
-    "lap":  "mem=841 loop=1771 tail=2388 lock=2462 log=2854 rc=3434",
+    "ms":  151,
+    "lap":  "mem=56 loop=79 tail=127 lock=129 log=143 rc=151",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
