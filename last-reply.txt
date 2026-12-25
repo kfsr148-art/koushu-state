@@ -1,23 +1,33 @@
-刻: 2026-12-26 07:58:36
+刻: 2026-12-26 08:03:17
 件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-I've installed the fix for the overnight stall in frame 1106 part B. The 1st unit should now start helpers on its own instead of sitting idle; the real idle-time table can only be counted after it has run for a while.
+Frame 1107 changes the 3rd-unit plan: it's back online after you restarted it, so No. 2 goes out over the network instead of the USB. The USB isn't needed any more and can come out, and you don't need to run `naoshi.cmd` again. Package No. 2 isn't ready yet.
 
-**Why it stalled from 02:42 to 06:35:** the reminders did arrive (13 from 02:51 to 05:15, and I was woken each time). But I closed them all with the same reason: "these jobs push to main, and that would get in the way of your rollback push." Because of that one wait on you (main rollback, frame 1093), I also stopped jobs that don't touch main at all. The helper count was zero for nearly all of the 03:00, 04:00 and 05:00 hours.
+**No. 2 package (frame 1107):**
+- I've told the helper building it to make it for the network route, and to add a step: if the 3rd unit still can't get through, it restarts itself, since that was the only thing that worked this morning.
+- Safeguards: it can't restart over and over, and it won't restart when the whole home network is down.
+- Before I upload it, a separate check will go through it. A broken package would also cut off the 3rd unit's own route to fetching fixes.
+- Once it's up, the 3rd unit picks it up within the hour and should send "中身を 2 に入れ替えた" by itself. When that message arrives, I close frame 1087 and send frame 1092 the same way as No. 3.
 
-**What changed:**
-- The idle watcher (`idle-wake.js`) now acts after 5 minutes with no helpers and work that can start. It writes a fixed line to the inbox: "hand these N jobs to helpers as they are." It repeats every 5 minutes until something is running, up to 4 jobs at a time.
-- A job blocked on main stops only its main-push step; the rest goes ahead on copies.
-- I also put in three counting fixes from frame 1098: a report marked "in progress" was not being read, combined reports were missed, and waits on you written in brackets did not count as waits on you.
-- Both scripts were backed up first (`.bak-w1106`), pass the syntax check, and the counter now runs and lists 8 startable jobs.
-- In a test with made-up values, the line appeared at 5 minutes, again at 10, and stopped once a helper was running. A job waiting on you was left out.
+**1106 part B, 1st unit:** the fix for the overnight stall is installed. The 1st unit will now start helpers on its own after 5 idle minutes, instead of my holding everything back because one job waits on your push. A test with made-up values behaved correctly. Whether idle time actually stays under 10 minutes an hour can only be counted tonight. Before the fix, 03:00–05:00 was idle for every minute that has a log entry.
 
-**Still to do:**
-- The list of which jobs touch which files is from 12-22. Until I update it, most jobs started this way will just be "find out which files this touches" (read-only).
-- The counter lists 1081 and 1083/1085/1086 as startable even though they're already done on copies and only wait on main.
+**1106 part B, 2nd unit:**
+- Of the 132 papers sent so far, 23 were rejected, and all of them were read-only.
+- 19 of those are about git or pushing in their very titles, so the check that screens papers (left as strict as it was) will keep rejecting that kind. That work stays on the 1st unit or the cloud.
+- The other 4 used words that mean something else (Chrome itself, Control Panel), so the right names would get them through.
+- I added three new read-only papers (0127, 0128, 0129) to its queue.
+- Its free memory is 761 MB and hasn't gone up today, so it still runs one at a time. The proposal is two at 1200 MB free, three at 1800 MB.
 
-Main is still broken. That rollback is the push waiting on you (frame 1093):
+The report is on the bridge (08:02). One helper is also updating the job-to-files list, so jobs started automatically don't fall back to "find out which files this touches."
+
+Main on GitHub is still broken. Your push is the only fix (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
-Still running: the No. 2 fix package for the 3rd unit's USB, and the 2nd-unit papers helper.
+Remaining: 6
+1. 1107: check No. 2, upload it, then wait for "中身を 2 に入れ替えた"
+2. 1106: idle-time table after the fix, tonight
+3. Bring the job-to-files list up to date
+4. 1104, 1074 and merging 1083/1085/1086 (wait on main)
+5. 1081 seesaw (waits for you to say "シーソー入れて")
+6. 1065/1066/1067/1094/1090 (wait on main)
