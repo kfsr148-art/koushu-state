@@ -1,15 +1,20 @@
-刻: 2026-12-25 23:10:17
+刻: 2026-12-25 23:13:53
 件名: 枠 1094（12-25 22:08 センコ）：異変を赤く出さず、残して溜める「異変箱」
 
-I started two more frames on copies. The other frames the hook flagged are either waiting on main or have now been marked as waiting until a set time.
+The failure quick-reference table for frame 1089 is built, still only on a copy:
+- **The table:** 33 failure patterns. 8 are marked "correct" because a fix was actually seen working; the other 25 are "guess".
+- **Automatic fixes:** only 3 patterns run on their own, and all they do is wait and recheck.
+- **Lookup script:** it reads the table without calling Claude. If the same fix fails twice, it stops and posts a one-line "can't fix".
+- **Third PC:** a draft is ready that adds the failure type and since-when to its "stopped" notice. It stays out of the morning USB set.
 
-- **Frame 1082, more YouTube sources:** a helper is checking the last three 07:00 runs: how many videos it saw, picked and dropped. It will propose channels to add from the 905 summarised videos, and add a way to tell a day with nothing new from a day the run failed. It won't create a Google key, log in, or summarise old videos in bulk.
-- **Frame 1081, PC 1 / PC 2 seesaw:** a helper is designing and building it without running it, as the frame asks. The design keeps your rule that PC 1 and PC 2 never restart each other.
+**Results so far, all on test data:**
 
-Updated waits:
-- **Frame 1073, watcher stalls:** this was covered by the first frame 1098 dig and the priority change. What's left is the full-day recount around 22:00 on 12-26.
-- **Frames 1076 and 1090:** these wait on main being restored.
-- **Frames 1052 and 1065:** these now carry proper wait times, 05:45 and 08:00 on 12-26. Before, the helper floor kept flagging them as ready to start.
-- **Frames 1083, 1085 and 1086, the shark and axe additions to the detective game:** these come after frame 1051's new version is public, and that also needs main restored.
+| Check | Result |
+|---|---|
+| Built test cases | 45 of 45 matched |
+| Deliberate look-alike failures | 21 tried; none got the look-alike's fix |
+| 68 past stops in the stop log | 46 matched, 0 wrong, 22 reported as unknown |
 
-Main is still down to 2 files. The command for you to run in the game repo folder is on the frame 1093 card: `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
+**Not proven yet:** the same helper labelled the right answers and built the table, so 0 wrong isn't independent. A separate reviewer is now labelling 15 past stops itself and checking that each "correct" pattern has a record of the fix actually working. It is also checking the table against the frame's do-not list, such as no automatic "yes" on permission prompts and no automatic restarts.
+
+**Not done:** the frame's condition of using the table to fix one test stall. The third-PC draft hasn't run on the third PC's own PowerShell 2.0 either; that needs the machine.
