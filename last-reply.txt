@@ -1,23 +1,13 @@
-刻: 2026-12-25 23:31:17
-件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
+刻: 2026-12-25 23:40:24
+件名: 枠 1100：三代目に入れる一式を、窓が USB へ写す
 
-The card for frame 1089 (the failure quick-reference table) is on the bridge as in progress. Nothing from it is installed yet. Still open:
-- Having frame 1062 use the table to fix one test stall.
-- A run on the third PC itself.
+The third-PC set is copied to the USB stick, and you can pull it out now.
 
-The watch button for frames 1067 and 1068 is built on a copy of panel version 381:
-- **Where:** a new "監視" button at the right end of the third button row, in the gap the removed copy button left.
-- **What it shows:** pressed, it opens three boxes, one per PC. PC 1 and PC 2 each show power and Claude, checked separately; PC 3 shows power only. Four arrows show which PC watches which.
-- **Today's live data:** only the PC 1 → PC 2 line has a colour. The rest show grey "まだ", because PC 2's status isn't coming through and PC 3's signal doesn't exist yet.
-- **Tests:** 22 of 22 pass.
+- **Copy:** all 27 files went to `E:\sandaime-usb`, and every file matches the original exactly (checked by SHA-256 hash). `asa.cmd` is at the top of that folder.
+- **No private key:** I checked the set before copying. The key file holds only the public key, and the 2 other matches for key-like text were just comments in scripts.
+- **Your stick:** your own files on it were left untouched, and I only listed the top-level names. No folder of the same name existed, so nothing was renamed or overwritten, and the stick was not formatted.
+- **Ejected:** I safely ejected it at 23:35 and confirmed the drive is gone. `asa.cmd` was not run on this PC.
 
-The third-PC watcher (frame 1092) has had all 6 findings from its third review fixed:
-- The keys and the topic name are now written straight to file and checked by length only, never shown on screen.
-- The second PC no longer restarts when it finds no conversation logs.
-- 76 of 76 tests pass.
+The card for frame 1100 is on the bridge, and the phone notice "一式を USB に写した・抜いてよい" went out.
 
-A fourth independent review of those fixes is running now.
-
-The panel push still waits on main being restored. Run this in the game repo folder:
-
-`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
+Separately, the third-PC watcher (frame 1092) failed its fourth review on one serious point, and the builder is fixing it on the copy. If its own record or lock file exists but can't be read, it would still go ahead and restart. It must leave things alone in that case.
