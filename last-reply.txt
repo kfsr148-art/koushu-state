@@ -1,22 +1,16 @@
-刻: 2026-12-25 15:33:23
+刻: 2026-12-25 15:34:51
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I fixed the false "327 minutes over" alert on frame 1051. Frame 1051 isn't actually stuck: the helper agent is still testing the Genbaneko incident build on a copy of the game.
-
-- **Cause:** the watcher (`tsumari-ban.js` line 324) timed 1051's estimate from when the job first started at 09:52. It ignored that the job was set aside and picked up again at 14:53. The 14:05 alert for 1050 looks like the same pattern.
-- **Fix:** the watcher now ignores an end estimate from before a job was picked back up, not just from before it first started. I backed up the file first as `tsumari-ban.js.backup-w1051ov`, and it passes the syntax check.
-- **Not tested:** I haven't reproduced the alert with test values, because I couldn't easily fake all the files the watcher reads. I've logged it as a stop record and will test with fake values if the alert fires again.
-
-When the helper agent reports, I'll build its result into the game and publish it.
+I've marked the watcher's request done without bringing 1052 forward. Senko's bridge frame says 1052's first part ships together with 1059 in the panel release, and the order set in 1064 comes before that. Frame 1051 is still the current job while its helper agent tests the Genbaneko incident build. When it reports, I'll build it into the game and publish it.
 
 残り10件
 1. 1051: waiting for the helper agent's report.
 2. 1063 and 1066: why the third PC stopped, its "alive" signal, and a short setup sheet for you.
 3. 1062: the first and second PCs repairing each other.
-4. 1058, 1059, 1060 and 1065: one panel release.
+4. 1058, 1059, 1060 and 1065, plus 1052's first part: one panel release.
 5. 1067 and 1068: the watch button.
 6. 1061: the other fixes found in today's stops.
 7. 1054, 1055 and 1056: a real Esc on a selection screen, and the sign-in warning.
 8. 1057.
-9. 1052 and 1053.
+9. 1053 and the rest of 1052.
 10. 1039, 998 and 1017.
