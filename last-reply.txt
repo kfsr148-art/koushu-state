@@ -1,12 +1,22 @@
-刻: 2026-12-25 20:35:04
-件名: 枠 1052：今：札
+刻: 2026-12-25 20:38:07
+件名: 枠 1057（12-25 14:1x センコ）：訳が何であっても、窓が消えた所から戻れるかを、本当に落として確かめる
 
-The frame 1066 card is on the bridge, marked in progress. The reader that warns you when the third PC goes silent is drafted, but I haven't installed or scheduled it, and it has never touched the real network.
+I've started frame 1057, the oldest waiting frame: can a window that vanishes for any reason come back on its own, with no one touching it? Two helpers are working on it in parallel, and neither touches the real window or the watchers.
 
-- **Silence threshold is now 70 minutes.** A single missed send from the third PC can't trigger a false "stopped" alert. The cost is noticing a real outage later: about 60 minutes on average instead of 30.
-- **Network trouble no longer counts as "stopped".** A dropped connection, a timeout, or a non-JSON page such as a Wi-Fi login page now reads as "couldn't read". An empty result, meaning no signal at all, still counts as stopped.
-- **Tests:** all 7 fake-data tests pass.
-- **Not yet checked:** the real alive signals arriving, which can only happen after your install on the third PC tomorrow.
-- **Weak spot I haven't fixed:** the notice script reports success even when it sends nothing. That happens always on the second PC, and on the first PC once the daily cap is hit. So a real "stopped" notice could fail to arrive.
+- **Seven failure cases:** one helper is building a table for the frame's seven cases.
+  - The window is closed with ×.
+  - Only Claude crashes and the black window stays.
+  - The window is hidden under another one.
+  - It stops on a selection screen.
+  - The watcher itself crashes.
+  - The network drops.
+  - The window doesn't open after a reboot.
 
-The second PC's queue had dropped to one task, so I added another read-only research task. It covers the things that most often go wrong when an old Windows 7 machine runs a script from a USB stick in an administrator Command Prompt. That's tomorrow morning's step on the third PC.
+  For each case: what notices it, how many minutes it takes, whether a second copy could open, and whether the window comes back into the previous conversation. It reads the existing restart scripts and logs, runs whatever can be run on fake data, and drafts fixes for anything that doesn't recover. Nothing gets installed.
+- **Research:** the other helper is looking into two things.
+  - Whether the second PC could restart this PC's window when this PC's own watcher is down. This is only research; you'll be asked before anything goes in.
+  - Which failures can't be fixed remotely, such as a house power cut or a dead router.
+
+The frame also asks for one real test: actually close the window once. Per the frame, that only happens at a break in the work, after taking backups, while you're home. It's on the plan as a later step.
+
+Still running: the frame 1078 evidence check.
