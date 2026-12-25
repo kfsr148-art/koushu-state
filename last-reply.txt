@@ -1,19 +1,10 @@
-刻: 2026-12-25 20:12:45
+刻: 2026-12-25 20:17:31
 件名: 枠 1052：今：札
 
-The rules files for frame 1052 are in place, and the game-repo rules work; the `~/.claude` ones haven't been seen loading yet.
+The frame 1052 card is on the bridge, marked in progress because one condition fails: the public `state.json` and `iki.json` each still hold one session ID. Both come from programs that are still running the old scripts, the watcher on this PC and the alive-file script on the second PC. The fixes are in place and take effect once they reload. I'm leaving frame 1052 open until the 05:30 reboot, then I'll read the public files again.
 
-- **Game repo** (`koushu-handan/.claude/rules`, commit `1c19a4ac6e`): 6 files, for the game code, dialogue, tests, panel, voices and art assets.
-  - They load only when a matching file is opened. Opening `panel-ver.txt` loaded the panel rules, so the rule-read condition is met.
-- **`~/.claude/rules`:** 2 files, for `.ps1` and `.vbs` scripts.
-  - They didn't load when I opened a `.ps1` file in this session. My guess is that this folder is only read when a session starts, and this one started before the files existed. Not confirmed; I'll check in the next session.
-- **What stayed in `CLAUDE.md` and the skills:** the files are verbatim copies; I deleted and changed nothing there.
-  - The safety rules and the rules quoted from you are still only in `CLAUDE.md`, where they're always read.
-  - The `~/.claude` rules went only into `~/.claude`, not the public game repo.
-
-Frame 1052's card is next. One thing will still be open: session IDs keep reaching the public `state.json` until the watcher picks up its new script at the 05:30 reboot.
+**Frame 1084:** its check found one real problem besides the missing tests. If the reboot-hold helper fails, the new `idle-wake.js` code treated that as "not on hold". It could then nudge me during a usage-limit hold. I changed it back to staying quiet in that case, kept a backup, and the syntax check passes. A helper is now running the five missing tests plus one for the queue counter, all on fake data in an empty scratch folder. Nothing in those runs sends real notices or pushes.
 
 Still running:
 - **Frame 1072:** the two voice tests.
-- **Frame 1084:** the evidence check.
 - **Frame 1080:** the "止まり" dig, due about 20:30.
