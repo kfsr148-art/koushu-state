@@ -1,16 +1,12 @@
-刻: 2026-12-26 01:42:19
+刻: 2026-12-26 01:43:34
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-The dig engine (frame 1098) passed its first full real run, on the third attempt.
-- **What passed:** the third run on the USB-eject anomaly went through every step:
-  1. word choice: Opus, with no web access;
-  2. web search: Sonnet at low depth, using only the given words;
-  3. filter: Haiku at low depth;
-  4. judging: Opus at high depth.
-  
-  Each step ran on the model and depth the engine asked for. The final check came back with no failures.
-- **What it found:** the cause is likely that Shell.Application's Eject only unmounts the volume. Windows keeps showing the drive as "USB Device" and never says it is safe to remove. To find what is holding a drive, look up event 225 in the Windows System log; it names the program. This rests on Microsoft Q&A answers from non-staff, and the unmount-only reading comes from a single page.
-- **None of the 3 fixes was applied:** each is marked "ask you first", and none touches permissions, keys or Defender.
-- **One gap:** the filter dropped one page (a PowerShell testers thread), and the judge's check couldn't open it (the site refused). So whether that drop was right is unconfirmed.
+I posted the frame 1098 card on the bridge at 01:42, marked in progress. It covers the 3 real runs of the dig engine on the USB-eject anomaly, the 2 design gaps found and fixed, and the pass on run 3.
 
-It may now run up to 6 helpers instead of 1. Next I'll post the frame 1098 card on the bridge.
+**Not done yet:**
+- **Engine not installed:** it is still only in my scratch folder, not in `~/.claude` or the repo.
+- **Instructions fix not re-reviewed:** the 2 fixes to its instructions file haven't had a second review. That review comes before installing.
+- **Still at 1 helper:** the engine is allowed to go from 1 helper to 6 now, but that waits until after it's installed.
+- **Second-stage scoring not started:** as frames 1095 and 1098 say, it waits for you, and so does scoring the full backlog of 32,892.
+
+The other 20 queued frames, starting with frame 1067, each wait on one of three things: your push of commit 307e595c to main, your run of `naoshi.cmd` on the third PC, or set times later this morning. So none can start now.
