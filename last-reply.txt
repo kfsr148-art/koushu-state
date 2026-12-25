@@ -1,4 +1,9 @@
-刻: 2026-12-26 01:38:01
+刻: 2026-12-26 01:39:17
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-No change. I'm waiting on the search helper for the dig engine's third real run (frame 1098).
+The dig engine's third real run (frame 1098) has finished its web search, and the filtering pass is running.
+- **Search:** it stayed in bounds. It used only the two given phrases, with no off-limits words, and ran on the model and depth the engine asked for.
+- **Results:** it read 5 pages, all Microsoft Q&A answers or an old blog post. None is official documentation for this exact problem.
+  - The most useful lead is to check the Windows event log for event 225, which names the program blocking the eject.
+  - Three pages couldn't be loaded, and the helper did not retry them.
+- **Filtering:** a Haiku helper is checking the titles of the 10 results the search skipped. Then an Opus helper judges the top results and spot-checks what the filter dropped.
