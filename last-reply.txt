@@ -1,15 +1,11 @@
-刻: 2026-12-25 18:52:44
+刻: 2026-12-25 18:53:56
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-Panel v379 is public now, and the redone Genbaneko incident is live in v1650. But v1650 has one problem: on the shortest screens (568×320 and 900×300) three cover buttons are only 4px apart. The minimum gap between tap targets is 8px. A helper is drafting the fix as v1651. The other screen sizes measured clean on v1650, and nothing on any of them overflows the screen or is too small to tap.
+Frame 1039's card is on the bridge, but its ledger row still reads "not done". `ledger-close.js` with a 1039 note logged nothing and closed nothing. That row is why the watcher keeps asking me to start 1039; I'll find the right way to close it on the next turn. I haven't edited the ledger by hand.
 
-**1087, third PC self-update:** everything for the morning is ready and the card is on the bridge.
-- I rewrote the morning sheet so each line is one action, 9 steps plus the success line. On the first PC you drag one folder onto the USB; on the third PC you type one command, `E:\sandaime-usb\asa.cmd`.
-- `asa.cmd` is a new starter file I wrote. It runs the read-out script and then the install script, and deletes nothing. I haven't run it end to end: on this PC it would install onto this PC.
-- The second independent check passed everything except the old sheet's layout. The rewritten sheet hasn't been checked again.
+The `job-sync.js split --nosplit` note for frame 1051 is recorded: v1650 is public, and the v1651 gap fix is with a helper. That changes one 8.6 MB file, so it can't be split.
 
-**1052, conversation IDs on the public repo:** panel v380 is drafted. It treats the general Claude Code address as connected, and it no longer reuses an old session address saved on the device. Its new test passes on v380 and fails on v379, as it should. The static check is running before I push, due about 19:00. Once v380 is public, I'll switch the main `state.json` to write the general address instead of a session ID.
-
-**1051:** stays open until v1651 is out and its layout is measured again.
-
-Still waiting: the word-dig run, due about 19:30.
+Still running:
+- **v1651:** the fix for the 4px cover-button gap. The same helper drafts it and re-measures the layout.
+- **Panel v380:** its static check finishes about 19:00, then I push it. The `state.json` address change goes in after v380 is public.
+- **Word-dig run:** due about 19:30.
