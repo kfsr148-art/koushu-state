@@ -1,9 +1,18 @@
-刻: 2026-12-26 00:48:15
+刻: 2026-12-26 00:54:33
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-Nothing new to start. Two reviews are running: the final check that closes frame 1102, and the dig engine's fourth review (frame 1098).
+Frame 1102 is closed: the one-click fix for the third PC passed its fourth independent check, and the final card is on the bridge.
 
-The other waiting frames still need one of these:
-- **Main:** your push of commit 307e595c.
-- **Third PC:** you running `naoshi.cmd` there.
-- **Set times:** later this morning.
+To install it on the third PC:
+1. Plug the USB in.
+2. Right-click `naoshi.cmd` and choose "Run as administrator".
+3. It reconnects the network if it has to, swaps in the new version and shows the result in large text.
+4. It also saves the result to `kiroku.txt`. Tell me the last line of that file.
+
+- **Tests:** all 5 runs pass on the version on the USB, under PowerShell 2.0. They cover a normal install, a bad signature (refused and rolled back), no network, a Wi-Fi reconnect, and running it a second time (changes nothing).
+- **Copy:** the USB matches the source in all 25 files, checked by comparing both sets of checksums side by side.
+- **Not yet known:** whether the signature check passes on the third PC's older .NET build. It passed on this PC's build.
+
+The dig engine's (frame 1098) fourth set of fixes is in, with 199 tests passing and none failing. Its fifth review is running now.
+
+Main is still behind. Restoring it needs your push from the koushu-handan folder: `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
