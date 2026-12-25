@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T18:42:27+09:00",
-    "free_mb":  827,
+    "t":  "2026-12-25T18:55:53+09:00",
+    "free_mb":  804,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 18:42:25 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-25 18:55:40 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-25 18:42:24 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-25 18:42:25 gh-split gh list shigoto: dns 34 ms, tcp 30 ms, spawn 23 ms, whole call 687 ms",
-                     "2026-12-25 18:42:25 gh list shigoto done (exit 0)",
-                     "2026-12-25 18:42:25 gh list kekka begin (cut after 240 s)",
-                     "2026-12-25 18:42:26 gh list kekka done (exit 0)"
+                     "2026-12-25 18:55:20 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-25 18:55:39 gh-split gh list shigoto: dns 2967 ms, tcp 4890 ms, spawn 24 ms, whole call 9631 ms",
+                     "2026-12-25 18:55:39 gh list shigoto done (exit 0)",
+                     "2026-12-25 18:55:40 gh list kekka begin (cut after 240 s)",
+                     "2026-12-25 18:55:51 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -22,16 +22,16 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  3,
+                  "gap_s":  125,
                   "late_s":  null,
                   "last_run_wall_s":  10,
-                  "last_run_sw_s":  11
+                  "last_run_sw_s":  10
               },
     "list_state":  "ok",
     "rest_n":  0,
     "push_pending":  0,
-    "ms":  250,
-    "lap":  "mem=111 loop=140 tail=227 lock=230 log=243 rc=250",
+    "ms":  647,
+    "lap":  "mem=127 loop=159 tail=623 lock=626 log=641 rc=647",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
