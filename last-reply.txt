@@ -1,24 +1,23 @@
-刻: 2026-12-25 17:48:48
+刻: 2026-12-25 17:50:10
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I've moved the cat-crossing button (1069/1070) to shelf issue #134, but its two ledger rows still say "not done". The ledger's own tool has no command to close a row as "moved to the shelf". I won't edit the ledger by hand, because the rules allow writing to it only through that tool. I'll close both rows when I write the 1088 card.
+The panel draft for version 379 is back, and its full static check is running detached on my copy, due about 18:00.
 
-Since you last heard from me:
+**What's in it:**
+- The PC names read 一台目 and 二台目 on screen (17 places); code comments are unchanged.
+- The second PC's row gets a remote button, at the 44px minimum, and lays out like the first PC's row.
+- There's a new row for the third PC.
+- A "監視" watch button opens three PC boxes, one for each PC.
+- The cat crossing was removed before anything was built, per frame 1088.
 
-**v1650 (Genbaneko incident):** this fixes the one failure left in v1649. On a 900×300 screen the notebook cover ran 14px off the bottom. Below 340px of height the spacing is now one notch tighter; the text, layout and button sizes are unchanged. The cover now fits at every low height I measured: 568×320, 900×300, 900×340, 800×348 and 780×360. The full check list also has other sizes, which I didn't measure. The syntax check passes and the dialogue file is re-extracted. The push is running detached and the wait is registered for about 17:55. The public `ver.txt` is still 1645.
+All five version stamps are set to 379. A new static test block passes on the draft and fails 7 times on the current v378, so it does catch the difference.
 
-**Frame 1082 (video summaries):** applied, with backups. The 07:00 pickup now covers 29 channels instead of 7: 22 added, and 3 dropped because they were all money and sales pitches. Each run's log line now records what it saw, picked and lost, so a zero day can be told apart from a failed run. The failed-run path hasn't been tested yet.
+**Two things to know:**
+- The third PC's row and watch box will always show grey "まだ" for now. Nothing writes the third PC's alive time anywhere the panel can read, and I'm not adding a new key or storage spot for it. The 1066 alive-signal script would supply it once it's switched on.
+- The second PC now has two remote buttons: one in the header and the one that was already in row 5. The helper recommends removing the one in row 5, but kept both so nothing that exists was removed.
 
-**Frame 1087 (third PC updates itself, top priority):** a helper is building it in a scratch folder.
-- Once an hour the third PC fetches a signed package. It rejects anything whose signature doesn't match or whose number is older.
-- It keeps the old copy and rolls back by itself if the new one doesn't start.
-- The test keys are throwaway ones; the real key will stay only on this PC.
-- Due before tomorrow 03:00, together with the morning sheet. Nothing touches the real third PC or its USB tonight.
+If the static check is all PASS, I'll copy the draft into the repo and push it as v379.
 
-**Frame 1088:** I told the panel helper to drop the cat crossing and ship only the watch button and the other panel changes.
-
-**Drafts back, not applied yet:**
-- **1066 (third PC alive signal):** all 10 fake-value tests pass. Two problems first:
-  - the second PC has no way to send the notice yet;
-  - a 40-minute limit is too close to the third PC's 30-minute signal, so one network blip would count as stopped. I'll compare 40 against 70 minutes.
-- **1081 (sharing work between the two PCs):** about 24% of helper tasks could go to the second PC today, rising to 42% if the files they need are sent along. Git, the bridge and the cards stay on this PC, so this PC can't fully rest, but helper load would drop by about a third. It stays off.
+**Also waiting:**
+- the v1650 push, then its cloud check, wait due about 17:55;
+- the frame 1087 helper building the third PC's self-updater, due before 03:00.
