@@ -1,19 +1,22 @@
-刻: 2026-12-25 22:34:30
+刻: 2026-12-25 22:56:42
 件名: 枠 1094（12-25 22:08 センコ）：異変を赤く出さず、残して溜める「異変箱」
 
-Three new frames came in, plus a correction to 1099. All have receipts on the bridge and are being worked on copies.
+I fixed the first anomaly from frame 1098, the watcher stalling about 30 times a day. A progress card for frames 1094, 1098 and 1099 is on the bridge.
 
-- **Frame 1098, Claude digs for fixes:** this replaces frame 1097's six cloud runs, which I've told that helper to stop.
-  - Each stage names its model and effort: Haiku, low, for filtering; Sonnet, medium, for digging; Opus, high, for judging and fixing.
-  - The first real dig is running now: why the watcher stalls about 30 times a day.
-  - The model/effort picker you asked for is going into the anomaly box panel.
-- **One conflict on the dig:** frame 1098 asks for Sonnet at medium effort. The window's helper rule only lets research helpers run at low effort, so the first dig runs at low. That rule is yours to change if you want medium; I can't change it myself. It's logged in the stop log.
-- **Frame 1099, from your 22:29 correction (urgent):** the "copy all, N items" button gets deleted outright, with no "peek at window" button in its place.
-  - A new helper is building the automatic version. If nothing has been committed or reported for 30 minutes, the window peeks at itself and files only real stalls into the anomaly box. Long checks that are genuinely running don't count.
-  - Before the button goes, the box helper will confirm that approvals and handing cards to Senko don't depend on it.
-- **Third-PC watcher (1092): failed independent review** on 6 serious points. The builder is fixing them now. The worst three:
-  - The startable-count check reads a field that the real `state.json` doesn't have, so it would never fire.
-  - The setup steps left the second PC's signing key on this PC. That would let this PC restart the second PC, which you ruled out.
-  - Where the watcher can't read its status files, it leaned toward restarting the window instead of leaving it alone.
+**Watcher stalls:**
+- **Correction to my last message:** the dig's top finding was wrong. All the "skipped because still running" records belong to the notifier, and no run ever hit its 10-minute limit. The heartbeat task has left no sign of getting stuck.
+- **What actually worked:** the priority change at 20:55, from 7 to 5. Since then the longest wait from start to the gate is 4.4 seconds, with no stalls. The same evening hours on 12-22 to 12-24 had 4–11 stalls.
+- **Change made:** at 22:53 I raised both watcher tasks one more step, to priority 4, and confirmed the setting took. The only difference from 5 is that their memory is no longer marked below-normal. Setting them back to 5 undoes it.
+- **Not proven yet:** under 2 hours of data so far. I'll recount over a full day around 22:00 on 12-26. The target is 4 or fewer stalls a day.
 
-Main is still down to 2 files. All of this waits on you running the restore push yourself, as the frame 1093 card says.
+**Anomaly box:**
+- **Self-peek stalls:** the box now also shows the stalls the window's self-peek finds. A stall the existing stall watcher already reports appears once, not twice.
+- **Browser checks:** 31 of 31 small tests pass.
+  - Of the panel checks that relied on the deleted copy-all button, 10 now test the same thing in the new layout.
+  - 8 were dropped because what they checked, the copy and remaining-count display, no longer exists. Each drop has a stated reason.
+  - One new check confirms finished cards never show a number on the button.
+  - None of the browser checks have actually run yet; that happens in the cloud after the push.
+
+**Still waiting:**
+- Reviews of the self-peek script and of the third-PC watcher fixes are running.
+- The panel push still needs main restored. That's the command on the frame 1093 card for you to run in the game repo folder: `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`.
