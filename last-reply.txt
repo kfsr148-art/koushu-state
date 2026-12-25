@@ -1,29 +1,6 @@
-刻: 2026-12-26 07:54:39
+刻: 2026-12-26 07:55:36
 件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-The USB was in the 1st unit all along: it shows as E:, and I misread it in the 07:36 report. I read the 3rd unit's log at 07:42. The fixed package still isn't on the USB.
+I closed the reminder that frame 1094 is 32 minutes past its estimate without picking it back up. It can't move until main is rolled back on GitHub, which is the push waiting on you (frame 1093). The inbox has no open items.
 
-- **Cause:** Wi-Fi was connected, but name lookup failed for every site. Renewing the address, clearing the lookup cache, reconnecting Wi-Fi and enabling the wired ports all failed to fix it. Only after the 3rd unit restarted did things get through at 07:15.
-- **That 07:15 run didn't apply the fix:** it wasn't run as administrator, so it stopped at step 1 and changed nothing. Next time, right-click `naoshi.cmd` and choose "Run as administrator".
-- **Next package (No. 2):** a helper is building and signing it. It adds a retry through a different lookup server when lookup fails, without changing the machine's settings. It also adds four Japanese lines on screen (name lookup, address, connection, time), so one photo shows what went wrong. When it's done I'll check it, copy it to E: (no deletes or overwrites), eject the USB and send "抜いてよい" to your phone. Please leave the USB in until then.
-- I also kept a copy of the USB log on this machine, so it isn't lost when the USB is removed. Two reports are on the bridge, at 07:44 and 07:52.
-
-On 1106 part B, two helpers are working. One finds why work stopped from 02:42 to 06:35 and makes the 1st unit start helpers on its own after 5 idle minutes. The other collects why the 2nd unit rejected papers and drafts more for it.
-
-Finished on copies, all waiting on the main rollback before going in:
-- **1081 seesaw:** 39 of 39 tests pass.
-- **1083/1085/1086 detective chapter:** builds clean on the copy, and the win rate drops by less than 5 points at each difficulty level.
-
-The public site check (1052) failed: hidden session numbers still appear in some public files (4 on the live page). It also confirmed main on GitHub now holds only `.github` and `tools`. The live page still shows the old content, but the next deploy from main would empty it. That rollback is the push waiting on you (frame 1093):
-
-`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
-
-Left: 8 items
-1. 1106 A: put package No. 2 on the USB, then send "抜いてよい"
-2. 1106 B 1st unit
-3. 1106 B 2nd unit
-4. 1104 (waits on main)
-5. 1074 (waits on main)
-6. Merge 1083/1085/1086 (waits on main)
-7. Put 1081 in (waits for you to say "シーソー入れて")
-8. 1065/1066/1067/1094/1090 (wait on main)
+The USB still isn't done: the helper is testing the No. 2 package for the 3rd unit. When it finishes I'll copy it to E: (no deletes or overwrites), eject the USB and send "抜いてよい" to your phone. Please leave the USB plugged in until then. Two more helpers are working on frame 1106 part B for the 1st and 2nd units.
