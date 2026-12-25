@@ -4,11 +4,11 @@ subj: 枠 1052：今：札
 sNow: 公開の側で番号とリンク0件を見る（05:30 の再起動の後・見張りと二代目の回が新しい台本を読んでから） (3/4)
 mikomi: 26分 開始 09:30 書いた 20:08 終わり 20:26
 omoteEnd: 20:26 (今の仕事 残り1段（始まり 09:30・見込み 26分（20:08 に書いた））・順番待ち 28件はまだ始めていないので見込みに入れない（参考：一件 13.1分＝直近24時間の7枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: 20:20 (下請け 1本（1本 3.5分＝直近24時間 210本の中央値）・雲 1本（流れごと：掘り出し 2.2分＝直近30日 5本の中央値）・見込みを過ぎて動いているので今から5分刻みで延ばした)
-rl: s 5% sr 12/26 00:40 w 16%
+uraEnd: 20:25 (下請け 0本（1本 3.5分＝直近24時間 211本の中央値）・雲 1本（流れごと：掘り出し 2.2分＝直近30日 5本の中央値）・見込みを過ぎて動いているので今から5分刻みで延ばした)
+rl: s 5% sr 12/26 00:40 w 17%
 fable: 0% リセット 12/28 20:00（API 19:50）
 card: 12/25 18:57:20 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
-ura: 下請け動作0／直近 20:19 1072 run voi… 終、20:18 1084 run fak… 終、20:12 1084 gather … 終／雲 掘り出し 順番待ち（19:02〜）・直近 20:16 公開の後の試し 成功、20:15 自動検査と配信 成功、19:34 公開の後の試し 成功
-reply: 2026-12-25 20:17:31 枠 1052：今：札
-replyBody: The frame 1052 card is on the bridge, marked in progress because one condition fails: the public `state.json` and `iki.json` each still hold one session ID. Both come from programs that are still runn
+ura: 下請け動作0／直近 20:19 1072 run voi… 終、20:18 1084 run fak… 終、20:12 1084 gather … 終／雲 掘り出し 走行中（19:02〜）・直近 20:16 公開の後の試し 成功、20:15 自動検査と配信 成功、19:34 公開の後の試し 成功
+reply: 2026-12-25 20:21:37 枠 1052：今：札
+replyBody: The cards for frames 1072 and 1084 are both on the bridge, so I've marked those three inbox items done. Their rows in the ledger are still open, because neither frame is the current job there. The "止ま
 wait: 28
