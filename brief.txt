@@ -4,11 +4,11 @@ subj: 枠 1102：三代目に、一度右クリックするだけで入る直し
 sNow:  (4/4)
 mikomi: 27分 開始 00:02 書いた 00:06 終わり 00:33
 omoteEnd: なし (今の仕事なし・順番待ち 22件はまだ始めていないので見込みに入れない（参考：一件 13.2分＝直近24時間の11枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 00:35 (下請け 2本（1本 3.6分＝直近24時間 217本の中央値）・雲 0本)
-rl: s 63% sr 00:40 w 23%
+uraEnd: 00:40 (下請け 1本（1本 3.6分＝直近24時間 219本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+rl: s 64% sr 00:40 w 23%
 fable: 0% リセット 12/28 20:00（API 00:26）
 card: 12/26 00:30:43 ✅ 終わりました（返事不要） / 見込み 31 分（拾うまで 4・手 25・雲の待ち 2）→実測 19 分（拾うまで 4・手 16・雲…
-ura: 下請け2本動作中（Verify frame 1…・1098 dig engin…）／直近 00:31 1091 outside… 終、00:31 Re-review 10… 終、00:27 Seventh revi… 終／雲 走り0・直近 12/25 20:16 公開の後の試し 成功、12/25 20:15 自動検査と…
-reply: 2026-12-26 00:33:33 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
-replyBody: No change. Waiting on two helpers: the check that closes frame 1102, and the dig-engine fixes for frame 1098. The other frames still need main restored, the third PC's result, or a set time later this
+ura: 下請け1本動作中（1098 dig engin…）／直近 00:36 1102 one-cli… 終、00:34 Verify frame… 終、00:31 1091 outside… 終／雲 走り0・直近 12/25 20:16 公開の後の試し 成功、12/25 20:15 自動検査と配信 成功、12/25 19:3…
+reply: 2026-12-26 00:36:41 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
+replyBody: Nothing new to start. Two helpers are running: re-tests of the one-click fix (frame 1102), and dig-engine fixes (frame 1098). The other frames are still waiting on main being restored, the third PC's 
 wait: 23
