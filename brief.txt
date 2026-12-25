@@ -3,12 +3,12 @@ head: 作業中、、、。
 subj: 枠 1103（12-26 06:46 センコ）：止まっている。待ちを今すぐ並べて回す
 sNow:  (3/3)
 mikomi: 27分 開始 06:43 書いた 06:48 終わり 07:15
-omoteEnd: なし (今の仕事なし・順番待ち 23件はまだ始めていないので見込みに入れない（参考：一件 19.1分＝直近24時間の12枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 07:15 (下請け 5本（1本 1.6分＝直近24時間 222本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
-rl: s 10% sr 11:20 w 27%
-fable: 0% リセット 12/28 20:00（API 07:04）
+omoteEnd: なし (今の仕事なし・順番待ち 23件はまだ始めていないので見込みに入れない（参考：一件 19.1分＝直近24時間の12枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
+uraEnd: 07:20 (下請け 5本（1本 1.6分＝直近24時間 222本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+rl: s 11% sr 11:20 w 27%
+fable: 0% リセット 12/28 20:00（API 07:14）
 card: 12/26 06:38:54 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
 ura: 下請け5本動作中（Frame 1074 run…・Detective chap…・Frame 1098 dig…・1104 panel 2nd…・1105 sandaime …）／直近 07:04 Frame 1099 p… 終、06:57 Frame 1089 q… 終、06:45 Verify tsuma… 終／雲…
 reply: 2026-12-26 06:42:57 【型：急ぎ】おかしい動き：枠 1090 が同じ段に居続け（本人の押し待ちを詰まり…
 replyBody: The urgent fix for frame 1090 (the watcher wrongly flagging it as stuck) is finished and the change is in, but its report isn't written yet. The previous session's verifier result was lost when the co
-wait: 24
+wait: 23
