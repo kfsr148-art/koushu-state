@@ -1,8 +1,9 @@
-刻: 2026-12-26 01:51:47
+刻: 2026-12-26 01:53:35
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-I ticked off the watcher's "no helpers running" notice and started nothing new. The 14 frames it lists each still need one of three things: your push of commit 307e595c to main, your run of `naoshi.cmd` on the third PC, or set times later this morning.
+No change, so I'm stopping here. The 20 queued frames each wait on one of these:
+- **Main:** your push of commit 307e595c.
+- **Third PC:** your run of `naoshi.cmd` there.
+- **Set times:** they start at 05:45 today.
 
-The dig engine (frame 1098) is also on hold:
-- **Repo part:** it can't go into the repo until main is restored, because pushes to main are blocked.
-- **`~/.claude` part:** I could put that half in now. I'm holding it so both halves go in together after the main push.
+To restore main, run this from the koushu-handan folder: `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
