@@ -1,21 +1,15 @@
-刻: 2026-12-25 08:57:50
+刻: 2026-12-25 09:00:10
 件名: 枠 1043：今：足し 16 の札
 
-I added two new read-only tasks for the second machine and read the results that came back for 0050 and 0051.
+I'm leaving the index.lock alert up. Frame 1043 is finished, but the lock is still there and still blocking work, so the alert is right to stay.
 
-- **New tasks:**
-  - 0052 lists the machine's update history, oldest first.
-  - 0053 reads its reliability record (crashes and stops) for the last 14 days.
-- **0050 (why the update failed):**
-  - KB5066791 failed on 12-24 at 16:21 with error 0x800F0835, which comes from the stage that installs update components. The second machine says it has not confirmed what that code means.
-  - It started installing again at 20:49 and no result has been recorded since. At that same moment, the update log shows it could not unpack the downloaded update package.
-  - My read, not proven: the downloaded copy of the update may be broken.
-- **0051 (boot times):** the 12-24 13:38 start has no proper shutdown recorded before it, which matches the earlier finding that a power loss came first.
-- **Frame 1038:** these findings belong to it, but its card is already on the bridge and they are not on it. Nothing has been changed on either machine.
+- **Patrol notice:** it reported the alert as a leftover from a finished frame. I closed the notice and changed nothing. Under the rule for alerts, one comes down only once something has been done about it, and nothing has been done about the lock yet.
+- **Ledger:** every frame is closed and nothing is parked.
+- **Second machine:** it has two read-only tasks queued, 0052 and 0053.
 
 Remaining: 3
-1. index.lock: panel v378, the parts sheets and the reports can't be committed or pushed until it's gone. The public panel still shows 377.
-2. Frame 1038: install the boot-recovery draft on the second machine and restart it (your hands, using `research\w1038\kami.md`).
-3. Frame 1043: the USB steps for the third machine (your hands).
+1. index.lock: panel v378, the three parts sheets and the reports are written but can't be committed or pushed until it's gone. The public panel still shows 377.
+2. Frame 1038: install the boot-recovery draft on the second machine and restart it. That's your hands, and the instructions are in `research\w1038\kami.md`.
+3. Frame 1043: the USB steps for the third machine. That's your hands.
 
 Want me to delete the stale lock file `.git/index.lock` in the koushu-handan repository so commits and pushes can resume?
