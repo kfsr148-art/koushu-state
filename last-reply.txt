@@ -1,15 +1,11 @@
-刻: 2026-12-25 19:36:52
-件名: 枠 1055・1054・1056：今：札
+刻: 2026-12-25 19:39:49
+件名: 枠 1052（12-25 09:3x センコ）：公開の置き場に出ている会話の番号と動画のリンクを外し、決まりの置き場を決めたとおりに入れる
 
-Frame 1089's breakdown table failed the independent check, so a helper is correcting it now. The checker relabelled 6 of the 25 rows differently from me, even though the totals stayed at 5 confirmed and 20 expected:
-- **Row 1, the selection-screen fix:** should be "expected". Nothing shows the automatic Esc ever closing a real window; the one recorded close was a manual Esc. The helper is also changing that fix to only detect and send a notice, with no automatic keypress. The text it detects was a guess, so I took the side that doesn't press keys on its own.
-- **Rows 20 and 22:** should be "expected". Some past recurrences were never re-counted, and row 22's own warning sign shows up in 7 of them.
-- **Rows 17, 18 and 19:** should be "confirmed". The records show each fix working. The checker rated row 17's evidence as weak.
+v1651 and panel v380 are both live: the cloud check passed, and the public site shows game 1651 and panel 380.
 
-None of the table's fixes does anything the frame forbids. I'll re-run the table's tests once the helper is done.
+- **Frame 1052, `state.json` change:** the new `inbox-watch.ps1` is in place and parses with no errors. From now on `state.json` should hold the general Claude Code address instead of a session ID. That depends on the running watcher picking up the new script, and I haven't yet seen a `state.json` written with it.
+- **Frame 1051:** a fresh independent check is running against the v1651 measurements and the saved cloud result. I'll close the frame once it passes.
+- **Frame 1089:** the lookup table is corrected and its tests pass. The selection-screen row no longer presses Esc automatically; it alerts and leaves the Esc to you. That leaves no automatic fixes in the table.
+- **Frames 1054–1056:** their job is closed now, so the watcher should stop asking about them.
 
-Frames 1054–1056 have had their cards on the bridge since this afternoon, but their job was still open in the queue. My first try at closing it hit the 20-second limit, so the same command is now running in the background. Afterwards I'll switch back to frame 1051.
-
-Still running:
-- **v1651 and panel v380:** cloud check, due about 19:45.
-- **Frame 1080:** the "止まり" dig, due about 20:30.
+The "止まり" dig for frame 1080 is still running, due about 20:30.
