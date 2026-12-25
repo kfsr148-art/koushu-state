@@ -1,13 +1,21 @@
-刻: 2026-12-25 20:25:49
+刻: 2026-12-25 20:33:28
 件名: 枠 1052：今：札
 
-A read-only check on frame 1066 is now running. That's the reader that warns you when the third PC stops sending its alive signal. The check runs the draft against the frame's finish conditions. It also compares the 40- and 70-minute thresholds for "the third PC has gone silent" using real past gaps:
-- how many false alarms each threshold would give;
-- how late each would notice a real outage.
+The 1080 card is on the bridge, and both word digs ran until every source was used up:
 
-The draft still has three known gaps:
-- The second PC's notice script exits without an error even when nothing is sent.
-- Nobody knows whether the second PC has its notice-topic file.
-- The second PC's alive file isn't on its branch.
+| Run | Search word | Legs | New this run | Left out | Total after |
+|---|---|---|---|---|---|
+| 1 | "mahjong dashboard mystery" | 10 | 30,557 | 1,729 | 32,520 |
+| 2 | "止まり", run once as the frame asked | 9 | 368 | 4 | 32,892 |
 
-The "止まり" dig for frame 1080 is still running.
+- **No per-word breakdown:** the frame asked for counts per word, but the dig's saved state only keeps totals per run. So that condition is marked failed on the card.
+- **Second-stage scoring:** not done, as the frame says.
+- **Unexplained total:** run 2 raised the total by 372, which is 4 more than the 368 new items. I haven't yet checked how the dig script counts the left-out items.
+
+**Frame 1066, the reader that warns you when the third PC goes silent:** its check failed on two conditions.
+1. The "network down shouldn't trigger an alert" test never went through the real network-failure path.
+2. The real-world condition can only be checked after your install on the third PC tomorrow.
+
+I'm switching the silence threshold to 70 minutes. At 40, a single missed send from the third PC could already set off a false "stopped" alert. The cost is noticing a real outage later: about 60 minutes on average instead of 30.
+
+A helper is applying that change to the draft and running the missing tests with fake network errors and a fake non-JSON page. Nothing it runs sends real notices.
