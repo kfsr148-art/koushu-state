@@ -1,32 +1,33 @@
-刻: 2026-12-25 16:55:57
+刻: 2026-12-25 16:59:49
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-The 9 Simple-mode voices for frame 1072 are built and in the repo root, but they aren't public yet. They'll go out with the game version that plays them, after the frame 1076 check.
+I've received frames 1083 and 1084, and per 1084 I now have 4 helpers running at once instead of waiting on 1051. Each works on different files, and none edits the repo or my scripts.
+- **1084 (cause):** why the "ready to start, but not running in parallel" alarm sat for 27 minutes. It's also checking whether the count of 25 ready jobs includes finished or parked ones.
+- **1078:** sorting the open issue list (棚) into "drop / you decide / leave to me".
+- **1073:** recounting how late the every-minute watcher started today, and what was running when it was late.
+- **1076:** the listen-back check for the voices, started earlier.
 
-For 1076, I found nothing that already listens back to our voices. The cloud already has a free speech-to-text tool, used in two other workflows.
+I'll fix the alarm's cause once that helper reports. Frame 1084 rules out just removing the red message.
 
-A helper is writing the 1076 check in my scratch folder (repo untouched):
-- It turns each voice back into text with that tool and compares it in kana with the script's reading.
-- It first runs a test that mixes in deliberately misread voices to set the pass line, and reports how many it gets wrong each way.
-- It runs only on these 9 Simple-mode voices.
+Frame 1083 (a shark sudden death in the Genbaneko incident) waits until v1648 passes the cloud check and goes public. That check is still running; I'll look again around 17:25.
 
-v1648's cloud check is still running, with the wait registered for about 17:25.
-
-**Still open (17):**
-1. 1051: cloud result, public `ver.txt` showing 1648, card.
-2. 1072: publish the voices and the game version (after 1076).
-3. 1076: write the listen-back check (helper running), then run it in the cloud.
-4. 1079/1080: start mining the three topics once 止まり stops, then report the counts.
-5. 1063: tomorrow morning's sheet, the third PC's log-collection script, and testing the message-text fix.
-6. 1066 and 1065: the third PC's alive signal and its panel row.
-7. 1073: the every-minute watcher stalls.
-8. 1062: the first and second PCs repair each other.
-9. 1081: sharing work between the two PCs.
-10. 1082: add channels to pick up from.
-11. One panel release: 1058, 1059, 1060, 1065 and the first part of 1052.
-12. 1067/1068 watch button and 1069/1070 cat crossing.
-13. 1061: miscellaneous fixes.
-14. 1074 and 1075.
-15. 1077 and 1078.
-16. Leftovers: the rest of 1054–1056, 1057, 1053, the rest of 1052, 1039, 998 and 1017.
-17. Your answer on the 1071 card, which won't start until you reply.
+**Still open (19):**
+1. 1051: v1648 cloud result, public `ver.txt`, card.
+2. 1084: fix the cause once the helper reports, and record the parallel runs.
+3. 1072: publish the voices and the game version, after 1076.
+4. 1076: listen-back check (helper running).
+5. 1078: shelf sorting (helper running).
+6. 1073: watcher stalls (recount running).
+7. 1079/1080: three-topic mining run, then the counts.
+8. 1083: shark sudden death, after 1051 is public.
+9. 1063: tomorrow morning's sheet, the third PC's log-collection script, and testing the message-text fix.
+10. 1066 and 1065: the third PC's alive signal and its panel row.
+11. 1062: the first and second PCs repair each other.
+12. 1081: sharing work between the two PCs.
+13. 1082: add channels to pick up from.
+14. One panel release: 1058, 1059, 1060, 1065 and the first part of 1052.
+15. 1067/1068 watch button and 1069/1070 cat crossing.
+16. 1061: miscellaneous fixes.
+17. 1074, 1075 and 1077.
+18. Leftovers: the rest of 1054–1056, 1057, 1053, the rest of 1052, 1039, 998 and 1017.
+19. Your answer on the 1071 card, which won't start until you reply.
