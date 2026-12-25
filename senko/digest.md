@@ -1,4 +1,4 @@
-# 写した刻 2026-12-25 18:39:59（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-25 18:40:13（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -15,9 +15,9 @@ VAIOの写し：書いた刻 2026-12-25 18:38:52／番地 senko/snap-ring/202612
 雲の落ちた走り：無し
 一番古い待ち：枠 1043（1384分待ち）
 
-書いた刻：2026-12-25 18:39:59／読み印：2026-12-25 15:05:19／札 7件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-25 18:40:13／読み印：2026-12-25 15:05:19／札 7件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
 
-## ✅ 終わりました（返事不要）｜12-25 18:39
+## ✅ 終わりました（返事不要）｜12-25 18:40
 
 見込み 55 分（拾うまで 23・手 22・雲の待ち 10）→実測 538 分（拾うまで 23・手 152・雲の待ち 45・ほかの枠に譲った 318）・差 +483 分・使った分 約42%
 走らせた手：書き替え＝Opus（Integrate 1049 prototype into incident）／見極め＝Opus（1063 third PC stop analysis）／見極め＝Opus（1072 simple-mode voice inventory）／拾い集め＝Sonnet（1082 YouTube intake counts）／書き替え＝Opus（1076 voice listen-back check draft）／拾い集め＝Sonnet（1078 shelf triage table）／拾い集め＝Sonnet（1073 watcher stall recount）／見極め＝Opus（1084 root cause no parallel wake）／書き替え＝Opus（1063 morning sheet for user）／書き替え＝Opus（Panel release draft 1058-1070）／書き替え＝Opus（1082 add YouTube channels draft）／書き替え＝Opus（1081 seesaw split table）／書き替え＝Opus（1066 third PC alive reader）／書き替え＝Opus（1087 third PC self-update kit）／書き替え＝Opus（Role text fills and tomari fix）／拾い集め＝Sonnet（1039 #116 ideas vs nidaime script）／書き替え＝Opus（1039 apply two nidaime fixes draft）／書き替え＝Opus（1089 breakdown lookup table draft）／見極め＝Opus（1039 independent check of nidaime fixes）／拾い集め＝Sonnet（1052 find readers and writers）／見極め＝Opus（1087 independent check of updater kit）／書き替え＝Opus（1052 draft removal of IDs and links）／ほかは窓＝Opus
