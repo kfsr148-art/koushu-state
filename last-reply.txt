@@ -1,15 +1,20 @@
-刻: 2026-12-25 23:50:47
-件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
+刻: 2026-12-25 23:59:05
+件名: 枠 1101：三代目に 1 番が入ったかを、残った印だけで見分ける
 
-I added two read-only papers to the second PC's queue, so it now has three waiting (0092, 0093 and 0094).
+I can't tell from this PC whether the swap landed on the third PC. The third PC sends its notices only to its own phone topic, which isn't stored on this PC. It also writes nothing to GitHub. This PC's own topic got no third-PC notice between 23:14 and 23:54.
 
-- **0093:** has the second PC look at its own setup and write down only the shape of 4 things, not their contents or values:
-  - which values its status note can hold;
-  - whether the reopen script exists;
-  - how many conversation logs there are;
-  - what the restart-limit lock file looks like.
+Reading the code, the "中身を 1 に入れ替えた" notice should go out straight away, during the test run that `asa.cmd` does itself. So it should already have arrived by the time the window showed "続行するには…". At worst it comes 5–10 minutes later, if the first round shows no sign of life. The likely reasons it hasn't come, most likely first:
 
-  These are the 3 things the third-PC watcher builder said we can't see from this PC, plus the lock file's shape.
-- **0094:** looks up on Microsoft's site how PowerShell 2.0 reads boot time, running programs and free disk space. I narrowed it so it doesn't repeat paper 0091.
+1. **The install step stopped partway.** The last line in the black window would then start with "NG:". One possible cause: running it as administrator made it look in a different user's folder.
+2. **It is still on its second try.** If the second round also shows no sign of life, it goes back to the old contents.
+3. **The notice couldn't be sent.** For example, the topic file is missing, there's no network, or the old .NET can't use TLS 1.2. In that case it is held on the third PC and retried every round.
 
-The fifth review of the third-PC watcher and the frame 1095 word-filter fix are both still running. The panel push still needs you to restore main.
+The quickest answer is the last line of the open black window: "kosin ok: ban=1" means it went in, and "NG: …" says where it stopped.
+
+If it didn't go in, I've made `C:\Users\user\.claude\local-only\sandaime-usb-w1101\asa-kiroku.cmd`. It runs the same two steps as `asa.cmd` and also saves every line, plus which user ran it, to `kiroku.txt` on the USB. It isn't on the USB yet; I'll copy it once the stick is back in this PC. I'll start the frame 1087 item 2 check once we know it went in.
+
+The 1101 card is on the bridge. The phone notice "三代目：黒い窓の最後の行を読んで" is still sending, waiting for the card to show publicly.
+
+**Other work:**
+- **Frame 1095:** the word filter is done on a copy, and all 16 tests pass. Re-counting the 08:21 run, 18,077 matches (56%) drop out, which equals the count of matches earlier found to pass on "my" alone.
+- **Frame 1092:** the third-PC watcher failed its fifth review on 3 serious points, and the builder is fixing them. The fix writes each file under a temporary name first, then renames it over the old one, so a cut-off write can't leave a half-written file. A lock file that is broken or can't be read is taken back after 10 minutes. And the first PC no longer goes ahead when it can't read its own usage-wait lock.
