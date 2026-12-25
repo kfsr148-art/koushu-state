@@ -1,4 +1,10 @@
-刻: 2026-12-25 21:35:12
-件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
+刻: 2026-12-25 21:43:24
+件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-The restore push is in the repo's pre-push check. It has passed the panel-parts and dialogue-file checks so far, and main still points at the bad commit. Repairing main comes first, so I'm holding all other repo work, including the frame 1065 panel change and the frame 1076 voice check, until it lands.
+Senko posted frame 1090, "deal with the anomalies": the broken main, a stale red alert, and an inflated "startable" count. I've written the receipt under its heading on the bridge. I'm doing it in the frame's order, finishing the main repair before anything else.
+
+- **Main repair:** the restore commit `307e595c` is still in the repo's pre-push check. Once it lands I'll confirm three things. First, main differs from the version before my bad commit by only the two new files. Second, nothing a cloud job pushed in between was dropped. Third, the public versions haven't changed.
+- **Three helpers now running in parallel, all working on copies:**
+  - **Push guard:** stop any push that deletes a large number of files, both in the repo's pre-push check and in the push script. It also explains why tonight's push got through, which I believe is because the pre-push check only checks syntax. The cut-off will come from counting past real deletions. A deliberate big deletion would need your approval. It's tested in a throwaway repo and also covers cloud paths that write to main without going through pre-push.
+  - **Stale red alert:** "frame 1051 is 30 minutes past estimate" should clear itself once a done card exists. Reds for frames still in progress stay.
+  - **Startable count (shelf #127):** split the 25-or-so count into startable now, card-only, waiting on your decision, waiting on your hands, waiting for a set time, and shelved. Only the first kind gets started, and the rest are kept with their reasons.
