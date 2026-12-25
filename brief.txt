@@ -9,6 +9,6 @@ rl: s 5% sr 05:40 w 24%
 fable: 0% リセット 12/28 20:00（API 01:18）
 card: 12/26 01:19:51 🪟 止まっとるかも：枠 1102：三代目に、一… / 止まっとるかも：枠 1102：三代目に、一度右クリックするだけで入る直し版を作る・始まり 00:02…
 ura: 下請け動作0／直近 01:21 異変 1 の見極め 終、01:18 異変 1 の掘り 終、01:15 1098 dig eng… 終／雲 走り0・直近 12/25 20:16 公開の後の試し 成功、12/25 20:15 自動検査と配信 成功、12/25 19:34 公開の後の試し 成功
-reply: 2026-12-26 01:21:57 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
-replyBody: Frame 1067 (the watch button) is built, but I can't push it: it waits on main, which only your push restores. Its card on the bridge already says so. To restore main, run this from the koushu-handan f
+reply: 2026-12-26 01:22:48 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
+replyBody: None of the 14 waiting frames can go to a helper yet. Each one still needs one of these: - **Main:** your push of commit 307e595c. - **Third PC:** you running `naoshi.cmd` there. - **Set times:** late
 wait: 23
