@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🪟 止まっとるかも：札が立たないまま裏で動いている仕事があります（claude -p が 1 本・状態は 待ち）",
+        "time":  1798158782,
+        "message":  "止まっとるかも：札が立たないまま裏で動いている仕事があります（claude -p が 1 本・状態は 待ち）\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 異常です（手が要ります）",
         "time":  1798157935,
         "message":  "二代目の紙を足す（枠 1034）\n起こした働き手が落ちました。\n中身：claude.exe : Warning: this sign-in ends between 2026-12-30 and 2027-01-02 (in 5 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-tok…\nこちらがすること：端末で受信箱の未処理を確かめてください。指示が拾われずに残っています。",
@@ -269,13 +276,6 @@
         "title":  "🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（w1041-static376g）",
         "time":  1798123939,
         "message":  "件名: 枠 1041：v376 の静的検査 g（f の ✗3 が刻のずれかを見る）\n走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 Stop の hook の失敗（queue-next.js）",
-        "time":  1798122982,
-        "message":  "Stop の hook「queue-next.js」が失敗したので、止めにせず通しました。\nspawnSync C:\\Program Files\\nodejs\\node.exe ETIMEDOUT\n記録：~/.claude/stop-gate.log",
         "eid":  "",
         "pushedAt":  0
     },
