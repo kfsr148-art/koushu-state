@@ -1,13 +1,8 @@
-刻: 2026-12-25 21:03:07
+刻: 2026-12-25 21:06:45
 件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-I've started frame 1075, where anything you read opens with the next step to take and the preamble goes. A helper is drafting:
+Main is at `52c4baab`, not my frame 1076 commit `c4c690b`. Either the push is still running, or main moved on while I was building the commit and the push will be rejected. I'll know when the background push finishes. If it was rejected, I'll rebuild the commit on the new main and push again.
 
-- **Rule list:** every existing rule on how things you read get written.
-- **Merged rule:** one version of those rules, with the overlaps cut. The draft only counts as done if the result is shorter than the rules it replaces.
-- **Before/after pairs:** three, each with character counts: a card's one-liner to you, an ntfy notice title, and the morning instruction sheet.
-- **New sheet:** a rewritten copy of the morning sheet for the third PC. Every step and every warning stays.
+The 1076 helper's draft is marked handled. Its two files are in the commit waiting to land.
 
-The real morning sheet and CLAUDE.md are left untouched. Once the drafts are back, I'll put the merged rule into place.
-
-Still running: frame 1076, the voice-to-text check.
+Frame 1039, next in the queue, only needs its ledger row closed; its card has been on the bridge since 18:32. I'll do that after the push is sorted.
