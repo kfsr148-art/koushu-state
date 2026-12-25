@@ -1,19 +1,11 @@
-刻: 2026-12-25 19:45:13
+刻: 2026-12-25 19:49:31
 件名: 枠 1052（12-25 09:3x センコ）：公開の置き場に出ている会話の番号と動画のリンクを外し、決まりの置き場を決めたとおりに入れる
 
-Frame 1051 isn't closed yet. Its second independent check failed two of its five conditions:
-- **Evidence:** the v1651 cloud result and public versions weren't saved to a file. They are now: the cloud check on `48b86979c4` passed, and the public site returned game 1651 and panel 1380. Correction: panel 380. The time was 19:44.
-- **Card draft:** it still described v1650, and its revert steps left out the v1651 commit. I've rewritten those lines.
-  - The revert steps now list all four commits from v1648 to v1651.
-  - They also note that `48b86979c4` includes panel v380, and say which files to take back to undo only the game.
+Frame 1051 isn't closed yet, but only one condition is still open. The third independent check passed conditions 1–4. Condition 5 (how to open the game, how to undo the change, and the full new text) is still open. My revert steps say the v1651 commit `48b86979c4` also contains panel v380, and the checker couldn't confirm that, because it can only read files, not run git.
 
-I backed up the card draft before editing. A short third check covering just those fixes is running. If it passes, I'll close frame 1051.
+- **Commit contents saved:** I ran `git show --stat` on that commit and saved the output with a timestamp, so the checker can read it.
+- **Size line on the card:** I corrected it. It now lists the sizes actually measured on v1651: 568×320, 844×390, 900×300 and 800×348.
 
-The other three conditions passed:
-- The 1,400 practice games each produced a single culprit.
-- All three stages play through to the ending.
-- There's no overflow, and no button is under 44px or closer than 8px to another, at any measured size.
-
-The checker compared the dialogue and ending text only by sampling. In those samples nothing changed apart from the version line. Viewing it on a real iPhone is still yours to do.
+A fourth check covering just those two points is running. If it passes, I'll close frame 1051.
 
 The "止まり" dig for frame 1080 is still running, due about 20:30.
