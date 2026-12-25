@@ -1,13 +1,19 @@
-刻: 2026-12-25 22:12:16
-件名: 枠 1091（12-25 21:47 センコ）：回す本数を下げない仕掛けと、外の台から起こす道
+刻: 2026-12-25 22:34:30
+件名: 枠 1094（12-25 22:08 センコ）：異変を赤く出さず、残して溜める「異変箱」
 
-Three helpers are working:
-- **Third-PC watcher (frame 1092):** the design is still being built.
-- **Ten waiting frames:** one helper is sorting which of them can really start now.
-- **Frame 1057:** a helper is listing the ways the window can fail that can't be fixed remotely and need your hands, such as power, login or a Windows admin prompt.
+Three new frames came in, plus a correction to 1099. All have receipts on the bridge and are being worked on copies.
 
-I also updated the ledger for two finished pieces:
-- **Frame 1091:** marked done the step that set the minimum of 8 helpers, which went in earlier.
-- **Frame 1057:** the second-PC restart question is closed. Your 21:47 decision replaced it with the third-PC watcher, so that work now sits under frame 1092.
+- **Frame 1098, Claude digs for fixes:** this replaces frame 1097's six cloud runs, which I've told that helper to stop.
+  - Each stage names its model and effort: Haiku, low, for filtering; Sonnet, medium, for digging; Opus, high, for judging and fixing.
+  - The first real dig is running now: why the watcher stalls about 30 times a day.
+  - The model/effort picker you asked for is going into the anomaly box panel.
+- **One conflict on the dig:** frame 1098 asks for Sonnet at medium effort. The window's helper rule only lets research helpers run at low effort, so the first dig runs at low. That rule is yours to change if you want medium; I can't change it myself. It's logged in the stop log.
+- **Frame 1099, from your 22:29 correction (urgent):** the "copy all, N items" button gets deleted outright, with no "peek at window" button in its place.
+  - A new helper is building the automatic version. If nothing has been committed or reported for 30 minutes, the window peeks at itself and files only real stalls into the anomaly box. Long checks that are genuinely running don't count.
+  - Before the button goes, the box helper will confirm that approvals and handing cards to Senko don't depend on it.
+- **Third-PC watcher (1092): failed independent review** on 6 serious points. The builder is fixing them now. The worst three:
+  - The startable-count check reads a field that the real `state.json` doesn't have, so it would never fire.
+  - The setup steps left the second PC's signing key on this PC. That would let this PC restart the second PC, which you ruled out.
+  - Where the watcher can't read its status files, it leaned toward restarting the window instead of leaving it alone.
 
-Main is still down to 2 files. Restoring it needs you to run the push yourself, as the frame 1093 card says.
+Main is still down to 2 files. All of this waits on you running the restore push yourself, as the frame 1093 card says.
