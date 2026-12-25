@@ -1,10 +1,23 @@
-刻: 2026-12-26 07:57:45
+刻: 2026-12-26 07:58:36
 件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-I checked GitHub at 07:57 and main is still broken (it holds only `.github` and `tools`). So I left frame 1104 parked; it can't move until main is rolled back. That rollback is the push waiting on you (frame 1093):
+I've installed the fix for the overnight stall in frame 1106 part B. The 1st unit should now start helpers on its own instead of sitting idle; the real idle-time table can only be counted after it has run for a while.
+
+**Why it stalled from 02:42 to 06:35:** the reminders did arrive (13 from 02:51 to 05:15, and I was woken each time). But I closed them all with the same reason: "these jobs push to main, and that would get in the way of your rollback push." Because of that one wait on you (main rollback, frame 1093), I also stopped jobs that don't touch main at all. The helper count was zero for nearly all of the 03:00, 04:00 and 05:00 hours.
+
+**What changed:**
+- The idle watcher (`idle-wake.js`) now acts after 5 minutes with no helpers and work that can start. It writes a fixed line to the inbox: "hand these N jobs to helpers as they are." It repeats every 5 minutes until something is running, up to 4 jobs at a time.
+- A job blocked on main stops only its main-push step; the rest goes ahead on copies.
+- I also put in three counting fixes from frame 1098: a report marked "in progress" was not being read, combined reports were missed, and waits on you written in brackets did not count as waits on you.
+- Both scripts were backed up first (`.bak-w1106`), pass the syntax check, and the counter now runs and lists 8 startable jobs.
+- In a test with made-up values, the line appeared at 5 minutes, again at 10, and stopped once a helper was running. A job waiting on you was left out.
+
+**Still to do:**
+- The list of which jobs touch which files is from 12-22. Until I update it, most jobs started this way will just be "find out which files this touches" (read-only).
+- The counter lists 1081 and 1083/1085/1086 as startable even though they're already done on copies and only wait on main.
+
+Main is still broken. That rollback is the push waiting on you (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
-The 2nd unit has no papers left to work on. A helper is drafting up to three new ones (starting at No. 0127), and I'll add them to its queue when they come back.
-
-The inbox has no open items. Still running: the fix package for the 3rd unit's USB, and the two frame 1106 part B jobs (1st unit and 2nd unit).
+Still running: the No. 2 fix package for the 3rd unit's USB, and the 2nd-unit papers helper.
