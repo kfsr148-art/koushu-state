@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
-sNow: main の戻し（307e595c）が入り、52c4baa との違いが2つだけ・後から積まれた物を落としていない・公開の… (0/5)
-mikomi: 30分 開始 21:38 書いた 21:42 終わり 22:19
-omoteEnd: 22:19 (今の仕事 残り5段（始まり 21:38・見込み 30分（21:42 に書いた））・順番待ち 23件はまだ始めていないので見込みに入れない（参考：一件 27.1分＝直近24時間の8枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: 21:50 (下請け 3本（1本 3.6分＝直近24時間 226本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
-rl: s 18% sr 12/26 00:40 w 18%
-fable: 0% リセット 12/28 20:00（API 21:36）
+subj: 枠 1091（12-25 21:47 センコ）：回す本数を下げない仕掛けと、外の台から起こす道
+sNow: 下:下の線を空きメモリと落ちた記録から決め、終わった合図で足りない本数を言う（1090 の 4 と組む） (0/5)
+mikomi: 30分 開始 21:47 書いた 21:51 終わり 22:21
+omoteEnd: 22:21 (今の仕事 残り5段（始まり 21:38・見込みを 21:51 に 30分へ書き替え）・順番待ち 23件はまだ始めていないので見込みに入れない（参考：一件 27.1分＝直近24時間の8枠の中央値）・見込みと実測の比 1（直近24時間 0組・参…)
+uraEnd: 21:53 (下請け 3本（1本 3.7分＝直近24時間 227本の中央値）・雲 0本)
+rl: s 19% sr 12/26 00:40 w 18%
+fable: 0% リセット 12/28 20:00（API 21:52）
 card: 12/25 21:30:34 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
-ura: 下請け3本動作中（1090 mass-dele…・1090 stale ove…・1090 split the…）／直近 21:30 1065 adapt m… 終、21:28 1066 fix sil… 終、21:18 1065 panel t… 終／雲 走り0・直近 20:16 公開の後の試し 成功、20:15 自…
-reply: 2026-12-25 21:47:12 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたフ…
-replyBody: Main is still broken: it has held only 2 files since my bad push at 21:04, and the restore push was refused by the repo's secret sca
+ura: 下請け3本動作中（1090 mass-dele…・1090 split the…・1091 outside m…）／直近 21:50 1090 stale o… 終、21:30 1065 adapt m… 終、21:28 1066 fix sil… 終／雲 走り0・直近 20:16 公開の後の試し 成功、20:15 自…
+reply: 2026-12-25 21:51:58 枠 1091（12-25 21:47 センコ）：回す本数を下げない仕掛けと、外の…
+replyBody: I installed the frame 1090 fix that makes stale "past its estimate" alerts clear themselves. - **Cause:** that alert comes from a stop-log entry. The routine that auto-closes entries only recognised a
 wait: 23
