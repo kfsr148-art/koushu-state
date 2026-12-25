@@ -1,14 +1,13 @@
-刻: 2026-12-25 15:29:51
+刻: 2026-12-25 15:33:23
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I added two read-only research tasks to the second machine's queue, so it has 2 waiting again:
+I fixed the false "327 minutes over" alert on frame 1051. Frame 1051 isn't actually stuck: the helper agent is still testing the Genbaneko incident build on a copy of the game.
 
-- **0064 (frame 1063):** how to keep the third PC from sleeping when its lid is closed or it's unplugged. It also asks what goes wrong when the date jumps back after a power loss: security certificates, git, and scheduled tasks.
-- **0065 (frame 1066):** whether three PCs each writing an "alive" signal to GitHub every few minutes would hit GitHub's limits. It also asks for lighter ways to do it.
+- **Cause:** the watcher (`tsumari-ban.js` line 324) timed 1051's estimate from when the job first started at 09:52. It ignored that the job was set aside and picked up again at 14:53. The 14:05 alert for 1050 looks like the same pattern.
+- **Fix:** the watcher now ignores an end estimate from before a job was picked back up, not just from before it first started. I backed up the file first as `tsumari-ban.js.backup-w1051ov`, and it passes the syntax check.
+- **Not tested:** I haven't reproduced the alert with test values, because I couldn't easily fake all the files the watcher reads. I've logged it as a stop record and will test with fake values if the alert fires again.
 
-The watcher has flagged frame 1051 as 327 minutes past its 32-minute estimate. It isn't actually stuck. It arrived at 09:29 and kept waiting while the urgent frames (1050, 1054, 1055, 1064) went first. The helper agent is now testing the Genbaneko incident build on a copy of the game. When it reports, I'll build it into the game and publish it.
-
-Still needed from you tomorrow morning: the two lines in `settings.json`. They're the same two lines as in my earlier message.
+When the helper agent reports, I'll build its result into the game and publish it.
 
 残り10件
 1. 1051: waiting for the helper agent's report.
