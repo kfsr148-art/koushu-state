@@ -1,22 +1,15 @@
-刻: 2026-12-25 22:56:42
+刻: 2026-12-25 23:10:17
 件名: 枠 1094（12-25 22:08 センコ）：異変を赤く出さず、残して溜める「異変箱」
 
-I fixed the first anomaly from frame 1098, the watcher stalling about 30 times a day. A progress card for frames 1094, 1098 and 1099 is on the bridge.
+I started two more frames on copies. The other frames the hook flagged are either waiting on main or have now been marked as waiting until a set time.
 
-**Watcher stalls:**
-- **Correction to my last message:** the dig's top finding was wrong. All the "skipped because still running" records belong to the notifier, and no run ever hit its 10-minute limit. The heartbeat task has left no sign of getting stuck.
-- **What actually worked:** the priority change at 20:55, from 7 to 5. Since then the longest wait from start to the gate is 4.4 seconds, with no stalls. The same evening hours on 12-22 to 12-24 had 4–11 stalls.
-- **Change made:** at 22:53 I raised both watcher tasks one more step, to priority 4, and confirmed the setting took. The only difference from 5 is that their memory is no longer marked below-normal. Setting them back to 5 undoes it.
-- **Not proven yet:** under 2 hours of data so far. I'll recount over a full day around 22:00 on 12-26. The target is 4 or fewer stalls a day.
+- **Frame 1082, more YouTube sources:** a helper is checking the last three 07:00 runs: how many videos it saw, picked and dropped. It will propose channels to add from the 905 summarised videos, and add a way to tell a day with nothing new from a day the run failed. It won't create a Google key, log in, or summarise old videos in bulk.
+- **Frame 1081, PC 1 / PC 2 seesaw:** a helper is designing and building it without running it, as the frame asks. The design keeps your rule that PC 1 and PC 2 never restart each other.
 
-**Anomaly box:**
-- **Self-peek stalls:** the box now also shows the stalls the window's self-peek finds. A stall the existing stall watcher already reports appears once, not twice.
-- **Browser checks:** 31 of 31 small tests pass.
-  - Of the panel checks that relied on the deleted copy-all button, 10 now test the same thing in the new layout.
-  - 8 were dropped because what they checked, the copy and remaining-count display, no longer exists. Each drop has a stated reason.
-  - One new check confirms finished cards never show a number on the button.
-  - None of the browser checks have actually run yet; that happens in the cloud after the push.
+Updated waits:
+- **Frame 1073, watcher stalls:** this was covered by the first frame 1098 dig and the priority change. What's left is the full-day recount around 22:00 on 12-26.
+- **Frames 1076 and 1090:** these wait on main being restored.
+- **Frames 1052 and 1065:** these now carry proper wait times, 05:45 and 08:00 on 12-26. Before, the helper floor kept flagging them as ready to start.
+- **Frames 1083, 1085 and 1086, the shark and axe additions to the detective game:** these come after frame 1051's new version is public, and that also needs main restored.
 
-**Still waiting:**
-- Reviews of the self-peek script and of the third-PC watcher fixes are running.
-- The panel push still needs main restored. That's the command on the frame 1093 card for you to run in the game repo folder: `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`.
+Main is still down to 2 files. The command for you to run in the game repo folder is on the frame 1093 card: `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
