@@ -1,25 +1,26 @@
-刻: 2026-12-25 14:46:46
+刻: 2026-12-25 14:49:43
 件名: 枠 1055・1054・1056：今：札
 
-A stuck selection screen like today's should now clear itself without anyone at home. The new watcher `te-auto.js` is live; it first ran at 14:45:02 and saw a normal input box. I've posted the 1054 card on the bridge.
+Parts 1 and 2 of the summary review are back. Part 3 is still running; I'll merge all three into the 1056 card once it reports.
 
-**How it behaves.** The resident watcher runs it every minute, so it works even when the window is frozen.
-- **Selection screen:** at 3 minutes it sends Esc to the Claude Code window itself, whatever window is in front. At 7 minutes it reopens claude on the previous conversation. At 12 minutes it sends one ntfy notice to your phone. Each step fires once per stuck episode.
-- **Permission prompt:** it never sends a key. If the prompt is still up after 15 minutes, it sends one notice.
-- **Normal input box, working window, or no window found:** it does nothing.
-- **Never:** it doesn't type text, pick "Yes"/"Continue", act in the 05:30 reboot window, or run on the second machine.
+What the first two parts found:
+- **Coverage:** together they read 600 of the 905 entries (301 and 299). Neither found an entry that directly covers restarting a crashed window.
+- **Remote:**
+  - Remote Control from the phone, though one video calls the connection unstable (o4fkqAeatDk, o-YW30j5D80).
+  - Channels or Dispatch from Telegram or Discord (l-Ivg0wOOqM, MzMpdadAA5s).
+  - Third-party phone tools that list and approve waiting sessions (Clawdline PjI7xHviIlY, Orca d9VAUCWnPkg).
+- **Knowing a window is stuck, or reducing stops:**
+  - The setting that declines permission checks instead of stopping (qGnCx46DVW4), plus auto mode with deny rules (GqPRR7R86SI, 9X03-cdRZyU).
+  - A Notification hook that fires on "waiting for input" (xWGDBc_nH9A, KRIUJ5cE_S8). That's a cleaner stuck signal than reading the screen, if it fires for selection screens too; task 0057 asked exactly that.
+- **Restarting:** an outside "heartbeat" that keeps the session started (bgK_IwGfDh4), and continuing by conversation ID with `--resume` (yzHBGcWb_F8, xKMXm3-TrrQ). That matches what `te-hiraku.ps1` plus `claude-loop` already do.
+- **Caution:** one video says Code Mode makes Remote Control unusable (uBE9zH2FM_4).
 
-**Tested.** A fake timeline gave Esc at 180 seconds, reopen at 420, notice at 720, and recovery at 840. A fake permission prompt got only the 15-minute notice. A dry run on the real screen correctly read a normal input box.
-
-**Not yet confirmed:**
-- **Screen words:** I chose the text that identifies a selection screen ("Enter to select", "Esc to cancel" and similar) and a permission prompt by guesswork. I haven't seen the real text of today's screen. If it doesn't match, that screen falls into the "can't tell" group and only gets the 15-minute notice. Task 0060's answer and the next real occurrence in `te-auto.log` will show whether the words need adding.
-- **Real-window close:** it hasn't yet closed a selection screen on the real window.
-- **Possible Enter risk:** if a selection screen marks its cursor line with ">", the reader would take it for a normal input box. `kumo-wait.ps1` would then press Enter on the box's "text" and could pick an option. Today's evidence (the window typing "next") suggests the reader saw no box, but I haven't checked this.
+These are the helpers' readings of the summaries, and I haven't opened the lines myself yet. I'll spot-check the key ones before they go on the card.
 
 Remaining (6):
 1. Frame 1055: a real-window "esc" test with another window on top, and the timed "utsusu", which needs Senko to place it on the branch.
 2. Frame 1054: closing a selection screen on the real window, and the `/imozuru` research.
-3. Frame 1056: the four-way table, comparing the three sending methods, and reviewing the 905 summaries (tasks 0059–0061 are with the second machine). The `settings.json` line still needs your hand.
+3. Frame 1056: the 905-summary review (part 3 still running), the four-way table and the three-method comparison (waiting on tasks 0059–0061), and the `settings.json` line, which still needs your hand.
 4. Frame 1057: crash recovery tests.
 5. Frames 1051, 1052 and 1053.
 6. Frames 1039, 998 and 1017.
