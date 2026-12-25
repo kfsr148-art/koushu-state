@@ -1,6 +1,15 @@
-刻: 2026-12-25 21:23:32
-件名: 枠 1065（12-25 15:1x センコ）：返事パネルに三台目の行を出す（確かめた刻と「正常監視中」）
+刻: 2026-12-25 21:24:46
+件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-That inbox nudge, the one saying no helpers were running, is already handled. A helper is working on the frame 1065 panel change right now, so I'm not starting anything that touches the same files.
+I've started frame 1066 again, the reader that warns you when the third PC goes silent. A helper is fixing the weak spot from earlier tonight: the notice script reports success even when it sends nothing. It does that every time on the second PC, and on the first PC once the daily cap is hit. As things stand, a real "third PC went silent" notice could fail to arrive without anyone knowing.
 
-The frame 1076 push still hasn't finished. It's in the repo's pre-push check and hasn't printed anything yet.
+The helper will:
+- choose the smallest fix;
+- build it into a copy of the reader;
+- test it on fake data, making sure only one notice is ever sent, from one PC.
+
+No real notices are sent.
+
+**My ledger slip:** I entered 1066 with the merge option, so it's now joined to frame 1065's ledger job. Then my tick marked 1065's "static check, version bump, push" step as done. That step hasn't happened; it's waiting for the panel helper.
+
+Still running: the frame 1065 panel helper and the frame 1076 push.
