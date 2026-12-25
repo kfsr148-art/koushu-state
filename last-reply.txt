@@ -1,20 +1,23 @@
-刻: 2026-12-25 23:13:53
-件名: 枠 1094（12-25 22:08 センコ）：異変を赤く出さず、残して溜める「異変箱」
+刻: 2026-12-25 23:31:17
+件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The failure quick-reference table for frame 1089 is built, still only on a copy:
-- **The table:** 33 failure patterns. 8 are marked "correct" because a fix was actually seen working; the other 25 are "guess".
-- **Automatic fixes:** only 3 patterns run on their own, and all they do is wait and recheck.
-- **Lookup script:** it reads the table without calling Claude. If the same fix fails twice, it stops and posts a one-line "can't fix".
-- **Third PC:** a draft is ready that adds the failure type and since-when to its "stopped" notice. It stays out of the morning USB set.
+The card for frame 1089 (the failure quick-reference table) is on the bridge as in progress. Nothing from it is installed yet. Still open:
+- Having frame 1062 use the table to fix one test stall.
+- A run on the third PC itself.
 
-**Results so far, all on test data:**
+The watch button for frames 1067 and 1068 is built on a copy of panel version 381:
+- **Where:** a new "監視" button at the right end of the third button row, in the gap the removed copy button left.
+- **What it shows:** pressed, it opens three boxes, one per PC. PC 1 and PC 2 each show power and Claude, checked separately; PC 3 shows power only. Four arrows show which PC watches which.
+- **Today's live data:** only the PC 1 → PC 2 line has a colour. The rest show grey "まだ", because PC 2's status isn't coming through and PC 3's signal doesn't exist yet.
+- **Tests:** 22 of 22 pass.
 
-| Check | Result |
-|---|---|
-| Built test cases | 45 of 45 matched |
-| Deliberate look-alike failures | 21 tried; none got the look-alike's fix |
-| 68 past stops in the stop log | 46 matched, 0 wrong, 22 reported as unknown |
+The third-PC watcher (frame 1092) has had all 6 findings from its third review fixed:
+- The keys and the topic name are now written straight to file and checked by length only, never shown on screen.
+- The second PC no longer restarts when it finds no conversation logs.
+- 76 of 76 tests pass.
 
-**Not proven yet:** the same helper labelled the right answers and built the table, so 0 wrong isn't independent. A separate reviewer is now labelling 15 past stops itself and checking that each "correct" pattern has a record of the fix actually working. It is also checking the table against the frame's do-not list, such as no automatic "yes" on permission prompts and no automatic restarts.
+A fourth independent review of those fixes is running now.
 
-**Not done:** the frame's condition of using the table to fix one test stall. The third-PC draft hasn't run on the third PC's own PowerShell 2.0 either; that needs the machine.
+The panel push still waits on main being restored. Run this in the game repo folder:
+
+`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
