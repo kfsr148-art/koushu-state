@@ -1,25 +1,26 @@
-刻: 2026-12-25 14:55:41
+刻: 2026-12-25 15:04:48
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I've started frame 1051: building the Genbaneko incident prototype (frame 1049) into the hidden incident in the game. A worker is building it on copies of the game's part files in a scratch folder, and the game itself is untouched until it reports back.
+The second machine had 1 task waiting and now has 3, so I've closed the inbox line. I also read its answers to two earlier tasks.
 
-**What I asked for** (the frame's own words):
-- **Gameplay:** the notebook, the circle of witness lines, confronting a witness, the one-time accusation, three difficulty levels, and scoring with mahjong hand names.
-- **Action points:** 14, 13 and 12, kept in one place so the numbers can be changed later.
-- **Also from add-ons 1–4:** fast-forwarding the ending, resuming mid-game, and the crocodile art.
-- **New text:** every line of new text listed in full, for the card.
-- **Off limits:** existing lines and endings, the verdict logic, voice, and other screens. A copy of the old incident is kept so it can be restored.
+**New tasks, both read-only:**
+- **0062 (frame 1053):** can Siri and Shortcuts alone write the one-line voice request into the repo file from the car, without touching the screen? That would let voice requests skip Senko.
+- **0063 (frame 1057):** official Windows ways to notice a window closed with × and restart it, beyond today's every-minute check: Task Scheduler restart-on-failure, the close signal, and two watchers covering each other.
 
-**Tests the worker runs:**
-- **Playthroughs:** hundreds of runs per difficulty, checking that every run ends with exactly one culprit and that win rates stay close to the prototype's 98%, 89% and 65%.
-- **Browser run:** each difficulty played through to the ending, at iPhone widths, if a browser is available.
+**Answers already back:**
+- **0059:** the most reliable way to send keys to the already-open window is what we use now (WriteConsoleInput). psmux can only reach sessions it started itself, so using it would mean restarting Claude Code inside psmux. I won't install it.
+- **0060:** about 15 Claude Code screens can stop and wait for an answer. The second machine read the official docs and listed the off-switch where one exists. Two of them need your hand in settings:
+  - `skillOverrides` → `"auto-mode-setup": "off"` stops the "Teach auto mode" screen. This is the same request as before.
+  - `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` stops the "How is Claude doing this session?" survey.
 
-When it reports, I'll check the result myself, bump the version in all three places, build, run the syntax check, commit and push once, then read the cloud check. I've recorded the handover in the ledger.
+0060 will form the four-way table in 1056.
+
+The frame 1051 worker is still running.
 
 Remaining (6):
 1. Frame 1051: the worker's build (running), then version bump, commit, cloud check, and the public `ver.txt`.
-2. Frames 1054, 1055 and 1056 (parked; they return later): waiting on the second machine's tasks 0059–0061. The real-window tests and the `settings.json` line also wait, the latter on your hand.
+2. Frames 1054, 1055 and 1056 (parked): the four-way table from 0060, the real-window tests, and the two settings lines, which need your hand.
 3. Frame 1052.
-4. Frame 1053.
-5. Frame 1057.
+4. Frame 1053 (task 0062 running).
+5. Frame 1057 (tasks 0061 and 0063 running).
 6. Frames 1039, 998 and 1017.
