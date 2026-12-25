@@ -1,11 +1,12 @@
-刻: 2026-12-25 17:29:24
+刻: 2026-12-25 17:32:32
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I fixed the watcher's over-count of ready jobs (frame 1084). It no longer counts the 5 frames that were already finished, so the number drops from 31 to 26.
-- **Cause:** jobs the watchers created for frames that are already done (998, 1017, 1041, 1043, 997) were being counted as still waiting.
-- **Fix:** in `~/.claude/heiretsu-check.js` (backed up first), those jobs are skipped when the frame itself is closed. Jobs for open frames still count, so the watcher isn't weakened. Syntax passes.
-- **Still counted:** frame 1050 is done but stays in the count, because its finished card isn't recorded where this check looks. That fix goes to shelf #127, as the helper recommended.
+The watcher asked me to retry the parked 1054–1056 job again. I've left it parked for the same reason as last time: the open item, pressing Esc on a real selection screen, still has no example. The every-minute watcher hasn't logged one (its log is missing and its state file is empty).
 
-The watcher's top suggestion will now be 1039. I haven't started it, since the frames already in progress come first.
+The "helper done" line was for the 1063 morning sheet, which I've already reviewed, so I closed both inbox lines.
 
-The v1649 cloud check is still running, with the wait registered for about 17:45.
+Still running: the v1649 cloud check, with the wait due around 17:45, and four helpers:
+- the panel release;
+- 1082 (video channels);
+- 1081 (sharing work between the two PCs);
+- 1066 (the third PC's alive signal).
