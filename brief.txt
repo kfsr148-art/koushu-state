@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
 subj: 枠 1055・1054・1056：今：札
-sNow: 札 (5/6)
-mikomi: 6分 開始 14:09 書いた 19:34 終わり 19:37
-omoteEnd: 19:37 (今の仕事 残り1段（始まり 14:09・見込み 6分（19:34 に書いた））・順番待ち 28件はまだ始めていないので見込みに入れない（参考：一件 13分＝直近24時間の7枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕…)
-uraEnd: 19:37 (下請け 1本（1本 3.5分＝直近24時間 201本の中央値）・雲 3本（流れごと：公開の後の試し 2.3分＝直近7日 5本の中央値、札と状態の配信 2.7分＝直近30日 5本の中央値、掘り出し 2.2分＝直近30日 5本の中央値）)
+sNow:  (6/6)
+mikomi: 6分 開始 14:09 書いた 19:34 終わり 19:40
+omoteEnd: なし (今の仕事なし・順番待ち 28件はまだ始めていないので見込みに入れない（参考：一件 13.1分＝直近24時間の8枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
+uraEnd: 19:40 (下請け 0本（1本 3.5分＝直近24時間 202本の中央値）・雲 1本（流れごと：掘り出し 2.2分＝直近30日 5本の中央値）・見込みを過ぎて動いているので今から5分刻みで延ばした)
 rl: s 53% sr 19:40 w 16%
 fable: 0% リセット 12/28 20:00（API 19:18）
 card: 12/25 18:57:20 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
-ura: 下請け1本動作中（1089 apply rel…）／直近 19:32 1089 indepen… 終、18:58 1051 rerun l… 終、18:50 1052 panel v… 終／雲 公開の後の試し 走行中（19:31〜）・札と状態の配信 走行中（19:31〜）・掘り出し 順番待ち（19:02〜）・直近 19…
-reply: 2026-12-25 19:31:42 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 104…
-replyBody: I added two read-only research tasks to the second PC's queue, which was empty again: - **0074:** how long GitHub's raw file links keep serving the old copy after a push, and how often they can be fet
+ura: 下請け動作0／直近 19:36 1089 apply r… 終、19:32 1089 indepen… 終、18:58 1051 rerun l… 終／雲 掘り出し 順番待ち（19:02〜）・直近 19:34 公開の後の試し 成功、19:33 札と状態の配信 成功、19:31 自動検査と配信 成功
+reply: 2026-12-25 19:36:52 枠 1055・1054・1056：今：札
+replyBody: Frame 1089's breakdown table failed the independent check, so a helper is correcting it now. The checker relabelled 6 of the 25 rows differently from me, even though the totals stayed at 5 confirmed a
 wait: 28
