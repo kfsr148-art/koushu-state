@@ -1,7 +1,10 @@
-刻: 2026-12-26 01:22:48
+刻: 2026-12-26 01:23:29
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-None of the 14 waiting frames can go to a helper yet. Each one still needs one of these:
-- **Main:** your push of commit 307e595c.
-- **Third PC:** you running `naoshi.cmd` there.
-- **Set times:** later this morning.
+The dig engine's second real run (frame 1098) has started, on tonight's USB eject that didn't work.
+- **Search words:** the engine's own word list had nothing for this problem, and the local sources were empty. So an Opus helper (high depth) is now choosing the words. It doesn't search or read any pages.
+- **Next:** the remaining steps of the full sequence follow.
+  1. A web search using only those words.
+  2. A cheap filtering pass.
+  3. Spot-checks on what the filter dropped.
+  4. A judging step.
