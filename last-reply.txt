@@ -1,18 +1,20 @@
-刻: 2026-12-26 08:52:55
+刻: 2026-12-26 08:54:53
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-I posted the frame 1108 report to the bridge (08:51). Three of its six items are done:
+Package No. 2 for the 3rd unit failed its independent check, so I haven't put it up. It goes back to the builder first, then gets re-signed and checked again from the start. The 3rd unit keeps running No. 1 in the meantime.
 
-- **The 3rd unit keeps running with the lid closed.** Its check-ins arrived at 07:50 and 08:20.
-- **Why nobody heard about last night's 10-hour outage:** nothing on the 1st unit, the 2nd unit or the cloud was watching the 3rd unit at all. A note in the 3rd unit's code says a cloud watcher reads its check-ins, but that watcher was never built. The cloud watcher that does exist only watches the 1st unit, and it hasn't run since 18:34 yesterday.
-- **The alert is installed on the 1st unit:** if the 3rd unit sends nothing for 50 minutes, you get one phone message, and another when it comes back. It passed all 8 tests with made-up values. It hasn't fired for real yet because the 3rd unit hasn't gone quiet.
+What failed is the automatic restart when the network stays down. It could restart more often than the limits allow:
+- **The restart record isn't read back after it's written.** If it doesn't save properly, the twice-a-day limit can be lost.
+- **A leftover outage start time can trigger an immediate restart.** If the network comes back but the 3rd unit can't send a phone message, the old start time stays. The next short outage then counts as long enough to restart right away.
+- **Two clocks are mixed.** One uses the raw clock and one the corrected clock, so the 20-minute and 30-minute limits stop working when the clock is off.
+- **Six safeguards were never actually run:** too soon after the last restart, outage under 20 minutes, router not answering, inside the 5:30–6:00 window, mid-swap, and unable to save the record. The two "skip if the clock looks wrong" tests for the 5:30 restart weren't run either.
 
-Still to do:
-- Package No. 3, the 3rd unit watching the 1st and 2nd units, waits until No. 2 is in.
-- The panel's 3rd-unit row waits for main to be rolled back.
+These checks passed: only the 3rd unit's watcher script changed; it doesn't touch any machine or network settings; it runs on PowerShell 2.0; it contains no secrets; a badly signed or incomplete package leaves No. 1 running; and the upload steps don't delete or force-push anything.
 
-The check on package No. 2 is still running. Once it passes, I'll put No. 2 on the 3rd unit's update branch.
+For the 5:30 restart (frame 1109), runs passed for "not at 5:29", "once at 5:31", "not twice", "skipped at 6:01" and "doesn't restart if it can't record today's run". Only the clock-looks-wrong case is untested.
 
-The rollback still waits on your push (frame 1093):
+I also started a helper on 1052. The session number still showing in the public copy of the 2nd unit's status file comes from a script on the 2nd unit. The helper is finding the line and drafting the fix on a copy.
+
+The rollback of main on GitHub still waits on your push (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
