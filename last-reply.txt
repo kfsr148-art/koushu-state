@@ -1,12 +1,19 @@
-刻: 2026-12-25 20:08:49
+刻: 2026-12-25 20:12:45
 件名: 枠 1052：今：札
 
-Frame 1052 is down to its card. I've marked "place the fixes and push" done in the ledger. The rules files are still to place, once the helper's draft is back.
+The rules files for frame 1052 are in place, and the game-repo rules work; the `~/.claude` ones haven't been seen loading yet.
 
-One check can't run yet: reading the public files and finding zero session IDs and video links. That waits on the watcher reloading its script, normally at the 05:30 reboot, so new session IDs keep reaching the public `state.json` until then.
+- **Game repo** (`koushu-handan/.claude/rules`, commit `1c19a4ac6e`): 6 files, for the game code, dialogue, tests, panel, voices and art assets.
+  - They load only when a matching file is opened. Opening `panel-ver.txt` loaded the panel rules, so the rule-read condition is met.
+- **`~/.claude/rules`:** 2 files, for `.ps1` and `.vbs` scripts.
+  - They didn't load when I opened a `.ps1` file in this session. My guess is that this folder is only read when a session starts, and this one started before the files existed. Not confirmed; I'll check in the next session.
+- **What stayed in `CLAUDE.md` and the skills:** the files are verbatim copies; I deleted and changed nothing there.
+  - The safety rules and the rules quoted from you are still only in `CLAUDE.md`, where they're always read.
+  - The `~/.claude` rules went only into `~/.claude`, not the public game repo.
+
+Frame 1052's card is next. One thing will still be open: session IDs keep reaching the public `state.json` until the watcher picks up its new script at the 05:30 reboot.
 
 Still running:
-- **Frame 1052:** the rules-files draft.
 - **Frame 1072:** the two voice tests.
 - **Frame 1084:** the evidence check.
 - **Frame 1080:** the "止まり" dig, due about 20:30.
