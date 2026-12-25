@@ -1,12 +1,24 @@
-刻: 2026-12-25 17:32:32
+刻: 2026-12-25 17:48:48
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-The watcher asked me to retry the parked 1054–1056 job again. I've left it parked for the same reason as last time: the open item, pressing Esc on a real selection screen, still has no example. The every-minute watcher hasn't logged one (its log is missing and its state file is empty).
+I've moved the cat-crossing button (1069/1070) to shelf issue #134, but its two ledger rows still say "not done". The ledger's own tool has no command to close a row as "moved to the shelf". I won't edit the ledger by hand, because the rules allow writing to it only through that tool. I'll close both rows when I write the 1088 card.
 
-The "helper done" line was for the 1063 morning sheet, which I've already reviewed, so I closed both inbox lines.
+Since you last heard from me:
 
-Still running: the v1649 cloud check, with the wait due around 17:45, and four helpers:
-- the panel release;
-- 1082 (video channels);
-- 1081 (sharing work between the two PCs);
-- 1066 (the third PC's alive signal).
+**v1650 (Genbaneko incident):** this fixes the one failure left in v1649. On a 900×300 screen the notebook cover ran 14px off the bottom. Below 340px of height the spacing is now one notch tighter; the text, layout and button sizes are unchanged. The cover now fits at every low height I measured: 568×320, 900×300, 900×340, 800×348 and 780×360. The full check list also has other sizes, which I didn't measure. The syntax check passes and the dialogue file is re-extracted. The push is running detached and the wait is registered for about 17:55. The public `ver.txt` is still 1645.
+
+**Frame 1082 (video summaries):** applied, with backups. The 07:00 pickup now covers 29 channels instead of 7: 22 added, and 3 dropped because they were all money and sales pitches. Each run's log line now records what it saw, picked and lost, so a zero day can be told apart from a failed run. The failed-run path hasn't been tested yet.
+
+**Frame 1087 (third PC updates itself, top priority):** a helper is building it in a scratch folder.
+- Once an hour the third PC fetches a signed package. It rejects anything whose signature doesn't match or whose number is older.
+- It keeps the old copy and rolls back by itself if the new one doesn't start.
+- The test keys are throwaway ones; the real key will stay only on this PC.
+- Due before tomorrow 03:00, together with the morning sheet. Nothing touches the real third PC or its USB tonight.
+
+**Frame 1088:** I told the panel helper to drop the cat crossing and ship only the watch button and the other panel changes.
+
+**Drafts back, not applied yet:**
+- **1066 (third PC alive signal):** all 10 fake-value tests pass. Two problems first:
+  - the second PC has no way to send the notice yet;
+  - a 40-minute limit is too close to the third PC's 30-minute signal, so one network blip would count as stopped. I'll compare 40 against 70 minutes.
+- **1081 (sharing work between the two PCs):** about 24% of helper tasks could go to the second PC today, rising to 42% if the files they need are sent along. Git, the bridge and the cards stay on this PC, so this PC can't fully rest, but helper load would drop by about a third. It stays off.
