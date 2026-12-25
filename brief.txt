@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1052：今：直しを置いて押す
-sNow: 直しを置いて押す (1/4)
-mikomi: 26分 開始 09:30 書いた 20:00 終わり 12/26 03:06
-omoteEnd: 03:06 (今の仕事 残り3段（始まり 09:30・見込み 26分（20:00 に書いた））・順番待ち 28件はまだ始めていないので見込みに入れない（参考：一件 13.1分＝直近24時間の8枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: 20:01 (下請け 2本（1本 3.4分＝直近24時間 206本の中央値）・雲 1本（流れごと：掘り出し 2.2分＝直近30日 5本の中央値）)
-rl: s 2% sr 12/26 00:40 w 16%
+subj: 枠 1052：今：札
+sNow: 公開の側で番号とリンク0件を見る (2/4)
+mikomi: 26分 開始 09:30 書いた 20:08 終わり 22:42
+omoteEnd: 22:42 (今の仕事 残り2段（始まり 09:30・見込み 26分（20:08 に書いた））・順番待ち 28件はまだ始めていないので見込みに入れない（参考：一件 13.1分＝直近24時間の7枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
+uraEnd: 20:15 (下請け 2本（1本 3.5分＝直近24時間 208本の中央値）・雲 1本（流れごと：掘り出し 2.2分＝直近30日 5本の中央値）・見込みを過ぎて動いているので今から5分刻みで延ばした)
+rl: s 4% sr 12/26 00:40 w 16%
 fable: 0% リセット 12/28 20:00（API 19:50）
 card: 12/25 18:57:20 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
-ura: 下請け2本動作中（1072 gather ev…・1052 draft rul…）／直近 19:51 1051 fourth … 終、19:48 1051 narrow … 終、19:44 1051 re-chec… 終／雲 掘り出し 順番待ち（19:02〜）・直近 19:34 公開の後の試し 成功、19:33 札と状…
-reply: 2026-12-25 20:01:06 枠 1052：今：直しを置いて押す
-replyBody: The urgent alert from 14:03 ("frame 1052 stuck on one step for 251 minutes") is now folded into frame 1052 in the ledger, so its card covers both. I've marked the first step done: finding where sessio
+ura: 下請け2本動作中（1084 gather ev…・1072 run voice…）／直近 20:09 1052 draft r… 終、20:05 1072 gather … 終、19:51 1051 fourth … 終／雲 掘り出し 順番待ち（19:02〜）・直近 19:34 公開の後の試し 成功、19:33 札と状…
+reply: 2026-12-25 20:08:49 枠 1052：今：札
+replyBody: Frame 1052 is down to its card. I've marked "place the fixes and push" done in the ledger. The rules files are still to place, once the helper's draft is back. One check can't run yet: reading the pub
 wait: 28
