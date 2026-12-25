@@ -1,12 +1,15 @@
-刻: 2026-12-25 19:58:44
-件名: 枠 1052（12-25 09:3x センコ）：公開の置き場に出ている会話の番号と動画のリンクを外し、決まりの置き場を決めたとおりに入れる
+刻: 2026-12-25 20:01:06
+件名: 枠 1052：今：直しを置いて押す
 
-Frame 1052 is mostly done, but session IDs will keep landing in the public `state.json` until tomorrow morning.
+The urgent alert from 14:03 ("frame 1052 stuck on one step for 251 minutes") is now folded into frame 1052 in the ledger, so its card covers both. I've marked the first step done: finding where session IDs and video links are read, and drafting the fixes.
 
-**Session IDs:** the new `inbox-watch.ps1` is in place, but the running watcher still has the old one loaded. It started at 14:01, and the public `state.json` written at 19:55 still holds the session ID. I didn't restart the watcher: I didn't start it, and launching a new copy makes the new one shut down the running one. It loads the new version at the next logon, normally after the 05:30 reboot, so new IDs keep appearing in the public file until then.
+The next step, "place the fixes and push", is mostly done:
+- **In place:** the daily notice, the public-copy filter, the video summary script, the second PC's alive file, panel v380, and `inbox-watch.ps1`.
+- **Not yet:** the session ID stops appearing in the public `state.json` only after the watcher reloads its script.
 
-**Rules folders:** this is the last item. The frame says rules that only matter for certain files go to `koushu-handan/.claude/rules` and `~/.claude/rules`. Safety rules and rules in your own words stay where they're always read. A helper is drafting the rule files in the scratch folder from earlier notes, without touching `CLAUDE.md` or the skills. It's also writing out how to confirm a rule actually gets read. I'll place the files after reviewing the draft.
+A second "mark done" didn't advance the step. I'll find out why when I close the frame, rather than forcing it now.
 
-Also running:
-- **Frame 1072:** the read-only evidence check for the Simple-mode voices card.
+Still running:
+- **Frame 1052 rules files:** a helper is drafting them.
+- **Frame 1072:** the evidence check for the Simple-mode voices card.
 - **Frame 1080:** the "止まり" dig, due about 20:30.
