@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T17:13:03+09:00",
-    "free_mb":  866,
+    "t":  "2026-12-25T17:22:57+09:00",
+    "free_mb":  837,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 17:13:00 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-25 17:22:53 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-25 17:12:47 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-25 17:13:00 gh-split gh list shigoto: dns 2211 ms, tcp 6125 ms, spawn 136 ms, whole call 4497 ms",
-                     "2026-12-25 17:13:00 gh list shigoto done (exit 0)",
-                     "2026-12-25 17:13:00 gh list kekka begin (cut after 240 s)",
-                     "2026-12-25 17:13:03 gh list kekka done (exit 0)"
+                     "2026-12-25 17:22:41 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-25 17:22:53 gh-split gh list shigoto: dns 645 ms, tcp 1847 ms, spawn 210 ms, whole call 8282 ms",
+                     "2026-12-25 17:22:53 gh list shigoto done (exit 0)",
+                     "2026-12-25 17:22:53 gh list kekka begin (cut after 240 s)",
+                     "2026-12-25 17:22:56 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -22,16 +22,16 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  32,
+                  "gap_s":  24,
                   "late_s":  null,
-                  "last_run_wall_s":  176,
-                  "last_run_sw_s":  176
+                  "last_run_wall_s":  48,
+                  "last_run_sw_s":  48
               },
     "list_state":  "ok",
     "rest_n":  0,
     "push_pending":  0,
-    "ms":  298,
-    "lap":  "mem=69 loop=93 tail=159 lock=162 log=287 rc=298",
+    "ms":  210,
+    "lap":  "mem=92 loop=115 tail=185 lock=188 log=204 rc=210",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
