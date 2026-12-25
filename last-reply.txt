@@ -1,23 +1,15 @@
-刻: 2026-12-26 07:30:53
+刻: 2026-12-26 07:33:56
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-Frame 1105 got another addition at 07:27, and the inbox is now empty.
+I followed up the 07:32 bridge signal: it was another addition to frame 1105, with no new frame. The inbox is empty again.
 
-**The addition (from Senko):** at 07:24 you asked whether the firewall showing on the 3rd unit is a problem. Senko thinks the firewall, or security software already on that machine, may be what blocks outgoing traffic. That would explain why the Wi-Fi shows connected but nothing gets out, though no one has seen the screen text yet.
+**The change:** Senko cancelled the firewall clue from 07:27. The firewall prompt in your photo was on the 1st unit (this PC), not the 3rd. The program it named is cloudflared, run from an app-data folder (gate-w625). It asked to accept incoming connections, and you pressed Cancel. So it isn't why the 3rd unit can't get online.
 
-**What the 1105 helper will do with it:**
-- Look in the 3rd unit's log copies already on this PC for the security software's name and state, the firewall's outgoing rules, and anything logged between 21:00 and 21:07.
-- If those logs don't have that information, add read-only commands that collect it the next time the USB is read.
-- Write up a narrow firewall rule as a proposal only, letting through just what the watcher uses. Nothing will be switched off or installed. It goes in only after you answer one line about it.
+I told the 1105 helper to drop the firewall line of work and go back to the main goal: getting the 3rd unit to recover from network drops on its own.
 
-**Two decisions I made myself instead of waiting:**
-- The two waiting decision steps, in 1090 and 1104, both wait on your push. I left them waiting rather than working around them.
-- The ledger asked me to resume 1065, which is also blocked on main. I skipped it rather than reopen it just to park it again.
-- 1098's two watcher-script fixes I'm leaving on copies and not applying (the safer, reversible side), rather than holding them waiting for your OK as I did in my last message.
+Three helpers are still running: the 1083/1085/1086 group, 1105 and 1081.
 
-Three helpers are still running: 1083/1085/1086 as one group, 1105 and 1081.
-
-Left: 6. The three running helpers, plus 1104, 1074 and 1098, which wait on main being restored.
+Left: 6. Those 3, plus 1104, 1074 and 1098, which wait on main being restored.
 
 **For you:** please push the main rollback from frame 1093's report. In the koushu-handan repo:
 
