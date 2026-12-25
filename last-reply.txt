@@ -1,9 +1,8 @@
-刻: 2026-12-26 00:19:07
+刻: 2026-12-26 00:24:24
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-No change. Three helpers are still working:
-- the third PC's one-click fix (frame 1102);
-- the third-PC watcher fixes (frame 1092);
-- the check of the dig engine before I install it (frame 1098).
+Nothing new can start. Frame 1067's watch button and the other waiting frames still need main restored, the third PC's network, or a time set for later this morning. Two helpers are running: the seventh review of the third-PC watcher (frame 1092) and the rework of the dig engine (frame 1098).
 
-The other frames are still waiting on main being restored, the third PC's network, or a time set for later this morning.
+To unblock the panel work, please run this in the game repo folder:
+
+`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
