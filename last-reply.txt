@@ -1,4 +1,9 @@
-刻: 2026-12-26 00:36:41
+刻: 2026-12-26 00:37:51
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-Nothing new to start. Two helpers are running: re-tests of the one-click fix (frame 1102), and dig-engine fixes (frame 1098). The other frames are still waiting on main being restored, the third PC's result, or a time set for later this morning.
+The two missing tests for the third PC's one-click fix both passed on the version now on the USB. Every step ran under PowerShell 2.0, and the script itself wasn't changed.
+
+- **Wi-Fi reconnect:** the network was down at first. It reconnected to the first saved Wi-Fi, then the swap went in ("入った（ban=1）"), and it stopped there without going on to the address-renew step.
+- **Running it twice:** the first run put it in. The second run saw it was already there and changed nothing ("前から入っていた（ban=1）").
+
+All 5 tests now pass on the current version. Before frame 1102 can be closed, a fresh independent check has to confirm my corrected card, so I've started one.
