@@ -1,10 +1,47 @@
-刻: 2026-12-25 16:28:06
+刻: 2026-12-25 16:46:41
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I've left 1054–1056 parked rather than bringing it back. The every-minute watcher hasn't hit a selection screen since I posted that card at 15:26. Its log is empty and its state file is blank, so there's nothing new to record. The two open items stay open:
-- a real Esc on a selection screen;
-- the sign-in expiry warning.
+I started the cloud jobs for frames 1072, 1079 and 1080. Nothing is finished or public yet, and both cloud waits are registered.
 
-I closed the inbox line. If a selection screen turns up, the watcher will log the Esc and I'll add it to that card.
+**Frame 1072 (Simple-mode voices):**
+- The helper found 6 voices missing. I added 3 more for the red-five tiles. Their text is "red five" but the voice says plain "five", so the two don't match. That makes 9 lines added to the voice script on main.
+- The cloud started building them at 16:42. The cloud only makes voices that don't exist yet, so no existing voice gets rebuilt.
+- The 9 voices add about 50KB. The voice store is at 827MB of 1024MB.
+- I'll publish them only after frame 1076's check (turn the voices back into text and compare with the script), then do the game version.
+- The red-five tiles still play plain "five" until a one-line game fix goes into that version.
+- For the round phone button to use Simple mode, you need to add a header to your iPhone shortcut. I'll put the exact header on the 1072 card.
 
-I'm still waiting on the two helper agents: the v1647 fixes, and the 1072 voice-clip list.
+**Frames 1079 and 1080 (mining):**
+- I started mining with the word 止まり at 16:33.
+- Frame 1080 then asked to switch to three topics first. At 16:38 I put the stop signal on main; it ends the 止まり run and keeps everything already found.
+- Once it has stopped, I'll start the three topics: the reply panel, the hand attack/defence judge and the Genbaneko incident.
+- After that, 止まり runs once more to the end.
+- I won't start the second, scoring pass until you say so.
+
+**Frame 1051 (v1647, the Genbaneko incident rebuild):** still failing the cloud check and not deployed. The public version is still 1645. A helper is fixing the screen overflow and updating the tests to the new notebook flow, and I'll fix forward as v1648.
+
+**Other new frames:**
+- Received 1076, 1077, 1078, 1081 and 1082.
+- A helper is counting why the video summaries stopped growing (frame 1082).
+- 1081 (sharing work between the first and second PCs) goes after 1062, and stays off until you say "入れて".
+
+The two research tasks are back on the second PC's queue. The parked 1054–1056 job stays parked, because no selection screen has come up to test a real Esc on.
+
+**Still open (17):**
+1. 1051: v1648 fix, then deploy.
+2. 1072: publish the voices, then the game version.
+3. 1079/1080: start the three-topic run once 止まり stops, then report the counts.
+4. 1076: voice-to-text check.
+5. 1063: 12-26 morning sheet, the third PC's log-collection script, and testing the message-text fix.
+6. 1066 and 1065: the third PC's alive signal and its panel row.
+7. 1073: the every-minute watcher stalls.
+8. 1062: the first and second PCs repair each other.
+9. 1081: sharing work between the first and second PCs.
+10. 1082: video summaries (helper running).
+11. One panel release: 1058, 1059, 1060, 1065 and the first part of 1052.
+12. 1067/1068 watch button, and 1069/1070 cat crossing.
+13. 1061: miscellaneous fixes.
+14. 1074 and 1075.
+15. 1077 and 1078.
+16. Leftovers: the rest of 1054–1056, plus 1057, 1053, the rest of 1052, 1039, 998 and 1017.
+17. Your answer on the 1071 card, which is not started until you reply.
