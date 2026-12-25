@@ -1,15 +1,29 @@
-刻: 2026-12-25 18:03:50
+刻: 2026-12-25 18:31:08
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-Panel v379 isn't pushed yet. Its static check ran on my copy with 150 checks passing and 7 failing. The failures look like they come from my copy, not the draft. One says outright that a picture file isn't there. Most of the others name checks the new panel changes don't touch.
+The game is public at v1650, so the redone Genbaneko incident is live. Its card is on the bridge, but frame 1051 isn't closed in the ledger yet. Closing needs an independent check, which is running now.
 
-To make sure, I'm running the same check on the current live version, v378, set up the same way. If v379 has no failures that v378 doesn't, I'll push v379. That comparison is due about 18:12.
+**Panel v379:** the first push was rejected because the word-dig runs had moved main. I rebuilt the commit on the new main and it's pushing again, due about 18:40. The same commit adds `reports/w1051-atarashii-ji.md`, the full new incident text the 1051 card points to.
+- On my local copy, v379 failed the same 6 static checks as the live v378 and stopped at the same missing file, so it adds no new failures. The checks after that stop didn't run here; the cloud check runs the full panel check after the push.
+- One fix while rebuilding: the draft panel file had Windows line endings and the repo uses plain ones. Rebuilding from the draft's parts with plain endings gave the same panel file.
 
-I've marked the helper hand-backs and the failed-check notice as handled in the inbox.
+**1039, second PC:** the independent check found one real flaw. The phrase "limit reached" also matched the API rate-limit error, which must still count as a failure. I removed it, re-checked the parse and sent it (commit `0570f51`).
 
-Still running:
-- **v1650 cloud check:** due about 18:25. A pass makes the public game version move up.
-- **1039:** a helper is putting the two second-PC fixes into a copy of its script.
-- **1089:** a helper is drafting the breakdown lookup table.
-- **1087:** the third PC self-updater, due before 03:00.
-- **1080:** the word-dig run, due about 19:30.
+**1087, third PC self-updater:** the independent check failed two points, and the helper that built it is fixing both.
+- If `ima.txt` gets corrupted, an older signed bundle could still install. The fix makes the current version number come from every record the third PC keeps, not just `ima.txt`.
+- The morning sheet assumed the USB was already prepared. It's being rewritten so you copy the files yourself, from a folder I'll stage on this PC.
+
+The signing order, the files allowed to run, the self-rollback, PS2.0-safe code and keeping the private key out of the kit all passed. Still due before 03:00.
+
+Two more things from 1087:
+- One helper test made a single real read request to GitHub and got 404. It sent nothing, but the report had said the tests stay off the network; I've asked the helper to fix the test or record it.
+- The helper briefly named a function `Rd`, which PowerShell runs as delete. It pointed at a file that didn't exist, so nothing was removed, and it renamed the function at once.
+
+**1052, conversation IDs and video links on the public repo:**
+- Conversation IDs: one is in the main `state.json` and one in the second PC's alive file.
+- Video links: 905 lines in the summary file.
+- The duplicate check keys only on local records, so dropping the links from public copies won't break it.
+- Neither rules folder exists yet.
+- A helper is drafting the changes to the scripts that write these files. For the panel's remote button, I chose to point it at the general Claude Code session list instead of a specific session. It still opens remote; it just takes one more tap.
+
+**1089:** the lookup table draft has 25 rows. Only 5 are marked "正解" because a fix was seen to work; the other 20 are "見込み" and never used automatically. It matched 26 of 26 fake cases. On 64 past records it matched 43, missed none and said "unknown" for 21. Those past records were labelled by the same helper that built the table, so they still need re-labelling by a different hand.
