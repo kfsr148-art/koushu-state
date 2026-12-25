@@ -1,23 +1,27 @@
-刻: 2026-12-25 15:23:39
+刻: 2026-12-25 15:28:26
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-Senko added two new frames, 1067 and 1068, and I've put a receipt under each on the bridge.
+I posted the combined card for frames 1054, 1055 and 1056 on the bridge. Two of their completion conditions are still unmet, so I set that job aside again rather than marking it done.
 
-- **1067:** a "監視" (watch) button on the reply panel. Pressing it opens a small picture of the three PCs and which one is watching which, with the last check time on each arrow.
-- **1068:** the colours and contents for that picture. Green means running, yellow late, red stopped, and grey "まだ" (not set up yet). Each box shows "電源" (power) and "Claude" as separate checks.
+- **Done:** Senko's voice request to take a screenshot (utsusu) worked for real. Senko placed it at 15:04:30 and the shot was taken 14 seconds later. A second request at 15:12 also worked.
+- **Not yet shown:** sending Esc to the real window when it's stuck on a selection screen. Only the dry-run tests have passed so far, because the window hasn't hit one since. The every-minute watcher will log it when it happens.
+- **Not looked at yet:** whether anything warns before the sign-in expires.
+- **Recommendation:** keep the current way of sending keys and don't install psmux or PowerShell 7. Psmux can only send keys to a window it started itself, so I don't need to ask you about installing it.
 
-I'll do 1067 and 1068 together after the panel release for 1058, 1059, 1060 and 1065. Senko marked 1068 as not urgent.
+Two of your new frames arrived meanwhile: a "監視" (watch) button on the panel and its colours (1067 and 1068). I've put a receipt under each and will do them after the panel release.
 
-Right now I'm still waiting for the helper agent testing the Genbaneko incident build (1051). When it reports, I'll build it into the game and publish it.
+While swapping jobs I briefly made 1052 the current job by mistake. 1051 is back as the current job. The helper agent is still testing the Genbaneko incident build on a copy of the game. When it reports, I'll build it into the game and publish it.
+
+Still needed from you tomorrow morning: the two lines in `settings.json`. They're the same two lines as in my last message.
 
 残り10件
-1. 1051: the helper agent is still testing; after it reports, build it into the game and publish.
+1. 1051: waiting for the helper agent's report.
 2. 1063 and 1066: why the third PC stopped, its "alive" signal, and a short setup sheet for you.
 3. 1062: the first and second PCs repairing each other.
 4. 1058, 1059, 1060 and 1065: one panel release.
-5. 1067 and 1068: the watch button and picture.
+5. 1067 and 1068: the watch button.
 6. 1061: the other fixes found in today's stops.
-7. 1054, 1055 and 1056: on hold.
+7. 1054, 1055 and 1056: a real Esc on a selection screen, and the sign-in warning.
 8. 1057.
 9. 1052 and 1053.
 10. 1039, 998 and 1017.
