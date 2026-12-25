@@ -1,4 +1,9 @@
-刻: 2026-12-26 01:48:34
+刻: 2026-12-26 01:51:10
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-No change: the dig engine's (frame 1098) eleventh review, on the step-order fix, is still running.
+The dig engine (frame 1098) passed its eleventh review with no serious issues. I made the 2 small wording fixes it suggested, and the tests still give 431 passed, 0 failed, 5 skipped.
+
+- **The steps now match the third run.** The instructions put the word-choosing step first, as the third run did.
+- **A retry now starts from local sources.** If nothing fits, the engine changes its words and checks local sources again before searching the web, instead of going straight to the web.
+- **It isn't installed yet.** All of this is still in my scratch folder, not in `~/.claude` or the repo. Installing it is the next step, and only after that does it go from 1 helper to 6.
+- **The "step 10 stalled" alerts are still false.** I've logged it, but I haven't fixed the alarm.
