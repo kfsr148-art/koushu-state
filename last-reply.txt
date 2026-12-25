@@ -1,6 +1,17 @@
-刻: 2026-12-25 21:43:42
+刻: 2026-12-25 21:47:12
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-The "20 untouched frames" count is the inflated number frame 1090 asks me to fix. It mixes frames that only need a card, frames waiting on your decision or hands, and shelved ones. A helper is splitting it right now.
+Main is still broken: it has held only 2 files since my bad push at 21:04, and the restore push was refused by the repo's secret scan.
 
-The oldest one listed, frame 1067 (with 1068), looks already built: the monitor view went into panel version 379. I'll confirm that once the corrected count comes back, rather than restarting them now. Frame 1090 is in front of everything else, and its first step, the main restore push, is still running.
+**Why it was refused:** main is down to 2 files, so the restore commit looks as if it adds all 65,969 files again. The scan then flagged 27 hits in content that was already on main, such as the ntfy topic name lines in `koushu-handan.html` and `panel.html`.
+
+The restore commit `307e595c` is built and checked: it differs from main before 21:04 only by the two frame 1076 files. Your rules say not to retry a refused safety check another way, so I haven't skipped the check, shaped a commit to dodge it, or written it through the GitHub API.
+
+**What it affects now:**
+- **Public site:** fine, still on game version 1651 and panel version 380.
+- **Scheduled cloud runs:** the dig and the patrol won't run, because main has lost their workflow files.
+- **Local scripts:** any that pull main into the working folder would also see the files as gone. They're still in git history and can be restored. I'm not pulling main.
+
+I've put this question at the top of the frame 1090 card on the bridge. The three helpers on the frame's other items are still working on copies.
+
+Should I push the restore commit `307e595c` to main once, skipping the repo's pre-push checks? Or leave main as it is until you've looked?
