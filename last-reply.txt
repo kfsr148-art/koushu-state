@@ -1,8 +1,6 @@
-刻: 2026-12-25 21:06:45
+刻: 2026-12-25 21:07:54
 件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-Main is at `52c4baab`, not my frame 1076 commit `c4c690b`. Either the push is still running, or main moved on while I was building the commit and the push will be rejected. I'll know when the background push finishes. If it was rejected, I'll rebuild the commit on the new main and push again.
+I gave the second PC another read-only research task, for frame 1076. It asks how well the free speech-to-text model can catch a single misread word in a synthesized Japanese voice. It also asks whether the model tends to "correct" an unusual mahjong term back to the script, which would hide exactly the misreads we want to catch. That's two tasks in its queue now.
 
-The 1076 helper's draft is marked handled. Its two files are in the commit waiting to land.
-
-Frame 1039, next in the queue, only needs its ledger row closed; its card has been on the bridge since 18:32. I'll do that after the push is sorted.
+The frame 1076 push is still running in the background. When it finishes I'll check main, then start the cloud voice check.
