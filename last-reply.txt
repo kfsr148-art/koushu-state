@@ -1,14 +1,9 @@
-刻: 2026-12-26 01:08:18
+刻: 2026-12-26 01:10:43
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-The dig engine (frame 1098) rework is in, and its seventh review is running. This version can't be given a file path at all:
+No change. The builder is still on the dig engine's (frame 1098) temporary-file fix.
 
-- **New files:** it never creates one on its own. Those fixes always ask you first.
-- **Settings:** the only thing it can change on its own is one whole number in its own settings file, at a fixed location.
-  - That value must still be what the fix expects.
-  - The new value must be in range.
-  - It checks again right before writing, and writes nothing if anything doesn't line up.
-- **Tests:** 406 pass and none fail. This includes every path trick the last review raised: short names, `:`, `NUL`, trailing dots, workflow and skill paths, and `koushu-handan.html`.
-- **For real, nothing is fixed without asking you.** The only setting allowed is a test one, and the real settings file doesn't have it. I've left it that way (the safe side) rather than adding real settings to the allowed list.
-
-The stalled-step alarms keep firing for frame 1102, which is already closed. I've ticked them off.
+The other waiting frames still need one of these:
+- **Main:** your push of commit 307e595c.
+- **Third PC:** you running `naoshi.cmd` there.
+- **Set times:** later this morning.
