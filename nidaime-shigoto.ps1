@@ -251,8 +251,10 @@ function Remove-Name([string]$n) {
     [IO.File]::WriteAllText($f, $body, $U8)
   }
 }
-function Soto-Ochi([string]$why) {
+function Soto-Ochi([string]$why, [switch]$NoCount) {
   $n = $script:held
+  # w1039 (b): a usage limit is not one of the 3 outside falls: no '#soto' line, the name goes back
+  if ($n -and $NoCount) { $script:outcome = 'limit'; Log ('limit wait, not counted ' + $n + ': ' + $why); Remove-Name $n; exit 0 }
   if (-not $n) { Log ('soto-ochi ' + $W_SOTO + ' (no paper held): ' + $why); exit 0 }
   if ($script:inSoto) { Log ('soto-ochi ' + $W_SOTO + ' again while writing ochita ' + $n + ': ' + $why); Remove-Name $n; exit 0 }
   $script:inSoto = $true
@@ -1039,6 +1041,9 @@ try {
     #   (6) does not put an out.txt that is older than this file.
     try { [IO.File]::WriteAllText($toFile, ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $why + "`r`n"), $U8) }
     catch { Log ('timeout.txt write failed ' + $pick + ': ' + $_.Exception.Message) }
+    # w1039 (a): timed out with the network gone -> an outside fall (Measure-Net: up to 45 s)
+    $nw = Measure-Net
+    if ($nw -match 'fail|not back|no value|not measured') { Soto-Ochi ('timeout and net: ' + $nw + ', ' + $why) }
     $script:outcome = 'timeout'
     Log ('timeout ' + $pick + ' ' + $why + ': kekka not written, left in done' + $(if ($isRetry) { ' (2nd time)' } else { ' (for the retake)' }))
     exit 0
@@ -1061,7 +1066,9 @@ try {
         catch { Log ('timeout.txt write failed ' + $pick + ': ' + $_.Exception.Message) }
       }
     }
-    Soto-Ochi ('word "' + $w7 + '" in out/err, ' + $(if ($why) { $why } else { 'exit ' + $code })) }
+    # w1039 (b): a usage limit (word of the table AND a limit phrase in out/err) is not counted
+    $lim = ($w7 -match '(?i)limit|reset') -and (($ans + "`n" + $errTxt) -match '(?i)usage limit|limit reached|hit your limit|(session|weekly|5-hour) limit')
+    Soto-Ochi ('word "' + $w7 + '" in out/err, ' + $(if ($why) { $why } else { 'exit ' + $code })) -NoCount:$lim }
   if ($why -or $code -ne 0 -or -not $ans.Trim()) {
     if (-not $why) { $why = 'exit ' + $code + $(if (-not $ans.Trim()) { ', empty answer' } else { '' }) }
     $text = $head + $W_OCHITA + ': ' + $why + "`n"
