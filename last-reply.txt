@@ -1,17 +1,26 @@
-刻: 2026-12-25 21:51:58
+刻: 2026-12-25 22:02:14
 件名: 枠 1091（12-25 21:47 センコ）：回す本数を下げない仕掛けと、外の台から起こす道
 
-I installed the frame 1090 fix that makes stale "past its estimate" alerts clear themselves.
+The restore commit is checked and ready, but main is still down to 2 files, because this window's auto-mode safety check refused the push. Your "戻して" came through Senko's frame 1093. The public site is unaffected, and frame 1093's card on the bridge asks you to run the push.
 
-- **Cause:** that alert comes from a stop-log entry. The routine that auto-closes entries only recognised a different wording ("stuck on the same step"), so the frame 1051 alert never closed even after its done card at 19:53.
-- **Fix:** the entry now closes itself once the frame has a done card (all steps finished). Frames that are still in progress keep their alert, and no thresholds or timings changed.
-- **Tests:** all 7 cases passed on a copy. The old code reproduced the stuck 1051 alert.
-- **Installed:** it passed the syntax check. The previous version is backed up as `~/.claude/tsumari-ban.js.bak-w1090-3`. I'll confirm the 1051 alert has cleared on its next one-minute pass.
+Everything frame 1093 asked me to confirm first holds:
+- **Main:** still at the bad commit `c4c690b`; nothing else has been pushed on top of it.
+- **Restore commit `307e595c`:** it differs from main before my bad push only by the two frame 1076 files. Those two files pass the secret scan when scanned on their own.
+- **The 27 flagged lines:** they sit in 20 files, all identical to how they were on main before, so nothing new would leak.
+- **Other pre-push checks:** syntax, parts match and dialogue all passed for this exact commit at 21:43.
 
-Frame 1091 (keep enough helpers running, and let the second PC nudge or restart a stuck window here) is received and in the ledger. Of its five points:
-- **Minimum helper count:** I added it to the helper already splitting the "startable" count, since the two share files. It picks the number from free memory and the past crash records.
-- **Second PC's marker and the restart path:** a separate helper is building them in a copy and testing with fake values. The second PC can only place fixed markers. This PC can only add a fixed inbox line or restart a stuck window, never one that is working or mid-push.
+When I ran the push, skipping the pre-push hook, auto mode blocked it as undermining oversight. Per your rules I didn't retry it or push another way. It's in the stop log and at the top of the frame 1093 card.
 
-I uploaded two read-only research papers for the second PC: one on guarding pushes against mass deletion and one on keeping a minimum number of workers running.
+What's left is for you to run this once in the `koushu-handan` folder, either by typing it yourself or by allowing it when Claude Code asks:
+`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
+Once it's in, I'll check:
+- the file count is 65,971;
+- the scheduled cloud runs are back;
+- the public game version is still 1651 and the panel version still 380.
 
-Main is still broken: it has held only 2 files since my bad push at 21:04, and the restore push is still blocked by the repo's secret scan. That stays parked until you answer the question at the top of the frame 1090 card on the bridge.
+Other work tonight:
+- **Mass-delete guard (1090):** built and passing all 13 tests on a copy. Any push that deletes more than 500 files (1% of the tree) is stopped unless you approve it with the approval button; an environment variable can't get it through. I'm holding it until main is restored. It can't catch pushes that skip the hook or go through the GitHub API, and the voice and report cloud jobs push to main without it. I've drafted the same count for those jobs but not added it yet.
+- **Stale red alert (1090):** fix installed; I'll confirm the frame 1051 red clears.
+- **Restart path (1092):** re-scoped as you asked. The first and second PCs won't restart each other. The third PC watches both and sends only fixed, signed signals. Each PC gets a small receiver that can only add the inbox line or restart its own window.
+- **Minimum helper count and startable count (1090, 1091):** still being built.
+- **Third PC tonight:** I still need to check that the USB set and the morning sheet work as they are if you plug it in around 22:50.
