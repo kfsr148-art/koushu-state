@@ -1,0 +1,16 @@
+# yousu.ps1 の字（UTF-8）。画面に一行ずつ出る。
+ALL_OK=三代目の様子：つまずきは見つからなかった
+SHEET=様子の一枚：
+NG_ADMIN=つまずき：管理者で開かれていない（ireru.cmd を右クリック→「管理者として実行」）
+NG_SP1=つまずき：Windows 7 の Service Pack 1 が入っていない（TLS 1.2 の直しが入らない）
+NG_DISK=つまずき：C ドライブの空きが 1GB を切っている
+NG_WIFI=つまずき：今 Wi-Fi に繋がっていない（右下の電波の印から家の Wi-Fi に繋ぎ、「自動的に接続する」に印を付ける）
+NG_TLS_DOTNET=つまずき：.NET 3.5 が TLS 1.2 を知らない（.NET 3.5.1 の更新 KB3154518 を含む更新が要る。honnin.md の「TLS」の段）
+NG_NET=つまずき：外へ一つも繋がらない（Wi-Fi か家の網）
+NG_CERT=つまずき：証明書を信じられない（時計のずれか、ルート証明書が古い。honnin.md の「証明書」の段）
+NG_TLS_CHANNEL=つまずき：TLS 1.2 で話せない（一回目の押しで直しを入れた後なら、パソコンを一度再起動してからもう一度押す）
+NG_HTTPS=つまずき：GitHub か ntfy のどちらかに繋がらない（yousu.txt の net_ の行を見る）
+NG_CLOCK=つまずき：時計が 2 分を超えてずれている（一回目の押しで合わせる。直らなければ日付と時刻の設定で「インターネット時刻」）
+NG_CRD=つまずき：Chrome リモート デスクトップのホストが入っていない（gamen-michi.md）
+NG_CRD_STOPPED=つまずき：Chrome リモート デスクトップのホストが動いていない（gamen-michi.md）
+NG_BLOCKED=つまずき：台本が止められている（セキュリティの入れ物が powershell を止めている見込み。honnin.md の「入れ物」の段）
