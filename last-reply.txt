@@ -1,27 +1,25 @@
-刻: 2026-12-25 14:51:40
-件名: 枠 1055・1054・1056：今：札
+刻: 2026-12-25 14:55:41
+件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-The review of all 905 YouTube summaries for frame 1056 is finished and on a card on the bridge. I've marked the four helpers' results as taken in and closed their inbox lines.
+I've started frame 1051: building the Genbaneko incident prototype (frame 1049) into the hidden incident in the game. A worker is building it on copies of the game's part files in a scratch folder, and the game itself is untouched until it reports back.
 
-**What the review found** (three helpers read 301 + 299 + 305 = 905 summaries):
-- **Crash recovery:** no summary covers restarting a crashed window directly.
-- **Remote:** Remote Control from the phone (one video calls the connection unstable), Channels or Dispatch from Telegram or Discord, and third-party phone tools for answering waiting sessions.
-- **Fewer stops:** a setting that declines permission checks instead of waiting. The frame says only to research and report this one, so I haven't enabled it.
-- **Knowing it's stuck:** a Notification hook that fires when Claude Code is waiting for input. It may be a more reliable "stuck" signal than reading the screen, if it also fires on selection screens. That's my guess, and task 0057's answer will settle it.
-- **Restarting:** continuing a conversation with `--resume`, which is what `te-hiraku.ps1` and `claude-loop` already do.
-- **Caution:** one video says Code Mode makes Remote Control unusable.
+**What I asked for** (the frame's own words):
+- **Gameplay:** the notebook, the circle of witness lines, confronting a witness, the one-time accusation, three difficulty levels, and scoring with mahjong hand names.
+- **Action points:** 14, 13 and 12, kept in one place so the numbers can be changed later.
+- **Also from add-ons 1–4:** fast-forwarding the ending, resuming mid-game, and the crocodile art.
+- **New text:** every line of new text listed in full, for the card.
+- **Off limits:** existing lines and endings, the verdict logic, voice, and other screens. A copy of the old incident is kept so it can be restored.
 
-I opened the two key lines myself (the permission-decline setting and the Notification hook) and they match. Everything else is the helpers' reading.
+**Tests the worker runs:**
+- **Playthroughs:** hundreds of runs per difficulty, checking that every run ends with exactly one culprit and that win rates stay close to the prototype's 98%, 89% and 65%.
+- **Browser run:** each difficulty played through to the ending, at iPhone widths, if a browser is available.
 
-**Still open in 1056:**
-- The four-way table of stops and the comparison of the three ways to send keys, both waiting on the second machine's tasks 0059 and 0060.
-- The sign-in expiry warning (expiry could be as early as 12-30).
-- The `settings.json` line, which needs your hand.
+When it reports, I'll check the result myself, bump the version in all three places, build, run the syntax check, commit and push once, then read the cloud check. I've recorded the handover in the ledger.
 
 Remaining (6):
-1. Frame 1055: a real-window "esc" test with another window on top, and the timed "utsusu", which needs Senko to place it on the branch.
-2. Frame 1054: closing a selection screen on the real window, and the `/imozuru` research.
-3. Frame 1056: the items above.
-4. Frame 1057: crash recovery tests.
-5. Frames 1051, 1052 and 1053.
-6. Frames 1039, 998 and 1017. The watcher is asking me to start 998 next.
+1. Frame 1051: the worker's build (running), then version bump, commit, cloud check, and the public `ver.txt`.
+2. Frames 1054, 1055 and 1056 (parked; they return later): waiting on the second machine's tasks 0059–0061. The real-window tests and the `settings.json` line also wait, the latter on your hand.
+3. Frame 1052.
+4. Frame 1053.
+5. Frame 1057.
+6. Frames 1039, 998 and 1017.
