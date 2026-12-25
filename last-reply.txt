@@ -1,13 +1,17 @@
-刻: 2026-12-26 06:36:53
+刻: 2026-12-26 06:42:57
 件名: 【型：急ぎ】おかしい動き：枠 1090 が同じ段に居続け（本人の押し待ちを詰まり番が数えていた）
 
-急ぎの直しは済み、札も出しました（VAIO 06:4x）。受信箱の未処理は0件です。会話を切る印も書いたので、手すきになれば常駐が会話を切って次へ進めます。
+The urgent fix for frame 1090 (the watcher wrongly flagging it as stuck) is finished and the change is in, but its report isn't written yet. The previous session's verifier result was lost when the conversation was cleared, so I've started the verifier again. It's still running.
 
-- **元**：詰まり番（`tsumari-ban.js`）は、今の段が [雲] でも雲待ちが立っていなければ「同じ段に居続け」と数えていました。1090 の [雲] は雲の走りではなく、あなたの戻しの押し（枠 1093）待ちでした。
-- **直し**：残りの段が [雲]・[決] だけで、そのどれかに「本人」か「人手待ち」とある時は、居続けと数えないようにしました（`tsumari-ban.js:322-324`）。直す前の写しを取り、構文検査を通しました。作り値の4つの形で、鳴る形と鳴らない形を見ました。裏取りも4項目すべて合格です。ただし差の確かめは本物の diff ではなく、行と字の数と前後の目視によるものです。
-- **残る怖れ**：段の字に「本人」と入った [決] が一つあるだけで、登録し忘れた本物の雲の詰まりまで、時間の天井なしに黙ってしまいます。今までの台帳では、この組は 1090 だけでした。塞ぐなら、黙る長さに6時間の天井を付ける形を推します。これは次の回に回しました。
-- **選ばなかった所**：「預けが全部脇だと park できない」作り（`job-sync.js`）も、1090 が今の仕事に居座った元の一つです。ただ台帳の核なので、触らない側を取りました。
+When it comes back:
+1. I'll write the report for the urgent fix with card-out.
+2. I'll pick frame 1090 back up from where it was paused.
+3. I'll hand the waiting frames to helpers in groups that don't touch the same files:
+   - the reply panel: 1067, 1068, 1069, 1070, 1080
+   - the 現場猫 incident: 1083, 1085, 1086
+   - documents: 1081, 1082, 1089
+   - the main game file: 1074
 
-【本人へ一行】koushu-handan の倉で、枠 1093 の札にある `git push --no-verify origin 307e595c…` を打ってください。
+Left: 3. Waiting on nothing from you.
 
-残り5件：1. 枠 1093 の戻しの押し（あなたの手待ち） 2. 枠 1065・1067・1076・1090・1094 の続き（戻しの後） 3. 順番待ちの橋の枠 22件 4. 詰まり番の黙る長さに6時間の天井を付ける 5. 本体に一時だけ出た書きかけの元を調べる
+**One thing for you:** please run the main rollback push for frame 1093. The command is the one line in that frame's report.
