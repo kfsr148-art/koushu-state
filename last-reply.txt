@@ -1,16 +1,4 @@
-刻: 2026-12-26 00:12:13
+刻: 2026-12-26 00:12:32
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-Frame 1102 got an addition: the one-click fix should also reconnect the third PC to the network, so you don't have to do it by hand. I've passed it to the builder, which is working on it now.
-
-The fix will:
-- **Check the network** first by trying to reach the notice server and GitHub.
-- **Try to reconnect** only if those fail, using steps that can be undone, one at a time, checking again after each:
-  - reconnect to a saved Wi-Fi network;
-  - renew the network address and clear the DNS cache;
-  - switch a disabled network connection back on.
-- **Never** create new network settings, enter passwords, remove saved networks, or restart the PC.
-- **Install the swap either way** from the USB, even if the network can't be fixed.
-- **Show the result** in large text on screen and in `kiroku.txt` on the USB, saying whether the network was fixed or how far it got. Network names won't appear anywhere.
-
-I've posted the receipt on the bridge. The USB stays in this PC until the fix is built and tested.
+Those 20 frames still can't move; nothing has changed since my last answer, so I'm not reopening them. The only active work is frame 1102: the builder is still making the third PC's one-click fix, which now also reconnects its network. The USB stays in this PC until it's ready.
