@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1055・1054・1056：今：hiraku と段（Esc→開き直し→ntfy）
-sNow: hiraku と段（Esc→開き直し→ntfy） (4/6)
-mikomi: 40分 開始 14:09 書いた 14:30 終わり 14:39
-omoteEnd: 14:39 (今の仕事 残り2段（始まり 14:09・見込み 40分（14:30 に書いた））・順番待ち 3件はまだ始めていないので見込みに入れない（参考：一件 8分＝直近24時間の12枠の中央値）・見込みと実測の比 4.47（直近24時間 2組・参考：…)
+subj: 枠 1055・1054・1056：今：札
+sNow: 札 (5/6)
+mikomi: 40分 開始 14:09 書いた 14:35 終わり 14:38
+omoteEnd: 14:38 (今の仕事 残り1段（始まり 14:09・見込み 40分（14:35 に書いた））・順番待ち 3件はまだ始めていないので見込みに入れない（参考：一件 8分＝直近24時間の12枠の中央値）・見込みと実測の比 4.47（直近24時間 2組・参考：…)
 uraEnd: なし (下請け 0本（1本 3.3分＝直近24時間 170本の中央値）・雲 0本)
 rl: s 42% sr 14:40 w 9%
 fable: 0% リセット 12/28 20:00（API 13:46）
 card: 12/25 14:29:21 🪟 届いた先の食い違い：合図と受領（6分） / 🪟 届いた先の食い違い：合図と受領（6分）
 ura: 下請け動作0／直近 14:24 Trace where … 終、08:40 996・997 の 4 … 終、08:33 996・997 のパネル… 終／雲 走り0・直近 11:39 止まりの鈴 成功、09:59 公開の後の試し 成功、09:52 雲で回す 成功
-reply: 2026-12-25 14:32:22 枠 1055・1054・1056：今：hiraku と段（Esc→開き直し→nt…
-replyBody: I've finished frame 1050 and the urgent part of 1055. You can now unstick the window by voice: Senko writes a short line to `senko/te.txt`, and the resident watcher acts on it even if the window is fr
+reply: 2026-12-25 14:36:07 枠 1055・1054・1056：今：札
+replyBody: The "hiraku" voice command now works. Senko can write "hiraku" in `senko/te.txt`, and the watcher ends the stuck claude in your Claude Code window. `claude-loop` then reopens it in the same window on 
 wait: 3
