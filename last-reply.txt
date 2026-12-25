@@ -1,11 +1,11 @@
-刻: 2026-12-25 18:53:56
+刻: 2026-12-25 18:58:33
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-Frame 1039's card is on the bridge, but its ledger row still reads "not done". `ledger-close.js` with a 1039 note logged nothing and closed nothing. That row is why the watcher keeps asking me to start 1039; I'll find the right way to close it on the next turn. I haven't edited the ledger by hand.
+I added read-only task 0072 to the second PC's queue (commit `7c17264`). It looks up what a Windows 7 machine on PowerShell 2.0 needs to download over TLS 1.2 and check SHA-256 signatures. The fetch and signature check in the third-PC updater depend on both, and neither has been confirmed yet. The answer should show what could still fail at tomorrow morning's install.
 
-The `job-sync.js split --nosplit` note for frame 1051 is recorded: v1650 is public, and the v1651 gap fix is with a helper. That changes one 8.6 MB file, so it can't be split.
+I marked that inbox line done, plus the older add-a-paper reminders and the two 18:51 notices.
 
 Still running:
-- **v1651:** the fix for the 4px cover-button gap. The same helper drafts it and re-measures the layout.
-- **Panel v380:** its static check finishes about 19:00, then I push it. The `state.json` address change goes in after v380 is public.
+- **v1651 fix:** the fix for the 4px gap between the game's cover buttons. The helper also re-measures the layout.
+- **Panel v380:** the static check should finish about 19:00. I push v380 after it, then switch `state.json` to the general Claude Code address once v380 is public.
 - **Word-dig run:** due about 19:30.
