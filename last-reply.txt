@@ -1,18 +1,14 @@
-刻: 2026-12-25 15:28:26
+刻: 2026-12-25 15:29:51
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I posted the combined card for frames 1054, 1055 and 1056 on the bridge. Two of their completion conditions are still unmet, so I set that job aside again rather than marking it done.
+I added two read-only research tasks to the second machine's queue, so it has 2 waiting again:
 
-- **Done:** Senko's voice request to take a screenshot (utsusu) worked for real. Senko placed it at 15:04:30 and the shot was taken 14 seconds later. A second request at 15:12 also worked.
-- **Not yet shown:** sending Esc to the real window when it's stuck on a selection screen. Only the dry-run tests have passed so far, because the window hasn't hit one since. The every-minute watcher will log it when it happens.
-- **Not looked at yet:** whether anything warns before the sign-in expires.
-- **Recommendation:** keep the current way of sending keys and don't install psmux or PowerShell 7. Psmux can only send keys to a window it started itself, so I don't need to ask you about installing it.
+- **0064 (frame 1063):** how to keep the third PC from sleeping when its lid is closed or it's unplugged. It also asks what goes wrong when the date jumps back after a power loss: security certificates, git, and scheduled tasks.
+- **0065 (frame 1066):** whether three PCs each writing an "alive" signal to GitHub every few minutes would hit GitHub's limits. It also asks for lighter ways to do it.
 
-Two of your new frames arrived meanwhile: a "監視" (watch) button on the panel and its colours (1067 and 1068). I've put a receipt under each and will do them after the panel release.
+The watcher has flagged frame 1051 as 327 minutes past its 32-minute estimate. It isn't actually stuck. It arrived at 09:29 and kept waiting while the urgent frames (1050, 1054, 1055, 1064) went first. The helper agent is now testing the Genbaneko incident build on a copy of the game. When it reports, I'll build it into the game and publish it.
 
-While swapping jobs I briefly made 1052 the current job by mistake. 1051 is back as the current job. The helper agent is still testing the Genbaneko incident build on a copy of the game. When it reports, I'll build it into the game and publish it.
-
-Still needed from you tomorrow morning: the two lines in `settings.json`. They're the same two lines as in my last message.
+Still needed from you tomorrow morning: the two lines in `settings.json`. They're the same two lines as in my earlier message.
 
 残り10件
 1. 1051: waiting for the helper agent's report.
