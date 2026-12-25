@@ -1,11 +1,12 @@
-刻: 2026-12-25 19:54:59
-件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
+刻: 2026-12-25 19:58:44
+件名: 枠 1052（12-25 09:3x センコ）：公開の置き場に出ている会話の番号と動画のリンクを外し、決まりの置き場を決めたとおりに入れる
 
-Frame 1051 is now closed in the ledger, and its card is on the bridge.
+Frame 1052 is mostly done, but session IDs will keep landing in the public `state.json` until tomorrow morning.
 
-- **Second PC:** its queue was empty again, so I added two more read-only research tasks.
-  - **0076:** why ntfy notices reach the phone late or not at all, and how the sender can confirm a notice went out.
-  - **0077:** a list of PowerShell 5.1 features that don't work in PowerShell 2.0. The third PC runs 2.0, and its update scripts were only tested on 5.1.
-- **Frame 1072, the Simple-mode voices:** a read-only helper is going through the frame's conditions against the saved records. It will report which conditions pass and which evidence is missing, and then I write the card. Those voices already went public with v1650.
+**Session IDs:** the new `inbox-watch.ps1` is in place, but the running watcher still has the old one loaded. It started at 14:01, and the public `state.json` written at 19:55 still holds the session ID. I didn't restart the watcher: I didn't start it, and launching a new copy makes the new one shut down the running one. It loads the new version at the next logon, normally after the 05:30 reboot, so new IDs keep appearing in the public file until then.
 
-The "止まり" dig for frame 1080 is still running, due about 20:30.
+**Rules folders:** this is the last item. The frame says rules that only matter for certain files go to `koushu-handan/.claude/rules` and `~/.claude/rules`. Safety rules and rules in your own words stay where they're always read. A helper is drafting the rule files in the scratch folder from earlier notes, without touching `CLAUDE.md` or the skills. It's also writing out how to confirm a rule actually gets read. I'll place the files after reviewing the draft.
+
+Also running:
+- **Frame 1072:** the read-only evidence check for the Simple-mode voices card.
+- **Frame 1080:** the "止まり" dig, due about 20:30.
