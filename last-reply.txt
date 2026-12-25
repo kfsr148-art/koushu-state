@@ -1,13 +1,9 @@
-刻: 2026-12-25 15:59:40
+刻: 2026-12-25 16:01:21
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I read the power settings in `secchi.ps1`. It applies them only on mains power, a choice its own comment states: "on battery it stays as it was". On mains, lid-close is set to do nothing. On battery, the PC sleeps as normal.
+I added research task 0067 for the second machine. It checks whether reading the third PC's quiet ntfy message every 10 minutes would hit ntfy's limits, how long ntfy keeps old messages, and whether those messages stay silent on your phone. That puts its queue back at 2.
 
-That was a deliberate choice when the kit was built in frame 1043, and 1063 only asks me to report the settings. So I'll list the battery case as an option in the card and leave `secchi.ps1` unchanged.
-
-**My plan for the fixed script:** put it in a new folder for tomorrow morning, not into the existing USB kit, which I've been told not to touch. I'll build that folder and the short sheet after v1647 is pushed.
-
-The v1647 commit is still slowly checking files, and I'm waiting for its finish notice.
+The v1647 commit still hasn't landed. Git is still slowly checking files, and I'm waiting for it to finish before I push.
 
 残り11件
 1. 1051: commit (running), push, cloud check, then the card.
