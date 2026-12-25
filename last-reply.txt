@@ -1,17 +1,17 @@
-刻: 2026-12-25 21:47:12
-件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
+刻: 2026-12-25 21:51:58
+件名: 枠 1091（12-25 21:47 センコ）：回す本数を下げない仕掛けと、外の台から起こす道
 
-Main is still broken: it has held only 2 files since my bad push at 21:04, and the restore push was refused by the repo's secret scan.
+I installed the frame 1090 fix that makes stale "past its estimate" alerts clear themselves.
 
-**Why it was refused:** main is down to 2 files, so the restore commit looks as if it adds all 65,969 files again. The scan then flagged 27 hits in content that was already on main, such as the ntfy topic name lines in `koushu-handan.html` and `panel.html`.
+- **Cause:** that alert comes from a stop-log entry. The routine that auto-closes entries only recognised a different wording ("stuck on the same step"), so the frame 1051 alert never closed even after its done card at 19:53.
+- **Fix:** the entry now closes itself once the frame has a done card (all steps finished). Frames that are still in progress keep their alert, and no thresholds or timings changed.
+- **Tests:** all 7 cases passed on a copy. The old code reproduced the stuck 1051 alert.
+- **Installed:** it passed the syntax check. The previous version is backed up as `~/.claude/tsumari-ban.js.bak-w1090-3`. I'll confirm the 1051 alert has cleared on its next one-minute pass.
 
-The restore commit `307e595c` is built and checked: it differs from main before 21:04 only by the two frame 1076 files. Your rules say not to retry a refused safety check another way, so I haven't skipped the check, shaped a commit to dodge it, or written it through the GitHub API.
+Frame 1091 (keep enough helpers running, and let the second PC nudge or restart a stuck window here) is received and in the ledger. Of its five points:
+- **Minimum helper count:** I added it to the helper already splitting the "startable" count, since the two share files. It picks the number from free memory and the past crash records.
+- **Second PC's marker and the restart path:** a separate helper is building them in a copy and testing with fake values. The second PC can only place fixed markers. This PC can only add a fixed inbox line or restart a stuck window, never one that is working or mid-push.
 
-**What it affects now:**
-- **Public site:** fine, still on game version 1651 and panel version 380.
-- **Scheduled cloud runs:** the dig and the patrol won't run, because main has lost their workflow files.
-- **Local scripts:** any that pull main into the working folder would also see the files as gone. They're still in git history and can be restored. I'm not pulling main.
+I uploaded two read-only research papers for the second PC: one on guarding pushes against mass deletion and one on keeping a minimum number of workers running.
 
-I've put this question at the top of the frame 1090 card on the bridge. The three helpers on the frame's other items are still working on copies.
-
-Should I push the restore commit `307e595c` to main once, skipping the repo's pre-push checks? Or leave main as it is until you've looked?
+Main is still broken: it has held only 2 files since my bad push at 21:04, and the restore push is still blocked by the repo's secret scan. That stays parked until you answer the question at the top of the frame 1090 card on the bridge.
