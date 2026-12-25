@@ -1,10 +1,15 @@
-刻: 2026-12-25 23:47:09
+刻: 2026-12-25 23:50:47
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The builder has finished the fix for the third-PC watcher (frame 1092). If its own record or lock file exists but can't be read, it now does nothing and doesn't restart anything. The 4 small points from the last review were also fixed, and all 84 tests pass. I've started a fifth independent review of the fix.
+I added two read-only papers to the second PC's queue, so it now has three waiting (0092, 0093 and 0094).
 
-I've also put a second helper on frame 1095's "dig" search. It currently counts too many things as matches, and in one earlier run more than half matched only on the word "my". The fix stops counting common short words. That work is being done on a separate copy, so the real files are untouched.
+- **0093:** has the second PC look at its own setup and write down only the shape of 4 things, not their contents or values:
+  - which values its status note can hold;
+  - whether the reopen script exists;
+  - how many conversation logs there are;
+  - what the restart-limit lock file looks like.
 
-Neither change is installed yet. The panel work is still held until main is restored. To restore it, run this in the game repo folder:
+  These are the 3 things the third-PC watcher builder said we can't see from this PC, plus the lock file's shape.
+- **0094:** looks up on Microsoft's site how PowerShell 2.0 reads boot time, running programs and free disk space. I narrowed it so it doesn't repeat paper 0091.
 
-`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
+The fifth review of the third-PC watcher and the frame 1095 word-filter fix are both still running. The panel push still needs you to restore main.
