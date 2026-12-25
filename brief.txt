@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 sNow: 公開で3行と幅320を見る (2/8)
 mikomi: 53分 開始 15:14 書いた 21:24 終わり 22:07
@@ -9,6 +9,6 @@ rl: s 13% sr 12/26 00:40 w 18%
 fable: 0% リセット 12/28 20:00（API 21:22）
 card: 12/25 21:30:34 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
 ura: 下請け動作0／直近 21:30 1065 adapt m… 終、21:28 1066 fix sil… 終、21:18 1065 panel t… 終／雲 走り0・直近 20:16 公開の後の試し 成功、20:15 自動検査と配信 成功、19:34 公開の後の試し 成功
-reply: 2026-12-25 21:24:46 枠 1065・1066：今：窓:panel-check --static・版の5…
-replyBody: I've started frame 1066 again, the reader that warns you when the third PC goes silent. A helper is fixing the weak spot from earlier tonight: the notice script reports success even when it sends noth
+reply: 2026-12-25 21:34:20 枠 1065・1066：今：窓:panel-check --static・版の5…
+replyBody: At 21:32 I broke main. The frame 1076 commit deleted almost every file in the repo, so main has held only the two new files since then. The cause: I cut the step that loads the full file list off afte
 wait: 23
