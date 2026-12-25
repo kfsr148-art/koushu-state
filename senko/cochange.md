@@ -1,15 +1,15 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-12-25 08:02（日本時間）
-見る範囲：直近90日の commit 546 件・ファイル 16 本
+書いた刻：2026-12-25 15:17（日本時間）
+見る範囲：直近90日の commit 547 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
-- panel-ver.txt → panel.html｜100%（229／229）
+- panel-ver.txt → panel.html｜100%（230／230）
 - ver.txt → koushu-handan.html｜100%（189／189）
-- panel-core.js → panel-ver.txt｜100%（164／164）
-- panel-core.js → panel.html｜100%（164／164）
+- panel-core.js → panel-ver.txt｜100%（165／165）
+- panel-core.js → panel.html｜100%（165／165）
 - serifu.txt → koushu-handan.html｜99%（163／164）
 - serifu-adv.txt → serifu.txt｜99%（162／164）
 - serifu.txt → serifu-adv.txt｜99%（162／164）
@@ -17,24 +17,24 @@
 - serifu.txt → ver.txt｜97%（159／164）
 - koushu-handan.html → ver.txt｜96%（189／196）
 - serifu-adv.txt → ver.txt｜96%（157／164）
-- panel.html → panel-ver.txt｜95%（229／241）
+- panel.html → panel-ver.txt｜95%（230／242）
+- panel-check.js → panel.html｜86%（180／210）
 - advice-tone-core.js → koushu-handan.html｜86%（42／49）
-- panel-check.js → panel.html｜86%（179／209）
-- panel-core.js → panel-check.js｜85%（140／164）
+- panel-core.js → panel-check.js｜85%（141／165）
 - ver.txt → serifu.txt｜84%（159／189）
-- panel-check.js → panel-ver.txt｜84%（175／209）
+- panel-check.js → panel-ver.txt｜84%（176／210）
 - koushu-handan.html → serifu.txt｜83%（163／196）
 - ver.txt → serifu-adv.txt｜83%（157／189）
 - koushu-handan.html → serifu-adv.txt｜82%（161／196）
 - advice-tone-core.js → serifu-adv.txt｜80%（39／49）
 - advice-tone-core.js → serifu.txt｜80%（39／49）
 - advice-tone-core.js → ver.txt｜78%（38／49）
-- panel-ver.txt → panel-check.js｜76%（175／229）
-- panel-view.js → panel-ver.txt｜74%（55／74）
-- panel-view.js → panel.html｜74%（55／74）
-- panel.html → panel-check.js｜74%（179／241）
-- panel-view.js → panel-check.js｜73%（54／74）
-- panel-ver.txt → panel-core.js｜72%（164／229）
+- panel-ver.txt → panel-check.js｜77%（176／230）
+- panel-view.js → panel-ver.txt｜75%（56／75）
+- panel-view.js → panel.html｜75%（56／75）
+- panel.html → panel-check.js｜74%（180／242）
+- panel-view.js → panel-check.js｜73%（55／75）
+- panel-ver.txt → panel-core.js｜72%（165／230）
 
 ## 直近3日の直しで、片方だけ変わった物（A→B が8割以上の組で、A だけ変わった commit）
 
