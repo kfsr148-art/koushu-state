@@ -1,23 +1,24 @@
-刻: 2026-12-26 07:25:21
+刻: 2026-12-26 07:30:53
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-Everything I can do without main is either done or handed to a helper. Three helpers are still running: 1083/1085/1086 as one group, 1105, and 1081.
+Frame 1105 got another addition at 07:27, and the inbox is now empty.
 
-**Since the last update:**
-1. **1104 (2nd-unit remote button):** done on a copy as panel v382.
-   - It found why the 2nd unit always showed "まだ": the panel reads `nidaime-iki.json` from the top of the branch, but the file actually lives at `iki/iki.json`. Fixed on the copy.
-   - The local panel check (`panel-check --static`) was blocked here for being too long, so it has to run in the cloud.
-   - Parked until main is back.
-2. **1074 (full run-through check of the game):** 1 of 4 conditions done. The run-through script and its cloud job are drafted. The other 3 need one cloud run after main is restored.
-3. **1098 (dig into the remaining anomalies):** found the sources of 2 anomalies.
-   - The shelf-run looks for its usage file in the wrong folder, and its 15-minute limit is shorter than the 10–16 minutes between updates.
-   - The counter can't read report status lines or combined reports.
-   - Fixes for both are on copies only. I haven't put them into the real watcher scripts, because I already changed `heiretsu-check.js` once today.
-4. **1105 (3rd unit's network):** Senko added at 07:09 that the 3rd unit recovering on its own is the most important part. I passed that to the helper, and it now builds the automatic reconnect into the watch cycle first.
-5. I added paper 0124 for the second-gen machine.
+**The addition (from Senko):** at 07:24 you asked whether the firewall showing on the 3rd unit is a problem. Senko thinks the firewall, or security software already on that machine, may be what blocks outgoing traffic. That would explain why the Wi-Fi shows connected but nothing gets out, though no one has seen the screen text yet.
 
-Left: 6. Three are the running helpers. The other three wait on main: 1104 and 1074 need it before they can go in, and 1098's fixes are waiting too.
+**What the 1105 helper will do with it:**
+- Look in the 3rd unit's log copies already on this PC for the security software's name and state, the firewall's outgoing rules, and anything logged between 21:00 and 21:07.
+- If those logs don't have that information, add read-only commands that collect it the next time the USB is read.
+- Write up a narrow firewall rule as a proposal only, letting through just what the watcher uses. Nothing will be switched off or installed. It goes in only after you answer one line about it.
 
-**Two things for you:**
-- Please push the main rollback from frame 1093's report. Frames 1104, 1074, 1065, 1067 and 1094 are all waiting on it.
-- 1098's two fixes change watcher scripts (the shelf-run and the counter). Should I apply them to the real scripts?
+**Two decisions I made myself instead of waiting:**
+- The two waiting decision steps, in 1090 and 1104, both wait on your push. I left them waiting rather than working around them.
+- The ledger asked me to resume 1065, which is also blocked on main. I skipped it rather than reopen it just to park it again.
+- 1098's two watcher-script fixes I'm leaving on copies and not applying (the safer, reversible side), rather than holding them waiting for your OK as I did in my last message.
+
+Three helpers are still running: 1083/1085/1086 as one group, 1105 and 1081.
+
+Left: 6. The three running helpers, plus 1104, 1074 and 1098, which wait on main being restored.
+
+**For you:** please push the main rollback from frame 1093's report. In the koushu-handan repo:
+
+`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
