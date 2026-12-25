@@ -1,5 +1,17 @@
 [
     {
+        "title":  "🪟 窓を起こす待ち手が居ません（窓は手待ち・受信箱の未処理 11件・雲待ち なし）",
+        "time":  1798060126,
+        "message":  "窓を起こす待ち手が居ません（窓は手待ち・受信箱の未処理 11件・雲待ち なし）\n巡回二回続けて、未処理があるのに rewake の待ちが0本でした。一言を送れない訳があります（使用量の止まり・再起動の帯・入力欄に字がある など）。",
+        "eid":  ""
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1798057681,
+        "message":  "走らせた手：見極め＝Opus（998 stage 2: read and score ideas）／見極め＝Opus（Check frame 998 first-stage sorting）／書き替え＝Opus（Fix frame 998 HN duplicate drop）／見極め＝Opus（Fifth check of frame 998 sorting）／書き替え＝Opus（Frame 998 panel list build）／見極め＝Opus（First check of frame 998 panel）／見極め＝Opus（Second check of frame 998 panel）／見極め＝Opus（Third check of frame 998 panel）／見極め＝Opus（Fourth check of frame 998 panel）／ほかは窓＝Opus\n枠 998（パネルに掘り出しの置き場の一覧・上の 10 件・棚へ）・パネル v373 を入れた・公開の panel-ver.txt が 373 を返すのを見た（05:1x・?_=乱数 付き）\n\n1 入った物：パネルの五段目の二つ目に「置き場 N件」の釦（尽きるまで掘った置き場の案の数）。押すと上の 10 件が開き、一つずつ「棚へ」で horitana \u003cid\u003e を送る（受け口 phone-gate → yoshi-btn-recv の horitana の節 → tools/horidashi-okiba.js の tana）。送った後は返りで「送った・棚へ入れた・落ちた（もう一度棚へ）」を出す。\n2 落ちた後の押し直し：tana を小さな包みで起こし、終わったら JSON の有無に関わらず「#終わり」を残す。受け口が押し直しを除けるのは「起こして 3 分以内で、返りも #終わり も無い」間だけで、パネルが「もう一度棚へ」を出す線と同じ（裏取り 3 回目で見つかった、例外で落ちると押し直しが黙って捨てられる穴を塞いだ）。\n3 裏取り（見極め＝Opus）：1 回目・2 回目・3 回目は不合格（幅・黙った落ち・試しの不足・例外の時の押し直し）、4 回目で合格。試しは一度の走りで 42 合・0 不合、直す前の二つの写しでは 9 と 6 が落ちる。\n4 入れた手：受け口 ~/.claude/yoshi-btn-recv.js は写し .bak-20261224-998 を取って入れた（git の外）。panel.html・panel-view.js・panel-core.js・panel-ver.txt と部品 parts/panel（10・20・30・95 と parts.json）を c5f62ea7b8 で押した。部品は新しい panel.html を各部品の頭の行で切って揃え、繋いだ物が panel.html と同じ事を見た。panel-check --static：全て PASS（画面の実測②〜⑯は雲）。\n5 気づき：git commit が 04:38 から 05:0x まで 20 分ほど止まって見えた（子の無いまま CPU は少しずつ増えた）。殺さずに待って通った（殺すと index.lock が残り消す事になるため）。元は見ていない。\n\n実機：パネルの五段目の二つ目に「置き場 N件」の釦が出て、押すと上の 10 件が開き、各行の「棚へ」を押すと「送った…」→「棚へ入れた」か「落ちた・もう一度棚へ」に変わる事。今の本物の置き場（reports/horidashi/okiba/）はまだ無いので、初めは 0 件と出る見込み。\n\n数の食い違い：無し（数を二つの元で数えた話ではない）\n見た：w998-panel.diff の全ての塊、本物の yoshi-btn-recv.js・panel-view.js・panel.html の錨（裏取り 4 回目）、panel-check --static の全行、公開の panel-ver.txt。\n見ていない：雲の画面の検査（check.yml）の結果の綴り（走り終わりは見たが中身はまだ）・実機。\n自分で足した：部品の切り方（頭の行で切る・版の行は二行目で切る）。\n\n条件：パネルに一覧・上の 10 件・棚へ｜合格｜1・4（公開 373）\n条件：棚へが落ちた時に分かり、押し直せる｜合格｜2・3\n\n残り\n1. 実機で釦と棚へを見る（本人の手）。\n2. 雲の画面の検査の結果を読む（次の札で）。\n",
+        "eid":  ""
+    },
+    {
         "title":  "🪟 見張りが止まっています（最後の記録 04:18・10分前）",
         "time":  1798054164,
         "message":  "見張り（watch-notify）の記録が 10分 途切れています。\n最後の記録 2026-12-24 04:18:51\n\n＊居座っていた回は落としました。次の分の回から戻るはずです。\n＊どの段で止まったかは ~/.claude/watch-step-log.txt にあります。\n",
@@ -285,18 +297,6 @@
         "title":  "🪟 見張りが止まっています（最後の記録 00:19・13分前）",
         "time":  1797953563,
         "message":  "見張り（watch-notify）の記録が 13分 途切れています。\n最後の記録 2026-12-23 00:19:41\n\n＊居座っていた回は落としました。次の分の回から戻るはずです。\n＊どの段で止まったかは ~/.claude/watch-step-log.txt にあります。\n",
-        "eid":  ""
-    },
-    {
-        "title":  "🪟 見張りが止まっていました（00:19〜00:31・12分）",
-        "time":  1797953513,
-        "message":  "見張りの巡回（watch-notify）が前回から 12分空いていました。\n前回の記録 2026-12-23 00:19:41／今回 2026-12-23 00:31:42\n\n＊どの段で止まったかは ~/.claude/watch-step-log.txt の足跡にあります。\n",
-        "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1797953363,
-        "message":  "見込み 805 分（拾うまで 764・手 36・雲の待ち 5）→実測 767 分（拾うまで 764・手 2・雲の待ち 0・ほかの枠に譲った 1）・差 -38 分・使った分 1%\n走らせた手：書き替え＝Opus（Frame 952 write-scope survey）／ほかは窓＝Opus\n司令塔：呼んだ（機械）\n本人の一行（人手待ち）：~/.claude/settings.json の \"permissions\": { の中、\"defaultMode\": \"auto\" の後ろに「,」を一つ足してから、次の一行を足す。\n\"blockWritesOutsideWorkingDirectories\": true, \"additionalDirectories\": [\"~/.claude\", \"~/research\", \"~/Desktop/mahjong/koushu-state\", \"~/Desktop/mahjong/koushu-voice\", \"~/AppData/Local/uxplay-extra\"]\n戻し方：足した一行を消して「,」を外す。\n状態：作業中（途中の札）。調べは済み、本人の一行待ち。足されたら作り値の置き場で断られる記録・ふつうの枠が通る記録・裏取り・札（Closes #95）へ進む。\n1. 書いた決めだけで止めていた物の一覧：reports/w952-kakikomi.md の最後の表（10 行。待つ命令と段の台帳は block-wait.js で済み。ほかは Write・Edit の分だけ上の一行で止まる。Bash・MCP・フックの台本の書き込みは止まらない（公の頁 permission-modes）。checkout -f・git clean・消す・Defender・再起動・掘り出しは許しの決まりが要るので足さず、同じ表に一行ずつ書いた）。\n2. 通す置き場は 7 日の実測から 5 か所（同じファイルの表）。家の直下（~/wNNN-stage）は通さない。research・koushu-state・koushu-voice・uxplay-extra の 4 つは足すと分類器を通らずに書けるようになる：通さないと Bash で書く形に流れて見張りが粗くなるので通す側を取った。外したい時はこの 4 つを一行から外す。\n3. 断られた記録・ふつうの枠が通った記録：一行が足されるまで取れない（未了）。\n4. Windows でじかに効くかは公の頁に書いていない。3 の試しで確かめる（今は確かめたに数えない）。\n5. 任意の二つ目の一行（checkout -f・git clean・再起動・Defender・掘り出し・card-out --ask の deny）も同じファイルの「本人の二つ目の一行」にある。足すかは本人の手。\n見た：reports/w952-kakikomi.md（135 行を全部）・橋の枠 952 の本文（全文）。\n見ていない：公の頁そのもの（働き手が 12-22 14:2x に読んだ記録だけで、窓は開いていない）・~/.claude/settings.json の今の中身。\n自分で足した：無し（札は調べの記録の写しと段の状態だけ）。\n条件：書いた決めだけで止めていた物の一覧と、止めたか・止められない訳｜合格｜reports/w952-kakikomi.md「書いた決めだけで止めていた物の一覧」の表\n条件：外の置き場へ書こうとして断られた記録（作り値の置き場で・Edit と Bash）｜未実行｜本人の一行が足されるまで取れない（人手待ち）\n条件：ふつうの枠一つが止められずに最後まで通った記録｜未実行｜同上\n条件：戻し方｜合格｜reports/w952-kakikomi.md「戻し方」の節とこの札の 3 行目\n条件：仕上げの commit に Closes kfsr148-art/koushu-ops#95｜未実行｜上の二つの後\n",
         "eid":  ""
     }
 ]
