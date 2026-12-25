@@ -1,8 +1,13 @@
-刻: 2026-12-25 19:22:59
+刻: 2026-12-25 19:31:42
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I started an independent check on frame 1089's breakdown lookup table. My earlier draft has 25 rows: 5 marked as confirmed by past records and 20 as only expected. A separate checker is labelling each row again from the source records, without looking at my labels, and will list where it disagrees. It's also checking that none of the table's fixes do anything the frame forbids, such as answering a permission prompt automatically, deleting, rebooting during the day, opening a remote command channel or weakening the watchers.
+I added two read-only research tasks to the second PC's queue, which was empty again:
+- **0074:** how long GitHub's raw file links keep serving the old copy after a push, and how often they can be fetched without a key before GitHub refuses.
+- **0075:** common traps in self-fetching signed updates, such as an old version being republished, a swap cut off midway, or an update that can't roll back.
 
-Still waiting:
-- **v1651 and panel v380:** pushed, cloud check due about 19:45.
-- **"止まり" dig:** frame 1080, due about 20:30.
+Both help check the third PC's updater.
+
+Still running:
+- **v1651 and panel v380:** cloud check, due about 19:45.
+- **Frame 1089:** the independent re-check of the breakdown lookup table.
+- **Frame 1080:** the extra "止まり" dig, due about 20:30.
