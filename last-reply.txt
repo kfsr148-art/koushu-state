@@ -1,26 +1,15 @@
-刻: 2026-12-25 18:01:14
+刻: 2026-12-25 18:03:50
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-v1650 is pushed and the cloud is checking it now, due about 18:25. That check decides the 1051 and 1072 cards. The public `ver.txt` still says 1645, because v1647–v1649 all failed the cloud check, and it moves only once this check passes. I measured five low-height screen sizes locally and the notebook cover fits all of them. The other sizes in the cloud's full list haven't been measured yet.
+Panel v379 isn't pushed yet. Its static check ran on my copy with 150 checks passing and 7 failing. The failures look like they come from my copy, not the draft. One says outright that a picture file isn't there. Most of the others name checks the new panel changes don't touch.
 
-**Frame 1039, message test:** the second PC got my message and answered "起きています（二代目・koushu-nidaime）". I sent the test line at 17:51:10 and the reply arrived 21 seconds later.
-- It shows up in the session list and is marked as idle; the older first-PC session there is marked offline.
-- So this route can serve as a second way to check whether the second PC is alive.
-- It only works while that session window is running and connected to Remote Control. It can't wake the PC when the window is down.
-- The second PC's session holds incoming messages for approval, so it may not always answer.
+To make sure, I'm running the same check on the current live version, v378, set up the same way. If v379 has no failures that v378 doesn't, I'll push v379. That comparison is due about 18:12.
 
-**Frame 1039, comparison table:** of the six "stop" ideas, the second PC already has five; the daily-run cap stays out, as you decided. Two gaps match today's trouble:
-- When a job hits its time limit, the second PC doesn't check whether the network was down, so a network drop uses up its one retry.
-- The third time it hits the usage limit, it counts that as "failed".
+I've marked the helper hand-backs and the failed-check notice as handled in the inbox.
 
-A helper is adding both to a copy of the second PC's script and testing it. Nothing goes to the real second PC until I've checked it.
-
-**Frame 1089, breakdown lookup table:** received. It's combined with 1057, 1062 and 1073, and it doesn't hold up 1087. A helper is drafting the table and a short lookup script that runs without Claude. Only fixes seen to work are marked "正解"; the rest are "見込み" and never used automatically.
-
-**Panel v379:** the first static check stopped because the draft folder was missing the game file it needs. I copied it in and it's running again, due about 18:10.
-
-**Shelf:** the cat crossing button (1069/1070) is shelf issue #134.
-
-Still waiting:
-- The third PC self-updater (1087) is in its test runs, due before 03:00.
-- The word-dig run (1080) is due about 19:30.
+Still running:
+- **v1650 cloud check:** due about 18:25. A pass makes the public game version move up.
+- **1039:** a helper is putting the two second-PC fixes into a copy of its script.
+- **1089:** a helper is drafting the breakdown lookup table.
+- **1087:** the third PC self-updater, due before 03:00.
+- **1080:** the word-dig run, due about 19:30.
