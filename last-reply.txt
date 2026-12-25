@@ -1,33 +1,13 @@
-刻: 2026-12-26 08:03:17
+刻: 2026-12-26 08:31:19
 件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-Frame 1107 changes the 3rd-unit plan: it's back online after you restarted it, so No. 2 goes out over the network instead of the USB. The USB isn't needed any more and can come out, and you don't need to run `naoshi.cmd` again. Package No. 2 isn't ready yet.
+The watcher prompted me to start more helpers again; I closed the prompt and started none. The 9 jobs it lists are all either finished on copies or waiting for main to be rolled back. They have no step lists, so the counter can't see that they're waiting.
 
-**No. 2 package (frame 1107):**
-- I've told the helper building it to make it for the network route, and to add a step: if the 3rd unit still can't get through, it restarts itself, since that was the only thing that worked this morning.
-- Safeguards: it can't restart over and over, and it won't restart when the whole home network is down.
-- Before I upload it, a separate check will go through it. A broken package would also cut off the 3rd unit's own route to fetching fixes.
-- Once it's up, the 3rd unit picks it up within the hour and should send "中身を 2 に入れ替えた" by itself. When that message arrives, I close frame 1087 and send frame 1092 the same way as No. 3.
+Three helpers are still running:
+- Package No. 2 for the 3rd unit.
+- Package No. 3.
+- The alert for when the 3rd unit goes quiet.
 
-**1106 part B, 1st unit:** the fix for the overnight stall is installed. The 1st unit will now start helpers on its own after 5 idle minutes, instead of my holding everything back because one job waits on your push. A test with made-up values behaved correctly. Whether idle time actually stays under 10 minutes an hour can only be counted tonight. Before the fix, 03:00–05:00 was idle for every minute that has a log entry.
-
-**1106 part B, 2nd unit:**
-- Of the 132 papers sent so far, 23 were rejected, and all of them were read-only.
-- 19 of those are about git or pushing in their very titles, so the check that screens papers (left as strict as it was) will keep rejecting that kind. That work stays on the 1st unit or the cloud.
-- The other 4 used words that mean something else (Chrome itself, Control Panel), so the right names would get them through.
-- I added three new read-only papers (0127, 0128, 0129) to its queue.
-- Its free memory is 761 MB and hasn't gone up today, so it still runs one at a time. The proposal is two at 1200 MB free, three at 1800 MB.
-
-The report is on the bridge (08:02). One helper is also updating the job-to-files list, so jobs started automatically don't fall back to "find out which files this touches."
-
-Main on GitHub is still broken. Your push is the only fix (frame 1093):
+The inbox has no open items. The rollback of main on GitHub still waits on your push (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
-
-Remaining: 6
-1. 1107: check No. 2, upload it, then wait for "中身を 2 に入れ替えた"
-2. 1106: idle-time table after the fix, tonight
-3. Bring the job-to-files list up to date
-4. 1104, 1074 and merging 1083/1085/1086 (wait on main)
-5. 1081 seesaw (waits for you to say "シーソー入れて")
-6. 1065/1066/1067/1094/1090 (wait on main)
