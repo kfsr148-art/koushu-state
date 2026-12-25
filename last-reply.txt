@@ -1,9 +1,24 @@
-刻: 2026-12-25 20:51:15
-件名: 枠 1073（12-25 16:1x センコ）：毎分の見張りが何度も止まる件を、最後まで直す（棚 #126 の残り）
+刻: 2026-12-25 20:57:19
+件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
 
-The second PC had no tasks left, so I gave it two more read-only research tasks. Both feed frames that are already running:
+I raised the scheduler priority on the two watcher tasks from 7 to 5. Frame 1073's card is on the bridge as in progress, because I can't tell yet whether the change helped. I'll recount tomorrow evening.
 
-- **For frame 1073, the minute-watcher stalls:** does the low default priority the Windows scheduler gives its tasks slow down how fast PowerShell starts? Can the priority be raised, does that need admin rights, and would it slow other work? The task says outright not to touch Defender.
-- **For frame 1057, restarting a vanished window:** how to keep the recommended "marker file" setup safe. In that setup, the second PC leaves a file that this PC checks every few minutes. This PC then does only one thing, restart the window, and never runs anything from the file.
+**The minute-watcher is still stalling about 30 times a day after the earlier fix.**
 
-Neither task changes anything on either PC. The frame 1057 failure table and the frame 1073 recount are still running.
+| Period | Stalls per day | Longest stall |
+|---|---|---|
+| Before trouble started (12-18 to 12-21) | 2 | 747 s |
+| Before the fix (12-22 to 12-23 10:07) | 42 | 1,818 s |
+| After the fix (to tonight) | 30 | 1,075 s |
+
+Of the 74 stalls since the fix, 46 happened on runs where startup took over 2 minutes. The low default priority could explain that part. The other ~30 come from long runs later in the cycle, which priority won't help.
+
+- **What I changed:** priority 7 → 5 on both watcher tasks. The no-double-start setting and the rest were left as they were. It didn't need admin rights.
+- **Backup and undo:** both task settings are saved under `C:\Users\user\AppData\Local\Temp\claude\s\379173945567\scratchpad\w1073\`. To undo, set priority back to 7 or re-import those files.
+- **Not taken:** switching the watcher to an always-on process. It would need its own restart mechanism, and a background waiter has died from low memory before.
+
+**Ledger slip:** another accidental tick. I meant to tick 1073's step but ticked 1076's first step instead, because 1076 was the current ledger job. 1076's first step isn't actually done.
+
+Still running:
+- **Frame 1057:** the seven-case failure table.
+- **Frame 1076:** turning the new Simple-mode voices back into text and comparing them with the script. The tool runs on GitHub's servers, free, and no audio is sent elsewhere.
