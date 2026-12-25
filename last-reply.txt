@@ -1,33 +1,52 @@
-刻: 2026-12-25 16:59:49
+刻: 2026-12-25 17:22:23
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-I've received frames 1083 and 1084, and per 1084 I now have 4 helpers running at once instead of waiting on 1051. Each works on different files, and none edits the repo or my scripts.
-- **1084 (cause):** why the "ready to start, but not running in parallel" alarm sat for 27 minutes. It's also checking whether the count of 25 ready jobs includes finished or parked ones.
-- **1078:** sorting the open issue list (棚) into "drop / you decide / leave to me".
-- **1073:** recounting how late the every-minute watcher started today, and what was running when it was late.
-- **1076:** the listen-back check for the voices, started earlier.
+I applied the frame 1084 fix in `~/.claude/idle-wake.js` (backed up first, syntax checks out). One fake-value test passed. v1649 is still pushing in the background and has no cloud check result yet. Frame 1083 waits for it to go public.
 
-I'll fix the alarm's cause once that helper reports. Frame 1084 rules out just removing the red message.
+**Frame 1084 (the 27-minute "not running in parallel" alarm):**
+- **Cause:** the reminder that starts the next waiting job was silenced by a usage-limit stop file left over from 04:39 this morning. Work resumed at 04:49, but the file stayed until it was due to expire on 12-28, so the reminder hadn't fired for 12 hours. Nothing was being withheld by the scheduler, and I wasn't ignoring a signal.
+- **Fix:**
+  - If that stop file is older than 5 minutes and the usage check finds no limit, it's cleared and the reminder fires.
+  - If waiting jobs pile up while nothing has started for 5 minutes, the reminder now repeats every 10 minutes.
+- **Tested:** in a scratch folder, an old stop file was cleared and logged.
+- **Not yet tested:** that the file stays while a real limit is on, and the 10-minute repeat.
+- **Count is too high:** 6 of the 25 "ready" jobs (998, 1017, 1041, 1043, 997, 1050) are already finished, so the alarm over-counts. That correction goes to shelf #127, the same issue.
 
-Frame 1083 (a shark sudden death in the Genbaneko incident) waits until v1648 passes the cloud check and goes public. That check is still running; I'll look again around 17:25.
+**Frame 1051 / 1072 (v1648 then v1649):**
+- **v1648** fixed both v1647 failures. Its cloud check failed only on check ④: the 9 new voices weren't used by the game yet.
+- **v1649** fixes that by building in the 1072 Simple-mode voice code:
+  - The Simple-mode text is now also read aloud.
+  - Red-five tiles use the red voices.
+  - The voice table matches the catalog exactly, the syntax check passes and the dialogue file is regenerated.
+- **Push:** it overran my time limit in the pre-push checks and didn't land, so it's now running detached with a wait registered.
 
-**Still open (19):**
-1. 1051: v1648 cloud result, public `ver.txt`, card.
-2. 1084: fix the cause once the helper reports, and record the parallel runs.
-3. 1072: publish the voices and the game version, after 1076.
-4. 1076: listen-back check (helper running).
-5. 1078: shelf sorting (helper running).
-6. 1073: watcher stalls (recount running).
-7. 1079/1080: three-topic mining run, then the counts.
-8. 1083: shark sudden death, after 1051 is public.
-9. 1063: tomorrow morning's sheet, the third PC's log-collection script, and testing the message-text fix.
-10. 1066 and 1065: the third PC's alive signal and its panel row.
-11. 1062: the first and second PCs repair each other.
-12. 1081: sharing work between the two PCs.
-13. 1082: add channels to pick up from.
-14. One panel release: 1058, 1059, 1060, 1065 and the first part of 1052.
-15. 1067/1068 watch button and 1069/1070 cat crossing.
+**Mining (frames 1079/1080):** the 止まり run stopped at 16:38 and kept what it found: 101 new, 133 filtered out, 234 in store. The three-topic run started at 17:19 and should finish around 19:30.
+
+**Helper results in:**
+- **1078:** all 33 open shelf issues sorted, with recommendations 129, 128 and 121.
+- **1073:** median start delay is 8s, the worst today was 353s, and 27 starts were over 60s. 40% of the slow starts overlapped a long local job; that's a coincidence of timing, not a proven cause.
+- **1076:** the listen-back check is drafted but hasn't run in the cloud.
+
+**New frames received:** 1085 (the axe guest and Watson the cat calming them down) and 1086 (three pick-up items and the axe-box clue). Both go into one version with 1083, after 1051 and 1072.
+
+**Still open (20):**
+1. 1051/1072: v1649 push, cloud check, public `ver.txt`, cards.
+2. 1084: the two untested fix paths, the card, and showing the alarm clear.
+3. 1076: put the check into the repo and run it in the cloud.
+4. 1078: card with the sorting table.
+5. 1073: fix the watcher stalls.
+6. 1079/1080: report the counts, then one more 止まり run.
+7. 1083, 1085 and 1086: shark, axe guest and items, as one version.
+8. 1063: tomorrow morning's sheet, the third PC's log-collection script, and testing the message-text fix.
+9. 1066 and 1065: the third PC's alive signal and its panel row.
+10. 1062: the first and second PCs repair each other.
+11. 1081: sharing work between the two PCs.
+12. 1082: add channels to pick up from.
+13. One panel release: 1058, 1059, 1060, 1065 and the first part of 1052.
+14. 1067/1068 watch button.
+15. 1069/1070 cat crossing.
 16. 1061: miscellaneous fixes.
 17. 1074, 1075 and 1077.
-18. Leftovers: the rest of 1054–1056, 1057, 1053, the rest of 1052, 1039, 998 and 1017.
-19. Your answer on the 1071 card, which won't start until you reply.
+18. Leftovers: the rest of 1054–1056 and 1052, plus 1057, 1053, 1039, 998 and 1017.
+19. Your answer on the 1071 card, not started until you reply.
+20. My local branch is behind the remote and needs re-syncing.
