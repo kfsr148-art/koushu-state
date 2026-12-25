@@ -1,17 +1,32 @@
-刻: 2026-12-25 18:34:44
+刻: 2026-12-25 18:44:45
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-Panel v379 is pushed to main (`68dd6e9`). That commit also carries the 1051 full-text file. The cloud check and the public panel version are due about 19:00.
+Frame 1087's update kit is ready for tomorrow morning, apart from an independent re-check of the latest fixes, which is running now.
 
-**Frame 1039 is done; its card is on the bridge.**
-- **Second PC script:** two fixes are in (commit `de16724`, corrected in `0570f51`).
-  - When a job times out with the network down, that now counts as an outside failure. A network drop no longer uses up the job's one retry.
-  - Hitting the usage limit no longer counts toward the 3-strike "failed" rule.
-- **Independent check:** it caught one wrong phrase, which I removed. The other four points passed. I didn't run the check again after the fix; I only confirmed locally that rate-limit errors still count and usage-limit messages don't.
-- **Message test:** the second PC replied 21 seconds after my message. That gives a second way to tell whether its session is alive. It can't wake that session if it's down.
+**1087, what I did:**
+- Created the real signing key. It lives only in `~/.claude/local-only/sandaime-kosin/`, and I confirmed git ignores that folder.
+- Signed version 1 with it and put the full set in `C:\Users\user\.claude\local-only\sandaime-usb\`, the folder you copy to the USB in the morning. The set holds the starter script, the fetch scripts, the real public key and signed version 1.
+- Scanned that folder: no private key and no topic names. The only key-like hits are the detection patterns inside `more.ps1`.
+- Published version 1 on a new public branch `sandaime-oki` in koushu-state. Its manifest loads (HTTP 200).
 
-Still open:
-- **Frame 1051:** the card is posted, but the ledger can't close until an independent check finishes. That check is running.
-- **Frame 1087:** the third-PC updater fixes are with the helper, due before 03:00.
-- **Frame 1052:** a helper is drafting the scripts that keep conversation IDs and video links off the public repo.
-- **Frame 1080:** the word-dig run, due about 19:30.
+**1087, tests on fake third PCs here, in PowerShell 5.1:**
+- A local copy signed with the real key was accepted.
+- A copy signed with the test key was rejected.
+- Version 1 fetched from the public branch was accepted.
+
+None of this has run under PowerShell 2.0, so your first real test is the morning install. On the real third PC you should see `kosin ok: ban=1`. One condition can only be met after that: one hands-off swap on the real third PC. Once you confirm version 1 is running, I'll publish a version 2 that differs only in its number.
+
+**1052, conversation IDs and video links on the public repo:**
+- Applied, with backups:
+  - The daily notice now shows only the general Claude Code address, not a specific session.
+  - The public-copy filter now hides session IDs.
+  - The video summary file no longer gets links or video IDs.
+- The second PC's alive file no longer includes its session ID (commit `fa9e62b`).
+- Still to do: the main `state.json`. Putting the general address there would make the panel's remote button show "解除中". It could also open an old session saved on the device. A helper is drafting panel v380 so it accepts the general address, and the state change goes in with it.
+- Copies already published (old notices, the current summary file, past commits) aren't changed. This only stops new ones.
+
+**1051:** the independent check passed three conditions and couldn't confirm two because evidence wasn't saved. I've saved the cloud result and public version to a file. For the screen-fit condition, a helper is re-running the layout probe on the shipped v1650 build. The earlier records were from a build before the low-height fix.
+
+Still waiting:
+- Panel v379 cloud check, due about 19:00.
+- Word-dig run, due about 19:30.
