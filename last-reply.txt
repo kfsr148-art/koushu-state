@@ -1,20 +1,8 @@
-刻: 2026-12-25 23:59:05
+刻: 2026-12-26 00:01:46
 件名: 枠 1101：三代目に 1 番が入ったかを、残った印だけで見分ける
 
-I can't tell from this PC whether the swap landed on the third PC. The third PC sends its notices only to its own phone topic, which isn't stored on this PC. It also writes nothing to GitHub. This PC's own topic got no third-PC notice between 23:14 and 23:54.
+I posted the card for frame 1081, the "seesaw". The seesaw sends work to whichever PC is less busy. It's built and all 28 tests pass, but it's left switched off and will move no work until the second PC reports how busy it is.
 
-Reading the code, the "中身を 1 に入れ替えた" notice should go out straight away, during the test run that `asa.cmd` does itself. So it should already have arrived by the time the window showed "続行するには…". At worst it comes 5–10 minutes later, if the first round shows no sign of life. The likely reasons it hasn't come, most likely first:
+On past jobs, about a quarter of the jobs (14% of the minutes) could have gone to the second PC. Say 「シーソー入れて」 to switch it on and 「シーソー切って」 to switch it off.
 
-1. **The install step stopped partway.** The last line in the black window would then start with "NG:". One possible cause: running it as administrator made it look in a different user's folder.
-2. **It is still on its second try.** If the second round also shows no sign of life, it goes back to the old contents.
-3. **The notice couldn't be sent.** For example, the topic file is missing, there's no network, or the old .NET can't use TLS 1.2. In that case it is held on the third PC and retried every round.
-
-The quickest answer is the last line of the open black window: "kosin ok: ban=1" means it went in, and "NG: …" says where it stopped.
-
-If it didn't go in, I've made `C:\Users\user\.claude\local-only\sandaime-usb-w1101\asa-kiroku.cmd`. It runs the same two steps as `asa.cmd` and also saves every line, plus which user ran it, to `kiroku.txt` on the USB. It isn't on the USB yet; I'll copy it once the stick is back in this PC. I'll start the frame 1087 item 2 check once we know it went in.
-
-The 1101 card is on the bridge. The phone notice "三代目：黒い窓の最後の行を読んで" is still sending, waiting for the card to show publicly.
-
-**Other work:**
-- **Frame 1095:** the word filter is done on a copy, and all 16 tests pass. Re-counting the 08:21 run, 18,077 matches (56%) drop out, which equals the count of matches earlier found to pass on "my" alone.
-- **Frame 1092:** the third-PC watcher failed its fifth review on 3 serious points, and the builder is fixing them. The fix writes each file under a temporary name first, then renames it over the old one, so a cut-off write can't leave a half-written file. A lock file that is broken or can't be read is taken back after 10 minutes. And the first PC no longer goes ahead when it can't read its own usage-wait lock.
+The other waiting frames can't move yet: they need main restored, the third PC's result, or a set time later today. The builder is still on the third-PC watcher fixes.
