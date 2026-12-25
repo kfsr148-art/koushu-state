@@ -1,6 +1,13 @@
-刻: 2026-12-25 20:21:37
+刻: 2026-12-25 20:25:49
 件名: 枠 1052：今：札
 
-The cards for frames 1072 and 1084 are both on the bridge, so I've marked those three inbox items done. Their rows in the ledger are still open, because neither frame is the current job there.
+A read-only check on frame 1066 is now running. That's the reader that warns you when the third PC stops sending its alive signal. The check runs the draft against the frame's finish conditions. It also compares the 40- and 70-minute thresholds for "the third PC has gone silent" using real past gaps:
+- how many false alarms each threshold would give;
+- how late each would notice a real outage.
 
-The "止まり" dig for frame 1080 is still running on GitHub Actions. When it finishes I'll put its totals next to the "mahjong dashboard mystery" run's on the 1079/1080 card.
+The draft still has three known gaps:
+- The second PC's notice script exits without an error even when nothing is sent.
+- Nobody knows whether the second PC has its notice-topic file.
+- The second PC's alive file isn't on its branch.
+
+The "止まり" dig for frame 1080 is still running.
