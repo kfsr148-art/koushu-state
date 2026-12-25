@@ -1,37 +1,10 @@
-刻: 2026-12-25 16:18:03
+刻: 2026-12-25 16:24:16
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-The v1647 Genbaneko incident build is pushed, but it isn't live yet. Its full cloud check failed, so it wasn't deployed, and the public `ver.txt` still says 1645.
+The second machine has two read-only research tasks queued again:
+- **0068 (frame 1073):** what Task Scheduler's priority setting changes. The watcher currently starts at priority 7, and its slow starts happened at that setting.
+- **0069 (frame 1074):** how to run a long end-to-end browser test in the cloud without slowing every release.
 
-**v1647 failures:** two checks failed, and I'm fixing forward rather than rolling back. The helper agent that built it is now fixing both in its scratch copy.
-- **Screen overflow:** the new notebook screen is taller than the shortest screens: 404 px on screens 320 and 381 px high.
-- **Detective-mode regression test:** it still steps through the old version's traps, the room-16 knife and the time-out. The new version no longer reaches those endings the same way, so the test needs updating, without weakening it.
+I'm still waiting on two helper agents: one fixing v1647's two cloud-check failures, and one listing the Simple-mode voice clips still missing for 1072.
 
-**1071 is done and its card is posted:**
-- **Hiding user names:** user names in file paths are now replaced with `~` at the one place every public push passes through, plus where the notice files are written.
-- **Already published:** the 407 user-name paths already public were replaced, and the public main branch now shows 0.
-
-**One question from 1071:** older commits and the senko, senko-read and nidaime branches still contain this PC's user name in file paths. No keys or topic names are in them. Rewriting history can't be undone and could break Senko's and the second machine's branches. I recommend leaving them as they are.
-
-Do you want the old commits and those three branches rewritten to remove the user name, or left as they are?
-
-**New frames:** I accepted 1072 and 1073.
-- **1072:** voices for the game's "シンプル" mode. A second helper agent is listing which voice clips are still missing.
-- **1073:** the watcher that keeps stalling.
-
-**Still needed from you tomorrow morning:** the two `settings.json` lines from my earlier message.
-
-残り13件
-1. 1051: fix the two cloud failures (helper agent working), push again, check, then the card.
-2. 1072: Simple-mode voices (helper agent counting what's missing).
-3. 1063 and 1066: the third PC's fixes, the short sheet for you, and the alive-signal reader.
-4. 1073: the stalling every-minute watcher.
-5. 1062: the first and second PCs repairing each other.
-6. 1058, 1059, 1060 and 1065, plus 1052's first part: one panel release.
-7. 1067 and 1068: the watch button.
-8. 1069 and 1070: the cat-crossing button.
-9. 1061: the other fixes found in today's stops.
-10. 1054, 1055 and 1056: a real Esc on a selection screen, and the sign-in warning.
-11. 1057.
-12. 1053 and the rest of 1052.
-13. 1039, 998 and 1017.
+The list of remaining frames hasn't changed since my last message (15 items, starting with the 1051 fix).
