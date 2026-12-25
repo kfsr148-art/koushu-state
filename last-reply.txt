@@ -1,24 +1,9 @@
-刻: 2026-12-25 20:48:04
+刻: 2026-12-25 20:51:15
 件名: 枠 1073（12-25 16:1x センコ）：毎分の見張りが何度も止まる件を、最後まで直す（棚 #126 の残り）
 
-Frame 1078 is done: its card is on the bridge, rebuilt after the independent check failed the first table on two counts. The shelf now has 34 open issues, sorted into three groups. None has been closed or relabelled:
+The second PC had no tasks left, so I gave it two more read-only research tasks. Both feed frames that are already running:
 
-| Group | Count | What's in it |
-|---|---|---|
-| Hand to helpers | 9 | The earlier 7, plus 97 and 131 |
-| Drop (close candidates) | 23 | 15 marked "drop", plus items already moved to other frames, already done, or not needed |
-| Yours to decide | 2 | The earlier one, plus #134 |
+- **For frame 1073, the minute-watcher stalls:** does the low default priority the Windows scheduler gives its tasks slow down how fast PowerShell starts? Can the priority be raised, does that need admin rights, and would it slow other work? The task says outright not to touch Defender.
+- **For frame 1057, restarting a vanished window:** how to keep the recommended "marker file" setup safe. In that setup, the second PC leaves a file that this PC checks every few minutes. This PC then does only one thing, restart the window, and never runs anything from the file.
 
-- **97 and 131:** moved out of "already done" because their own reports say they aren't finished.
-- **Issue 91:** a 12-24 commit shows it was finished, so it belongs with the done items.
-- **#134:** the crossing-cat button, added from frame 1088 after the table was made. You said to put it on the shelf, so it's in "yours to decide".
-- **Top 3 to work on next:**
-  - 129, fixing the nightly memory tidy-up, which has stopped partway three nights running;
-  - 128, running the past-content check for leaked keys once;
-  - 121, re-checking that frames marked done really are done.
-
-To close any of the 23 drop candidates, tell me which numbers.
-
-Still running:
-- **1057:** the seven-case failure table for "can a vanished window come back on its own".
-- **1073:** recounting the minute-watcher's stalls before and after the fix, plus the scheduler-priority question.
+Neither task changes anything on either PC. The frame 1057 failure table and the frame 1073 recount are still running.
