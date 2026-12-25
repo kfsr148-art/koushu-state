@@ -1,5 +1,11 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1798062379,
+        "message":  "走らせた手：見極め＝Opus（998 stage 2: read and score ideas）／見極め＝Opus（Check frame 998 first-stage sorting）／書き替え＝Opus（Fix frame 998 HN duplicate drop）／見極め＝Opus（Fifth check of frame 998 sorting）／書き替え＝Opus（Frame 998 panel list build）／見極め＝Opus（First check of frame 998 panel）／見極め＝Opus（Second check of frame 998 panel）／見極め＝Opus（Third check of frame 998 panel）／見極め＝Opus（Fourth check of frame 998 panel）／ほかは窓＝Opus\n状態：枠 998 のパネルの直しは済み（公開も確かめた）\n\n1. パネル v373：「置き場 N件」の釦・上の10件・各行の「棚へ」釦を入れた（commit c5f62ea7b8）。裏取り4回目で合格した写しを本物に入れ、部品も揃えた。\n2. 雲：「自動検査と配信」success（11分20秒）・「公開の後の試し」success・「w848 訳す・要点を WebKit で押して知らせまで」success。\n3. 公開の panel-ver.txt を ?_=乱数 付きで読み、373 が返るのを 06:1x に確かめた。\n\n条件：掘り出しで貯めた案を二段で仕分ける｜合格｜段の台帳の「1段目の仕分け（雲の台本）・二重に入らない」「2段目（中身を読んで点）＝reports/w998-ten.md」が [x]（裏取り5回目まで）\n条件：上の10件を見せる｜合格｜v373 のパネルの一覧（段42・試し19/19・裏取り4回目合格）・公開の panel-ver.txt＝373\n条件：選んで棚へ移せる｜未実行｜「棚へ」釦は v373 に入り裏取り4回目で合格と台帳にあるが、押して棚へ移るのは実機で未確認（人手待ち）\n条件：削除の釦は作らない｜未実行｜裏取りの記録には無いとあるが、窓は今回 panel.html を開き直していない\n\n実機：パネルの上の段に「置き場 N件」の釦が出て、押すと置き場の上の10件が並び、各行に「棚へ」の釦がある事。押した行が棚へ移れば合格。\n待ち: なし\n残り：同じ仕事の 1000・1002・1004・1005 の段（雲の手が返るのを待つ分）は別の札で出す。\n\n見た：gh run list（koushu-handan の最新8件）・公開の panel-ver.txt（?_=乱数）・手元の panel-ver.txt（373）・git log の頭5件・段の台帳の段42\n見ていない：雲の検査の綴り reports/cloud-check-fast-*.md の中身・パネルを実機で押した見た目\n自分で足した：無し\n",
+        "eid":  ""
+    },
+    {
         "title":  "🪟 窓を起こす待ち手が居ません（窓は手待ち・受信箱の未処理 11件・雲待ち なし）",
         "time":  1798060126,
         "message":  "窓を起こす待ち手が居ません（窓は手待ち・受信箱の未処理 11件・雲待ち なし）\n巡回二回続けて、未処理があるのに rewake の待ちが0本でした。一言を送れない訳があります（使用量の止まり・再起動の帯・入力欄に字がある など）。",
@@ -291,12 +297,6 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1797955300,
         "message":  "見込み 815 分（拾うまで 785・手 25・雲の待ち 5）→実測 798 分（拾うまで 785・手 12・雲の待ち 0・ほかの枠に譲った 1）・差 -17 分・使った分 3%\n走らせた手：書き替え＝Opus（Frame 956 skill fork split）／見極め＝Opus（Verify frame 956 conditions）／書き替え＝Opus（Frame 956 split-skill run）／見極め＝Opus（Re-verify frame 956）／見極め＝Opus（Second verify of frame 966）／見極め＝Opus（Third verify of frame 956）／ほかは窓＝Opus\n司令塔：呼んだ（機械）\n状態：済み（00:5x）。裏取り 3 回目で合格。\n結論：重いスキル（imozuru）を context: fork で別の会話の下請けに分けた形は、同じ頼みで元の会話の伸びが約 6 割（1,044／1,810 トークン）に減り、かかる秒は約 3.4 倍（89／26 秒）。出来は同じ三点を言った。軽い一問では秒の分だけ損で、長い調べで元の会話を軽く保つ時に効く。\n1. 分けた・分けない訳の表：reports/w956.md 19〜29 行（7 行）。\n2. 分けたスキルが別の会話で走って返った記録：reports/w956-run.txt 10〜25 行（「forked execution」）。\n3. 前と後の比べ：w956-run.txt の表。2 回目の裏取りで「取れない」と書いていたトークンと道具の回数を、記録（subagents/*.jsonl の usage）から取って埋め、14 行と 47 行の古い字を直した。\n見た：reports/w956-run.txt（14 行・47 行・53 行の周り）・裏取り係の 3 回目の返し。\n見ていない：subagents/*.jsonl の usage そのもの（数は裏取り係が開いて合うと確かめた）。\n自分で足した：結論の「約 3.4 倍」は 89／26 の割り算。\n条件：1 スキルごとの分けた・分けない訳の表｜合格｜reports/w956.md:19-29\n条件：2 分けたスキルが別の会話で走り、結果が返った記録｜合格｜reports/w956-run.txt:10-25\n条件：3 同じ頼みで分ける前と後の使った分・元の会話の伸び・出来の比べ｜合格｜reports/w956-run.txt:15・:31-40・:42-46・:53、reports/w956-ura3.md\n",
-        "eid":  ""
-    },
-    {
-        "title":  "🪟 見張りが止まっています（最後の記録 00:19・13分前）",
-        "time":  1797953563,
-        "message":  "見張り（watch-notify）の記録が 13分 途切れています。\n最後の記録 2026-12-23 00:19:41\n\n＊居座っていた回は落としました。次の分の回から戻るはずです。\n＊どの段で止まったかは ~/.claude/watch-step-log.txt にあります。\n",
         "eid":  ""
     }
 ]
