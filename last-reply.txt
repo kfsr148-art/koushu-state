@@ -1,4 +1,6 @@
-刻: 2026-12-26 01:21:09
+刻: 2026-12-26 01:21:57
 件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-No change. I'm waiting on the judging helper (Opus) for the dig engine's first real run (frame 1098).
+Frame 1067 (the watch button) is built, but I can't push it: it waits on main, which only your push restores. Its card on the bridge already says so.
+
+To restore main, run this from the koushu-handan folder: `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
