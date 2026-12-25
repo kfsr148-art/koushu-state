@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-25T18:32:27+09:00",
-    "free_mb":  824,
+    "t":  "2026-12-25T18:42:27+09:00",
+    "free_mb":  827,
     "loop_window":  true,
     "loop_how":  "parent-cmd+interactive",
     "loop_pid":  19208,
     "paper":  null,
-    "last_skip":  "2026-12-25 18:32:25 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-25 18:42:25 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-25 18:32:24 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-25 18:32:25 gh-split gh list shigoto: dns 21 ms, tcp 40 ms, spawn 23 ms, whole call 582 ms",
-                     "2026-12-25 18:32:25 gh list shigoto done (exit 0)",
-                     "2026-12-25 18:32:25 gh list kekka begin (cut after 240 s)",
-                     "2026-12-25 18:32:26 gh list kekka done (exit 0)"
+                     "2026-12-25 18:42:24 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-25 18:42:25 gh-split gh list shigoto: dns 34 ms, tcp 30 ms, spawn 23 ms, whole call 687 ms",
+                     "2026-12-25 18:42:25 gh list shigoto done (exit 0)",
+                     "2026-12-25 18:42:25 gh list kekka begin (cut after 240 s)",
+                     "2026-12-25 18:42:26 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-5c",
@@ -22,16 +22,16 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  4,
+                  "gap_s":  3,
                   "late_s":  null,
                   "last_run_wall_s":  10,
-                  "last_run_sw_s":  10
+                  "last_run_sw_s":  11
               },
     "list_state":  "ok",
     "rest_n":  0,
     "push_pending":  0,
-    "ms":  334,
-    "lap":  "mem=99 loop=129 tail=301 lock=304 log=324 rc=334",
+    "ms":  250,
+    "lap":  "mem=111 loop=140 tail=227 lock=230 log=243 rc=250",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
