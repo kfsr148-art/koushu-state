@@ -1,12 +1,17 @@
-刻: 2026-12-26 08:48:23
+刻: 2026-12-26 08:52:55
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-I closed two more automatic reminders without starting anything new.
+I posted the frame 1108 report to the bridge (08:51). Three of its six items are done:
 
-- **"Start more helpers":** every job it lists is either finished on a copy or waiting for main to be rolled back, so starting helpers would only repeat finished work.
-- **"2 open decisions":** both are waits on your main-rollback push, so I'm keeping them as waits and not working around them.
+- **The 3rd unit keeps running with the lid closed.** Its check-ins arrived at 07:50 and 08:20.
+- **Why nobody heard about last night's 10-hour outage:** nothing on the 1st unit, the 2nd unit or the cloud was watching the 3rd unit at all. A note in the 3rd unit's code says a cloud watcher reads its check-ins, but that watcher was never built. The cloud watcher that does exist only watches the 1st unit, and it hasn't run since 18:34 yesterday.
+- **The alert is installed on the 1st unit:** if the 3rd unit sends nothing for 50 minutes, you get one phone message, and another when it comes back. It passed all 8 tests with made-up values. It hasn't fired for real yet because the 3rd unit hasn't gone quiet.
 
-Two helpers are still running. One is checking package No. 2 for the 3rd unit before it goes up, and the other is building package No. 3. The inbox has no open items.
+Still to do:
+- Package No. 3, the 3rd unit watching the 1st and 2nd units, waits until No. 2 is in.
+- The panel's 3rd-unit row waits for main to be rolled back.
+
+The check on package No. 2 is still running. Once it passes, I'll put No. 2 on the 3rd unit's update branch.
 
 The rollback still waits on your push (frame 1093):
 
