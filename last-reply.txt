@@ -1,27 +1,13 @@
-刻: 2026-12-26 08:41:56
-件名: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
+刻: 2026-12-26 08:48:23
+件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-The alert for when the 3rd unit goes quiet is installed and working. Package No. 2 is built and signed, but it isn't on the 3rd unit yet: a separate check is reviewing it before upload.
+I closed two more automatic reminders without starting anything new.
 
-**Quiet alert (frame 1108):**
-- Last night nothing told you the 3rd unit had been offline for 10 hours, because nothing was watching it at all. No log entries had been missed.
-- The 3rd unit sends a quiet check-in every 30 minutes. A new reader on the 1st unit checks those every 10 minutes.
-- If no check-in arrives for 50 minutes, your phone gets one message. It isn't repeated for the same silence, and you get one more when the unit comes back. It never restarts anything.
-- I put it into the 1st unit's existing watcher (backed up first). The syntax check passed. Run by hand, it said the last check-in was 19 minutes ago, which is correct, so it stayed silent.
-- The 3rd unit sent check-ins at 07:50 and 08:20, so it is still running with the lid closed.
+- **"Start more helpers":** every job it lists is either finished on a copy or waiting for main to be rolled back, so starting helpers would only repeat finished work.
+- **"2 open decisions":** both are waits on your main-rollback push, so I'm keeping them as waits and not working around them.
 
-**Package No. 2 (frames 1107 and 1109):** built and signed; only the 3rd unit's watcher script changes from No. 1. Its 17 tests with made-up values pass, but they ran on this machine. It has not yet run on the 3rd unit's real network under PowerShell 2.0. It adds:
-- When name lookup fails, it tries other lookup servers and logs the result. It doesn't change any settings.
-- If the network stays down, the unit restarts itself, with limits:
-  - only after a 20-minute outage, at least 30 minutes after the last start, and at most twice a day;
-  - not when the home router doesn't answer.
-- The daily 5:30 restart, once per day. It skips the day if its "done today" mark can't be written or the clock looks wrong.
-- It fits in No. 2, so No. 3 doesn't have to wait.
+Two helpers are still running. One is checking package No. 2 for the 3rd unit before it goes up, and the other is building package No. 3. The inbox has no open items.
 
-When the check passes, I'll upload it to the 3rd unit's update branch. The 3rd unit should pick it up within the hour and send "中身を 2 に入れ替えた".
-
-I also added one more read-only paper (0132) to the 2nd unit's queue, and copied the frame 1067/1068 panel draft out of a temporary folder into a permanent one.
-
-Main on GitHub is still broken, and your push is the only fix (frame 1093):
+The rollback still waits on your push (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
