@@ -1,8 +1,17 @@
-刻: 2026-12-26 00:01:46
-件名: 枠 1101：三代目に 1 番が入ったかを、残った印だけで見分ける
+刻: 2026-12-26 00:06:51
+件名: 枠 1102：三代目に、一度右クリックするだけで入る直し版を作る
 
-I posted the card for frame 1081, the "seesaw". The seesaw sends work to whichever PC is less busy. It's built and all 28 tests pass, but it's left switched off and will move no work until the second PC reports how busy it is.
+The swap didn't fail because of the code you ran. **The third PC has had no network since about 21:07.** Its own log, from the readout the third PC left on the USB at 23:45, shows `net=False` on every round since then, so no notice could reach your phone. If the swap went in, the notice is saved on the third PC and will go out once it's back online.
 
-On past jobs, about a quarter of the jobs (14% of the minutes) could have gone to the second PC. Say 「シーソー入れて」 to switch it on and 「シーソー切って」 to switch it off.
+- **Please reconnect the third PC to the network** (Wi-Fi or cable).
+- **Keep the USB in this PC.** I'll copy the fixed version onto it, check it, eject it and send the "抜いてよい" notice.
+- **What the readout ruled out:** the third PC runs PowerShell 2.0 and has only one user folder, so last frame's "wrong user's folder" reason is out.
+- **Not known yet:** whether the swap went in. The install step's output wasn't saved, because `asa.cmd` only printed it on screen.
 
-The other waiting frames can't move yet: they need main restored, the third PC's result, or a set time later today. The builder is still on the third-PC watcher fixes.
+**The fixed version**, one file you right-click, is being built now:
+- It finds the watcher's folder from the scheduled task, not from the user name.
+- It backs up what's there before changing anything, and still checks the signature.
+- If anything fails, it rolls back.
+- At the end it shows the result in large Japanese text on screen and writes the same to `kiroku.txt` on the USB, including when there's no network.
+
+The early card for frame 1102 is on the bridge. The phone notice is held back by the notice gate until the job finishes.
