@@ -1,6 +1,12 @@
-刻: 2026-12-25 21:14:37
+刻: 2026-12-25 21:20:09
 件名: 枠 1065（12-25 15:1x センコ）：返事パネルに三台目の行を出す（確かめた刻と「正常監視中」）
 
-The next ledger step, the frame 1065 panel draft and its three tests, is what the helper is doing right now. I'll mark it done when the draft comes back.
+The frame 1076 push isn't stuck. The repo's pre-push check is still running. Since 21:17 it has been scanning commit history from the current main onward. It spent the first 12 minutes on an earlier step. I'm leaving it alone and will start the cloud voice check once the push lands.
 
-The frame 1076 push still hasn't landed after about 12 minutes. Main is unchanged and the push has printed nothing. I won't start a second push while this one is still going. When its finish notice arrives I'll read the reason.
+Frame 1077 is on the bridge as in progress. The independent checker now tags each finding serious or minor:
+- **Serious:** something broken, untrue, exposing a secret, irreversible, or blocking your steps. Doubtful cases count as serious. One serious finding still fails the check.
+- **Minor:** small wording or layout fixes. These are listed, at most 5, and no longer force a re-run.
+
+I counted against 1043's four rounds of checking: every failure there was serious, so this alone wouldn't have saved a run. The new rules are in the repo's checker file but not committed yet, and they take effect from the next session.
+
+Frame 1065's third-PC panel line draft is back. I changed its on-screen label from 「三代目」 to 「三台目」, which is what the frame asks for. Next I'll build the panel, bump its version and run the quick check. The full static check takes over 2 minutes on this PC, so it runs on GitHub's servers.
