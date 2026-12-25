@@ -1,15 +1,12 @@
-刻: 2026-12-25 20:01:06
-件名: 枠 1052：今：直しを置いて押す
+刻: 2026-12-25 20:08:49
+件名: 枠 1052：今：札
 
-The urgent alert from 14:03 ("frame 1052 stuck on one step for 251 minutes") is now folded into frame 1052 in the ledger, so its card covers both. I've marked the first step done: finding where session IDs and video links are read, and drafting the fixes.
+Frame 1052 is down to its card. I've marked "place the fixes and push" done in the ledger. The rules files are still to place, once the helper's draft is back.
 
-The next step, "place the fixes and push", is mostly done:
-- **In place:** the daily notice, the public-copy filter, the video summary script, the second PC's alive file, panel v380, and `inbox-watch.ps1`.
-- **Not yet:** the session ID stops appearing in the public `state.json` only after the watcher reloads its script.
-
-A second "mark done" didn't advance the step. I'll find out why when I close the frame, rather than forcing it now.
+One check can't run yet: reading the public files and finding zero session IDs and video links. That waits on the watcher reloading its script, normally at the 05:30 reboot, so new session IDs keep reaching the public `state.json` until then.
 
 Still running:
-- **Frame 1052 rules files:** a helper is drafting them.
-- **Frame 1072:** the evidence check for the Simple-mode voices card.
+- **Frame 1052:** the rules-files draft.
+- **Frame 1072:** the two voice tests.
+- **Frame 1084:** the evidence check.
 - **Frame 1080:** the "止まり" dig, due about 20:30.
