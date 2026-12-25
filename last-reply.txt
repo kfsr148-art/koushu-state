@@ -1,20 +1,23 @@
-刻: 2026-12-26 07:16:41
-件名: 枠 1103（12-26 06:46 センコ）：止まっている。待ちを今すぐ並べて回す
+刻: 2026-12-26 07:25:21
+件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-I finished two frames this session, and six helpers are still running. Their results come back on their own and get picked up as they finish.
+Everything I can do without main is either done or handed to a helper. Three helpers are still running: 1083/1085/1086 as one group, 1105, and 1081.
 
-1. **Urgent fix for frame 1090** (the watcher kept reporting it as stuck): report written. A fresh verifier passed all 4 checks. Two small leftovers remain, and I've written them up for a later pass.
-2. **Frame 1103** ("things look stopped, start the waiting work now"): report written to the panel and the bridge.
-   - Five helpers were running by 06:50, about 7 minutes after the frame arrived, and two more started around 07:05.
-   - **Why nothing started when the window was idle:** the counter that picks waiting frames to hand off was counting steps placed after a "waiting for the main rollback" step as ready to start. That put frames that only your push can unblock at the top of every reminder. The window checked those first few, found nothing it could do, and closed the reminder without looking at the other 9. I fixed this in `heiretsu-check.js:60-62` and kept a backup. On the live data, the only change is that frame 1076 drops out of the list.
-   - Your guess that it was caused by idle reports missing the one-line "for you" ask was wrong. The window was being woken every 2 to 5 minutes during the 1 a.m. hour; it just didn't hand anything off.
-3. **Helper results so far:**
-   - 1089 (quick-reference table): 3 of 4 conditions met; the last one needs frame 1062 to exist first.
-   - 1099 (peek script): all 29 tests pass. Two of its conditions can't be checked the original way, because the button they relied on was removed.
-   - Still running: 1083/1085/1086 (as one group), 1074, 1098, 1104 (2nd-unit remote button) and 1105.
-4. **Frame 1105 (3rd unit's network):** I can't read its log yet because the USB stick isn't in this PC. A helper is drafting the network-reconnect fix and the Japanese-only result line on a copy in the meantime.
-5. I added 2 read-only research papers for the second-gen machine (0122 and 0123), so it isn't idle.
+**Since the last update:**
+1. **1104 (2nd-unit remote button):** done on a copy as panel v382.
+   - It found why the 2nd unit always showed "まだ": the panel reads `nidaime-iki.json` from the top of the branch, but the file actually lives at `iki/iki.json`. Fixed on the copy.
+   - The local panel check (`panel-check --static`) was blocked here for being too long, so it has to run in the cloud.
+   - Parked until main is back.
+2. **1074 (full run-through check of the game):** 1 of 4 conditions done. The run-through script and its cloud job are drafted. The other 3 need one cloud run after main is restored.
+3. **1098 (dig into the remaining anomalies):** found the sources of 2 anomalies.
+   - The shelf-run looks for its usage file in the wrong folder, and its 15-minute limit is shorter than the 10–16 minutes between updates.
+   - The counter can't read report status lines or combined reports.
+   - Fixes for both are on copies only. I haven't put them into the real watcher scripts, because I already changed `heiretsu-check.js` once today.
+4. **1105 (3rd unit's network):** Senko added at 07:09 that the 3rd unit recovering on its own is the most important part. I passed that to the helper, and it now builds the automatic reconnect into the watch cycle first.
+5. I added paper 0124 for the second-gen machine.
 
-Left: 6 (the five frames still running plus 1105's USB step), and 0 inbox items.
+Left: 6. Three are the running helpers. The other three wait on main: 1104 and 1074 need it before they can go in, and 1098's fixes are waiting too.
 
-**One thing for you:** please run the main rollback push from frame 1093's report (`git push --no-verify origin 307e595c…:refs/heads/main` in the koushu-handan repo). Most of the panel frames can't be published until main is back.
+**Two things for you:**
+- Please push the main rollback from frame 1093's report. Frames 1104, 1074, 1065, 1067 and 1094 are all waiting on it.
+- 1098's two fixes change watcher scripts (the shelf-run and the counter). Should I apply them to the real scripts?
