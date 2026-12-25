@@ -1,23 +1,26 @@
-刻: 2026-12-25 17:50:10
+刻: 2026-12-25 18:01:14
 件名: 枠 1051（12-25 09:2x センコ）：現場猫事件の作り直し（枠 1049 の試作）を、本体に入れて公開する
 
-The panel draft for version 379 is back, and its full static check is running detached on my copy, due about 18:00.
+v1650 is pushed and the cloud is checking it now, due about 18:25. That check decides the 1051 and 1072 cards. The public `ver.txt` still says 1645, because v1647–v1649 all failed the cloud check, and it moves only once this check passes. I measured five low-height screen sizes locally and the notebook cover fits all of them. The other sizes in the cloud's full list haven't been measured yet.
 
-**What's in it:**
-- The PC names read 一台目 and 二台目 on screen (17 places); code comments are unchanged.
-- The second PC's row gets a remote button, at the 44px minimum, and lays out like the first PC's row.
-- There's a new row for the third PC.
-- A "監視" watch button opens three PC boxes, one for each PC.
-- The cat crossing was removed before anything was built, per frame 1088.
+**Frame 1039, message test:** the second PC got my message and answered "起きています（二代目・koushu-nidaime）". I sent the test line at 17:51:10 and the reply arrived 21 seconds later.
+- It shows up in the session list and is marked as idle; the older first-PC session there is marked offline.
+- So this route can serve as a second way to check whether the second PC is alive.
+- It only works while that session window is running and connected to Remote Control. It can't wake the PC when the window is down.
+- The second PC's session holds incoming messages for approval, so it may not always answer.
 
-All five version stamps are set to 379. A new static test block passes on the draft and fails 7 times on the current v378, so it does catch the difference.
+**Frame 1039, comparison table:** of the six "stop" ideas, the second PC already has five; the daily-run cap stays out, as you decided. Two gaps match today's trouble:
+- When a job hits its time limit, the second PC doesn't check whether the network was down, so a network drop uses up its one retry.
+- The third time it hits the usage limit, it counts that as "failed".
 
-**Two things to know:**
-- The third PC's row and watch box will always show grey "まだ" for now. Nothing writes the third PC's alive time anywhere the panel can read, and I'm not adding a new key or storage spot for it. The 1066 alive-signal script would supply it once it's switched on.
-- The second PC now has two remote buttons: one in the header and the one that was already in row 5. The helper recommends removing the one in row 5, but kept both so nothing that exists was removed.
+A helper is adding both to a copy of the second PC's script and testing it. Nothing goes to the real second PC until I've checked it.
 
-If the static check is all PASS, I'll copy the draft into the repo and push it as v379.
+**Frame 1089, breakdown lookup table:** received. It's combined with 1057, 1062 and 1073, and it doesn't hold up 1087. A helper is drafting the table and a short lookup script that runs without Claude. Only fixes seen to work are marked "正解"; the rest are "見込み" and never used automatically.
 
-**Also waiting:**
-- the v1650 push, then its cloud check, wait due about 17:55;
-- the frame 1087 helper building the third PC's self-updater, due before 03:00.
+**Panel v379:** the first static check stopped because the draft folder was missing the game file it needs. I copied it in and it's running again, due about 18:10.
+
+**Shelf:** the cat crossing button (1069/1070) is shelf issue #134.
+
+Still waiting:
+- The third PC self-updater (1087) is in its test runs, due before 03:00.
+- The word-dig run (1080) is due about 19:30.
