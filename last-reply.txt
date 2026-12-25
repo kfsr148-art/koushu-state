@@ -1,17 +1,20 @@
-刻: 2026-12-26 06:42:57
-件名: 【型：急ぎ】おかしい動き：枠 1090 が同じ段に居続け（本人の押し待ちを詰まり番が数えていた）
+刻: 2026-12-26 07:16:41
+件名: 枠 1103（12-26 06:46 センコ）：止まっている。待ちを今すぐ並べて回す
 
-The urgent fix for frame 1090 (the watcher wrongly flagging it as stuck) is finished and the change is in, but its report isn't written yet. The previous session's verifier result was lost when the conversation was cleared, so I've started the verifier again. It's still running.
+I finished two frames this session, and six helpers are still running. Their results come back on their own and get picked up as they finish.
 
-When it comes back:
-1. I'll write the report for the urgent fix with card-out.
-2. I'll pick frame 1090 back up from where it was paused.
-3. I'll hand the waiting frames to helpers in groups that don't touch the same files:
-   - the reply panel: 1067, 1068, 1069, 1070, 1080
-   - the 現場猫 incident: 1083, 1085, 1086
-   - documents: 1081, 1082, 1089
-   - the main game file: 1074
+1. **Urgent fix for frame 1090** (the watcher kept reporting it as stuck): report written. A fresh verifier passed all 4 checks. Two small leftovers remain, and I've written them up for a later pass.
+2. **Frame 1103** ("things look stopped, start the waiting work now"): report written to the panel and the bridge.
+   - Five helpers were running by 06:50, about 7 minutes after the frame arrived, and two more started around 07:05.
+   - **Why nothing started when the window was idle:** the counter that picks waiting frames to hand off was counting steps placed after a "waiting for the main rollback" step as ready to start. That put frames that only your push can unblock at the top of every reminder. The window checked those first few, found nothing it could do, and closed the reminder without looking at the other 9. I fixed this in `heiretsu-check.js:60-62` and kept a backup. On the live data, the only change is that frame 1076 drops out of the list.
+   - Your guess that it was caused by idle reports missing the one-line "for you" ask was wrong. The window was being woken every 2 to 5 minutes during the 1 a.m. hour; it just didn't hand anything off.
+3. **Helper results so far:**
+   - 1089 (quick-reference table): 3 of 4 conditions met; the last one needs frame 1062 to exist first.
+   - 1099 (peek script): all 29 tests pass. Two of its conditions can't be checked the original way, because the button they relied on was removed.
+   - Still running: 1083/1085/1086 (as one group), 1074, 1098, 1104 (2nd-unit remote button) and 1105.
+4. **Frame 1105 (3rd unit's network):** I can't read its log yet because the USB stick isn't in this PC. A helper is drafting the network-reconnect fix and the Japanese-only result line on a copy in the meantime.
+5. I added 2 read-only research papers for the second-gen machine (0122 and 0123), so it isn't idle.
 
-Left: 3. Waiting on nothing from you.
+Left: 6 (the five frames still running plus 1105's USB step), and 0 inbox items.
 
-**One thing for you:** please run the main rollback push for frame 1093. The command is the one line in that frame's report.
+**One thing for you:** please run the main rollback push from frame 1093's report (`git push --no-verify origin 307e595c…:refs/heads/main` in the koushu-handan repo). Most of the panel frames can't be published until main is back.
