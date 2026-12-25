@@ -1067,7 +1067,7 @@ try {
       }
     }
     # w1039 (b): a usage limit (word of the table AND a limit phrase in out/err) is not counted
-    $lim = ($w7 -match '(?i)limit|reset') -and (($ans + "`n" + $errTxt) -match '(?i)usage limit|limit reached|hit your limit|(session|weekly|5-hour) limit')
+    $lim = ($w7 -match '(?i)limit|reset') -and (($ans + "`n" + $errTxt) -match '(?i)usage limit|hit your limit|(session|weekly|5-hour) limit')
     Soto-Ochi ('word "' + $w7 + '" in out/err, ' + $(if ($why) { $why } else { 'exit ' + $code })) -NoCount:$lim }
   if ($why -or $code -ne 0 -or -not $ans.Trim()) {
     if (-not $why) { $why = 'exit ' + $code + $(if (-not $ans.Trim()) { ', empty answer' } else { '' }) }
