@@ -1,14 +1,19 @@
-刻: 2026-12-25 09:07:11
-件名: 枠 1043：今：足し 16 の札
+刻: 2026-12-25 14:36:07
+件名: 枠 1055・1054・1056：今：札
 
-Nothing is left that I can do without you. Every step in the ledger is done, all helpers have finished, and nothing is parked.
+The "hiraku" voice command now works. Senko can write "hiraku" in `senko/te.txt`, and the watcher ends the stuck claude in your Claude Code window. `claude-loop` then reopens it in the same window on the previous conversation about 10 seconds later. I've posted a second card on the bridge.
 
-- **Ready but not committed or pushed:** panel v378, the three parts sheets and the reports. The stale `.git/index.lock` in koushu-handan, left over since 06:36, blocks every commit and push. I won't delete files without your word. The public panel still shows version 377.
-- **Second machine:** it has two read-only tasks queued, 0052 and 0053.
+- **How it works:** a new `te-hiraku.ps1` ends only the `claude.exe` inside the titled Claude Code window. It does nothing if the window is mid-task, if there are 0 or 2+ matching windows, if the window isn't the loop window, or if more than one claude is inside. About 40 seconds after a restart, the screen text is added to `senko/te-kekka.md`.
+- **Tested:** fake-input tests of three cases (reopened, not the loop window, mid-task) all behaved as expected. A dry run on the real window found exactly one target, the same window as in today's logs. Nothing has been stopped for real yet.
+- **Not tested:** how `pick-resume.ps1` picks "the newest conversation" — I haven't read it.
+- **Inbox:** I closed the 3 inbox lines. I didn't swap to 1052, because the bridge puts 1054–1056 first. The line saying 1056 is done is wrong: it's merged into the current job and still open.
 
-Remaining: 3
-1. index.lock: once it's gone, I'll commit everything in one go, push, and check that the public panel shows 378.
-2. Frame 1038: install the boot-recovery draft on the second machine and restart it. The instructions are in `research\w1038\kami.md`.
-3. Frame 1043: the USB steps for the third machine.
+Still not done for 1055: the automatic escalation (Esc → reopen → ntfy), which I'll build with 1054's automatic detection.
 
-Want me to delete the stale lock file `.git/index.lock` in the koushu-handan repository so commits and pushes can resume?
+Remaining (6):
+1. Frame 1055: the automatic escalation, a real-window "esc" test with another window on top, and the timed "utsusu" (Senko needs to place it on the branch).
+2. Frame 1054: automatic Esc on a selection screen, plus the `/imozuru` research.
+3. Frame 1056: the four-way table, comparing the three sending methods, and reviewing the 905 summaries. The `settings.json` line still needs your hand.
+4. Frame 1057: crash recovery tests.
+5. Frames 1051, 1052 and 1053.
+6. Frames 1039, 998 and 1017.
