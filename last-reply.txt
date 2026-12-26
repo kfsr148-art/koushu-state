@@ -1,22 +1,7 @@
-刻: 2026-12-26 11:27:15
+刻: 2026-12-26 11:29:09
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The review of frame 1094 (the panel's warning box) found one real gap, and a helper is now drafting the fix on a copy.
-
-**The gap:** the panel's "put away" and "put all away" buttons send messages that nothing on the 1st unit receives. So a warning you put away disappears from the panel without ever being logged. That breaks the frame's "don't hide warnings without keeping them" requirement.
-
-**The static panel check didn't run.** A hook stopped it, because it takes over 2 minutes and has to run in the cloud. I didn't retry it. The cloud run can only happen once main is back.
-
-The review was done by reading the code, since the check didn't run:
-- **Requirements:** 6 of the 8 are met. Missing is the one above. The last, that other buttons keep their layout and spacing, can only be checked visually, so it's left to the cloud check.
-- **Other checks that passed:** all five panel version stamps say 381, the three panel scripts pass the syntax check, and the assembled panel matches its parts exactly.
-
-**What the helper is doing:**
-- Adding a receiver on a copy, which only appends each put-away to a log file.
-- Comparing ways to handle a mismatch it found: the log deletes old finished rows after 500, while the code comment says rows are never removed.
-- Running a mock test.
-
-The real 1st-unit files aren't touched.
+I closed the watcher's notice about the frame 1094 panel review; I'd already reported its result. The receiver for the panel's "put away" buttons is still being drafted on a copy. The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
