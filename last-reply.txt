@@ -1,20 +1,10 @@
-刻: 2026-12-26 12:23:56
+刻: 2026-12-26 12:27:38
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-Both pushes you allowed went through, each once and without force.
+I didn't start a helper for this one. The watcher asked again which files frame 1107 touches, and I already wrote those into the frame-group list at 11:50.
 
-**Main (frame 1093):** GitHub's main now points at 307e595c, which restores the deleted files. It was a straight fast-forward from the broken commit (c4c690b2f), with checks skipped as you said. The first try was cut off after 40 seconds because it had 24,031 objects to send. The same push, run in the background, succeeded.
+On the restored main, the card-and-status publish run passed. The main check-and-publish run and the cloud run are still going, and the wait on them is registered.
 
-**Package No. 2 (frame 1107):** it's on the 3rd unit's branch (`sandaime-oki`), and the branch's manifest reads `ban=2`, signed 09:05. The 3rd unit will pick it up on its next fetch.
-
-The cloud checks and publish runs are now running on the restored main, and I've registered a wait on them. Once they pass, I'll confirm the published version and then put in the frames that were waiting on main, one at a time:
-- 1104, 1074, 1076
-- 1083, 1085 and 1086
-- 1067 and 1068
-- 1065, 1066, 1094 and 1090
-
-If a check fails, I'll fix forward rather than roll back.
-
-I also added a read-only paper for the 2nd unit, on why large pushes get cut off.
+The inbox has no open items.
 
 The one thing still needing you is frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
