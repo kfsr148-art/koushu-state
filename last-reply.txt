@@ -1,16 +1,13 @@
-刻: 2026-12-26 15:33:28
+刻: 2026-12-26 15:33:53
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-I've stopped; you interrupted my last command while it was running. It was only marking an inbox line done and reading the 1076 push log. It may have finished, so the inbox line may already be marked.
+I'm still holding. You stopped my last command, and I haven't heard from you since, so I won't restart that work or pick up anything new.
 
-Things I started before that are probably still running on their own:
-- **1076 push:** a detached script is pushing the venv fix (98fc122b) to main, then restarting the cloud transcription run.
-- **Other background work:** the 2nd unit runner's four longer tests, the panel v381 static check, and the 1112 research helper.
+The watcher wants three things done:
+- the hourly table updated;
+- frame 1052 started;
+- the frame 934 reference sheet handled.
 
-The reference sheet for frame 934 came back while I was stopped, and I haven't touched it.
-- **What it found:** the `const st` part was really two unrelated places counted as one.
-  - Three fixes (v1648, v1650, v1651) were one layout problem: the notebook's cover not fitting narrow screens. It was fixed in three passes.
-  - The fourth (v1637) is in the tutorial's drawing code and has nothing to do with the notebook.
-- **Where it is:** the sheet is in `~/.claude/local-only/w934-buhin/docs/buhin/honntai-techo-style.md`, not yet in main.
+I'm leaving all three until you say otherwise. The things already running in the background, like the 1076 push and the 2nd unit runner's tests, keep going on their own.
 
-Should I carry on? That means checking the 1076 push and run, then putting the reference sheet into main.
+Should I carry on? That means checking the 1076 push and run, putting the reference sheet into main, and then the rest of the queue.
