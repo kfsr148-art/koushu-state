@@ -1,11 +1,31 @@
-刻: 2026-12-26 19:03:27
-件名: 枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、監視をます目の表に（足し 1〜10）
+刻: 2026-12-26 19:21:37
+件名: 枠 1119：一台目の決めの紙を、手順の縛りから合格の基準の形へ書き直す
 
-That inbox line was the second 1115 review, which I'd already handled. I ticked it off.
+I pushed the 2nd unit's setup to the `nidaime` branch (106ed086d) at 19:15, ahead of Senko's 19:40 target. That includes the ireru8 sheet, the runner and the 03:30 restart script.
+- **Runner fix:** the bug was that two copies started at the same moment could both pass the lock. The lock can now be created only once. The race, die and two tests all pass.
+- **Review:** an independent review passed, with five small notes; none blocks.
+- **Restart task:** it gets created disabled. You turn it on after setting up auto sign-in.
+- **Not done yet:** the 2nd unit has to fetch and apply it. Its live test comes after that.
 
-That review failed on one serious problem. The 3rd unit can stay quiet about a unit for up to about 55 minutes when it can't read that unit's status, instead of the intended 30. It also stays quiet for 30 minutes after a resting unit's status goes stale, which could hide a real stall. The fix is back with the helper.
+**1113:** the 1st unit passed the live test. At 19:00:04 the 3rd unit's "too few helpers" signal arrived, and the receiver logged it and put a line in the inbox. I didn't stop work on purpose to trigger the 40-minute restart for real, as Senko asked.
 
-Still running:
-- **2nd unit:** the runner retest (race, die and two).
-- **v382 panel:** the static check.
-- **1074:** the cloud UI test.
+**1115 rest switch:** fixed and signed as ban 5, but not on the 3rd unit yet.
+- The helper fixed the over-long quiet: it now ends 30 minutes after the last good read, and ends immediately when a resting unit's status goes stale.
+- The two new test cases pass. All 19 files match the signature; only the 4 rest-switch files differ from package 4.
+- A third review is running.
+- The 4a push permission was for that one push only, so if this review passes I still need your go-ahead. The deadline is 21:00.
+
+**1119 (rewriting the rule sheets):** received and started.
+- **Stage 1 checked the tip against official pages:**
+  - Dropping forced confirmations and emphasis words is supported, but no source measures it on Opus 5.6.
+  - The 89% cost figure isn't on any official page, so it's unverified.
+  - "Keep only safety limits, pass criteria and retry caps" is partly supported, but no official page says to keep only those.
+- **Next:** a helper is drafting the keep / rewrite / cut table in a copy. It goes into the real CLAUDE.md one bundle at a time, with a backup first and before/after numbers.
+
+**v382 panel:** not merged yet.
+- The static check's one failure was my test copy missing a file (`todoke.js`), not a real fault. I fixed the copy and it's rerunning in the background.
+- The step it hung on before is a 9,600-case brute-force run that's slow by design. I stopped that earlier run, which I had started myself.
+
+I also posted cards for 1086 and 1107. 1086 is in v1652 and waiting for you to look on the phone: open the detective chapter, and after the Watson-cat scene three pickable items should appear and the axe should get its lie line.
+
+Should I push ban 5 (the rest switch, signed, 19 files plus the manifest) to the `sandaime-oki` branch of koushu-state once, without force, if the third review passes?
