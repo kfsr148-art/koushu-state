@@ -1,30 +1,29 @@
-刻: 2026-12-27 07:34:54
+刻: 2026-12-27 07:55:53
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I'm still working, with 6 helpers running and the inbox at 0.
+I'm still working: 6 helpers are running and the inbox is clear.
 
-The hook flagged 6 earlier helper reports with no follow-up recorded. I've now recorded what happens with each:
+**1115 is done in a copy.** It adds two buttons to the panel's monitoring box, "rest" and "wake up". A press only takes effect on a second tap and doesn't go through Claude. Below them, one line shows whether the first machine is watching or resting, and whether a person or the automatic rule put it there. All 22 tests passed, but the panel's quick check hasn't run: the hook refused it for running over 2 minutes in the foreground, so it has to run detached. Installing needs no word from you; at the end you'll check it and press it on the iPhone. It's blocked until local `main` is put back on top of `origin/main`: it stacks on 1118's panel v383, and v383 has to be pushed first.
 
-| Frame | Where it stands |
-|---|---|
-| 1133 (first version) | I sent it for review just now; the bridge says it goes first, along with the seesaw. |
-| 1126 (whispers) | Stopped per bridge add 6. Comparing it with the second machine's finished wording is last in line, per add 5. |
-| 1131・1130 | Installing needs your word and a new signature. |
-| 1123 | Already in the real file: its 3 lines went into `idle-wake.js` at 02:12. I haven't checked that myself; the 1122 review reported it. |
-| 1124 | Waiting on your word on items (1) and (2). |
-| 1125 | Waiting for you to press the "dig until exhausted" button. |
+**1117 is drafted.** The healthchecks monitor is raising false DOWN alarms:
+- This morning there were three gaps over 25 minutes between check-ins, so DOWN would have shown around 03:18, 03:51 and 04:57 while the machine was up.
+- Two came from the watcher loop jamming overnight. The third came at startup after the 04:30 reboot, when the user's scheduled tasks didn't run for about 23 minutes.
+- Of the 3 options compared, only a small task running as SYSTEM every minute both catches a stop within 20–30 minutes and doesn't ring in the morning, so it built that one.
 
-**残り10件**
-1. 1133 first-version review (running)
-2. 1113 review (running), then install
-3. 1122 seesaw fixes (running)
-4. 1111: review, full trial, then your word
-5. 1115 (running)
-6. 1117 (running)
-7. 1132 (running)
-8. 1118 (running)
-9. 1119 (not started)
-10. Put the diverged `main` back on top of `origin/main`
+**1134 add 8 is received.** The second machine's 1173–1175 results go to the seesaw fixes, and 1160–1172 go to the 1132 fixes.
+
+**残り11件**
+1. 1122 seesaw fixes (running)
+2. 1132 fixes (running)
+3. 1118 (running)
+4. 1119 (running)
+5. 1113 review (running), then install
+6. 1133 first-version review (running)
+7. 1111: review, full trial, then your word
+8. Put the diverged `main` back on top of `origin/main`
+9. 1115 install: v383 first, then v384
+10. 1117 install: after your UAC approval
+11. 1131・1130 install: after your word and the new signature
 
 **Waiting on you**
 - 1065・1066: the visual check at width 320 on your phone, plus your yoshi on its 3 [決] steps (or say to close it with `--force`).
@@ -32,3 +31,4 @@ The hook flagged 6 earlier helper reports with no follow-up recorded. I've now r
 - 1125: pressing the "dig until exhausted" button.
 - 1113: the second machine's two files, the key and the destination.
 - 1131・1130: your word to install, plus the new signature.
+- 1117: one UAC approval (running `kodou-touroku.ps1` once as administrator). Also check healthchecks' "My First Check" Events, or your phone, for DOWN alerts around 03:18, 03:51 and 04:57 this morning.
