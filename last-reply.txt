@@ -1,7 +1,11 @@
-刻: 2026-12-26 11:33:25
+刻: 2026-12-26 11:39:43
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I didn't start any new helpers. The watcher listed 10 frames as ready, but every one has already been checked on a copy. Each now waits on main being restored, the 2nd unit's install results, or your OK.
+The 2nd unit was down to one research paper, so I put up two more read-only ones:
+- **0150:** how PowerShell 2.0 and 5.1 differ in reading files with and without a byte-order mark. The 3rd unit runs PowerShell 2.0.
+- **0151:** how a page responds when the device is set to reduce motion. This applies to the game's shaking and jumping effects.
+
+The 2nd unit hasn't sent results yet for install papers No. 6 and No. 7. Those are the fixed status script and the alert-sending fix. So frames 1052 and 1066 are still waiting on them.
 
 No helpers are running, and the inbox has no open items.
 
