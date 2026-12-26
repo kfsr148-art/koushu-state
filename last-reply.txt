@@ -1,4 +1,18 @@
-刻: 2026-12-26 21:58:15
+刻: 2026-12-26 22:14:48
 件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-That batch outran the tool's time limit and is now finishing in the background. I'll check the ledger when it reports back instead of running it a second time.
+I've fixed the two older bugs the 1074 review found, on the copy only. A third review is now running.
+
+- **PASS after a tool failure:** a run that ends because the checking tool itself broke is now headed 「道具の不調 N 件」, not PASS. That covers exit code 20 and runs that stopped as INFRA.
+- **Reset alarm:** an empty exit code (the 14-minute timeout) or an unknown one (like 137, when the run gets killed) now counts as a failure. Before, it reset the "two failures in a row" alarm.
+- **Checks:** `node --check` passes on the test script. js-yaml isn't installed here, so the workflow file was checked by eye only.
+
+Two gaps the helper didn't fix are in the review too, which will say whether either is serious:
+- If the mahjong-detective check times out at 6 minutes, its exit code is empty and still gets read as a pass.
+- A run that ends with an empty or unknown code still raises the alarm count, but its result in the cloud shows green.
+
+Nothing goes live until the review passes.
+
+Still running: the 1121 draft (the watcher reading main's panel files from a copy outside the work tree) and v383's static check, due around 22:35.
+
+My question from before still stands: may I push package 6 to the `sandaime-oki` branch once, without force?
