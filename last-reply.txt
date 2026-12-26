@@ -1,16 +1,22 @@
-刻: 2026-12-26 12:57:17
+刻: 2026-12-26 13:03:14
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-The background copy of the restored main is about 9% done: 6,404 of 65,971 files. At this pace it will take roughly 40 minutes. The disk is busy with it, which is also why the 1st unit is responding slowly right now.
+Three helpers started at 13:01, within frame 1110's 10-minute limit. Each fits a draft onto the restored main, working read-only from git and putting the results in its own folder:
+- **Detective chapter (1083/1085/1086):** it picks up main's later changes, decides the next version number, and builds the main page. Then it runs the syntax and detective checks.
+- **Frame 1074 (the button-count check):** it rebuilds the draft on main and checks it against its done-conditions.
+- **The panel (1065/1066/1067/1068/1094/1104):** it merges the two panel drafts into one v381, warning box first as Senko asked, and checks that the five version stamps match.
 
-The watcher flagged frame 1065 (the panel's 3rd-unit row) as 30 minutes past its estimate. That's the same hold-up: it can't go in until the copy is ready. I closed the alert.
+The other two of the four groups the watcher named have no step a helper can do:
+- **1052:** waiting on the 2nd unit's install result. The 2nd unit is shut down for its upgrade, and its check-ins stopped at 12:02.
+- **1081:** waiting on your "シーソー入れて".
 
-Once the copy is ready, the watcher wakes me. I'll confirm it reads v1651 and then put in the waiting drafts one at a time, starting with the detective chapter.
+**The lock, checked read-only:**
+- No git process is holding it.
+- It's an empty file, created at 06:14:21. The repo's history shows no git action then; the last one was at 16:01 yesterday.
+- So most likely a git process was cut off around the 05:30 restart. I'm still not deleting it; I'm working around it with separate copies.
 
-The inbox has no open items, and no helpers are running.
+The separate work copy of main is still checking out in the background, about 40 minutes in total. Once it's ready and the helpers report back, I'll put the drafts in one at a time, each with its own version bump and push.
 
-What's left needs you:
-- **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- **The stale lock:** a leftover lock file from 06:14 keeps the main local copy at v1647. Deleting it would let that copy catch up too.
+Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
 
 Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo?
