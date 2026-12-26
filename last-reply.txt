@@ -1,15 +1,11 @@
-刻: 2026-12-26 10:17:51
+刻: 2026-12-26 10:21:08
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The builder has fixed both problems in the 2nd unit's silent-alert fix (frames 1065/1066). It isn't on the 2nd unit's branch yet; the same reviewer is checking it again first.
-- **False "sent":** the check now looks only at the line that reports the send, so a "200" elsewhere in the output no longer counts.
-- **Folder-path leak:** the read error is now masked, so the 2nd unit's home folder path stays out of the public status file.
+I've put the fix for the 2nd unit's silent alerts (frames 1065/1066) on its branch, with install paper No. 7. It passed its second review, but it isn't on the 2nd unit yet.
 
-All 17 tests pass, up from 13. The new ones cover those two cases and a real successful send. The one change not exercised in a test is the 200-character limit on logged error text, because the test couldn't trigger it.
-
-Two things are still undecided:
-- **Panel:** it doesn't show the 2nd unit's held-alert count yet.
-- **3rd-unit silence watcher:** the alert time (50 minutes now, 70 in the original plan) and how to treat a page that loads but isn't valid data.
+- **Fingerprints:** both new scripts read back from the branch match the paper. Before uploading, I also confirmed the old copies match what the 2nd unit should be running once paper No. 6 is in.
+- **Paper No. 7:** it only runs after paper No. 6 (the session-number fix) has gone in. I added one line the reviewer asked for: if the install is undone, the 2nd unit still reports the result back.
+- **What changes:** every alert the 2nd unit tries to send gets logged as sent or held, with the reason. Held ones are listed, and the status file shows how many.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
