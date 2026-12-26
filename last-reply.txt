@@ -1,16 +1,16 @@
-刻: 2026-12-26 18:34:07
+刻: 2026-12-26 18:37:09
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-Package 4a went out as you allowed:
-- It passed the third review.
-- It was pushed once, with only the 19 files and `manifest.txt`, and no force.
-- The 3rd unit's branch now points at f10b9187d.
+The 2nd unit's remaining work has gone to a helper, working in a copy folder only:
+- **Runner retest:** this third test round never ran before. It checks five cases: two copies never start at once, a crash leaves no stale card, the two-job case, it rests when free memory is low, and the four-job case.
+- **ireru8 instruction sheet (frame 1116):** it gains one step, creating the 2nd unit's 03:30 daily restart task in a disabled state. You turn it on yourself once auto sign-in is set up. The sheet never touches or mentions the password.
 
-It's 18:33. The 3rd unit hasn't picked it up yet; it should around 18:35–18:40. Its last status signal was at 18:05, and the 1st unit's receiver still logs that both units hold the same notification address (18:28).
+Of the 12 frames the watcher counts as waiting:
+- **1052:** waiting on the 2nd unit to swap in the new status script.
+- **1081:** waiting on you to say 「シーソー入れて」.
+- **1117:** waiting on you to change the healthchecks Grace setting.
+- **1113:** waiting on the 3rd unit to pick up package 4 (due about now).
+- **1074:** its cloud run is going.
+- **1083:** already shipped in v1652; only the ledger needs closing.
 
-Once the 3rd unit has loaded package 4, I'll run the live test. With the window working and helpers waiting, I raise the helper-count floor to 20 for a short while. About 10 minutes later the 3rd unit should send its "too few helpers" signal, and the receiver should log that it handled it. Then I put the floor back to 8 within 35 minutes, then test the 2nd unit.
-
-**Still running:**
-- The rerun of the v382 panel's static check.
-- The cloud UI-test run for 1074.
-- The fixes for the 6 serious problems the 1115 rest-switch review found.
+**Still running:** the v382 static check and the 1115 fixes.
