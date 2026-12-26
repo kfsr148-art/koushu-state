@@ -1,5 +1,26 @@
 [
     {
+        "title":  "🪟 止まっとるかも：枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる・始まり 17:12・窓が出した見込み 22:40 を 8分過ぎた",
+        "time":  1798292917,
+        "message":  "止まっとるかも：枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる・始まり 17:12・窓が出した見込み 22:40 を 8分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "🪟 止まっとるかも：雲の走りが 47 分たっても終わりません（w1118-pcs383）",
+        "time":  1798292885,
+        "message":  "件名: 枠 1118：v383 の panel-check --static（写し）\n走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "🪟 Stop の hook の失敗（queue-next.js）",
+        "time":  1798291812,
+        "message":  "Stop の hook「queue-next.js」が失敗したので、止めにせず通しました。\nspawnSync C:\\Program Files\\nodejs\\node.exe ETIMEDOUT\n記録：~/.claude/stop-gate.log",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798290610,
         "message":  "走らせた手：書き替え＝Opus（1108 alert when 3rd unit silent）／拾い集め＝Sonnet（Scope 1108\u0027s remaining items）／ほかは窓＝Opus\n【本人に訊く一行】一代目の koushu-handan の作業木に、commit していない変更が約 35,700 ファイルあり、main（50 本先）へ追い付かせる merge は 21:53 に「上書きになる」で止まりました（何も変えていません）。止めた物のうち 16 本（koushu-handan.html・声の台本・決めの紙など）は main と中身が違います。窓は消す・上書きする側を取らないので、この差分を (a) 一度 commit して残してから追い付かせるか、(b) 誰かの作りかけとして手を付けないか、を一言ください。\n\n状態：途中（lock は消せた・作業木の追い付きは止まった）\n\n枠 1108 の 5 の続き：作業木を main へ追い付かせる\n\n1. 21:46〜21:53 に手元の長い走りで回した（local-run-ff1108.log）。HEAD は e1367acb87 のまま、main より 50 本遅れ・先は 0 本。\n2. merge --ff-only は止まった：手元の変更 11 本と、追跡していないファイル 6 本（.claude/rules/*.md）が上書きになるため。git が自分で止めたので、何も変わっていない（merge の後の HEAD も e1367acb87）。\n3. 止めた 17 本を main の中身と比べた：同じは CLAUDE.md だけ。ほか 16 本は違う。中には、窓が今日写した決めの紙（束 A〜D の .claude/agents・skills）もある。core.autocrlf が true なので、改行だけの違いが混ざっているかもしれない。koushu-handan.html・voice-advice-catalog.js・voice-plan/parts.txt・parts/koushu-handan の 2 本は、窓が今日触っていない。いつ誰が変えたかは見ていない。\n4. 決め：窓は stash・checkout・reset のどれもしない（作りかけを失う側なので）。上の一行の答えを待つ間、main への押しは今まで通り一時の索引で組む。見張りが読む手元の panel-view.js は古いまま（三台目の値は state.json に入らない）。\n\n条件：lock を消す｜合格｜21:35:14（大きさ 0・git 0 本を見てから）\n条件：作業木を main に追い付かせる｜不合格｜merge が上書きで止まった（何も変えていない）\n条件：手元の差分を失わない｜合格｜stash・checkout・reset はしていない。HEAD と作業木はそのまま\n\n見た：local-run-ff1108.log の merge の行（35701〜35725）・止めた 17 本の hash と main の比べ・core.autocrlf。\n見ていない：16 本の差の中身（改行だけか、本当の作りかけか）・約 35,700 本の変更の大半。\n自分で足した：「改行だけの違いが混ざっているかもしれない」は autocrlf=true からの見立てで、確かめていない。",
@@ -161,13 +182,6 @@
         "pushedAt":  0
     },
     {
-        "title":  "🪟 Stop の hook の失敗（queue-next.js）",
-        "time":  1798276542,
-        "message":  "Stop の hook「queue-next.js」が失敗したので、止めにせず通しました。\nspawnSync C:\\Program Files\\nodejs\\node.exe ETIMEDOUT\n記録：~/.claude/stop-gate.log",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798274808,
         "message":  "【雲の検査が前5回の中央値の2倍（29分）を過ぎたので、結果を待たずに出す】\n\nこの間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n枠 1085（12-25 17:xx センコ）：現場猫事件に斧を持った客とワトソン猫\n司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 17分）。刻：着手 17:12／最初の書き込み 17:20（考え 8分）／札 17:11。袋：510件読んだ（idle-wake.js・asa-kami.md・mae-ato.md・heiretsu-check.js）。裏取り：通していない（直しを入れていない枠（v1652 で入り済みを読んで確かめただけ））。枠 1085 は v1652 で入り済み・足りない所なし・橋に札 17:06\n\n［✅ 終わりました（返事不要）］\n枠 1085（12-25 17:xx センコ）：現場猫事件に斧を持った客とワトソン猫\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 17分）。刻：着手 17:12／最初の書き込み 17:20（考え 8分）／札 17:11。袋：510件読んだ（idle-wake.js・asa-kami.md・mae-ato.md・heiretsu-check.js）。裏取り：通していない（直しを入れていない枠（v1652 で入り済みを読んで確かめただけ））。枠 1085 は v1652 で入り済み・足りない所なし・橋に札 17:06",
@@ -262,20 +276,6 @@
         "title":  "三代目が戻った（12-26 13:22・黙っていた間 117 分）",
         "time":  1798259422,
         "message":  "三代目が戻った（12-26 13:22・黙っていた間 117 分）\n三代目は 30 分おきに静かな話題へ印を一通出す。これが 50 分来なければ黙りと見る。\n起こし直しはしない（見るだけ）。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 入力欄の止まりを送り直した",
-        "time":  1798258012,
-        "message":  "入力欄の止まりを送り直した\n窓は手番が閉じたまま（合図 Stop）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。\n入力欄の字：\u000f\u000fdex.lock を消して、手元を main に早送りしていい\n送りの答え：sent 2 pid=6712",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 入力欄の止まりを送り直した",
-        "time":  1798257287,
-        "message":  "入力欄の止まりを送り直した\n窓は手番が閉じたまま（合図 idle_prompt）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。\n入力欄の字：index.lock を消して、手元を main に早送りしていい\n送りの答え：sent 2 pid=6712",
         "eid":  "",
         "pushedAt":  0
     },
