@@ -1,7 +1,7 @@
-刻: 2026-12-26 12:04:48
+刻: 2026-12-26 12:06:51
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I didn't start a helper for this one. The watcher reminder listed the same nine frames, and each has already been checked on a copy. What's left on them is putting them into main, results from the 2nd unit, or your OK.
+Main on GitHub hasn't been rolled back yet: at 12:06 it was still on the broken commit (c4c690b2f). So I set frame 1090 aside again. It's the fix for the files that disappeared from main, so it can't move until your rollback push is in.
 
 The inbox has no open items, and no helpers are running.
 
