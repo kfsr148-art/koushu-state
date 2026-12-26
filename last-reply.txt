@@ -1,13 +1,6 @@
-刻: 2026-12-27 01:26:33
+刻: 2026-12-27 01:31:07
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The reordering (1123) failed its third review, but the ordering itself passed. The order it produces on the real job list matches Senko's rule exactly, and all 54 tests pass. Neither 1123 nor the seesaw is installed yet.
+That notice was the third 1123 review finishing. I'd already acted on it: the fixes are with a helper, and I've cleared the notice.
 
-What failed are three gaps in the install notes:
-- **Quotes in the replacement text:** the text step 8 drops into the seesaw contains unescaped quotes, so the seesaw code would no longer run.
-- **Paper details dropped:** the new seesaw command returns no paper number or header, so the paper couldn't be written and that work would hang for 30 minutes.
-- **1122 has no row in the job list:** it only arrived as a bell signal, so tagging it top priority does nothing. The notes now open its row before tagging it.
-
-These are with a helper, plus four small corrections to the notes.
-
-Two helpers are running: these 1123 fixes, and the seesaw's fourth-round fixes.
+Two helpers are running: the 1123 fixes, and the seesaw's fourth-round fixes.
