@@ -1,18 +1,15 @@
-刻: 2026-12-26 09:29:04
+刻: 2026-12-26 09:31:03
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I started the four helpers the watcher asked for. Each one is checking whether its job has anything left that can be done on a copy, without main:
+The 2nd unit had only one research paper left, so I put up two more. Both are read-only and support package No. 2 for the 3rd unit:
+- **0137:** how long GitHub's raw file pages keep serving an old copy after an update. The 3rd unit reads its update list from one of those pages every hour.
+- **0138:** what happens on Win7 during the 60 seconds after a restart is scheduled. The second reviewer noted the 3rd unit keeps writing its status file in that window.
 
-- **Frame 1052:** drafting the card for the 2nd unit's session-number fix. The fixed script and install paper No. 6 are already on the 2nd unit's branch.
-- **Frame 1074:** checking whether any of the test-script work can still be done on a copy.
-- **Frame 1081 (the seesaw):** checking the draft that passed 39 of 39 tests for anything still missing. Nothing gets installed until you say "シーソー入れて" ("put the seesaw in").
-- **Frame 1083 (the detective chapter):** checking the draft for anything still missing. Main isn't touched.
+The four helpers I started for frames 1052, 1074, 1081 and 1083 are still running. The inbox has no open items.
 
-If there's nothing left, a helper only reports that.
-
-The inbox has no open items. Two things still need you:
-- **Frame 1107:** package No. 2 for the 3rd unit. Auto mode blocked its commit and push to the `sandaime-oki` branch, so it's staged in a separate work copy.
-- **Frame 1093:** main on GitHub stays broken until you push the rollback:
+**Waiting on you:**
+- **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
+- **Frame 1093:** main on GitHub is broken until you push the rollback:
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
