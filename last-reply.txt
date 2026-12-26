@@ -1,22 +1,33 @@
-刻: 2026-12-26 16:53:36
+刻: 2026-12-26 17:05:43
 件名: 枠 1116（12-26 16:2x センコ）：一代目の毎朝の再起動を 05:30 から 04:30 に変える
 
-Senko's 16:49 addendum moves the 3rd unit's wake-up path to the front. The key and the receiver go in first, ahead of the rest switch, so the end-to-end test can run today. The 1113 and 1115 helpers have been re-steered that way, and the inbox is clear.
+Main is still broken: it fails 7 cloud checks, so new panel versions aren't publishing. The fix is ready in the v382 copy, and its static check (which must pass before any push) is running. Two earlier attempts crashed on files missing from the copy. If it passes, I push v381 and v382 together and confirm the public panel version.
 
-**The inbox line you sent (package 3)** was already finished. Package 3 was pushed to sandaime-oki at 3d3eeb8b4 after its second review passed 3/3, so I didn't push it again.
+**1113, the 3rd unit waking the 1st (your top priority):** built and passing 26/26 made-up tests.
+- Package 4a changes one file on the 3rd unit. It builds the wake-signal key on the machine itself, from the notification address both units already have.
+- The 1st unit's receiver:
+  - checks the signature and throws away replays;
+  - acts at most once per 30 minutes per signal type;
+  - stays silent during 04:25–05:15;
+  - only acts if this unit really is stuck or short of helpers.
+- Why the 3rd unit couldn't see the helper shortfall: the helper-count field was never written at all. It's now written from a cache.
+- Not yet checked: whether the address the two units hold is the same text. If it differs, every signal fails its signature and is dropped, which does no harm.
+- An independent review is checking it now. If it passes, I'll load package 4a onto the 3rd unit and the receiver here. If that push gets stopped for permission, I'll put the line for you at the top of the card.
+- Planned live test: briefly raise this unit's minimum-helper line so it looks short-handed, but only while helpers are waiting to start. The 3rd unit should signal within about 10 minutes, and I set the line back well before its 40-minute window-restart signal. No conversation or helpers are lost. Then the 2nd unit, per your 16:50 note.
 
-**Main is still broken.** It still fails the 7 cloud checks and isn't publishing new panel versions. The helper found three causes and fixed them in the v382 copy:
-- **Main cause:** I left `panel-view.js` out of the v381 commit, so the warning box's code never shipped. That's where `PV.ihenChou is not a function` came from.
-- **Header text:** the copy button removed in frame 1099 made the panel count 0 cards left, so the header read "on break" while the view said cards were waiting.
-- **Box placement:** the warning list sits between the header bar and the box, so the box no longer came straight after the header.
-  - The helper changed one check in `panel-check.js` so it steps over that hidden list.
-  - That follows your earlier decision that the box goes right under the header. Any other element in between still fails.
+**1116, restart moved to 04:30:** the scheduled tasks are all moved.
+- 17 scripts now use 04:25–05:15 as the quiet band around the restart. They were backed up first, pass syntax checks, and the restart-timing test passes 8/8.
+- `local-run.ps1` is unchanged. The watcher blocks any command that names it, so I didn't try another way. Only a comment and a message there still say 05:30; the real timing comes from `reboot-soon.js`, which is updated.
 
-The required static check on the 8 changed files is running now. If it passes, I push v381 and v382 together and confirm the cloud check and the public panel version.
+**1117, outside watch for a whole-house outage:** the check-in to healthchecks is alive, with 754 pings in the last day and none failed. Gaps in the last day:
 
-**Still out with helpers:**
-- 1113: the wake-signal key, the receiver, and the helper-count line.
-- 1115: the rest switch, which now goes in after 1113.
-- 1116: shifting the 05:25–06:15 quiet band in about 20 scripts. That has to be installed before tomorrow's 04:30 restart.
-- 1117: checking whether the healthchecks ping still works.
-- The 2nd unit runner retest.
+| Gap | Length | Cause |
+|---|---|---|
+| Daily restart | about 40 min | restart |
+| At night | 23 and 18 min | the watcher's status-publish step stalls |
+
+The wait before it alerts looks like about 10 minutes, which would alert on every one of those gaps. That's based on a single incident in September; nothing records the real setting.
+
+**For you:** on healthchecks.io, left-click "My First Check" → left-click "Change Schedule…" → set Period 1 minute and Grace 25 minutes → left-click "Save". A power cut would then alert in about 26 minutes. The 38–40 minute morning restart will still send one alert; silencing that would need a key, so I didn't build it. Then on the Integrations page, left-click "Test!" on the ntfy row to get a test notice on your phone.
+
+**1115 rest switch:** still in progress. It goes in after 4a. Until 1115 is in, the check-in reports a failure once no Claude is running for an hour; I've told the helper to make the rest switch suppress that.
