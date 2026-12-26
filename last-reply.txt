@@ -1,25 +1,22 @@
-刻: 2026-12-26 14:49:10
+刻: 2026-12-26 14:51:19
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-The independent review failed package 3, so I haven't run the push you approved.
+I've done the 1095 and 1098 pushes. Package 3 for the 3rd unit is still not pushed.
 
-- **Why it failed:** the swap tests (going from 2 to 3, repeating it, a tampered file, a bad signature) were run at 08:56, against the version before the 14:09 rebuild. So the current package's signature and swap had never been tested.
-- **The reboot fix:** package 3's watcher script is byte-for-byte the same as package 2's on the branch. So package 2's reboot fix is still in it; the reviewer couldn't check the branch itself.
-- **Now:** all four swap tests are running again against the current package, in the background, under PowerShell 2.0. If they pass, I'll have the reviewer check it once more. Only if that passes will I run your exact command once.
-
-**Other frame 1111 work:**
-- **1095 and 1098:** both are being pushed to main as one fast-forward on top of v1652; v1652 passed the cloud's post-publish test.
-  - 1095 fixes the dig-out counts. It no longer counts every source as done when it isn't.
+- **Pushed to main:** 1095 and 1098 went in together as one fast-forward. Main is now at 693719fb, on top of v1652, which already passed the cloud's post-publish test.
+  - 1095 fixes how dig-out runs are counted.
   - 1098 adds three new files for digging with Claude.
-- **2nd unit runner:** the review failed it. Its paper lock has two holes:
-  - one path claims a paper outside the lock, so two workers can both hold it;
-  - a half-written claim file left by a crash blocks that paper forever.
-
-  A helper is fixing both and adding tests that target them.
-- **Panel v381:** its static check failed 4 checks, including leftover "代目" text and a check that ran the warning box's receiver. A helper is finding whether the drafts or the panel's folder caused each one, and fixing them.
+- **1098's change on this machine:** I updated `shelf-run.js` with a backup and checked the diff afterwards. It changes only two things:
+  - it reads `usage-good.json` from `~/.claude`, where the watcher actually writes it, instead of the repo;
+  - it doesn't stop on a usage snapshot that is up to 16 minutes old.
+- **Package 3 (3rd unit):** the four swap tests are re-running against the current package. If they pass and a second review passes, I'll run your approved push command once.
+- **Still running:**
+  - the 2nd unit runner's lock fixes, done in a copy;
+  - panel v381's four failing checks.
+- **Frame 1065/1066:** the watcher asked me to switch to it. Its work is the panel v381 fix already in progress, so I'm staying on 1111.
 
 Still waiting on you:
 - **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- **The stale lock file:** `.git/index.lock` in the koushu-handan repo.
+- **The stale lock:** `.git/index.lock` in the koushu-handan repo.
 
 Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
