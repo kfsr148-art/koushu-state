@@ -4,11 +4,11 @@ subj: 枠 1105：三代目の網が通らない訳を USB の記録から見つ�
 sNow:  (1/1)
 mikomi: 16分 開始 07:05 書いた 18:07 終わり 18:23
 omoteEnd: なし (今の仕事なし・順番待ち 8件はまだ始めていないので見込みに入れない（参考：一件 25分＝直近24時間の5枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 18:27 (下請け 5本（1本 15分＝直近24時間 264本の中央値）・雲 0本)
-rl: s 31% sr 21:20 w 41%
+uraEnd: 18:27 (下請け 3本（1本 15分＝直近24時間 268本の中央値）・雲 0本)
+rl: s 32% sr 21:20 w 42%
 fable: 0% リセット 12/28 20:00（API 18:04）
 card: 12/26 17:46:48 ✅ 終わりました（返事不要） / 【雲の検査が前5回の中央値の2倍（29分）を過ぎたので、結果を待たずに出す】
-ura: 下請け4本動作中（Review 1115 re…・Frame 1074 hel…・Frame 1083 hel…・Third review o…）／直近 18:15 Frame 1081 h… 終、18:14 Frame 1052 h… 終、18:06 1115 rest sw… 終／雲 走り0・直近 17:59 声を…
-reply: 2026-12-26 18:15:10 枠 1105：三代目の網が通らない訳を USB の記録から見つける
-replyBody: Frame 1052 isn't finished: the 2nd unit is still running its old status script, so its 18:09 status report still includes the bridge link and one conversation number. - **Done:** the new script that h
+ura: 下請け3本動作中（Review 1115 re…・Frame 1074 hel…・Third review o…）／直近 18:16 Frame 1083 h… 終、18:15 Frame 1081 h… 終、18:14 Frame 1052 h… 終／雲 走り0・直近 17:59 声を文字に戻して比べる 成功、17:…
+reply: 2026-12-26 18:17:40 枠 1105：三代目の網が通らない訳を USB の記録から見つける
+replyBody: Frame 1083 needs no further work. Its fix shipped in game v1652 (commit 8de2d71c11), the public site serves 1652, and the full cloud check passed. What's left is closing it in the ledger: its cards ar
 wait: 8
