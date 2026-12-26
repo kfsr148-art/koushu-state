@@ -1,18 +1,15 @@
-刻: 2026-12-26 22:51:48
+刻: 2026-12-26 22:54:19
 件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-The ban=7 draft (the 3rd unit staying quiet after the main unit's 04:30 restart) is in review. It isn't signed or pushed yet.
+1121 is stopping here without the fix. The public panel still won't show the 3rd unit's last-notice time. Its final review failed on two serious points:
 
-- **What changed:** three of the 3rd unit's alarms now stay quiet until 05:20 instead of 04:45, but only for the main unit. They are the "main unit stopped" check, the "update arrived late" check, and the wake signal. The 2nd unit's quiet times are unchanged. The `hen` alarm didn't need a change: it only looks at the main unit when its data is fresh, and a 39-minute gap doesn't reach its thresholds.
-- **Fake-clock test:**
-  - Package 6 (live since 22:28) sounds inside the window, between 04:55 and 05:20.
-  - Package 7 stays quiet until 05:20, then sounds at 05:25 if the mark is still stuck, so a real stop is still caught.
-  - Nothing reached the real notifications.
-- **Not tested:** the draft hasn't run on PowerShell 2.0 like the 3rd unit has, because I couldn't start 2.0 here. It only uses basic comparisons and if/else.
-- **Cloud stall alarm:** a suggested change is written but not applied. That alarm's schedule is still off from 1117.
+1. **Half-finished copy:** if refreshing the copy of main's files gets cut off partway, the watcher keeps reading the half-finished copy, possibly for a long time.
+2. **Slower watcher:** main's newer panel code reads about 31,000 dig-out entries every round, adding roughly 32 seconds to each pass. The 32 seconds was the helper's measurement; the reviewer didn't rerun it.
 
-If the review passes, I'll sign it and push it to `sandaime-oki` as ban=7, once and without force, as you OK'd. The target is 23:35.
+Senko's 22:31 note says 1121 ends at this review, so the draft stays uninstalled and the problem is in the 異変 box.
 
-Still running: the final review of 1121 (showing the 3rd unit's time on the public panel), and v383's pre-push check.
+**v383:** its pre-push check had been stuck for an hour on its first step, copying a full copy of the project, voice files included. I stopped that copy and restarted the check on the small folder that v382's check used, about 20 files. Results are due around 23:05.
+
+**Ban=7 (the 3rd unit's quiet period after the 04:30 restart):** in review. If it passes, I'll sign it and push it once without force, aiming for 23:35.
 
 Still waiting on you: how the 2nd unit gets the key and destination files for 1113 step 12.
