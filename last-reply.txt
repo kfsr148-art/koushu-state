@@ -1,18 +1,22 @@
-刻: 2026-12-26 16:07:34
-件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
+刻: 2026-12-26 16:47:51
+件名: 枠 1116（12-26 16:2x センコ）：一代目の毎朝の再起動を 05:30 から 04:30 に変える
 
-I refreshed the hourly table and cleared the two watcher items; the decision on how to run the 3rd unit test is still yours.
+The inbox is clear: tonight's frames are all received and either done or out with helpers. Main is still broken, though. The v381 panel I pushed fails 7 cloud checks, so new versions aren't publishing.
 
-| Hour | 1st unit: helper results handled | 1st unit: commits to main | 2nd unit |
-|---|---|---|---|
-| 14:00 | 11 | 2 | — |
-| 15:00 | 9 | 4 | — |
-| 16:00 (so far) | 3 | 0 | — |
+**Frame 1116 (restart times), partly done**
+- **Moved now, with the old settings saved:**
+  - 1st unit restart: 04:30 instead of 05:30. Its next run reads 12-27 04:30:30.
+  - Home backup: 03:30 instead of 04:30, where it would have collided with the new restart.
+  - Edge sweep: 04:30. After-restart task: 04:40. Backup check: 04:45. Each keeps the same gap to the restart as before.
+- **Rule text:** I changed "restart only at 05:30" to 04:30 in CLAUDE.md and the matching skill line, because the frame names the written rules as places to change. Neither edit is committed yet.
+- **Must finish tonight:** about 20 watcher scripts still hold a 05:25–06:15 quiet band. Until a helper's shifted copies are installed, tomorrow's 04:30 restart falls outside every quiet band. That means the watchers could treat it as a real stall.
+- **2nd unit at 03:30:** it can't sign itself in after a restart, so per Senko its 03:30 restart will be created switched off. You'll turn it on after setting up automatic sign-in yourself.
 
-The 2nd unit column stays empty until its runner is installed. I'll keep updating the table until 24:00.
-
-**Watcher items**
-- **Helper `a331e36cce0a2d2e4`:** I don't know where it came from. I didn't start it in this stretch, so I marked it handled without reading its result.
-- **Frame 1052:** it needs someone at the 2nd unit itself, so there's nothing a helper can start.
-
-Should I run the 3rd unit test by leaving this window saying "working" with no activity for 25–30 minutes, with helpers stopped meanwhile? Or should we stop at the made-up-data tests and wait for a real breakage?
+**Other frames**
+- **1034:** the 2nd unit's queue was down to 1 paper. I added 2 read-only research papers, pushed to its branch at 2c1c7db0. One covers what Claude Code prints when a subscription has lapsed, the other how Task Scheduler handles a moved trigger.
+- **1117 (noticing a whole-house outage):** a helper is checking whether the 1st unit's outside check-in to healthchecks is still sending. It's also checking that the alert would fire after 20–30 minutes without firing during the daily restart.
+- **Running in copies:**
+  - the v381 fix together with 1104 (v382);
+  - the 1115 rest switch;
+  - the 1113 wake-signal receiver and helper-count line;
+  - the 2nd unit runner retest.
