@@ -1,30 +1,28 @@
-刻: 2026-12-27 08:09:39
-件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
+刻: 2026-12-27 08:18:59
+件名: 枠 1119：決めの紙の書き替え（束 A〜D）の前後の比べと札
 
-I'm still working: 6 helpers are running and the inbox is at 0.
+I'm still working. The seesaw (1122) is now first in line, per your 08:11 voice note relayed on the bridge.
+
+**The seesaw:** I switched the helper building it to the new design, with an estimated finish around 10:00 (also written into the bridge receipt). Once the second machine gets a paper, the first machine no longer takes it back. It waits for the second machine's reply. The record is kept as small files added per paper instead of one file that gets rewritten. That also closes the hole from the sixth review, where two writers could overwrite the same file. Next: rebuild ready around 09:20, review around 09:45, then installed and running around 10:00 if it passes.
 
 **Done this round**
-- **1113 is installed.** The independent review passed, so I copied it into the real files (old version kept as `.bak-w1113t`) and restarted the inbox watcher at 08:02. In about 10 minutes I'll check that the quick-reference ledger has filled itself in.
-- **1065・1066 is closed with a card.** I didn't type yoshi. The 3 [決] steps were really two "write the card" steps plus your visual check on the phone. The card covers the first two, and the phone check is listed as waiting on you. I didn't confirm the timed step for the network-outage test draft, so the card doesn't count it as done.
-- **1132's second fix pass is done in the copy.** It rewrote dialect lines that didn't fit the speech tables and fixed the bird fleeing the wrong way. It also used the second machine's 1160–1172 results to rewrite three explanation lines that all three first-time readers found unclear. After the rewrite, three new readers answered every question correctly. Installing it is a big job for the window: it changes spoken lines, so the dialogue file has to be regenerated and the voices remade in the cloud.
-- **1133's first version failed review (9 of 22 conditions).** The biggest miss is presses per round, which rose 12–21% at all three levels when the target is a 30% cut. I sent it back to a worker. My design call: add a direct path from a room to the next room, which keeps the frame's face → page → button flow intact.
+- **1113 is installed and carded.** The new loop ran on its own right after the restart at 08:02:27 and recorded two entries by itself. One is the 27-minute stall from earlier this morning; the other is the first machine sitting on the same step for 190 minutes.
+- **1119 is carded.** Comparing before and after the rule-sheet rewrite (313 helper runs), neither usage nor first-review failures got worse, so I didn't revert anything. The 4 revert commands are written on the card in case they're needed.
+- **1111's one-line fix failed review** because its stated effect was wrong. The change does stop useless worker starts, but each round ends with about 24 seconds more idle time; it doesn't reduce cutoffs. I sent it back to the builder.
 
-**The diverged `main`:** besides the 3 report commits, the working tree differs from `origin/main` in 133 files. That could include local work not on `origin`, so I haven't reset anything. A read-only helper is sorting the files into old leftovers, newer local work and watcher-written files, and comparing ways to put it back. Installing 1115, 1118 and 1132 waits on this.
-
-**残り13件**
-1. 1122 seesaw fixes (running)
+**残り12件**
+1. 1122 seesaw rebuild (running, top priority), then review, then install
 2. 1133 fixes (running)
 3. 1118 (running)
-4. 1119 (running)
-5. 1111 one-line fix review (running)
-6. Sorting the diverged `main` (running), then putting it back
-7. 1113: check the ledger filled itself in, about 10 minutes from now
-8. 1115 install: after `main` is back, v383 first, then v384
-9. 1132 install: body, dialogue regeneration, cloud voices
-10. 1117 install: after your UAC approval
-11. 1131・1130 install: after your word and the new signature
-12. 1111: full trial, then your word
-13. 1126: compare the second machine's finished wording with the first machine's drafts (last in line)
+4. 1111 fix (running)
+5. Sorting out the diverged `main` (running), then putting it back
+6. 1115 install: once `main` is back, v383 first, then v384
+7. 1132 install: main files, dialogue regeneration, cloud voices
+8. 1069 sweep button: deferred until after the 1118 and 1115 panel versions
+9. 1117 install: after your UAC approval
+10. 1131・1130 install: after your word and the new signature
+11. 1111: full trial, then your word
+12. 1126: compare the second machine's finished wording with the first machine's drafts (last in line)
 
 **Waiting on you**
 - 1065・1066: the visual check at width 320 on your phone.
