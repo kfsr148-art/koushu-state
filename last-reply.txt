@@ -1,11 +1,18 @@
-刻: 2026-12-26 09:26:22
+刻: 2026-12-26 09:29:04
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-Nothing new to start. The watcher pointed me at frame 1108, the work to do once the 3rd unit connected. Its card already went out at 08:51, and the only part still open is the panel row for the 3rd unit's check-ins. That row is drafted but can't be published until main is restored.
+I started the four helpers the watcher asked for. Each one is checking whether its job has anything left that can be done on a copy, without main:
 
-What's waiting on you:
-- **Frame 1107:** package No. 2 for the 3rd unit. Auto mode blocked its commit and push to the `sandaime-oki` branch; the upload is staged in a separate work copy.
-- **Frame 1093:** main on GitHub is broken until you push the rollback:
+- **Frame 1052:** drafting the card for the 2nd unit's session-number fix. The fixed script and install paper No. 6 are already on the 2nd unit's branch.
+- **Frame 1074:** checking whether any of the test-script work can still be done on a copy.
+- **Frame 1081 (the seesaw):** checking the draft that passed 39 of 39 tests for anything still missing. Nothing gets installed until you say "シーソー入れて" ("put the seesaw in").
+- **Frame 1083 (the detective chapter):** checking the draft for anything still missing. Main isn't touched.
+
+If there's nothing left, a helper only reports that.
+
+The inbox has no open items. Two things still need you:
+- **Frame 1107:** package No. 2 for the 3rd unit. Auto mode blocked its commit and push to the `sandaime-oki` branch, so it's staged in a separate work copy.
+- **Frame 1093:** main on GitHub stays broken until you push the rollback:
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
