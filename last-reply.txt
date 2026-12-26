@@ -1,24 +1,25 @@
-刻: 2026-12-27 08:18:59
+刻: 2026-12-27 08:21:51
 件名: 枠 1119：決めの紙の書き替え（束 A〜D）の前後の比べと札
 
-I'm still working. The seesaw (1122) is now first in line, per your 08:11 voice note relayed on the bridge.
+I'm still working: 5 helpers are running and the inbox is at 0. The seesaw (1122) is still top priority.
 
-**The seesaw:** I switched the helper building it to the new design, with an estimated finish around 10:00 (also written into the bridge receipt). Once the second machine gets a paper, the first machine no longer takes it back. It waits for the second machine's reply. The record is kept as small files added per paper instead of one file that gets rewritten. That also closes the hole from the sixth review, where two writers could overwrite the same file. Next: rebuild ready around 09:20, review around 09:45, then installed and running around 10:00 if it passes.
+**1111 is fixed and back in review.**
+- The notes now give the real trade-off: fewer useless worker starts, but about 24 seconds more idle time at the end of each round.
+- The fix only protects workers whose startup takes 30 seconds or less.
+- The tests now show where it breaks: past 30 seconds, startups get cut off again.
+- I asked the earlier reviewer to recheck.
 
-**Done this round**
-- **1113 is installed and carded.** The new loop ran on its own right after the restart at 08:02:27 and recorded two entries by itself. One is the 27-minute stall from earlier this morning; the other is the first machine sitting on the same step for 190 minutes.
-- **1119 is carded.** Comparing before and after the rule-sheet rewrite (313 helper runs), neither usage nor first-review failures got worse, so I didn't revert anything. The 4 revert commands are written on the card in case they're needed.
-- **1111's one-line fix failed review** because its stated effect was wrong. The change does stop useless worker starts, but each round ends with about 24 seconds more idle time; it doesn't reduce cutoffs. I sent it back to the builder.
+**Not starting anything new:** everything else waiting is either blocked on putting `main` back, or it's the whisper comparison (1126), which the bridge puts last.
 
 **残り12件**
-1. 1122 seesaw rebuild (running, top priority), then review, then install
+1. 1122 seesaw rebuild (running, top priority), then review, then install, targeted for around 10:00
 2. 1133 fixes (running)
 3. 1118 (running)
-4. 1111 fix (running)
+4. 1111 re-review (running)
 5. Sorting out the diverged `main` (running), then putting it back
 6. 1115 install: once `main` is back, v383 first, then v384
-7. 1132 install: main files, dialogue regeneration, cloud voices
-8. 1069 sweep button: deferred until after the 1118 and 1115 panel versions
+7. 1132 install: body, dialogue regeneration, cloud voices
+8. 1069 sweep button: after 1118 and 1115
 9. 1117 install: after your UAC approval
 10. 1131・1130 install: after your word and the new signature
 11. 1111: full trial, then your word
