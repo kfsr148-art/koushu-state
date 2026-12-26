@@ -1,15 +1,11 @@
-刻: 2026-12-26 18:57:28
+刻: 2026-12-26 19:03:27
 件名: 枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、監視をます目の表に（足し 1〜10）
 
-The live 1113 test is effectively running. It's 18:56: only 2 helpers are running against a floor of 8, and the published `state.json` shows that to the 3rd unit. So I didn't need to raise the floor artificially. The 3rd unit loaded package 4 around 18:47 and needs 10 minutes of shortfall before it signals, so the "too few helpers" signal should arrive between about 18:57 and 19:05. The receiver checks every minute and writes an inbox line when it handles a signal, and that wakes me.
+That inbox line was the second 1115 review, which I'd already handled. I ticked it off.
 
-**Other results:**
-- **2nd unit runner retest:** 4 of 5 cases pass, including the crash case that failed before. The race case still fails: when runners start at the same time, one task ran 7 times instead of once. It's back with the helper. The fix is to let only one runner claim each task.
-- **1117:** the Grace setting is confirmed at 25 minutes.
-- **1118** (move the remote buttons to the top row and make the watch view a grid, with 10 addenda): received and queued behind v382, because it edits the same panel files.
+That review failed on one serious problem. The 3rd unit can stay quiet about a unit for up to about 55 minutes when it can't read that unit's status, instead of the intended 30. It also stays quiet for 30 minutes after a resting unit's status goes stale, which could hide a real stall. The fix is back with the helper.
 
-**Still running:**
-- **v382 panel:** the static check. The first two attempts were stopped by my copy missing `todoke.js` and by time limits.
-- **1115:** the second review.
+Still running:
+- **2nd unit:** the runner retest (race, die and two).
+- **v382 panel:** the static check.
 - **1074:** the cloud UI test.
-- **Unassigned frames:** sorting of the 5 waiting frames.
