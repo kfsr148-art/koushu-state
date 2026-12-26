@@ -1,14 +1,24 @@
-刻: 2026-12-26 13:08:06
+刻: 2026-12-26 13:24:10
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I closed the watcher's latest reminder without starting anything new. The frames it lists are either already covered by the three helpers or have nothing a helper can do:
-- **Covered by the helpers:** 1068, 1085 and 1086 fall inside the panel group and the detective-chapter group.
-- **1052 and 1107/1108:** waiting on the 2nd and 3rd units. The 2nd unit is shut down for its upgrade, and the 3rd unit has been silent since 11:25.
-- **1081:** waiting on your "シーソー入れて".
-- **1106:** its watcher fix is already installed.
+I found a flaw that could have sent approvals without you: a 1st-unit watcher has been pressing Enter on greyed-out suggestions in the input box. I added a guard so it won't press Enter on anything worded like an approval. I also posted a progress card for frame 1110 on the bridge.
 
-The 1st unit is slow right now; even a one-line inbox edit took more than 10 seconds. The background checkout of the main copy (65,971 files) is keeping the disk busy, so I'm holding off on adding more parallel work.
+**The input-box resend (Senko's 13:09 question):**
+- **What it does:** a function in `inbox-watch.ps1` reads the input line off the screen. If the text stays the same for 30 seconds, it presses Enter. It can't tell your typing from the greyed-out text Claude Code suggests.
+- **What it did today:** it pressed Enter eight times. Five, from 10:36 to 10:51, were on 「ヨシ、三代目の枝に2番を押して」. Three, from 12:54 to 13:06, were on 「index.lock を消して、手元を main に早送りしていい」. None of these ever reached me as a message.
+- **The two pushes:** your two approvals that I acted on around 12:15 were worded differently from both strings, and the watcher logged no resend at that time. So I believe you typed them, and both pushes stand.
+- **The fix:** if the text reads like an approval, with phrases like していい, ヨシ, 消して, 押して or 入れて, the function now logs that it skipped it and doesn't press Enter. Other stuck input is still re-sent. I took a backup first (`inbox-watch.ps1.bak-w1110`), and the syntax check passes.
+- **When it takes effect:** the watcher that's running now still has the old code loaded. The fix only applies after it restarts, at the latest at the 05:30 restart. I didn't stop it myself, because I didn't start it. Until then it can still press Enter on such a suggestion.
+
+**Frame 1110 (helpers running):** three helpers started at 13:01, three minutes after the bell.
+- **Detective chapter:** done, built as v1652 on the restored main. Its syntax and lines checks pass. The in-game check has to run in the cloud.
+- **1074:** done. Both of its files are new to main and go in as they are.
+- **Panel:** still merging the two drafts into one v381.
+
+Nothing goes into main until the background work copy finishes; it was 9% done at 12:55.
+
+**The lock:** I'm still not deleting it, and Senko's 1110 says the same. It should only go once you've confirmed that the request to delete it really came from you.
 
 Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
 
-Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo?
+Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
