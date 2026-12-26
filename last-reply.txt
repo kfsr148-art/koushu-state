@@ -1,21 +1,19 @@
-刻: 2026-12-27 00:33:11
+刻: 2026-12-27 00:37:07
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The seesaw's second round of fixes is done, and the seesaw is now in its third review; it still isn't installed. Everything was tested against a local copy of a repository and never touched GitHub.
+The reordering draft (1123) failed its review, and a helper is now fixing it. The 2nd unit's answers to papers 1018 and 1019 both found package 7 safe.
 
-**What changed:**
-- **Secret check:** the push to the 2nd unit is blocked unless the secret check shows it looked at exactly the commit being pushed. It's also blocked if the checker is missing or errors. That's stricter than the existing push gate.
-- **Pulling work back:** papers held by a 2nd unit that's still running are left with it. Work is only pulled back after 25 minutes of silence, or when the seesaw is switched off.
-- **The four push cases, run for real against the dummy repository:**
-  - A paper and a retracted one go in as a single commit.
-  - A planted fake secret stops the push.
-  - A branch that has already moved on gets the push refused.
-  - A check that received nothing stops the push.
-- **Tests:** 77 of 77 pass.
+**The 2nd unit's answers:**
+- **1018 (`miotoshi.ps1`):** it doesn't ring by mistake on the 04:30-restart morning. Its quiet period runs 04:25–05:19, and after that it only checks how fresh the current signs of life are.
+- **1019 (`tomari.ps1`):** no false "2nd unit's papers are stuck" alarm after the 2nd unit comes back at 03:40 with nothing queued. The bad path from paper 1011 only happens if at least one paper is still waiting when it comes back.
 
-**What the review will judge:**
-- **Unrequested fix:** the helper changed how late answers are counted. Without it, the seesaw stopped sending work to the 2nd unit after 11 jobs in testing.
-- **Papers that could run twice:** 11 papers can still end up running on both units. That happens if a silent 2nd unit later comes back and runs papers that were already pulled back. Their answers are ignored, but the work runs twice.
-- **The real push lock:** during the tests the helper held the real push lock for a few seconds each time. The review will check whether a real push in that window would wait or fail.
+**Why 1123 failed:**
+- **Promoting on wording:** it put a frame into "fix now" or "top priority" based only on words like "vanished", "leaked" or "all stopped" in the heading. On the real job list that would wrongly promote frames 924, 987 and 385. The fix promotes only on an explicit tag line, on Senko's list of your requests, or on a tag I add when acknowledging a frame.
+- **Expired frames sent to the top:** frames that expired automatically could still go to the top and interrupt running work. 1090 would appear at the head of the list right now, though nobody can act on it.
+- **Order within a tier:** it reordered jobs within a tier instead of keeping arrival order. Now arrival order is kept, and the other factors only appear in the one-line reason for a change.
+- **Seesaw not using the order yet:** nothing in the seesaw actually calls the shared ordering. That link will be written as a separate add-on, applied once the seesaw is installed.
+- **Install check:** its check step expects an order the real job list wouldn't produce.
 
-The 1123 reordering review and papers 1018–1019 on the 2nd unit are also still running.
+Still running:
+- **Seesaw:** third review.
+- **1123:** these fixes.
