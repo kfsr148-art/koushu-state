@@ -1,20 +1,4 @@
-刻: 2026-12-26 21:55:05
-件名: 枠 1106：USB の見直しと、一代目・二代目の処理を増やす（直した後の 0 本の表と札）
+刻: 2026-12-26 21:58:15
+件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-1106 is in, as you asked: it went in at 21:48. The watcher restarted on the new version at 21:51, so the "start one helper after 3 unanswered nudges" rule is live now, limited to work the main window isn't touching. It hasn't started a helper for real yet. I'll check its log the first time it does.
-
-**Lock file:** deleted at 21:35:14, after checking it was still 0 bytes and no git was running. A check a few minutes earlier found 4 git processes, so I waited. The fast-forward to main is running now, with results due around 22:00. If it can't apply without overwriting uncommitted changes, it stops and changes nothing.
-
-**Frame 1120:** I started 15 helpers across all 8 items. At 21:40 only 4 were still running, one short of Senko's target of 5. I didn't invent work just to fill the slot; the frame itself says not to.
-
-**Still open:**
-- **Package 7:** the cloud stall alarm (the `stall-ring` schedule) is turned off in a draft, and the 3rd unit drops the matching alert. It passed review. Per Senko's addendum, it waits until healthchecks is confirmed.
-- **1113 network wait:** a 2-minute network wait before the 2nd unit starts Claude, plus a monitor that only logs. The first review failed and I sent it back. The fix covered two points; the line-ending point was a misread by the reviewer (the files are CRLF). It hasn't been reviewed again yet.
-- **1074:** the end-to-end check fails because the cloud browser can't decode the m4a voices, so the problem is in the check, not the game. The first draft reported that voice check as PASS even though it was skipped. That fix is done, but hasn't been reviewed again yet.
-- **v383:** drafted, including Senko's addendum 13 (the 「異変 N件」 button goes back to the bottom row, not red). The pre-push static check is running, due around 22:05.
-- **1076:** of the 4 mismatched voices, 2 look like mishearings and 2 are unclear. Nobody has listened to them. I recommend running those 4 through a second speech recognizer and asking you to listen only to the ones both flag.
-- **Ledgers for 1052, 1086 and 1107:** not closed yet. The ledger tool needs a full bridge read, and Senko kept writing while I read, so the page versions didn't match.
-
-Decisions only you can make:
-1. **Package 6:** the 3rd unit's quiet periods move to 04:30, passed review, and the diff is exactly 6 lines. May I push it to `sandaime-oki` once, without force?
-2. **1113 step 12:** it stopped because the 2nd unit has no `aizu-kagi-ni.txt` or `aizu-saki.txt`. Those hold a key and a destination, so I won't create or carry them. How do you want to get them onto the 2nd unit?
+That batch outran the tool's time limit and is now finishing in the background. I'll check the ledger when it reports back instead of running it a second time.
