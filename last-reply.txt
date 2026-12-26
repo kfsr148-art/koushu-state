@@ -1,16 +1,6 @@
-刻: 2026-12-27 01:07:55
+刻: 2026-12-27 01:09:27
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The reordering (1123) failed its second review, and one of the failures was caused by my own change. A helper is now fixing it, starting by undoing my change.
+That notice was the second 1123 review finishing, which I'd already acted on. It failed, so the fixes are now with a helper, and I've cleared the notice.
 
-**My mistake:** I had kept frames that expired automatically out of the 24-hour move-up. But the system expires almost every frame that has waited a day. So my change in effect switched off the 24-hour rule, which exists so nothing waits forever, and it went against Senko's rule. The scattered order I had tried to fix is simply what that rule produces.
-
-**What the helper is fixing:**
-- **Undoing my change:** the 24-hour move-up applies again exactly as Senko's rule says, with a test that fails if anyone removes it.
-- **Your top-priority requests:** an expired frame was being dropped from "top priority" to the tagged tier. That's the request most likely to be lost. Now only "fix now" gets dropped. "Top priority" stays where it is, but doesn't interrupt running work.
-- **Seesaw link:** the install steps for the seesaw link also switch the command the window actually reads to the new ordering. Before that, they check the right lines exist.
-- **1122 first:** the install check only expects 1122 first when Senko's request list holds a top-priority line for it. If not, I tag 1122 myself before checking.
-
-The 2nd unit and the watcher's six waiting frames haven't changed since the last check.
-
-Two helpers are running: the seesaw redesign and these 1123 fixes.
+Two helpers are running: the seesaw redesign and those 1123 fixes.
