@@ -1,21 +1,10 @@
-刻: 2026-12-26 12:41:42
+刻: 2026-12-26 12:49:54
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-The 3rd unit has gone silent, and I can't tell from the 1st unit whether it's off, asleep or lost its own network. I posted a progress card for frame 1108 on the bridge with these findings.
+I didn't start frame 1076 for this reminder (the check that turns the generated voice lines back into text and compares them with the originals). Its cloud speech-recognition run has to go out from the local copy, and that copy is stuck at v1647. A leftover git lock file from 06:14 this morning, `.git/index.lock`, is stopping it from moving up to the restored main.
 
-**What I found (read-only):**
-- **3rd unit:** its last check-in was 11:25, and none came at 11:55 or 12:25. The 1st unit's watcher marked it silent at 12:22 and sent one alert to your phone then. I got this wrong at 11:52 when I said it wasn't silent; it was already 27 minutes overdue.
-- **Home network:** it hasn't dropped. The 1st unit has no network-drop events since 11:20, the home router answers, and both pushes went through around 12:15–12:2x.
-- **2nd unit:** its check-ins stopped at 12:02. That fits it being shut down for the hardware upgrade.
-- **Why I can't narrow it further:**
-  - The 1st unit doesn't know the 3rd unit's address or name; it only reads its public check-ins. The only device it sees on the home network is the router.
-  - Finding the 3rd unit would mean probing addresses one by one, which counts as opening something new, so I didn't do it.
-- **Best guess, not confirmed:** the 3rd unit sent a notice at 11:50, so it stopped on its own side after that. The closest match is this morning's broken name lookup, where only a restart helped.
-
-**What you can do:** look at the 3rd unit's screen once. If it's on, restart it the same way as this morning. If it's off, turn it on.
-
-Once it's back, I'll write "installed" only after seeing both its "contents switched to No. 2" notice and its check-ins showing `ban=2`.
-
-The cloud checks on the restored main are still running, and the wait on them is registered. The inbox has no open items.
+The inbox has no open items, and no helpers are running.
 
 Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
+
+Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo, and then fast-forward the local copy to the restored main?
