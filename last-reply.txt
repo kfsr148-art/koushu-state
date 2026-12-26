@@ -1,14 +1,16 @@
-刻: 2026-12-26 09:05:35
+刻: 2026-12-26 09:06:01
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I marked the helper that wrote the 2nd unit's install paper as handled; that paper is now with the reviewer.
+I've closed the four new inbox items. Nothing in them needed new work:
 
-The watcher still wants 6 more helpers started, but I'm not starting any. All 9 jobs it lists are either already finished on copies or waiting for main to be restored, so new helpers would only redo finished work. The counter can't tell, because none of those jobs has a step list showing what it's waiting for.
+- **Two decision items:** both are waiting on your main rollback push (frame 1093). I'm leaving them to wait rather than working around them.
+- **Package No. 3 for the 3rd unit:** it's built and signed, but it has to be rebuilt on top of No. 2 once No. 2's fixes land.
+- **The two frame 1052 helpers:** the fixed 2nd-unit script and its install paper are ready, and both are now with an independent reviewer.
 
-Two helpers are running:
-- Package No. 2 for the 3rd unit: fixing the restart safeguards.
-- The review of the 2nd unit's install paper (frame 1052).
+Two helpers are still running:
+- Fixing package No. 2's restart safeguards.
+- The review of the 2nd unit's install paper.
 
-Main on GitHub still needs your push to restore it (frame 1093):
+The rollback of main is still your push (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
