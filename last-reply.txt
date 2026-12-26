@@ -1,13 +1,19 @@
-刻: 2026-12-26 09:15:34
+刻: 2026-12-26 09:17:17
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher's latest notice was only about the review of the 2nd unit's install paper. I had already sent that failed review back to the builder, so there was nothing new to do.
+The 2nd unit's session-number fix (frame 1052) has been reworked after failing review. It isn't on the 2nd unit's branch yet, because the reviewer who failed it is checking it again first.
 
-Two things are in progress:
-- **3rd unit, package No. 2:** a second review of the fixed and re-signed package.
-- **2nd unit, frame 1052:** the builder is fixing the session-number masking that the review rejected.
+What the builder changed:
+- **Panel connection check:** the 2nd unit still reports a link, `https://claude.ai/code`, with no session number in it. That way the planned panel change (frame 1104) won't show it as disconnected. The 2nd unit's local panel file gets the same numberless link.
+- **Session numbers:** now caught even when written straight after Japanese text or an underscore.
+- **Video links:** now caught without "https", and with other prefixes such as `music.` or `-nocookie`.
+- **Install paper:** checking that the task isn't running and that its lock file is absent is now an actual command right before the swap, not only a written instruction.
 
-The inbox has no open items.
+In the builder's test, the new copy leaked 0 of 14 planted items. It counted the two public status files and the local panel file. The old copy leaked 39 times in the same test.
+
+One small leftover: in a few cases a character or two right after a hidden video link also gets hidden. No session number gets through, so the builder left it.
+
+Package No. 2 for the 3rd unit is still with its second reviewer. The inbox has no open items.
 
 Main on GitHub still needs your push to roll it back (frame 1093):
 
