@@ -1,16 +1,22 @@
-刻: 2026-12-26 14:55:26
+刻: 2026-12-26 14:58:06
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-Four helpers are running again. The two new ones work in copies only:
-- **1089:** a quick-reference table of what breaks and how to fix it. Today's real stalls will go into it.
-- **1077/1075:** weighting checks by cost, and putting the next step on the first line of anything you read.
+The 2nd unit runner's two lock holes are fixed. Before it goes to the 2nd unit, four longer tests and a second review still have to pass.
 
-The other two are still on the 2nd unit runner's lock fixes and the second review of package 3.
+- **First hole:** taking a paper now happens inside the lock, and it re-checks whether the paper is already done first. Two workers can no longer both hold one.
+- **Second hole:** a half-written claim file left by a crash now counts as dead after 60 seconds. The paper is no longer stuck forever.
+- **Tests:** three new ones target these holes, including three workers seeing the same stale claim at once. All three pass. The four longer runs (2 workers, 4 workers, a worker crashing, low memory) are now going in the background. If they pass, the runner gets a second independent review. Only then do I place it and its install paper on the `nidaime` branch.
 
-The oldest open frame the watcher keeps pointing to, 1067, is part of panel v381. It closes when v381 is pushed. The panel's full static check is still running in the background.
+Frame 1111 itself is 34 minutes past its estimate, and the watcher has flagged it. That's from the review-fix-retest loops on the runner, package 3 and the panel. Nothing is stuck.
+
+**Package 3 for the 3rd unit:** I still haven't pushed it. Its second review hasn't come back yet. I'll run your approved command once if it passes.
+
+Still running:
+- the panel v381 static check;
+- helpers on 1089 and 1077/1075, working in copies.
 
 Still waiting on you:
-- Frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- The stale lock file `.git/index.lock` in the koushu-handan repo.
+- **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
+- **The stale lock file:** `.git/index.lock` in the koushu-handan repo.
 
 Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
