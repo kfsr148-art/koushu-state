@@ -1,16 +1,21 @@
-刻: 2026-12-27 08:26:56
+刻: 2026-12-27 08:46:41
 件名: 枠 1119：決めの紙の書き替え（束 A〜D）の前後の比べと札
 
 I'm still working; the inbox is at 0, and the seesaw (1122) is still first in line.
 
-**1111 passed its third review.** I checked the three wording fixes myself, and none of the wrong wording remains. A helper is now running the full trial on fake inputs. It runs the old and fixed scripts once each and compares how often a worker gets cut off at the end of a round. Long runs go detached. Once it passes, installing still needs your word.
+**This morning's YouTube new-arrivals run (bridge add 10, your 08:23 question):**
+- It ran at 07:00 and checked 29 channels. Of 435 videos seen it found 13 new ones, but none were sent on to the cloud: all 6 attempts failed because the title fetch timed out. That's the same failure as yesterday morning.
+- I started one run of the recovery command (`--torikaeshi`), detached and registered as a wait; it should finish around 08:55. Once it does, I'll put how many got sent on the card.
+- A helper is adding the header line to `yoten.md` with the last check time and the counts. That way a morning with 0 new videos also shows it was checked. I couldn't find the script that builds `yoten.md`, so the helper is looking for that too.
+
+**1111:** the full trial on fake inputs passed (table above). Every check has now passed, so all that remains is your word to install it on the second machine.
 
 **残り11件**
 1. 1122 seesaw rebuild (running, top priority), then review, then install (target around 10:00)
 2. 1133 fixes (running)
 3. 1118 (running)
-4. 1111 full trial (running), then your word
-5. Sorting out the diverged `main` (running), then putting it back
+4. Sorting out the diverged `main` (running), then putting it back
+5. YouTube: read the recovery run's result, and add the header line to `yoten.md` (running)
 6. 1115 install: once `main` is back, v383 first, then v384
 7. 1132 install: main files, dialogue regeneration, cloud voices
 8. 1069 sweep button: after 1118 and 1115
@@ -19,6 +24,7 @@ I'm still working; the inbox is at 0, and the seesaw (1122) is still first in li
 11. 1126: compare the second machine's finished wording with the first machine's drafts (last in line)
 
 **Waiting on you**
+- 1111: your word to install it on the second machine.
 - 1065・1066: the visual check at width 320 on your phone.
 - 1124: your word on bridge items (1) and (2).
 - 1125: pressing the "dig until exhausted" button.
