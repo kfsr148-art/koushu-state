@@ -1,15 +1,9 @@
-刻: 2026-12-26 11:32:54
+刻: 2026-12-26 11:33:25
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The receiver for frame 1094's "put away" buttons is drafted and tested, all on a copy. A warning you put away on the panel will now be written to a log instead of vanishing.
+I didn't start any new helpers. The watcher listed 10 frames as ready, but every one has already been checked on a copy. Each now waits on main being restored, the 2nd unit's install results, or your OK.
 
-- **The receiver:** it accepts "put away", "put away all" and the related buttons, and only ever adds a line to a log file. It drops anything that looks like a key, and hides topic names and URLs.
-- **The 500-row log limit:** I kept the limit. Rows past 500 are moved to a separate archive file, not deleted, and still count in the "warnings piled up" number. Removing the limit would grow a file the panel rereads in full every time, and it only ever shows 100 rows.
-- **Tests:** all passed. The mock test of the receiver passed. The other 14 button types behave exactly as before, and the frame's own checks passed 30 of 30.
-
-I didn't put the receiver into the 1st unit's live files yet. The panel version that sends these messages also waits on main, so I'll install the two together. I closed that step and set 1094 aside until main is restored.
-
-The inbox has no open items.
+No helpers are running, and the inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
