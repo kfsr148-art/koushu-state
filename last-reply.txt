@@ -1,13 +1,9 @@
-刻: 2026-12-26 11:59:28
+刻: 2026-12-26 12:01:04
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I closed two steps of frames 1065 and 1066 that are actually done:
-- **The fix for the 2nd unit silently dropping alerts:** it's built, reviewed and on the 2nd unit's branch as install paper No. 7.
-- **Checking that the 3rd unit keeps checking in:** its last check-in was 25 minutes before 11:52.
+The 2nd unit had one research paper left, so I added paper 0152. It's read-only and covers the public notification service's limits on message size and sending rate, plus how to confirm a message arrived. That brings it to 2 papers waiting.
 
-That leaves three open decision steps the watcher flagged. None is a choice I can make now, so I left them waiting:
-- **Two of them:** checking the published panel row at 320 width, and the final card. Both need main restored first.
-- **The third:** the alert threshold for a quiet 3rd unit, 50 or 70 minutes. The live watcher uses 50 minutes. I'm leaving it at 50, since that gives the earlier warning and is easy to change later.
+I wrote a second paper, on git's separate work folders, but held it back. Its text is full of git terms, and the 2nd unit's gate rejected 19 papers this morning for titles with words like those. It's saved locally as `0153-git-worktree-detached-basics.md` in the 2nd unit's papers folder.
 
 The inbox has no open items, and no helpers are running.
 
