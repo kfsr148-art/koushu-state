@@ -1,21 +1,13 @@
-刻: 2026-12-26 13:03:14
+刻: 2026-12-26 13:08:06
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-Three helpers started at 13:01, within frame 1110's 10-minute limit. Each fits a draft onto the restored main, working read-only from git and putting the results in its own folder:
-- **Detective chapter (1083/1085/1086):** it picks up main's later changes, decides the next version number, and builds the main page. Then it runs the syntax and detective checks.
-- **Frame 1074 (the button-count check):** it rebuilds the draft on main and checks it against its done-conditions.
-- **The panel (1065/1066/1067/1068/1094/1104):** it merges the two panel drafts into one v381, warning box first as Senko asked, and checks that the five version stamps match.
-
-The other two of the four groups the watcher named have no step a helper can do:
-- **1052:** waiting on the 2nd unit's install result. The 2nd unit is shut down for its upgrade, and its check-ins stopped at 12:02.
+I closed the watcher's latest reminder without starting anything new. The frames it lists are either already covered by the three helpers or have nothing a helper can do:
+- **Covered by the helpers:** 1068, 1085 and 1086 fall inside the panel group and the detective-chapter group.
+- **1052 and 1107/1108:** waiting on the 2nd and 3rd units. The 2nd unit is shut down for its upgrade, and the 3rd unit has been silent since 11:25.
 - **1081:** waiting on your "シーソー入れて".
+- **1106:** its watcher fix is already installed.
 
-**The lock, checked read-only:**
-- No git process is holding it.
-- It's an empty file, created at 06:14:21. The repo's history shows no git action then; the last one was at 16:01 yesterday.
-- So most likely a git process was cut off around the 05:30 restart. I'm still not deleting it; I'm working around it with separate copies.
-
-The separate work copy of main is still checking out in the background, about 40 minutes in total. Once it's ready and the helpers report back, I'll put the drafts in one at a time, each with its own version bump and push.
+The 1st unit is slow right now; even a one-line inbox edit took more than 10 seconds. The background checkout of the main copy (65,971 files) is keeping the disk busy, so I'm holding off on adding more parallel work.
 
 Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
 
