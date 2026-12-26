@@ -1,18 +1,18 @@
-刻: 2026-12-26 18:03:06
-件名: 枠 1070：横切りの猫の高さ（1088 で棚へ移した）
+刻: 2026-12-26 18:11:04
+件名: 枠 1105：三代目の網が通らない訳を USB の記録から見つける
 
-The wake-up receiver is installed on this machine (the 1st unit) and confirmed working. But the 1113 test hasn't run yet, because the 3rd unit can't get its new package: the push to its branch was blocked by the permission check. I didn't retry it another way. It's on the 1113 card on the bridge.
+Package 4a still isn't on the 3rd unit, so the live 1113 test hasn't run. I didn't try the push again. The 1113 card on the bridge explains what was blocked.
 
-**1113 (wake-up):**
-- **Installed:** the receiver, the helper-count writer and the updated watcher, after a second review. Each change has a backup copy and the tests passed 31/31.
-- **Watcher restarted:** I stopped it at 17:54 and the guard relaunched it with the new code at 17:55. That also turned on this morning's fix for the stray Esc that interrupted the window.
-- **Same address on both units:** right after the restart the receiver logged that the 1st and 3rd units hold the same notification address.
-- **Side effect of the review fix:** the 40-minute "too few helpers" restart will almost never fire, because CPU is usually busy while the window works. The 10-minute "too few helpers" notice still goes out.
+**1115 (rest switch):** rebuilt on top of the final 1113 watcher:
+- **1113 code kept:** none of the 1113 changes were lost. The 11 lines that look removed in the diff are the ones 1115 wraps with its rest check.
+- **Tests:** the 1st unit's 26 tests pass.
+- **Package 4b:** built on top of 4a. It changes 3 files on the 3rd unit and the other 16 are byte-for-byte the same as 4a.
+- **Next:** an independent review is checking it against the frame's rules and its list of things not to do. I install only if it passes.
 
-**1115 (rest switch):** the drafts are done and pass 48/48 tests. They were built on an older copy of the 1113 watcher, missing the review's final fix, so I've sent them back to be rebuilt on the current one before the 4b package.
+**The 4 frames the watcher asked me to hand out** (1052, 1074, 1081, 1083) are running with helpers. They work in copies only; I do any merging and pushing. Worktrees couldn't be created here, so each frame got its own copy folder.
 
-**1076 (transcription):** the fix is on main as 80a3b143. The cloud rerun is going (run 51924824804).
+**Ledger:** frames 1105, 1112, 1114, 1088 and 1069 have cards on the bridge, but the ledger still lists them open. Rows only close when a turn ends: that's how 1070 closed at 18:04. I'll check after this turn.
 
-**v382 panel:** main is still failing its cloud check, so the public panel isn't updating. The static check on the full copy is still running; I push the v382 fix once it passes.
+**Still running:** the v382 static check (main is still failing its cloud check, so the panel isn't publishing) and the transcription rerun.
 
-What's left is to push package 4a to the 3rd unit's branch, so the 3rd unit picks it up within the hour and the live test (and then the 2nd unit's) can run.
+What's left is to push package 4a to the 3rd unit's branch, so the live wake-up test and then the 2nd unit's test can run.
