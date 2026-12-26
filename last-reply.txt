@@ -1,12 +1,12 @@
-刻: 2026-12-26 08:58:55
+刻: 2026-12-26 09:00:47
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-The 2nd unit had run out of work, so I gave it two more read-only research papers:
-- **0133:** how far the 3rd unit's clock drifts while offline and after a restart. This helps with the "clock looks wrong" checks in package No. 2.
-- **0134:** how reading back stored phone notifications works. This is the method the new 3rd-unit quiet-alert relies on.
+I didn't start any new helpers. Every job the watcher listed is already done on a copy or waiting for main to be restored. The counter still shows them as startable because they have no step lists, so it can't tell they're waiting.
 
-The inbox has no open items. The builder is still fixing package No. 2's restart safeguards; package No. 3 and frame 1052 are also still in progress.
+Two helpers are running:
+- The 3rd unit's package No. 2: fixing the restart safeguards the independent check rejected.
+- The 2nd unit's status file: finding where the session number comes from and drafting a fix (frame 1052).
 
-Main on GitHub still needs your push to roll it back (frame 1093):
+The inbox has no open items. Restoring main still needs your push (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
