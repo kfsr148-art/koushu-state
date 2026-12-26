@@ -1,21 +1,6 @@
-刻: 2026-12-27 02:01:57
+刻: 2026-12-27 02:04:11
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The reordering (1123) failed its fourth review again, but only on points in the install notes and a cache detail. I fixed those myself: all 61 tests pass, and a short fifth review is now checking just my changes. It isn't installed yet.
+I'm leaving frames 1065 and 1066 on hold, for the same reason as at 01:03. At 23:55 you asked me to concentrate on the seesaw (1122) and the reordering (1123), and Senko's order doesn't put 1065 or 1066 ahead of them. They'll come back once both are in.
 
-**The fixes:**
-- **1122's bell time:** the reviewer traced the bell that brought 1122 in to 2026-12-26 23:00:11, from three separate records. The install notes now use that time. The 21:16 time they mentioned before belonged to frame 1120, and using it would have renamed the wrong row.
-- **Getting back to current work:** opening 1122's row parks the current job. The notes now give the exact command to bring that job back; the plain version would have stopped or picked a different job.
-- **Senko's request list:** the remembered copy now lasts 90 seconds instead of 60, so the per-minute watcher doesn't re-read it every time. If both reads fail, nothing is cached, so a top-priority request can't vanish from the order. Two tests were updated to match.
-
-**New frame 1132:** read the whole game from start to finish and fix everything clearly broken.
-- **What counts as broken:** it doesn't work, it contradicts itself, or it shows the wrong text.
-- **How each fix is chosen:**
-  1. your rules;
-  2. if there's no rule, the last version that worked;
-  3. failing that, whatever most similar parts of the game do;
-  4. if still undecided, the clearest option for the player.
-- **Not touched:** anything that's only a matter of taste. You won't be asked anything.
-- **When:** it comes after 1126.
-
-Two helpers are running: the seesaw's fourth-round fixes and this 1123 review.
+Two helpers are still running: the seesaw's fourth-round fixes, and the fifth review of 1123.
