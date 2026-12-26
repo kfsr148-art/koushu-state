@@ -1,15 +1,19 @@
-刻: 2026-12-26 13:42:36
-件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
+刻: 2026-12-26 13:57:22
+件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-v1652 (the detective chapter) is now in main as commit 8de2d71c. The cloud's game check for v1652 and the 1074 test run haven't reported back yet.
+I've taken frame 1111, Senko's top-priority frame from your 13:40 words: set the 2nd unit, now 12GB, to carry about the same load as the 1st unit. Its first progress card is on the bridge, and the waits are registered, so I'm ending my turn.
 
-- **Panel v381:** its pre-push static check is running in the background, because a watcher rule blocks running it in the foreground. If it passes, I'll commit the panel on top of v1652 and push it the same way.
-- **1052:** a helper drafted its card. It's still blocked: the 2nd unit is down for its upgrade, so its results file (`kekka/ireru6.md`) hasn't come back.
-- **1107 and 1108:** both wait on the 3rd unit, silent since 11:25. 1107 only has to confirm the 3rd unit picked up package 2. 1108 still has to deliver package 3 and publish the 3rd-unit row on the panel. The panel row's draft is part of frame 1104 (`panel-view.js` lines 781–795), and the helper thinks v381 already contains it. I'll check that once v381 is pushed.
-- **1081:** a helper is still working on the seesaw files, in copies only. Nothing gets installed until you say 「シーソー入れて」.
+- **Four helpers are running on the 1st unit**, as addition 2 asks:
+  - why work stalled while waiting on answers (02:42–06:35 and 11:50–13:01), and why the "wake a helper" lines don't start one;
+  - whether work resumes after the conversation is compacted, a window vanishes, or the 5-hour usage limit hits, and why this morning's window wasn't back until 06:10;
+  - why the 2nd unit didn't take papers, and a rebuilt runner for it that does 2 papers at once and scales itself up to 4. It's built in a copy and tested with fake data;
+  - the 3rd unit's watcher, packaged as package 3. The 3rd unit switched to package 2 at 13:35.
+- **A fifth helper finished:** I now have a list of 19 papers ready for the 2nd unit. They haven't been checked against its gate yet. The cloud watcher that went quiet on 12-25 (`stall-ring`) hasn't run since main was restored, and the C: drive has 516GB free.
+- **Seesaw (1081):** shelved, as you said. It was only ever built in copies, and nothing was installed.
+- **v1652:** in main as commit 8de2d71c. I haven't started a next version.
+- **Panel v381:** its pre-push static check failed the first time, because the panel's folder lacked the game file. I added the missing files from main, keeping the v381 changes, and it's running again. If it passes, I'll push v381 as one commit.
+- **The 2nd unit** is still silent: no sign of life since 12:02. So nothing has actually run on it yet.
 
 Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-
-The stale lock no longer blocks anything going into main. Removing it only lets your local copy of the repo catch up.
 
 Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
