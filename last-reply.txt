@@ -1,30 +1,12 @@
-刻: 2026-12-27 04:25:20
+刻: 2026-12-27 04:28:21
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-Every helper stopped at 04:20 ahead of the 04:30 reboot. None of them reached a finished, reviewed result, so nothing has gone into the game or the live system. Each left a resume note in `~\.claude\tsuzuki\`, and the inbox has 12 open lines to resume them after the reboot, at most 6 at a time.
+It's 04:28, two minutes before the 04:30 reboot. No helpers may start in the half hour before it, so I'm not handing out the waiting frames now.
 
-**Where each job stopped:**
+After the reboot, I'll restart from the checkpoint and the resume notes, at most 6 helpers at a time, in Senko's order:
+1. the seesaw and its review
+2. the mystery's first version and its review
+3. the reordering fix
+4. then the stall alarm, the 3rd-unit watch, the hint lines, the game fixes, and 1125
 
-| Job | State at 04:20 | Next |
-|---|---|---|
-| Seesaw (1122) | Rebuilt, 44 of 48 tests pass. The 4 failures are tests still written against the old code. | Update those tests, then the 2,000-step simulation and a full trial run. |
-| Mystery, first version (1133) | Built in the copy, every test it ran passed. | Two tests, and testing on Safari, which can't be done here. |
-| Reordering fix, round 2 (1123) | Receipts are now tied to frame numbers; 5 of 39 receipts couldn't be tied and won't raise anything. | Tests not yet run. Still switched off. |
-| Stall alarm (1128) | Found the real cause of the 12-26 02:43 stall: queued frames nobody picked up. | Most of the build. |
-| 3rd unit watch (1131) | First half done, its tests pass. | The rest; the nightly bundle (1130) hasn't been started. |
-| Game fixes (1132) | 2 serious problems fixed, 3 found not to be problems. | About 45 left. |
-| 1125 | Built, untested. | Run its tests. |
-
-**Rule-sheet split (1124):** failed review on 6 serious points, so it won't go in. The main ones:
-- **Watcher freeze:** the split treats the "freeze the watchers" decision as lifted, but you never said it was.
-- **Rules that stop loading:** two rules (the static panel check before every push, and holding line rewrites back until the voice re-record) would stop being read in work that needs them.
-- **Untested loading:** nothing has been tested on the real setup to show the split sheets actually load.
-- **Undo:** the undo step can lose memory notes added after installing.
-
-**Blocks to report:**
-- A seesaw helper was blocked by a hook when it used the shell to read the local-run script, then read the same file with the file-reading tool. It only read the file, but that is doing a blocked action with a different tool. Future helper prompts will say to report a block and stop.
-- My own command was blocked by the same hook, because the checkpoint text I was adding mentioned that script's name. I haven't retried it any other way. The missing checkpoint lines are on the bridge instead.
-
-The hook blocks any command whose text contains the script's name, even when it's only written in a note.
-
-Would you like me to change that hook so it lets the script's name through when it only appears in text, not as a command to run?
+The other waiting frames, 1111 to 1119, come after those as helper slots free up.
