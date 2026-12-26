@@ -1,19 +1,16 @@
-刻: 2026-12-26 19:52:15
+刻: 2026-12-26 20:07:09
 件名: 枠 1119：一台目の決めの紙を、手順の縛りから合格の基準の形へ書き直す
 
-Bundle A of 1119 is committed (03ebb4e8, on top of origin/main) but not on main yet. My first push was cut off at the time limit while the pre-push gate was still running, and main still showed the old head. The push is now running in the background, without force. The commit also carries the uncommitted 1116 edit that moves the restart text to 04:30.
+Bundle A's cloud check failed, but A didn't cause it. Bundle A changed only rule text. The failures are 7 panel-check items, and the check has failed on every main commit since 07:03 today, before bundle A went in. Those are the same main-branch panel failures v382 is meant to fix, so publishing stays stopped until v382 lands.
 
-The local koushu-handan checkout is behind origin (v1647). It has a git lock file left over from 06:14 with no process behind it. I left the lock alone, since deleting files isn't allowed, and built the commit without touching the checkout. I compared every file the 1119 bundles touch against origin/main before using them. They all match, except for that same 04:30 edit.
+I've committed bundle B (42a5affb) on top of A. It merges duplicate and conflicting rules into CLAUDE.md and fixes the planning agent's "at most three helpers" line. It's 10 files, 44 lines added and 53 removed. The push is running in the background, without force. Each of the 10 files sat exactly on what is installed now.
 
-Status of the other threads:
-- **2nd unit (1113, steps 11 to 13):** an independent review is running.
-  - The receiver now reads the same key files the 3rd unit sends with, so the 3rd unit needs no change tonight.
-  - Both scripts pass their tests.
-  - If the review passes, they go on the `nidaime` branch after 20:00.
-- **1119:**
-  - Bundles B and D passed the review as they are.
-  - Bundle C needed one fix, now made, before it can go in.
-  - They'll go in one at a time after A lands.
-- **v382 panel:** the static check is still rerunning. 1118 is waiting on it.
+For the before/after comparison Senko asked for, the only number I have so far is the cloud failure count. It hasn't risen yet. I'll compare B's check against the runs before A. Usage and time per job need more comparable work after each bundle before they mean anything.
 
-Should I run `oku-5.sh` once to push ban 5 (the rest switch, 19 files plus the manifest) to the `sandaime-oki` branch of koushu-state, without force? It needs to go out about now to reach the 3rd unit by 21:00.
+Bundle C goes in after B's check. Bundle D (one CLAUDE.md line) comes last.
+
+**Other threads:**
+- **1052:** done and carded. Its ledger row still needs closing.
+- **Ban 5:** on `sandaime-oki`, waiting for the 3rd unit's hourly fetch.
+- **2nd unit:** the second review of steps 11 to 13 is still running.
+- **v382 panel:** the static check is still rerunning. It now matters most, because it clears the main-branch failures and restarts publishing.
