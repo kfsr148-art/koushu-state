@@ -1,21 +1,15 @@
-刻: 2026-12-27 00:23:33
+刻: 2026-12-27 00:27:48
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The draft for 1123 (one shared order for picking the next job) is built and passes all 28 tests. It's in independent review now, and nothing is installed yet.
+None of 1111's three installed fixes, A1–A3, left any trace in the logs since they went in:
 
-- **Same order as Senko's:** on tonight's waiting list it puts things in the order Senko set by hand at 23:19: 1122 → 1073 → 1084 → 1111 → 1057.
-- **What it adds:**
-  - The "speed" tag is read when a frame is logged.
-  - One ordering script is used by me, the wake-up script and the seesaw.
-  - Anything that has waited 24 hours moves up.
-  - The order is rebuilt only when a step finishes, a new request arrives, or something stops. It is never rebuilt on a timer.
-  - Senko's list of your requests is checked against my job list, and missing ones get flagged.
-  - A switch file turns it off.
-- **A choice I'm leaving to the review:** within the same tier, it puts jobs that unblock more other work, or that can run on a free unit, ahead of arrival order. Senko's rule says arrival order, so the reviewer will judge whether that's acceptable.
-- **Something it found:** run on a copy of the real job list, it put 1090 into the "fix now" tier because 1090's heading mentions a vanished file. The reviewer is checking whether that's a correct escalation or a false trigger from the heading wording.
-- **Seesaw hook-up:** its link into the seesaw is held as a separate piece. It gets added only after the seesaw itself is installed.
+- **A1:** when I stop waiting on an answer with no helpers running, it should wake another waiting frame. No such wake-up appears in the logs.
+- **A2:** when a turn woken for "no helpers running" ends with still no helpers, it should send the turn back once. The "no helpers" wake-up came 4 times on 12-26 (17:52, 20:57, 21:57, 22:02), yet A2 never logged anything.
+- **A3:** when the window stops on the usage limit, it should arm a wake-up for after the reset. No such entry appears.
+
+The logs can't tell whether the fixes don't work or their conditions simply never came up. A2 is the most suspicious, since its trigger came 4 times without leaving a trace. A slow or wrong count isn't one of your four emergencies, so it goes in the 異変 box rather than getting a fix tonight. I logged it there.
 
 Still running:
-- the seesaw's second round of fixes;
-- this 1123 review;
-- the log check on whether 1111's A1–A3 fixes actually take effect.
+- **Seesaw:** the second round of fixes.
+- **1123 reordering:** independent review.
+- **2nd unit:** papers 1018–1019.
