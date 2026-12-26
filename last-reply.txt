@@ -1,21 +1,19 @@
-刻: 2026-12-26 22:15:37
+刻: 2026-12-26 22:17:38
 件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-The 1121 draft for the missing 3rd-unit time is ready and in review. It's not installed, so the public panel still has no 3rd-unit time.
+1074's check fixes failed their third review. The two earlier fixes held, but the review rated the two remaining gaps as serious because both make the result lie:
 
-- **What it does:** keeps a copy of the newer panel files from main in a folder outside the work tree. The watcher would read that copy instead of the work tree's old one.
-- **Draft test:** run from that copy, the panel data included a 3rd-unit entry with times. The work tree's version has no 3rd-unit code at all, which is why it never shows up now.
-- **Work tree:** untouched, so none of the uncommitted changes are lost. The copy comes from `git archive`, which doesn't change the work tree, index or HEAD.
-- **Watcher change:** one line in the watcher script, plus a fallback to the old file if the copy is missing. The script still parses with 0 errors.
+1. **Detective-check timeout reads as a pass:** if it times out at 6 minutes, its exit code comes back empty and is read as 0. A code of 2 (the game page couldn't be found) also passes.
+2. **Failing runs show green:** runs the alarm now counts as failures still show green in the cloud run list.
 
-**What the review is checking:**
-- Two live notice files (`notices.json` and `ntfy-sent.json`) are copied from the work tree into that folder each round, so the panel's notice list stays current.
-- The dig-out results in that folder only update when the copy is refreshed. How often to refresh isn't decided yet.
+A helper is fixing both on the copy:
+- **Exit codes:** for the detective check, only 0 counts as a pass. 1 or an empty/unknown code counts as a failure. 2 is treated as a tool fault and leaves the failure count unchanged.
+- **Run colour:** the run shows red exactly when the failure count goes up.
 
-Once the review passes, I'll install the change, restart the watcher and check that the 3rd-unit time appears on the public panel.
+It's another review round after that, and nothing goes live until one passes.
 
-**Also running:**
-- The third review of the 1074 check fixes.
-- v383's pre-push static check, due around 22:35.
+**Still running:**
+- **1121:** the review of the 3rd-unit-time fix.
+- **v383:** the static check, due around 22:35.
 
 My question from before still stands: may I push package 6 to the `sandaime-oki` branch once, without force?
