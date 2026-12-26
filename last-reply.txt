@@ -1,11 +1,16 @@
-刻: 2026-12-26 11:20:18
+刻: 2026-12-26 11:20:53
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The 2nd unit had one research paper left, so I put up two more read-only ones:
-- **0148:** how to make sure one line of the panel fits within three lines on a small iPhone screen (320 wide). The 3rd-unit panel row has to pass that check when it's published.
-- **0149:** what the result codes from the Windows Task Scheduler mean. Install papers No. 6 and 7 use them to tell whether the new script on the 2nd unit actually ran.
+I've given frame 1094's stuck step to a helper. 1094 is the fix for the watcher's odd counts. Its step 2 doesn't need main after all: run the static panel check and review the warning-box draft against what 1094 asked for. I'd been treating it as waiting on main, so the stuck-step alert was partly right.
 
-No helpers are running, and the inbox has no open items.
+The helper will:
+- Find the draft panel copy that 1094 was built on.
+- Run only the static panel check against it, fixing the copy if needed.
+- Check that the panel's five version stamps match.
+
+It works on the copy only; the real panel and main are untouched.
+
+The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
