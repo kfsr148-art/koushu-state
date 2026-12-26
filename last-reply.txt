@@ -1,8 +1,6 @@
-刻: 2026-12-26 23:37:43
+刻: 2026-12-26 23:41:09
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The watcher flagged too few helpers running. I've started one more: a read-only check of what's left on 1073 (the watcher that runs every minute keeps stopping) and 1057 (can we recover after the window disappears). Those are items 2 and 4 in Senko's order. Its first two launches were rejected because the request was missing the required job-type and effort lines; the third went through.
+The watcher flagged frame 1108 for going over its usage budget: 1.6% of the week against a 1.5% cap (52.1% → 53.7%). That's a labelling mix-up. I closed 1108 at 22:55, but the current-task label still said 1108. The 1.6% was really tonight's other work: the package-7 fix and its three reviews, the seesaw build and review, and papers 1012–1014. I posted that as one line on the bridge and kept working.
 
-I'm not filling the rest up to the watcher's minimum of 8. Senko's 23:19 addendum says no new helpers for the panel, check and low-priority work until items 1–4 are done. The seesaw fix (item 1) is already running, and 1111 (item 3) touches the same files, so it waits.
-
-Two helpers are running now: the seesaw fix and the 1073/1057 check.
+Two helpers are still running: the seesaw fix and the read-only check on what's left of 1073 and 1057.
