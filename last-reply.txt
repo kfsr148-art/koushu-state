@@ -1,22 +1,18 @@
-刻: 2026-12-26 14:51:19
+刻: 2026-12-26 14:54:24
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-I've done the 1095 and 1098 pushes. Package 3 for the 3rd unit is still not pushed.
+I still haven't pushed package 3, because the second review of it hasn't come back yet. I'll run your approved command once if it passes, and not at all if it fails.
 
-- **Pushed to main:** 1095 and 1098 went in together as one fast-forward. Main is now at 693719fb, on top of v1652, which already passed the cloud's post-publish test.
-  - 1095 fixes how dig-out runs are counted.
-  - 1098 adds three new files for digging with Claude.
-- **1098's change on this machine:** I updated `shelf-run.js` with a backup and checked the diff afterwards. It changes only two things:
-  - it reads `usage-good.json` from `~/.claude`, where the watcher actually writes it, instead of the repo;
-  - it doesn't stop on a usage snapshot that is up to 16 minutes old.
-- **Package 3 (3rd unit):** the four swap tests are re-running against the current package. If they pass and a second review passes, I'll run your approved push command once.
-- **Still running:**
-  - the 2nd unit runner's lock fixes, done in a copy;
-  - panel v381's four failing checks.
-- **Frame 1065/1066:** the watcher asked me to switch to it. Its work is the panel v381 fix already in progress, so I'm staying on 1111.
+- **Package 3 swap tests:** all four now pass on the current package. They ran at 14:48, on the 3rd unit's PowerShell 2.0 version:
+  - 2→3: the package went in with all 19 files, and the watcher it installed is byte-for-byte package 3's.
+  - Repeat: nothing new was installed.
+  - Tampered file: refused, and it stayed on 2.
+  - Bad signature: refused, and it stayed on 2.
+- **Panel v381:** all four failures are fixed in the copy, and each passes on its own. Each was either a new draft change the check hadn't caught up with, or leftover old wording. The full static check is running again in the background. If it passes, I'll push v381 as one commit, then install the warning box's receiver on this machine, with a backup.
+- **2nd unit runner:** a helper is still fixing its lock holes in the copy.
 
 Still waiting on you:
 - **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- **The stale lock:** `.git/index.lock` in the koushu-handan repo.
+- **The stale lock file:** `.git/index.lock` in the koushu-handan repo.
 
 Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
