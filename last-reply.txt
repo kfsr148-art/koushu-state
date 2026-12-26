@@ -1,22 +1,13 @@
-刻: 2026-12-26 09:35:18
+刻: 2026-12-26 09:35:57
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-Two of the three "what's left?" helpers have reported back.
+I tried to stop the stalled step on frame 1094 (fixing the watcher's odd counts) from counting as stuck, but it didn't take. The ledger still shows 1094 as the active job at step 1 of 4. The park call answered that there was nothing to set aside. So the watcher may flag 1094 again. The real reason it can't move is unchanged: its next step can only run once main is restored.
 
-**Frame 1074 (the test script):** nothing more can be done on the copy. The two remaining steps need main back first: putting the files into main, then a cloud run to check the last 3 of its 4 conditions. The helper found one false failure in the draft's own checker, which counted 5 matches where there's only one real button; the other 4 were style lines. I've asked it to make the checker count only the button. That's a small fix on the copy.
-
-**Frame 1081 (the seesaw):** the helper finished the one unbuilt requirement, deciding when the 1st unit notices the 2nd unit has gone quiet:
-- **What it measured:** 34 hours of the 2nd unit's real check-ins. They come about every 10 minutes, the slowest 1% at 21 minutes, and the longest gap was 32 minutes.
-- **What it chose:** 25 minutes. That's above normal gaps but 5 minutes sooner than 30.
-- **Tests:** now 42 of 42, up from 39.
-
-The before-and-after comparison can only come from running it for real. That has to wait for you to say "シーソー入れて" ("put the seesaw in").
-
-The helper on frame 1083 (the detective chapter) is still running.
+The inbox has no open items. Two helpers are still running: frame 1083 (the detective chapter) and the checker fix for frame 1074.
 
 **Waiting on you:**
-- **Frame 1107:** the commit and push of package No. 2 to the 3rd unit's branch, which auto mode blocked.
-- **Frame 1093:** main stays broken until you push the rollback:
+- **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
+- **Frame 1093:** main on GitHub stays broken until you push the rollback:
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
