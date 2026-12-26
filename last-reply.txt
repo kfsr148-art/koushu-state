@@ -1,13 +1,14 @@
-刻: 2026-12-26 12:14:46
+刻: 2026-12-26 12:20:54
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I didn't start a helper for this watcher reminder. It lists the same nine frames as before, and all of them are already checked on copies. They're waiting on main being restored, the 2nd unit's install results, or your OK. The inbox has no open items, and no helpers are running.
+Package No. 2 is on the 3rd unit's branch, and the main rollback push is running in the background.
 
-What's left needs you:
-- **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
-- **Frame 1093:** main on GitHub stays broken until you push the rollback:
+**Frame 1107, package No. 2:** I committed it and pushed it to `sandaime-oki` (a2995a3f8 → 4c2b5a385). The branch's manifest now reads `ban=2`, signed 09:05. The 3rd unit's fetch script will pick it up on its next round.
 
-`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
+**Frame 1093, the main rollback:**
+- **Safe to push without force:** 307e595c is a straight fast-forward from the current main (c4c690b2f).
+- **First try failed:** I ran your exact command with checks skipped. The remote hung up after 40 seconds, because the push has to send 24,031 objects, and main didn't move.
+- **Running now:** the same push, without force, detached through the project's long-run script.
+- **When it ends:** the watcher wakes me. If main then reads 307e595c, I'll start putting in the frames that were waiting on it: 1104, 1074, 1083/1085/1086, 1067/1068, 1065/1066/1094/1090 and 1076.
 
-Do you want to allow the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`) in koushu-state?
+The one thing still needing you is frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
