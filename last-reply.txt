@@ -1,14 +1,20 @@
-刻: 2026-12-26 12:20:54
+刻: 2026-12-26 12:23:56
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-Package No. 2 is on the 3rd unit's branch, and the main rollback push is running in the background.
+Both pushes you allowed went through, each once and without force.
 
-**Frame 1107, package No. 2:** I committed it and pushed it to `sandaime-oki` (a2995a3f8 → 4c2b5a385). The branch's manifest now reads `ban=2`, signed 09:05. The 3rd unit's fetch script will pick it up on its next round.
+**Main (frame 1093):** GitHub's main now points at 307e595c, which restores the deleted files. It was a straight fast-forward from the broken commit (c4c690b2f), with checks skipped as you said. The first try was cut off after 40 seconds because it had 24,031 objects to send. The same push, run in the background, succeeded.
 
-**Frame 1093, the main rollback:**
-- **Safe to push without force:** 307e595c is a straight fast-forward from the current main (c4c690b2f).
-- **First try failed:** I ran your exact command with checks skipped. The remote hung up after 40 seconds, because the push has to send 24,031 objects, and main didn't move.
-- **Running now:** the same push, without force, detached through the project's long-run script.
-- **When it ends:** the watcher wakes me. If main then reads 307e595c, I'll start putting in the frames that were waiting on it: 1104, 1074, 1083/1085/1086, 1067/1068, 1065/1066/1094/1090 and 1076.
+**Package No. 2 (frame 1107):** it's on the 3rd unit's branch (`sandaime-oki`), and the branch's manifest reads `ban=2`, signed 09:05. The 3rd unit will pick it up on its next fetch.
+
+The cloud checks and publish runs are now running on the restored main, and I've registered a wait on them. Once they pass, I'll confirm the published version and then put in the frames that were waiting on main, one at a time:
+- 1104, 1074, 1076
+- 1083, 1085 and 1086
+- 1067 and 1068
+- 1065, 1066, 1094 and 1090
+
+If a check fails, I'll fix forward rather than roll back.
+
+I also added a read-only paper for the 2nd unit, on why large pushes get cut off.
 
 The one thing still needing you is frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
