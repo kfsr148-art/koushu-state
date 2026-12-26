@@ -1,13 +1,11 @@
-刻: 2026-12-26 10:27:04
+刻: 2026-12-26 10:31:50
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher asked me to start the same four helpers for frames 1052, 1074, 1081 and 1083 again. I didn't, because each was checked between 09:28 and 09:48 and has nothing left to do on a copy.
+The repeating "start these 4 helpers" message comes from the frame 1106 fix I added to the watcher this morning. That rule asks for helpers whenever none are running and some jobs look ready to hand off. It doesn't see that those four (frames 1052, 1074, 1081 and 1083) went to helpers at 09:28. All four came back by 09:48 with nothing left to do without main. I logged this as a gap in my own change.
 
-The 2nd unit was down to one research paper, so I put up two more. Both are read-only and come from problems hit this morning:
-- **0143:** GitHub's file size limits when uploading. The restart script was too big to send the way I'd been uploading, so I had to switch to sending it as a JSON body.
-- **0144:** in .NET, when matching ignores upper and lower case, two other characters can be treated as the letters i and k. This briefly broke the video-link masking in the 2nd unit's status script.
+A helper is now drafting the fix on a copy. The idea is to have the rule skip jobs that recently came back with "nothing left", while still flagging any job no helper has looked at. It will compare at least two ways of doing that. I'll install the change myself after testing it, with the usual backup and syntax check. Until then, the message may keep coming every 5 minutes and I'll keep not acting on it.
 
-No helpers are running, and the inbox has no open items.
+The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
