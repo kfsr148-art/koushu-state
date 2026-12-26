@@ -1,32 +1,24 @@
-刻: 2026-12-27 08:53:58
+刻: 2026-12-27 08:55:52
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm still working; the inbox is at 0, and the seesaw (1122) is still first in line, targeted for about 10:00.
+I'm still working, and the seesaw (1122) is still top priority.
 
-**The diverged `main` is fixed.** I followed the read-only analysis's plan exactly, and pushing is all that's left.
-- It turned out the past day's pushes were all built with a temporary index and never moved local `main`. That's why the working tree fell behind.
-- First I saved the stash and the old `main` on backup branches (`backup-w1134-stash` and `backup-w1134-main`).
-- Then I put the 3 report commits on top of `origin/main`. They touch only 4 report files, as expected.
-- Next I brought the 129 stale files up to date without touching the 35,000 voice files, and put back the 4 reports that only the stash had. The panel is at 382 and the main page at v1652, both matching `origin`.
-- The status now shows only the 7 local-only work files, the watcher-written files and those 4 reports.
-- The push is running detached through the lock (`push-mine.ps1`). When it finishes, 1118 (v383) goes in next, then 1115 (v384).
-- Not yet done: the 7 local-only files are uncommitted. They are the 3 helpers' 1-line additions, the push-time check that stops mass file deletion, 2 receiver files and `state-decide.js`. No one has confirmed they actually work, so they need checking before they're committed.
+I've started 2 more helpers on work that overlaps nothing else:
+- **The 7 local-only files:** before I commit them, a reviewer that can't edit is checking each one: whether it matches its frame's description, whether its syntax is clean, and that it hides no secrets. For the push-time check that's meant to stop mass deletions, it's using a throwaway copy of the repo to test two things: that it doesn't block normal pushes, and that it does block mass deletions.
+- **YouTube recovery:** a helper is fixing the recovery command so it retries on a morning when the run happened but sent nothing to the cloud. It's also tracing why the title fetch times out. Both are being done in a copy.
 
-**YouTube (bridge add 10):**
-- This morning's run found 13 new videos but sent none: the title fetch timed out, the same as yesterday.
-- The recovery command did nothing because it saw that the run had happened. A run that sent nothing still counts as done, so that's a gap in the recovery path.
-- The `yoten.md` header-line fix is installed. The top now reads "最後に見た：2026-12-27 07:00・見た 435 本・拾った 13 本・起こした 0 本" (last checked 07:00, 435 seen, 13 found, 0 sent). It goes public by the usual route.
+The `main` push is still running detached. When it's done I'll check that `main` and `origin/main` match, then install 1118's v383.
 
 **残り11件**
 1. 1122 seesaw rebuild (running, top priority), then review, then install
 2. 1133 fixes (running)
-3. The `main` push (running), then check that `main` matches `origin`
-4. 1118 install: v383, then the panel check and push
-5. 1115 install: v384 on top of v383, then restart the receiver
-6. Commit the 7 local-only files after checking they work
-7. 1132 install: main page files, dialogue regeneration, cloud voices
-8. 1069 sweep button: after 1118 and 1115
-9. YouTube: fix the recovery path for runs that sent nothing, and the title-fetch timeout
+3. `main` push (running), then check it matches `origin`
+4. Check of the 7 local-only files (running), then commit them
+5. YouTube recovery-path fix (running)
+6. 1118 install: v383, then the panel check and push
+7. 1115 install: v384 on top of v383, then restart the receiver
+8. 1132 install: main files, dialogue regeneration, cloud voices
+9. 1069 sweep button: after 1118 and 1115
 10. 1117 install: after your UAC approval
 11. 1126: compare the second machine's finished wording with the first machine's drafts (last in line)
 
