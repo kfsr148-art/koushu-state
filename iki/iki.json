@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-27T00:47:31+09:00",
-    "free_mb":  8649,
+    "t":  "2026-12-27T00:50:31+09:00",
+    "free_mb":  8571,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  4180,
     "paper":  null,
-    "last_skip":  "2026-12-27 00:47:29 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-27 00:50:29 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-27 00:47:28 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-27 00:47:29 gh-split gh list shigoto: dns 24 ms, tcp 26 ms, spawn 57 ms, whole call 879 ms",
-                     "2026-12-27 00:47:29 gh list shigoto done (exit 0)",
-                     "2026-12-27 00:47:29 gh list kekka begin (cut after 240 s)",
-                     "2026-12-27 00:47:30 gh list kekka done (exit 0)"
+                     "2026-12-27 00:50:28 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-27 00:50:29 gh-split gh list shigoto: dns 31 ms, tcp 33 ms, spawn 123 ms, whole call 934 ms",
+                     "2026-12-27 00:50:29 gh list shigoto done (exit 0)",
+                     "2026-12-27 00:50:29 gh list kekka begin (cut after 240 s)",
+                     "2026-12-27 00:50:30 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-57",
@@ -19,7 +19,7 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  2,
-    "matsu":  0,
+    "matsu":  6,
     "omosa":  {
                   "stage":  "list",
                   "gap_s":  4,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  701,
-    "lap":  "mem=287 loop=309 tail=418 lock=419 log=438 rc=701",
+    "ms":  760,
+    "lap":  "mem=320 loop=336 tail=442 lock=444 log=462 rc=760",
     "win_busy":  false,
     "win_at":  1798298440,
     "null_why":  {
@@ -45,6 +45,6 @@
     "floor":  {
                   "floor":  2,
                   "run":  2,
-                  "m":  0
+                  "m":  6
               }
 }
