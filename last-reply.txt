@@ -1,34 +1,35 @@
-刻: 2026-12-27 07:55:53
+刻: 2026-12-27 08:09:39
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I'm still working: 6 helpers are running and the inbox is clear.
+I'm still working: 6 helpers are running and the inbox is at 0.
 
-**1115 is done in a copy.** It adds two buttons to the panel's monitoring box, "rest" and "wake up". A press only takes effect on a second tap and doesn't go through Claude. Below them, one line shows whether the first machine is watching or resting, and whether a person or the automatic rule put it there. All 22 tests passed, but the panel's quick check hasn't run: the hook refused it for running over 2 minutes in the foreground, so it has to run detached. Installing needs no word from you; at the end you'll check it and press it on the iPhone. It's blocked until local `main` is put back on top of `origin/main`: it stacks on 1118's panel v383, and v383 has to be pushed first.
+**Done this round**
+- **1113 is installed.** The independent review passed, so I copied it into the real files (old version kept as `.bak-w1113t`) and restarted the inbox watcher at 08:02. In about 10 minutes I'll check that the quick-reference ledger has filled itself in.
+- **1065・1066 is closed with a card.** I didn't type yoshi. The 3 [決] steps were really two "write the card" steps plus your visual check on the phone. The card covers the first two, and the phone check is listed as waiting on you. I didn't confirm the timed step for the network-outage test draft, so the card doesn't count it as done.
+- **1132's second fix pass is done in the copy.** It rewrote dialect lines that didn't fit the speech tables and fixed the bird fleeing the wrong way. It also used the second machine's 1160–1172 results to rewrite three explanation lines that all three first-time readers found unclear. After the rewrite, three new readers answered every question correctly. Installing it is a big job for the window: it changes spoken lines, so the dialogue file has to be regenerated and the voices remade in the cloud.
+- **1133's first version failed review (9 of 22 conditions).** The biggest miss is presses per round, which rose 12–21% at all three levels when the target is a 30% cut. I sent it back to a worker. My design call: add a direct path from a room to the next room, which keeps the frame's face → page → button flow intact.
 
-**1117 is drafted.** The healthchecks monitor is raising false DOWN alarms:
-- This morning there were three gaps over 25 minutes between check-ins, so DOWN would have shown around 03:18, 03:51 and 04:57 while the machine was up.
-- Two came from the watcher loop jamming overnight. The third came at startup after the 04:30 reboot, when the user's scheduled tasks didn't run for about 23 minutes.
-- Of the 3 options compared, only a small task running as SYSTEM every minute both catches a stop within 20–30 minutes and doesn't ring in the morning, so it built that one.
+**The diverged `main`:** besides the 3 report commits, the working tree differs from `origin/main` in 133 files. That could include local work not on `origin`, so I haven't reset anything. A read-only helper is sorting the files into old leftovers, newer local work and watcher-written files, and comparing ways to put it back. Installing 1115, 1118 and 1132 waits on this.
 
-**1134 add 8 is received.** The second machine's 1173–1175 results go to the seesaw fixes, and 1160–1172 go to the 1132 fixes.
-
-**残り11件**
+**残り13件**
 1. 1122 seesaw fixes (running)
-2. 1132 fixes (running)
+2. 1133 fixes (running)
 3. 1118 (running)
 4. 1119 (running)
-5. 1113 review (running), then install
-6. 1133 first-version review (running)
-7. 1111: review, full trial, then your word
-8. Put the diverged `main` back on top of `origin/main`
-9. 1115 install: v383 first, then v384
+5. 1111 one-line fix review (running)
+6. Sorting the diverged `main` (running), then putting it back
+7. 1113: check the ledger filled itself in, about 10 minutes from now
+8. 1115 install: after `main` is back, v383 first, then v384
+9. 1132 install: body, dialogue regeneration, cloud voices
 10. 1117 install: after your UAC approval
 11. 1131・1130 install: after your word and the new signature
+12. 1111: full trial, then your word
+13. 1126: compare the second machine's finished wording with the first machine's drafts (last in line)
 
 **Waiting on you**
-- 1065・1066: the visual check at width 320 on your phone, plus your yoshi on its 3 [決] steps (or say to close it with `--force`).
+- 1065・1066: the visual check at width 320 on your phone.
 - 1124: your word on bridge items (1) and (2).
 - 1125: pressing the "dig until exhausted" button.
 - 1113: the second machine's two files, the key and the destination.
 - 1131・1130: your word to install, plus the new signature.
-- 1117: one UAC approval (running `kodou-touroku.ps1` once as administrator). Also check healthchecks' "My First Check" Events, or your phone, for DOWN alerts around 03:18, 03:51 and 04:57 this morning.
+- 1117: one UAC approval to run `kodou-touroku.ps1` as administrator, plus checking healthchecks Events for DOWN alerts around 03:18, 03:51 and 04:57 this morning.
