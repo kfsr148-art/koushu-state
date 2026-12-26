@@ -1,20 +1,6 @@
-刻: 2026-12-27 02:07:50
-件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
+刻: 2026-12-27 02:17:26
+件名: 枠 1122：シーソー（一代目と二代目の仕事の振り分け）を作って入れる
 
-The seesaw (1122) fixes are back with 97 of 97 tests passing, and it's now in its fifth review. Neither the seesaw nor the reordering (1123) is installed yet.
+I've marked the seesaw's review step in the job list as handed to its reviewer, which is still running, so the watcher won't keep nudging me about it.
 
-**What the seesaw round changed:**
-- **Health clock:** whether the 2nd unit is alive is now read from the record written when this unit actually fetches its branch.
-- **Papers never answered:** a new command lets me send such a paper back to this unit by hand. It's never automatic, because the seesaw can't tell "still running" from "lost".
-- **Anomaly lines:** a paper gets an anomaly line only after 75 minutes of silence. That line goes in the alarm file the panel reads, and it's removed if the paper comes back.
-- **Failures and switching off:** a push that fails before it starts returns its papers to this unit. When switching off, it checks the 2nd unit's branch first.
-
-**Simulation, 2000 steps:** no paper ran on both units and none went missing. One false anomaly line appeared and was cleared when that paper came back. The 2nd unit sat full for 6 steps, 2 minutes at most.
-
-**Two things I asked the fifth review to check:**
-- **Shared alarm file:** the seesaw and the hourly watcher now both write it. Could they erase each other's lines, or make the panel's red flicker?
-- **The push lock:** at 02:00 another program held the real push lock for the shared state repository (the one other pushes to it use) for more than 55 seconds. The helper didn't find which program. The review will work out who can hold it and what the seesaw does when it's held that long.
-
-**New frame 1133, the Mississippi cat mystery:** the culprit plants a fake clue that can only be caught by comparing it with other clues, and the opening scene gets redone. Every round must be solvable, checked over 10,000 rounds for each difficulty level. Its turn comes after 1124. I've written its receipt on the bridge.
-
-Two helpers are running: the seesaw's fifth review, and the short fifth review of 1123.
+The 5-hour usage limit resets at 02:20. After that I'll start fixing the reordering (1123), which I switched off after its live misfire.
