@@ -1,19 +1,13 @@
-刻: 2026-12-26 13:57:22
+刻: 2026-12-26 14:03:45
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-I've taken frame 1111, Senko's top-priority frame from your 13:40 words: set the 2nd unit, now 12GB, to carry about the same load as the 1st unit. Its first progress card is on the bridge, and the waits are registered, so I'm ending my turn.
+Nothing new is finished yet. I'm still on frame 1111, waiting on four helpers and on panel v381's static check, which runs in the background. The inbox is empty.
 
-- **Four helpers are running on the 1st unit**, as addition 2 asks:
-  - why work stalled while waiting on answers (02:42–06:35 and 11:50–13:01), and why the "wake a helper" lines don't start one;
-  - whether work resumes after the conversation is compacted, a window vanishes, or the 5-hour usage limit hits, and why this morning's window wasn't back until 06:10;
-  - why the 2nd unit didn't take papers, and a rebuilt runner for it that does 2 papers at once and scales itself up to 4. It's built in a copy and tested with fake data;
-  - the 3rd unit's watcher, packaged as package 3. The 3rd unit switched to package 2 at 13:35.
-- **A fifth helper finished:** I now have a list of 19 papers ready for the 2nd unit. They haven't been checked against its gate yet. The cloud watcher that went quiet on 12-25 (`stall-ring`) hasn't run since main was restored, and the C: drive has 516GB free.
-- **Seesaw (1081):** shelved, as you said. It was only ever built in copies, and nothing was installed.
-- **v1652:** in main as commit 8de2d71c. I haven't started a next version.
-- **Panel v381:** its pre-push static check failed the first time, because the panel's folder lacked the game file. I added the missing files from main, keeping the v381 changes, and it's running again. If it passes, I'll push v381 as one commit.
-- **The 2nd unit** is still silent: no sign of life since 12:02. So nothing has actually run on it yet.
+- **Frame 1104** (the 2nd unit's remote button): the watcher asked me to switch back to it. Its changes are already part of panel v381, so it goes into main with that push. I didn't switch, since that would set aside 1111, the top-priority frame. I logged this in the stop log.
+- **2nd-unit runner step:** it's been running 13 minutes, past the 10-minute mark. I logged that it won't be split: one helper is writing a single script, and splitting it would make the lock and cleanup parts disagree.
 
-Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
+Still waiting on you:
+- Frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
+- The stale lock file `.git/index.lock` in the koushu-handan repo.
 
 Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
