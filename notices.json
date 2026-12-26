@@ -1,5 +1,19 @@
 [
     {
+        "title":  "🪟 異常です（手が要ります）",
+        "time":  1798307779,
+        "message":  "枠 1122：シーソー（一代目と二代目の仕事の振り分け）を作って入れる\n見張りの生存記録が 18 分途切れています。仕組みのどこかが止まっています。\nこちらがすること：端末の様子を見て、動いていなければ開き直してください。",
+        "eid":  "e1798307774",
+        "pushedAt":  0
+    },
+    {
+        "title":  "🪟 枠の財布を越えた（枠 1122：シーソー（一代目と二代目の仕事の振り分け）を作）",
+        "time":  1798307748,
+        "message":  "「枠 1122：シーソー（一代目と二代目の仕事の振り分け）を作って入れる」は見込みの使用量 1.35% の2.5倍＝上限 3.38% を越えて 4.4% 使った（週 59.4→63.8）。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 止まっとるかも：枠 1122：シーソー（一代目と二代目の仕事の振り分け）を作って入れる・始まり 23:00・窓が出した見込み 02:43 を 1分過ぎた",
         "time":  1798307113,
         "message":  "止まっとるかも：枠 1122：シーソー（一代目と二代目の仕事の振り分け）を作って入れる・始まり 23:00・窓が出した見込み 02:43 を 1分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
@@ -269,13 +283,6 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798283181,
         "message":  "走らせた手：見極め＝Opus（1051 re-check on v1651 evidence）／見極め＝Opus（1051 narrow re-check of fixes）／見極め＝Opus（1051 fourth check, condition 5）／見極め＝Opus（1084 gather evidence for card）／書き替え＝Opus（1072 run voice diff and probe tests）／書き替え＝Opus（1084 run fake-value tests 1-5）／見極め＝Opus（1066 check alive-reader draft）／書き替え＝Opus（1066 set 70min and run net tests）／見極め＝Opus（1078 gather evidence for card）／拾い集め＝Sonnet（1052 public site check）／書き替え＝Opus（1052 nidaime iki.json leak fix draft）／書き替え＝Opus（1052 write ireru6 install paper）／見極め＝Opus（Verify ireru6 paper and iki script）／書き替え＝Opus（1052 card draft from records）／書き替え＝Opus（1052 card draft）／書き替え＝Opus（Frame 1052 helper）／ほかは窓＝Opus\n枠 1052 の札（二代目の生きている印から会話の番号と動画のリンクを伏せる）\n\n二代目が ireru6 を読んで新しい台本に入れ替えた（kekka/ireru6.md：19:35:18 に置いた・SHA が表と合った・構文 ok・戻しはしない）。入れ替えた後に書かれた枝 nidaime の iki/iki.json（19:47:32）を窓が下ろして数えた。\n\n条件：新しい iki 台本が会話の番号を伏せる（rc から bridge を外し、url は番号なし）｜合格｜19:47:32 の iki.json で rc の鍵は name・pid・url。「bridge」の字 0 件。url は claude.ai の一段だけの道（4 字・数字 0・問いの字なし）で、会話の番号は無い（値は写していない）\n条件：動画のリンクと裸の session_・cse_ を伏せる｜合格｜同じ iki.json で session_ 0 件・cse_ 0 件・動画のリンク 0 件。二代目の数え（kekka/ireru6.md 段 4：session ids 0・video links 0）とも合う\n条件：二代目が入れ替えて結果を返す｜合格｜kekka/ireru6.md（段 0〜6 済み・断られた命令なし）\n条件：入れ替えの後も二代目の仕事が回っている｜合格｜同じ紙の段 4：19:35:36 に iki を置き、19:38:10 に調べの紙 0960 を返した。空き 6852 MB・ClaudeNidaime は走っていて取りこぼし 0\n条件：公開のページ側の漏れが 0 件｜未実行｜パネルの画面は見ていない。公開されているのは枝 nidaime の iki/iki.json そのもので、上のとおり 0 件\n条件：過去の commit に残る番号とリンク｜対象外｜force の押しはしない（前の札 2026-12-25 20:15 のとおり）\n\n実機：パネルの二代目の行に、会話への飛び先（番号つきの URL）が出ていなければ合格。\n\n見た：枝 nidaime の kekka/ireru6.md（全部・40 行に収まる）・iki/iki.json（19:47:32・鍵と字の数えと url の形だけ）・前の下書き local-only/w1052/card.md。\n見ていない：二代目のパソコンの実物・パネルの画面。\n自分で足した：無し。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 枠の財布を越えた（枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、）",
-        "time":  1798282301,
-        "message":  "「枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、監視をます目の表に（足し 1〜10）」は見込みの使用量 0.84% の2.5倍＝上限 2.1% を越えて 2.2% 使った（週 43.3→45.5）。",
         "eid":  "",
         "pushedAt":  0
     },
