@@ -1,6 +1,36 @@
-刻: 2026-12-27 04:31:53
+刻: 2026-12-27 06:06:17
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-The 04:30 reboot task (ClaudeDailyReboot) has been running since 04:30 and hasn't restarted the machine yet. It is probably waiting for this session to go idle.
+The card was refused: 4 steps remain (3 [決] plus 1 [刻]). Forcing it with `--force` would mark unfinished work as done, so I'm leaving the job as it is.
 
-So I'm not starting any helpers now. The resume note stays unticked in the inbox, and once the machine is back up I'll restart from the checkpoint.
+## Status: working (3 helpers still running)
+
+**Inbox: all 16 items, plus the ones that came in during the run, are handled (0 left).**
+
+**Restarted helpers (frame 985 continuations)**
+- **1133 first version:** syntax check passed on all 7 scripts, ronsave check passed. The new layout takes 3.6–5.4 more presses per round at every level.
+- **1123 receipt matching:** tests 65 pass / 0 fail, 0 false alarms across 96 time points. The install steps are written in `ireru.md`.
+- **1131/1130 third-machine set 8:** false alarms drop from 9 to 1. All 7 checks for 1130 pass. One thing to know: 1130's frame text wasn't on this machine, so the helper built 1130 from the short summary line only.
+- **1125 build only:** test set a 25/25, set b 8/8. Nothing copied to the real files. It needs you to press the "dig until exhausted" button before it can do anything (rule 61).
+- **1124 verification:** 2 of 5 conditions pass. The per-location test fails, and the independent check can't pass until open points a–c are settled. Your word on items (1) and (2) is needed.
+- **1126 blunt:** all 5 people done, 31 lines each, 0 overlapping lines. The bridge's add 6 says the second machine already finished this wording, so I stopped starting new writers (yoji, blind readers). Next is comparing the two and keeping the better one.
+- **Still running:** 1122 seesaw, 1128 stops, 1132 fixes.
+- I couldn't find the brief for one helper (`a36a…`). I guessed it was the 1124 verification and sent that.
+
+**Done myself**
+- Fixed the one wording mismatch in ichihime-miyazaki and added a line to progress.
+- Wrote the 12-26 review (`~/.claude/furikaeri/2026-12-26.md`). I picked the same fix as 12-25: when the hook rejects a timeout total, its message should say how many seconds would pass. That fix hasn't been put in yet.
+- Wrote the receipt for the bridge's 1134 add 6 and closed it in the ledger.
+- Put 2 read-only papers on the second machine's branch (1131 write-interval counts, 1132 counts of the finished wording).
+- On 1065/1066: public panel-ver is 382, so the [決] the job was waiting on is resolved. The three [決] steps can only be closed with yoshi, so I didn't type it (that would fake your approval). The visual check at width 320 is waiting on you.
+
+When a helper's restart brief was rejected by the hook for not naming effort, I added effort and sent it again.
+
+残り3件
+1. 1122 seesaw (running)
+2. 1128 stops (running)
+3. 1132 fixes (running)
+
+The 1065・1066 card is also unwritten until you do the width-320 check and give yoshi on the [決] steps.
+
+Do you want to give yoshi on the 3 [決] steps of 1065・1066, or should I close the job with `--force`?
