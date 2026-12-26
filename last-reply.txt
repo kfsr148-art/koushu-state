@@ -1,7 +1,9 @@
-刻: 2026-12-26 10:15:03
+刻: 2026-12-26 10:15:37
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher's latest notice was only about the review of the 2nd unit's silent-alert fix. I'd already sent that failed review back, and the builder is fixing it now. The inbox has no open items.
+The stuck-step alert for frame 1094 came back even though I'd already marked that step as waiting on you. So the stall detector doesn't honour that mark, and it will probably keep flagging the step about every 15 minutes. I re-applied the mark anyway; the step still can't move until main is restored. Fixing the detector would be a change to the watcher nobody asked for, so I've left it alone.
+
+The builder is still fixing the 2nd unit's silent-alert fix. The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
