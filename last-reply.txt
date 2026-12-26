@@ -1,23 +1,22 @@
-刻: 2026-12-26 15:15:03
+刻: 2026-12-26 15:18:36
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-I took Senko's new frame 1112 and wrote its receipt. A helper is now researching how to write the rules that fix the AI's way of speaking. The findings go to `~/.claude/local-only/w1112/kekka.md` and touch none of your current rules. That's Senko's job once you've decided.
+I've committed the 1076 and 1077 fixes as one commit and the push to main is running now. I'll confirm it landed when it finishes.
 
-Finished since my last update:
-- **1082 (video summaries):** installed in `~/.claude/yt-shinchaku.js`, with a backup taken and the syntax checked.
-  - **Cause:** this morning, 2 videos got stuck because fetching their titles kept hitting the time limit while the CPU was busy.
-  - **Fix:** the 09:30 run now retries what the morning run couldn't start. The daily cap of 6 is unchanged.
-  - **Check:** it has only run on made-up data so far. The first real check is tomorrow's 09:30 run.
-- **1089 (quick-reference table):** the blind re-labelling matched 11 of 11 of today's stalls. That match was built in, because the new rows were written from those same stalls, so it doesn't prove the table works. The reviewer also found four rules that fire too often or too rarely; I'll send the table back for those fixes.
-- **1077/1075 (check weights and first lines):** the rule on weighting fixes by cost wasn't actually in the repo, so the helper rebuilt it. It's ready to commit to the reviewer's instructions in the repo. Senko's list still had two open wording choices:
-  - how to start the first line: "次にやる事：", "次：", or nothing;
-  - what to write when there's nothing to do: "やる事なし" or "済んだ".
-- **Overnight queue:** lined up in `~/.claude/local-only/w1111-yoru.md`, with 10 items that run without you. Things that need you are listed separately.
+- **1076 (cloud voice transcription):** you couldn't start the cloud run because GitHub never registered it. The likely cause is that the two very large pushes earlier in the day (the restore) skipped workflow registration. The fix adds one comment line so a small push registers it.
+- **1077 (weighting fixes by cost):** the rule is back in the reviewer's instructions. The helper found the earlier version had never been committed.
+- **Commit checks:** both drafts started from main's current copies, and the commit is +7/−1 across 2 files.
+- **After the push:** once GitHub lists the run, I'll start it in the cloud and fix only the mis-readings it reports.
 
-Still running:
-- the 2nd unit runner's four longer tests;
-- the panel v381 static check;
-- the 1076 helper.
+**2nd unit runner:** the watcher flagged its step as not moving for 57 minutes. It's waiting on the four longer tests, which are still running, so I logged that reason rather than splitting the step.
+
+**1089 (quick-reference table):** a helper is fixing the four rules the blind review found too broad or too narrow.
+- Records of fixes already made were being counted as new breakages.
+- A refusal matched on the word alone, even with no reason given.
+
+**1112 (research):** still running.
+
+**Panel v381:** its static check is also still running.
 
 Still waiting on you:
 - **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
