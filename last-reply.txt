@@ -1,15 +1,11 @@
-刻: 2026-12-26 09:23:22
+刻: 2026-12-26 09:23:48
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I put the fix for frame 1052 (hiding session numbers in the 2nd unit's status file) on the 2nd unit's branch, but the 2nd unit hasn't installed it yet:
-- **The fixed status script:** its fingerprint read back from the branch matches the one written in the paper (A3BCEC84…).
-- **Install paper No. 6:** before uploading, I added the missing folder line to its count step, so that check now reads the right file.
+The watcher asked me to start a helper for frame 1052 (session numbers on public pages), but it has nothing left to do right now. The fixed script and install paper No. 6 are on the 2nd unit's branch, and the next step is the 2nd unit's own result after it installs them.
 
-The 2nd unit will pick up paper No. 6 on its own. The paper makes it check it's still running the old script, back that up, and swap only once its work loop and lock file are clear. Then it reports whether session numbers still appear. Once its result comes back, I'll check that the public status file has no session numbers left.
-
-Package No. 2 for the 3rd unit (frame 1107) is still stopped, because auto mode blocked its commit and push. The upload is already set up in a separate work copy: the files are copied in, nothing is committed, and a mock 3rd unit accepted it.
-
-Main on GitHub still needs your push to roll it back (frame 1093):
+No helpers are running, and the inbox has no open items. Everything else is waiting on you:
+- **Frame 1107:** package No. 2 for the 3rd unit. Its commit and push to the `sandaime-oki` branch were blocked by auto mode, and it waits on your OK.
+- **Frame 1093:** main on GitHub stays broken until you push the rollback:
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
