@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-27T06:05:28+09:00",
-    "free_mb":  8694,
+    "t":  "2026-12-27T06:08:28+09:00",
+    "free_mb":  8724,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2844,
     "paper":  null,
-    "last_skip":  "2026-12-27 06:05:26 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-27 06:08:25 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-27 06:05:24 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-27 06:05:26 gh-split gh list shigoto: dns 21 ms, tcp 24 ms, spawn 50 ms, whole call 1408 ms",
-                     "2026-12-27 06:05:26 gh list shigoto done (exit 0)",
-                     "2026-12-27 06:05:26 gh list kekka begin (cut after 240 s)",
-                     "2026-12-27 06:05:27 gh list kekka done (exit 0)"
+                     "2026-12-27 06:08:24 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-27 06:08:25 gh-split gh list shigoto: dns 21 ms, tcp 23 ms, spawn 40 ms, whole call 725 ms",
+                     "2026-12-27 06:08:25 gh list shigoto done (exit 0)",
+                     "2026-12-27 06:08:25 gh list kekka begin (cut after 240 s)",
+                     "2026-12-27 06:08:27 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-cd",
@@ -24,8 +24,8 @@
                   "stage":  "list",
                   "gap_s":  4,
                   "late_s":  null,
-                  "last_run_wall_s":  13,
-                  "last_run_sw_s":  13
+                  "last_run_wall_s":  10,
+                  "last_run_sw_s":  10
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  726,
-    "lap":  "mem=220 loop=237 tail=338 lock=340 log=358 rc=726",
+    "ms":  731,
+    "lap":  "mem=228 loop=245 tail=346 lock=347 log=366 rc=731",
     "win_busy":  false,
     "win_at":  1798315874,
     "null_why":  {
