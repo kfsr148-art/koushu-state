@@ -1,32 +1,9 @@
-刻: 2026-12-27 06:22:15
+刻: 2026-12-27 06:31:36
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-Still working, with 6 helpers running.
+I didn't start the 2 new inbox items because the usage limit was hit. Both are still unchecked in the inbox.
 
-**1122 seesaw rebuild is done:** all 7 remaining items are finished, inside its workspace copy only.
-- **Tests:** 102 cases, 0 FAIL.
-- **2000-step simulation:**
-  - Steps that ran on both machines went from 3 to 0.
-  - Time the box status flickered went from 295 minutes to 0.
-  - Second runs started again after a cut went from 5 to 0.
-- **Live trial:** the full push sequence ran end to end in 31.8 seconds and passed.
-- **Two catches:**
-  - On this machine the live trial takes close to its 50-second limit (44.8 seconds on one run).
-  - One gap remains. If the second machine has already picked up a paper before it is withdrawn, the handoff still passes it back to the first machine. The rebuild doesn't block this; it relies on the window checking first.
+- **06:27 (second-machine papers):** the 4 papers I put up (1131–1134) seem to have been taken already, and 0 are waiting. When usage comes back, add 2–3 more read-only papers.
+- **06:31 (third machine says too few workers):** I'm keeping it at the 6 at a time set in 1134 add 5. The next ones to start are 1118 and 1119, as slots free up.
 
-Since the seesaw is first in the 1134 order, I've sent a reviewer that can't edit to check it against the conditions. This is the sixth review; the fifth failed. Nothing goes into the real files before that review passes.
-
-残り6件
-1. 1122 independent review (running)
-2. 1132 fixes (running)
-3. 1111 (running)
-4. 1113 (running)
-5. 1115 (running)
-6. 1117 (running)
-
-Next in line: 1118, 1119 and 1127, as slots free up.
-
-Waiting on you:
-- **1065・1066:** the visual check at width 320 on your phone, and your yoshi on its 3 [決] steps (or tell me to close it with `--force`).
-- **1124:** your word on bridge items (1) and (2).
-- **1125:** pressing the "dig until exhausted" button.
+Restoring the koushu-handan working tree comes first, before both of these. CLAUDE.md on disk is still the old version, and putting back `stash@{0}` (`ed03b970c4`) failed with exit code 1 and no message. Nothing is lost.
