@@ -1,13 +1,13 @@
 {
- "at": 1798179434,
+ "at": 1798265074,
  "third": [
   {
    "key": "panel-core.js｜function hopSettle｜1798131995",
    "file": "panel-core.js",
    "part": "function hopSettle",
    "n": 3,
-   "nAll": 10,
-   "nAdd": 7,
+   "nAll": 11,
+   "nAdd": 8,
    "why": [
     "panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「待機中」でなく「窓が閉じています」にし、下に赤の一文（窓を開き直す）。裏方が動いている時は裏方が先／pane",
     "panel v315 枠 763・764：表の仕事の箱の表は今までの頭（表の仕事・あと N分・モデル）とゲージ（n/m）を戻し、その下に「今：今の段・手伝い n本」を一行だけ。くわ",
@@ -39,6 +39,19 @@
     "panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「待機中」でなく「窓が閉じています」にし、下に赤の一文（窓を開き直す）。裏方が動いている時は裏方が先／pane",
     "v376 枠 1041：パネルの直し（静的検査 i 全て通過）と、検査の時計を描く間だけ止める直し（枠 1037 の足し 3 の 4）"
    ]
+  },
+  {
+   "key": "koushu-handan.html｜const st｜1798193589",
+   "file": "koushu-handan.html",
+   "part": "const st",
+   "n": 3,
+   "nAll": 4,
+   "nAdd": 1,
+   "why": [
+    "v1637 枠 706（棚68）：⚙️ 設定を四つの組（表示＝猫・枝豆・紳士・兎／音＝BGM・効果音／判定＝審判の重み・猫牌率／記録＝誤診記録）にまとめ、組を押すと中の釦が出る（同",
+    "v1648 現場猫事件の帳面の表紙が狭い画面ではみ出したのを詰め、adv-check を帳面の流れに合わせた（枠 1051・v1647 の雲の検査落ちを前へ直した）",
+    "v1651 表紙の釦の間を 8px に戻す（340px の塊で箱の余白を詰める）・パネル v380 番号の無い遠隔の番地を繋がりと見る（枠 1051・1052）"
+   ]
   }
  ],
  "oneSided": [
@@ -48,7 +61,7 @@
    "s": "v375 枠 999：パネルに「YouTube N件」の釦（要点を掘り出しと同じ二段の仕分けへ・上の10件・棚へ）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 85
+   "conf": 86
   },
   {
    "key": "c21a358e4｜panel-check.js",
@@ -56,7 +69,7 @@
    "s": "v374 棚91（枠 985）：パネルの「くわしく」の枠の一覧につながりの小さい字・frame-owner の閉じ残し 63 行を閉じた・枠 972・978・984 の仕上げの記録",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 85
+   "conf": 86
   },
   {
    "key": "c5f62ea7b｜panel-check.js",
@@ -64,31 +77,7 @@
    "s": "v373 枠 998：パネルに「置き場 N件」の釦・上の10件・棚へ（落ちた後の押し直しも通す）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 85
-  },
-  {
-   "key": "92ce68a01｜panel-check.js",
-   "sha": "92ce68a01",
-   "s": "panel v370 枠 986：棚と案の釦は枠に渡していない物だけ数え、渡した物は枠の行に「棚の残り N 件」／枠 985・984 の記録",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 85
-  },
-  {
-   "key": "7deba7d2d｜panel.html",
-   "sha": "7deba7d2d",
-   "s": "枠 966：台帳の橋の行を一枠一本・名を枠の番号と日本語に・予定の%を終わっていない枠の合計に（パネルの版は変えず）",
-   "changed": "panel-check.js",
-   "missing": "panel.html",
    "conf": 86
-  },
-  {
-   "key": "7deba7d2d｜panel-ver.txt",
-   "sha": "7deba7d2d",
-   "s": "枠 966：台帳の橋の行を一枠一本・名を枠の番号と日本語に・予定の%を終わっていない枠の合計に（パネルの版は変えず）",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 84
   }
  ]
 }
