@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 待機中、、、。
 subj: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-pa…
 sNow: 窓:panel-check --static・裏取り（異変箱の下書きの返り待ち）〔手：panel-check --sta… (1/4)
 mikomi: 25分 開始 12/25 22:13 書いた 09:04 終わり 11:51
@@ -9,6 +9,6 @@ rl: s 40% sr 11:20 w 30%
 fable: 0% リセット 12/28 20:00（API 09:36）
 card: 12/26 09:40:21 🪟 止まっとるかも：枠 1094：おかしい動き… / 止まっとるかも：枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main…
 ura: 下請け動作0／直近 09:44 1083 check w… 終、09:37 1074 check w… 終、09:34 1081 check w… 終／雲 走り0・直近 12/25 20:16 公開の後の試し 成功、12/25 20:15 自動検査と配信 成功、12/25 19:34 公開の後の試し 成功
-reply: 2026-12-26 09:42:31 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は ma…
-replyBody: I fixed the alert that kept saying frame 1094 (the watcher's odd counts) was stuck. My earlier attempts had targeted step 4, but the stuck o
+reply: 2026-12-26 09:44:41 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は ma…
+replyBody: I fixed one ending-text bug on the copy of frame 1083 (the detective chapter); main isn't touched. The other 11 of the 12 requirements were alr
 wait: 25
