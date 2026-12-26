@@ -1,7 +1,13 @@
-刻: 2026-12-26 11:56:23
+刻: 2026-12-26 11:59:28
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-Main on GitHub hasn't been rolled back yet: at 11:56 it was still on the broken commit (c4c690b2f). So I put frames 1065 and 1066 aside again. Their remaining step is the panel check in the cloud, which can only run once main is back.
+I closed two steps of frames 1065 and 1066 that are actually done:
+- **The fix for the 2nd unit silently dropping alerts:** it's built, reviewed and on the 2nd unit's branch as install paper No. 7.
+- **Checking that the 3rd unit keeps checking in:** its last check-in was 25 minutes before 11:52.
+
+That leaves three open decision steps the watcher flagged. None is a choice I can make now, so I left them waiting:
+- **Two of them:** checking the published panel row at 320 width, and the final card. Both need main restored first.
+- **The third:** the alert threshold for a quiet 3rd unit, 50 or 70 minutes. The live watcher uses 50 minutes. I'm leaving it at 50, since that gives the earlier warning and is easy to change later.
 
 The inbox has no open items, and no helpers are running.
 
