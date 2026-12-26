@@ -1,15 +1,13 @@
-刻: 2026-12-26 09:32:50
+刻: 2026-12-26 09:33:52
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher asked for more helpers, but I didn't start any. None of the frames it listed has work a new helper could do:
-- **1085 and 1086:** they're in the same detective-chapter files as 1083, which already has a helper.
-- **1068, 1094 and 1106:** each has only the step of putting it into main left, so they wait until main is restored.
-- **1052:** waiting on the 2nd unit's install result.
-- **1107:** blocked on your OK to push package No. 2.
+I closed the watcher's notice about the frame 1052 card. The card stays drafted and unposted until the 2nd unit reports back on installing its new status script.
 
 Three helpers are still running, on frames 1074, 1081 and 1083. The inbox has no open items.
 
-Main on GitHub is still broken. Your push of the rollback (frame 1093) fixes it:
+**Waiting on you:**
+- **Frame 1107:** package No. 2 for the 3rd unit is staged in a separate work copy. It goes up once you allow the commit and push that auto mode blocked.
+- **Frame 1093:** main on GitHub is still broken until you push the rollback:
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
