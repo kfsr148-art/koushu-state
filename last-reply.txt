@@ -1,20 +1,8 @@
-刻: 2026-12-26 22:29:47
+刻: 2026-12-26 22:37:44
 件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-I pushed package 6 to `sandaime-oki` once, without force. It moves the 3rd unit's quiet periods to 04:30. The 3rd unit hasn't picked it up yet; if it fetches around 22:45 as expected, it should switch then.
+I ticked off the watcher's last three nudges without starting anything. Two said too few helpers were running (2 or 1, against a target of 8), and the third said the 2nd unit's work queue was empty. You said to leave the helper count alone and not create work just to fill slots.
 
-- **What went out:** commit `809abbad`, a fast-forward from `c939f0e9`. The branch tip matches it, and the manifest on the branch says ban=6 with 19 files.
-- **What changed:** the package is signed. Only the 3 reviewed files differ from package 5, with the same hashes the review checked. Package 7 (the stall-alarm change) isn't included.
-- **Receipt:** posted on the bridge under addendum 19, with the push time.
-
-**1121 (3rd-unit time on the public panel):** the review failed the draft, so nothing is installed and the panel still has no 3rd-unit time. There were two serious problems:
-- The copy has no git history, so the commit lines in the details section would silently disappear.
-- The dig-out results in the copy would only update when it's re-copied. During a dig, the panel's count would go stale and the "stop digging" button would vanish after 20 minutes.
-
-A helper is fixing both on the copy, and it'll be reviewed again before install.
-
-**1074:** the fourth review is running on the exit-code and run-colour fixes.
-
-**v383:** the static check is still running.
+Still running: the helper fixing the 1121 draft (the 3rd unit's time on the public panel), which gets its review when it's done. Also v383's pre-push check.
 
 Still waiting on you: how the 2nd unit gets the key and destination files for 1113 step 12.
