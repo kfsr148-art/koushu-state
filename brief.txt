@@ -4,11 +4,11 @@ subj: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた�
 sNow: 窓:panel-check --static・裏取り（異変箱の下書きの返り待ち）〔手：main の戻し 枠 1093 待… (1/4)
 mikomi: 25分 開始 12/25 22:13 書いた 09:58 終わり 14:21
 omoteEnd: 14:21 (今の仕事 残り3段（始まり 22:13・見込み 25分（09:58 に書いた））・順番待ち 25件はまだ始めていないので見込みに入れない（参考：一件 25分＝直近24時間の11枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今…)
-uraEnd: 10:32 (下請け 1本（1本 0.8分＝直近24時間 264本の中央値）・雲 0本)
+uraEnd: 10:35 (下請け 1本（1本 0.8分＝直近24時間 264本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
 rl: s 44% sr 11:20 w 31%
 fable: 0% リセット 12/28 20:00（API 10:22）
 card: 12/26 10:02:33 🪟 入力欄の止まりを送り直した / 入力欄の止まりを送り直した
 ura: 下請け1本動作中（Fix zeroStart …）／直近 10:19 Verify ireru… 終、10:17 1065/1066 ti… 終、09:44 1083 check w… 終／雲 走り0・直近 12/25 20:16 公開の後の試し 成功、12/25 20:15 自動検査と配信 成功、12/25 19:3…
 reply: 2026-12-26 10:31:50 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は ma…
-replyBody: The repeating "start these 4 helpers" message comes from the frame 1106 fix I added to the watcher this morning. That rule asks for helpers whenever none are running and some jobs look ready to hand o
+replyBody: The repeating "start these 4 helpers" message comes from the frame 1106 fix I added to the watcher this morning. That rule asks for helpers
 wait: 25
