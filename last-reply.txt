@@ -1,12 +1,17 @@
-刻: 2026-12-26 09:38:21
+刻: 2026-12-26 09:41:29
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The draft for frame 1074 (the test script) is now finished on the copy. The checker had flagged a false failure: it counted five matches, but four were style lines and only one was the real button. It now counts only that one button and passes against the live version (v1651). All that's left for 1074 is to put it into main once main is restored. After that, a cloud run checks its last three conditions.
+The watcher flagged an alert left over from frame 1050, which is already finished. I left it in place on purpose. It's a settings change only you can make, so it shouldn't be cleared while it's still undone. The change is to add these two lines to `settings.json`:
+- `skillOverrides` with `auto-mode-setup: off`
+- `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1`
 
-One helper is still running, on frame 1083 (the detective chapter). The inbox has no open items.
+My edit was blocked because settings files can't be written by me. The alert clears once you make the change.
+
+The helper on frame 1083 (the detective chapter) is still running. The inbox has no open items.
 
 **Waiting on you:**
-- **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
+- **Frame 1050:** the `settings.json` change above.
+- **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). It's staged in a separate work copy.
 - **Frame 1093:** main on GitHub stays broken until you push the rollback:
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
