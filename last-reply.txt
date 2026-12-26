@@ -1,18 +1,22 @@
-刻: 2026-12-26 17:22:54
-件名: 枠 1087（12-25 17:3x センコ）：三代目が新しい中身を自分で取りに行って入れ替わる仕掛け
+刻: 2026-12-26 17:34:59
+件名: 枠 1114：新着動画の拾いと要点が朝から見えない件を直す
 
-The cloud check on main still fails, so new panel versions aren't publishing. The fix is waiting on its static check, which is still running in the background.
+Main is still failing the 7 panel checks and isn't publishing. The v382 fix is waiting on its static check, which is slow because copying the full site means unpacking 2.2 GB of voice files. Once it passes I push v382, built on top of the transcription fix that's going out now.
 
-**Frame 1087 is closed.** It asked for the 3rd unit to fetch and install new packages without anyone touching it. It did: package 3 went on the branch at 3d3eeb8b4, and the 3rd unit switched to it by 16:00. The next package, 4a, is the 1113 wake-up work. It goes out the same way once it passes review.
+**Frame 1113 (wake-up):** a second independent review is checking the fixes. The helper fixed all five problems from the first review, and its tests pass 47/47.
+- The 3rd unit's restart signal now goes through the same three checks the 1st unit's frozen-window check uses: a frame is running, the window has been up long enough, and the CPU isn't busy thinking. If the CPU reading is more than 5 minutes old, it doesn't restart.
+- To confirm both units hold the same notification address, the 1st unit now just listens. Every 30 minutes it reads the 3rd unit's channel, sending nothing. If the 3rd unit's regular status line shows up within 45 minutes, the keys match. Nothing about the address leaves either machine.
+- Package 4a has now really run under PowerShell 2.0, and the watcher copy still has its BOM.
 
-**Frame 1076, transcription.** The retried cloud run also failed. The speech engine dropped its connection about a minute after the transcription model loaded. My guess is the cloud machine ran out of memory with both running at once, but that's not confirmed. I logged it as a failure, and a helper is pinning down the actual cause before choosing a fix. I won't just rerun it.
+If this review passes, I'll sign package 4a and load it onto the 3rd unit, install the receiver here, and wait for the log to say the keys match. Then the live test, then the 2nd unit.
 
-**Still running:**
-- **1113:** the wake-up fix after the failed review, before a second review.
-- **1115:** the rest switch.
-- **1076:** the transcription diagnosis.
-- **2nd unit:** the runner retest.
+**Frame 1076 (transcription):** the run failed because the speech engine cut its connection mid-request. The logs can't say whether it ran out of memory or the connection was reused badly. The fix covers both:
+- The engine is stopped while the transcriber runs.
+- Failed requests are retried up to 3 times.
+- Any failure now records the engine's state, so the next run settles the cause.
 
-Several older frames close once v382 is public, including 1065–1070, the panel buttons and diagrams.
+It's being pushed now as 80a3b143. The cloud rerun starts once it's on main.
 
-**Still needs you:** on healthchecks.io, set Grace to 25 minutes and press Test!. The steps are on the 1117 card on the bridge.
+**Frames 1112 and 1114** have their cards on the bridge and are closed in the ledger.
+
+**Still waiting on you:** setting healthchecks Grace to 25 minutes and pressing "Test!". The click-by-click steps are on the 1117 card.
