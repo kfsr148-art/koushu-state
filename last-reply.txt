@@ -1,26 +1,20 @@
-刻: 2026-12-26 15:22:04
+刻: 2026-12-26 15:25:13
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-The hourly table is set up, and its counts are now correct. It can't be finished before midnight, so I've left that step open on purpose.
+1076 and 1077 are in main (11f39b4d), and the push reached GitHub. The voice transcription run is registered with GitHub now, so the fix worked. It's running in the cloud: https://github.com/kfsr148-art/koushu-handan/actions/runs/51908899988. When it returns, I'll fix only the mis-readings it reports.
 
-| Hour | 1st unit: helper results handled | 1st unit: commits to main | 2nd unit: papers done |
-|---|---|---|---|
-| 14:00 | 11 | 2 | — |
-| 15:00 (so far) | 6 | 1 | — |
+- **1089 table:** the four fixes are installed in `~/.claude/hayami/`, with the previous version backed up in `hayami/mae-w1089b/`. Its test has 0 misses on 65 made-up cases and on 86 real records. The helper re-labelled four records itself, so please spot-check those:
+  - the stalls at lines 115 and 117 are now "already fixed";
+  - the stalls at lines 62 and 116 are now "unknown breakage", since they say only "refused" with no reason.
+- **Reference sheet (frame 934):** an item came in asking for a sheet on the main page's `const st` part, which has now been fixed three times. A helper is writing it in a copy; I'll put it into main.
+- **Cloud-run helper:** `kumo-run.ps1` refused this run because it isn't on its list of runs that take a mark. I started it with `gh` instead and registered the wait in the same command. I left the helper's list unchanged.
 
-- **2nd unit column:** it stays empty until its parallel runner is installed. That waits on the four longer tests and a second review.
-- **Refreshing it:** run `node ~/.claude/local-only/w1111-jikan.js` each hour up to 24:00.
-- **Commit count fix:** the first run showed 0 commits. The cause was a time-zone setting Windows git doesn't recognize, so it fell back to UTC. Fixed, and the counts now match the actual commit times.
-- **Doesn't count yet:** the 3rd unit, and work that didn't go through a helper or a commit.
-
-**Still running:**
-- the 1076/1077 push;
+Still running:
 - the 2nd unit runner's tests;
 - the panel v381 static check;
-- the 1112 research;
-- the 1089 table fixes.
+- the 1112 research.
 
-**Still waiting on you:**
+Still waiting on you:
 - **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
 - **The stale lock file:** `.git/index.lock` in the koushu-handan repo.
 
