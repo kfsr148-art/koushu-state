@@ -1,7 +1,13 @@
-刻: 2026-12-26 10:42:36
+刻: 2026-12-26 10:47:56
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I closed the watcher's notice about the frame 1106 fix (it stops re-asking for helpers on jobs that already came back). It's installed with a backup, and I haven't yet seen a round with the fix in place. No helpers are running, and the inbox has no open items.
+The watcher fix from frame 1106 is working. On its first round since the fix, the watcher offered only frame 1085, not the four jobs it kept repeating. That fits how it should work: 1085 is part of the detective-chapter draft but had never had its own check. A helper is now checking 1085's requirements against that draft. It works on the copy only; main is untouched.
+
+The watcher also asked me to retry frame 1076, which checks the generated voice lines by turning them back into text and comparing them with the original lines. I set it aside again:
+- **Its progress card:** already went out at 08:44.
+- **Its next step:** a cloud speech-recognition run, which needs main restored.
+
+The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
