@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1119：一台目の決めの紙を、手順の縛りから合格の基準の形へ書き直す
 sNow: 一束ずつ入れて前後を比べる (3/5)
-mikomi: 30分 開始 19:09 書いた 19:12 終わり 19:56
-omoteEnd: 19:56 (今の仕事 残り2段（始まり 19:09・見込み 30分（19:12 に書いた））・順番待ち 8件はまだ始めていないので見込みに入れない（参考：一件 25分＝直近24時間の5枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕…)
-uraEnd: 20:15 (下請け 1本（1本 15分＝直近24時間 293本の中央値）・雲 0本)
+mikomi: 30分 開始 19:09 書いた 19:12 終わり 20:24
+omoteEnd: 20:24 (今の仕事 残り2段（始まり 19:09・見込み 30分（19:12 に書いた））・順番待ち 8件はまだ始めていないので見込みに入れない（参考：一件 25分＝直近24時間の5枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕…)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 295本の中央値）・雲 0本)
 rl: s 72% sr 21:20 w 46%
 fable: 0% リセット 12/28 20:00（API 19:54）
 card: 12/26 20:06:21 ✅ 終わりました（返事不要） / 走らせた手：見極め＝Opus（1051 re-check on v1651 evidence）／見極…
-ura: 下請け1本動作中（Second review …）／直近 20:01 Draft 3 read… 終、19:59 1113 ireru8 … 終、19:53 Review ireru… 終／雲 走り0・直近 20:00 通しの確かめ（枠 1074） 飛ばし、20:00 公開の後の試し 飛ばし、20:00 自動検査と配信…
-reply: 2026-12-26 20:04:05 枠 1119：一台目の決めの紙を、手順の縛りから合格の基準の形へ書き直す
-replyBody: I pushed ban 5 (the rest switch) to the `sandaime-oki` branch once, without force, as you allowed. The branch head is now c939f0e95. The commit changed 20 files: the 19 package files plus `manifest.tx
+ura: 下請け1本動作中（1113 ireru8 st…）／直近 20:07 Second revie… 終、20:01 Draft 3 read… 終、19:53 Review ireru… 終／雲 走り0・直近 20:00 通しの確かめ（枠 1074） 飛ばし、20:00 公開の後の試し 飛ばし、20:00 自動検査と配信…
+reply: 2026-12-26 20:07:09 枠 1119：一台目の決めの紙を、手順の縛りから合格の基準の形へ書き直す
+replyBody: Bundle A's cloud check failed, but A didn't cause it. Bundle A changed only rule text. The failures are 7 panel-check items, and the check has failed on every main commit since 07:03 today, before bun
 wait: 8
