@@ -1,15 +1,19 @@
-刻: 2026-12-26 21:00:28
+刻: 2026-12-26 21:16:27
 件名: 枠 1106：USB の見直しと、一代目・二代目の処理を増やす（直した後の 0 本の表と札）
 
-v382 (the panel fix) is now on main at 1d359591, pushed without force. Its cloud check is running. Once that passes, I'll confirm the public `panel-ver.txt` reads 382 before calling it done.
+v382 is live: main passed its cloud check for the first time today, and the public `panel-ver.txt` reads 382. The card is on the bridge.
 
-The cloud check after bundles C and D (25fbc33f) failed, as the earlier ones did. I haven't read its failed lines yet, so I can't say whether it's the same 7 panel items; the v382 check will show whether they're gone.
+One thing makes that less complete than it sounds. This machine's checkout of the repo is 50 commits behind main, and the watcher builds the panel view from that checkout's `panel-view.js` (`inbox-watch.ps1:1187`). So the public panel is v382, but its 3rd-unit row is still built by the old code. Today's pushes went around the checkout because a git process that stopped at 06:14 left an empty `.git/index.lock`. Catching up needs that file gone, and I don't delete files.
 
-The watcher asked for helpers on four frames, and I started one:
-- **1108:** a read-only helper is listing its three open items. Each was blocked on something that has since happened: package 2's review and the restored main.
-- **1086 and 1107:** skipped, since both were carded at 18:59 and only need their ledger rows closed.
-- **1117:** skipped, since it's waiting on you to change the healthchecks Grace setting.
+The 3rd unit's watcher check, for Senko's addendum 15:
+- **2nd unit's 03:30 restart:** it shouldn't raise a false alarm. The watcher only flags the 2nd unit after its status file is 30 minutes old, on two rounds in a row. Senko's test puts the gap at roughly 20–29 minutes, so the margin is small.
+- **A gap I found:** all of the watcher's quiet periods are still set for 05:30, the 1st unit's old restart time, but its restart moved to 04:30 this afternoon. The watcher flags the 1st unit after only 20 minutes, so if this machine takes longer than that to come back after 04:30, there could be a false alarm around 04:50. I haven't measured how long it takes.
+- **The fix:** a helper is drafting package 6 in a copy, moving those quiet periods to 04:30. After that comes a review, then signing. Pushing it needs your word.
 
-Still waiting on you:
-- **1106:** may the watcher start one worker after 3 unanswered nudges, even while the main window is working?
-- **1081:** 「シーソー入れて」.
+The end-to-end game check failed again on the new main. It's the same voice-step failure I reported earlier, not fixed yet.
+
+Decisions only you can make:
+1. Will you delete `.git/index.lock` in `koushu-handan`, or let me? Then I'll fast-forward the checkout to main and leave the other uncommitted edits in place.
+2. Once package 6 passes review, may I push it to `sandaime-oki` once, without force?
+3. 1106: may the watcher start one worker after 3 unanswered nudges, even while the main window is working?
+4. 1081: 「シーソー入れて」.
