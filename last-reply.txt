@@ -1,24 +1,26 @@
-刻: 2026-12-26 15:18:36
+刻: 2026-12-26 15:22:04
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-I've committed the 1076 and 1077 fixes as one commit and the push to main is running now. I'll confirm it landed when it finishes.
+The hourly table is set up, and its counts are now correct. It can't be finished before midnight, so I've left that step open on purpose.
 
-- **1076 (cloud voice transcription):** you couldn't start the cloud run because GitHub never registered it. The likely cause is that the two very large pushes earlier in the day (the restore) skipped workflow registration. The fix adds one comment line so a small push registers it.
-- **1077 (weighting fixes by cost):** the rule is back in the reviewer's instructions. The helper found the earlier version had never been committed.
-- **Commit checks:** both drafts started from main's current copies, and the commit is +7/−1 across 2 files.
-- **After the push:** once GitHub lists the run, I'll start it in the cloud and fix only the mis-readings it reports.
+| Hour | 1st unit: helper results handled | 1st unit: commits to main | 2nd unit: papers done |
+|---|---|---|---|
+| 14:00 | 11 | 2 | — |
+| 15:00 (so far) | 6 | 1 | — |
 
-**2nd unit runner:** the watcher flagged its step as not moving for 57 minutes. It's waiting on the four longer tests, which are still running, so I logged that reason rather than splitting the step.
+- **2nd unit column:** it stays empty until its parallel runner is installed. That waits on the four longer tests and a second review.
+- **Refreshing it:** run `node ~/.claude/local-only/w1111-jikan.js` each hour up to 24:00.
+- **Commit count fix:** the first run showed 0 commits. The cause was a time-zone setting Windows git doesn't recognize, so it fell back to UTC. Fixed, and the counts now match the actual commit times.
+- **Doesn't count yet:** the 3rd unit, and work that didn't go through a helper or a commit.
 
-**1089 (quick-reference table):** a helper is fixing the four rules the blind review found too broad or too narrow.
-- Records of fixes already made were being counted as new breakages.
-- A refusal matched on the word alone, even with no reason given.
+**Still running:**
+- the 1076/1077 push;
+- the 2nd unit runner's tests;
+- the panel v381 static check;
+- the 1112 research;
+- the 1089 table fixes.
 
-**1112 (research):** still running.
-
-**Panel v381:** its static check is also still running.
-
-Still waiting on you:
+**Still waiting on you:**
 - **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
 - **The stale lock file:** `.git/index.lock` in the koushu-handan repo.
 
