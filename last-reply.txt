@@ -1,18 +1,12 @@
-刻: 2026-12-26 09:44:41
+刻: 2026-12-26 09:47:10
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I fixed one ending-text bug on the copy of frame 1083 (the detective chapter); main isn't touched. The other 11 of the 12 requirements were already done.
+There's still nothing to start. The watcher pointed at frame 1108 (what to do once the 3rd unit connected) again. Its card already went out at 08:51, and the only open part is the panel row for the 3rd unit's check-ins, which can't be published until main is restored.
 
-**What was wrong:** you play with Watson the cat, but the shark ending and the axe ending still showed the "cat alone" wording. The game was dropping the "has the cat" flag before the ending was chosen. Those two endings now remember the cat. Nothing else changed, including the other endings, the cat cards during play, and the hand-judging code. The syntax check passes.
-
-**What isn't done yet:** the full run of the game's checker, and publishing. Both need main back.
-
-**To check on the phone once it's live:** in beginner mode, get eaten by the shark and play on to the ending. It passes if the third panel reads "水たまりのふちで、ワトソン猫が悲鳴を上げた" ("At the edge of the puddle, Watson the cat screamed").
-
-No helpers are running now, and the inbox has no open items.
+No helpers are running, and the inbox has no open items.
 
 **Waiting on you:**
-- **Frame 1050:** two settings in `settings.json` that I'm blocked from writing: `skillOverrides` with `auto-mode-setup: off`, and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1`.
+- **Frame 1050:** add two settings to `settings.json` that I'm blocked from writing: `skillOverrides` with `auto-mode-setup: off`, and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1`.
 - **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
 - **Frame 1093:** main on GitHub stays broken until you push the rollback:
 
