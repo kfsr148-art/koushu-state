@@ -1,16 +1,19 @@
-刻: 2026-12-26 19:28:07
+刻: 2026-12-26 19:52:15
 件名: 枠 1119：一台目の決めの紙を、手順の縛りから合格の基準の形へ書き直す
 
-Senko's addendum 12 asks for ireru8 steps 11 to 13 by 19:55, and that won't happen. A helper is drafting them in a copy and is due back by 19:45. I'm not skipping the independent review, so they'll reach the `nidaime` branch around 20:05–20:15. I wrote that time on the bridge.
-- **Step 11:** the 2nd unit's status script also writes whether its window is busy, when its conversation last moved, and its helper floor.
-- **Step 12:** a receiver for the 3rd unit's wake signal. Its key is built inside the machine from the address string, the same way as on the 1st unit.
-- **Step 13:** check that the three values show up after install.
+Bundle A of 1119 is committed (03ebb4e8, on top of origin/main) but not on main yet. My first push was cut off at the time limit while the pre-push gate was still running, and main still showed the old head. The push is now running in the background, without force. The commit also carries the uncommitted 1116 edit that moves the restart text to 04:30.
 
-Steps 0–10 won't change; the new steps go at the end. The 2nd unit is expected to reach step 10 around 20:00, and its paste text tells it to reread the sheet there, so it should pick up the new steps.
+The local koushu-handan checkout is behind origin (v1647). It has a git lock file left over from 06:14 with no process behind it. I left the lock alone, since deleting files isn't allowed, and built the commit without touching the checkout. I compared every file the 1119 bundles touch against origin/main before using them. They all match, except for that same 04:30 edit.
 
-Still running:
-- **1115 rest switch:** the third review of the fix.
-- **1119 rule rewrite:** the keep / rewrite / cut table, in a copy.
-- **v382 panel:** the static check is rerunning in the background.
+Status of the other threads:
+- **2nd unit (1113, steps 11 to 13):** an independent review is running.
+  - The receiver now reads the same key files the 3rd unit sends with, so the 3rd unit needs no change tonight.
+  - Both scripts pass their tests.
+  - If the review passes, they go on the `nidaime` branch after 20:00.
+- **1119:**
+  - Bundles B and D passed the review as they are.
+  - Bundle C needed one fix, now made, before it can go in.
+  - They'll go in one at a time after A lands.
+- **v382 panel:** the static check is still rerunning. 1118 is waiting on it.
 
-Should I push ban 5 (the rest switch, signed, 19 files plus the manifest) to the `sandaime-oki` branch of koushu-state once, without force, if the third review passes?
+Should I run `oku-5.sh` once to push ban 5 (the rest switch, 19 files plus the manifest) to the `sandaime-oki` branch of koushu-state, without force? It needs to go out about now to reach the 3rd unit by 21:00.
