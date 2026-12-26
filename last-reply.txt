@@ -1,14 +1,21 @@
-刻: 2026-12-27 00:31:02
+刻: 2026-12-27 00:33:11
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-I'm not starting another helper, even though the watcher flagged one fewer running. None of the six waiting frames can usefully take a new one tonight:
+The seesaw's second round of fixes is done, and the seesaw is now in its third review; it still isn't installed. Everything was tested against a local copy of a repository and never touched GitHub.
 
-- **1111:** everything left that doesn't touch the seesaw is done; the rest waits for the seesaw to go in.
-- **1113:** step 12 needs you to say how the 2nd unit gets its key and destination files.
-- **1117:** waits on the healthchecks.
-- **1115 and 1119:** low-priority work, held by Senko's 23:19 ordering.
-- **1118 (v383 panel):** panel and check work, held by the same ordering.
+**What changed:**
+- **Secret check:** the push to the 2nd unit is blocked unless the secret check shows it looked at exactly the commit being pushed. It's also blocked if the checker is missing or errors. That's stricter than the existing push gate.
+- **Pulling work back:** papers held by a 2nd unit that's still running are left with it. Work is only pulled back after 25 minutes of silence, or when the seesaw is switched off.
+- **The four push cases, run for real against the dummy repository:**
+  - A paper and a retracted one go in as a single commit.
+  - A planted fake secret stops the push.
+  - A branch that has already moved on gets the push refused.
+  - A check that received nothing stops the push.
+- **Tests:** 77 of 77 pass.
 
-Senko's 23:55 note also says to put everything into the seesaw and the reordering (1123) for now.
+**What the review will judge:**
+- **Unrequested fix:** the helper changed how late answers are counted. Without it, the seesaw stopped sending work to the 2nd unit after 11 jobs in testing.
+- **Papers that could run twice:** 11 papers can still end up running on both units. That happens if a silent 2nd unit later comes back and runs papers that were already pulled back. Their answers are ignored, but the work runs twice.
+- **The real push lock:** during the tests the helper held the real push lock for a few seconds each time. The review will check whether a real push in that window would wait or fail.
 
-Three helpers are still running: the seesaw's second round of fixes, the 1123 review, and papers 1018–1019 on the 2nd unit.
+The 1123 reordering review and papers 1018–1019 on the 2nd unit are also still running.
