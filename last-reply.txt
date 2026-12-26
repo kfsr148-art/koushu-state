@@ -1,12 +1,18 @@
-刻: 2026-12-26 22:38:54
+刻: 2026-12-26 22:42:00
 件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-Nothing changed with this one. The watcher had flagged the fourth 1074 review as done; I'd already read it and ticked off the flag.
+The ban=7 draft for addendum 20 is in progress; nothing has been pushed yet. Senko's target is 23:35, so the 3rd unit has it before the 04:30 restart.
 
-That review's one serious problem is now in the 異変 box, per your decision. When the step that saves results fails, the run shows red even though nothing failed, and the "two failures in a row" count doesn't record that run. 1074 isn't going live.
+- **The change:** after the main unit's 04:30 restart, the 3rd unit's quiet period for "main unit has stopped" widens from 04:30–04:45 to 04:30–05:20. This morning the main unit's marks went quiet for about 39 minutes. With today's 15-minute window, it would sound a false alarm around 04:50.
+- **No missed real stops:** if the mark is still stuck after 05:20, the alarm still sounds on the next check.
+- **Other alarms:** the helper is checking whether three other 3rd-unit alarms (`miotoshi`, `hen`, `aizu`) would also sound during that 39-minute gap. Any that would get the same window in this package. The cloud stall alarm only gets a suggested change, which won't be pushed.
+- **Tests:** a fake mark 20 minutes old at 04:50 should stay quiet. One 55 minutes old at 05:25 should sound.
+- **Separate from package 7:** this goes out alone as ban=7. Package 7 (the 1117 stall-alarm draft) moves to the next number.
 
-**Still running:**
-- **1121 fix:** a helper is fixing the review's two findings on the copy, so the 3rd unit's time can show on the public panel. A review comes after.
-- **v383:** the pre-push check.
+Once the draft is back, it goes to review. If it passes, I'll sign it and push it to `sandaime-oki` once as ban=7, without force, as you OK'd.
+
+**Also running:**
+- The final review of the 1121 fix, so the 3rd unit's time shows on the public panel.
+- v383's pre-push check.
 
 Still waiting on you: how the 2nd unit gets the key and destination files for 1113 step 12.
