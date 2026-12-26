@@ -1,12 +1,20 @@
-刻: 2026-12-26 11:51:05
+刻: 2026-12-26 11:52:44
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher kept offering frames 1068 and 1107 because the group list had no files recorded for them. I've now filled in both entries, so it should stop offering them as unchecked.
+Nothing new can move. The inbox has no open items, and main on GitHub is still on the broken commit.
 
-- **Frame 1068:** this is the "power" and "Claude" status lights in the panel's watch box. It edits exactly the same panel files as frame 1067 and shares its draft. What's left is the four-colour screenshots, the panel check and the push. All of that waits on main being restored.
-- **Frame 1107:** package No. 2 is built, reviewed twice and staged. It's waiting only on your OK to push.
+**Frame 1108 is due today at 12:00**, eight minutes from now. It's the work that starts once the 3rd unit is connected. The parts I can do are done:
+- I've confirmed the 3rd unit keeps running with its lid closed. Its last check-in was 25 minutes ago, so it isn't silent.
+- The 1st unit now warns your phone if the 3rd unit goes quiet for 50 minutes.
+- The panel row for the 3rd unit is drafted.
+- The list of frames waiting on the 3rd unit is done.
 
-The file still reads as valid JSON after the edit. No helpers are running, and the inbox has no open items.
+1108 can't close by 12:00 without you:
+- **Package No. 2:** it can't go to the 3rd unit until you allow its push.
+- **Package No. 3:** it's built on No. 2, so it waits behind it.
+- **The 3rd-unit panel row:** it can't be published until main is restored.
+
+No helpers are running.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
