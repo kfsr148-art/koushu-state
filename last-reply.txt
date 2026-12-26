@@ -1,31 +1,26 @@
-刻: 2026-12-27 07:31:00
+刻: 2026-12-27 07:32:36
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I'm still working: 6 helpers are running and the inbox is at 0.
+I'm still working, with 6 helpers running and the inbox at 0.
 
-**Working tree fixed:** the 05:58 rebase had died halfway and left a stale lock file. That had rolled CLAUDE.md, the skills, the agents, the main html and its parts back to an old version, without the 04:30 reboot rule. I restored only those files from the stash it made; the old contents they replaced are still in HEAD, so nothing was lost.
+**1113 is done in the copy:** it was missing the part that calls the quick-reference ledger update on a schedule, so the real ledger had never been created. The new piece runs every 10 minutes from the inbox watcher's loop, and all 10 trial runs passed. A real test run put this morning's 28-minute stall into the ledger, and the lookup then showed it first.
+- Before installing I sent a reviewer to check it, since the change touches the watcher's script (`inbox-watch.ps1`). Installing doesn't need your word.
+- It found one hole. The third machine sent wake-up signals around 02:3x and 03:45 during this morning's stall. But the watcher loop was slow then (one step took 1,791 seconds), so the receiver threw them away as stale. The new piece rereads from the last time it read, so the same delay won't lose signals.
+- Still waiting on you: the second machine's step 12 needs two files only you can provide (the key and the destination). Its end-to-end test can only run after that.
 
-**Still broken, not fixed by hand:** local `main` (v1647 plus 3 report commits) and `origin/main` (50 commits further on) have diverged. I didn't re-run the rebase or pull and recorded it in the stop log. The next step is to check the reflog for what moved `main` back, then put the 3 report commits on top of `origin/main` again.
-
-**What came back**
-- **1122 seesaw:** the sixth independent review failed, even though all 102 tests pass. The record file can be written by both the push script and the window with no lock, so the same job could run on both machines. Separately, the seesaw's papers can't go out while other papers are waiting, which contradicts the 1134 rule that its papers come first. I sent the fix list back to the builder.
-- **1111:** partway. The second machine stays within its 4-at-a-time cap, but the 30-minute target isn't met (longest run 17.6 minutes). I fixed the one line causing early cutoffs, in the copy only. It still needs a review and a full trial before your word.
-- **1113, 1115, 1117, 1132:** cut off by the usage limit, so I sent each a message to continue from where it stopped.
-- **1118:** new helper started.
-
-**Second-machine papers:** I didn't add any. The bridge's 1134 says to add no more after the 27 whisper papers, and I put that above the auto-refill alerts.
-
-**残り8件**
-1. 1122 seesaw fixes (running)
-2. 1111: review, full trial, then your word
-3. 1113 (running)
+**残り9件**
+1. 1113 review (running), then install
+2. 1122 seesaw fixes (running)
+3. 1111: review, full trial, then your word
 4. 1115 (running)
 5. 1117 (running)
 6. 1132 (running)
-7. 1118 (running), then 1119
-8. Put the diverged `main` back
+7. 1118 (running)
+8. 1119 (not started)
+9. Put the diverged `main` back on top of `origin/main`
 
 **Waiting on you**
 - 1065・1066: the visual check at width 320 on your phone, plus your yoshi on its 3 [決] steps (or say to close it with `--force`).
 - 1124: your word on bridge items (1) and (2).
 - 1125: pressing the "dig until exhausted" button.
+- 1113: the second machine's two files, the key and the destination.
