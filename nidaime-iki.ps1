@@ -8,7 +8,8 @@
 #   * Never stops the caller: the whole body is in try; a fall adds one line to <Root>/iki/iki-err.txt.
 #   * No WMI / CIM (a stuck CIM read can stand still). Target: under 5 s.
 #   * Secrets: the log tail is masked ($env:USERPROFILE -> ~, $env:USERNAME / $env:COMPUTERNAME / mail / IPv4 -> (fuse)).
-#     The Remote Control part carries only name / pid / bridgeSessionId, never keys or tokens
+#     The Remote Control part carries only name / pid / url (w1052: url is https://claude.ai/code, no session id,
+#     and only when bridgeSessionId has the session_ shape); never the id itself, keys or tokens
 #     (sessions/*.key is never opened).
 #   * -Matsu <n>: waiting papers, if the caller knows it (it lists shigoto/ later); else null + why.
 param(
@@ -64,6 +65,13 @@ try {
     $t = [regex]::Replace($t, '\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b', $FUSE)
     if ($env:USERNAME) { $t = [regex]::Replace($t, [regex]::Escape($env:USERNAME), $FUSE, 'IgnoreCase') }
     if ($env:COMPUTERNAME) { $t = [regex]::Replace($t, [regex]::Escape($env:COMPUTERNAME), $FUSE, 'IgnoreCase') }   # w1039b: machine name too
+    # w1052b: conversation ids and video links never go to the public sheet (same shape as the first machine's notify-record.ps1)
+    #   claude.ai/code/session_... -> claude.ai/code ; bare session_... / cse_... -> session_~ / cse_~ ; youtube links -> (fuse)
+    $t = [regex]::Replace($t, '(?i)(claude\.ai(?:\\?/)code)(?:\\?/)(?:session|cse)_[A-Za-z0-9_-]+', '$1')
+    #   no \b at the head: in .NET a CJK letter or "_" before it is not a word break, so use a look-behind on ASCII letters/digits
+    $t = [regex]::Replace($t, '(?i)(?<![A-Za-z0-9])(session|cse)_(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]{8,}', '$1_~')
+    #   with or without https://, any sub-host (www. m. music. ...), youtube-nocookie too; stops at space, quote, ")" or a non-ASCII letter
+    $t = [regex]::Replace($t, '(?i)(?:https?:(?:\\?/){2})?(?:[a-z0-9-]+\.)*(?:youtube(?:-nocookie)?\.com|youtu\.be)(?:\\?/)(?-i:[^\s"'');,\]>\u0080-\uFFFF])*', $FUSE)   # (?-i:) because under (?i) .NET folds the non-ASCII range onto i and k
     return $t
   }
   function Tail-Lines([string]$path, [int]$maxBytes) {
@@ -270,7 +278,7 @@ public static class IkiPar {
     paper = $paper
     last_skip = $skip
     log_tail = $tail
-    rc = $(if ($rc) { [ordered]@{ name = $rc.name; pid = $rc.pid } } else { $null })   # w1052: no bridge id on the public sheet (no reader)
+    rc = $(if ($rc) { $o1 = [ordered]@{ name = $rc.name; pid = $rc.pid }; if ([string]$rc.bridge -match '^session_[A-Za-z0-9]+$') { $o1.url = 'https://claude.ai/code' }; $o1 } else { $null })   # w1052: no bridge id on the public sheet; url (no id) tells the panel "connected"
     claude_n = $claudeN
     matsu = $matsuV
     omosa = $omosa
@@ -303,7 +311,7 @@ public static class IkiPar {
   $rc2 = $null
   if ($rc) {
     $url = $null
-    if ([string]$rc.bridge -match '^session_[A-Za-z0-9]+$') { $url = 'https://claude.ai/code/' + [string]$rc.bridge }
+    if ([string]$rc.bridge -match '^session_[A-Za-z0-9]+$') { $url = 'https://claude.ai/code' }   # w1052: no session id
     $ra = [double]$rcAt; if ($ra -gt 1e12) { $ra = $ra / 1000 }
     $rc2 = [ordered]@{ name = $rc.name; pid = $rc.pid; url = $url; at = [long][Math]::Floor($ra) }
   }
