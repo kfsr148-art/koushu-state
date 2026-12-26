@@ -1,13 +1,9 @@
-刻: 2026-12-26 11:39:43
+刻: 2026-12-26 11:47:52
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The 2nd unit was down to one research paper, so I put up two more read-only ones:
-- **0150:** how PowerShell 2.0 and 5.1 differ in reading files with and without a byte-order mark. The 3rd unit runs PowerShell 2.0.
-- **0151:** how a page responds when the device is set to reduce motion. This applies to the game's shaking and jumping effects.
+A helper is listing which files frame 1068 touches. The step list never recorded them, which is why the watcher keeps offering 1068. The helper only reads; nothing gets written. Once I have the list, I'll check whether 1068 overlaps frame 1067's draft, since the two are grouped.
 
-The 2nd unit hasn't sent results yet for install papers No. 6 and No. 7. Those are the fixed status script and the alert-sending fix. So frames 1052 and 1066 are still waiting on them.
-
-No helpers are running, and the inbox has no open items.
+The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
