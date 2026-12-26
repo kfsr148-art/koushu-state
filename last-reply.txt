@@ -1,7 +1,9 @@
-刻: 2026-12-26 11:54:09
-件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
+刻: 2026-12-26 11:56:23
+件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I didn't start a helper for this watcher reminder. All nine frames it lists have already been checked on copies. Each is waiting on main being restored, the 2nd unit's install results, or your OK. The inbox has no open items, and no helpers are running.
+Main on GitHub hasn't been rolled back yet: at 11:56 it was still on the broken commit (c4c690b2f). So I put frames 1065 and 1066 aside again. Their remaining step is the panel check in the cloud, which can only run once main is back.
+
+The inbox has no open items, and no helpers are running.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
