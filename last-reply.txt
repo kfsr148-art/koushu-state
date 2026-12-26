@@ -1,19 +1,20 @@
-刻: 2026-12-26 14:58:06
+刻: 2026-12-26 15:01:42
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-The 2nd unit runner's two lock holes are fixed. Before it goes to the 2nd unit, four longer tests and a second review still have to pass.
+No new results since my last update.
 
-- **First hole:** taking a paper now happens inside the lock, and it re-checks whether the paper is already done first. Two workers can no longer both hold one.
-- **Second hole:** a half-written claim file left by a crash now counts as dead after 60 seconds. The paper is no longer stuck forever.
-- **Tests:** three new ones target these holes, including three workers seeing the same stale claim at once. All three pass. The four longer runs (2 workers, 4 workers, a worker crashing, low memory) are now going in the background. If they pass, the runner gets a second independent review. Only then do I place it and its install paper on the `nidaime` branch.
+- **"Urgent" alert:** it was the watcher's own flag that frame 1111 is past its estimate. I closed it and logged the reason. The overrun is review, fix and retest rounds on three things, and none of them is stuck.
+- **Papers for the 2nd unit:** the list of 19 is ready. That step is done.
+- **Helpers:** I started one more on 1082, making video summaries grow on their own, so four are running again. All work in copies:
+  - 1082 (video summaries);
+  - 1089 (the quick-reference table);
+  - 1077/1075 (check weights and first lines);
+  - the second review of package 3.
+- **Background:**
+  - the four longer tests of the 2nd unit runner;
+  - the panel v381 static check.
 
-Frame 1111 itself is 34 minutes past its estimate, and the watcher has flagged it. That's from the review-fix-retest loops on the runner, package 3 and the panel. Nothing is stuck.
-
-**Package 3 for the 3rd unit:** I still haven't pushed it. Its second review hasn't come back yet. I'll run your approved command once if it passes.
-
-Still running:
-- the panel v381 static check;
-- helpers on 1089 and 1077/1075, working in copies.
+Package 3 still isn't pushed. I'll run your approved command once its second review passes.
 
 Still waiting on you:
 - **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
