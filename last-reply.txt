@@ -1,20 +1,22 @@
-刻: 2026-12-26 10:05:28
+刻: 2026-12-26 10:07:47
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-Main on GitHub hasn't been rolled back yet. When I checked at 10:05 it was still on the broken commit (c4c690b2f).
+The helper reported back on the two overdue steps for frames 1065 and 1066:
 
-The watcher wanted me to retry frame 1090, the cleanup after last night's main breakage. Its next step is confirming main has been rolled back, so I set it aside again. It has two pieces left:
-- Checking main once your push is in.
-- A guard against pushes that delete many files at once.
+- **3rd-unit reader:** already done. It's the same job as the 3rd-unit silence watcher installed this morning. Two small things differ from the original plan and are still undecided:
+  - **Alert time:** the watcher alerts after 50 minutes, against the plan's 70, because check-ins come every 30 minutes.
+  - **Non-JSON replies:** it doesn't treat a reply that loads fine but isn't valid data as "can't read".
+- **2nd unit's silent alerts:** found and fixed on a copy. The 2nd unit has three kinds of alerts that never arrive and never get logged:
+  - **Why it happens:** the 2nd unit's restart script throws away the sending tool's output and errors. On the 2nd unit that tool also deliberately exits without sending, since the 2nd unit isn't supposed to send alerts.
+  - **The fix keeps that rule:** it doesn't make the 2nd unit send. Instead every attempt is logged as sent or held with the reason, and held ones are listed. The 2nd unit's status file then shows a count of held alerts.
+  - **Tests:** the helper reproduced the failure on the old script, and 13 of 13 tests pass.
 
-Both have to wait for main.
-
-The 2nd-unit silent-failure helper (frames 1065/1066) is still running. The inbox has no open items.
+This fix is now with a separate reviewer before it goes on the 2nd unit's branch. Its install paper only runs after No. 6 (the session-number fix) has gone in. The 2nd unit hasn't been run with it yet.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
 - **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
-- **Frame 1093:** main stays broken until you push the rollback:
+- **Frame 1093:** main on GitHub stays broken until you push the rollback:
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
