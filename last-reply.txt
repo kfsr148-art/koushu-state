@@ -1,9 +1,21 @@
-刻: 2026-12-26 10:13:47
+刻: 2026-12-26 10:14:29
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I didn't start more helpers. The watcher listed the same nine frames again, and helpers already checked each of them between 09:28 and 09:48. None has anything more that can be done on a copy.
+The 2nd unit's silent-alert fix (frames 1065/1066) failed review, so nothing has gone up to the 2nd unit. I've sent it back to its builder.
 
-The reviewer is still checking the 2nd unit's silent-alert fix. The inbox has no open items.
+The reviewer found two real problems:
+- **It could report "sent" when nothing went out.** The check looks for "200" (the success code) anywhere in the output. So an error message mentioning "200 bytes" or an alert title like "(no movement for 200 minutes)" would count as sent. The fix is to check only the line that reports the send.
+- **It could leak a home folder path.** If the held-alerts file can't be read, the raw error text, which includes the 2nd unit's user folder path, would end up in the public status file. That error now goes through the same masking as everything else.
+
+There are also four smaller fixes:
+- The install paper compares fingerprints after the swap.
+- The paper's undo condition gets clearer wording.
+- The test runs with the same error setting as the real script.
+- The error text in the log is capped at 200 characters.
+
+Everything else passed: it never sends from the 2nd unit, the swap only happens when nothing is running, there's a way to undo it, there are no secrets, and the test count of 13 was confirmed.
+
+The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
