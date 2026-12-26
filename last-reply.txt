@@ -1,24 +1,10 @@
-刻: 2026-12-26 09:03:07
+刻: 2026-12-26 09:03:49
 件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-Two helpers finished, and nothing new is on the 2nd or 3rd unit yet.
+The watcher asked me to start frame 1068, but I didn't, because there's nothing left to do before main is restored. 1068 is part of frame 1067: it's already built on a copy and passed 22 of 22 tests, and the only remaining step is putting it into main.
 
-**Package No. 3 for the 3rd unit is built and signed.** It's the "3rd unit watches the 1st and 2nd units" part of frame 1108. It passed 51 tests under PowerShell 2.0 with made-up values:
-- A unit that has been short of helpers for 40 minutes gets only its own work restarted once.
-- Neither unit can restart the other.
-- It never restarts any machine.
+The inbox has no open items. Package No. 2 is still being fixed, and the 2nd unit's install paper (frame 1052) is still being written.
 
-It was built on top of No. 2, so it gets rebuilt and re-signed after No. 2's fixes land. Even once it's up, it won't do anything yet. Three things are still missing:
-- The signal keys have to be placed on the 3rd unit by hand. They can't go through the public branch.
-- The 1st and 2nd units each need to publish a new "helper count" field.
-- Each of them needs a small receiver.
+Main is still broken on GitHub. Your push (frame 1093) is still the way to restore it:
 
-Until then it only writes logs.
-
-**Frame 1052 (session numbers on public pages): the remaining leak is found.**
-- The 2nd unit is still running an old copy of its status script, the one installed by install paper No. 5.
-- The fix had already been made on the 2nd unit's branch on 12-25, but no install paper was ever sent to it.
-- The helper made a fixed copy that also hides session numbers and video links in log lines. In testing it leaked 0 items, against 9 for the old copy.
-- A new helper is writing install paper No. 6 so the 2nd unit swaps in the fix itself. It makes a backup first and checks the file's fingerprint and syntax before swapping.
-
-Package No. 2 is still with its builder for the restart-safety fixes. The main rollback on GitHub still needs your push (frame 1093).
+`git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
