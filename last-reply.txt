@@ -1,26 +1,33 @@
-刻: 2026-12-27 08:46:41
-件名: 枠 1119：決めの紙の書き替え（束 A〜D）の前後の比べと札
+刻: 2026-12-27 08:53:58
+件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm still working; the inbox is at 0, and the seesaw (1122) is still first in line.
+I'm still working; the inbox is at 0, and the seesaw (1122) is still first in line, targeted for about 10:00.
 
-**This morning's YouTube new-arrivals run (bridge add 10, your 08:23 question):**
-- It ran at 07:00 and checked 29 channels. Of 435 videos seen it found 13 new ones, but none were sent on to the cloud: all 6 attempts failed because the title fetch timed out. That's the same failure as yesterday morning.
-- I started one run of the recovery command (`--torikaeshi`), detached and registered as a wait; it should finish around 08:55. Once it does, I'll put how many got sent on the card.
-- A helper is adding the header line to `yoten.md` with the last check time and the counts. That way a morning with 0 new videos also shows it was checked. I couldn't find the script that builds `yoten.md`, so the helper is looking for that too.
+**The diverged `main` is fixed.** I followed the read-only analysis's plan exactly, and pushing is all that's left.
+- It turned out the past day's pushes were all built with a temporary index and never moved local `main`. That's why the working tree fell behind.
+- First I saved the stash and the old `main` on backup branches (`backup-w1134-stash` and `backup-w1134-main`).
+- Then I put the 3 report commits on top of `origin/main`. They touch only 4 report files, as expected.
+- Next I brought the 129 stale files up to date without touching the 35,000 voice files, and put back the 4 reports that only the stash had. The panel is at 382 and the main page at v1652, both matching `origin`.
+- The status now shows only the 7 local-only work files, the watcher-written files and those 4 reports.
+- The push is running detached through the lock (`push-mine.ps1`). When it finishes, 1118 (v383) goes in next, then 1115 (v384).
+- Not yet done: the 7 local-only files are uncommitted. They are the 3 helpers' 1-line additions, the push-time check that stops mass file deletion, 2 receiver files and `state-decide.js`. No one has confirmed they actually work, so they need checking before they're committed.
 
-**1111:** the full trial on fake inputs passed (table above). Every check has now passed, so all that remains is your word to install it on the second machine.
+**YouTube (bridge add 10):**
+- This morning's run found 13 new videos but sent none: the title fetch timed out, the same as yesterday.
+- The recovery command did nothing because it saw that the run had happened. A run that sent nothing still counts as done, so that's a gap in the recovery path.
+- The `yoten.md` header-line fix is installed. The top now reads "最後に見た：2026-12-27 07:00・見た 435 本・拾った 13 本・起こした 0 本" (last checked 07:00, 435 seen, 13 found, 0 sent). It goes public by the usual route.
 
 **残り11件**
-1. 1122 seesaw rebuild (running, top priority), then review, then install (target around 10:00)
+1. 1122 seesaw rebuild (running, top priority), then review, then install
 2. 1133 fixes (running)
-3. 1118 (running)
-4. Sorting out the diverged `main` (running), then putting it back
-5. YouTube: read the recovery run's result, and add the header line to `yoten.md` (running)
-6. 1115 install: once `main` is back, v383 first, then v384
-7. 1132 install: main files, dialogue regeneration, cloud voices
+3. The `main` push (running), then check that `main` matches `origin`
+4. 1118 install: v383, then the panel check and push
+5. 1115 install: v384 on top of v383, then restart the receiver
+6. Commit the 7 local-only files after checking they work
+7. 1132 install: main page files, dialogue regeneration, cloud voices
 8. 1069 sweep button: after 1118 and 1115
-9. 1117 install: after your UAC approval
-10. 1131・1130 install: after your word and the new signature
+9. YouTube: fix the recovery path for runs that sent nothing, and the title-fetch timeout
+10. 1117 install: after your UAC approval
 11. 1126: compare the second machine's finished wording with the first machine's drafts (last in line)
 
 **Waiting on you**
