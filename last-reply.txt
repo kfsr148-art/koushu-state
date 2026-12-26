@@ -1,4 +1,14 @@
-刻: 2026-12-27 02:30:07
+刻: 2026-12-27 02:43:12
 件名: 枠 1122：シーソー（一代目と二代目の仕事の振り分け）を作って入れる
 
-In the job list, the seesaw's review step was still assigned to the fifth review, which has finished and failed. I've reassigned it to the helper doing the rebuild. Ten helpers are still running.
+The reordering fix (1123) now reads receipts correctly. It passes all 63 tests, and on a copy of the real records it finds 0 frames "without a receipt", down from 26. It is still switched off while an independent review checks the fix.
+
+**What was wrong:** most real receipts are recorded under the incoming bell, not under a "frame N" line in the job list. The check only looked for "frame N", so it missed them. It now also counts a receipt recorded under a bell that arrived after the request.
+
+**Anomaly box:** I removed the 20 false lines the bad check had added. The panel hadn't read them yet, the other 9 lines are untouched, and I kept a backup of the file.
+
+**Still open on 1123:** frames received under a bell have no row of their own in the job list. So the reordering can't place them in Senko's order yet, though it also no longer pushes them to the top by mistake. Fixing that means changing how the bridge receipt adds frames to the job list. I've left it out of this fix.
+
+**Hint lines (1126):** the helper finished setting up and has 14 writers drafting new lines, 2 per character. When they finish, I'll run the blind readers and the tally.
+
+**Still running:** the seesaw rebuild, 1133's first version, 1128 with 1129, 1131 with 1130, 1124, and the three readers going through the whole game.
