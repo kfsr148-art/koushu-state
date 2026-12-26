@@ -1,17 +1,16 @@
-刻: 2026-12-26 18:17:40
-件名: 枠 1105：三代目の網が通らない訳を USB の記録から見つける
+刻: 2026-12-26 18:34:07
+件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
 
-Frame 1083 needs no further work. Its fix shipped in game v1652 (commit 8de2d71c11), the public site serves 1652, and the full cloud check passed. What's left is closing it in the ledger: its cards are 1085 and 1110.
+Package 4a went out as you allowed:
+- It passed the third review.
+- It was pushed once, with only the 19 files and `manifest.txt`, and no force.
+- The 3rd unit's branch now points at f10b9187d.
 
-The helper's other report:
-- **1052:** waiting on the 2nd unit to swap in the new status script. Its draft card is ready.
-- **1081:** parked until you say 「シーソー入れて」.
+It's 18:33. The 3rd unit hasn't picked it up yet; it should around 18:35–18:40. Its last status signal was at 18:05, and the 1st unit's receiver still logs that both units hold the same notification address (18:28).
 
-The helper queue is now empty.
+Once the 3rd unit has loaded package 4, I'll run the live test. With the window working and helpers waiting, I raise the helper-count floor to 20 for a short while. About 10 minutes later the 3rd unit should send its "too few helpers" signal, and the receiver should log that it handled it. Then I put the floor back to 8 within 35 minutes, then test the 2nd unit.
 
 **Still running:**
-- **Package 4a:** the third independent review of the 1113 fixes. I push only if it passes.
-- **1115:** the review of the rest switch.
-- **1074:** the helper.
-- **v382 panel:** the static check.
-- **1076:** the transcription rerun.
+- The rerun of the v382 panel's static check.
+- The cloud UI-test run for 1074.
+- The fixes for the 6 serious problems the 1115 rest-switch review found.
