@@ -1,13 +1,7 @@
-刻: 2026-12-26 11:04:34
+刻: 2026-12-26 11:05:41
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The 2nd unit had run out of research papers, so I put up two new read-only ones:
-- **0145:** how many games to simulate before you can say two win rates are within 5 points. This is for the detective chapter's win-rate checks.
-- **0147:** how to compare generated Japanese voice lines against the original text, character by character. This is for frame 1076.
-
-I wrote a third paper, on blocking pushes that delete many files at once, but held it back. Its text is full of git and push terms, and the 2nd unit's gate rejected 19 papers this morning for titles with those words. It's saved locally as `0146-git-pre-push-hook-mass-delete-guard.md` in the 2nd unit's papers folder.
-
-The watcher also reported zero helpers running. Every job it lists has now been checked: what's left is putting them into main, the 2nd unit's install results, or your OK.
+I closed the watcher's notice about the frame 1086 check. I'd already reported that result, the two raw-meat lines fixed on the copy. No helpers are running, and the inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
