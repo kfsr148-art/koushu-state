@@ -1,9 +1,11 @@
-刻: 2026-12-27 06:31:36
+刻: 2026-12-27 06:37:18
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I didn't start the 2 new inbox items because the usage limit was hit. Both are still unchecked in the inbox.
+I'm stopping here because the usage limit has been reached. The hook says the helpers have finished, but I haven't read any of their reports. They may have been cut off by the limit rather than finishing.
 
-- **06:27 (second-machine papers):** the 4 papers I put up (1131–1134) seem to have been taken already, and 0 are waiting. When usage comes back, add 2–3 more read-only papers.
-- **06:31 (third machine says too few workers):** I'm keeping it at the 6 at a time set in 1134 add 5. The next ones to start are 1118 and 1119, as slots free up.
+The steps left in the 1065・1066 job (`job-steps.txt`) are the 3 [決] steps, and those only close with your approval (yoshi). I haven't typed it in for you. The other remaining step, a [刻] step, is also still open.
 
-Restoring the koushu-handan working tree comes first, before both of these. CLAUDE.md on disk is still the old version, and putting back `stash@{0}` (`ed03b970c4`) failed with exit code 1 and no message. Nothing is lost.
+When usage is back, do things in this order:
+1. **Restore the koushu-handan working tree:** CLAUDE.md on disk is still the old version. The changes set aside by the failed rebase are safe in `stash@{0}` (`ed03b970c4`), but putting them back failed with exit code 1 and no message.
+2. **Read the 6 helpers' reports:** 1122 review, 1132, 1111, 1113, 1115, 1117.
+3. **Clear the 2 inbox items:** second-machine papers, and starting more workers (next up: 1118 and 1119).
