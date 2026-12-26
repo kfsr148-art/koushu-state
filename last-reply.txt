@@ -1,15 +1,31 @@
-刻: 2026-12-26 14:29:42
+刻: 2026-12-26 14:33:30
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-No new results since the last update. Four helpers are still running on frame 1111, and nothing else on the list can move yet.
+The 2nd unit's runner, rebuilt in a copy, passed its quick tests, but two of the five tests haven't fully run. It isn't on the 2nd unit yet.
 
-- **Panel v381's static check:** still running. It has printed nothing since 14:04, but it isn't stuck: it's on the step that runs every combination of test inputs through the panel's counting code. That's slow on this machine, so I gave it 25 more minutes. If it passes, I'll push v381 as one commit.
-- **Package 3 for the 3rd unit:** the dry run passed, but the permission check blocked the push to its branch. I haven't retried it or tried another way. The push script is `~\AppData\Local\Temp\claude\s\395393058733\scratchpad\oku-3.sh`.
-- **No helper added:** four are already running, the 1st unit's limit. Everything else on the list waits on the 2nd or 3rd unit, the v381 push, the shelved seesaw, or the postponed detective work.
+- **Why the 2nd unit sat idle at 08:13 and 11:44:** its script took one paper every 10 minutes, then stopped. A paper takes about 2–3 minutes, so it was idle about 7 minutes of every 10, even with 2–3 papers waiting.
+- **The new runner:** it starts with 2 workers at once. As each one finishes it starts the next, adding workers only while free memory allows, up to 4. It sets the next round's count from 1 to 4 by itself. A lock stops two workers taking the same paper. Its gate wording and permission mode are unchanged.
+- **Tests so far:**
+  - Paper race: passed, with no paper taken twice.
+  - 2 workers: passed, all 4 papers done.
+  - One worker crashing: its paper was picked up again.
+  - Low memory: it stopped adding workers and lowered the next round's count.
+  - 4 workers, and raising the count again after it drops: not run to the end, because the foreground time limit cut them off.
 
-Still waiting on you:
-- Frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- The stale lock file `.git/index.lock` in the koushu-handan repo.
+  All 5 are now running in full in the background.
+- **Second review:** an independent reviewer is reading the runner and its install paper (`ireru8.md`). Frame 1111 requires a second check before anything is placed.
+- **Next:** if both pass, I'll upload the two files to the root of the `nidaime` branch and check their SHA.
+
+**The line you send the 2nd unit once those files are uploaded:**
+枝 nidaime の根の ireru8.md を読んで、段 0 から順にして。
+
+The usage watcher says frame 1111 is past its budget: 1.5% of the weekly allowance against an estimate of 0.6%. I'm continuing because of your words in 1111 (「今日のあと10時間以内に使えるだけ使って」).
+
+Still waiting:
+- **Panel v381:** its pre-push static check is still running.
+- **Package 3:** the push to the 3rd unit's `sandaime-oki` branch is still blocked, waiting on you.
+- **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
+- **The stale lock file** `.git/index.lock` in the koushu-handan repo.
 
 Do you want me to push package 3 to the `sandaime-oki` branch of koushu-state, so the 3rd unit switches to the new watcher?
 
