@@ -1,16 +1,12 @@
-刻: 2026-12-26 13:37:55
+刻: 2026-12-26 13:42:36
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-The 1074 end-to-end test is now in main; v1652 (the detective chapter) is still pushing in the background. The watcher shows both waits, so I'm ending my turn here.
+v1652 (the detective chapter) is now in main as commit 8de2d71c. The cloud's game check for v1652 and the 1074 test run haven't reported back yet.
 
-- **1074:** main moved from 307e595c to 6dabe75e, a plain fast-forward with the usual pre-push checks. Its first cloud run, with a deliberately broken copy, has started.
-- **Detective chapter v1652:** the commit adds only its own 8 files on top of the new main. The parts-match check and lines check still pass. The cloud in-game check runs after the push lands.
-- **Panel v381:** goes in after v1652. Its static check runs before it's pushed.
-- **Four new helper tasks (the watcher's request), now running:**
-  - 1052: drafting its card from the facts so far, since it still needs the 2nd unit's results.
-  - 1081: working on copies only. The real seesaw files stay untouched until you say 「シーソー入れて」.
-  - 1107 and 1108: read-only, listing which files their remaining steps touch.
-- **Panel row stalled 94 minutes (frame 1065 step 7):** it can't move until v381 is public, so I logged why instead of splitting it.
+- **Panel v381:** its pre-push static check is running in the background, because a watcher rule blocks running it in the foreground. If it passes, I'll commit the panel on top of v1652 and push it the same way.
+- **1052:** a helper drafted its card. It's still blocked: the 2nd unit is down for its upgrade, so its results file (`kekka/ireru6.md`) hasn't come back.
+- **1107 and 1108:** both wait on the 3rd unit, silent since 11:25. 1107 only has to confirm the 3rd unit picked up package 2. 1108 still has to deliver package 3 and publish the 3rd-unit row on the panel. The panel row's draft is part of frame 1104 (`panel-view.js` lines 781–795), and the helper thinks v381 already contains it. I'll check that once v381 is pushed.
+- **1081:** a helper is still working on the seesaw files, in copies only. Nothing gets installed until you say 「シーソー入れて」.
 
 Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
 
