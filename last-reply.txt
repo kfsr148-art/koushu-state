@@ -1,7 +1,11 @@
-刻: 2026-12-26 11:29:09
+刻: 2026-12-26 11:30:27
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I closed the watcher's notice about the frame 1094 panel review; I'd already reported its result. The receiver for the panel's "put away" buttons is still being drafted on a copy. The inbox has no open items.
+I split frame 1094's stuck step into its two real parts:
+- **Now:** the receiver for the panel's "put away" buttons, plus a decision on whether the warning log keeps its 500-row limit. A helper is drafting both on a copy and is still running.
+- **After main is restored:** the static and full panel checks against the draft panel. They have to run in the cloud, because running them locally takes over 2 minutes.
+
+The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
