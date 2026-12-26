@@ -1,20 +1,20 @@
-刻: 2026-12-26 15:01:42
+刻: 2026-12-26 15:08:05
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-No new results since my last update.
+I ran your approved command once and package 3 is on the 3rd unit's branch. The second independent review passed 3 of 3 first. The branch moved from 4c2b5a385 to 3d3eeb8b4: 19 files plus the manifest, and GitHub's copy shows the same commit. Nothing else was pushed, so the approval is used up. 1107 and 1108 now wait for the 3rd unit to pick it up.
 
-- **"Urgent" alert:** it was the watcher's own flag that frame 1111 is past its estimate. I closed it and logged the reason. The overrun is review, fix and retest rounds on three things, and none of them is stuck.
-- **Papers for the 2nd unit:** the list of 19 is ready. That step is done.
-- **Helpers:** I started one more on 1082, making video summaries grow on their own, so four are running again. All work in copies:
-  - 1082 (video summaries);
-  - 1089 (the quick-reference table);
-  - 1077/1075 (check weights and first lines);
-  - the second review of package 3.
-- **Background:**
-  - the four longer tests of the 2nd unit runner;
-  - the panel v381 static check.
+**1089 (quick-reference table of breakages):** installed in a new folder, `~/.claude/hayami/`. It's not in main, because main is public.
+- Its test gets 56 of 56 made-up cases right.
+- On real records it identified 59 of 86 with no misses; the other 27 correctly came back as unknown.
+- The same helper wrote both the table and the answers, so those "no misses" don't prove much. A blind re-labelling of today's stalls is running to check it.
+- The three new rows (R34–R36) have placeholder names. The helper offered alternatives:
+  - R34: "a handled frame keeps getting re-sent"
+  - R35: "Enter keeps being pressed on the faint suggested text"
+  - R36: "a big checkout stopped partway"
 
-Package 3 still isn't pushed. I'll run your approved command once its second review passes.
+**Running now:**
+- Helpers, all working in copies: 1076, 1077/1075 and 1082.
+- In the background: the four longer tests of the 2nd unit runner, and the panel v381 static check.
 
 Still waiting on you:
 - **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
