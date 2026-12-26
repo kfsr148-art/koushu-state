@@ -1,22 +1,18 @@
-刻: 2026-12-26 17:34:59
-件名: 枠 1114：新着動画の拾いと要点が朝から見えない件を直す
+刻: 2026-12-26 18:03:06
+件名: 枠 1070：横切りの猫の高さ（1088 で棚へ移した）
 
-Main is still failing the 7 panel checks and isn't publishing. The v382 fix is waiting on its static check, which is slow because copying the full site means unpacking 2.2 GB of voice files. Once it passes I push v382, built on top of the transcription fix that's going out now.
+The wake-up receiver is installed on this machine (the 1st unit) and confirmed working. But the 1113 test hasn't run yet, because the 3rd unit can't get its new package: the push to its branch was blocked by the permission check. I didn't retry it another way. It's on the 1113 card on the bridge.
 
-**Frame 1113 (wake-up):** a second independent review is checking the fixes. The helper fixed all five problems from the first review, and its tests pass 47/47.
-- The 3rd unit's restart signal now goes through the same three checks the 1st unit's frozen-window check uses: a frame is running, the window has been up long enough, and the CPU isn't busy thinking. If the CPU reading is more than 5 minutes old, it doesn't restart.
-- To confirm both units hold the same notification address, the 1st unit now just listens. Every 30 minutes it reads the 3rd unit's channel, sending nothing. If the 3rd unit's regular status line shows up within 45 minutes, the keys match. Nothing about the address leaves either machine.
-- Package 4a has now really run under PowerShell 2.0, and the watcher copy still has its BOM.
+**1113 (wake-up):**
+- **Installed:** the receiver, the helper-count writer and the updated watcher, after a second review. Each change has a backup copy and the tests passed 31/31.
+- **Watcher restarted:** I stopped it at 17:54 and the guard relaunched it with the new code at 17:55. That also turned on this morning's fix for the stray Esc that interrupted the window.
+- **Same address on both units:** right after the restart the receiver logged that the 1st and 3rd units hold the same notification address.
+- **Side effect of the review fix:** the 40-minute "too few helpers" restart will almost never fire, because CPU is usually busy while the window works. The 10-minute "too few helpers" notice still goes out.
 
-If this review passes, I'll sign package 4a and load it onto the 3rd unit, install the receiver here, and wait for the log to say the keys match. Then the live test, then the 2nd unit.
+**1115 (rest switch):** the drafts are done and pass 48/48 tests. They were built on an older copy of the 1113 watcher, missing the review's final fix, so I've sent them back to be rebuilt on the current one before the 4b package.
 
-**Frame 1076 (transcription):** the run failed because the speech engine cut its connection mid-request. The logs can't say whether it ran out of memory or the connection was reused badly. The fix covers both:
-- The engine is stopped while the transcriber runs.
-- Failed requests are retried up to 3 times.
-- Any failure now records the engine's state, so the next run settles the cause.
+**1076 (transcription):** the fix is on main as 80a3b143. The cloud rerun is going (run 51924824804).
 
-It's being pushed now as 80a3b143. The cloud rerun starts once it's on main.
+**v382 panel:** main is still failing its cloud check, so the public panel isn't updating. The static check on the full copy is still running; I push the v382 fix once it passes.
 
-**Frames 1112 and 1114** have their cards on the bridge and are closed in the ledger.
-
-**Still waiting on you:** setting healthchecks Grace to 25 minutes and pressing "Test!". The click-by-click steps are on the 1117 card.
+What's left is to push package 4a to the 3rd unit's branch, so the 3rd unit picks it up within the hour and the live test (and then the 2nd unit's) can run.
