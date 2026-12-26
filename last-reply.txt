@@ -1,15 +1,13 @@
-刻: 2026-12-26 09:21:26
+刻: 2026-12-26 09:23:22
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-Package No. 2 for the 3rd unit (frame 1107) passed its second review, but it isn't on the 3rd unit's branch yet. Auto mode's permission check blocked the commit and push, flagging possible sensitive information. Under your rules I haven't retried it or tried another way, and I logged it as a stop.
+I put the fix for frame 1052 (hiding session numbers in the 2nd unit's status file) on the 2nd unit's branch, but the 2nd unit hasn't installed it yet:
+- **The fixed status script:** its fingerprint read back from the branch matches the one written in the paper (A3BCEC84…).
+- **Install paper No. 6:** before uploading, I added the missing folder line to its count step, so that check now reads the right file.
 
-Before the push I checked:
-- The branch was still on package No. 1.
-- Exactly 18 files plus the manifest were copied in, in a separate work copy that hasn't been committed.
-- The one secret-scan hit was a false alarm. It's the 3rd unit's own list of key formats used to detect leaks, unchanged from No. 1, which is already public.
-- A mock 3rd unit accepted the package ("put-in 2 was 1").
+The 2nd unit will pick up paper No. 6 on its own. The paper makes it check it's still running the old script, back that up, and swap only once its work loop and lock file are clear. Then it reports whether session numbers still appear. Once its result comes back, I'll check that the public status file has no session numbers left.
 
-The 2nd unit's paper (frame 1052) passed its second review too, with four small fixes requested. The most important: the "is the task running?" check in the paper didn't actually stop the swap if the task was running. The builder is making these fixes, and then I'll re-measure the fingerprint before putting it up.
+Package No. 2 for the 3rd unit (frame 1107) is still stopped, because auto mode blocked its commit and push. The upload is already set up in a separate work copy: the files are copied in, nothing is committed, and a mock 3rd unit accepted it.
 
 Main on GitHub still needs your push to roll it back (frame 1093):
 
