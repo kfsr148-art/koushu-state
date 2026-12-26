@@ -1,10 +1,9 @@
-刻: 2026-12-26 23:25:36
+刻: 2026-12-26 23:30:04
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The 1113 package-7 fix passed its third review, and the push to the 3rd unit is running now. The first attempt pushed nothing; the branch is still at package 6 (`809abbad`).
+The branch's manifest reads `ban=7`, so package 7 is confirmed on the 3rd unit's branch. I noted it under addendum 20 on the bridge, and the wait for the push is closed.
 
-- **Package 7:** signed. Its manifest differs from package 6 only in the three reviewed files, `aizu.ps1`, `miotoshi.ps1` and `tomari.ps1`. The first push attempt stopped partway, most likely cut off by the 50-second limit. I'm rerunning that same single push in the background, one commit with no force, due around 23:30. Once it lands I'll check the branch's manifest says ban=7 and post the card under addendum 20. The 3rd unit picks it up at about 23:45.
-- **Review notes not applied:** the review passed with 5 minor notes: an out-of-date line number in a comment, one over-long comment line, and three about keeping better test records. I left them out, because changing the file now would mean another review before the 04:30 cutoff.
-- **v383:** the pre-push check hit its 14-minute limit before finishing. It got through 221 passes with no failures, but an unfinished run doesn't count as a pass. Per Senko's 23:19 addendum, unfinished panel work is put off, so v383 isn't going out tonight and I'm not starting another run now.
-- **Frame 1123:** Senko's 23:22 addition is acknowledged: re-sort the queue after every step so none of your requests get missed. It goes into the same queue-ordering work, right after the seesaw.
-- **Still out:** the seesaw draft, due by 0:15, and the 2nd unit's answers to papers 1012–1014.
+Still out:
+- **Seesaw:** the independent review is still running. It goes in only if that passes; target is 0:15.
+- **v383:** clearing the push wait put the v383 check wait back on my list. That check stopped at its 14-minute limit before finishing, so v383 stays off tonight.
+- **2nd unit:** no answers yet to papers 1012–1014.
