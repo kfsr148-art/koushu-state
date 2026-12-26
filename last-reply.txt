@@ -1,10 +1,18 @@
-刻: 2026-12-26 12:49:54
+刻: 2026-12-26 12:53:00
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I didn't start frame 1076 for this reminder (the check that turns the generated voice lines back into text and compares them with the originals). Its cloud speech-recognition run has to go out from the local copy, and that copy is stuck at v1647. A leftover git lock file from 06:14 this morning, `.git/index.lock`, is stopping it from moving up to the restored main.
+I couldn't move the main local copy up to the restored main. Instead I'm creating a separate work copy of it, and that checkout is running in the background.
+
+**Why a separate copy:** a leftover lock file, `.git/index.lock` from 06:14, is stopping the main local copy from updating. A separate copy doesn't need the lock removed, so I don't have to delete anything.
+
+**First attempt:** with 65,971 files, the checkout got cut off at 45 seconds. It left a partial folder, `w1093-merge-wt`, in the ignored `local-only` area. Git never registered it, so nothing in the repo changed. I left that folder where it is.
+
+**Now:** the checkout is running detached into `w1093-merge-wt2`, and I've registered a wait on it.
+
+**When it finishes:** the watcher wakes me. I'll confirm the copy reads v1651, then put the waiting drafts in one at a time, starting with the detective chapter (1083/1085/1086). Each gets a version bump, a syntax check and a push.
 
 The inbox has no open items, and no helpers are running.
 
 Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
 
-Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo, and then fast-forward the local copy to the restored main?
+Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo, so the main local copy can catch up too?
