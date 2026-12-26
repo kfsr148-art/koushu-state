@@ -1,17 +1,9 @@
-刻: 2026-12-26 09:10:33
+刻: 2026-12-26 09:10:57
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-Package No. 2 for the 3rd unit (frame 1107) has been fixed and re-signed at 09:05. It isn't up on the 3rd unit's branch yet. Because the first version failed its check, a separate reviewer is checking the fixed one before it goes up.
+The watcher asked me again to start frame 1068, and again I left it. 1068 already passed 22 of 22 tests on a copy; all that's left is putting it into main. That needs main restored first.
 
-The fixes made to the restart safeguards:
-- **Restart record:** it now goes in its own file and is read back after it's written; if the read-back doesn't match, the unit doesn't restart.
-- **Old outage start time:** the outage start and the record of what was tried are cleared every time the network answers, even if the phone message can't be sent.
-- **One clock:** everything now uses the corrected clock. If that clock looks wrong (a year outside 2026–2035, or more than 10 minutes off), the unit doesn't restart.
-- **Twice-a-day limit:** it now counts the last 24 hours instead of the calendar day.
-
-The builder reports 21 of 21 tests passing with made-up values. The 6 safeguards that had never been run all held back without calling a restart. In the two wrong-clock cases the 5:30 restart was skipped, and a badly signed or partial package left No. 1 in place. None of this has run on the real 3rd unit yet.
-
-If the reviewer passes it, I'll put it on the 3rd unit's branch. The 2nd unit's install paper (frame 1052) is also still with its reviewer, and the inbox has no open items.
+Two reviewers are running: one on the fixed package No. 2 for the 3rd unit, one on the 2nd unit's install paper (frame 1052).
 
 Main on GitHub still needs your push to roll it back (frame 1093):
 
