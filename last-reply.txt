@@ -1,20 +1,7 @@
-刻: 2026-12-26 11:52:44
+刻: 2026-12-26 11:54:09
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-Nothing new can move. The inbox has no open items, and main on GitHub is still on the broken commit.
-
-**Frame 1108 is due today at 12:00**, eight minutes from now. It's the work that starts once the 3rd unit is connected. The parts I can do are done:
-- I've confirmed the 3rd unit keeps running with its lid closed. Its last check-in was 25 minutes ago, so it isn't silent.
-- The 1st unit now warns your phone if the 3rd unit goes quiet for 50 minutes.
-- The panel row for the 3rd unit is drafted.
-- The list of frames waiting on the 3rd unit is done.
-
-1108 can't close by 12:00 without you:
-- **Package No. 2:** it can't go to the 3rd unit until you allow its push.
-- **Package No. 3:** it's built on No. 2, so it waits behind it.
-- **The 3rd-unit panel row:** it can't be published until main is restored.
-
-No helpers are running.
+I didn't start a helper for this watcher reminder. All nine frames it lists have already been checked on copies. Each is waiting on main being restored, the 2nd unit's install results, or your OK. The inbox has no open items, and no helpers are running.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
