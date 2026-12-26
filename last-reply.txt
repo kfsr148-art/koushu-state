@@ -1,17 +1,16 @@
-刻: 2026-12-26 09:13:05
+刻: 2026-12-26 09:14:31
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The 2nd unit's install paper (frame 1052) failed review, so nothing has gone up to the 2nd unit. I've sent it back to its builder to fix. The reviewer found four real problems:
+The 2nd unit was down to one research paper, so I put two new read-only ones on its branch, which brings it to three:
+- **0135:** how the text-matching rules used for hiding session numbers treat Japanese characters and underscores. This is behind one of the leaks the 1052 reviewer found.
+- **0136:** how a Win7 / PowerShell 2.0 machine can check whether a scheduled task is currently running, only by reading it. This bears on the "check before swapping" step in the install papers.
 
-- **The 2nd unit would show as disconnected on the panel.** The fix removes the field a draft panel change (frame 1104) uses to check the connection. Once that change ships, the 2nd unit would always read "not connected". The fix is to keep a link with no session number in it.
-- **The 2nd unit's local panel file still holds the full session link.** It hasn't been confirmed that this file never reaches a public page, so the same numberless link goes there too.
-- **Some session numbers would slip through.** A number written straight after Japanese text or an underscore isn't caught. A one-line pattern fix closes this.
-- **Some video links would slip through.** Links without "https" (like `youtube.com/watch?...`) and other variants (like `music.youtube.com`) aren't caught. Another one-line pattern fix.
+Two fixes are still in progress, and neither is on its unit yet:
+- **3rd unit, package No. 2:** fixed and re-signed, now with the reviewer for a second check.
+- **2nd unit, frame 1052:** the session-number masking is back with its builder after failing review.
 
-The builder will add these cases to the test, re-measure the file's fingerprint, and update the paper. The reviewer's own count confirmed the earlier result of 0 leaks versus 9.
+The inbox has no open items.
 
-Package No. 2 for the 3rd unit is also still with its reviewer.
-
-Main on GitHub still needs your push to roll it back (frame 1093):
+Main on GitHub is still broken until you push the rollback (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
