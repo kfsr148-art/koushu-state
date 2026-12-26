@@ -1,10 +1,17 @@
-刻: 2026-12-26 18:16:38
+刻: 2026-12-26 18:17:40
 件名: 枠 1105：三代目の網が通らない訳を USB の記録から見つける
 
-Frame 1081 is not installed and stays parked until you say 「シーソー入れて」. The 1111 card at 13:55 says to leave it until then. No new changes were needed: the helper found the drafts already finished in `~\.claude\local-only\w1081-draft\`.
+Frame 1083 needs no further work. Its fix shipped in game v1652 (commit 8de2d71c11), the public site serves 1652, and the full cloud check passed. What's left is closing it in the ledger: its cards are 1085 and 1110.
 
-The 2 scripts pass syntax checks. The last test run was 42 of 42 passing at 13:40. The scripts haven't changed since, but the helper didn't rerun the tests.
+The helper's other report:
+- **1052:** waiting on the 2nd unit to swap in the new status script. Its draft card is ready.
+- **1081:** parked until you say 「シーソー入れて」.
 
-Installing now wouldn't do anything yet. The 2nd unit's free memory hasn't reached the 900MB level where load starts moving to it.
+The helper queue is now empty.
 
-Package 4a is still waiting on the third review, and I push only if it passes.
+**Still running:**
+- **Package 4a:** the third independent review of the 1113 fixes. I push only if it passes.
+- **1115:** the review of the rest switch.
+- **1074:** the helper.
+- **v382 panel:** the static check.
+- **1076:** the transcription rerun.
