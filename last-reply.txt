@@ -1,10 +1,19 @@
-刻: 2026-12-26 09:04:34
+刻: 2026-12-26 09:05:10
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I parked frame 1090 (the stuck-counter fix) again: the step the watcher flagged as stalled is waiting on the main rollback, not stuck. The queue then switched me to frame 1094, whose next step is a panel check for a helper. 1094 also needs main back before it can finish.
+The 2nd unit's install paper for frame 1052 is drafted, but it isn't on the 2nd unit's branch yet. A separate reviewer is checking it before it goes up.
 
-The inbox has no open items. Package No. 2 and the 2nd unit's install paper (frame 1052) are still with their helpers.
+What the paper has the 2nd unit do:
+- **Before changing anything:** confirm it's running the old script, take a backup copy, and wait until its work loop isn't running.
+- **The swap:** replace only that one status script, after checking the new copy's fingerprint and syntax.
+- **After the swap:** report whether session numbers still appear, without copying any values.
 
-The main rollback is still your push (frame 1093):
+If any check fails, it stops without changing anything. To undo, put the backup copy back.
+
+I've asked the reviewer to confirm three things: only the masking changed, there are no secrets in the paper or script, and the "0 leaks vs. 9" test result holds. If it passes, I'll put the paper and the new script on the 2nd unit's branch together.
+
+One thing the helper found that this fix doesn't cover: the 2nd unit's local panel file still contains a session link. Whether that file ever reaches a public page hasn't been checked yet.
+
+Package No. 2 for the 3rd unit is still being fixed. Main on GitHub still needs your push to restore it (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
