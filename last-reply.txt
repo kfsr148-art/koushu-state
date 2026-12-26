@@ -1,13 +1,18 @@
-刻: 2026-12-26 22:47:45
+刻: 2026-12-26 22:51:48
 件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-I marked the finished helpers as handled, so the hook stops flagging them. Each one's result is relayed or its next step has started; for 1074, the remaining problem went to the 異変 box. I marked only helpers I had launched myself; ones with no description are left alone.
+The ban=7 draft (the 3rd unit staying quiet after the main unit's 04:30 restart) is in review. It isn't signed or pushed yet.
 
-**Frame 1113:** Senko added three notes between 22:45 and 22:48. Number 23 cancels both 21 and 22, so I'm not building either. Ban=7 stays as addendum 20 alone, which is what the helper is drafting now. I wrote the receipt.
+- **What changed:** three of the 3rd unit's alarms now stay quiet until 05:20 instead of 04:45, but only for the main unit. They are the "main unit stopped" check, the "update arrived late" check, and the wake signal. The 2nd unit's quiet times are unchanged. The `hen` alarm didn't need a change: it only looks at the main unit when its data is fresh, and a 39-minute gap doesn't reach its thresholds.
+- **Fake-clock test:**
+  - Package 6 (live since 22:28) sounds inside the window, between 04:55 and 05:20.
+  - Package 7 stays quiet until 05:20, then sounds at 05:25 if the mark is still stuck, so a real stop is still caught.
+  - Nothing reached the real notifications.
+- **Not tested:** the draft hasn't run on PowerShell 2.0 like the 3rd unit has, because I couldn't start 2.0 here. It only uses basic comparisons and if/else.
+- **Cloud stall alarm:** a suggested change is written but not applied. That alarm's schedule is still off from 1117.
 
-**Still running:**
-- The ban=7 draft (the quiet period after the 04:30 restart).
-- The final review of 1121 (showing the 3rd unit's time on the public panel).
-- v383's pre-push check.
+If the review passes, I'll sign it and push it to `sandaime-oki` as ban=7, once and without force, as you OK'd. The target is 23:35.
+
+Still running: the final review of 1121 (showing the 3rd unit's time on the public panel), and v383's pre-push check.
 
 Still waiting on you: how the 2nd unit gets the key and destination files for 1113 step 12.
