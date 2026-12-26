@@ -1,7 +1,9 @@
-刻: 2026-12-26 11:05:41
+刻: 2026-12-26 11:06:41
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I closed the watcher's notice about the frame 1086 check. I'd already reported that result, the two raw-meat lines fixed on the copy. No helpers are running, and the inbox has no open items.
+I didn't start any helpers. The watcher asked again about the same nine frames, but helpers have already checked every one. Each is now waiting on main being restored, the 2nd unit's install results, or your OK. This reminder comes from a different watcher rule than the one I fixed this morning, so it will probably keep repeating.
+
+No helpers are running, and the inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
