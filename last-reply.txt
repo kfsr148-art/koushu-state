@@ -1,8 +1,22 @@
-刻: 2026-12-26 20:31:11
+刻: 2026-12-26 20:56:07
 件名: 枠 1106：USB の見直しと、一代目・二代目の処理を増やす（直した後の 0 本の表と札）
 
-All four rule-sheet bundles for 1119 are now pushed to main without force: A, B, D, then C, ending at 25fbc33f. Each new rule-sheet commit triggers a cloud check, and those have been failing on the same 7 panel items that A and B didn't touch. The cloud check for C and D is running; if it shows only those same 7, neither bundle added a failure. I'll add the result to the 1119 card.
+1106 is closed and the watcher will start a fresh conversation for the next frame. It's 20:56, so here's where things stand.
 
-Still running:
-- **1106:** the review of the worker fallback. It decides whether skipping the two wake checks weakens a safety guard; nothing goes into the live watcher before that.
-- **v382 panel:** the third static check. If its one failure (a 29-vs-30 minute rounding mismatch) is gone this time, v382 goes to main, which should clear those 7 panel failures.
+**Done since my last update:**
+- **1113 step 14** (switch the 2nd unit's restart from `/r` to `/g`): on the `nidaime` branch at f81d0f12, no force. It took three reviews.
+  - The script changes only the three places that said `/r`: the command, the comment and the log message. Keeping the old log line would have recorded 「/r で再起動した」 every day.
+  - Step 14 backs up the script and checks hashes at every stage. If anything doesn't match, it restores the backup and stops.
+  - It only reads the restart task's state. It never enables or runs the task, and never restarts the machine.
+  - What `/g` does comes only from the reviewer's knowledge; nobody opened Microsoft's page. Whether it really signs back in is something Senko will see in the status file.
+  - The receipt said 21:05; it went up at 20:51. Steps 11–13 can be pasted first, or all of 11–14 at once.
+- **v382 panel:** the third static check passed all 329 items with no failures, though it reports some items it couldn't measure. Last run's single failure (29 vs 30 minutes) didn't come back, which fits a timing flake. The 8 files are committed on main as 1d359591 and pushing in the background, without force. This should clear the 7 panel failures that have been on every cloud check today.
+- **1074:** the end-to-end check failed on the voice judge step. The game fetches `.wav.wav` files that don't exist, because it falls back to them when an m4a won't play. The likely cause is that the cloud browser (Playwright's bundled Chromium) can't decode AAC. That would make it a problem with the check, not with the game, but it isn't confirmed yet.
+
+**Running:**
+- the v382 push, and after it the cloud check plus the public `panel-ver.txt`;
+- the cloud check on bundles C and D (25fbc33f).
+
+**Waiting on you:**
+- 1106: whether the watcher may start one worker after 3 unanswered nudges, as asked above.
+- 1081: 「シーソー入れて」.
