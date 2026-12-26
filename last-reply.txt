@@ -1,13 +1,16 @@
-刻: 2026-12-26 14:23:23
+刻: 2026-12-26 14:29:42
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-Package 3 is built and tested, but it isn't on the 3rd unit's branch yet: the permission check blocked the push. Nothing was written to the branch, and I haven't tried any other way.
+No new results since the last update. Four helpers are still running on frame 1111, and nothing else on the list can move yet.
 
-- **The dry run passed** under the 3rd unit's PowerShell 2.0: exit 0, all three signals came through, and nothing was shut down.
-- **The upgrade test passed:** going from 2 to 3 works, and a tampered file or a bad signature is refused.
-- **The package matches package 2:** the 17 files it shares with package 2 are identical to what's on the branch. It's signed with the same key as package 2.
-- **Ready to send:** the push script is `~\AppData\Local\Temp\claude\s\395393058733\scratchpad\oku-3.sh`. It adds one commit on top of the branch's current head and fails without pushing if that head has moved. It doesn't force anything.
+- **Panel v381's static check:** still running. It has printed nothing since 14:04, but it isn't stuck: it's on the step that runs every combination of test inputs through the panel's counting code. That's slow on this machine, so I gave it 25 more minutes. If it passes, I'll push v381 as one commit.
+- **Package 3 for the 3rd unit:** the dry run passed, but the permission check blocked the push to its branch. I haven't retried it or tried another way. The push script is `~\AppData\Local\Temp\claude\s\395393058733\scratchpad\oku-3.sh`.
+- **No helper added:** four are already running, the 1st unit's limit. Everything else on the list waits on the 2nd or 3rd unit, the v381 push, the shelved seesaw, or the postponed detective work.
 
-The rest of frame 1111 keeps going: four helpers are working in copies, and panel v381's static check is still running.
+Still waiting on you:
+- Frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
+- The stale lock file `.git/index.lock` in the koushu-handan repo.
 
-What's left is pushing package 3 to the `sandaime-oki` branch of koushu-state, so the 3rd unit can switch to the new watcher.
+Do you want me to push package 3 to the `sandaime-oki` branch of koushu-state, so the 3rd unit switches to the new watcher?
+
+Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
