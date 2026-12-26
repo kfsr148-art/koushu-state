@@ -1,0 +1,1492 @@
+# nidaime-shigoto.ps1 (w1019) -- second machine only. Take ONE new paper from
+#   koushu-state branch 'nidaime' folder shigoto/, run it with claude -p
+#   (--permission-mode auto, no extra permissions), write the result to kekka/<same name>.
+#   * KEEP THIS FILE ASCII-ONLY. Japanese words are built with \u escapes.
+#   * Runs only when machine-role.txt says second (role.ps1). First machine: exit 0.
+#   * No new paper -> exit without starting claude (same account as the first machine).
+#   * The only place it writes outside ~/.claude is branch 'nidaime' (hard-coded, gh api contents).
+#     It never pushes to main, senko, koushu-handan or any other repo.
+#   * The name goes into nidaime-done.txt BEFORE claude starts, and a paper whose kekka/<name>
+#     already exists is skipped.
+#   * Power loss (w1036): a paper in nidaime-done.txt with no kekka/<same name> in the kekka/
+#     listing (only the same name counts as a result) is taken ONE more time
+#     (its name goes into nidaime-retry.txt before that run). If it is in nidaime-retry.txt
+#     and still has no result, kekka/<name> says "ochita (ran twice, nothing came back)" and
+#     the script goes on. "Not running now" = this run holds the lock (one at a time).
+#   * If claude fails / gives nothing, kekka/<name> says "ochita" (in Japanese). Not so (w1039):
+#     a time-out leaves NO kekka (the retake takes it, see (1)), and a usage-limit / network
+#     fall leaves NO kekka and does not use the paper up (see (7)).
+#   * First guard only: a paper whose TEXT contains words for the game file / panel / push /
+#     commit / stable / another branch is refused (kekka/<name> says so, claude is not started).
+#     This is a plain word match and can be slipped past by other wording. The last guard is
+#     the rules text given to claude ($rules below) plus --permission-mode auto.
+#   * Read-only papers (w1035): if the FIRST line of the paper is exactly <!-- yomu-dake -->,
+#     the first guard matches COMMAND shapes (git commit, git push, gh api ... -X PUT, ...) and
+#     the game file / panel file names, instead of bare words like "git" or "branch", so a
+#     paper that only asks to read and look things up is not refused for naming git.
+#     Why this shape: the guard still runs on every paper (never skipped by the mark), and the
+#     rules text gets one more line "this paper is read-only". Only the first machine writes
+#     this mark when it writes a paper; a paper without the mark gets the full word match.
+#   * If listing shigoto/ or kekka/ fails (gh error other than 404), exit without starting claude.
+#   * Lock: a lock whose PID is alive is honored only if it is younger than 60 minutes;
+#     an older lock is treated as left over (killed run, PID reused) and taken over.
+#     Without waiting 60 minutes (w1036): a lock whose PID is gone, or whose time is before
+#     the machine's last boot (Win32_OperatingSystem LastBootUpTime), is taken over at once.
+#   * Fake values for the proof run: -FakeBranch <dir> (a folder that stands for the branch:
+#     reads and writes go there, gh is never called; a file <dir>/<list>.fail makes that
+#     listing fail), -FakeClaude <ps1> (stands for claude),
+#     -Root <dir> (where done/retry/lock/log live), -SkipRole,
+#     env NIDAIME_FAKE_BOOT (a time, stands for LastBootUpTime).
+#   * w1039 (#116):
+#     (3) finally lets go of the lock ONLY when the lock still holds this run's $PID.
+#     (4) every gh api call (list x2 kinds, read, sha, PUT) and the boot-time CIM read are cut
+#         by time (Invoke-GhCut -GhSec 240 s / Invoke-CimCut -CutSec 60 s, taken from w1038).
+#         A cut is an "outside fall" (soto-ochi, same as 7 below). The free memory is read
+#         without WMI (Microsoft.VisualBasic ComputerInfo), so a stuck CIM cannot hold it.
+#     (1) claude timed out: kekka is NOT written, the name stays in done, so the w1036 retake
+#         (one more time, then "ochita (ran twice, nothing came back)") takes it. A part answer
+#         is moved to out.txt.cut and nidaime-jobs/<name>/timeout.txt is written (6 reads it).
+#     (7) outside fall -> kekka is NOT written, the name is taken out of done (and retry), the
+#         log says soto-ochi. Two shapes:
+#           exit not 0 / empty answer: a word of $SOTO_WORDS (wide) in out.txt or err.txt;
+#           exit 0 with an answer: ONLY $SOTO_HEAD (narrow, at the head of out.txt / err.txt).
+#         Why two: a clean research answer can say "rate limit", "preset" or "network".
+#         Each fall adds one line '#soto <name>' to nidaime-retry.txt (no new record file; the
+#         retry list is matched by exact name, so these lines never match a paper). The 3rd one
+#         for the same paper writes kekka "ochita".
+#     (6) on a retake, or for a paper that had an outside fall: if nidaime-jobs/<name>/out.txt
+#         has text, err.txt is there and empty, out.txt is not an outside fall by Test-Soto
+#         (the head shapes AND the wide words of $SOTO_WORDS), and there is
+#         no timeout.txt newer than out.txt, that text is PUT without starting claude.
+#     (1042-2) a time-out or a stall also leaves nidaime-jobs/<name>/partial.md: why, when, the
+#         last 2000 chars of the part answer and the last 500 of err.txt, with the user name,
+#         machine name, home path, mail and IP addresses masked (Hide-Private). When the paper
+#         is written "ochita" at last (ran twice / 3rd outside fall), partial.md is added to kekka.
+#         Stall cut: claude is killed (Stop-Tree: claude and only the children that started
+#         after claude, leaves first, one by one; never taskkill /T) when, for -StallMin
+#         (12) minutes, out.txt and err.txt did not grow AND claude.exe plus all its children
+#         (found by parent PID, IkiPar as in nidaime-iki.ps1) used under 2 s of CPU (so one
+#         command that never comes back does not hold the run for the whole 20 minutes). CPU is
+#         looked at too because with --output-format text, out.txt is written only at the end.
+#         The 2 s line was measured only with fake programs (proof run), not with a real claude.
+#         A run that fell outside (7) has its out.txt moved to out.txt.soto, so (6) never puts it.
+#         The last command claude ran is not seen (text output does not show it): partial.md says so.
+#     Fake values: env NIDAIME_FAKE_GH (a ps1 that stands for gh; gh is never called then),
+#     env NIDAIME_FAKE_CIM_SEC (seconds a CIM read stands still).
+#   * w1111 (12 GB): papers side by side. The scheduled run (Slot 0, "the pool") takes no paper itself:
+#     it lists shigoto/ and kekka/ once, then starts workers (this same script, -Slot k, k = 1..4), each
+#     takes ONE paper exactly as before (guard, rules, claude -p --permission-mode auto, time-out, stall,
+#     run-cut, outside fall, retake), and the pool starts the next worker while time is left, so a run no
+#     longer ends after one paper (the 10-minute gap: 08:20 / 11:50 on 12-26, papers waiting, none running).
+#     How many at once: nidaime-heiretsu.txt "n=2" (start 2, 1..4). The pool raises it by one for the
+#     next run when this run had no trouble, papers were still waiting, the smallest free memory stayed
+#     over gate + slot MB and the papers took under UpMaxMin minutes (median); it lowers it by one after a
+#     time-out / run-cut / rest / a worker that died / free memory under the gate. A row per run goes to
+#     nidaime-heiretsu.tsv. A worker after the first starts only with free >= gate + slot MB
+#     (nidaime-mem.txt "slot=", default 1000) per running worker, and when free memory falls under the
+#     gate while 2 or more run, the pool starts no more in this run.
+#     One paper is never taken twice: nidaime-run\<name>.txt (made with CreateNew = only one process can
+#     make it; holds "pid|start ticks") marks a paper being run. A mark whose process is gone (or has
+#     another start time) is left over (power loss / killed) and the paper is a retake as before.
+#     nidaime-fin.txt lists papers whose kekka was put by this machine (so a kekka list read a moment ago
+#     can not make a finished paper look like a retake), and a retake reads kekka/<name> directly first.
+#     done / retry / fin / children / the kept lists / the end rows are written under one named mutex.
+#     Each worker has its own lock (nidaime-slot-<k>.lock), gh / put files and run-cut timer, and writes
+#     its outcome to nidaime-slot-<k>.out for the pool. A PUT that fails with a 409 / conflict is tried
+#     again (up to 3 times): two workers putting at once on the same branch can meet there.
+#     Fake values: env NIDAIME_FAKE_FREE_FILE (a file holding one number: the free MB, read on every call),
+#     env NIDAIME_FAKE_DIE_PAPER (a worker that took this paper ends at once after claude started, with no
+#     clean-up: stands for a worker that falls), env NIDAIME_MUTEX (the mutex name, proof runs).
+param(
+  [string]$FakeBranch = '',
+  [string]$FakeClaude = '',
+  [string]$Root = (Join-Path $env:USERPROFILE '.claude'),
+  [string]$ClaudeExe = (Join-Path $env:USERPROFILE '.local\bin\claude.exe'),
+  [int]$TimeoutMin = 20,
+  [int]$TimeoutSec = 0,        # proof run only: >0 overrides TimeoutMin
+  [int]$CutSec = 60,           # w1038: a CIM read is cut after this many seconds
+  [int]$GhSec = 240,           # w1038: a gh call is cut after this many seconds
+  [int]$StallMin = 12,         # w1039 (1042-2): claude is cut when nothing moved for this many minutes
+                               #   (12 > the 10-minute cap of one Bash tool command)
+  [int]$StallSec = 0,          # proof run only: >0 overrides StallMin
+  [int]$RunMaxMin = 0,         # w1042 tashi 3-1: the whole run ends itself after this many minutes
+                               #   (0 = 23 minutes, fixed: before the task's own limit PT25M, w1042c fix 3)
+  [int]$RunMaxSec = 0,         # proof run only: >0 overrides RunMaxMin
+  [int]$MemWaitSec = 30,        # w1042c: seconds between memory measurements when it is low (proof run: 0)
+  [int]$MinLeftSec = 480,      # w1042c fix 3: under this many seconds left in the run, no paper is taken
+  [int]$TailSec = 240,         # w1042c fix 3: the claude wait ends this many seconds before the run's end (240 = the kekka sha + put, each cut at 120 s)
+                               #   (proof run only: other values)
+  [int]$Slot = 0,              # w1111: 0 = the pool (the scheduled run), 1..4 = a worker started by the pool
+  [int]$MaxSlots = 4,          # w1111: never more than this many workers at once
+  [int]$StartSlots = 2,        # w1111: how many at once when nidaime-heiretsu.txt is not there yet
+  [int]$UpMaxMin = 8,          # w1111: the pool raises the number only when papers took under this (median)
+  [int]$PoolStepMs = 3000,     # w1111: how often the pool looks at its workers
+  [switch]$ListFile,           # w1111: a worker reads the lists the pool wrote (no gh listing of its own)
+  [switch]$SkipRole
+)
+# w1039 (7): words of an outside fall (usage limit / network). Case-insensitive regex. ONE place.
+$SOTO_WORDS = @('limit', 'reset', 'ECONN', 'ETIMEDOUT', 'network', 'getaddrinfo', 'ENOTFOUND',
+                'EAI_AGAIN', 'socket hang up', 'overloaded', '\b429\b', '\b529\b',
+                'Connection error', 'timed out')
+# Narrow form: what a limit / network failure looks like at the HEAD of the answer. Used when
+#   claude ended with exit 0 and an answer (the wide words above would hit a real answer there).
+#   Also used first in the wide check (exit not 0 / empty). Matches claude's own shapes such as
+#   "API Error: Connection error." / "API Error: Request timed out." / "API Error: 500 ...".
+$SOTO_HEAD = '(?i)^\s*(Claude AI usage limit reached|.*limit reached.*reset|API Error:\s*(\d{3}|Connection error|Request timed out)|Request timed out|Connection error)'
+$SOTO_MAX = 3                 # the 3rd outside fall in a row for one paper writes "ochita"
+$ErrorActionPreference = 'Continue'
+$Repo   = 'kfsr148-art/koushu-state'
+$Branch = 'nidaime'          # the ONLY branch this script ever writes to
+$U8     = New-Object System.Text.UTF8Encoding($false)
+function J([string]$s) { return [regex]::Unescape($s) }
+$W_OCHITA = J '\u843d\u3061\u305f'          # ochita
+$W_UKENAI = J '\u53d7\u3051\u306a\u3044'    # ukenai
+$W_SUMI   = J '\u6e08\u307f'                # sumi
+$W_NIDO   = J '\uff08\u4e8c\u5ea6\u56de\u3057\u3066\u8fd4\u3089\u306a\u304b\u3063\u305f\uff09'   # (ran twice, nothing came back)
+$W_SOTO   = J '\u5916\u306e\u843d\u3061'    # soto no ochi (outside fall)
+
+$log  = Join-Path $Root 'nidaime-shigoto.log'
+$done = Join-Path $Root 'nidaime-done.txt'
+$lock = Join-Path $Root 'nidaime-shigoto.lock'
+if ($Slot -gt 0) { $lock = Join-Path $Root ('nidaime-slot-' + $Slot + '.lock') }   # w1111: one lock per worker
+$retry = Join-Path $Root 'nidaime-retry.txt'   # w1036: papers taken a second time
+$finF  = Join-Path $Root 'nidaime-fin.txt'     # w1111: kekka put by this machine
+$runD  = Join-Path $Root 'nidaime-run'         # w1111: nidaime-run\<name>.txt = a paper being run
+$slotOut = Join-Path $Root ('nidaime-slot-' + $Slot + '.out')
+$script:selfPath = $MyInvocation.MyCommand.Path   # w1111: the workers run this same file
+$tagS = $(if ($Slot -gt 0) { '[s' + $Slot + '] ' } else { '' })
+function Log([string]$m) {
+  # w1111: several processes write here; a sharing clash is tried again (never throws)
+  $l = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $tagS + $m + "`r`n"
+  for ($i = 0; $i -lt 5; $i++) { try { [IO.File]::AppendAllText($log, $l, $U8); return } catch { Start-Sleep -Milliseconds (50 + 50 * $i) } }
+}
+# w1111: one named mutex for the shared books (done / retry / fin / children / kept lists / end rows)
+$script:mxName = 'Local\NidaimeShigotoBook'; if ($env:NIDAIME_MUTEX) { $script:mxName = 'Local\' + $env:NIDAIME_MUTEX }
+$script:mx = $null; $script:mxDepth = 0
+function Enter-Book {
+  if ($script:mxDepth -gt 0) { $script:mxDepth++; return $true }
+  if (-not $script:mx) { $script:mx = New-Object System.Threading.Mutex($false, $script:mxName) }
+  $got = $false
+  try { $got = $script:mx.WaitOne(60000) } catch [System.Threading.AbandonedMutexException] { $got = $true }   # its holder died: ours now
+  if ($got) { $script:mxDepth = 1 } else { Log 'book: mutex not got in 60 s' }
+  return $got
+}
+function Exit-Book {
+  if ($script:mxDepth -le 0) { return }
+  $script:mxDepth--
+  if ($script:mxDepth -eq 0) { try { $script:mx.ReleaseMutex() } catch {} }
+}
+function Get-Lines([string]$f) { if (Test-Path -LiteralPath $f) { try { return @(Get-Content -LiteralPath $f -Encoding UTF8) } catch {} }; return @() }
+function Add-Line([string]$f, [string]$s) {
+  [void](Enter-Book)
+  try { for ($i = 0; $i -lt 5; $i++) { try { [IO.File]::AppendAllText($f, ($s + "`r`n"), $U8); break } catch { Start-Sleep -Milliseconds 100 } } } finally { Exit-Book }
+}
+# w1111: the mark of a paper being run. Alive = its process is there with the same start time.
+function Get-MarkPath([string]$n) { return (Join-Path $runD ($n + '.txt')) }
+function Get-StartTicks([int]$id) { try { $g = Get-Process -Id $id -ErrorAction Stop; $t = $g.StartTime.ToUniversalTime().Ticks; $g.Dispose(); return [long]$t } catch { return [long]0 } }
+function Test-LiveMark([string]$n) {
+  $mp = Get-MarkPath $n
+  if (-not (Test-Path -LiteralPath $mp)) { return $false }
+  # w1111 fix: a mark that can not be read or is short (empty, only \0) is alive only while it is new
+  #   (last written under 60 s ago: being written); older = dead, so the paper can be taken again
+  $f = @(); $bad = $false
+  try { $f = @(([IO.File]::ReadAllText($mp)).Trim([char]0, ' ', "`r", "`n") -split '\|') } catch { $bad = $true }
+  if (-not $bad -and ($f.Count -lt 2 -or -not $f[0] -or -not $f[1])) { $bad = $true }
+  if ($bad) {
+    $age = 0.0; try { $age = ((Get-Date).ToUniversalTime() - [IO.File]::GetLastWriteTimeUtc($mp)).TotalSeconds } catch { return $false }
+    return ($age -lt 60)
+  }
+  $id = 0; $tk = [long]0; try { $id = [int]$f[0]; $tk = [long]$f[1] } catch { return $false }
+  if ($id -eq $PID) { return $true }
+  $now = Get-StartTicks $id
+  return ($now -ne 0 -and $now -eq $tk)
+}
+function New-Mark([string]$n) {
+  # $true = this run holds the mark now. A left-over mark (its process gone) is taken over.
+  # w1111 fix: the look + take-over + CreateNew run under the book mutex (nests in a caller's hold)
+  if (-not (Enter-Book)) { return $false }
+  try {
+    if (-not (Test-Path -LiteralPath $runD)) { New-Item -ItemType Directory -Force -Path $runD | Out-Null }
+    $mp = Get-MarkPath $n
+    if (Test-Path -LiteralPath $mp) {
+      if (Test-LiveMark $n) { return $false }
+      Log ('mark left over, taken over: ' + $n); try { Remove-Item -LiteralPath $mp -Force -ErrorAction Stop } catch { return $false }
+    }
+    $me = Get-StartTicks $PID
+    try {
+      $fs = New-Object IO.FileStream($mp, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::Read)
+      $b = $U8.GetBytes([string]$PID + '|' + $me); $fs.Write($b, 0, $b.Length); $fs.Close(); return $true
+    } catch { return $false }
+  } finally { Exit-Book }
+}
+function Remove-MyMark([string]$n) {
+  if (-not $n) { return }
+  $mp = Get-MarkPath $n
+  try { $f = ([IO.File]::ReadAllText($mp)).Trim() -split '\|'; if ($f[0] -eq [string]$PID) { Remove-Item -LiteralPath $mp -Force -ErrorAction SilentlyContinue } } catch {}
+}
+
+# w1039: not WMI / CIM (a stuck CIM read can hold the exit); ComputerInfo reads it directly.
+#   Proof run only: env NIDAIME_FAKE_FREE_MB stands for the free memory. -1 = could not read.
+#   w1042c: the fake may be a list "400,450,700" read one value per call (the last one repeats).
+#   Every read also keeps the run's first and smallest value (for iki-log.tsv).
+$script:fakeIdx = 0; $script:freeStart = $null; $script:freeMin = $null
+function Get-FreeMb {
+  $v = -1
+  if ($env:NIDAIME_FAKE_FREE_FILE) {   # w1111 proof run: one number in a file, read on every call
+    try { $v = [int](([IO.File]::ReadAllText($env:NIDAIME_FAKE_FREE_FILE)).Trim()) } catch { $v = -1 }
+  } elseif ($env:NIDAIME_FAKE_FREE_MB) {
+    $l = @($env:NIDAIME_FAKE_FREE_MB -split ',')
+    $v = [int]$l[[Math]::Min($script:fakeIdx, $l.Count - 1)]; $script:fakeIdx++
+  } else {
+    try {
+      Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
+      $v = [int]([double](New-Object Microsoft.VisualBasic.Devices.ComputerInfo).AvailablePhysicalMemory / 1MB)
+    } catch { $v = -1 }
+  }
+  if ($v -ge 0) {
+    if ($null -eq $script:freeStart) { $script:freeStart = $v }
+    if ($null -eq $script:freeMin -or $v -lt $script:freeMin) { $script:freeMin = $v }
+    # w1042c fix 5: the run-cut timer writes the end row from these (it can not call this script)
+    try { [NidaimeCut2]::FreeStart = [int]$script:freeStart; [NidaimeCut2]::FreeMin = [int]$script:freeMin } catch {}
+  }
+  return $v
+}
+
+# ---- role: second machine only ----
+if (-not $SkipRole) {
+  $r = Join-Path $Root 'role.ps1'
+  if (-not (Test-Path -LiteralPath $r)) { exit 0 }
+  . $r
+  if (-not (Test-SecondMachine)) { exit 0 }
+}
+# ---- w1042 tashi 3-1: the whole run ends itself (ClaudeNidaime is IgnoreNew) ----
+#   Why: a run that stood still (18:36 take -> 19:54 timeout, lock 169 min) held the task, and the
+#   60-minute stale-lock rule only helps a NEW run, which IgnoreNew does not start while the old one
+#   holds the task. A .NET timer in this process (no extra powershell on the 4GB machine) fires after
+#   RunMaxMin: it writes "run-cut" to the log and a "run-cut" row to iki/iki-omosa.tsv, stops claude
+#   (its children started after claude first, deepest first, one at a time; never taskkill /T),
+#   lets go of the lock if it still holds this PID, and ends this process (exit code 3).
+#   w1042c fix 3: default 23 min, FIXED (before the task's own limit PT25M, so this timer, not the task,
+#   ends a run that stands still). The claude wait is min(TimeoutMin, time left - TailSec), and with
+#   under MinLeftSec left no paper is taken (not marked done).
+#   w1042c fix 5: the timer also adds an "end" row (13 columns, outcome run-cut) to iki/iki-log.tsv,
+#   with the first / smallest free memory copied into the class by every Get-FreeMb.
+#   The class is built once into iki/NidaimeCut2.dll (a new name: a NidaimeCut.dll of the 4th paper
+#   has no end row and is left as it is) and loaded after that.
+#   If it cannot be built or loaded, the run goes on as before (log: run-cut not armed).
+$runT0 = Get-Date
+$runSw = [Diagnostics.Stopwatch]::StartNew()
+$armSw = $runSw   # w1042c fix 3: time left is counted from the run-cut timer's start (set again right after Arm)
+$runMaxMs = $(if ($RunMaxSec -gt 0) { $RunMaxSec * 1000 } elseif ($RunMaxMin -gt 0) { $RunMaxMin * 60000 } else { 23 * 60000 })
+try {
+  $cdll = Join-Path $Root 'iki\NidaimeCut2.dll'
+  if (-not ('NidaimeCut2' -as [type]) -and (Test-Path -LiteralPath $cdll)) { try { Add-Type -Path $cdll -ErrorAction Stop } catch {} }
+  if (-not ('NidaimeCut2' -as [type])) {
+    $cdir = Join-Path $Root 'iki'; if (-not (Test-Path -LiteralPath $cdir)) { New-Item -ItemType Directory -Force -Path $cdir | Out-Null }
+    Add-Type -OutputAssembly $cdll -TypeDefinition @'
+using System; using System.IO; using System.Threading; using System.Diagnostics; using System.Collections.Generic; using System.Runtime.InteropServices;
+public static class NidaimeCut2 {
+  [StructLayout(LayoutKind.Sequential)] struct PBI { public IntPtr a; public IntPtr b; public IntPtr c; public IntPtr d; public IntPtr id; public IntPtr parent; }
+  [DllImport("ntdll.dll")] static extern int NtQueryInformationProcess(IntPtr h, int c, ref PBI p, int l, out int r);
+  static int Parent(Process p) { try { PBI b = new PBI(); int r; if (NtQueryInformationProcess(p.Handle, 0, ref b, Marshal.SizeOf(b), out r) != 0) return -1; return b.parent.ToInt32(); } catch { return -1; } }
+  static Timer t; static string logP, lockP, omP; static string shown;
+  public static volatile int Child = 0;
+  public static DateTime Since = DateTime.MinValue;
+  public static DateTime T0 = DateTime.Now;
+  public static volatile int FreeStart = -1;
+  public static volatile int FreeMin = -1;
+  static string ikiLogP, restP;
+  public static void Arm(int ms, string log, string lk, string om, string shownMin, string ikiLog, string restF) { logP = log; lockP = lk; omP = om; shown = shownMin; ikiLogP = ikiLog; restP = restF; T0 = DateTime.Now; t = new Timer(Fire, null, ms, Timeout.Infinite); }
+  static void W(string m) { try { File.AppendAllText(logP, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + m + "\r\n"); } catch {} }
+  static void Stop(int top) {
+    Process[] all = Process.GetProcesses();
+    var kids = new Dictionary<int, List<Process>>();
+    foreach (Process q in all) { if (q.Id == top) continue; int pp = Parent(q); if (pp <= 0) continue; DateTime st; try { st = q.StartTime; } catch { continue; } if (st < Since) continue; if (!kids.ContainsKey(pp)) kids[pp] = new List<Process>(); kids[pp].Add(q); }
+    var order = new List<Process>(); var lvl = new List<int> { top }; var seen = new HashSet<int> { top };
+    for (int d = 0; d < 20 && lvl.Count > 0; d++) { var nx = new List<int>(); foreach (int id in lvl) { if (!kids.ContainsKey(id)) continue; foreach (Process k in kids[id]) { if (seen.Add(k.Id)) { order.Add(k); nx.Add(k.Id); } } } lvl = nx; }
+    order.Reverse();
+    foreach (Process k in order) { if (k.ProcessName.ToLower() == "conhost") continue; try { k.Kill(); W("run-cut stopped " + k.ProcessName + " " + k.Id); } catch {} }
+    // the top too only if it started after Since (claude's id may have been used again by another process)
+    try { Process tp = Process.GetProcessById(top); if (tp.StartTime >= Since) { tp.Kill(); W("run-cut stopped claude " + top); } else { W("run-cut left pid " + top + " (started before this claude)"); } } catch {}
+  }
+  static void Fire(object o) {
+    int me = Process.GetCurrentProcess().Id;
+    W("run-cut after " + shown + ": this run ends itself (pid " + me + ")");
+    int c = Child; if (c > 0) Stop(c);
+    try { if (File.Exists(lockP) && File.ReadAllText(lockP).Trim() == me.ToString()) { File.Delete(lockP); W("run-cut let go of the lock"); } } catch {}
+    try {
+      double at = Math.Floor((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds);
+      double wall = Math.Floor((DateTime.Now - T0).TotalSeconds);
+      if (File.Exists(omP)) File.AppendAllText(omP, at + "\t" + DateTime.UtcNow.AddHours(9).ToString("yyyy-MM-ddTHH:mm:ss") + "+09:00\trun-cut\t\t\t\t" + wall + "\t\t" + me + "\n");
+    } catch {}
+    // w1042c fix 5: the same 13 columns as the script's end row (t free_mb loop paper claude_n matsu ms
+    //   stage free_start free_min run_min outcome rest_n), outcome run-cut
+    try {
+      if (File.Exists(ikiLogP)) {
+        string rn = ""; try { if (File.Exists(restP)) rn = File.ReadAllText(restP).Trim(); } catch {}
+        string rm = Math.Round((DateTime.Now - T0).TotalMinutes, 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        string[] er = { DateTime.UtcNow.AddHours(9).ToString("yyyy-MM-ddTHH:mm:ss") + "+09:00", "", "", "", "", "", "", "end",
+                        FreeStart >= 0 ? FreeStart.ToString() : "", FreeMin >= 0 ? FreeMin.ToString() : "", rm, "run-cut", rn };
+        File.AppendAllText(ikiLogP, String.Join("\t", er) + "\n");
+      }
+    } catch {}
+    Environment.Exit(3);
+  }
+}
+'@ -ErrorAction Stop
+    Add-Type -Path $cdll -ErrorAction Stop
+  }
+  [NidaimeCut2]::Arm([int]$runMaxMs, $log, $lock, (Join-Path $Root 'iki\iki-omosa.tsv'), ([string][int]($runMaxMs / 1000) + ' s'), (Join-Path $Root 'iki\iki-log.tsv'), (Join-Path $Root 'nidaime-rest.txt'))
+  $armSw = [Diagnostics.Stopwatch]::StartNew()
+} catch { Log ('run-cut not armed: ' + $_.Exception.Message) }
+
+# w1042: the "alive" sheet (iki/iki.json + iki/iki-log.tsv), script only, never stops this run
+#   w1111: the pool only (a worker's head would write the sheet 4 times at once)
+if ($Slot -eq 0) { try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root } catch {} }
+
+
+
+# ---- w1039 (7): outside fall ----
+$script:held = $null      # the paper this run marked in done / retry (set right after marking)
+$script:inSoto = $false
+function Remove-Name([string]$n) {
+  # take the exact name out of done and retry ('#soto <name>' lines stay: they are the count)
+  [void](Enter-Book)   # w1111
+  try {
+  foreach ($f in @($done, $retry)) {
+    if (-not (Test-Path -LiteralPath $f)) { continue }
+    $keep = @(Get-Content -LiteralPath $f -Encoding UTF8 | Where-Object { $_ -ne $n })
+    $body = ''; if ($keep.Count -gt 0) { $body = ($keep -join "`r`n") + "`r`n" }
+    [IO.File]::WriteAllText($f, $body, $U8)
+  }
+  } finally { Exit-Book }
+}
+function Soto-Ochi([string]$why, [switch]$NoCount) {
+  $n = $script:held
+  # w1039 (b): a usage limit is not one of the 3 outside falls: no '#soto' line, the name goes back
+  if ($n -and $NoCount) { $script:outcome = 'limit'; Log ('limit wait, not counted ' + $n + ': ' + $why); Remove-Name $n; exit 0 }
+  if (-not $n) { Log ('soto-ochi ' + $W_SOTO + ' (no paper held): ' + $why); exit 0 }
+  if ($script:inSoto) { Log ('soto-ochi ' + $W_SOTO + ' again while writing ochita ' + $n + ': ' + $why); Remove-Name $n; exit 0 }
+  $script:inSoto = $true
+  Add-Line $retry ('#soto ' + $n)   # w1111: under the mutex
+  $cnt = @(Get-Lines $retry | Where-Object { $_ -eq ('#soto ' + $n) }).Count
+  $script:outcome = 'soto'
+  Log ('soto-ochi ' + $W_SOTO + ' ' + $n + ' (' + $cnt + '/' + $SOTO_MAX + '): ' + $why)
+  if ($cnt -ge $SOTO_MAX) {
+    $t = '# kekka ' + $n + "`n`n" + (Get-Date -Format 'yyyy-MM-dd HH:mm') + ' / machine: second' + "`n`n" + $W_OCHITA + ': ' + $W_SOTO + ' x' + $cnt + ' (' + (Hide-Private $why) + ')' + "`n" + (Get-Partial $n)
+    if (Put-Text ('kekka/' + $n) $t ('kekka ' + $n)) { Log ('ochita soto ' + $n); exit 0 }
+    Log ('put-failed ochita-soto ' + $n)
+  }
+  Remove-Name $n
+  exit 0
+}
+function Hide-Private([string]$s) {
+  # w1039 (1042-2): mask the home path, user / machine name, mail and IP addresses
+  if (-not $s) { return '' }
+  $h = $env:USERPROFILE
+  if ($h) { foreach ($v in @($h, ($h -replace '\\', '/'), ($h -replace '\\', '\\'))) { $s = $s.Replace($v, '<home>') } }
+  $s = [regex]::Replace($s, '(?i)[A-Z]:[\\/]+Users[\\/]+[^\\/\s"'']+', '<home>')
+  foreach ($v in @($env:USERNAME, $env:COMPUTERNAME)) { if ($v -and $v.Length -ge 3) { $s = [regex]::Replace($s, ('(?i)\b' + [regex]::Escape($v) + '\b'), '<name>') } }
+  $s = [regex]::Replace($s, '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '<mail>')
+  $s = [regex]::Replace($s, '\b[0-9]{1,3}(\.[0-9]{1,3}){3}\b', '<addr>')
+  $s = [regex]::Replace($s, '(?i)\b([0-9a-f]{1,4}:){3,7}[0-9a-f]{1,4}\b', '<addr>')
+  return $s
+}
+function Get-TreeCpu([int]$top, [datetime]$since) {
+  # w1039b: CPU seconds of process $top and all its live children (parent PID, IkiPar as in
+  #   nidaime-iki.ps1: loaded there into this same process, else from iki/IkiPar.dll, else built).
+  #   Only processes started after $since are looked at (a reused PID is not a child).
+  if (-not ('IkiPar' -as [type])) {
+    $dll = Join-Path $Root 'iki\IkiPar.dll'
+    if (Test-Path -LiteralPath $dll) { try { Add-Type -Path $dll -ErrorAction Stop } catch {} }
+  }
+  if (-not ('IkiPar' -as [type])) {
+    # build it ONCE into the same iki/IkiPar.dll nidaime-iki.ps1 uses; later runs only load it
+    $idir = Join-Path $Root 'iki'
+    if (-not (Test-Path -LiteralPath $idir)) { New-Item -ItemType Directory -Force -Path $idir | Out-Null }
+    Add-Type -ErrorAction Stop -OutputAssembly $dll -TypeDefinition @'
+using System; using System.Runtime.InteropServices;
+public static class IkiPar {
+  [StructLayout(LayoutKind.Sequential)] struct PBI { public IntPtr a; public IntPtr b; public IntPtr c; public IntPtr d; public IntPtr id; public IntPtr parent; }
+  [DllImport("ntdll.dll")] static extern int NtQueryInformationProcess(IntPtr h, int c, ref PBI p, int l, out int r);
+  public static int Parent(IntPtr h) { PBI p = new PBI(); int r; if (NtQueryInformationProcess(h, 0, ref p, Marshal.SizeOf(p), out r) != 0) return -1; return p.parent.ToInt32(); }
+}
+'@
+    Add-Type -Path $dll -ErrorAction Stop
+  }
+  return (Get-Tree $top $since).Cpu
+}
+function Get-Tree([int]$top, [datetime]$since, [switch]$Keep) {
+  # w1039c: the children of $top that started after $since, in BFS order (parents before
+  #   children), and the CPU seconds of $top plus them. Every Process object is disposed,
+  #   except with -Keep: then the tree's own objects come back in .Procs (not disposed; the
+  #   caller kills them by these objects and disposes them after).
+  #   This run ($PID) and its parents (the black window, the task that started it) are never
+  #   in the list, even if a reused PID would make them look like children.
+  #   w1039d: a child must have started at or after its parent (a process that started after
+  #   $since but whose parent number was later reused by a tree member is not a child).
+  $all = @([Diagnostics.Process]::GetProcesses())
+  $mine = @{}
+  try {
+    $cur = $PID
+    for ($k = 0; $k -lt 16 -and $cur -gt 0 -and -not $mine.ContainsKey($cur); $k++) {
+      $mine[$cur] = $true
+      $cp = $all | Where-Object { $_.Id -eq $cur } | Select-Object -First 1
+      if (-not $cp) { break }
+      $nx = -1; try { $nx = [IkiPar]::Parent($cp.Handle) } catch { $nx = -1 }
+      $cur = $nx
+    }
+  } catch {}
+  $kids = @{}   # parent -> list of processes
+  $topP = $null; $seen = $null
+  try {
+    foreach ($q in $all) {
+      if ($q.Id -eq $top) { $topP = $q; continue }
+      if ($mine.ContainsKey($q.Id)) { continue }
+      try { if ($q.StartTime -lt $since) { continue } } catch { continue }
+      $pp = -1; try { $pp = [IkiPar]::Parent($q.Handle) } catch { continue }
+      if (-not $kids.ContainsKey($pp)) { $kids[$pp] = New-Object System.Collections.ArrayList }
+      [void]$kids[$pp].Add($q)
+    }
+    $sum = 0.0; $ids = New-Object System.Collections.ArrayList; $procs = New-Object System.Collections.ArrayList
+    $startOf = @{}   # id -> StartTime of the tree members
+    if ($topP) { try { $sum += $topP.TotalProcessorTime.TotalSeconds } catch {}; try { $startOf[$top] = $topP.StartTime } catch {} }
+    $todo = New-Object System.Collections.Queue; $todo.Enqueue($top); $seen = @{ $top = $true }
+    while ($todo.Count -gt 0) {
+      $id = $todo.Dequeue()
+      if (-not $kids.ContainsKey($id)) { continue }
+      foreach ($c in $kids[$id]) {
+        if ($seen.ContainsKey($c.Id)) { continue }
+        # w1039d: child StartTime >= parent StartTime, else the parent number was reused
+        $cs = $null; try { $cs = $c.StartTime } catch { continue }
+        if ($startOf.ContainsKey($id) -and $cs -lt $startOf[$id]) { continue }
+        $seen[$c.Id] = $true
+        $startOf[$c.Id] = $cs
+        try { $sum += $c.TotalProcessorTime.TotalSeconds } catch {}
+        [void]$ids.Add($c.Id); [void]$procs.Add($c)
+        $todo.Enqueue($c.Id)
+      }
+    }
+    return @{ Cpu = $sum; Ids = @($ids); Procs = @($procs) }
+  } finally {
+    foreach ($q in $all) {
+      if ($Keep -and $seen -and $seen.ContainsKey($q.Id) -and $q.Id -ne $top) { continue }   # kept for the caller
+      try { $q.Dispose() } catch {}
+    }
+  }
+}
+function Stop-Tree($p, [datetime]$since) {
+  # w1039c: cut claude and ONLY the children that started after $since, leaves first, one by
+  #   one (no taskkill /T: a reused PID would take old processes such as the black window);
+  #   the parent (Start-Process -PassThru) last.
+  #   w1039d: killed through the Process objects Get-Tree held open (-Keep), not by number, and
+  #   disposed only AFTER the kill: a number freed in between can not hit another process.
+  $procs = @()
+  try { $procs = @((Get-Tree $p.Id $since -Keep).Procs) } catch { Log ('tree list failed: ' + $_.Exception.Message) }
+  for ($k = $procs.Count - 1; $k -ge 0; $k--) {
+    try { if (-not $procs[$k].HasExited) { $procs[$k].Kill() } } catch {}
+  }
+  foreach ($q in $procs) { try { $q.Dispose() } catch {} }
+  if (-not $p.HasExited) { try { $p.Kill() } catch {} }
+  Log ('cut claude pid ' + $p.Id + ' and ' + $procs.Count + ' child(ren) started after ' + $since.ToString('HH:mm:ss'))
+}
+function Get-HeldFile([string]$dir) {
+  # w1111 fix (die): the first of prompt.txt / out.txt / err.txt of a job that some process still holds
+  #   ('' = none held). A worker that fell can leave its claude (and the claude's children) running:
+  #   they hold these files until they end (stdin / stdout / stderr).
+  foreach ($nm in @('prompt.txt', 'out.txt', 'err.txt')) {
+    $f = Join-Path $dir $nm
+    if (-not (Test-Path -LiteralPath $f)) { continue }
+    try { $fs = [IO.File]::Open($f, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None); $fs.Close() }
+    catch [System.IO.FileNotFoundException] { continue }
+    catch { return $nm }
+  }
+  return ''
+}
+function Give-Back([string]$n, [bool]$wasRetry) {
+  # w1111 fix (die): undo this run's claim of $n (the retry line of a retake, else the done line), so
+  #   the paper is taken again by a later worker / run and is never lost or called "ochita twice"
+  [void](Enter-Book)
+  try {
+    $f = $(if ($wasRetry) { $retry } else { $done })
+    if (Test-Path -LiteralPath $f) {
+      $keep = @(Get-Content -LiteralPath $f -Encoding UTF8 | Where-Object { $_ -ne $n })
+      $body = ''; if ($keep.Count -gt 0) { $body = ($keep -join "`r`n") + "`r`n" }
+      [IO.File]::WriteAllText($f, $body, $U8)
+    }
+  } finally { Exit-Book }
+}
+function Get-Tail([string]$s, [int]$n) { if (-not $s) { return '' }; if ($s.Length -le $n) { return $s }; return $s.Substring($s.Length - $n) }
+function Get-Partial([string]$n) {
+  # the partial.md of a paper (for the last "ochita"), or '' when there is none
+  $pf = Join-Path $Root ('nidaime-jobs\' + ($n -replace '\.md$','') + '\partial.md')
+  if (-not (Test-Path -LiteralPath $pf)) { return '' }
+  try { return "`n" + [IO.File]::ReadAllText($pf, $U8) } catch { return '' }
+}
+function Test-Soto([string]$a, [string]$b) {
+  # wide: the head shapes first, then any word of $SOTO_WORDS (only for a run that did not end
+  #   with exit 0 and an answer)
+  $h = Test-SotoHead $a $b; if ($h) { return $h }
+  foreach ($w in $SOTO_WORDS) { if ($a -match ('(?i)' + $w) -or $b -match ('(?i)' + $w)) { return $w } }
+  return ''
+}
+function Test-SotoHead([string]$a, [string]$b) {
+  # narrow: the fixed failure shapes at the head of the text
+  foreach ($x in @($a, $b)) { if ($x -match $SOTO_HEAD) { return 'head: ' + $Matches[1] } }
+  return ''
+}
+
+# ---- w1038: cut by time (w1039: a cut is an outside fall) ----
+# A CIM read runs in its own runspace (same process, no new powershell on the 4GB machine).
+# Returns what the block returned, or $null when it threw. Not back after CutSec s -> CUT, exit.
+function Invoke-CimCut([string]$what, [string]$code) {
+  Log ($what + ' begin (cut after ' + $CutSec + ' s)')
+  if ($env:NIDAIME_FAKE_CIM_SEC) { $code = 'Start-Sleep -Seconds ' + [int]$env:NIDAIME_FAKE_CIM_SEC + '; ' + $code }
+  $ps = [powershell]::Create()
+  [void]$ps.AddScript($code)
+  $h = $ps.BeginInvoke()
+  if (-not $h.AsyncWaitHandle.WaitOne($CutSec * 1000)) {
+    Log ($what + ' CUT after ' + $CutSec + ' s: this run does nothing more')
+    try { [void]$ps.BeginStop($null, $null) } catch {}
+    # w1042c fix 5: the boot-time read is outside the try / finally, so the end row is written here
+    #   (End-Row writes once per run, so a call inside the try does not give two rows)
+    $script:outcome = 'cim-cut'; End-Row
+    Soto-Ochi ($what + ' CUT after ' + $CutSec + ' s')
+  }
+  $o = $null
+  try { $o = @($ps.EndInvoke($h)) } catch { $o = $null }
+  $bad = $ps.HadErrors
+  $ps.Dispose()
+  if ($null -eq $o -or $o.Count -eq 0 -or $bad) { Log ($what + ' done (no value)'); return $null }
+  Log ($what + ' done')
+  return $o[0]
+}
+# w1042c (tashi 7-6): name lookup and TCP connect of the API host, each in its own runspace cut at
+#   20 s (same shape as Invoke-CimCut). Proof run: env NIDAIME_NET_HOST stands for the host.
+function Measure-Net {
+  $hostN = 'api.github.com'; if ($env:NIDAIME_NET_HOST) { $hostN = $env:NIDAIME_NET_HOST }
+  $code = '$h = "' + $hostN + '"; $sw = [Diagnostics.Stopwatch]::StartNew(); $a = $null; try { $a = [Net.Dns]::GetHostAddresses($h) } catch { }; $d = $sw.ElapsedMilliseconds; ' +
+          'if (-not $a) { return "dns fail " + $d + " ms" }; $sw.Restart(); $t = New-Object Net.Sockets.TcpClient; $ok = $false; ' +
+          'try { $ok = $t.ConnectAsync($a[0], 443).Wait(20000) } catch { }; $c = $sw.ElapsedMilliseconds; try { $t.Close() } catch { }; ' +
+          'return ("dns " + $d + " ms, tcp " + $(if ($ok) { [string]$c + " ms" } else { "fail " + $c + " ms" }))'
+  try {
+    $ps = [powershell]::Create(); [void]$ps.AddScript($code); $h = $ps.BeginInvoke()
+    if (-not $h.AsyncWaitHandle.WaitOne(45000)) { try { [void]$ps.BeginStop($null, $null) } catch {}; return 'dns+tcp not back in 45 s' }
+    $o = @($ps.EndInvoke($h)); $ps.Dispose()
+    if ($o.Count -gt 0) { return [string]$o[0] } else { return 'dns+tcp no value' }
+  } catch { return ('dns+tcp not measured: ' + $_.Exception.Message) }
+}
+# A gh call runs as its own process with stdout / stderr in files. Returns @{ Code; Out; Err }.
+# Not back after GhSec s -> killed, CUT, exit.
+function Invoke-GhCut([string]$what, [string[]]$a) {
+  Log ($what + ' begin (cut after ' + $GhSec + ' s)')
+  $q = @($a | ForEach-Object { if ($_ -match '[\s"]') { '"' + ($_ -replace '"', '\"') + '"' } else { $_ } })
+  if ($env:NIDAIME_FAKE_GH) {   # proof run only: a ps1 stands for gh
+    $ghFile = 'powershell.exe'; $q = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $env:NIDAIME_FAKE_GH) + $q
+  } else {
+    $gh = Get-Command gh -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $gh) { Log ($what + ' gh not found'); return @{ Code = 1; Out = @(); Err = 'gh not found' } }
+    $ghFile = $gh.Source
+  }
+  # nidaime-gh.out / .err are left in place (not removed): the next call overwrites them, and the
+  #   last pair shows what gh said when a run stood still or fell.
+  $oF = Join-Path $Root 'nidaime-gh.out'; $eF = Join-Path $Root 'nidaime-gh.err'
+  if ($Slot -gt 0) { $oF = Join-Path $Root ('nidaime-gh-' + $Slot + '.out'); $eF = Join-Path $Root ('nidaime-gh-' + $Slot + '.err') }   # w1111
+  # w1042c (tashi 7-6): the FIRST gh of a run was slow (23:35 cut at 120 s, 23:43 112 s, the next one
+  #   2 s). Its time is split: name lookup (DNS) and TCP connect of the API host, measured right
+  #   before it (each cut at 20 s, no WMI), the process start (spawn) and the whole call.
+  $first = -not $script:ghSeen; $script:ghSeen = $true
+  $net = ''
+  if ($first) { $net = Measure-Net }
+  $swg = [Diagnostics.Stopwatch]::StartNew()
+  $p = Start-Process -FilePath $ghFile -ArgumentList $q -NoNewWindow -PassThru `
+       -RedirectStandardOutput $oF -RedirectStandardError $eF
+  $null = $p.Handle   # keep the handle, or ExitCode comes back empty
+  $spawnMs = $swg.ElapsedMilliseconds
+  if (-not $p.WaitForExit($GhSec * 1000)) {
+    try { $p.Kill() } catch {}
+    if ($first) { Log ('gh-split ' + $what + ': ' + $net + ', spawn ' + $spawnMs + ' ms, whole call CUT at ' + $swg.ElapsedMilliseconds + ' ms') }
+    if ($script:ghSoft) {
+      # w1042c (tashi 7-7/8): a listing / alive-sheet put that is cut does not end the run
+      Log ($what + ' CUT after ' + $GhSec + ' s (soft: the run goes on)')
+      return @{ Code = -9; Out = @(); Err = 'CUT'; Cut = $true }
+    }
+    Log ($what + ' CUT after ' + $GhSec + ' s: this run does nothing more')
+    Soto-Ochi ($what + ' CUT after ' + $GhSec + ' s')
+  }
+  $p.WaitForExit()
+  if ($first) { Log ('gh-split ' + $what + ': ' + $net + ', spawn ' + $spawnMs + ' ms, whole call ' + $swg.ElapsedMilliseconds + ' ms') }
+  $out = ''; $err = ''
+  try { $out = [IO.File]::ReadAllText($oF, $U8) } catch {}
+  try { $err = [IO.File]::ReadAllText($eF, $U8) } catch {}
+  Log ($what + ' done (exit ' + $p.ExitCode + ')')
+  # w1042 tashi 5-1: a gh that fell leaves its exit code, the free memory and the head of err (masked),
+  #   so a fall from low memory can be told from a network fall
+  if ($p.ExitCode -ne 0) {
+    $eh = (Hide-Private $err) -replace "[`r`n`t]+", ' '
+    if ($eh.Length -gt 200) { $eh = $eh.Substring(0, 200) }
+    Log ($what + ' fell: exit ' + $p.ExitCode + ', free ' + (Get-FreeMb) + 'MB, err: ' + $(if ($eh.Trim()) { $eh.Trim() } else { '(empty)' }))
+  }
+  return @{ Code = $p.ExitCode; Out = @($out -split "`r?`n" | Where-Object { $_ }); Err = $err }
+}
+
+# ---- branch access: real = gh api contents on branch nidaime / fake = a folder ----
+# Returns an array (possibly empty, kept by the leading comma) or $null when the listing failed.
+function Get-Names([string]$dir) {
+  if ($FakeBranch) {
+    if (Test-Path -LiteralPath (Join-Path $FakeBranch ($dir + '.fail'))) { return $null }
+    $p = Join-Path $FakeBranch $dir
+    if (-not (Test-Path -LiteralPath $p)) { return ,@() }
+    return ,@(Get-ChildItem -LiteralPath $p -File | ForEach-Object { $_.Name })
+  }
+  $g = Invoke-GhCut ('gh list ' + $dir) @('api', ('repos/' + $Repo + '/contents/' + $dir + '?ref=' + $Branch), '--jq', '.[].name')
+  if ($g.Code -ne 0) {
+    if ($g.Err -match 'Not Found|HTTP 404') { return ,@() }   # folder not made yet = empty
+    return $null
+  }
+  return ,@($g.Out | Where-Object { $_ })
+}
+function Get-Text([string]$path) {
+  if ($FakeBranch) { return [IO.File]::ReadAllText((Join-Path $FakeBranch $path), $U8) }
+  $g = Invoke-GhCut ('gh read ' + $path) @('api', ('repos/' + $Repo + '/contents/' + $path + '?ref=' + $Branch), '--jq', '.content')
+  if ($g.Code -ne 0) { return $null }
+  return $U8.GetString([Convert]::FromBase64String((($g.Out -join '') -replace '\s','')))
+}
+function Put-Text([string]$path, [string]$text, [string]$msg) {
+  if ($FakeBranch) {
+    $p = Join-Path $FakeBranch $path
+    $d = Split-Path -Parent $p
+    if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
+    if (Test-Path -LiteralPath $p) { Log ('put overwrites existing ' + $path) }   # stands for the sha path below
+    [IO.File]::WriteAllText($p, $text, $U8)
+    if ($path -like 'kekka/*') { Add-Line $finF ($path.Substring(6)) }   # w1111
+    return $true
+  }
+  # GET the sha first: if the file is already there (e.g. claude put it), overwrite WITH the sha,
+  # so the script's own record (ochita / sumi) always lands.
+  # w1111: two workers putting at once can meet on the branch head (409 / conflict): try again, 3 times
+  $tmp = Join-Path $Root 'nidaime-put.json'
+  if ($Slot -gt 0) { $tmp = Join-Path $Root ('nidaime-put-' + $Slot + '.json') }
+  $ok = $false
+  for ($try = 1; $try -le 3 -and -not $ok; $try++) {
+    $g = Invoke-GhCut ('gh sha ' + $path) @('api', ('repos/' + $Repo + '/contents/' + $path + '?ref=' + $Branch), '--jq', '.sha')
+    $sha = $g.Out; if ($g.Code -ne 0) { $sha = '' }
+    $obj = @{ message = $msg; branch = $Branch; content = [Convert]::ToBase64String($U8.GetBytes($text)) }
+    $sha = (($sha -join '') -replace '\s','')
+    if ($sha) { $obj.sha = $sha; Log ('put overwrites existing ' + $path) }
+    $body = $obj | ConvertTo-Json -Compress
+    [IO.File]::WriteAllText($tmp, $body, $U8)
+    $g = Invoke-GhCut ('gh put ' + $path) @('api', '-X', 'PUT', ('repos/' + $Repo + '/contents/' + $path), '--input', $tmp)
+    $ok = ($g.Code -eq 0)
+    Remove-Item -LiteralPath $tmp -ErrorAction SilentlyContinue
+    if (-not $ok) {
+      if (([string]$g.Err) -match '(?i)\b409\b|conflict|does not match|is at [0-9a-f]+ but expected') { Log ('put met another put (' + $try + '/3): ' + $path); Start-Sleep -Milliseconds (1500 + (Get-Random -Maximum 3000)) }
+      else { break }
+    }
+  }
+  if ($ok -and $path -like 'kekka/*') { Add-Line $finF ($path.Substring(6)) }   # w1111: a kekka put by this machine
+  return $ok
+}
+
+# w1042: put iki/iki.json and iki/iki-log.tsv (only its header + last 500 lines) on branch nidaime
+#   w1042c (tashi 7-8): soft (a cut does not end the run). The rows stay in the local iki-log.tsv, so a
+#   put that failed is carried by the next put that goes through (it sends the last 500 rows);
+#   iki/iki-pending.txt counts the puts that did not go through since the last good one.
+function Push-Iki {
+  if ($Slot -gt 0) { return }   # w1111: the pool puts the sheet, workers do not
+  $ij =Join-Path $Root 'iki\iki.json'; $il = Join-Path $Root 'iki\iki-log.tsv'; $pf = Join-Path $Root 'iki\iki-pending.txt'
+  $pend = 0; if (Test-Path -LiteralPath $pf) { try { $pend = [int](([IO.File]::ReadAllText($pf)).Trim()) } catch { $pend = 0 } }
+  $script:ghSoft = $true
+  $okAll = $true
+  try {
+    if (Test-Path -LiteralPath $ij) {
+      $t = ''; try { $t = [IO.File]::ReadAllText($ij, $U8) } catch { $t = '' }
+      if ($t) { if (Put-Text 'iki/iki.json' $t 'iki') { Log 'put iki/iki.json' } else { $okAll = $false; Log 'put-failed iki/iki.json' } }
+    }
+    if ($okAll -and (Test-Path -LiteralPath $il)) {
+      $ls = @()
+      try { $ls = @(Get-Content -LiteralPath $il -Encoding UTF8 -TotalCount 1) + @(Get-Content -LiteralPath $il -Encoding UTF8 -Tail 500) } catch { $ls = @() }
+      if ($ls.Count -gt 1 -and $ls[1] -eq $ls[0]) { $ls = @($ls | Select-Object -Skip 1) }   # short file: header read twice
+      if ($ls.Count -gt 0) {
+        if (Put-Text 'iki/iki-log.tsv' (($ls -join "`n") + "`n") 'iki') { Log ('put iki/iki-log.tsv (' + ($ls.Count - 1) + ' rows' + $(if ($pend -gt 0) { ', carries ' + $pend + ' put(s) that did not go through' } else { '' }) + ')') }
+        else { $okAll = $false; Log 'put-failed iki/iki-log.tsv' }
+      }
+    }
+  } finally { $script:ghSoft = $false }
+  try { [IO.File]::WriteAllText($pf, [string]$(if ($okAll) { 0 } else { $pend + 1 }), $U8) } catch {}
+}
+
+# ---- w1042c (tashi 6): low memory does not stop the work at once ----
+#   The user (23:41): stopping at once for low memory leaves no work done. So, before any gh call:
+#   (2) make room first: close ONLY (a) Edge when NO Edge process has a window (as kekka/0018) and
+#       (b) this script's own left-over claude -p (recorded in nidaime-children.txt with its start
+#       time) whose runner (the run that started it) is gone, with its children started after it.
+#       Never: the black window, the remote screen, Defender, McAfee, anything with a window, any
+#       claude not recorded here (a name list below refuses them even if a record pointed at them).
+#   (3) measure again: MEM_WAIT_N times, MEM_WAIT_SEC apart. Back over the gate -> the whole list.
+#       Not back but over MEM_HARD_MB -> light papers only (first lines hold <!-- karui --> or
+#       <!-- yomu-dake -->; any other paper counts heavy and waits in the list, the list goes on).
+#       Why this mark: yomu-dake already means "only read and write the answer", and the first
+#       machine writes it; an unmarked paper may do more, so it is the safe side to call it heavy.
+#   (5) under MEM_HARD_MB even after that: make room and measure again (MEM_ROUNDS rounds in this run,
+#       not the next 10-minute run). Still under: "rest", nidaime-rest.txt counts rests in a row (0
+#       again when a paper is taken); iki.json shows it.
+#   (4) the numbers are the lines below; nidaime-mem.txt (one line "gate=500 hard=250") overrides them,
+#       so they can be lowered to what iki-log.tsv shows without touching this script.
+#   (tashi 9-2) a swing of a few MB around the gate (00:2x: 605 MB at the head, 598 MB after the lists)
+#       does not change anything: free memory counts as "over the gate" from MEM_GATE_MB - MEM_SLACK_MB.
+#       The rest rule (under MEM_HARD_MB after MEM_ROUNDS rounds) is not changed by this.
+#   (tashi 9-1) a run that rests still writes and puts the alive sheet (see Rest-Now): it uses gh only,
+#       never claude.
+$MEM_GATE_MB = 600
+$MEM_HARD_MB = 250
+$MEM_SLACK_MB = 30
+$MEM_WAIT_N = 3
+$MEM_ROUNDS = 2
+$MEM_SLOT_MB = 1000   # w1111: free MB kept for each worker already running before one more starts
+                      #   (the biggest drop in one paper on the 4 GB machine was 583 MB, 12-25 08:52)
+$memF = Join-Path $Root 'nidaime-mem.txt'
+if (Test-Path -LiteralPath $memF) {
+  try {
+    $ml = [IO.File]::ReadAllText($memF)
+    if ($ml -match 'gate\s*=\s*([0-9]+)') { $MEM_GATE_MB = [int]$Matches[1] }
+    if ($ml -match 'hard\s*=\s*([0-9]+)') { $MEM_HARD_MB = [int]$Matches[1] }
+    if ($ml -match 'slack\s*=\s*([0-9]+)') { $MEM_SLACK_MB = [int]$Matches[1] }
+    if ($ml -match 'slot\s*=\s*([0-9]+)') { $MEM_SLOT_MB = [int]$Matches[1] }
+  } catch {}
+}
+$MEM_OK_MB = $MEM_GATE_MB - $MEM_SLACK_MB   # "over the gate" from here (570 with the defaults)
+$kidsF = Join-Path $Root 'nidaime-children.txt'
+$restF = Join-Path $Root 'nidaime-rest.txt'
+$script:outcome = 'none'; $script:mode = 'full'
+function Get-RestN { if (Test-Path -LiteralPath $restF) { try { return [int](([IO.File]::ReadAllText($restF)).Trim()) } catch {} }; return 0 }
+function Set-RestN([int]$n) { try { [IO.File]::WriteAllText($restF, [string]$n, $U8) } catch {} }
+function Get-Procs {
+  # [pscustomobject]{ Id; Ppid; Name; Win (has a window); Ticks (start, UTC ticks or 0); Sess (session id) }
+  if ($env:NIDAIME_FAKE_PROCS) { $fj = ConvertFrom-Json ([IO.File]::ReadAllText($env:NIDAIME_FAKE_PROCS, $U8)); return ,@($fj) }
+  try { [void](Get-TreeCpu $PID (Get-Date)) } catch {}   # loads IkiPar
+  $o = @()
+  foreach ($p in [Diagnostics.Process]::GetProcesses()) {
+    $pp = -1; try { $pp = [IkiPar]::Parent($p.Handle) } catch { $pp = -1 }
+    $tk = 0; try { $tk = $p.StartTime.ToUniversalTime().Ticks } catch { $tk = 0 }
+    $w = $false; try { $w = ($p.MainWindowHandle -ne [IntPtr]::Zero) } catch { }
+    $se = -1; try { $se = $p.SessionId } catch { $se = -1 }
+    $o += [pscustomobject]@{ Id = $p.Id; Ppid = $pp; Name = $p.ProcessName; Win = $w; Ticks = $tk; Sess = $se }
+  }
+  return ,$o
+}
+function Get-MySess {
+  # w1042c fix 2c: the session this run is in (proof run: env NIDAIME_FAKE_SESSION)
+  if ($env:NIDAIME_FAKE_SESSION) { return [int]$env:NIDAIME_FAKE_SESSION }
+  try { return [Diagnostics.Process]::GetCurrentProcess().SessionId } catch { return -2 }
+}
+function Get-NowTicks([int]$id) {
+  # w1042c fix 2b: the start time of process $id RIGHT NOW (UTC ticks), 0 = gone / not readable.
+  #   Proof run: env NIDAIME_FAKE_PROCS_NOW (a second fake list = the machine at stop time), else the
+  #   fake list itself.
+  if ($env:NIDAIME_FAKE_PROCS) {
+    $nf = $env:NIDAIME_FAKE_PROCS; if ($env:NIDAIME_FAKE_PROCS_NOW) { $nf = $env:NIDAIME_FAKE_PROCS_NOW }
+    $fj = ConvertFrom-Json ([IO.File]::ReadAllText($nf, $U8)); $l = @($fj)
+    $hit = @($l | Where-Object { [int]$_.Id -eq $id }); if ($hit.Count -gt 0) { return [long]$hit[0].Ticks } else { return 0 }
+  }
+  try { $g = Get-Process -Id $id -ErrorAction Stop; return [long]$g.StartTime.ToUniversalTime().Ticks } catch { return 0 }
+}
+$NEVER = '(?i)^(cmd|conhost|powershell|pwsh|wscript|explorer|dwm|csrss|winlogon|lsass|services|svchost|msmpeng|nissrv|mpdefendercoreservice|securityhealth.*|remoting.*|mc.*|mfe.*|mmsshost|modulecoreservice|.*mcafee.*)$'
+function Stop-One($q, [string]$why) {
+  if ($q.Id -eq $PID -or $q.Id -le 4) { return $false }
+  if ([string]$q.Name -match $NEVER) { Log ('room: refused ' + $q.Name + ':' + $q.Id + ' (never closed)'); return $false }
+  # w1042c fix 2b: right before the stop, the process must still have the start time seen in the list
+  #   (a number used again by another process in between is not closed)
+  $nt = Get-NowTicks ([int]$q.Id)
+  if ([long]$q.Ticks -le 0 -or $nt -ne [long]$q.Ticks) { Log ('room: left ' + $q.Name + ':' + $q.Id + ' (start time changed or gone: ' + $q.Ticks + ' -> ' + $nt + ')'); return $false }
+  if ($env:NIDAIME_FAKE_PROCS) { Log ('room: (fake) would stop ' + $q.Name + ':' + $q.Id + ' ' + $why); return $true }
+  try { Stop-Process -Id $q.Id -Force -ErrorAction Stop; Log ('room: stopped ' + $q.Name + ':' + $q.Id + ' ' + $why); return $true } catch { return $false }
+}
+function Make-Room([switch]$LeftOnly) {
+  # -LeftOnly (w1042c fix 3): only (b), the left-over claude -p, whatever the free memory is
+  $ps = Get-Procs; $n = 0
+  $alive = @{}; foreach ($q in $ps) { $alive[[int]$q.Id] = $q }
+  # (a) Edge without any window, in THIS run's session only (w1042c fix 2c: a task started in another
+  #     session sees the user's Edge with MainWindowHandle 0 too, so other sessions are never touched)
+  $mySess = Get-MySess
+  $edgeAll = @($ps | Where-Object { $_.Name -eq 'msedge' })
+  $edge = @($edgeAll | Where-Object { $null -ne $_.Sess -and [int]$_.Sess -eq $mySess })
+  if ($LeftOnly) { $edge = @() }
+  elseif ($edgeAll.Count -gt $edge.Count) { Log ('room: ' + ($edgeAll.Count - $edge.Count) + ' edge process(es) in another session, left alone') }
+  if ($edge.Count -gt 0) {
+    if (@($edge | Where-Object { $_.Win }).Count -gt 0) { Log ('room: edge has a window (' + $edge.Count + ' processes), left alone') }
+    else {
+      $ids = @{}; foreach ($q in $edge) { $ids[[int]$q.Id] = 1 }
+      $kids = @($edge | Where-Object { $ids.ContainsKey([int]$_.Ppid) }); $tops = @($edge | Where-Object { -not $ids.ContainsKey([int]$_.Ppid) })
+      foreach ($q in @($kids + $tops)) { if (Stop-One $q '(edge, no window)') { $n++ } }
+    }
+  }
+  # (b) own left-over claude -p: "claudePid|claudeTicks|runnerPid|runnerTicks" per line
+  #   w1111: read and written again under the mutex (workers add lines at the same time)
+  [void](Enter-Book)
+  try {
+  if (Test-Path -LiteralPath $kidsF) {
+    $keep = @()
+    foreach ($l in @(Get-Content -LiteralPath $kidsF -Encoding UTF8)) {
+      $f = $l -split '\|'; if ($f.Count -lt 4) { continue }
+      $c = $alive[[int]$f[0]]
+      if (-not $c -or [string]$c.Ticks -ne $f[1]) { continue }            # gone (or the id is someone else now): drop the line
+      $r = $alive[[int]$f[2]]
+      if ($r -and [string]$r.Ticks -eq $f[3]) { $keep += $l; continue }   # its run is still there: not a left-over
+      if ([string]$c.Name -ne 'claude' -or $c.Win) { $keep += $l; continue }
+      # its children started after it, deepest first, then the claude
+      $order = @(); $lvl = @($c); $seen = @{ [int]$c.Id = 1 }
+      for ($d = 0; $d -lt 20 -and $lvl.Count -gt 0; $d++) {
+        $nx = @()
+        # w1042c fix 2a: a child must have started at or after ITS parent $x (as Get-Tree, w1039d)
+        foreach ($x in $lvl) { foreach ($k in @($ps | Where-Object { $_.Ppid -eq $x.Id -and [long]$_.Ticks -ge [long]$x.Ticks -and -not $seen.ContainsKey([int]$_.Id) })) { $seen[[int]$k.Id] = 1; $nx += $k; $order = @($k) + $order } }
+        $lvl = $nx
+      }
+      foreach ($k in $order) { if ($k.Win) { continue }; if (Stop-One $k '(child of a left-over claude -p)') { $n++ } }
+      if (Stop-One $c '(left-over claude -p, its run is gone)') { $n++ }
+    }
+    try { [IO.File]::WriteAllText($kidsF, $(if ($keep.Count -gt 0) { ($keep -join "`r`n") + "`r`n" } else { '' }), $U8) } catch {}
+  }
+  } finally { Exit-Book }
+  Log ('room: ' + $n + ' process(es) closed' + $(if ($LeftOnly) { ' (left-over claude -p only)' } else { '' }))
+}
+function Wait-Mem([int]$line = $MEM_OK_MB) {
+  $m = Get-FreeMb
+  for ($i = 1; $i -le $MEM_WAIT_N -and $m -lt $line; $i++) {
+    if ($MemWaitSec -gt 0) { Start-Sleep -Seconds $MemWaitSec }
+    $m = Get-FreeMb
+    Log ('free-mem again ' + $m + 'MB (' + $i + '/' + $MEM_WAIT_N + ')')
+  }
+  return $m
+}
+function Add-KeptKekka([string]$n) {
+  # w1111: also nidaime-fin.txt (kekka put by this machine), both under the mutex
+  $f = Join-Path $Root 'nidaime-list-kekka.txt'
+  if (Test-Path -LiteralPath $f) { Add-Line $f $n }
+  Add-Line $finF $n
+}
+function Is-Light([string]$t) {
+  if (-not $t) { return $false }
+  $top = (@($t -split "`r?`n" | Select-Object -First 3) -join ' ')
+  return ($top -match '<!--\s*(karui|yomu-dake)\s*-->')
+}
+$script:endDone = $false
+function End-Row {
+  if ($script:endDone) { return }; $script:endDone = $true   # one end row per run
+  # w1111: a worker writes its outcome for the pool first (one line: outcome|paper|minutes|free_min)
+  if ($Slot -gt 0) { try { [IO.File]::WriteAllText($slotOut, ($script:outcome + '|' + $script:held + '|' + [Math]::Round(((Get-Date) - $runT0).TotalMinutes, 2).ToString([Globalization.CultureInfo]::InvariantCulture) + '|' + $(if ($null -ne $script:freeMin) { $script:freeMin } else { -1 })), $U8) } catch {} }
+  # w1111: end rows of several workers: one at a time
+  [void](Enter-Book)
+  try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Stage end -RunWallS ((Get-Date) - $runT0).TotalSeconds -RunSwS $runSw.Elapsed.TotalSeconds -FreeStart $(if ($null -ne $script:freeStart) { $script:freeStart } else { -1 }) -FreeMin $(if ($null -ne $script:freeMin) { $script:freeMin } else { -1 }) -Outcome $script:outcome -RestN (Get-RestN) } catch {} finally { Exit-Book }
+}
+function Rest-Now([string]$why) {
+  $rn = (Get-RestN) + 1; Set-RestN $rn
+  $script:outcome = 'rest'
+  Log ('rest ' + $why + ' (rests in a row: ' + $rn + ')')
+  # w1042c fix 1b: the alive sheet was written before this rest (rest_n one behind) and a resting run
+  #   called no gh, so the branch kept an old sheet: write it again now and put it (soft; a put that
+  #   does not go through is counted in iki/iki-pending.txt and carried by the next good one)
+  #   w1111: the pool writes and puts the sheet; a worker that rests tells the pool by its .out line
+  if ($Slot -eq 0) {
+    try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Stage rest } catch {}
+    Push-Iki
+  }
+}
+# ---- w1111: the pool (Slot 0) ----
+$heiF = Join-Path $Root 'nidaime-heiretsu.txt'; $heiT = Join-Path $Root 'nidaime-heiretsu.tsv'
+function Get-SlotN {
+  $n = $StartSlots
+  if (Test-Path -LiteralPath $heiF) { try { if (([IO.File]::ReadAllText($heiF)) -match 'n\s*=\s*([0-9]+)') { $n = [int]$Matches[1] } } catch {} }
+  return [int][Math]::Max(1, [Math]::Min($MaxSlots, $n))
+}
+function Test-SlotFree([int]$k) {
+  $lf = Join-Path $Root ('nidaime-slot-' + $k + '.lock')
+  if (-not (Test-Path -LiteralPath $lf)) { return $true }
+  try {
+    $o = ([IO.File]::ReadAllText($lf)).Trim()
+    if (((Get-Date) - (Get-Item -LiteralPath $lf).LastWriteTime).TotalMinutes -ge 60) { return $true }
+    if ($o -match '^[0-9]+$' -and (Get-Process -Id ([int]$o) -ErrorAction SilentlyContinue)) { return $false }
+  } catch { return $false }
+  return $true
+}
+function Get-MarkPids {
+  $s = @{}
+  if (Test-Path -LiteralPath $runD) { foreach ($f in @(Get-ChildItem -LiteralPath $runD -File -ErrorAction SilentlyContinue)) { try { $s[(([IO.File]::ReadAllText($f.FullName)).Trim() -split '\|')[0]] = 1 } catch {} } }
+  return $s
+}
+function Count-Waiting($papers, $results, [bool]$fromKept) {
+  $fl = Get-Lines $finF; $dl = Get-Lines $done; $rl = Get-Lines $retry; $c = 0
+  foreach ($n in @($papers | Where-Object { $_ -like '*.md' })) {
+    if ($results -contains $n -or $fl -contains $n) { continue }
+    if ($fromKept -and ($dl -contains $n -or $rl -contains $n)) { continue }
+    if (Test-LiveMark $n) { continue }
+    $c++
+  }
+  return $c
+}
+function Quote-Args([object[]]$a) { return @($a | ForEach-Object { $s = [string]$_; if ($s -match '[\s"]' -or $s -eq '') { '"' + ($s -replace '"', '\"') + '"' } else { $s } }) }
+function Run-Pool($papers, $results, [bool]$fromKept) {
+  $N = Get-SlotN; $n0 = $N
+  $wait = Count-Waiting $papers $results $fromKept
+  if ($wait -eq 0) { Set-RestN 0; Log 'pool: no paper waiting'; return }
+  Log ('pool: ' + $wait + ' paper(s) waiting, up to ' + $N + ' at once (max ' + $MaxSlots + ', slot ' + $MEM_SLOT_MB + ' MB)')
+  try { [void](Get-TreeCpu $PID (Get-Date)) } catch {}   # builds iki\IkiPar.dll once here, so two workers never build it at the same time
+  $ws = @{}; $outs = @(); $launched = 0; $squeeze = $false; $stop = $false; $stopWhy = ''; $memHeld = 0; $atFull = $false
+  $freeMinRun = Get-FreeMb; $lastList = Get-Date; $poolSw = [Diagnostics.Stopwatch]::StartNew(); $maxAtOnce = 0
+  while ($true) {
+    foreach ($k in @($ws.Keys)) {
+      $w = $ws[$k]
+      if (-not $w.P.HasExited) { continue }
+      $code = -1; try { $code = $w.P.ExitCode } catch {}
+      $line = ''; try { $line = ([IO.File]::ReadAllText((Join-Path $Root ('nidaime-slot-' + $k + '.out')))).Trim() } catch {}
+      $f = @($line -split '\|')
+      $o = $f[0]
+      if ($o -eq 'started' -or -not $o) { $o = $(if ($code -eq 0) { 'none' } elseif ($code -eq 3) { 'run-cut' } else { 'died' }) }
+      $mn = -1.0; if ($f.Count -ge 3) { try { $mn = [double]::Parse($f[2], [Globalization.CultureInfo]::InvariantCulture) } catch {} }
+      $outs += [pscustomobject]@{ Slot = $k; O = $o; Paper = $(if ($f.Count -ge 2) { $f[1] } else { '' }); Min = $mn; Code = $code }
+      Log ('pool: worker ' + $k + ' ended: ' + $o + ' ' + $(if ($f.Count -ge 2) { $f[1] } else { '' }) + ' (' + $mn + ' min, exit ' + $code + ')')
+      try { $w.P.Dispose() } catch {}
+      $ws.Remove($k)
+      if (-not $stop -and @('limit', 'soto', 'list-failed', 'cim-cut', 'none', 'rest', 'no-time') -contains $o) { $stop = $true; $stopWhy = 'a worker ended with ' + $o }
+    }
+    $fm = Get-FreeMb
+    if ($fm -ge 0 -and ($freeMinRun -lt 0 -or $fm -lt $freeMinRun)) { $freeMinRun = $fm }
+    if (-not $squeeze -and $fm -ge 0 -and $fm -lt $MEM_GATE_MB -and $ws.Count -ge 2) { $squeeze = $true; Log ('pool: free ' + $fm + ' MB under the gate ' + $MEM_GATE_MB + ' with ' + $ws.Count + ' running: no more workers in this run') }
+    $left = $runMaxMs - $armSw.ElapsedMilliseconds
+    $canStart = (-not $stop) -and (-not $squeeze) -and ($left -ge ($MinLeftSec * 1000 + 30000))
+    $wait = 0
+    if ($canStart) {
+      $wait = Count-Waiting $papers $results $fromKept
+      if ($wait -eq 0 -and $ws.Count -lt $N -and ((Get-Date) - $lastList).TotalSeconds -ge 120) {
+        # papers put on the branch while this run went on: list once more (soft, every 2 minutes at most)
+        $lastList = Get-Date; $script:ghSoft = $true
+        $p2 = Get-Names 'shigoto'; $r2 = $null; if ($null -ne $p2) { $r2 = Get-Names 'kekka' }
+        $script:ghSoft = $false
+        if ($null -ne $p2 -and $null -ne $r2) {
+          $papers = $p2; $results = $r2; $fromKept = $false
+          [void](Enter-Book)
+          try { [IO.File]::WriteAllText((Join-Path $Root 'nidaime-list-shigoto.txt'), (($papers -join "`r`n") + "`r`n"), $U8); [IO.File]::WriteAllText((Join-Path $Root 'nidaime-list-kekka.txt'), (($results -join "`r`n") + "`r`n"), $U8); [IO.File]::WriteAllText((Join-Path $Root 'nidaime-list-state.txt'), 'ok', $U8) } catch {} finally { Exit-Book }
+          $wait = Count-Waiting $papers $results $fromKept
+          Log ('pool: listed again, ' + $wait + ' waiting')
+        }
+      }
+      $mp = Get-MarkPids
+      $unclaimed = @($ws.Keys | Where-Object { -not $mp.ContainsKey([string]$ws[$_].P.Id) }).Count
+      if ($ws.Count -ge $N -and $wait -gt $unclaimed) { $atFull = $true }
+      if ($ws.Count -lt $N -and $wait -gt $unclaimed) {
+        if ($ws.Count -ge 1 -and $fm -ge 0 -and $fm -lt ($MEM_GATE_MB + $MEM_SLOT_MB * $ws.Count)) {
+          if ($memHeld -eq 0) { Log ('pool: free ' + $fm + ' MB under ' + ($MEM_GATE_MB + $MEM_SLOT_MB * $ws.Count) + ': worker ' + ($ws.Count + 1) + ' waits') }
+          $memHeld++
+        } else {
+          $k = 0; for ($i = 1; $i -le $MaxSlots; $i++) { if (-not $ws.ContainsKey($i) -and (Test-SlotFree $i)) { $k = $i; break } }
+          if ($k -gt 0) {
+            try { [IO.File]::WriteAllText((Join-Path $Root ('nidaime-slot-' + $k + '.out')), 'started|', $U8) } catch {}
+            $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $script:selfPath, '-Slot', $k, '-ListFile', '-Root', $Root,
+                   '-ClaudeExe', $ClaudeExe, '-TimeoutMin', $TimeoutMin, '-TimeoutSec', $TimeoutSec, '-CutSec', $CutSec, '-GhSec', $GhSec,
+                   '-StallMin', $StallMin, '-StallSec', $StallSec, '-RunMaxSec', [Math]::Max(1, [int](($left - 60000) / 1000)), '-MemWaitSec', $MemWaitSec,
+                   '-MinLeftSec', $MinLeftSec, '-TailSec', $TailSec)
+            if ($FakeBranch) { $a += @('-FakeBranch', $FakeBranch) }
+            if ($FakeClaude) { $a += @('-FakeClaude', $FakeClaude) }
+            if ($SkipRole) { $a += '-SkipRole' }
+            try {
+              $wp = Start-Process -FilePath 'powershell.exe' -ArgumentList (Quote-Args $a) -NoNewWindow -PassThru
+              $null = $wp.Handle
+              $ws[$k] = @{ P = $wp; T0 = Get-Date }; $launched++
+              if ($ws.Count -gt $maxAtOnce) { $maxAtOnce = $ws.Count }
+              Set-RestN 0
+              Log ('pool: worker ' + $k + ' started (pid ' + $wp.Id + ', ' + $ws.Count + ' running, free ' + $fm + ' MB, ' + $wait + ' waiting)')
+            } catch { $stop = $true; $stopWhy = 'worker start failed: ' + $_.Exception.Message; Log ('pool: ' + $stopWhy) }
+          }
+        }
+      }
+    }
+    if ($ws.Count -eq 0 -and (-not $canStart -or $wait -eq 0)) { break }
+    if ($left -lt 5000) { Log ('pool: run time over with ' + $ws.Count + ' running (they end by their own cut)'); break }
+    Start-Sleep -Milliseconds $PoolStepMs
+  }
+  # ---- the number for the next run ----
+  $bad  = @($outs | Where-Object { @('timeout', 'run-cut', 'rest', 'died') -contains $_.O })
+  $good = @($outs | Where-Object { @('sumi', 'refuse') -contains $_.O })
+  $mins = @($good | Where-Object { $_.Min -ge 0 } | ForEach-Object { $_.Min } | Sort-Object)
+  $med = -1.0; if ($mins.Count -gt 0) { $med = [double]$mins[[int][Math]::Floor(($mins.Count - 1) / 2)] }
+  $why = 'same'
+  if ($bad.Count -gt 0 -or $squeeze -or ($freeMinRun -ge 0 -and $freeMinRun -lt $MEM_GATE_MB)) {
+    $N = [Math]::Max(1, $N - 1)
+    $why = 'down: ' + $(if ($bad.Count -gt 0) { (@($bad | ForEach-Object { $_.O }) -join ',') } elseif ($squeeze) { 'free under the gate' } else { 'free min ' + $freeMinRun })
+  } elseif (-not $stop -and $atFull -and $good.Count -ge $N -and $freeMinRun -ge ($MEM_GATE_MB + $MEM_SLOT_MB * $N) -and $med -ge 0 -and $med -le $UpMaxMin) {
+    $N = [Math]::Min($MaxSlots, $N + 1); $why = 'up: papers waited with all ' + $n0 + ' busy, free min ' + $freeMinRun + ', median ' + $med + ' min'
+  } elseif ($stop) { $why = 'same: ' + $stopWhy }
+  try { [IO.File]::WriteAllText($heiF, ('n=' + $N), $U8) } catch {}
+  if (-not (Test-Path -LiteralPath $heiT)) { try { [IO.File]::WriteAllText($heiT, ("t`tn_before`tn_after`tlaunched`tmax_at_once`tgood`tbad`tfree_min`tmedian_min`tpool_s`twhy`n"), $U8) } catch {} }
+  try { [IO.File]::AppendAllText($heiT, ((Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') + "`t" + $n0 + "`t" + $N + "`t" + $launched + "`t" + $maxAtOnce + "`t" + $good.Count + "`t" + $bad.Count + "`t" + $freeMinRun + "`t" + $med + "`t" + [int]$poolSw.Elapsed.TotalSeconds + "`t" + $why + "`n"), $U8) } catch {}
+  $script:outcome = 'pool'
+  Log ('pool: done, ' + $launched + ' worker(s), ' + $good.Count + ' good, ' + $bad.Count + ' bad, next run ' + $N + ' at once (' + $why + ')')
+  Push-Iki
+}
+$m0 = Get-FreeMb
+# fix 9-2 (2nd): a run that was over the line at the head keeps a band at the claude gate: there the
+#   line is MEM_OK_MB - MEM_SLACK_MB (540), so 575 at the head and 566 before claude changes nothing
+$script:gateMb = $(if ($m0 -lt 0 -or $m0 -ge $MEM_OK_MB) { $MEM_OK_MB - $MEM_SLACK_MB } else { $MEM_OK_MB })
+if ($m0 -ge 0 -and $m0 -lt $MEM_OK_MB) {
+  $m = $m0
+  for ($round = 1; $round -le $MEM_ROUNDS; $round++) {
+    Log ('low-mem ' + $m + 'MB (gate ' + $MEM_GATE_MB + ', hard ' + $MEM_HARD_MB + ', slack ' + $MEM_SLACK_MB + '): make room and measure again, round ' + $round)
+    Make-Room
+    $m = Wait-Mem
+    if ($m -ge $MEM_OK_MB) { Log ('free-mem back ' + $m + 'MB: the whole list'); break }
+    if ($m -ge $MEM_HARD_MB) { $script:mode = 'light'; Log ('free-mem ' + $m + 'MB: light papers only'); break }
+  }
+  if ($m -ge 0 -and $m -lt $MEM_HARD_MB) { Rest-Now ('free-mem ' + $m + 'MB under ' + $MEM_HARD_MB + ' after ' + $MEM_ROUNDS + ' rounds (head, before gh)'); End-Row; exit 0 }
+}
+
+# ---- one at a time ----
+# w1111 fix (race): the lock is made with CreateNew, so of two runs started at the same moment only one
+#   makes it; the other ends here (before, Test-Path then WriteAllText let both pools run). A left-over
+#   lock (same rules as before: 60 min / before boot / its pid gone) is taken over only under the book
+#   mutex: looked at once more, removed and made again with CreateNew, so two runs never both take it.
+function New-LockFile {
+  try {
+    $fs = New-Object System.IO.FileStream($lock, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::Read)
+    try { $bb = $U8.GetBytes([string]$PID); $fs.Write($bb, 0, $bb.Length) } finally { $fs.Close() }
+    return $true
+  } catch { return $false }
+}
+function Get-LockStale {
+  # '' = alive (leave it), else the log line for taking it over; 'gone' = the file is not there now
+  if (-not (Test-Path -LiteralPath $lock)) { return 'gone' }
+  $old = ''; try { $old = ([IO.File]::ReadAllText($lock)).Trim() } catch { return '' }
+  $lockTime = $null; try { $lockTime = (Get-Item -LiteralPath $lock -ErrorAction Stop).LastWriteTime } catch { return 'gone' }
+  $age = ((Get-Date) - $lockTime).TotalMinutes
+  if (-not $old -and $age -lt 0.2) { return '' }   # made a moment ago, its pid not written yet
+  $alive = ($old -match '^[0-9]+$' -and (Get-Process -Id ([int]$old) -ErrorAction SilentlyContinue))
+  if ($age -ge 60) { return ('stale-lock taken (age ' + [int]$age + ' min, pid ' + $old + ')') }
+  if ($script:lkBoot -and $lockTime -lt $script:lkBoot) { return ('stale-lock taken (before boot ' + $script:lkBoot.ToString('yyyy-MM-dd HH:mm') + ', pid ' + $old + ')') }
+  if ($alive) { return '' }
+  return ('stale-lock taken (pid ' + $old + ' gone)')
+}
+$gotLock = New-LockFile
+if (-not $gotLock) {
+  # w1036: a lock written before the last boot is left over from a power loss (its PID may be
+  # reused by another program after the boot), so it does not wait for 60 minutes.
+  $script:lkBoot = $null
+  if ($env:NIDAIME_FAKE_BOOT) { try { $script:lkBoot = [datetime]$env:NIDAIME_FAKE_BOOT } catch { $script:lkBoot = $null } }
+  else { try { $b0 = Invoke-CimCut 'cim boot' '(Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).LastBootUpTime'; if ($null -ne $b0) { $script:lkBoot = [datetime]$b0 } } catch { $script:lkBoot = $null } }
+  if (Enter-Book) {
+    try {
+      for ($lt = 1; $lt -le 3 -and -not $gotLock; $lt++) {
+        $st = Get-LockStale
+        if ($st -eq '') { break }
+        if ($st -ne 'gone') { try { Remove-Item -LiteralPath $lock -Force -ErrorAction Stop } catch { break }; Log $st }
+        $gotLock = New-LockFile
+      }
+    } finally { Exit-Book }
+  }
+}
+if (-not $gotLock) { exit 0 }
+try {
+  # w1042c fix 3: a left-over claude -p of an earlier run (run-cut / killed, recorded in
+  #   nidaime-children.txt, its run gone) is closed first, whatever the free memory is, so a retake
+  #   never runs next to the old one
+  if ((Test-Path -LiteralPath $kidsF) -and ([IO.File]::ReadAllText($kidsF)).Trim()) { Make-Room -LeftOnly }
+  # w1042c (tashi 7-7): a listing that falls or is cut does not throw the run away. It is tried once
+  #   more in this run; still no list -> the lists kept from the last good listing
+  #   (nidaime-list-shigoto.txt / nidaime-list-kekka.txt). From a kept list, a paper already in
+  #   nidaime-done.txt is never taken (no retake, no "ochita twice"): the kept kekka list may be old,
+  #   so done + the lock are what keep a paper from running twice.
+  $lsF = Join-Path $Root 'nidaime-list-shigoto.txt'; $lkF = Join-Path $Root 'nidaime-list-kekka.txt'
+  $lstF = Join-Path $Root 'nidaime-list-state.txt'   # w1111: 'ok' or 'kept', written by the pool
+  if ($Slot -gt 0 -and $ListFile) {
+    # w1111: a worker uses the lists the pool wrote a moment ago (no gh listing). Papers finished since
+    #   are in nidaime-fin.txt, papers being run have a live mark: both are skipped below.
+    [void](Enter-Book)
+    try { $papers = @(Get-Lines $lsF | Where-Object { $_ }); $results = @(Get-Lines $lkF | Where-Object { $_ }); $lsState = @(Get-Lines $lstF) } finally { Exit-Book }
+    $fromKept = (($lsState -join '') -match 'kept')
+    $results = @($results) + @(Get-Lines $finF | Where-Object { $_ })
+  } else {
+  $script:ghSoft = $true
+  $papers = Get-Names 'shigoto'
+  if ($null -eq $papers) { Log 'list shigoto again (same run)'; $papers = Get-Names 'shigoto' }
+  $results = $null
+  if ($null -ne $papers) { $results = Get-Names 'kekka'; if ($null -eq $results) { Log 'list kekka again (same run)'; $results = Get-Names 'kekka' } }
+  $script:ghSoft = $false
+  $fromKept = $false; $listState = 'ok'
+  if ($null -eq $papers -or $null -eq $results) {
+    if ((Test-Path -LiteralPath $lsF) -and (Test-Path -LiteralPath $lkF)) {
+      $papers = @(Get-Content -LiteralPath $lsF -Encoding UTF8 | Where-Object { $_ }); $results = @(Get-Content -LiteralPath $lkF -Encoding UTF8 | Where-Object { $_ })
+      $fromKept = $true; $listState = 'kept (listing cut/failed, kept ' + (Get-Item -LiteralPath $lsF).LastWriteTime.ToString('MM-dd HH:mm') + ')'
+      Log ('list-failed twice: using the kept lists (' + $listState + ')')
+    } else {
+      $listState = 'failed (no kept list)'
+      Log 'list-failed shigoto/kekka twice and no kept list'
+      $script:outcome = 'list-failed'
+      try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -ListState $listState } catch {}
+      Push-Iki
+      exit 0
+    }
+  } else {
+    [void](Enter-Book)   # w1111
+    try { [IO.File]::WriteAllText($lsF, (($papers -join "`r`n") + "`r`n"), $U8); [IO.File]::WriteAllText($lkF, (($results -join "`r`n") + "`r`n"), $U8) } catch {} finally { Exit-Book }
+  }
+  try { [IO.File]::WriteAllText($lstF, $(if ($fromKept) { 'kept' } else { 'ok' }), $U8) } catch {}   # w1111: for the workers
+  # w1042: the alive sheet once more with the number of waiting papers, then put iki/ on the
+  #   branch (w1042c: soft, a cut does not end the run; see Push-Iki)
+  $matsuN = @($papers | Where-Object { $_ -like '*.md' -and ($results -notcontains $_) }).Count
+  try { & (Join-Path $Root 'nidaime-iki.ps1') -Root $Root -Matsu $matsuN -ListState $listState } catch {}
+  Push-Iki
+  # w1111: the pool takes no paper itself: it runs the workers and ends here
+  if ($Slot -eq 0) { Run-Pool $papers $results $fromKept; exit 0 }
+  }   # w1111: end of the pool's own listing
+  $doneList = Get-Lines $done
+  $retryList = Get-Lines $retry
+  $finList = Get-Lines $finF   # w1111
+  # w1036: "a result came back" = kekka/<same name> only. No head-number match: extra files
+  #   (kekka/<name>-<extra>.md, a "started" note) would look like a result and the paper that
+  #   fell mid-run would never be taken again.
+  # w1042c fix 1a: the pick and the memory gate are one pass; a heavy pick with 250-600 MB free turns
+  #   the run to light and picks again (the heavy one waits in the list). Two passes at most.
+  $script:lost = @()   # w1111: papers another worker claimed first (this run looks past them)
+  for ($claimTry = 1; $claimTry -le 6; $claimTry++) {   # w1111: pick + claim, again when the claim was lost
+  for ($pass = 1; $pass -le 2; $pass++) {
+  $pick = $null; $isRetry = $false; $script:pre = $null; $heavyLater = 0
+  foreach ($n in @($papers | Where-Object { $_ -like '*.md' } | Sort-Object)) {
+    $script:pre = $null
+    if ($results -contains $n) { continue }
+    if ($finList -contains $n -or $script:lost -contains $n) { continue }   # w1111: finished here / claimed by another
+    if (Test-LiveMark $n) { continue }                                     # w1111: another worker runs it now
+    if ($fromKept -and ($doneList -contains $n -or $retryList -contains $n)) { continue }   # w1042c: kept list -> never a paper in done
+    if ($script:mode -eq 'light') {
+      # w1042c (tashi 6-3): low memory -> only a light paper; a heavy one waits in the list
+      $tx = Get-Text ('shigoto/' + $n)
+      if ($null -eq $tx) { Log ('light check: could not read ' + $n + ', left for later'); continue }
+      if (-not (Is-Light $tx)) { $heavyLater++; Log ('heavy paper left for later (low memory): ' + $n); continue }
+      $script:pre = $tx
+    }
+    if ($doneList -contains $n) {
+      # taken before but no result came back (power loss / killed run)
+      if ($retryList -contains $n) {
+        # second time with nothing back: say so in kekka/<name> and go on to the next paper.
+        # Look once more with a direct read first: the listing can be cut (1000 names), and a
+        # result that did come back must not be overwritten with "ochita".
+        $back = $null; try { $back = Get-Text ('kekka/' + $n) } catch { $back = $null }
+        if ($null -ne $back) { Log ('result found by direct read ' + $n); continue }
+        # w1111 fix: under the book, fin is read again; the mark is made only when $n is not in it
+        $gotMk = $false
+        if (Enter-Book) { try { if (-not ((Get-Lines $finF) -contains $n)) { $gotMk = New-Mark $n } } finally { Exit-Book } }
+        if (-not $gotMk) { $script:lost += $n; continue }   # w1111: only one worker writes it
+        $st2 = Get-Date -Format 'yyyy-MM-dd HH:mm'
+        $t2 = '# kekka ' + $n + "`n`n" + $st2 + ' / machine: second' + "`n`n" + $W_OCHITA + $W_NIDO + "`n" + (Get-Partial $n)   # w1039: how far it got
+        if (Put-Text ('kekka/' + $n) $t2 ('kekka ' + $n)) { Log ('ochita twice ' + $n); $results = @($results) + @($n); Add-Line $finF $n } else { Log ('put-failed ochita-twice ' + $n) }
+        Remove-MyMark $n
+        continue
+      }
+      $pick = $n; $isRetry = $true; break
+    }
+    $pick = $n; break
+  }
+  if (-not $pick) {                     # nothing new (or only heavy papers in light mode): claude is NOT started
+    if ($heavyLater -gt 0) { Rest-Now ('only heavy papers waiting (' + $heavyLater + ') and memory is low') }
+    else { Set-RestN 0 }                # w1042c fix 1c: no paper waiting is not a rest
+    exit 0
+  }
+  # ---- free memory gate (w1030; w1042c): read again (the listings took time). Under the gate:
+  #      make room and measure again once; over MEM_HARD_MB with a light paper -> go on; else the
+  #      paper is NOT taken (not marked done; the lock is let go in finally) and the run rests.
+  #      Proof run only: env NIDAIME_FAKE_FREE_MB stands for the free memory.
+  $freeMb = Get-FreeMb
+  Log ('free-mem ' + $freeMb + 'MB (line here ' + $script:gateMb + ')')
+  if ($freeMb -ge 0 -and $freeMb -lt $script:gateMb -and -not ($script:mode -eq 'light' -and $freeMb -ge $MEM_HARD_MB)) {
+    Make-Room
+    $freeMb = Wait-Mem $script:gateMb
+    if ($freeMb -lt $script:gateMb) {
+      if ($freeMb -ge $MEM_HARD_MB) {
+        if ($null -eq $script:pre) { $script:pre = Get-Text ('shigoto/' + $pick) }
+        if (-not (Is-Light $script:pre)) {
+          if ($script:mode -ne 'light') { $script:mode = 'light'; Log ('free-mem ' + $freeMb + 'MB and ' + $pick + ' is heavy: pick again, light papers only (the heavy one waits)'); continue }
+          Rest-Now ('free-mem ' + $freeMb + 'MB and ' + $pick + ' is heavy'); exit 0
+        }
+        $script:mode = 'light'; Log ('free-mem ' + $freeMb + 'MB: ' + $pick + ' is light, goes on')
+      } else { Rest-Now ('free-mem ' + $freeMb + 'MB under ' + $MEM_HARD_MB + ' before claude'); exit 0 }
+    }
+  }
+  break
+  }
+  # w1042c fix 3: with under MinLeftSec left before the run-cut, the paper is not taken (not marked
+  #   done, no retake used up); the next run takes it with a whole run in front of it
+  $leftMs = $runMaxMs - $armSw.ElapsedMilliseconds
+  if ($leftMs -lt $MinLeftSec * 1000) { $script:outcome = 'no-time'; Log ('no time: ' + [int]($leftMs / 1000) + ' s left in this run (under ' + $MinLeftSec + ' s), ' + $pick + ' not taken'); exit 0 }
+  # w1111: a retake reads kekka/<name> directly first (a list read a moment ago may miss a result)
+  if ($isRetry) {
+    $back = $null; try { $back = Get-Text ('kekka/' + $pick) } catch { $back = $null }
+    if ($null -ne $back) { Log ('result found by direct read ' + $pick + ' (before a retake)'); Add-Line $finF $pick; $script:lost += $pick; $doneList = Get-Lines $done; $retryList = Get-Lines $retry; $finList = Get-Lines $finF; continue }
+  }
+  # w1111: claim = the mark (CreateNew) + the done / retry line, in one go under the mutex; the books
+  #   are read again inside, so a paper that changed hands since the pick is let go
+  $claimed = $false; $why0 = ''
+  if (Enter-Book) {
+    try {
+      $fl = Get-Lines $finF; $dl = Get-Lines $done; $rl = Get-Lines $retry
+      if ($fl -contains $pick) { $why0 = 'finished meanwhile' }
+      elseif (-not (New-Mark $pick)) { $why0 = 'another worker runs it' }
+      elseif (($dl -contains $pick) -ne $isRetry -or ($isRetry -and $rl -contains $pick)) { $why0 = 'taken meanwhile'; Remove-MyMark $pick }
+      else {
+        if ($isRetry) { [IO.File]::AppendAllText($retry, ($pick + "`r`n"), $U8) }   # mark BEFORE running: one retry only
+        else { [IO.File]::AppendAllText($done, ($pick + "`r`n"), $U8) }              # mark BEFORE running
+        $claimed = $true
+      }
+    } finally { Exit-Book }
+  } else { $why0 = 'mutex not got' }
+  if (-not $claimed) {
+    Log ('claim lost ' + $pick + ': ' + $why0 + ' (try ' + $claimTry + ')')
+    $script:lost += $pick; $doneList = Get-Lines $done; $retryList = Get-Lines $retry; $finList = Get-Lines $finF
+    continue
+  }
+  break
+  }   # w1111: end of pick + claim
+  if (-not $claimed) { $script:outcome = 'none'; Log 'no paper could be claimed in 6 tries'; exit 0 }
+  Set-RestN 0
+  if ($isRetry) { Log ('retake ' + $pick + ' (in done, no result)') } else { Log ('take ' + $pick) }
+  $script:held = $pick   # w1039: from here a cut / outside fall takes the name out of done again
+
+  # ---- w1039 (6): an answer from an earlier run of THIS paper is put without starting claude.
+  #      Only on a retake, or when this paper had an outside fall before ('#soto <name>' in retry):
+  #      then out.txt can only be from this paper (e.g. power loss / cut between claude and PUT).
+  $job = Join-Path $Root ('nidaime-jobs\' + ($pick -replace '\.md$',''))
+  $outFile = Join-Path $job 'out.txt'; $errFile = Join-Path $job 'err.txt'
+  $toFile = Join-Path $job 'timeout.txt'   # written by (1); newer than out.txt -> out.txt is a cut-off run
+  # w1111 fix (die): a worker that fell may have left its claude running on this paper, holding
+  #   prompt.txt / out.txt / err.txt. Wait (as long as a claude wait, inside this run's time) until no
+  #   process holds them: then out.txt is whole and (6) below can put it, or claude starts afresh.
+  #   Still held -> the claim is given back (Give-Back) and the run ends 'held': the paper is not lost,
+  #   not run twice at once, and a later worker takes it again.
+  $hf = Get-HeldFile $job
+  if ($hf) {
+    $hLim = $TimeoutMin * 60000; if ($TimeoutSec -gt 0) { $hLim = $TimeoutSec * 1000 }
+    $hCap = [long]$runMaxMs - $armSw.ElapsedMilliseconds - $MinLeftSec * 1000
+    if ($hCap -lt $hLim) { $hLim = [Math]::Max(0, $hCap) }
+    Log ('job files held (' + $hf + ') ' + $pick + ': waiting up to ' + [int]($hLim / 1000) + ' s for the old run to end')
+    $hSw = [Diagnostics.Stopwatch]::StartNew()
+    while ($hf -and $hSw.ElapsedMilliseconds -lt $hLim) { Start-Sleep -Milliseconds 500; $hf = Get-HeldFile $job }
+    if ($hf) {
+      Give-Back $pick $isRetry
+      $script:outcome = 'held'; Log ('job files still held (' + $hf + ') after ' + [int]($hSw.ElapsedMilliseconds / 1000) + ' s: ' + $pick + ' given back for a later worker')
+      exit 0
+    }
+    Log ('job files free after ' + [int]($hSw.ElapsedMilliseconds / 1000) + ' s ' + $pick)
+  }
+  $hadSoto = $false
+  if (Test-Path -LiteralPath $retry) { $hadSoto = (@(Get-Content -LiteralPath $retry -Encoding UTF8) -contains ('#soto ' + $pick)) }
+  if (($isRetry -or $hadSoto) -and (Test-Path -LiteralPath $outFile) -and (Test-Path -LiteralPath $errFile)) {
+    $o6 = ''; $e6 = 'x'
+    try { $o6 = [IO.File]::ReadAllText($outFile, $U8); $e6 = [IO.File]::ReadAllText($errFile, $U8) } catch { $o6 = '' }
+    # w1039c: wide check (head shapes + words): a limit / network note is not an answer. A real
+    #   answer that says "limit" is not put from here either; claude simply runs again.
+    $w6 = Test-Soto $o6 ''
+    $cut6 = $false
+    if (Test-Path -LiteralPath $toFile) {
+      $cut6 = ((Get-Item -LiteralPath $toFile).LastWriteTimeUtc -ge (Get-Item -LiteralPath $outFile).LastWriteTimeUtc)
+    }
+    if ($cut6) { Log ('out.txt not used (timeout.txt is newer) ' + $pick) }
+    if ($o6.Trim() -and -not $e6.Trim() -and -not $w6 -and -not $cut6) {
+      $st6 = Get-Date -Format 'yyyy-MM-dd HH:mm'
+      $t6 = '# kekka ' + $pick + "`n`n" + $st6 + ' / machine: second' + "`n`n" + $W_SUMI + "`n`n" + $o6.TrimEnd() + "`n"
+      if (Put-Text ('kekka/' + $pick) $t6 ('kekka ' + $pick)) { $script:outcome = 'sumi'; Add-KeptKekka $pick; Log ('sumi from out.txt, claude not started ' + $pick) }
+      else { Soto-Ochi ('put failed (answer from out.txt) ' + $pick) }
+      exit 0
+    }
+  }
+
+  $paper = $(if ($null -ne $script:pre) { $script:pre } else { Get-Text ('shigoto/' + $pick) })   # w1042c: read once in light mode
+  $stamp = Get-Date -Format 'yyyy-MM-dd HH:mm'
+  $head  = '# kekka ' + $pick + "`n`n" + $stamp + ' / machine: second' + "`n`n"
+  if ($null -eq $paper) {
+    [void](Put-Text ('kekka/' + $pick) ($head + $W_OCHITA + ': paper could not be read' + "`n") ('kekka ' + $pick))
+    $script:outcome = 'ochita'; Log ('ochita read ' + $pick); exit 0
+  }
+  # first guard only (plain word match, case-insensitive). Japanese words are \u escapes.
+  $deny = @(
+    'koushu-handan',                      # the game file, its parts, its repo / folder path
+    'panel[-A-Za-z0-9_]*\.(html|js|css)', # panel.html, panel-core.js ...
+    'parts[/\\]panel',
+    '\bgit\b', '\bcommit', '\bpush', '\bstable\b', '\bmerge\b', '\brebase\b',
+    '-X\s*(PUT|POST|PATCH|DELETE)', '--method\s+(PUT|POST|PATCH|DELETE)',
+    '\bbranch\b', '\bref(s)?\b\s*[:=/]', 'heads/',
+    (J '\u672c\u4f53'),                   # hontai (the game file)
+    (J '\u30d1\u30cd\u30eb'),             # paneru (panel)
+    (J '\u30d7\u30c3\u30b7\u30e5'),       # pusshu (push)
+    (J '\u30b3\u30df\u30c3\u30c8'),       # komitto (commit)
+    (J '\u679d'),                         # eda (branch)
+    (J '\u5b89\u5b9a\u7248')              # anteiban (stable)
+  )
+  # w1035: read-only mark on the first line -> before matching, cut out of the text ONLY these
+  #   six exact strings (backticks included, same case, ONE [regex]::Replace pass over the six, each escaped):
+  #   `git status -uno --porcelain` `git status -uno` `git status --porcelain` `git status`
+  #   `git version` `git ls-files | Measure-Object`. The rest is matched with the SAME full list
+  #   above (nothing taken out, '\bgit\b' too) plus '(?i)\bgit_'. $rules gets a read-only line.
+  #   Why: only six exact strings are cut, so on what is left the guard is as hard as for an
+  #   unmarked paper (each cut span becomes one space, so the letters around it stay apart).
+  #   The mark never skips the guard. Only the first machine writes this mark.
+  $firstLine = (($paper -split "`n")[0]).TrimStart([char]0xFEFF).Trim()
+  $yomuDake = ($firstLine -eq '<!-- yomu-dake -->')
+  $checkText = $paper
+  if ($yomuDake) {
+    $bq = [string][char]96
+    $allow = @('git status -uno --porcelain', 'git ls-files | Measure-Object', 'git status --porcelain',
+               'git status -uno', 'git status', 'git version') |
+             Sort-Object -Property Length -Descending
+    # replace with ONE SPACE, not '': a space keeps the word edges the backticks made (no deny
+    #   pattern can match a backtick), so no match outside the allowed span is lost (4th check).
+    # ONE pass over the text (one regex of the six, each escaped, longest first, case-sensitive):
+    #   cutting one by one let leftovers join into another allowed span and be cut too (5th check).
+    $alt = (@($allow | ForEach-Object { [regex]::Escape($bq + $_ + $bq) }) -join '|')
+    $checkText = [regex]::Replace($checkText, ('(?:' + $alt + ')'), ' ')
+    $deny = @($deny) + @('(?i)\bgit_')
+  }
+  $hit = @($deny | Where-Object { $checkText -match $_ })
+  if ($hit.Count -gt 0) {
+    [void](Put-Text ('kekka/' + $pick) ($head + $W_UKENAI + ': the paper names the game file / panel / git / push / commit / stable / a branch (first guard, word match)' + "`n") ('kekka ' + $pick))
+    $script:outcome = 'refuse'
+    Log ('refuse ' + $pick + $(if ($yomuDake) { ' (yomu-dake)' } else { '' }) + ' hit=' + ($hit -join ' ')); exit 0
+  }
+
+  # ---- run claude -p in its own empty folder ----
+  New-Item -ItemType Directory -Force -Path $job | Out-Null   # $job / $outFile / $errFile: set above (w1039 6)
+  $rules = 'Rules: this is the second machine. Only research / summary. Do not edit koushu-handan.html, the panel, or any repository you did not make for this paper. Do not git push anywhere. Do NOT put kekka/' + $pick + ' yourself: write your whole answer to stdout and this script puts it there. If the paper asks for an extra file, put it ONLY as kekka/' + ($pick -replace '\.md$','') + '-<extra>.md of repo kfsr148-art/koushu-state branch nidaime with gh api contents (PUT), nothing else; never use the name of any other paper. Do not commit or PUT to any other branch or repository. Do not change settings, permissions, hooks, scheduled tasks or Defender. Never print keys, tokens, notice names or addresses. Your whole answer is printed to stdout and becomes the result paper. Answer in Japanese.'
+  if ($yomuDake) { $rules += ' This paper is read-only (yomu-dake): only read and look things up. Do not run any command that writes or changes anything (no git commit / push, no gh api PUT / POST, no file edits), and do not put any extra file.' }
+  $promptFile = Join-Path $job 'prompt.txt'
+  try { [IO.File]::WriteAllText($promptFile, ($rules + "`n`n----- paper -----`n" + $paper), $U8) }
+  catch {
+    # w1111 fix (die): never throw here (a throw ended the worker with the paper claimed and no run)
+    Give-Back $pick $isRetry
+    $script:outcome = 'held'; Log ('prompt.txt could not be written ' + $pick + ': ' + $_.Exception.Message + ' (given back for a later worker)')
+    exit 0
+  }
+  if ($FakeClaude) {
+    $exe = 'powershell.exe'; $args0 = @('-NoProfile','-ExecutionPolicy','Bypass','-File',$FakeClaude)
+  } else {
+    $exe = $ClaudeExe; $args0 = @('-p','--permission-mode','auto','--output-format','text')
+  }
+  $code = -1; $why = ''
+  # w1039b: load / build IkiPar BEFORE claude starts (building it can take ~10 s on a busy machine,
+  #   which must not eat the stall window)
+  try { [void](Get-TreeCpu $PID (Get-Date)) } catch { Log ('tree cpu not ready: ' + $_.Exception.Message) }
+  $since = (Get-Date).AddSeconds(-1)   # w1039c: children of claude are only processes started after this
+  try {
+    $p = Start-Process -FilePath $exe -ArgumentList $args0 -WorkingDirectory $job -NoNewWindow -PassThru `
+         -RedirectStandardInput $promptFile -RedirectStandardOutput $outFile -RedirectStandardError $errFile
+    $null = $p.Handle   # keep the handle, or ExitCode comes back empty (Start-Process -PassThru)
+    try { [NidaimeCut2]::Since = $since; [NidaimeCut2]::Child = $p.Id } catch {}   # w1042 tashi 3-1
+    # w1042c (tashi 6-2): record it, so a later run can close it if this run dies and leaves it
+    try { $ct = $p.StartTime.ToUniversalTime().Ticks; $me = [Diagnostics.Process]::GetCurrentProcess(); Add-Line $kidsF ([string]$p.Id + '|' + $ct + '|' + $PID + '|' + $me.StartTime.ToUniversalTime().Ticks) } catch {}   # w1111: under the mutex
+    if ($env:NIDAIME_FAKE_THROW_AFTER_START) { throw 'proof run: a throw after Start-Process' }   # proof run only
+    if ($env:NIDAIME_FAKE_DIE_PAPER -and $env:NIDAIME_FAKE_DIE_PAPER -eq $pick) { Log ('proof: this worker falls now (' + $pick + ')'); [Environment]::Exit(9) }   # w1111 proof run only: no clean-up at all
+    $waitWall0 = Get-Date
+    $waitMs = $TimeoutMin * 60000; if ($TimeoutSec -gt 0) { $waitMs = $TimeoutSec * 1000 }
+    # w1042c fix 3: the claude wait ends TailSec before the run-cut (room for the kekka put)
+    $capMs = [long]$runMaxMs - $armSw.ElapsedMilliseconds - $TailSec * 1000
+    if ($capMs -lt $waitMs) { $waitMs = [int][Math]::Max(1000, $capMs); Log ('claude wait ' + [int]($waitMs / 1000) + ' s (run-cut at ' + [int]($runMaxMs / 1000) + ' s, ' + $TailSec + ' s kept for the put)') }
+    # w1039 (1042-2): wait in steps; cut when nothing moved (out/err size, CPU >= 2 s) for stallMs
+    $stallMs = $StallMin * 60000; if ($StallSec -gt 0) { $stallMs = $StallSec * 1000 }
+    $stepMs = [Math]::Min(15000, [Math]::Max(500, [int]([Math]::Min($stallMs, $waitMs) / 4)))
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    $lastSize = -1; $lastCpu = 0.0; $lastMove = 0; $ended = $false
+    while ($true) {
+      if ($p.WaitForExit($stepMs)) { $ended = $true; break }
+      $ms = $sw.ElapsedMilliseconds
+      [void](Get-FreeMb)   # w1042c: keeps the smallest free memory of the run (no WMI)
+      $size = 0; foreach ($f in @($outFile, $errFile)) { try { $size += (Get-Item -LiteralPath $f -ErrorAction Stop).Length } catch {} }
+      # w1039b: claude.exe AND its children (a tool command runs as a child)
+      $cpu = $lastCpu; $cpuHow = 'tree'
+      try { $cpu = Get-TreeCpu $p.Id $since } catch { $cpuHow = 'self (' + $_.Exception.Message + ')'; try { $p.Refresh(); $cpu = $p.TotalProcessorTime.TotalSeconds } catch {} }
+      if ($StallSec -gt 0) { Log ('wait step ' + $ms + ' ms size ' + $size + ' cpu ' + [Math]::Round($cpu, 2) + ' ' + $cpuHow) }   # proof run only
+      if ($cpu -lt $lastCpu) { $lastCpu = $cpu }   # a child ended and took its CPU time with it
+      if ($size -ne $lastSize -or ($cpu - $lastCpu) -ge 2) { $lastSize = $size; $lastCpu = $cpu; $lastMove = $ms }
+      if ($ms - $lastMove -ge $stallMs) { $why = 'timeout (stall: nothing moved for ' + [int]($stallMs / 1000) + ' s)'; break }
+      if ($ms -ge $waitMs) { $why = 'timeout ' + [int]($waitMs / 1000) + ' s'; break }
+    }
+    if ($why) { $why += ' (wall ' + [int]((Get-Date) - $waitWall0).TotalSeconds + ' s)' }   # w1042 tashi 3-2: wall much over the cut = the machine stood still or slept
+    if (-not $ended) {
+      # w1039c: with its children started after $since only (a tool command left alone would
+      #   hold out.txt / run on); never taskkill /T (see Stop-Tree)
+      Stop-Tree $p $since
+      try { [NidaimeCut2]::Child = 0 } catch {}   # w1042b: claude is gone, its id may be used again
+      [void]$p.WaitForExit(15000)   # let the killed process let go of out.txt (proof run 6 F3: file was still held)
+    }
+    else { $p.WaitForExit(); $code = $p.ExitCode }
+    try { [NidaimeCut2]::Child = 0 } catch {}   # w1042b: after claude, the run-cut timer stops nothing
+  } catch {
+    try { [NidaimeCut2]::Child = 0 } catch {}   # w1042b: a throw after Start-Process must not leave an id for the run-cut timer
+    $why = 'start failed: ' + $_.Exception.Message
+  }
+  if ($env:NIDAIME_FAKE_THROW_AFTER_START) { try { Log ('proof child=' + [NidaimeCut2]::Child) } catch {} }   # proof run only
+  $ans = ''
+  if (Test-Path -LiteralPath $outFile) {
+    try { $ans = [IO.File]::ReadAllText($outFile, $U8) }
+    catch { if (-not $why) { $why = 'answer file could not be read' }; Log ('read-out failed ' + $pick + ': ' + $_.Exception.Message) }
+  }
+  # w1039 (1): timed out -> kekka is NOT written and the name stays in done (and retry), so the
+  #   w1036 retake takes it once more and, if that times out too, writes "ochita (ran twice ...)".
+  #   A cut-off part answer is moved to out.txt.cut so (6) never puts it as the answer.
+  if ($why -like 'timeout*') {
+    # w1039 (1042-2): how far it got -> partial.md (masked), added to kekka when it is "ochita" at last
+    $e1 = ''; if (Test-Path -LiteralPath $errFile) { try { $e1 = [IO.File]::ReadAllText($errFile, $U8) } catch { $e1 = '' } }
+    $pt = '## partial (' + (Get-Date -Format 'yyyy-MM-dd HH:mm') + ', ' + $why + ')' + "`n`n" +
+          'last command: not seen (claude -p --output-format text does not show the commands it ran)' + "`n`n" +
+          '### last 2000 chars of the answer so far' + "`n`n" + $(if ($ans.Trim()) { Get-Tail (Hide-Private $ans) 2000 } else { '(nothing written)' }) + "`n`n" +
+          '### last 500 chars of err.txt' + "`n`n" + $(if ($e1.Trim()) { Get-Tail (Hide-Private $e1) 500 } else { '(empty)' }) + "`n"
+    try { [IO.File]::WriteAllText((Join-Path $job 'partial.md'), $pt, $U8) } catch { Log ('partial.md write failed ' + $pick + ': ' + $_.Exception.Message) }
+    if ($ans.Trim()) {
+      try { [IO.File]::WriteAllText(($outFile + '.cut'), $ans, $U8); [IO.File]::WriteAllText($outFile, '', $U8) }
+      catch { Log ('move part answer failed ' + $pick + ': ' + $_.Exception.Message) }
+    }
+    # written LAST, so it is newer than out.txt even when out.txt could not be emptied:
+    #   (6) does not put an out.txt that is older than this file.
+    try { [IO.File]::WriteAllText($toFile, ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $why + "`r`n"), $U8) }
+    catch { Log ('timeout.txt write failed ' + $pick + ': ' + $_.Exception.Message) }
+    # w1039 (a): timed out with the network gone -> an outside fall (Measure-Net: up to 45 s)
+    $nw = Measure-Net
+    if ($nw -match 'fail|not back|no value|not measured') { Soto-Ochi ('timeout and net: ' + $nw + ', ' + $why) }
+    $script:outcome = 'timeout'
+    Log ('timeout ' + $pick + ' ' + $why + ': kekka not written, left in done' + $(if ($isRetry) { ' (2nd time)' } else { ' (for the retake)' }))
+    exit 0
+  }
+  # w1039 (7): outside fall. exit not 0 / empty answer -> wide words; exit 0 with an answer ->
+  #   only the narrow head shapes (a real answer may say "rate limit", "preset", "network").
+  $errTxt = ''
+  if (Test-Path -LiteralPath $errFile) { try { $errTxt = [IO.File]::ReadAllText($errFile, $U8) } catch { $errTxt = '' } }
+  $gotAnswer = ((-not $why) -and $code -eq 0 -and $ans.Trim())
+  if ($gotAnswer) { $w7 = Test-SotoHead $ans $errTxt } else { $w7 = Test-Soto $ans $errTxt }
+  if ($w7) {
+    # w1039b: this out.txt is a failure note, not an answer: move it to out.txt.soto so (6) never
+    #   puts it (a gh cut on the kekka PUT of a good answer does not come here: that out.txt stays)
+    if ($ans) {
+      try { [IO.File]::WriteAllText(($outFile + '.soto'), $ans, $U8); [IO.File]::WriteAllText($outFile, '', $U8) }
+      catch {
+        Log ('move soto answer failed ' + $pick + ': ' + $_.Exception.Message)
+        # w1039c: same mark as a time-out: timeout.txt newer than out.txt -> (6) never puts it
+        try { [IO.File]::WriteAllText($toFile, ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' soto ' + $w7 + "`r`n"), $U8) }
+        catch { Log ('timeout.txt write failed ' + $pick + ': ' + $_.Exception.Message) }
+      }
+    }
+    # w1039 (b): a usage limit (word of the table AND a limit phrase in out/err) is not counted
+    $lim = ($w7 -match '(?i)limit|reset') -and (($ans + "`n" + $errTxt) -match '(?i)usage limit|hit your limit|(session|weekly|5-hour) limit')
+    Soto-Ochi ('word "' + $w7 + '" in out/err, ' + $(if ($why) { $why } else { 'exit ' + $code })) -NoCount:$lim }
+  if ($why -or $code -ne 0 -or -not $ans.Trim()) {
+    if (-not $why) { $why = 'exit ' + $code + $(if (-not $ans.Trim()) { ', empty answer' } else { '' }) }
+    $text = $head + $W_OCHITA + ': ' + $why + "`n"
+    $script:outcome = 'ochita'; Log ('ochita ' + $pick + ' ' + $why)
+  } else {
+    $text = $head + $W_SUMI + "`n`n" + $ans.TrimEnd() + "`n"
+    $script:outcome = 'sumi'; Log ('sumi ' + $pick)
+  }
+  if (-not (Put-Text ('kekka/' + $pick) $text ('kekka ' + $pick))) { Log ('put-failed ' + $pick) } else { Add-KeptKekka $pick }
+} finally {
+  # w1039 (3): let go of the lock only while it still holds THIS run's PID (another run may
+  #   have taken it over as stale; its lock must stay).
+  $mine = ''
+  try { $mine = ([IO.File]::ReadAllText($lock)).Trim() } catch { $mine = '' }
+  if ($mine -eq [string]$PID) { Remove-Item -LiteralPath $lock -ErrorAction SilentlyContinue }
+  elseif ($mine) { Log ('lock left as is (holds pid ' + $mine + ', not mine ' + $PID + ')') }
+  Remove-MyMark $script:held   # w1111: the paper's mark goes with this run (only while it holds this PID)
+  # w1042 tashi 3-2: how long this whole run took (wall clock and Stopwatch) -> iki/iki-omosa.tsv
+  End-Row   # w1042c: + first / smallest free memory, outcome, rests in a row
+}
