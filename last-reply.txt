@@ -1,31 +1,16 @@
-刻: 2026-12-26 19:21:37
+刻: 2026-12-26 19:28:07
 件名: 枠 1119：一台目の決めの紙を、手順の縛りから合格の基準の形へ書き直す
 
-I pushed the 2nd unit's setup to the `nidaime` branch (106ed086d) at 19:15, ahead of Senko's 19:40 target. That includes the ireru8 sheet, the runner and the 03:30 restart script.
-- **Runner fix:** the bug was that two copies started at the same moment could both pass the lock. The lock can now be created only once. The race, die and two tests all pass.
-- **Review:** an independent review passed, with five small notes; none blocks.
-- **Restart task:** it gets created disabled. You turn it on after setting up auto sign-in.
-- **Not done yet:** the 2nd unit has to fetch and apply it. Its live test comes after that.
+Senko's addendum 12 asks for ireru8 steps 11 to 13 by 19:55, and that won't happen. A helper is drafting them in a copy and is due back by 19:45. I'm not skipping the independent review, so they'll reach the `nidaime` branch around 20:05–20:15. I wrote that time on the bridge.
+- **Step 11:** the 2nd unit's status script also writes whether its window is busy, when its conversation last moved, and its helper floor.
+- **Step 12:** a receiver for the 3rd unit's wake signal. Its key is built inside the machine from the address string, the same way as on the 1st unit.
+- **Step 13:** check that the three values show up after install.
 
-**1113:** the 1st unit passed the live test. At 19:00:04 the 3rd unit's "too few helpers" signal arrived, and the receiver logged it and put a line in the inbox. I didn't stop work on purpose to trigger the 40-minute restart for real, as Senko asked.
+Steps 0–10 won't change; the new steps go at the end. The 2nd unit is expected to reach step 10 around 20:00, and its paste text tells it to reread the sheet there, so it should pick up the new steps.
 
-**1115 rest switch:** fixed and signed as ban 5, but not on the 3rd unit yet.
-- The helper fixed the over-long quiet: it now ends 30 minutes after the last good read, and ends immediately when a resting unit's status goes stale.
-- The two new test cases pass. All 19 files match the signature; only the 4 rest-switch files differ from package 4.
-- A third review is running.
-- The 4a push permission was for that one push only, so if this review passes I still need your go-ahead. The deadline is 21:00.
-
-**1119 (rewriting the rule sheets):** received and started.
-- **Stage 1 checked the tip against official pages:**
-  - Dropping forced confirmations and emphasis words is supported, but no source measures it on Opus 5.6.
-  - The 89% cost figure isn't on any official page, so it's unverified.
-  - "Keep only safety limits, pass criteria and retry caps" is partly supported, but no official page says to keep only those.
-- **Next:** a helper is drafting the keep / rewrite / cut table in a copy. It goes into the real CLAUDE.md one bundle at a time, with a backup first and before/after numbers.
-
-**v382 panel:** not merged yet.
-- The static check's one failure was my test copy missing a file (`todoke.js`), not a real fault. I fixed the copy and it's rerunning in the background.
-- The step it hung on before is a 9,600-case brute-force run that's slow by design. I stopped that earlier run, which I had started myself.
-
-I also posted cards for 1086 and 1107. 1086 is in v1652 and waiting for you to look on the phone: open the detective chapter, and after the Watson-cat scene three pickable items should appear and the axe should get its lie line.
+Still running:
+- **1115 rest switch:** the third review of the fix.
+- **1119 rule rewrite:** the keep / rewrite / cut table, in a copy.
+- **v382 panel:** the static check is rerunning in the background.
 
 Should I push ban 5 (the rest switch, signed, 19 files plus the manifest) to the `sandaime-oki` branch of koushu-state once, without force, if the third review passes?
