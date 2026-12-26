@@ -1,9 +1,9 @@
-刻: 2026-12-26 09:37:20
+刻: 2026-12-26 09:38:21
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher flagged frames as ready to hand off again, and once more there's nothing new to start. All of them are either already done on copies or waiting for main to be restored or for you.
+The draft for frame 1074 (the test script) is now finished on the copy. The checker had flagged a false failure: it counted five matches, but four were style lines and only one was the real button. It now counts only that one button and passes against the live version (v1651). All that's left for 1074 is to put it into main once main is restored. After that, a cloud run checks its last three conditions.
 
-Two helpers are still running: the detective chapter (frame 1083) and the checker fix for frame 1074. The inbox has no open items.
+One helper is still running, on frame 1083 (the detective chapter). The inbox has no open items.
 
 **Waiting on you:**
 - **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
