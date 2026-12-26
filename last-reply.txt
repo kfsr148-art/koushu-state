@@ -1,18 +1,16 @@
-刻: 2026-12-26 23:51:25
+刻: 2026-12-26 23:54:34
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-Frame 1073 (the watcher that runs every minute keeps stopping) is mostly fixed, but one of its three targets is still missed.
+The seesaw fixes are done and in their second review; nothing has been installed or pushed.
 
-| | Per day before the change | Per day after | Target | Result |
-|---|---|---|---|---|
-| Watcher stalls | 34.6 | 0 | 4 or fewer | met |
-| Waits over 120 s | 28.6 | 0.9 | 0–1 | met |
-| Gaps of 15 minutes or more | 12.1 | 9.8 | 3 or fewer | not met |
+**What was fixed (in the working copy only):**
+- **Retracted papers:** a paper pulled back before it's sent is never sent. One already sent gets rewritten with "retracted" as its first line, since the 2nd unit reads the paper itself. If the 2nd unit had already picked one up, its answer is ignored, so the result is used only once.
+- **Push gate:** the plain push is gone, but it couldn't call the existing push gate (`push-mine.ps1`), which only pushes the current branch. So the helper wrote a small script that copies that gate's lock and secret check, and the review is looking at it closely. `push-mine.ps1` itself is unchanged.
+- **Name filter:** it now also checks the same secret word list the gate uses. If its word list is missing, the seesaw stays off and pushes nothing.
+- **Turning it off and on:** this no longer locks work onto this unit for 30 minutes. Right after it's turned on, it still waits 3–6 minutes for two fresh signs of life from the 2nd unit before sending it anything. That's deliberate: one sign alone can't tell a live unit from one that just stopped.
 
-The "before" numbers cover 12-22 to the evening of 12-25, when the priority change went in. The "after" numbers cover only about 27 hours since then.
+Tests now pass 70 of 70, but the new push scripts have only been syntax-checked and never actually run.
 
-Nearly every gap left is about 1,200 seconds long, the size of one missed 10-minute heartbeat. The PC itself doesn't look stopped. Three of them came exactly 30 minutes apart on 12-25 (22:28, 22:58, 23:28). A new helper is finding out why the heartbeat gets skipped, using only reads, and will come back with at least two fixes and a pick.
+**The seesaw's word list:** it goes in only if the review passes. If it does, I'll write its blocked-words list myself and install it following its install notes. Then I'll compare both units' job counts for the next 30 minutes. That will land after Senko's 0:15 target.
 
-The recount changed one assumption: the first 04:30 restart is tomorrow, 12-27. This morning's restart still ran at 05:30, because the move to 04:30 was made at 16:26 today. The helper recounted using each day's actual restart time, so neither restart is counted as a stop.
-
-Still running: the seesaw fix, the first character's whisper drafts for 1126, and the 2nd unit's answers to papers 1016–1017.
+Still running: the heartbeat investigation for 1073 and the first character's whisper drafts for 1126.
