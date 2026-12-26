@@ -1,8 +1,12 @@
-刻: 2026-12-26 22:37:44
+刻: 2026-12-26 22:38:54
 件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-I ticked off the watcher's last three nudges without starting anything. Two said too few helpers were running (2 or 1, against a target of 8), and the third said the 2nd unit's work queue was empty. You said to leave the helper count alone and not create work just to fill slots.
+Nothing changed with this one. The watcher had flagged the fourth 1074 review as done; I'd already read it and ticked off the flag.
 
-Still running: the helper fixing the 1121 draft (the 3rd unit's time on the public panel), which gets its review when it's done. Also v383's pre-push check.
+That review's one serious problem is now in the 異変 box, per your decision. When the step that saves results fails, the run shows red even though nothing failed, and the "two failures in a row" count doesn't record that run. 1074 isn't going live.
+
+**Still running:**
+- **1121 fix:** a helper is fixing the review's two findings on the copy, so the 3rd unit's time can show on the public panel. A review comes after.
+- **v383:** the pre-push check.
 
 Still waiting on you: how the 2nd unit gets the key and destination files for 1113 step 12.
