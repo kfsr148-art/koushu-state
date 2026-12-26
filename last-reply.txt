@@ -1,18 +1,16 @@
-刻: 2026-12-26 12:53:00
+刻: 2026-12-26 12:57:17
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I couldn't move the main local copy up to the restored main. Instead I'm creating a separate work copy of it, and that checkout is running in the background.
+The background copy of the restored main is about 9% done: 6,404 of 65,971 files. At this pace it will take roughly 40 minutes. The disk is busy with it, which is also why the 1st unit is responding slowly right now.
 
-**Why a separate copy:** a leftover lock file, `.git/index.lock` from 06:14, is stopping the main local copy from updating. A separate copy doesn't need the lock removed, so I don't have to delete anything.
+The watcher flagged frame 1065 (the panel's 3rd-unit row) as 30 minutes past its estimate. That's the same hold-up: it can't go in until the copy is ready. I closed the alert.
 
-**First attempt:** with 65,971 files, the checkout got cut off at 45 seconds. It left a partial folder, `w1093-merge-wt`, in the ignored `local-only` area. Git never registered it, so nothing in the repo changed. I left that folder where it is.
-
-**Now:** the checkout is running detached into `w1093-merge-wt2`, and I've registered a wait on it.
-
-**When it finishes:** the watcher wakes me. I'll confirm the copy reads v1651, then put the waiting drafts in one at a time, starting with the detective chapter (1083/1085/1086). Each gets a version bump, a syntax check and a push.
+Once the copy is ready, the watcher wakes me. I'll confirm it reads v1651 and then put in the waiting drafts one at a time, starting with the detective chapter.
 
 The inbox has no open items, and no helpers are running.
 
-Frame 1050 also still needs you: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
+What's left needs you:
+- **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
+- **The stale lock:** a leftover lock file from 06:14 keeps the main local copy at v1647. Deleting it would let that copy catch up too.
 
-Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo, so the main local copy can catch up too?
+Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo?
