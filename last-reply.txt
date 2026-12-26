@@ -1,9 +1,9 @@
-刻: 2026-12-26 09:35:57
+刻: 2026-12-26 09:37:20
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I tried to stop the stalled step on frame 1094 (fixing the watcher's odd counts) from counting as stuck, but it didn't take. The ledger still shows 1094 as the active job at step 1 of 4. The park call answered that there was nothing to set aside. So the watcher may flag 1094 again. The real reason it can't move is unchanged: its next step can only run once main is restored.
+The watcher flagged frames as ready to hand off again, and once more there's nothing new to start. All of them are either already done on copies or waiting for main to be restored or for you.
 
-The inbox has no open items. Two helpers are still running: frame 1083 (the detective chapter) and the checker fix for frame 1074.
+Two helpers are still running: the detective chapter (frame 1083) and the checker fix for frame 1074. The inbox has no open items.
 
 **Waiting on you:**
 - **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
