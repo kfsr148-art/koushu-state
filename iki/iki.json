@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-27T03:41:31+09:00",
-    "free_mb":  8619,
+    "t":  "2026-12-27T03:44:31+09:00",
+    "free_mb":  8646,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  4180,
     "paper":  null,
-    "last_skip":  "2026-12-27 03:41:28 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-27 03:44:28 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-27 03:41:27 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-27 03:41:28 gh-split gh list shigoto: dns 24 ms, tcp 39 ms, spawn 80 ms, whole call 861 ms",
-                     "2026-12-27 03:41:28 gh list shigoto done (exit 0)",
-                     "2026-12-27 03:41:28 gh list kekka begin (cut after 240 s)",
-                     "2026-12-27 03:41:29 gh list kekka done (exit 0)"
+                     "2026-12-27 03:44:27 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-27 03:44:28 gh-split gh list shigoto: dns 28 ms, tcp 35 ms, spawn 74 ms, whole call 1042 ms",
+                     "2026-12-27 03:44:28 gh list shigoto done (exit 0)",
+                     "2026-12-27 03:44:28 gh list kekka begin (cut after 240 s)",
+                     "2026-12-27 03:44:29 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-57",
@@ -19,10 +19,10 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  2,
-    "matsu":  0,
+    "matsu":  17,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  4,
+                  "gap_s":  5,
                   "late_s":  null,
                   "last_run_wall_s":  11,
                   "last_run_sw_s":  11
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1231,
-    "lap":  "mem=354 loop=382 tail=621 lock=623 log=666 rc=1231",
+    "ms":  1119,
+    "lap":  "mem=311 loop=373 tail=636 lock=638 log=676 rc=1119",
     "win_busy":  false,
     "win_at":  1798309240,
     "null_why":  {
@@ -45,6 +45,6 @@
     "floor":  {
                   "floor":  4,
                   "run":  4,
-                  "m":  0
+                  "m":  17
               }
 }
