@@ -1,15 +1,14 @@
-刻: 2026-12-27 00:27:48
+刻: 2026-12-27 00:31:02
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-None of 1111's three installed fixes, A1–A3, left any trace in the logs since they went in:
+I'm not starting another helper, even though the watcher flagged one fewer running. None of the six waiting frames can usefully take a new one tonight:
 
-- **A1:** when I stop waiting on an answer with no helpers running, it should wake another waiting frame. No such wake-up appears in the logs.
-- **A2:** when a turn woken for "no helpers running" ends with still no helpers, it should send the turn back once. The "no helpers" wake-up came 4 times on 12-26 (17:52, 20:57, 21:57, 22:02), yet A2 never logged anything.
-- **A3:** when the window stops on the usage limit, it should arm a wake-up for after the reset. No such entry appears.
+- **1111:** everything left that doesn't touch the seesaw is done; the rest waits for the seesaw to go in.
+- **1113:** step 12 needs you to say how the 2nd unit gets its key and destination files.
+- **1117:** waits on the healthchecks.
+- **1115 and 1119:** low-priority work, held by Senko's 23:19 ordering.
+- **1118 (v383 panel):** panel and check work, held by the same ordering.
 
-The logs can't tell whether the fixes don't work or their conditions simply never came up. A2 is the most suspicious, since its trigger came 4 times without leaving a trace. A slow or wrong count isn't one of your four emergencies, so it goes in the 異変 box rather than getting a fix tonight. I logged it there.
+Senko's 23:55 note also says to put everything into the seesaw and the reordering (1123) for now.
 
-Still running:
-- **Seesaw:** the second round of fixes.
-- **1123 reordering:** independent review.
-- **2nd unit:** papers 1018–1019.
+Three helpers are still running: the seesaw's second round of fixes, the 1123 review, and papers 1018–1019 on the 2nd unit.
