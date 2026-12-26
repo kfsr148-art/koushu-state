@@ -1,17 +1,11 @@
-刻: 2026-12-26 10:07:47
+刻: 2026-12-26 10:10:30
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The helper reported back on the two overdue steps for frames 1065 and 1066:
+The 2nd unit was down to one research paper, so I put up two more read-only ones:
+- **0141:** how PowerShell can call another script without throwing away its output, error and exit code. That's the cause of the 2nd unit's silent alerts.
+- **0142:** what it means when a page loads fine but the contents aren't valid data. It's one of the two open questions about the 3rd-unit silence watcher.
 
-- **3rd-unit reader:** already done. It's the same job as the 3rd-unit silence watcher installed this morning. Two small things differ from the original plan and are still undecided:
-  - **Alert time:** the watcher alerts after 50 minutes, against the plan's 70, because check-ins come every 30 minutes.
-  - **Non-JSON replies:** it doesn't treat a reply that loads fine but isn't valid data as "can't read".
-- **2nd unit's silent alerts:** found and fixed on a copy. The 2nd unit has three kinds of alerts that never arrive and never get logged:
-  - **Why it happens:** the 2nd unit's restart script throws away the sending tool's output and errors. On the 2nd unit that tool also deliberately exits without sending, since the 2nd unit isn't supposed to send alerts.
-  - **The fix keeps that rule:** it doesn't make the 2nd unit send. Instead every attempt is logged as sent or held with the reason, and held ones are listed. The 2nd unit's status file then shows a count of held alerts.
-  - **Tests:** the helper reproduced the failure on the old script, and 13 of 13 tests pass.
-
-This fix is now with a separate reviewer before it goes on the 2nd unit's branch. Its install paper only runs after No. 6 (the session-number fix) has gone in. The 2nd unit hasn't been run with it yet.
+The reviewer is still checking the silent-alert fix before it goes on the 2nd unit's branch. The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
