@@ -1,27 +1,18 @@
-刻: 2026-12-26 16:07:00
+刻: 2026-12-26 16:07:34
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-The stop at 15:32 was the machine, not you. The inbox watcher sent Esc into this window, which ended my command and looked exactly like you stopping me. I've fixed the watcher so it can't do that to a busy window.
+I refreshed the hourly table and cleared the two watcher items; the decision on how to run the 3rd unit test is still yours.
 
-**Why the stops happened (frame 1111, addenda 6–7)**
-- An inbox line from 14:20 that I never ticked sat for over 15 minutes. At 15:31 the watcher took that as a stuck window. It sent Esc twice and typed 600 characters in.
-- I was busy at the time. The watcher is meant to check `hook.log` for recent activity first, and that check should have stopped it.
-- **Likely cause, unconfirmed:** reading `hook.log` failed while the PC was out of resources. At about 15:40 Git Bash couldn't even start. That error is swallowed, so the watcher saw no activity. I ran the same read 40 times afterwards and it never failed.
-- **Fix:** if the log can't be read, the watcher now skips that round instead of sending Esc. I backed up the file first, and the syntax check passed.
-- The running watcher (started 06:00) still has the old code. The fix takes effect when it restarts, and I haven't found how it gets launched yet.
+| Hour | 1st unit: helper results handled | 1st unit: commits to main | 2nd unit |
+|---|---|---|---|
+| 14:00 | 11 | 2 | — |
+| 15:00 | 9 | 4 | — |
+| 16:00 (so far) | 3 | 0 | — |
 
-**Pushed or installed**
-- Panel v381 is in main (06a11cb4). Its static check passed. The receiver for its warning box is installed here, with a backup.
-- **1112:** card on the bridge, with both drafts in full. The recommendation is draft B, which teaches by examples.
-- **1113:** the tool that adds the 3rd unit's breakage reports to the quick-reference table is installed. It passed 7 of 7 tests on made-up data.
-- **Started, not yet confirmed:**
-  - the frame 934 reference sheet push;
-  - the retry for the 2 stuck videos (1114);
-  - the cloud transcription run, restarted after the venv fix (1076);
-  - the 2nd unit runner's tests, rerun after a fix for the worker-crash test.
+The 2nd unit column stays empty until its runner is installed. I'll keep updating the table until 24:00.
 
-**Decision for you: the 3rd unit test**
-
-I haven't taken the window down. Going by the 3rd unit's code, it only reacts when this window still says "working" but has done nothing for 20+ minutes, seen twice in a row. That takes 25–30 minutes. If the window just disappears for a few minutes, the 3rd unit does nothing. So that test wouldn't show anything about the 3rd unit, and it would end this session and all running helpers. The question is also at the top of the card on the bridge.
+**Watcher items**
+- **Helper `a331e36cce0a2d2e4`:** I don't know where it came from. I didn't start it in this stretch, so I marked it handled without reading its result.
+- **Frame 1052:** it needs someone at the 2nd unit itself, so there's nothing a helper can start.
 
 Should I run the 3rd unit test by leaving this window saying "working" with no activity for 25–30 minutes, with helpers stopped meanwhile? Or should we stop at the made-up-data tests and wait for a real breakage?
