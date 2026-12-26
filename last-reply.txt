@@ -1,10 +1,14 @@
-刻: 2026-12-26 14:03:45
+刻: 2026-12-26 14:08:10
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-Nothing new is finished yet. I'm still on frame 1111, waiting on four helpers and on panel v381's static check, which runs in the background. The inbox is empty.
+I didn't start more helpers. Four are already running, which is the 1st unit's limit per addition 2. Every frame on the watcher's list is waiting on something else:
+- **The 2nd unit's return:** 1052, 1106.
+- **The 3rd unit:** 1107, 1108. Package 3 for 1108 is already with a helper.
+- **The panel v381 push:** 1068.
+- **Done or cloud-only:** 1074 is in main; only its cloud run is left.
+- **Held back:** 1081 (the seesaw) is shelved. 1083, 1085 and 1086 (the detective chapter) are postponed by frame 1111, and v1652 is already in.
 
-- **Frame 1104** (the 2nd unit's remote button): the watcher asked me to switch back to it. Its changes are already part of panel v381, so it goes into main with that push. I didn't switch, since that would set aside 1111, the top-priority frame. I logged this in the stop log.
-- **2nd-unit runner step:** it's been running 13 minutes, past the 10-minute mark. I logged that it won't be split: one helper is writing a single script, and splitting it would make the lock and cleanup parts disagree.
+Panel v381's static check is still running in the background, and its checks are passing so far.
 
 Still waiting on you:
 - Frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
