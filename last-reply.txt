@@ -1,26 +1,34 @@
-刻: 2026-12-27 07:32:36
+刻: 2026-12-27 07:34:54
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
 I'm still working, with 6 helpers running and the inbox at 0.
 
-**1113 is done in the copy:** it was missing the part that calls the quick-reference ledger update on a schedule, so the real ledger had never been created. The new piece runs every 10 minutes from the inbox watcher's loop, and all 10 trial runs passed. A real test run put this morning's 28-minute stall into the ledger, and the lookup then showed it first.
-- Before installing I sent a reviewer to check it, since the change touches the watcher's script (`inbox-watch.ps1`). Installing doesn't need your word.
-- It found one hole. The third machine sent wake-up signals around 02:3x and 03:45 during this morning's stall. But the watcher loop was slow then (one step took 1,791 seconds), so the receiver threw them away as stale. The new piece rereads from the last time it read, so the same delay won't lose signals.
-- Still waiting on you: the second machine's step 12 needs two files only you can provide (the key and the destination). Its end-to-end test can only run after that.
+The hook flagged 6 earlier helper reports with no follow-up recorded. I've now recorded what happens with each:
 
-**残り9件**
-1. 1113 review (running), then install
-2. 1122 seesaw fixes (running)
-3. 1111: review, full trial, then your word
-4. 1115 (running)
-5. 1117 (running)
-6. 1132 (running)
-7. 1118 (running)
-8. 1119 (not started)
-9. Put the diverged `main` back on top of `origin/main`
+| Frame | Where it stands |
+|---|---|
+| 1133 (first version) | I sent it for review just now; the bridge says it goes first, along with the seesaw. |
+| 1126 (whispers) | Stopped per bridge add 6. Comparing it with the second machine's finished wording is last in line, per add 5. |
+| 1131・1130 | Installing needs your word and a new signature. |
+| 1123 | Already in the real file: its 3 lines went into `idle-wake.js` at 02:12. I haven't checked that myself; the 1122 review reported it. |
+| 1124 | Waiting on your word on items (1) and (2). |
+| 1125 | Waiting for you to press the "dig until exhausted" button. |
+
+**残り10件**
+1. 1133 first-version review (running)
+2. 1113 review (running), then install
+3. 1122 seesaw fixes (running)
+4. 1111: review, full trial, then your word
+5. 1115 (running)
+6. 1117 (running)
+7. 1132 (running)
+8. 1118 (running)
+9. 1119 (not started)
+10. Put the diverged `main` back on top of `origin/main`
 
 **Waiting on you**
 - 1065・1066: the visual check at width 320 on your phone, plus your yoshi on its 3 [決] steps (or say to close it with `--force`).
 - 1124: your word on bridge items (1) and (2).
 - 1125: pressing the "dig until exhausted" button.
 - 1113: the second machine's two files, the key and the destination.
+- 1131・1130: your word to install, plus the new signature.
