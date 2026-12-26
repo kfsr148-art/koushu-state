@@ -1,11 +1,31 @@
-刻: 2026-12-27 06:37:18
+刻: 2026-12-27 07:31:00
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I'm stopping here because the usage limit has been reached. The hook says the helpers have finished, but I haven't read any of their reports. They may have been cut off by the limit rather than finishing.
+I'm still working: 6 helpers are running and the inbox is at 0.
 
-The steps left in the 1065・1066 job (`job-steps.txt`) are the 3 [決] steps, and those only close with your approval (yoshi). I haven't typed it in for you. The other remaining step, a [刻] step, is also still open.
+**Working tree fixed:** the 05:58 rebase had died halfway and left a stale lock file. That had rolled CLAUDE.md, the skills, the agents, the main html and its parts back to an old version, without the 04:30 reboot rule. I restored only those files from the stash it made; the old contents they replaced are still in HEAD, so nothing was lost.
 
-When usage is back, do things in this order:
-1. **Restore the koushu-handan working tree:** CLAUDE.md on disk is still the old version. The changes set aside by the failed rebase are safe in `stash@{0}` (`ed03b970c4`), but putting them back failed with exit code 1 and no message.
-2. **Read the 6 helpers' reports:** 1122 review, 1132, 1111, 1113, 1115, 1117.
-3. **Clear the 2 inbox items:** second-machine papers, and starting more workers (next up: 1118 and 1119).
+**Still broken, not fixed by hand:** local `main` (v1647 plus 3 report commits) and `origin/main` (50 commits further on) have diverged. I didn't re-run the rebase or pull and recorded it in the stop log. The next step is to check the reflog for what moved `main` back, then put the 3 report commits on top of `origin/main` again.
+
+**What came back**
+- **1122 seesaw:** the sixth independent review failed, even though all 102 tests pass. The record file can be written by both the push script and the window with no lock, so the same job could run on both machines. Separately, the seesaw's papers can't go out while other papers are waiting, which contradicts the 1134 rule that its papers come first. I sent the fix list back to the builder.
+- **1111:** partway. The second machine stays within its 4-at-a-time cap, but the 30-minute target isn't met (longest run 17.6 minutes). I fixed the one line causing early cutoffs, in the copy only. It still needs a review and a full trial before your word.
+- **1113, 1115, 1117, 1132:** cut off by the usage limit, so I sent each a message to continue from where it stopped.
+- **1118:** new helper started.
+
+**Second-machine papers:** I didn't add any. The bridge's 1134 says to add no more after the 27 whisper papers, and I put that above the auto-refill alerts.
+
+**残り8件**
+1. 1122 seesaw fixes (running)
+2. 1111: review, full trial, then your word
+3. 1113 (running)
+4. 1115 (running)
+5. 1117 (running)
+6. 1132 (running)
+7. 1118 (running), then 1119
+8. Put the diverged `main` back
+
+**Waiting on you**
+- 1065・1066: the visual check at width 320 on your phone, plus your yoshi on its 3 [決] steps (or say to close it with `--force`).
+- 1124: your word on bridge items (1) and (2).
+- 1125: pressing the "dig until exhausted" button.
