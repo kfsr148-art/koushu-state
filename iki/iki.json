@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-26T19:11:31+09:00",
-    "free_mb":  6895,
+    "t":  "2026-12-26T19:14:31+09:00",
+    "free_mb":  7018,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  8912,
     "paper":  null,
-    "last_skip":  "2026-12-26 19:11:29 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-26 19:14:30 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-26 19:11:28 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-26 19:11:29 gh-split gh list shigoto: dns 33 ms, tcp 40 ms, spawn 35 ms, whole call 940 ms",
-                     "2026-12-26 19:11:29 gh list shigoto done (exit 0)",
-                     "2026-12-26 19:11:29 gh list kekka begin (cut after 240 s)",
-                     "2026-12-26 19:11:30 gh list kekka done (exit 0)"
+                     "2026-12-26 19:14:28 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-26 19:14:30 gh-split gh list shigoto: dns 33 ms, tcp 24 ms, spawn 50 ms, whole call 1276 ms",
+                     "2026-12-26 19:14:30 gh list shigoto done (exit 0)",
+                     "2026-12-26 19:14:30 gh list kekka begin (cut after 240 s)",
+                     "2026-12-26 19:14:31 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-86",
@@ -19,19 +19,19 @@
                "bridge":  "session_012aGgAGYew1brBqXfsReY5g"
            },
     "claude_n":  2,
-    "matsu":  10,
+    "matsu":  9,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  5,
+                  "gap_s":  6,
                   "late_s":  null,
-                  "last_run_wall_s":  168,
-                  "last_run_sw_s":  168
+                  "last_run_wall_s":  98,
+                  "last_run_sw_s":  98
               },
     "list_state":  "ok",
     "rest_n":  0,
     "push_pending":  0,
-    "ms":  466,
-    "lap":  "mem=299 loop=318 tail=431 lock=433 log=457 rc=466",
+    "ms":  345,
+    "lap":  "mem=185 loop=204 tail=316 lock=319 log=338 rc=345",
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  }
