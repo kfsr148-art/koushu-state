@@ -1,7 +1,11 @@
-刻: 2026-12-26 09:48:36
+刻: 2026-12-26 09:50:16
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher's latest notice was about the frame 1083 (detective chapter) helper. I'd already handled that result: the shark and axe endings now keep Watson the cat, fixed on the copy only. No helpers are running, and the inbox has no open items.
+The 2nd unit was down to one research paper again, so I put up two more. Both are read-only:
+- **0139:** how to replace a file on Win7 / PowerShell 2.0 so a cut-off write can't leave it broken. That's the risk the reviewer raised about the 3rd unit writing its status file while a restart is pending.
+- **0140:** how to make the panel's tap-to-open sections easy to tap on an iPhone and clear when read aloud by VoiceOver.
+
+No helpers are running, and the inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
