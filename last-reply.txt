@@ -1,36 +1,24 @@
-刻: 2026-12-27 06:06:17
+刻: 2026-12-27 06:20:16
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-The card was refused: 4 steps remain (3 [決] plus 1 [刻]). Forcing it with `--force` would mark unfinished work as done, so I'm leaving the job as it is.
+I'm still working; the inbox is at 0, and 6 helpers are running.
 
-## Status: working (3 helpers still running)
+**Newly done**
+- **Second-machine papers:** the second machine had already finished 1131 and 1132, so I added 2 more read-only papers, 1133 and 1134. 1133 times the gap from a bridge signal to the next card. 1134 counts commits where only some of the version-number spots changed.
+- **1128・1129 stall detection:** stalls were caught within 20 minutes in 8 of 10 cases, so the goal isn't met yet. The target was at most 5 rings outside real stalls over 8 days; there were 10 during recorded waits. Tests: 26 pass, 0 fail. My recommendation is to install it in record-only mode first, then switch it on once a few days of logs look right.
+- **Workers:** 3 were running against a floor of 8, so I added 1111, 1113, 1115 and 1117. That makes 6, the cap from the bridge's 1134 add 5, so it stays below the floor of 8. Each one works only inside its own copy folder; nothing touches the real files or git.
 
-**Inbox: all 16 items, plus the ones that came in during the run, are handled (0 left).**
+**Waiting on you**
+- 1065・1066: the visual check at width 320 on your phone. Its 3 decision steps only close with your approval, so its card isn't written. Instead of approving, you can also tell me to close the job by forcing it.
+- 1124: your word on bridge items (1) and (2).
+- 1125: pressing the "dig until exhausted" button.
 
-**Restarted helpers (frame 985 continuations)**
-- **1133 first version:** syntax check passed on all 7 scripts, ronsave check passed. The new layout takes 3.6–5.4 more presses per round at every level.
-- **1123 receipt matching:** tests 65 pass / 0 fail, 0 false alarms across 96 time points. The install steps are written in `ireru.md`.
-- **1131/1130 third-machine set 8:** false alarms drop from 9 to 1. All 7 checks for 1130 pass. One thing to know: 1130's frame text wasn't on this machine, so the helper built 1130 from the short summary line only.
-- **1125 build only:** test set a 25/25, set b 8/8. Nothing copied to the real files. It needs you to press the "dig until exhausted" button before it can do anything (rule 61).
-- **1124 verification:** 2 of 5 conditions pass. The per-location test fails, and the independent check can't pass until open points a–c are settled. Your word on items (1) and (2) is needed.
-- **1126 blunt:** all 5 people done, 31 lines each, 0 overlapping lines. The bridge's add 6 says the second machine already finished this wording, so I stopped starting new writers (yoji, blind readers). Next is comparing the two and keeping the better one.
-- **Still running:** 1122 seesaw, 1128 stops, 1132 fixes.
-- I couldn't find the brief for one helper (`a36a…`). I guessed it was the 1124 verification and sent that.
-
-**Done myself**
-- Fixed the one wording mismatch in ichihime-miyazaki and added a line to progress.
-- Wrote the 12-26 review (`~/.claude/furikaeri/2026-12-26.md`). I picked the same fix as 12-25: when the hook rejects a timeout total, its message should say how many seconds would pass. That fix hasn't been put in yet.
-- Wrote the receipt for the bridge's 1134 add 6 and closed it in the ledger.
-- Put 2 read-only papers on the second machine's branch (1131 write-interval counts, 1132 counts of the finished wording).
-- On 1065/1066: public panel-ver is 382, so the [決] the job was waiting on is resolved. The three [決] steps can only be closed with yoshi, so I didn't type it (that would fake your approval). The visual check at width 320 is waiting on you.
-
-When a helper's restart brief was rejected by the hook for not naming effort, I added effort and sent it again.
-
-残り3件
+**残り6件**
 1. 1122 seesaw (running)
-2. 1128 stops (running)
-3. 1132 fixes (running)
+2. 1132 fixes (running)
+3. 1111 (running)
+4. 1113 (running)
+5. 1115 (running)
+6. 1117 (running)
 
-The 1065・1066 card is also unwritten until you do the width-320 check and give yoshi on the [決] steps.
-
-Do you want to give yoshi on the 3 [決] steps of 1065・1066, or should I close the job with `--force`?
+Next in line: 1118, 1119 and 1127, started as slots free up.
