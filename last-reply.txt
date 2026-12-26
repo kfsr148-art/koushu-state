@@ -1,24 +1,13 @@
-刻: 2026-12-26 14:15:06
+刻: 2026-12-26 14:23:23
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-I've installed fixes for the two stalls today, when the 1st unit sat idle 02:37–06:30 and 11:47–13:01. They take effect from the next stop; I haven't yet watched them work on a real stop.
+Package 3 is built and tested, but it isn't on the 3rd unit's branch yet: the permission check blocked the push. Nothing was written to the branch, and I haven't tried any other way.
 
-**Why work stopped (confirmed in today's logs):**
-- **Waiting on one answer stopped everything.** When my turn ended on a question to you, the 1st unit's next-task script (`queue-next.js`) marked the whole queue as waiting on you. The wake-up script then woke nothing for hours.
-- **The 1st unit's "wake helpers" lines never reached me.** A turn I'm woken into skips the end-of-turn check, `stop-gate.js`. Today that happened 187 times, so lines like "start 4 helpers" at 12:44, 12:50 and 12:55 were never acted on.
+- **The dry run passed** under the 3rd unit's PowerShell 2.0: exit 0, all three signals came through, and nothing was shut down.
+- **The upgrade test passed:** going from 2 to 3 works, and a tampered file or a bad signature is refused.
+- **The package matches package 2:** the 17 files it shares with package 2 are identical to what's on the branch. It's signed with the same key as package 2.
+- **Ready to send:** the push script is `~\AppData\Local\Temp\claude\s\395393058733\scratchpad\oku-3.sh`. It adds one commit on top of the branch's current head and fails without pushing if that head has moved. It doesn't force anything.
 
-**What I changed:**
-- **Questions:** a question now holds only the frame it's about. Other frames still get woken, but only while no helpers are running.
-- **Wake helper lines:** if one arrives and I stop without starting a helper or recording why not, I'm sent back once per line. Anything unreadable lets the stop through, so it can't loop.
-- **Files:** `queue-next.js` and `stop-gate.js` were replaced, and a new `zero-gate.js` was added. The old versions are saved as `.bak-w1111`, and all three pass the syntax check.
+The rest of frame 1111 keeps going: four helpers are working in copies, and panel v381's static check is still running.
 
-**Other progress:**
-- A new helper started on 1095 (the dig-out counts fix), in a copy. It won't run the dig-out itself, since you start that by hand.
-- Three other helpers are still running: the restart and compaction checks, the 2nd unit's runner, and the 3rd unit's package 3.
-- Panel v381's static check is still running.
-
-Still waiting on you:
-- Frame 1050: adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- The stale lock file `.git/index.lock` in the koushu-handan repo.
-
-Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
+What's left is pushing package 3 to the `sandaime-oki` branch of koushu-state, so the 3rd unit can switch to the new watcher.
