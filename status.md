@@ -1,8 +1,8 @@
 # いまの様子
 
-**手待ち** — 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
+**手待ち** — 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-未処理 52 件 ／ 2026-12-26 22:48:37 書き出し（VAIOの時計）
+未処理 53 件 ／ 2026-12-26 23:38:28 書き出し（VAIOの時計）
 
 ＊この頁は知らせが出るたびに書き直されます。話題名は載せません。
 ＊押し送り（ntfy）へ出るのは本人の手が要る物だけです（ヨシ待ち・済んだ仕事の札・手が要る異常。決めは push-plan.ps1）。使用量の敷居など手が要らない物は、押し送らず札にもしません。
@@ -12,21 +12,28 @@
 
 ## 送った知らせ（新しい順に二十件まで）
 
-### 1. 🪟 止まっとるかも：枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる・始まり 17:12・窓が出した見込み 22:40 を 8分過ぎた
+### 1. 🪟 止まっとるかも：枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる・始まり 08:06・窓が出した見込み 22:40 を 58分過ぎた
+
+```
+止まっとるかも：枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる・始まり 08:06・窓が出した見込み 22:40 を 58分過ぎた
+窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
+```
+
+### 2. 🪟 止まっとるかも：枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる・始まり 17:12・窓が出した見込み 22:40 を 8分過ぎた
 
 ```
 止まっとるかも：枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる・始まり 17:12・窓が出した見込み 22:40 を 8分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 2. 🪟 止まっとるかも：雲の走りが 47 分たっても終わりません（w1118-pcs383）
+### 3. 🪟 止まっとるかも：雲の走りが 47 分たっても終わりません（w1118-pcs383）
 
 ```
 件名: 枠 1118：v383 の panel-check --static（写し）
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 3. 🪟 Stop の hook の失敗（queue-next.js）
+### 4. 🪟 Stop の hook の失敗（queue-next.js）
 
 ```
 Stop の hook「queue-next.js」が失敗したので、止めにせず通しました。
@@ -34,7 +41,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 記録：~/.claude/stop-gate.log
 ```
 
-### 4. ✅ 終わりました（返事不要）
+### 5. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1108 alert when 3rd unit silent）／拾い集め＝Sonnet（Scope 1108's remaining items）／ほかは窓＝Opus
@@ -58,7 +65,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「改行だけの違いが混ざっているかもしれない」は autocrlf=true からの見立てで、確かめていない。
 ```
 
-### 5. ✅ 終わりました（返事不要）
+### 6. ✅ 終わりました（返事不要）
 
 ```
 見込み 778 分（拾うまで 753・手 24・雲の待ち 1）→実測 854 分（拾うまで 753・手 33・雲の待ち 0・ほかの枠に譲った 68）・差 +76 分・使った分 9%
@@ -90,7 +97,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：軽い 4 件を直さずに入れたのは窓の決め。足し2（22:00 が目当て）に間に合わせるため。
 ```
 
-### 6. ✅ 終わりました（返事不要）
+### 7. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：全部 窓＝Opus（下請け無し）
@@ -124,7 +131,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「5 本目を足さなかった訳」は窓の見立てで、本人に確かめていない。
 ```
 
-### 7. ✅ 終わりました（返事不要）
+### 8. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1104 panel 2nd-unit remote button）／書き替え＝Opus（Rebase 1104 panel draft onto v381）／ほかは窓＝Opus
@@ -152,7 +159,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：二度目の 1 件を刻のずれと見たのは、三度目で出なかった事からの見立て。
 ```
 
-### 8. ✅ 終わりました（返事不要）
+### 9. ✅ 終わりました（返事不要）
 
 ```
 枠 1106：USB の見直しと、一代目・二代目の処理を増やす（直した後の 0 本の表と札）
@@ -160,7 +167,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 閉じられたか、こちらで止めたものです。残っている物は無いので、手は要りません。
 ```
 
-### 9. ✅ 終わりました（返事不要）
+### 10. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1108 alert when 3rd unit silent）／拾い集め＝Sonnet（Scope 1108's remaining items）／ほかは窓＝Opus
@@ -186,7 +193,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「行が埋まらない」は、手元の panel-view.js に三代目の作りが無い事からの見立て。
 ```
 
-### 10. ✅ 終わりました（返事不要）
+### 11. ✅ 終わりました（返事不要）
 
 ```
 この間にまとまった知らせ 2本
@@ -199,7 +206,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 写せます（11件）
 ```
 
-### 11. ✅ 終わりました（返事不要）
+### 12. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1113 auto-append from 3rd unit notices）／書き替え＝Opus（1113 receiver and floor writer）／見極め＝Opus（Review 1113 package 4a and receiver）／見極め＝Opus（Second review of 1113 package 4a）／見極め＝Opus（Third review of 1113 fixes）／書き替え＝Opus（1113 ireru8 steps 11-13 draft）／見極め＝Opus（Review ireru8 steps 11-13）／見極め＝Opus（Second review ireru8 steps 11-13）／見極め＝Opus（Third review ireru8 rebase on w1066）／見極め＝Opus（Review 1113 step 14 /g restart）／ほかは窓＝Opus
@@ -226,7 +233,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：間が 20〜29 分は、足し15 の 9 分と台本の 10 分おきから組んだ見積もり。
 ```
 
-### 12. 😺 今日の知らせのまとめ（12-26）
+### 13. 😺 今日の知らせのまとめ（12-26）
 
 ```
 2026-12-26 の知らせ：鳴らした 12件（🪟 オヌシがCodeタブで、断られた事をしてよ 4・🪟 オヌシがCodeタブで「next」と打つ（ 3・直し版をUSBに写した・抜いてよい（三代目で n 1・🪟 届いた先の食い違い 1・🪟 枠の財布を越えた（枠 N（N-N N:N  1）／札だけ 37件／静かにした 39件。
@@ -234,7 +241,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 鳴らさなくなった知らせ：😽 終わったにゃ 15・🪟 手伝いが長い 20・起こし直しで戻った 0・🪟 止まっとるかも 5・🪟 窓が止まっています 0・🪟 待ち手が居ません 1。
 ```
 
-### 13. ✅ 終わりました（控えから起こした札）
+### 14. ✅ 終わりました（控えから起こした札）
 
 ```
 （この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
@@ -246,7 +253,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 最後の言葉：The only thing missing from the 1106 card is the after-fix table: minutes per hour with zero helpers running, 08:00 to 20:00. Queuing the frame and giving that count to a helper.
 ```
 
-### 14. ✅ 終わりました（返事不要）
+### 15. ✅ 終わりました（返事不要）
 
 ```
 見込み 778 分（拾うまで 753・手 24・雲の待ち 1）→実測 776 分（拾うまで 753・手 23・雲の待ち 0）・差 -2 分・使った分 6%
@@ -275,7 +282,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「受信箱の一行を読まなかった」は、起こしが 6 回あって下請けが 0 本のままだった事と job-sync.log からの見立て。
 ```
 
-### 15. ✅ 終わりました（返事不要）
+### 16. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1119 draft keep/rewrite/cut table）／見極め＝Opus（1119 check official prompting guidance）／見極め＝Opus（1119 check nothing protected dropped）／見極め＝Opus（Re-review bundle C of frame 1119）／ほかは窓＝Opus
@@ -300,7 +307,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「決めの紙は検査の台本に読まれない」は落ちた 7 件がどれもパネルの字と動きの検査である事からの見立て。
 ```
 
-### 16. ✅ 終わりました（返事不要）
+### 17. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1113 auto-append from 3rd unit notices）／書き替え＝Opus（1113 receiver and floor writer）／見極め＝Opus（Review 1113 package 4a and receiver）／見極め＝Opus（Second review of 1113 package 4a）／見極め＝Opus（Third review of 1113 fixes）／書き替え＝Opus（1113 ireru8 steps 11-13 draft）／見極め＝Opus（Review ireru8 steps 11-13）／見極め＝Opus（Second review ireru8 steps 11-13）／見極め＝Opus（Third review ireru8 rebase on w1066）／ほかは窓＝Opus
@@ -325,7 +332,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：置き場の名を nidaime-iki-w1113.ps1・nidaime-aizu-uke-w1113.ps1 にしたのは、紙がその名で取りに行くため（紙の字に合わせた）。
 ```
 
-### 17. ✅ 終わりました（返事不要）
+### 18. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：見極め＝Opus（1051 re-check on v1651 evidence）／見極め＝Opus（1051 narrow re-check of fixes）／見極め＝Opus（1051 fourth check, condition 5）／見極め＝Opus（1084 gather evidence for card）／書き替え＝Opus（1072 run voice diff and probe tests）／書き替え＝Opus（1084 run fake-value tests 1-5）／見極め＝Opus（1066 check alive-reader draft）／書き替え＝Opus（1066 set 70min and run net tests）／見極め＝Opus（1078 gather evidence for card）／拾い集め＝Sonnet（1052 public site check）／書き替え＝Opus（1052 nidaime iki.json leak fix draft）／書き替え＝Opus（1052 write ireru6 install paper）／見極め＝Opus（Verify ireru6 paper and iki script）／書き替え＝Opus（1052 card draft from records）／書き替え＝Opus（1052 card draft）／書き替え＝Opus（Frame 1052 helper）／ほかは窓＝Opus
@@ -347,13 +354,13 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：無し。
 ```
 
-### 18. 🪟 枠の財布を越えた（枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、）
+### 19. 🪟 枠の財布を越えた（枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、）
 
 ```
 「枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、監視をます目の表に（足し 1〜10）」は見込みの使用量 0.84% の2.5倍＝上限 2.1% を越えて 2.2% 使った（週 43.3→45.5）。
 ```
 
-### 19. ✅ 終わりました（返事不要）
+### 20. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1115 rest switch drafts in copies）／見極め＝Opus（Review 1115 rest switch）／見極め＝Opus（Second review of 1115）／見極め＝Opus（Third review of 1115 fixes）／ほかは窓＝Opus
@@ -378,7 +385,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：無し。
 ```
 
-### 20. ✅ 終わりました（返事不要）
+### 21. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：見極め＝Opus（Verify ban2 package before placing）／見極め＝Opus（Re-verify fixed ban2 package）／拾い集め＝Sonnet（1107 and 1108 files read-only）／ほかは窓＝Opus
@@ -395,7 +402,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：無し。
 ```
 
-### 21. ✅ 終わりました（返事不要）
+### 22. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1086 check what's left off-main）／ほかは窓＝Opus
@@ -414,13 +421,13 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：無し。
 ```
 
-### 22. 🪟 枠の財布を越えた（枠 1105：三代目の網が通らない訳を USB の記録から見）
+### 23. 🪟 枠の財布を越えた（枠 1105：三代目の網が通らない訳を USB の記録から見）
 
 ```
 「枠 1105：三代目の網が通らない訳を USB の記録から見つける」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 41.7→43.3）。
 ```
 
-### 23. ✅ 終わりました（返事不要）
+### 24. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1075 next-action-first drafts）／書き替え＝Opus（1076 draft in a copy）／書き替え＝Opus（Diagnose voice-asr engine socket close）／ほかは窓＝Opus
@@ -453,7 +460,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：無し。
 ```
 
-### 24. ✅ 終わりました（返事不要）
+### 25. ✅ 終わりました（返事不要）
 
 ```
 【雲の検査が前5回の中央値の2倍（29分）を過ぎたので、結果を待たずに出す】
@@ -461,7 +468,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 写せます（3件）
 ```
 
-### 25. ✅ 終わりました（返事不要）
+### 26. ✅ 終わりました（返事不要）
 
 ```
 【雲の検査が落ちたので、結果の札を待たずに出す】
@@ -486,7 +493,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route は cloud だが、枠の文に「読むだけ」「reports/」が無い（台本・・見込み 17分）。刻：着手 15:40／最初の書き込み 15:43（考え 3分）／commit 16:01（書き込み 19分）／札 17:45。袋：559件読んだ（10-head-css.html・20-markup-boot-room.html・t1.ps1・sandaime-dodai.ps1）。裏取り：通していない（1088 で棚へ移した・直しは無い）。枠 1070：棚へ移した（枠 1088）
 ```
 
-### 26. ✅ 終わりました（返事不要）
+### 27. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1113 auto-append from 3rd unit notices）／書き替え＝Opus（1113 receiver and floor writer）／見極め＝Opus（Review 1113 package 4a and receiver）／見極め＝Opus（Second review of 1113 package 4a）／ほかは窓＝Opus
@@ -527,7 +534,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「40 分の起こし直しはほとんど効かない」は手伝いの見立てで、実際の記録では確かめていない。
 ```
 
-### 27. ✅ 終わりました（返事不要）
+### 28. ✅ 終わりました（返事不要）
 
 ```
 【雲の検査が前5回の中央値の2倍（29分）を過ぎたので、結果を待たずに出す】
@@ -544,7 +551,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 17分）。刻：着手 17:12／最初の書き込み 17:20（考え 8分）／札 17:11。袋：510件読んだ（idle-wake.js・asa-kami.md・mae-ato.md・heiretsu-check.js）。裏取り：通していない（直しを入れていない枠（v1652 で入り済みを読んで確かめただけ））。枠 1085 は v1652 で入り済み・足りない所なし・橋に札 17:06
 ```
 
-### 28. ✅ 終わりました（返事不要）
+### 29. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1114 trace where video pickup stopped）／ほかは窓＝Opus
@@ -579,7 +586,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「CPU 100% で切れた」は手伝いの見立てで、その刻の CPU の記録は開いていない。
 ```
 
-### 29. ✅ 終わりました（返事不要）
+### 30. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1085 check what's left off-main）／書き替え＝Opus（1085 detective quiz part in a copy）／ほかは窓＝Opus
@@ -600,14 +607,14 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：無し。
 ```
 
-### 30. 🪟 止まっとるかも：雲の走りが 41 分たっても終わりません（w1111-nidaitest3）
+### 31. 🪟 止まっとるかも：雲の走りが 41 分たっても終わりません（w1111-nidaitest3）
 
 ```
 件名: 枠 1111：二代目の回し手の試し（die の直しの後）
 走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。
 ```
 
-### 31. ✅ 終わりました（返事不要）
+### 32. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：書き替え＝Opus（1113 auto-append from 3rd unit notices）／ほかは窓＝Opus
@@ -635,7 +642,7 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「30 分止めても三代目の所は通らない」は作りの読みで、回していない。
 ```
 
-### 32. ✅ 終わりました（返事不要）
+### 33. ✅ 終わりました（返事不要）
 
 ```
 走らせた手：見極め＝Opus（1112 research on instruction-writing forms）／ほかは窓＝Opus
@@ -700,14 +707,14 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 自分で足した：「片側だけ強いと反対側が壊れる」は表 3 の数からのこちらの読み。案 B の「例の字を繰り返す心配」は見込みで測っていない。
 ```
 
-### 33. 🪟 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 77分過ぎた
+### 34. 🪟 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 77分過ぎた
 
 ```
 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 77分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 34. 🔁 直しの溜まり場の知らせ（三度目 1・片方だけ 0）
+### 35. 🔁 直しの溜まり場の知らせ（三度目 1・片方だけ 0）
 
 ```
 同じ部分の直しが三度目（直近3日）：1 件。多い順の先頭：
@@ -718,21 +725,21 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 一覧は senko/hotspots.md と senko/cochange.md。
 ```
 
-### 35. 🪟 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 56分過ぎた
+### 36. 🪟 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 56分過ぎた
 
 ```
 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 56分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 36. 🪟 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 34分過ぎた
+### 37. 🪟 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 34分過ぎた
 
 ```
 止まっとるかも：枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140・始まり 13:42・窓が出した見込み 14:19 を 34分過ぎた
 窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。
 ```
 
-### 37. ✅ 終わりました（返事不要）
+### 38. ✅ 終わりました（返事不要）
 
 ```
 見込み 37 分（拾うまで 3・手 33・雲の待ち 1）→実測 53 分（拾うまで 3・手 46・雲の待ち 4）・差 +16 分・使った分 12%
@@ -758,13 +765,13 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 条件：二代目で同時に走った本数の本物の記録（2 本以上を 30 分）｜未実行｜まだ二代目に置いていない・二代目は 12:02 から黙っている
 ```
 
-### 38. 🪟 枠の財布を越えた（枠 1111（12-26 13:45 センコ）：二代目が 1）
+### 39. 🪟 枠の財布を越えた（枠 1111（12-26 13:45 センコ）：二代目が 1）
 
 ```
 「枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にす」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 33.6→35.2）。
 ```
 
-### 39. ✅ 終わりました（返事不要）
+### 40. ✅ 終わりました（返事不要）
 
 ```
 見込み 37 分（拾うまで 3・手 33・雲の待ち 1）→実測 13 分（拾うまで 3・手 10・雲の待ち 0）・差 -24 分・使った分 2%
@@ -785,12 +792,4 @@ spawnSync C:\Program Files\nodejs\node.exe ETIMEDOUT
 条件：一代目で同時に 4 本・走っている名を札に一行｜合格｜上の 1（13:50 に 4 本）
 条件：二代目で同時に走った本数の本物の記録（2 本以上を 30 分）｜未実行｜回し手を写しで組んでいる途中・二代目はまだ黙っている
 条件：A の一つずつに訳・直し・本物で見た記録｜未実行｜手伝いが走っている
-```
-
-### 40. 三代目が戻った（12-26 13:22・黙っていた間 117 分）
-
-```
-三代目が戻った（12-26 13:22・黙っていた間 117 分）
-三代目は 30 分おきに静かな話題へ印を一通出す。これが 50 分来なければ黙りと見る。
-起こし直しはしない（見るだけ）。
 ```
