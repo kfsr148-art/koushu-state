@@ -1,10 +1,10 @@
-刻: 2026-12-26 22:56:43
+刻: 2026-12-26 23:19:39
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The 1108 ledger entry is closed. Its card went out at 22:01, and the leftover problem (the main unit's work tree can't catch up to main) is in the 異変 box, as you decided at 22:30. That brings the open ledger frames the hook flagged from 4 to 3.
+Senko's 23:18–23:20 additions are acknowledged on the bridge. The new order puts the seesaw first, and work that speeds things up goes before panel and check work. The 1113 package-7 fix runs separately because of the 04:30 cutoff.
 
-**Still running:**
-- **v383:** the pre-push check, restarted on the small folder, results around 23:05.
-- **Ban=7:** the review of the 3rd unit's quiet period after the 04:30 restart. If it passes, I'll sign it and push it once without force, aiming for 23:35.
-
-Still waiting on you: how the 2nd unit gets the key and destination files for 1113 step 12.
+- **Frame 1123 ("speed" tag, so that work gets picked up first):** acknowledged. It goes right after the seesaw, and it changes the same code that decides which job gets picked next. So I'll write it once the seesaw draft is back, so both use one ordering.
+- **Frame 1084 (jobs going one at a time when they could run side by side):** it's still open in my job list. Per Senko's addendum 3 it goes ahead of 1073, so I'll fold it in when the seesaw draft comes back.
+- **Problems box:** I logged item 4 from the 2nd unit's paper-1011 reply. The "2nd unit missed" alarm fires by mistake after the 2nd unit comes back at 03:40.
+- **Panel and checks (1121, 1074, 1114):** paused, no new helpers. v383 goes out only if its pre-push check passes; it's due around 23:22.
+- **Still running:** the third review of the package-7 fix and the seesaw draft. The 2nd unit hasn't returned answers to papers 1012–1014 yet.
