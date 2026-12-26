@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-27T05:50:28+09:00",
-    "free_mb":  8539,
+    "t":  "2026-12-27T05:53:28+09:00",
+    "free_mb":  8477,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2844,
     "paper":  null,
-    "last_skip":  "2026-12-27 05:50:27 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-27 05:53:26 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-27 05:50:25 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-27 05:50:27 gh-split gh list shigoto: dns 23 ms, tcp 23 ms, spawn 52 ms, whole call 1298 ms",
-                     "2026-12-27 05:50:27 gh list shigoto done (exit 0)",
-                     "2026-12-27 05:50:27 gh list kekka begin (cut after 240 s)",
-                     "2026-12-27 05:50:28 gh list kekka done (exit 0)"
+                     "2026-12-27 05:53:25 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-27 05:53:26 gh-split gh list shigoto: dns 22 ms, tcp 23 ms, spawn 45 ms, whole call 934 ms",
+                     "2026-12-27 05:53:26 gh list shigoto done (exit 0)",
+                     "2026-12-27 05:53:26 gh list kekka begin (cut after 240 s)",
+                     "2026-12-27 05:53:27 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-cd",
@@ -22,7 +22,7 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  4,
+                  "gap_s":  3,
                   "late_s":  null,
                   "last_run_wall_s":  9,
                   "last_run_sw_s":  9
@@ -35,12 +35,12 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  643,
-    "lap":  "mem=239 loop=256 tail=355 lock=357 log=375 rc=643",
+    "ms":  861,
+    "lap":  "mem=371 loop=419 tail=571 lock=572 log=590 rc=861",
     "win_busy":  false,
     "win_at":  1798315874,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "floor":  "last heiretsu row is 3400 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 3580 s old (over 1800 s)"
                  }
 }
