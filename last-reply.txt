@@ -1,24 +1,13 @@
-刻: 2026-12-27 01:23:04
+刻: 2026-12-27 01:26:33
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The seesaw (1122) failed its fourth review, so it's still not installed. Its narrower design held up: no paper runs on both units. The new failures are all in the parts around it.
+The reordering (1123) failed its third review, but the ordering itself passed. The order it produces on the real job list matches Senko's rule exactly, and all 54 tests pass. Neither 1123 nor the seesaw is installed yet.
 
-**What failed:**
-- **Health clock:** it read whether the 2nd unit is alive from the wrong clock. The branch log only records when the branch moves, and the main project's fetches overwrite the fetch record. A healthy 2nd unit that stays quiet for 11–13 minutes would look "unknown", which happened 4 times today.
-- **Papers never answered:** a paper the 2nd unit never answers just sits there. Nothing lets you send it back to this unit, and the panel doesn't read the file that logs it.
-- **False alarms:** the anomaly box is written as soon as a paper passes its deadline, so slow papers that come back later fill it with false lines.
-- **Push failing early:** if a push fails before it really starts, the paper never returns to this unit.
-- **Switching off:** after a push with an unclear result, switching the seesaw off can take the paper back even though it may have reached the 2nd unit. If it did, the paper runs twice.
+What failed are three gaps in the install notes:
+- **Quotes in the replacement text:** the text step 8 drops into the seesaw contains unescaped quotes, so the seesaw code would no longer run.
+- **Paper details dropped:** the new seesaw command returns no paper number or header, so the paper couldn't be written and that work would hang for 30 minutes.
+- **1122 has no row in the job list:** it only arrived as a bell signal, so tagging it top priority does nothing. The notes now open its row before tagging it.
 
-**The fixes, keeping the same design:**
-- **Health clock:** read the time this unit last fetched the 2nd unit's branch.
-- **Papers never answered:** add a manual command to send such a paper back to this unit, and route its anomaly line to the box the panel actually reads.
-- **False alarms:** log only papers silent for 60–90 minutes, and remove the line if the paper comes back.
-- **Push failing early:** catch an early failure in the push script, so the paper returns to this unit.
-- **Switching off:** fetch the 2nd unit's branch once before switching off. Any paper found there counts as sent.
+These are with a helper, plus four small corrections to the notes.
 
-I've recorded this as the second stuck-item entry (作法58), so the attempt after this one has to take a different approach.
-
-I didn't send the 2nd unit any new papers: there's still nothing useful for it to read until this is fixed.
-
-Two helpers are running: these seesaw fixes, and the third review of the 1123 reordering.
+Two helpers are running: these 1123 fixes, and the seesaw's fourth-round fixes.
