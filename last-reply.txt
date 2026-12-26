@@ -1,20 +1,18 @@
-刻: 2026-12-26 17:15:12
-件名: 枠 1085（12-25 17:xx センコ）：現場猫事件に斧を持った客とワトソン猫
+刻: 2026-12-26 17:22:54
+件名: 枠 1087（12-25 17:3x センコ）：三代目が新しい中身を自分で取りに行って入れ替わる仕掛け
 
-Neither of tonight's two fixes is in yet. The v381 panel fix is still in testing. Frame 1113, the 3rd unit waking this one, failed its independent review and is being fixed.
+The cloud check on main still fails, so new panel versions aren't publishing. The fix is waiting on its static check, which is still running in the background.
 
-**Frame 1113 (your top priority)**
-- **Wake-up can bypass safety checks.** The 1st unit's own check for a frozen window won't restart one that's still thinking, has nothing to do, or just booted. The 3rd unit's wake-up signal skipped all three of those checks. The fix routes it through the same ones.
-- **The two units' signing keys might not match.** Each builds its key from its own copy of the notification address, and nobody has confirmed the two copies are identical. If they differ, every signal is quietly dropped. The fix has each side publish an 8-character check value; that can't be turned back into the key or the address.
-- **Other review items:**
-  - The 3rd unit runs PowerShell 2.0, and package 4a has never actually run on it.
-  - Nobody checked that the watcher copy kept its BOM.
-  - Two tests aren't real tests.
+**Frame 1087 is closed.** It asked for the 3rd unit to fetch and install new packages without anyone touching it. It did: package 3 went on the branch at 3d3eeb8b4, and the 3rd unit switched to it by 16:00. The next package, 4a, is the 1113 wake-up work. It goes out the same way once it passes review.
 
-  The same helper is fixing all five. A second independent review comes before anything goes to the 3rd unit.
+**Frame 1076, transcription.** The retried cloud run also failed. The speech engine dropped its connection about a minute after the transcription model loaded. My guess is the cloud machine ran out of memory with both running at once, but that's not confirmed. I logged it as a failure, and a helper is pinning down the actual cause before choosing a fix. I won't just rerun it.
 
-**Main still fails the 7 cloud checks, and new panel versions aren't publishing.** The v382 fix has to pass the static check before I push. The third attempt ran clean except for 2 checks that couldn't find image files. My 25-second timeout cut the copy of main short, so those files never arrived. A complete copy and rerun is going now. If it passes, I push v381 and v382 together and confirm the public panel version.
+**Still running:**
+- **1113:** the wake-up fix after the failed review, before a second review.
+- **1115:** the rest switch.
+- **1076:** the transcription diagnosis.
+- **2nd unit:** the runner retest.
 
-**Frame 1085** was already live in v1652, so I posted its card and closed it. That clears the oldest item the watcher was flagging.
+Several older frames close once v382 is public, including 1065–1070, the panel buttons and diagrams.
 
-**Still running:** the 1115 rest switch and the 2nd unit runner retest.
+**Still needs you:** on healthchecks.io, set Grace to 25 minutes and press Test!. The steps are on the 1117 card on the bridge.
