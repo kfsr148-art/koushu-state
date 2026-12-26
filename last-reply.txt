@@ -1,21 +1,25 @@
-刻: 2026-12-26 14:40:53
+刻: 2026-12-26 14:49:10
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-The fix that lets the window resume after a usage-limit stop is now in the watcher: a backup was taken, the syntax check passes, and the encoding mark is intact. It takes effect when the watcher restarts.
+The independent review failed package 3, so I haven't run the push you approved.
 
-**Package 3 for the 3rd unit:** I've confirmed your approval came from you and not from the watcher's resend; it last resent anything at 13:06. But package 3 hasn't had an independent review yet, only the checks by its builder and me. So I've started a reviewer to check it against the branch, the 3rd unit's PowerShell 2.0, the signature and the way back to package 2. If it says it's fine to push, I'll push once. If not, I won't push.
+- **Why it failed:** the swap tests (going from 2 to 3, repeating it, a tampered file, a bad signature) were run at 08:56, against the version before the 14:09 rebuild. So the current package's signature and swap had never been tested.
+- **The reboot fix:** package 3's watcher script is byte-for-byte the same as package 2's on the branch. So package 2's reboot fix is still in it; the reviewer couldn't check the branch itself.
+- **Now:** all four swap tests are running again against the current package, in the background, under PowerShell 2.0. If they pass, I'll have the reviewer check it once more. Only if that passes will I run your exact command once.
 
-**Restart and compaction checks (frame 1111 A, items 3 and 6):**
-- **Compaction and a vanished window:** both resumed on their own today and on 12-25. Two helpers running at the 12-25 crash lost their results.
-- **Usage limit:** the script meant to wake the window after a usage-limit stop, `rewake-limit.js`, was never wired into the settings. The weekly limit is expected to hit 100% around 02:08 on 12-28, and nothing would have woken the window. The fix above covers that.
-- **This morning's late start:** the window didn't do any work until 06:22. Logon took 23 minutes; it has been growing since late November. After that, Claude took 18 minutes to open the conversation, during a network drop.
-- **Not installed yet:** a fix that kills a Claude that hangs at startup is still only in a copy. Killing the window's own process automatically is risky, so I'm holding it.
-- **Tomorrow at 05:30:** the 1st and 3rd units restart at the same moment, so from 05:30 to 05:45 neither is watching. The helper suggests a check-in at 06:40 rather than moving either restart. That's only a proposal; nothing is changed.
+**Other frame 1111 work:**
+- **1095 and 1098:** both are being pushed to main as one fast-forward on top of v1652; v1652 passed the cloud's post-publish test.
+  - 1095 fixes the dig-out counts. It no longer counts every source as done when it isn't.
+  - 1098 adds three new files for digging with Claude.
+- **2nd unit runner:** the review failed it. Its paper lock has two holes:
+  - one path claims a paper outside the lock, so two workers can both hold it;
+  - a half-written claim file left by a crash blocks that paper forever.
 
-Still running: the 2nd unit runner's tests and review, 1095, 1098 and the panel v381 static check.
+  A helper is fixing both and adding tests that target them.
+- **Panel v381:** its static check failed 4 checks, including leftover "代目" text and a check that ran the warning box's receiver. A helper is finding whether the drafts or the panel's folder caused each one, and fixing them.
 
 Still waiting on you:
 - **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- **The stale lock file** `.git/index.lock` in the koushu-handan repo.
+- **The stale lock file:** `.git/index.lock` in the koushu-handan repo.
 
 Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
