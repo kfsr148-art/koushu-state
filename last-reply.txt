@@ -1,13 +1,11 @@
-刻: 2026-12-26 09:55:45
+刻: 2026-12-26 09:58:57
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-I brought back the job for frames 1065 and 1066 (the panel's 3rd-unit row), as the watcher asked. Its next step is viewing the public panel, which needs main restored, so I set it aside again.
+I brought back frame 1104 (the panel's 2nd-unit remote button) as the watcher asked, then set it aside again. Its draft is done on a copy, and the only steps left are putting it into main and posting the card. Both wait on the main rollback.
 
-The job had two timed steps due at 08:00, and I've given both to one helper:
-- **The 3rd-unit reader draft with mock network-cut tests:** this probably duplicates the 3rd-unit silence watcher I installed this morning. The helper will confirm.
-- **Where the 2nd unit's sending path fails silently:** the helper will find the spot on the 2nd unit's branch and draft a fix on a copy, with an install paper. Nothing goes to the 2nd unit yet.
+This morning's 2nd-unit fix (frame 1052) still publishes a session-free link, `https://claude.ai/code`, so that draft will still show the 2nd unit as connected.
 
-The inbox has no open items.
+The helper checking the two overdue timed steps for frames 1065 and 1066 is still running. The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
