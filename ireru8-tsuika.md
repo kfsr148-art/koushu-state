@@ -1,4 +1,4 @@
-**段 11〜13 は枠 1113 で足した物。** この紙の「守る事」の 18 行目（置き換えるのは段 5 等の物だけ）と 21 行目（するのは 0〜10 だけ・予定の仕事を変えないの例外は段 10 だけ）の例外は、この三つの段の次の二つだけ：`nidaime-iki.ps1` の入れ替え一つ（段 11）と、有効な予定の仕事 `ClaudeNidaimeAizuUke` 一つ（段 12。台本 `nidaime-aizu-uke.ps1` を新しく置く）。それ以外の「守る事」は、そのまま守る。
+**段 11〜14 は枠 1113 で足した物。** この紙の「守る事」の 18 行目（置き換えるのは段 5 等の物だけ）と 21 行目（するのは 0〜10 だけ・予定の仕事を変えないの例外は段 10 だけ）の例外は、この四つの段の次の三つだけ：`nidaime-iki.ps1` の入れ替え一つ（段 11）と、有効な予定の仕事 `ClaudeNidaimeAizuUke` 一つ（段 12。台本 `nidaime-aizu-uke.ps1` を新しく置く）と、`nidaime-reboot.ps1` の入れ替え一つ（段 14。予定の仕事 `ClaudeNidaimeReboot` は触らない）。それ以外の「守る事」は、そのまま守る。
 
 ## 11 生きている印に三つの値を足す（枠 1113）
 
@@ -119,3 +119,47 @@ if (Test-Path "$c\aizu-uke.log") { Get-Content "$c\aizu-uke.log" -Tail 3 }
 ```
 
 `kekka/ireru8.md` に段 11・12・13 の行として、写しの SHA（頭 16 字）・置いた SHA が表と合ったか・置いた刻・三つの値（出なかった物は `null_why` の訳）・`iki-err.txt` の新しい行・受け手の記録の最後の 3 行・仕事の State と LastTaskResult を足す（前の行は全部残す）。会話の名・宛先の字・鍵・話題の名は書かない。`win_at` が 20 分より古く `win_busy` が真なら、その事も一行書く（三代目はそれを固まりと読む）。
+
+## 14 再起動の台本を /g に替える（枠 1113・足し13）
+
+段 10 が済んでから（段 11〜13 の後でよい）する。`nidaime-reboot.ps1` の `shutdown /r /t 60` と書いた三か所（40 行目の打つ所・13 行目の注・39 行目の記録の字）を `/g /t 60` に替えた物に入れ替える。ほかの字は一字も変わらない（記録が「/r で落とした」と嘘を書かないよう、注と記録の字も同じに替えた）。`/g` は再起動の後に、設定の「更新または再起動の後に、サインイン情報を使ってデバイスのセットアップを自動的に完了」がオンなら前の人で入って鍵をかけた形になる。`/r` ではこれが効かず、入力待ちで止まる。予定の仕事 `ClaudeNidaimeReboot` は触らない（窓は有効にしない・作り直さない。有効にするのは本人）。パスワードと暗証番号には触れない・訊かない・書かない。
+
+| 名 | 枝 nidaime の根の名 | SHA256 |
+|---|---|---|
+| nidaime-reboot.ps1 | `nidaime-reboot-w1113g.ps1` | `1FA98F69F3615BDCAA8F79C575B5F6406542C90554F4A00F3E4850F6AE0801FD` |
+
+1. 写しを取る（在れば作り直さない）：
+
+```
+$c = "$env:USERPROFILE\.claude"; $p = "$c\nidaime-reboot.ps1"
+if ((Test-Path $p) -and -not (Test-Path "$p.before-w1113g")) { Copy-Item $p "$p.before-w1113g" }
+(Get-FileHash "$p.before-w1113g" -Algorithm SHA256).Hash
+```
+
+写しの SHA256 が `41299AC0E9D4252F4DD5F5933E802E552A94BCA0D388804855F5E5686E05A0CF`（段 10 で置いた物）でなければ、置かずに止め、出た値の頭 16 字を結果に書く。`nidaime-reboot.ps1` が無ければ（段 10 で置いていなければ）何もせずに止める。
+
+2. 枝から取って `.new` に置き、SHA256 と構文を見る：
+
+```
+$c = "$env:USERPROFILE\.claude"
+$b = gh api "repos/kfsr148-art/koushu-state/contents/nidaime-reboot-w1113g.ps1`?ref=nidaime" --jq .content
+[IO.File]::WriteAllBytes("$c\nidaime-reboot.ps1.new", [Convert]::FromBase64String((($b -join '') -replace '\s','')))
+(Get-FileHash "$c\nidaime-reboot.ps1.new" -Algorithm SHA256).Hash
+try { $null = [scriptblock]::Create((Get-Content -Raw "$c\nidaime-reboot.ps1.new")); 'syntax ok' } catch { 'syntax NG: ' + $_.Exception.GetType().Name }
+```
+
+SHA256 が表と合わないか `syntax ok` が出なければ、置かずに止め、`.new` はそのまま残す。
+
+3. 合えば置き替え、読み直す：
+
+```
+$c = "$env:USERPROFILE\.claude"
+Move-Item -Force "$c\nidaime-reboot.ps1.new" "$c\nidaime-reboot.ps1"
+(Get-FileHash "$c\nidaime-reboot.ps1" -Algorithm SHA256).Hash
+Select-String -Path "$c\nidaime-reboot.ps1" -Pattern 'shutdown.exe /g /t 60' | Select -Expand LineNumber
+(Get-ScheduledTask -TaskName ClaudeNidaimeReboot).State
+```
+
+置いた SHA が表と合い、行の番号が 40 なら済み。置いた SHA が表と違うか、行の番号が 40 でなければ、下の戻し方で写しに戻し、戻した後の SHA が `41299AC0E9D4252F4DD5F5933E802E552A94BCA0D388804855F5E5686E05A0CF` かを見て、戻した刻と SHA（頭 16 字）を結果に書いて止める。State は読むだけで、有効・無効を変えない（本人が有効にしていれば Ready のままでよい）。`kekka/ireru8.md` に段 14 の行として、写しの SHA（頭 16 字）・置いた SHA が表と合ったか・置いた刻・行の番号・State を足す（前の行は全部残す）。台本は走らせない。試しの再起動もしない。
+
+戻し方：`Copy-Item -Force "$env:USERPROFILE\.claude\nidaime-reboot.ps1.before-w1113g" "$env:USERPROFILE\.claude\nidaime-reboot.ps1"` で元に戻す（写しは消さない）。戻した後に `(Get-FileHash "$env:USERPROFILE\.claude\nidaime-reboot.ps1" -Algorithm SHA256).Hash` が写しの SHA と同じかを見て、戻した刻を結果に書く。
