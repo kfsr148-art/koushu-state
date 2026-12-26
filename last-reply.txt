@@ -1,11 +1,20 @@
-刻: 2026-12-26 10:59:46
+刻: 2026-12-26 11:02:48
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-Main on GitHub hasn't been rolled back yet: at 10:59 it was still on the broken commit (c4c690b2f). So I set frame 1104 (the panel's 2nd-unit remote button) aside again, since it can only be put into main.
+Frame 1086 (items and boxes in the detective chapter) was almost entirely done on the copy. Of its 23 requirements, two lines about the raw meat didn't match the wording the frame said to use, and I've fixed those on the copy:
+- **Picking up the meat:** the second line was 「……今日の昼飯、ヨシ！」. It now reads 「……なぜ持っていくのか、自分でも分からない。」, as the frame gives it.
+- **Throwing the meat to escape:** I removed the extra third line 「……オレの、昼飯」, which the frame doesn't have. It now ends after the two lines about throwing the meat and the crocodile or shark going after it.
 
-The watcher then offered frame 1086, the last part of the detective chapter that hadn't had its own check. A helper is checking its requirements against the draft, on the copy only.
+The syntax check passes. "昼飯" no longer appears anywhere. Main isn't touched.
 
-The inbox has no open items.
+Three things are left:
+- The sample play-throughs for this chapter still show the old lines, so they need to be generated again.
+- The win-rate table for 1086 hasn't been run.
+- The cloud full check and publishing.
+
+All three come after it goes into main.
+
+No helpers are running, and the inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
