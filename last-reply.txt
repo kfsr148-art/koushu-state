@@ -1,21 +1,16 @@
-刻: 2026-12-26 15:30:56
+刻: 2026-12-26 15:33:28
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-The first cloud transcription run for 1076 failed, so I fixed it and started it again.
+I've stopped; you interrupted my last command while it was running. It was only marking an inbox line done and reading the 1076 push log. It may have finished, so the inbox line may already be marked.
 
-- **Cause:** `voice-asr.js` runs Python in isolated mode (`-I`), which hides packages installed in the user's own folder. That's where numpy went, so the script couldn't find it.
-- **Fix:** the tools now go into a separate virtual environment (venv) that's first on the path. Isolated mode still sees a venv's packages, so I kept that safeguard rather than switching it off. It's one commit on top of main, 98fc122b (+5/−2 lines).
-- **Now:** a detached script is pushing that commit, then restarting the run if main is at 98fc122b. Once I have the new run's number, I'll register a cloud wait for it. When it returns, I'll fix only the mis-readings.
-- **Records:** I logged the cause and the fix in the stall record and closed the failed run's wait.
+Things I started before that are probably still running on their own:
+- **1076 push:** a detached script is pushing the venv fix (98fc122b) to main, then restarting the cloud transcription run.
+- **Other background work:** the 2nd unit runner's four longer tests, the panel v381 static check, and the 1112 research helper.
 
-Still running:
-- the 2nd unit runner's tests;
-- the panel v381 static check;
-- the 1112 research;
-- the reference sheet for the `const st` part.
+The reference sheet for frame 934 came back while I was stopped, and I haven't touched it.
+- **What it found:** the `const st` part was really two unrelated places counted as one.
+  - Three fixes (v1648, v1650, v1651) were one layout problem: the notebook's cover not fitting narrow screens. It was fixed in three passes.
+  - The fourth (v1637) is in the tutorial's drawing code and has nothing to do with the notebook.
+- **Where it is:** the sheet is in `~/.claude/local-only/w934-buhin/docs/buhin/honntai-techo-style.md`, not yet in main.
 
-Still waiting on you:
-- **Frame 1050:** adding `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
-- **The stale lock file:** `.git/index.lock` in the koushu-handan repo.
-
-Do you want me to delete the stale lock file `.git/index.lock` in the koushu-handan repo? Please answer by typing it yourself, not by accepting a suggestion.
+Should I carry on? That means checking the 1076 push and run, then putting the reference sheet into main.
