@@ -1,24 +1,32 @@
-刻: 2026-12-27 06:20:16
+刻: 2026-12-27 06:22:15
 件名: 枠 1065・1066：今：窓:panel-check --static・版の5箇所・押す
 
-I'm still working; the inbox is at 0, and 6 helpers are running.
+Still working, with 6 helpers running.
 
-**Newly done**
-- **Second-machine papers:** the second machine had already finished 1131 and 1132, so I added 2 more read-only papers, 1133 and 1134. 1133 times the gap from a bridge signal to the next card. 1134 counts commits where only some of the version-number spots changed.
-- **1128・1129 stall detection:** stalls were caught within 20 minutes in 8 of 10 cases, so the goal isn't met yet. The target was at most 5 rings outside real stalls over 8 days; there were 10 during recorded waits. Tests: 26 pass, 0 fail. My recommendation is to install it in record-only mode first, then switch it on once a few days of logs look right.
-- **Workers:** 3 were running against a floor of 8, so I added 1111, 1113, 1115 and 1117. That makes 6, the cap from the bridge's 1134 add 5, so it stays below the floor of 8. Each one works only inside its own copy folder; nothing touches the real files or git.
+**1122 seesaw rebuild is done:** all 7 remaining items are finished, inside its workspace copy only.
+- **Tests:** 102 cases, 0 FAIL.
+- **2000-step simulation:**
+  - Steps that ran on both machines went from 3 to 0.
+  - Time the box status flickered went from 295 minutes to 0.
+  - Second runs started again after a cut went from 5 to 0.
+- **Live trial:** the full push sequence ran end to end in 31.8 seconds and passed.
+- **Two catches:**
+  - On this machine the live trial takes close to its 50-second limit (44.8 seconds on one run).
+  - One gap remains. If the second machine has already picked up a paper before it is withdrawn, the handoff still passes it back to the first machine. The rebuild doesn't block this; it relies on the window checking first.
 
-**Waiting on you**
-- 1065・1066: the visual check at width 320 on your phone. Its 3 decision steps only close with your approval, so its card isn't written. Instead of approving, you can also tell me to close the job by forcing it.
-- 1124: your word on bridge items (1) and (2).
-- 1125: pressing the "dig until exhausted" button.
+Since the seesaw is first in the 1134 order, I've sent a reviewer that can't edit to check it against the conditions. This is the sixth review; the fifth failed. Nothing goes into the real files before that review passes.
 
-**残り6件**
-1. 1122 seesaw (running)
+残り6件
+1. 1122 independent review (running)
 2. 1132 fixes (running)
 3. 1111 (running)
 4. 1113 (running)
 5. 1115 (running)
 6. 1117 (running)
 
-Next in line: 1118, 1119 and 1127, started as slots free up.
+Next in line: 1118, 1119 and 1127, as slots free up.
+
+Waiting on you:
+- **1065・1066:** the visual check at width 320 on your phone, and your yoshi on its 3 [決] steps (or tell me to close it with `--force`).
+- **1124:** your word on bridge items (1) and (2).
+- **1125:** pressing the "dig until exhausted" button.
