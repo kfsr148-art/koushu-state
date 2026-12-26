@@ -1,22 +1,22 @@
-刻: 2026-12-26 16:47:51
+刻: 2026-12-26 16:53:36
 件名: 枠 1116（12-26 16:2x センコ）：一代目の毎朝の再起動を 05:30 から 04:30 に変える
 
-The inbox is clear: tonight's frames are all received and either done or out with helpers. Main is still broken, though. The v381 panel I pushed fails 7 cloud checks, so new versions aren't publishing.
+Senko's 16:49 addendum moves the 3rd unit's wake-up path to the front. The key and the receiver go in first, ahead of the rest switch, so the end-to-end test can run today. The 1113 and 1115 helpers have been re-steered that way, and the inbox is clear.
 
-**Frame 1116 (restart times), partly done**
-- **Moved now, with the old settings saved:**
-  - 1st unit restart: 04:30 instead of 05:30. Its next run reads 12-27 04:30:30.
-  - Home backup: 03:30 instead of 04:30, where it would have collided with the new restart.
-  - Edge sweep: 04:30. After-restart task: 04:40. Backup check: 04:45. Each keeps the same gap to the restart as before.
-- **Rule text:** I changed "restart only at 05:30" to 04:30 in CLAUDE.md and the matching skill line, because the frame names the written rules as places to change. Neither edit is committed yet.
-- **Must finish tonight:** about 20 watcher scripts still hold a 05:25–06:15 quiet band. Until a helper's shifted copies are installed, tomorrow's 04:30 restart falls outside every quiet band. That means the watchers could treat it as a real stall.
-- **2nd unit at 03:30:** it can't sign itself in after a restart, so per Senko its 03:30 restart will be created switched off. You'll turn it on after setting up automatic sign-in yourself.
+**The inbox line you sent (package 3)** was already finished. Package 3 was pushed to sandaime-oki at 3d3eeb8b4 after its second review passed 3/3, so I didn't push it again.
 
-**Other frames**
-- **1034:** the 2nd unit's queue was down to 1 paper. I added 2 read-only research papers, pushed to its branch at 2c1c7db0. One covers what Claude Code prints when a subscription has lapsed, the other how Task Scheduler handles a moved trigger.
-- **1117 (noticing a whole-house outage):** a helper is checking whether the 1st unit's outside check-in to healthchecks is still sending. It's also checking that the alert would fire after 20–30 minutes without firing during the daily restart.
-- **Running in copies:**
-  - the v381 fix together with 1104 (v382);
-  - the 1115 rest switch;
-  - the 1113 wake-signal receiver and helper-count line;
-  - the 2nd unit runner retest.
+**Main is still broken.** It still fails the 7 cloud checks and isn't publishing new panel versions. The helper found three causes and fixed them in the v382 copy:
+- **Main cause:** I left `panel-view.js` out of the v381 commit, so the warning box's code never shipped. That's where `PV.ihenChou is not a function` came from.
+- **Header text:** the copy button removed in frame 1099 made the panel count 0 cards left, so the header read "on break" while the view said cards were waiting.
+- **Box placement:** the warning list sits between the header bar and the box, so the box no longer came straight after the header.
+  - The helper changed one check in `panel-check.js` so it steps over that hidden list.
+  - That follows your earlier decision that the box goes right under the header. Any other element in between still fails.
+
+The required static check on the 8 changed files is running now. If it passes, I push v381 and v382 together and confirm the cloud check and the public panel version.
+
+**Still out with helpers:**
+- 1113: the wake-signal key, the receiver, and the helper-count line.
+- 1115: the rest switch, which now goes in after 1113.
+- 1116: shifting the 05:25–06:15 quiet band in about 20 scripts. That has to be installed before tomorrow's 04:30 restart.
+- 1117: checking whether the healthchecks ping still works.
+- The 2nd unit runner retest.
