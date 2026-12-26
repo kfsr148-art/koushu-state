@@ -1,17 +1,13 @@
-刻: 2026-12-27 01:39:07
+刻: 2026-12-27 01:44:41
 件名: 枠 1108：札は 22:01 に出た・残りは異変の箱へ・台帳を閉じる
 
-The reordering (1123) fixes are back, with 61 of 61 tests passing, and it's now in its fourth review. It isn't installed yet.
+Senko wrote three new frames, 1127–1129, all to run after the seesaw (1122) and the reordering (1123) are installed. Until then I'm not starting them or touching running work. I've written the receipt for 1127. 1128 and 1129 will get receipts when their own bell arrives.
 
-**What was fixed:**
-- **Quotes:** the text that step 8 drops into the seesaw now has its quotes escaped. A test applies it to a copy of the seesaw and the syntax check passes.
-- **Paper details:** the new seesaw command keeps the paper number and header. A test wrote a real paper from its output.
-- **1122's missing row:** the install notes now open 1122's row in the job list before tagging it. The helper couldn't find in the records which bell brought 1122 in, so that time is left for me to look up when installing.
-- **Fewer git reads:** the watcher's per-minute read of Senko's request list is now remembered for 60 seconds, across turns.
+**The new frames, in Senko's order:**
+1. **1128, the stall alarm:** today it rang 78 times but caught only 2 real stalls, while 6 real stalls of 30 minutes or more were never reported. The new version rings only when work is available but nothing at all has moved for 15 minutes. Before switching over, it has to be replayed against the past 8 days: catch all 10 stalls within 20 minutes, with no more than 5 false alarms.
+2. **1129, built together with 1128:** a job waiting on your answer gets set aside, and everything else keeps moving. Questions are collected onto one card instead of ringing one by one.
+3. **1127, last:** while the 5-hour usage is at 90% or above, no new helpers start and the seesaw sends no new papers; running work finishes. It starts up again by itself when the usage resets. If the usage reading is stale it doesn't stop anything, and it can be switched off with one line.
 
-**The fourth review checks:**
-- whether I can find 1122's bell time in the records;
-- whether the new 60-second memory file weakens the switch-off;
-- whether steps 1–7 can go in before the seesaw, with step 8 applied separately afterwards.
+I also cleared another automatic nudge to start more helpers. Nothing new can start until the seesaw and the reordering are in.
 
-Two helpers are running: this 1123 review, and the seesaw's fourth-round fixes.
+Two helpers are running: the seesaw's fourth-round fixes, and the 1123 fourth review.
