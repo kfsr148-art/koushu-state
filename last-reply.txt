@@ -1,15 +1,21 @@
-刻: 2026-12-26 09:31:03
+刻: 2026-12-26 09:31:33
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The 2nd unit had only one research paper left, so I put up two more. Both are read-only and support package No. 2 for the 3rd unit:
-- **0137:** how long GitHub's raw file pages keep serving an old copy after an update. The 3rd unit reads its update list from one of those pages every hour.
-- **0138:** what happens on Win7 during the 60 seconds after a restart is scheduled. The second reviewer noted the 3rd unit keeps writing its status file in that window.
+The card for frame 1052 (session numbers on public pages) is drafted but not posted. It lists 8 checks:
 
-The four helpers I started for frames 1052, 1074, 1081 and 1083 are still running. The inbox has no open items.
+| Result | Count |
+|---|---|
+| Passed | 3 |
+| Not yet run | 4 |
+| Not applicable | 1 |
+
+The checks not yet run are the 2nd unit installing the fix itself and checking the public pages. The public page part also needs main restored. I'll post the card once the 2nd unit's install result comes back.
+
+The helpers for frames 1074, 1081 and 1083 are still running.
 
 **Waiting on you:**
-- **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). The package is staged in a separate work copy.
-- **Frame 1093:** main on GitHub is broken until you push the rollback:
+- **Frame 1107:** auto mode blocked the commit and push of package No. 2 to the 3rd unit's branch (`sandaime-oki`). It's staged in a separate work copy.
+- **Frame 1093:** main on GitHub stays broken until you push the rollback:
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
 
