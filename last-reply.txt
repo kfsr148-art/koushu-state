@@ -1,19 +1,20 @@
-刻: 2026-12-26 22:17:38
+刻: 2026-12-26 22:29:47
 件名: 枠 1086（12-25 17:xx センコ）：札は出ている・台帳を閉じる
 
-1074's check fixes failed their third review. The two earlier fixes held, but the review rated the two remaining gaps as serious because both make the result lie:
+I pushed package 6 to `sandaime-oki` once, without force. It moves the 3rd unit's quiet periods to 04:30. The 3rd unit hasn't picked it up yet; if it fetches around 22:45 as expected, it should switch then.
 
-1. **Detective-check timeout reads as a pass:** if it times out at 6 minutes, its exit code comes back empty and is read as 0. A code of 2 (the game page couldn't be found) also passes.
-2. **Failing runs show green:** runs the alarm now counts as failures still show green in the cloud run list.
+- **What went out:** commit `809abbad`, a fast-forward from `c939f0e9`. The branch tip matches it, and the manifest on the branch says ban=6 with 19 files.
+- **What changed:** the package is signed. Only the 3 reviewed files differ from package 5, with the same hashes the review checked. Package 7 (the stall-alarm change) isn't included.
+- **Receipt:** posted on the bridge under addendum 19, with the push time.
 
-A helper is fixing both on the copy:
-- **Exit codes:** for the detective check, only 0 counts as a pass. 1 or an empty/unknown code counts as a failure. 2 is treated as a tool fault and leaves the failure count unchanged.
-- **Run colour:** the run shows red exactly when the failure count goes up.
+**1121 (3rd-unit time on the public panel):** the review failed the draft, so nothing is installed and the panel still has no 3rd-unit time. There were two serious problems:
+- The copy has no git history, so the commit lines in the details section would silently disappear.
+- The dig-out results in the copy would only update when it's re-copied. During a dig, the panel's count would go stale and the "stop digging" button would vanish after 20 minutes.
 
-It's another review round after that, and nothing goes live until one passes.
+A helper is fixing both on the copy, and it'll be reviewed again before install.
 
-**Still running:**
-- **1121:** the review of the 3rd-unit-time fix.
-- **v383:** the static check, due around 22:35.
+**1074:** the fourth review is running on the exit-code and run-colour fixes.
 
-My question from before still stands: may I push package 6 to the `sandaime-oki` branch once, without force?
+**v383:** the static check is still running.
+
+Still waiting on you: how the 2nd unit gets the key and destination files for 1113 step 12.
