@@ -1,10 +1,10 @@
-刻: 2026-12-26 09:03:49
-件名: 枠 1090（12-25 21:39 センコ）：異変の対応（main の消えたファイル・古い赤・起こせる待ちの数え方）
+刻: 2026-12-26 09:04:34
+件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher asked me to start frame 1068, but I didn't, because there's nothing left to do before main is restored. 1068 is part of frame 1067: it's already built on a copy and passed 22 of 22 tests, and the only remaining step is putting it into main.
+I parked frame 1090 (the stuck-counter fix) again: the step the watcher flagged as stalled is waiting on the main rollback, not stuck. The queue then switched me to frame 1094, whose next step is a panel check for a helper. 1094 also needs main back before it can finish.
 
-The inbox has no open items. Package No. 2 is still being fixed, and the 2nd unit's install paper (frame 1052) is still being written.
+The inbox has no open items. Package No. 2 and the 2nd unit's install paper (frame 1052) are still with their helpers.
 
-Main is still broken on GitHub. Your push (frame 1093) is still the way to restore it:
+The main rollback is still your push (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
