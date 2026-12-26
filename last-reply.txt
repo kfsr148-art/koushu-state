@@ -1,19 +1,14 @@
-刻: 2026-12-26 09:05:10
+刻: 2026-12-26 09:05:35
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The 2nd unit's install paper for frame 1052 is drafted, but it isn't on the 2nd unit's branch yet. A separate reviewer is checking it before it goes up.
+I marked the helper that wrote the 2nd unit's install paper as handled; that paper is now with the reviewer.
 
-What the paper has the 2nd unit do:
-- **Before changing anything:** confirm it's running the old script, take a backup copy, and wait until its work loop isn't running.
-- **The swap:** replace only that one status script, after checking the new copy's fingerprint and syntax.
-- **After the swap:** report whether session numbers still appear, without copying any values.
+The watcher still wants 6 more helpers started, but I'm not starting any. All 9 jobs it lists are either already finished on copies or waiting for main to be restored, so new helpers would only redo finished work. The counter can't tell, because none of those jobs has a step list showing what it's waiting for.
 
-If any check fails, it stops without changing anything. To undo, put the backup copy back.
+Two helpers are running:
+- Package No. 2 for the 3rd unit: fixing the restart safeguards.
+- The review of the 2nd unit's install paper (frame 1052).
 
-I've asked the reviewer to confirm three things: only the masking changed, there are no secrets in the paper or script, and the "0 leaks vs. 9" test result holds. If it passes, I'll put the paper and the new script on the 2nd unit's branch together.
-
-One thing the helper found that this fix doesn't cover: the 2nd unit's local panel file still contains a session link. Whether that file ever reaches a public page hasn't been checked yet.
-
-Package No. 2 for the 3rd unit is still being fixed. Main on GitHub still needs your push to restore it (frame 1093):
+Main on GitHub still needs your push to restore it (frame 1093):
 
 `git push --no-verify origin 307e595c43c13a504379ff53fbdfe36f6734abc7:refs/heads/main`
