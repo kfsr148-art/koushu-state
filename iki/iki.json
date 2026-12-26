@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-27T01:11:30+09:00",
-    "free_mb":  8608,
+    "t":  "2026-12-27T01:14:30+09:00",
+    "free_mb":  8614,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  4180,
     "paper":  null,
-    "last_skip":  "2026-12-27 01:11:28 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-27 01:14:29 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-27 01:11:27 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-27 01:11:28 gh-split gh list shigoto: dns 34 ms, tcp 37 ms, spawn 90 ms, whole call 942 ms",
-                     "2026-12-27 01:11:28 gh list shigoto done (exit 0)",
-                     "2026-12-27 01:11:28 gh list kekka begin (cut after 240 s)",
-                     "2026-12-27 01:11:29 gh list kekka done (exit 0)"
+                     "2026-12-27 01:14:27 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-27 01:14:28 gh-split gh list shigoto: dns 30 ms, tcp 37 ms, spawn 71 ms, whole call 1264 ms",
+                     "2026-12-27 01:14:28 gh list shigoto done (exit 0)",
+                     "2026-12-27 01:14:29 gh list kekka begin (cut after 240 s)",
+                     "2026-12-27 01:14:29 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-57",
@@ -22,7 +22,7 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  4,
+                  "gap_s":  5,
                   "late_s":  null,
                   "last_run_wall_s":  11,
                   "last_run_sw_s":  11
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  670,
-    "lap":  "mem=217 loop=234 tail=345 lock=347 log=366 rc=670",
+    "ms":  687,
+    "lap":  "mem=245 loop=262 tail=380 lock=381 log=400 rc=687",
     "win_busy":  false,
     "win_at":  1798298440,
     "null_why":  {
