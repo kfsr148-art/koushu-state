@@ -1,9 +1,12 @@
-刻: 2026-12-26 10:37:25
+刻: 2026-12-26 10:40:21
 件名: 枠 1094：おかしい動き：枠 1094 が見込みを 32 分過ぎた（元は main の戻しを本人が打つ待ち・tomari w1094-past-mikomi）
 
-The watcher listed the same eight frames again. I didn't start any helpers, since each has already been checked. They're all waiting for main to be restored, the 2nd unit's install result, or your OK.
+I installed the fix for the watcher's repeating "start these helpers" message (frame 1106). Jobs that already have a helper's result logged are now skipped. They come back once their step list is updated, or after 3 hours at most. Jobs nobody has looked at are still flagged as before.
 
-One helper is fixing the watcher rule that keeps re-asking. It's working on a copy, so nothing has changed yet. The inbox has no open items.
+- **Checks:** it adds 24 lines to the watcher script and removes nothing, and the syntax check passed. On a copy, 7 mock tests passed. Run against today's real records, the fix drops the four repeats (1052, 1074, 1081, 1083) and still flags 1085.
+- **Backup:** the old script is saved as `idle-wake.js.bak-w1106zs`. If the four come back on the next round, I'll restore it.
+
+The inbox has no open items.
 
 What's left needs you:
 - **Frame 1050:** add `skillOverrides` with `auto-mode-setup: off` and `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` to `settings.json`. I'm blocked from writing settings files.
