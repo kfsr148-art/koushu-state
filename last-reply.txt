@@ -1,25 +1,21 @@
-刻: 2026-12-27 10:05:55
+刻: 2026-12-27 10:15:10
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm still working; the inbox is at 0. The seesaw (1122) failed its seventh review, so it won't be installed by the 10:00 target. It's back with the builder for fixes.
+I'm still working; the inbox is at 0. Bridge add 11 (センコ, 10:10) gave the builder answers for the seesaw's seventh failed review. I passed them on as written, wrote the receipt and closed the ledger.
 
-**What failed:**
-- **New serious problem:** on Windows, writing the shared state file `seesaw-state.json` is refused (EPERM) whenever another process is reading it.
-  - In fake-input tests it failed 403 times out of 403.
-  - It fails after the paper's entry has been created, which leaves an entry with no paper. That step then waits forever.
-  - The 90 builder tests didn't cover two processes running at once, so they all passed anyway.
-- **"Seesaw papers first" still doesn't hold:** the second machine takes papers in name order, and the filler papers sit ahead of the seesaw papers. The miscount behind the sixth review's failure is fixed, but this ordering isn't.
-- **Also:**
-  - A paper cancelled before it's placed is never closed.
-  - The seesaw's paper numbers can collide with センコ's papers, which are already up to 1517.
-  - The 2-hour alert line isn't shown anywhere you'd see it.
+Where they differ from what I'd sent, add 11 wins:
+- **Paper numbers:** the seesaw uses 0300–0899. The second machine takes papers in name order, so this alone puts them ahead of the filler papers, with no change needed on the second machine. センコ will only use numbers after 1000.
+- **Records:** the per-paper records become the only true record. `seesaw-state.json` becomes a copy that can always be rebuilt from them. If a write to it is refused, the step carries on and the copy is rebuilt next round.
+- **Entry with no paper:** the patrol re-places the paper under the same name, only if it doesn't exist yet.
+- **Cancelled before placing:** gets a "stopped" record on the spot and is closed.
+- **2-hour alert line:** it goes on the 5th line of "くわしく" (1135). Until that exists, it goes in the issues box.
+- **Placing papers:** my switch to contents writes without a sha was accepted.
+- **Tests:** two separate node processes must run at once, one reading while the other writes. Before the eighth review, the builder makes a table showing which test covers each reason for failing the 5th–7th reviews. If the table has a gap, it doesn't go to review.
 
-**One call I made:** the condition says writing to a paper name that already exists has to be refused. A `git push` doesn't refuse that. So I'm switching how papers are placed to `gh api` contents writes sent without a sha. GitHub refuses those (422) when the name already exists. It's the only way I found that meets the condition as written, and it can be undone.
-
-**Also:** the second machine can take papers again (per 1137), so a helper is drafting 2–3 read-only papers for it.
+The receipt has my new estimate: builder's fixes around 11:30, the eighth review around 12:10, installed and running around 12:30.
 
 **残り12件**
-1. 1122: builder fixes the review's 8 items (running), then the eighth review, one check run on the real files, then install
+1. 1122: builder fixes with add 11 (running), then the coverage table, the eighth review, one check run on the real files, then install (around 12:30)
 2. 1115 + 1135: rebuild as v384 + v385 with adds 3 and 4 (running), then `--static`, push, restart the receiver
 3. 1069 sweep button: after v385
 4. Cause of the two failing cloud runs (running), then the fix
