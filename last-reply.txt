@@ -1,19 +1,22 @@
-刻: 2026-12-27 09:27:52
+刻: 2026-12-27 09:29:16
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
 I'm still working; the inbox is at 0.
 
-- **v383:** the cloud check and deploy for `efa2a92136` are still running. The public `panel-ver.txt` still shows 382. I've registered a wait, and I'll check that it shows 383 when the run finishes (expected around 09:50).
-- **1122 seesaw:** the seventh review is running.
-- **Running now (5):** 1122's review, 1135 (v385), 1133's merge, the YouTube recovery run, and the v383 cloud check.
+**YouTube (bridge add 10 and 1136):** this morning's recovery worked.
+- Of the 13 videos found at 07:00, the run at 09:14 sent the 6 oldest to the cloud, with 0 failures.
+- All 6 summaries finished successfully in the cloud (started 09:15).
+- The remaining 7 are queued oldest first for tomorrow, per the 6-a-day limit.
+- **Not done yet: the summary page.** Rebuilding just now pulled in 0 summaries ("取った 0 本"), so the 6 aren't on `yoten.md` yet. The 1136 condition that this morning's videos appear there isn't met; I'll check again once the summaries have arrived.
+- **The header line understates this morning:** it still says "起こした 0 本" (0 sent), because it only counts the 07:00 run, not the recovery run. The helper had pointed this out. It's not fixed; I'm folding it in with the next page check.
 
 **残り10件**
 1. 1122: seventh review (running), then one check run on the real files, then install
-2. v383: once the cloud check passes, confirm the public version shows 383 (waiting registered)
+2. v383: once the cloud check passes, confirm the public version shows 383 (wait registered, around 09:50)
 3. 1115: v384 on top of v383, then the panel check and push
 4. 1135: v385 (running), then install
 5. 1069 sweep button: after v385
-6. YouTube: read the recovery run's result (around 09:45), then tomorrow at 7:00 check whether found and sent counts match
+6. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`, and count the recovery run's sends in the header; tomorrow at 7:00, check found and sent counts match
 7. 1133: merge onto v1652 (running), then install as v1653
 8. 1132 install
 9. 1117 install: after your UAC approval
