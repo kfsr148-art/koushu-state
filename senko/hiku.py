@@ -4,15 +4,18 @@
  引く               : hiku.py hiku <場面番号> <種類> "止まった物の言葉（日本語と英語を両方）"
  札を付ける         : hiku.py fuda <場面番号> <物の番号> 効いた|外れ|まだ
  数を見る           : hiku.py kazu [YYYY-MM-DD から]
-記録（hiku-log.tsv）には、場面番号・種類・物の番号だけを書く。場面の中身や個人の話は書かない。"""
+記録は、環境の値 HIKU_LOG の名（無ければ hiku-log.tsv）へ書き、読む時は同じ箱の hiku-log*.tsv を全部合わせて数える。
+記録には、場面番号・種類・物の番号だけを書く。場面の中身や個人の話は書かない。"""
 import sys,os,re,json,math,glob,subprocess,collections,datetime,hashlib
-D=os.path.dirname(os.path.abspath(__file__)); Y=os.path.join(D,'yama'); L=os.path.join(D,'hiku-log.tsv')
+D=os.path.dirname(os.path.abspath(__file__)); Y=os.path.join(D,'yama'); L=os.path.join(D,os.path.basename(os.environ.get('HIKU_LOG') or 'hiku-log.tsv'))
+for _o in (sys.stdout,sys.stderr): _o.reconfigure(encoding='utf-8',errors='replace')
 FUDA=('効いた','外れ','まだ'); KAZU=5; SHIZUMU=3
 def now(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
 def atsume(h,s):
     os.makedirs(Y,exist_ok=True)
-    def git(r,*a): return subprocess.run(['git','-C',r,*a],check=True,capture_output=True,text=True).stdout
-    git(h,'fetch','-q','--depth','1','origin','main'); hh=git(h,'rev-parse','FETCH_HEAD').strip()
+    def git(r,*a): return subprocess.run(['git','-C',r,*a],check=True,capture_output=True,encoding='utf-8',errors='replace').stdout
+    def toru(r): git(r,'fetch','-q',*(['--depth','1'] if git(r,'rev-parse','--is-shallow-repository').strip()=='true' else []),'origin','main')  # 浅い写しの時だけ浅く取る
+    toru(h); hh=git(h,'rev-parse','FETCH_HEAD').strip()
     out=[]
     for f in git(h,'ls-tree','-r','--name-only',hh,'reports/horidashi/okiba').split():
         if not re.search(r'items-\d+\.jsonl$',f): continue
@@ -21,7 +24,7 @@ def atsume(h,s):
             if (d.get('ichi') or {}).get('drop'): continue
             out.append(dict(id=d['id'],yama='掘り',t=d['title'],x=d['text'],u=d['url'],s=d.get('stars') or 0))
     n=len(out)
-    git(s,'fetch','-q','--depth','1','origin','main'); sec=''; cur=None
+    toru(s); sec=''; cur=None
     for l in git(s,'show','FETCH_HEAD:senko/yoten.md').splitlines():
         if l.startswith('## '): sec=l[3:].split('（')[0]; cur=None
         elif l.startswith('### '):
@@ -45,8 +48,10 @@ def tok(s):
         else: r+= [w[i:i+2] for i in range(len(w)-1) if re.search('[一-龥]',w[i:i+2])]
     return r
 def log():
-    if not os.path.exists(L): return []
-    return [l.rstrip('\n').split('\t') for l in open(L,encoding='utf-8') if l.strip() and not l.startswith('刻')]
+    r=[]
+    for f in glob.glob(os.path.join(D,'hiku-log*.tsv')):
+        r+=[l.rstrip('\r\n').split('\t') for l in open(f,encoding='utf-8') if l.strip() and not l.startswith('刻')]
+    return sorted(r,key=lambda x:x[0])
 def ima():
     """場面と物の組ごとの、いちばん新しい札"""
     m={}
@@ -55,7 +60,7 @@ def ima():
     return m
 def add(rows):
     new=not os.path.exists(L)
-    with open(L,'a',encoding='utf-8') as o:
+    with open(L,'a',encoding='utf-8',newline='\n') as o:
         if new:o.write('刻\t場面\t種類\t物\t札\n')
         for r in rows:o.write('\t'.join(r)+'\n')
 def hiku(b,sh,q):
