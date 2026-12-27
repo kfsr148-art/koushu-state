@@ -1,23 +1,14 @@
-刻: 2026-12-27 13:43:07
+刻: 2026-12-27 13:44:29
 件名: 枠 1138：詰まりで山を引く
 
-I'm still working on the improved seesaw, and the inbox is clear.
+I'm not starting 1111, 1117, 1118 or 1138, though the watcher keeps asking. You said at 13:20 to move only the improved seesaw forward, so I've closed each of these reminders and noted that your word holds them. That includes the alert about 1138 running past its estimate: it hasn't started, so the overrun is just waiting time.
 
-**Part B (1139)**
-- The path into the other machine is built and passed all 25 test cases. It uses only an SSH key, and the key is locked to a script with four actions (read the logs, stop a helper by number, lower the helper limit one step, run Claude's usual startup). Anything else is refused and logged.
-- The restart signal and restart watcher are still being built. I've added the review risks to that helper's list. One example: a restart signal mustn't be readable twice after the restart.
+I tried to mark 1111 as held in the helper queue, but that tool only takes a helper id, not a frame number, so 1111 is still listed there. The watcher may keep suggesting it.
 
-**Part A (seesaw)**
-- I'm having it rebuilt properly in the smallest form. A flag added to the old code didn't count as a rebuild. The test helper will run its tests against the new build.
-- **New estimates:** part A finishes building around 14:45 and part B around 15:00.
+Three helpers are working on parts A and B:
+- **Part A:** the rebuild in the smallest form, done around 14:45, and its tests.
+- **Part B:** the restart signal and the restart watcher, done around 15:00.
 
-**Your hands for part B:** 6 actions in total.
-- One administrator approval on each machine.
-- 3 USB carries of the keys and fingerprints.
-- One router screen, to fix the two machines' addresses.
-
-I'll gather these with 1117's registration into a single request.
-
-Before installing part B, I need your word on two points where it conflicts with the protected rules in CLAUDE.md:
-- **Restarts:** the protected rules allow restarts only at 04:30, and part B restarts a machine whenever it stops. Does your word in 1139 ("3で止まってるのを確認したら再起動は決定") replace the 04:30-only rule for these restarts?
-- **Firewall:** the protected rules say not to touch Defender. Opening the SSH path between the two machines means adding an inbound rule to the Defender firewall on each one, allowing only the other machine. May I count that as one of your hands, to approve when you install?
+My two questions about 1139 are still open:
+- Does 1139 replace the 04:30-only restart rule?
+- Can opening the firewall count as one of your hands at install?
