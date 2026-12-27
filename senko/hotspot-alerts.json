@@ -1,13 +1,13 @@
 {
- "at": 1798322303,
+ "at": 1798350930,
  "third": [
   {
    "key": "panel-core.js｜function hopSettle｜1798131995",
    "file": "panel-core.js",
    "part": "function hopSettle",
    "n": 3,
-   "nAll": 11,
-   "nAdd": 8,
+   "nAll": 13,
+   "nAdd": 10,
    "why": [
     "panel v307 枠 706（棚34）：窓が閉じている時、頭の字を「待機中」でなく「窓が閉じています」にし、下に赤の一文（窓を開き直す）。裏方が動いている時は裏方が先／pane",
     "panel v315 枠 763・764：表の仕事の箱の表は今までの頭（表の仕事・あと N分・モデル）とゲージ（n/m）を戻し、その下に「今：今の段・手伝い n本」を一行だけ。くわ",
@@ -46,14 +46,6 @@
    "key": "37ea12cf3｜panel-check.js",
    "sha": "37ea12cf3",
    "s": "v375 枠 999：パネルに「YouTube N件」の釦（要点を掘り出しと同じ二段の仕分けへ・上の10件・棚へ）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 86
-  },
-  {
-   "key": "c21a358e4｜panel-check.js",
-   "sha": "c21a358e4",
-   "s": "v374 棚91（枠 985）：パネルの「くわしく」の枠の一覧につながりの小さい字・frame-owner の閉じ残し 63 行を閉じた・枠 972・978・984 の仕上げの記録",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
    "conf": 86
