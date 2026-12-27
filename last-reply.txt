@@ -1,6 +1,11 @@
-刻: 2026-12-27 13:53:48
+刻: 2026-12-27 13:55:12
 件名: 枠 1138：詰まりで山を引く
 
-I'm still holding 1111, 1117, 1118 and 1138, though the watcher keeps asking me to start them. You said at 13:20 to move only the improved seesaw forward. I haven't marked 1138's first step done or popped 1111 from the queue, because both would record work that hasn't happened.
+I've started part A's independent review. It runs alongside the tests, and it's the seesaw's eighth review.
 
-Two helpers are still running: part A's tests, and part B's restart signal and restart watcher.
+- **What it checks:** every condition and every failure from earlier reviews, against the new code, line by line. That includes the lock weak spot, whether secrets could leak into papers, and whether placing papers through `gh api` bypasses the push-time check.
+- **Running now:** three helpers on the improved seesaw. Those are part A's tests and review, plus part B's restart signal and restart watcher. Everything else is still on hold, and the inbox is clear.
+
+My two questions about part B are still open:
+- Does 1139 replace the 04:30-only restart rule?
+- Can opening the firewall count as one of your hands at install?
