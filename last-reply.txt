@@ -1,33 +1,27 @@
-刻: 2026-12-27 09:17:52
+刻: 2026-12-27 09:26:14
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm still working; the seesaw (1122) is still first in line.
+I'm still working; the inbox is at 0.
 
-- **1069 (sweep button):** it's also a change to the reply panel, so it overlaps with the panel versions being stacked (v383, then v384, then v385). It runs after them, and I've noted that reason in the inbox.
-- **1133:** I've handed it to a builder to merge onto the current main page (v1652). The earlier review left 10 conflicting spots in the merge; the builder resolves those, rebuilds the main page as v1653, and reruns the earlier tests on it.
-- The one open inbox item, the receipt reminder, is waiting on the helper doing the full bridge read.
+- **1122 seesaw (top priority):** the rebuild to add 9's shape is done. There's no longer any way to take a paper back once it's handed over, and 90 tests ran with 0 failures. The seventh review is now running, with a separate reviewer reading the conditions straight from the bridge. It's checking specifically that the 2 problems from the sixth review are gone: two writers sharing one file with no lock, and the miscounted order that put the seesaw's papers behind. If it passes, the next steps are one check run on the real files, then installing it.
+- **v383 (1118) is pushed** (`38d0c93dbb..efa2a92136`), along with the 1044, 983 and 1002 commits.
+  - `--static` passed 409 of 410. The one that failed only differs in line endings: the working-tree main page has CRLF and the copied panel files have LF. Git stores both as LF, so this shouldn't fail in the cloud.
+  - Not yet confirmed: the cloud check passing and the public `panel-ver.txt` showing 383.
+- **1090 push-time check against mass deletion:** fixed, installed and committed. It now works without node, and it stops a push it can't count, telling you to fetch first. It passed all 5 tests. It goes up with the next push.
+  - One change in how pushes behave: a force push is now refused unless you fetch first.
+- The full bridge read is done; there are no new frames without a receipt.
 
-**Running now (7):**
-- 1122 seesaw rebuild
-- 1118's `--static` check (should finish around 09:35)
-- 1135 (v385)
-- 1090 fix
-- 1133 merge
-- Full bridge read
-- YouTube recovery run (should finish around 09:45)
-
-**残り11件**
-1. 1122 seesaw rebuild (running, top priority), then review, then install
-2. 1118: when `--static` passes, commit and push v383 together with the 3 commits
+**残り10件**
+1. 1122: seventh review (running), then one check run on the real files, then install
+2. Check v383 in the cloud and confirm the public `panel-ver.txt` shows 383
 3. 1115: v384 on top of v383, then the panel check and push
 4. 1135: v385 (running), then install
 5. 1069 sweep button: after v385
-6. 1090 fix (running), then commit
-7. YouTube: read the recovery run's result, and see whether tomorrow's 7:00 found and sent counts match
-8. Close the bridge ledger (full read running)
-9. 1133: merge (running), then install as v1653
-10. 1132 install, and 1117 install (after your UAC approval)
-11. 1126 comparison (last in line)
+6. YouTube: read the recovery run's result (around 09:45), then tomorrow at 7:00 check whether found and sent counts match
+7. 1133: merge onto v1652 (running), then install as v1653
+8. 1132 install
+9. 1117 install: after your UAC approval
+10. 1126 comparison (last in line)
 
 **Waiting on you**
 - 1111: your word to install it on the second machine.
