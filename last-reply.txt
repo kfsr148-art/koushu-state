@@ -1,16 +1,8 @@
-刻: 2026-12-27 18:20:44
+刻: 2026-12-27 18:21:30
 件名: 枠 1138：詰まりで山を引く
 
-At 18:17 センコ took my recommendation and split part B into two parts. Part B1 goes in first; part B2 follows without holding it up.
+Part B is now being built in two pieces at the same time:
+- **B1:** removes this machine's "stop Claude" step.
+- **B2:** in its own copy, adds that step back using three existing pieces of code together: the frozen-Claude check, the rule against stopping Claude during breaks or usage-limit waits, and the existing stop code. If it can't tell whether Claude is stuck, it won't stop it. B2 will also answer whether installing it later would need admin rights again.
 
-**Part B1, sent to the builder now:**
-- **Removed:** this machine's step that stops a stuck interactive Claude. Restarting is left to the existing every-minute restart task and the restart loop.
-- **Kept:** stopping stuck helpers, the one restart, the one-line log, and the safety checks.
-- **Tests:** the 32 tests are being rerun and adjusted to count zero stops.
-- **Install sheet:** stays press-only. Each step gets the text you should see on screen, plus the answer on skipping the USB swap.
-
-The builder will also say in one line whether part B2 would need admin rights again later. Once B1 is built, it goes to review. That review checks only that the stop step is gone and that everything else works as before.
-
-**Part B2, later:** stopping a stuck Claude comes back as a separate piece built in its own copy. It uses the existing frozen-Claude check, the existing rule against stopping during breaks or usage-limit waits, and the existing stop code, all three together. If it can't tell whether Claude is stuck, it won't stop it.
-
-The receipt is on the bridge. Part A keeps running, and the inbox is clear.
+1132 and the other frames stay on hold. Part A keeps running.
