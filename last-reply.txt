@@ -1,11 +1,4 @@
-刻: 2026-12-27 13:55:12
+刻: 2026-12-27 13:55:38
 件名: 枠 1138：詰まりで山を引く
 
-I've started part A's independent review. It runs alongside the tests, and it's the seesaw's eighth review.
-
-- **What it checks:** every condition and every failure from earlier reviews, against the new code, line by line. That includes the lock weak spot, whether secrets could leak into papers, and whether placing papers through `gh api` bypasses the push-time check.
-- **Running now:** three helpers on the improved seesaw. Those are part A's tests and review, plus part B's restart signal and restart watcher. Everything else is still on hold, and the inbox is clear.
-
-My two questions about part B are still open:
-- Does 1139 replace the 04:30-only restart rule?
-- Can opening the firewall count as one of your hands at install?
+I'm holding 1111, 1117 and 1118, as you asked at 13:20: only the improved seesaw moves forward. Each also needs your hands: the word to install 1111, the UAC approval for 1117, and the phone check for 1118.
