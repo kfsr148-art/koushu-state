@@ -1,4 +1,11 @@
-刻: 2026-12-27 15:19:39
+刻: 2026-12-27 15:22:07
 件名: 枠 1138：詰まりで山を引く
 
-I'm still holding 1111, 1117 and 1118, since frame 1142 holds everything except the seesaw.
+Part A's independent review failed, and the builder is fixing both problems:
+
+- **Leftover old parts:** a helper file still contains old pieces like cancelling and taking papers back. Part A doesn't use them, but they shouldn't be there. The fix moves the two functions part A actually uses into its main file, so the helper file isn't installed.
+- **Install steps:** they don't include copying the files into place. Without the secrets check installed, papers meant for the second machine would quietly disappear. The fix adds the copy steps. If the secrets check is missing or won't start, this machine does the job instead.
+
+The review passed all three jobs and every safety item. It also judged that closing papers that fail the secrets check with one inbox line is needed. Without it, those papers would block the box and keep being rechecked.
+
+Part B's builder is still running. Part A's estimate of 15:40 will probably slip a little past that, and the inbox is clear.
