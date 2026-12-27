@@ -1,12 +1,15 @@
-刻: 2026-12-27 09:55:06
+刻: 2026-12-27 09:56:15
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm still working, and the seesaw (1122) is still first in line.
+That one was the v383 cloud check I'd already handled (the public version shows 383, and the automatic check and deploy passed), so I closed it. The inbox is at 0.
 
-**v383 (1118) is live.** The public `panel-ver.txt` shows 383, and the cloud's automatic check and deploy passed.
-- To check on your phone: the top three rows of the reply panel each have one box on the right, lined up. The remote and second-machine links are no longer in the bottom row. The box colours change with the second and third machines' state. The "異変 N件" (issues) count now sits in the bottom row of buttons.
-
-**Two cloud runs have been failing since before v383:** the end-to-end check ("通しの確かめ", frame 1074) and w848 ("訳す・要点を WebKit で…"). Both were already failing on v382 (`1d359591`, 12-26). They're not caused by v383. They're in the stop log, and a read-only helper is reading the failure logs to find the cause.
+**Running now (6):**
+- 1122's seventh review
+- 1135 with v384 and v385
+- 1133's merge onto v1652
+- 1137's prep work
+- The cause of the two failing cloud runs
+- The YouTube summaries arriving
 
 **残り11件**
 1. 1122: seventh review (running), then one check run on the real files, then install
