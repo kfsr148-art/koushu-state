@@ -1,24 +1,30 @@
-刻: 2026-12-27 09:32:28
+刻: 2026-12-27 09:33:34
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
 I'm still working; the inbox is at 0.
 
-- **v383 (1118):**
-  - The push is done.
-  - The "雲で回す" cloud run succeeded.
-  - The "自動検査と配信" (automatic check and deploy) is still running, and the public `panel-ver.txt` still shows 382. A wait is registered.
-- **v384 (1115):** its copy was built on an older v383 draft, not the final v383 I pushed. The final one has extra fixes in `panel-core.js` and `panel-check.js`.
-  - The 1135 helper's v385 was being built on that same copy.
-  - So I've asked the 1135 helper to rebuild v384 on top of the pushed v383 (`efa2a92136`), then stack 1135 on it as v385. That way the base mismatch only gets resolved once, and the install, check and push each happen once.
+- **Helper added:** a helper is fixing the summary page's header line in a copy. It'll count the recovery run's sends in "起こした" (sent) instead of only the 07:00 run. This morning would then read 6.
+- **Frames I can't hand off right now:**
+  - 1132 overlaps with 1133's merge, which is running, since both touch the main page.
+  - 1117 needs your UAC approval.
+  - 1111 needs your word to install.
+  - 1127 was cancelled in add 7.
+- **Running now (6):**
+  - 1122's seventh review
+  - 1135 with v384 and v385
+  - 1133's merge onto v1652
+  - The header-line fix
+  - The v383 cloud check
+  - The YouTube summaries arriving
 
 **残り10件**
 1. 1122: seventh review (running), then one check run on the real files, then install
-2. v383: once the cloud check passes, confirm the public version shows 383 (wait registered)
-3. 1115 + 1135: rebuild as v384 + v385 on the pushed v383 (running), then `--static`, push, restart the receiver
+2. v383: once the cloud check passes, confirm the public version shows 383
+3. 1115 + 1135: rebuild as v384 + v385 (running), then `--static`, push, restart the receiver
 4. 1069 sweep button: after v385
-5. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`, and count the recovery run's sends in the header; tomorrow at 7:00, check found and sent counts match
+5. YouTube: install the header fix (running), check this morning's 6 are on `yoten.md`, and tomorrow at 7:00 check found and sent counts match
 6. 1133: merge onto v1652 (running), then install as v1653
-7. 1132 install
+7. 1132 install: after 1133
 8. 1117 install: after your UAC approval
 9. 1126 comparison (last in line)
 10. Write the cards for 1118, 1090 and add 10 (after the public version check)
