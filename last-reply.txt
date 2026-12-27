@@ -1,26 +1,36 @@
-刻: 2026-12-27 08:55:52
+刻: 2026-12-27 09:08:06
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm still working, and the seesaw (1122) is still top priority.
+I'm still working; the seesaw (1122) is still first in line.
 
-I've started 2 more helpers on work that overlaps nothing else:
-- **The 7 local-only files:** before I commit them, a reviewer that can't edit is checking each one: whether it matches its frame's description, whether its syntax is clean, and that it hides no secrets. For the push-time check that's meant to stop mass deletions, it's using a throwaway copy of the repo to test two things: that it doesn't block normal pushes, and that it does block mass deletions.
-- **YouTube recovery:** a helper is fixing the recovery command so it retries on a morning when the run happened but sent nothing to the cloud. It's also tracing why the title fetch times out. Both are being done in a copy.
+**Right now:** my commands are blocked by the check that requires bridge receipts.
+- The receipts are written. 1135, 1136, 1135's add 1 and the two signals at 09:04 and 09:05 each have a line right below their heading; the read at rev 3382 shows the 09:04:30 line first under the 1135 heading.
+- But the check still says the 09:04:30 receipt is missing, 0 of 1, 4 times now. I suspect it reads a copy of the document that lags behind the live one, but haven't confirmed that.
+- I'm not going to keep changing how the receipt is written to force it through. I'll wait for the check to catch up, then pick up where I left off. If it still refuses after that, I'll record it in the stop log.
 
-The `main` push is still running detached. When it's done I'll check that `main` and `origin/main` match, then install 1118's v383.
+**Done since the last report:**
+- **`main` is fixed and pushed.** Local `main` and `origin/main` are both at `38d0c93dbb`.
+- **1118 (v383):** the files are in the working tree and pass the syntax check. The full `--static` check is running detached and should finish around 09:35.
+- **Checking the 7 local-only files:** a reviewer read all 7, but it couldn't run anything, so I ran the syntax checks myself.
+  - Passed: the 1044 helper line, 983's plain-tone receiver, and 1002's `[下]` step. These are next to commit, once the check lets commands through.
+  - Failed: 1090's push-time check against mass deletion has two ways around it. When node isn't installed, it exits before reaching the deletion check. And on a force push, if the remote commit isn't local yet, it lets the push through without counting. It stays uncommitted until it's fixed.
+- **New frames:**
+  - **1135:** hide the yellow "awaiting answer" lines in the reply panel, and with add 1, cut "くわしく" down to 5 lines. It goes on top of v384 (1115).
+  - **1136:** send YouTube videos to the cloud even without titles. I added it to the YouTube helper that's already running.
 
-**残り11件**
+**残り12件**
 1. 1122 seesaw rebuild (running, top priority), then review, then install
-2. 1133 fixes (running)
-3. `main` push (running), then check it matches `origin`
-4. Check of the 7 local-only files (running), then commit them
-5. YouTube recovery-path fix (running)
-6. 1118 install: v383, then the panel check and push
-7. 1115 install: v384 on top of v383, then restart the receiver
-8. 1132 install: main files, dialogue regeneration, cloud voices
-9. 1069 sweep button: after 1118 and 1115
+2. 1133: v1652 three-way merge, then install
+3. 1118: when `--static` passes, commit and push v383
+4. 1115 + 1135: build v384 on top of v383, then check and push
+5. Commit 1044, 983 and 1002, then push
+6. 1090 push-time check: fix the two holes, then commit
+7. YouTube: recovery-path fix plus 1136 (running)
+8. 1132 install
+9. 1069 sweep button
 10. 1117 install: after your UAC approval
-11. 1126: compare the second machine's finished wording with the first machine's drafts (last in line)
+11. 1126 comparison (last in line)
+12. Record the receipt check that won't clear in the stop log, if it still refuses after waiting
 
 **Waiting on you**
 - 1111: your word to install it on the second machine.
