@@ -1,36 +1,34 @@
-刻: 2026-12-27 09:08:06
+刻: 2026-12-27 09:15:29
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
 I'm still working; the seesaw (1122) is still first in line.
 
-**Right now:** my commands are blocked by the check that requires bridge receipts.
-- The receipts are written. 1135, 1136, 1135's add 1 and the two signals at 09:04 and 09:05 each have a line right below their heading; the read at rev 3382 shows the 09:04:30 line first under the 1135 heading.
-- But the check still says the 09:04:30 receipt is missing, 0 of 1, 4 times now. I suspect it reads a copy of the document that lags behind the live one, but haven't confirmed that.
-- I'm not going to keep changing how the receipt is written to force it through. I'll wait for the check to catch up, then pick up where I left off. If it still refuses after that, I'll record it in the stop log.
+**YouTube (bridge add 10 and 1136) is installed.**
+- **Recovery path:** now on a morning where the run happened but sent nothing, the recovery command retries once.
+- **1136:** the run no longer drops a video because its title couldn't be fetched. It uses the title from the channel feed, or sends with no title. On the summary page a video with no title reads "（題が取れなかった）" (title couldn't be fetched), and its summary still shows.
+- The two fake-input tests passed, 20/20 and 10/10. The old files are backed up as `.bak-w1136`.
+- **This morning's videos:** one recovery run is going (expected to finish around 09:45). It sends the 6 oldest of the 13 found, which is today's limit; the other 7 move to tomorrow, oldest first.
+- **One part of 1136 wasn't done as written:** sending the cloud only the video number doesn't work, because YouTube refuses the cloud, so the transcript has to be fetched from home.
+- **The real cause is still open:** at 7:00, every video's fetch was killed after exactly 150 seconds while getting the video's details, not just the title. The earlier 1114 card notes the CPU was pinned at 100% around then. The recovery run after startup catches it for now. I didn't lengthen the timeout because we don't know how many seconds it would need; it's in the stop log.
 
-**Done since the last report:**
-- **`main` is fixed and pushed.** Local `main` and `origin/main` are both at `38d0c93dbb`.
-- **1118 (v383):** the files are in the working tree and pass the syntax check. The full `--static` check is running detached and should finish around 09:35.
-- **Checking the 7 local-only files:** a reviewer read all 7, but it couldn't run anything, so I ran the syntax checks myself.
-  - Passed: the 1044 helper line, 983's plain-tone receiver, and 1002's `[下]` step. These are next to commit, once the check lets commands through.
-  - Failed: 1090's push-time check against mass deletion has two ways around it. When node isn't installed, it exits before reaching the deletion check. And on a force push, if the remote commit isn't local yet, it lets the push through without counting. It stays uncommitted until it's fixed.
-- **New frames:**
-  - **1135:** hide the yellow "awaiting answer" lines in the reply panel, and with add 1, cut "くわしく" down to 5 lines. It goes on top of v384 (1115).
-  - **1136:** send YouTube videos to the cloud even without titles. I added it to the YouTube helper that's already running.
+**The other pieces:**
+- The three local-only changes that passed review (1044, 983, 1002) are committed and will be pushed together with v383.
+- 1135 (hide the awaiting-answer lines, cut "くわしく" to 5 lines) is being built as v385 on top of v384.
+- The 1090 push-time check is being fixed for its two holes.
+- A helper is doing the full bridge read so the ledger rows can be closed.
 
-**残り12件**
+**残り11件**
 1. 1122 seesaw rebuild (running, top priority), then review, then install
-2. 1133: v1652 three-way merge, then install
-3. 1118: when `--static` passes, commit and push v383
-4. 1115 + 1135: build v384 on top of v383, then check and push
-5. Commit 1044, 983 and 1002, then push
-6. 1090 push-time check: fix the two holes, then commit
-7. YouTube: recovery-path fix plus 1136 (running)
-8. 1132 install
-9. 1069 sweep button
-10. 1117 install: after your UAC approval
+2. 1118: when `--static` passes, commit and push v383 together with the 3 commits
+3. 1115: v384 on top of v383, then the panel check and push
+4. 1135: v385 (running), then install
+5. 1090 fix (running), then commit
+6. YouTube: read the recovery run's result, and see whether tomorrow's 7:00 found and sent counts match
+7. Closing the bridge ledger (full read running)
+8. 1133: v1652 three-way merge, then install
+9. 1132 install
+10. 1069 sweep button, 1117 install (after your UAC approval)
 11. 1126 comparison (last in line)
-12. Record the receipt check that won't clear in the stop log, if it still refuses after waiting
 
 **Waiting on you**
 - 1111: your word to install it on the second machine.
