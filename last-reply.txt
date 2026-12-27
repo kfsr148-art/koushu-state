@@ -1,28 +1,36 @@
-刻: 2026-12-27 09:56:15
+刻: 2026-12-27 10:05:55
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-That one was the v383 cloud check I'd already handled (the public version shows 383, and the automatic check and deploy passed), so I closed it. The inbox is at 0.
+I'm still working; the inbox is at 0. The seesaw (1122) failed its seventh review, so it won't be installed by the 10:00 target. It's back with the builder for fixes.
 
-**Running now (6):**
-- 1122's seventh review
-- 1135 with v384 and v385
-- 1133's merge onto v1652
-- 1137's prep work
-- The cause of the two failing cloud runs
-- The YouTube summaries arriving
+**What failed:**
+- **New serious problem:** on Windows, writing the shared state file `seesaw-state.json` is refused (EPERM) whenever another process is reading it.
+  - In fake-input tests it failed 403 times out of 403.
+  - It fails after the paper's entry has been created, which leaves an entry with no paper. That step then waits forever.
+  - The 90 builder tests didn't cover two processes running at once, so they all passed anyway.
+- **"Seesaw papers first" still doesn't hold:** the second machine takes papers in name order, and the filler papers sit ahead of the seesaw papers. The miscount behind the sixth review's failure is fixed, but this ordering isn't.
+- **Also:**
+  - A paper cancelled before it's placed is never closed.
+  - The seesaw's paper numbers can collide with センコ's papers, which are already up to 1517.
+  - The 2-hour alert line isn't shown anywhere you'd see it.
 
-**残り11件**
-1. 1122: seventh review (running), then one check run on the real files, then install
+**One call I made:** the condition says writing to a paper name that already exists has to be refused. A `git push` doesn't refuse that. So I'm switching how papers are placed to `gh api` contents writes sent without a sha. GitHub refuses those (422) when the name already exists. It's the only way I found that meets the condition as written, and it can be undone.
+
+**Also:** the second machine can take papers again (per 1137), so a helper is drafting 2–3 read-only papers for it.
+
+**残り12件**
+1. 1122: builder fixes the review's 8 items (running), then the eighth review, one check run on the real files, then install
 2. 1115 + 1135: rebuild as v384 + v385 with adds 3 and 4 (running), then `--static`, push, restart the receiver
 3. 1069 sweep button: after v385
 4. Cause of the two failing cloud runs (running), then the fix
-5. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match
-6. 1133: merge onto v1652 (running), then install as v1653
-7. 1132 install: after 1133
-8. 1137: prep (running), then install with 1132
-9. 1117 install: after your UAC approval
-10. 1126 comparison (last in line)
-11. Write the cards for 1118, 1090 and add 10
+5. Second-machine papers: drafts (running), then I place them on the branch
+6. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match
+7. 1133: merge onto v1652 (running), then install as v1653
+8. 1132 install: after 1133
+9. 1137: prep (running), then install with 1132
+10. 1117 install: after your UAC approval
+11. 1126 comparison (last in line)
+12. Write the cards for 1118, 1090 and add 10
 
 **Waiting on you**
 - 1118: on your phone, check the top three rows of the reply panel each have one box on the right, lined up.
