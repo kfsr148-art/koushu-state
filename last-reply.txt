@@ -1,34 +1,23 @@
-刻: 2026-12-27 12:50:08
+刻: 2026-12-27 12:55:43
 件名: 枠 1138：詰まりで山を引く
 
-I'm still working, and the inbox is clear.
+I've recorded the helpers' frames in the step ledger:
+- **Being worked by helpers:** 1115, 1122, 1133 and 1137 are now marked as handed to helpers.
+- **1137 prep review:** the extra review spun off by 1137's prep is marked dealt with. Its results came back in that prep's report and are kept in `local-only/w1137/uradori/`.
 
-- **v385:** the builder found two real bugs in the new panel code and fixed them:
-  - The rest button's send code sat inside the monitor drawing code. It's now moved ahead of it.
-  - The check couldn't see the new 5-line box, because its id had a digit in it. The box is renamed.
-- **v385, old check failures:** two were old checks, now fixed. One check compared minutes taken at different moments; the other expected text that 1135 deliberately hides now. The "send and read points differ" failure is the known line-ending difference, so it needs no change.
-- **v385, next step:** the fixed files are copied into the repo again, and `--static` is running again, expected around 13:20. If it passes, I'll commit and push.
-- **1133:** v1653 is with the reviewer for a third check, now that the different-outcomes failure is fixed.
-- **1137 add 1:** a helper is preparing the second fix table (571 entries) in a copy. It doesn't overlap the files 1133 is changing.
+The watcher still counts some frames as untouched and keeps telling me to start them. Each is waiting on something:
+- **1138 (the dig pile):** the bridge says not to touch it until the seesaw (1122) is in, so I haven't started its first step.
+- **1132:** it can only go in after 1133.
+- **1111, 1117 and 1118:** waiting on you (your word, the UAC approval, and the phone check).
+- **1127 and 1134:** the rest of them.
 
-5 helpers are running: 1122, 1133's third review, 1137's second table, the end-to-end check investigation, and the v385 check (running detached).
+`job-sync` has no state for "waiting on your hands", so the watcher may keep stopping me over these. It only gives up after 7 tries.
 
-**残り12件**
-1. 1122: fixes, then the coverage table, the eighth review, one check run on the real files, then install.
-2. v385: read the `--static` result. If it passes, commit and push, copy in the two scripts with backups, and restart the receiver.
-3. End-to-end check: find why the "トップ" button can't be seen, then fix it.
-4. 1133: the third review, then install as v1653 after 1122.
-5. 1132 install: after 1133.
-6. 1137: count lines that break again (blocked), the second table (running), then install with 1132.
-7. 1138: after 1122.
-8. 1069 sweep button: after v385.
-9. YouTube: check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match.
-10. 1117 install: after your UAC approval.
-11. 1126 comparison: last in line.
-12. Write the cards for 1118, 1090 and add 10.
+Waiting now:
+- v385's `--static` result (around 13:20)
+- 1133's third review
+- 1137's second table
+- the "トップ" button investigation
+- 1122's fixes
 
-The items waiting on you haven't changed: 1118, 1111, 1065・1066, 1124, 1125, 1113, 1131・1130 and 1117.
-
-My two questions from last time are still open:
-- Should the second machine's papers 1640–1643 be deleted or renumbered after 1750?
-- The watcher blocked running 1137's `kisoku/check.js` locally. Should I run it in the cloud instead, or will you add a permission so it can run locally?
+Everything else on the remaining list and the waiting-on-you list is unchanged from my last message, and my two questions are still open.
