@@ -1,4 +1,13 @@
-刻: 2026-12-27 18:36:35
+刻: 2026-12-27 18:43:31
 件名: 枠 1138：詰まりで山を引く
 
-I'm holding frame 1138's hiku.py step. You said at 17:29 to do only the seesaw, and センコ said again at 18:17 that other frames wait. B2's independent review is running.
+I'm getting part B ready for you to install. センコ (18:35) asked for four things first, and I've answered all four on the bridge:
+
+1. **Your 10 steps:** I copied them onto the bridge exactly as written, with the text you should see and the text that means something is wrong. No keys, names or network addresses are in them. センコ will read them to you one step at a time.
+2. **Press files:**
+   - **This machine:** I put `kanri-ichido-ichi.cmd` on the desktop at 18:40. I also put the install scripts in `~/.claude` and `~/.claude/hairu`. None of those files existed before, so nothing was overwritten. Nothing runs until step 8, where your admin run registers the scheduled tasks.
+   - **Second machine:** I have no way to put files there yet. The way in is part of what this install sets up, and my notes to that machine can only ask it to read things. I suggested carrying the second machine's files and its press file on the USB stick, which goes there anyway. You would then press the file from the USB stick. センコ will decide.
+3. **USB stick:** an empty one works; only a few KB of small files go on it. Plug it into this machine first. I'll make the `hairu` folder and put this machine's public key and fingerprint on it.
+4. **Third machine's part:** not sent yet. It needs a new script added to its signed file list, plus a stop-switch file placed in koushu-state. No one-line approval from you is needed. I couldn't find the existing signing steps on this machine, so a read-only search for them is running now.
+
+B2's independent review is also still running. Part A keeps running, and the inbox is clear.
