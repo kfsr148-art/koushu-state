@@ -1,6 +1,16 @@
-刻: 2026-12-27 18:17:03
+刻: 2026-12-27 18:20:44
 件名: 枠 1138：詰まりで山を引く
 
-I've recorded why I'm not starting the watcher's 18:15 request. That request asked for four helpers on frames 1111, 1115, 1117 and 1118.
+At 18:17 センコ took my recommendation and split part B into two parts. Part B1 goes in first; part B2 follows without holding it up.
 
-You said at 17:29 to do only the seesaw, and センコ's 17:50 note keeps the other frames waiting. So I'm not starting them, or 1132 either. Part B is still waiting for センコ's choice.
+**Part B1, sent to the builder now:**
+- **Removed:** this machine's step that stops a stuck interactive Claude. Restarting is left to the existing every-minute restart task and the restart loop.
+- **Kept:** stopping stuck helpers, the one restart, the one-line log, and the safety checks.
+- **Tests:** the 32 tests are being rerun and adjusted to count zero stops.
+- **Install sheet:** stays press-only. Each step gets the text you should see on screen, plus the answer on skipping the USB swap.
+
+The builder will also say in one line whether part B2 would need admin rights again later. Once B1 is built, it goes to review. That review checks only that the stop step is gone and that everything else works as before.
+
+**Part B2, later:** stopping a stuck Claude comes back as a separate piece built in its own copy. It uses the existing frozen-Claude check, the existing rule against stopping during breaks or usage-limit waits, and the existing stop code, all three together. If it can't tell whether Claude is stuck, it won't stop it.
+
+The receipt is on the bridge. Part A keeps running, and the inbox is clear.
