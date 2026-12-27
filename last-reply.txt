@@ -1,19 +1,15 @@
-刻: 2026-12-27 09:26:14
+刻: 2026-12-27 09:27:52
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
 I'm still working; the inbox is at 0.
 
-- **1122 seesaw (top priority):** the rebuild to add 9's shape is done. There's no longer any way to take a paper back once it's handed over, and 90 tests ran with 0 failures. The seventh review is now running, with a separate reviewer reading the conditions straight from the bridge. It's checking specifically that the 2 problems from the sixth review are gone: two writers sharing one file with no lock, and the miscounted order that put the seesaw's papers behind. If it passes, the next steps are one check run on the real files, then installing it.
-- **v383 (1118) is pushed** (`38d0c93dbb..efa2a92136`), along with the 1044, 983 and 1002 commits.
-  - `--static` passed 409 of 410. The one that failed only differs in line endings: the working-tree main page has CRLF and the copied panel files have LF. Git stores both as LF, so this shouldn't fail in the cloud.
-  - Not yet confirmed: the cloud check passing and the public `panel-ver.txt` showing 383.
-- **1090 push-time check against mass deletion:** fixed, installed and committed. It now works without node, and it stops a push it can't count, telling you to fetch first. It passed all 5 tests. It goes up with the next push.
-  - One change in how pushes behave: a force push is now refused unless you fetch first.
-- The full bridge read is done; there are no new frames without a receipt.
+- **v383:** the cloud check and deploy for `efa2a92136` are still running. The public `panel-ver.txt` still shows 382. I've registered a wait, and I'll check that it shows 383 when the run finishes (expected around 09:50).
+- **1122 seesaw:** the seventh review is running.
+- **Running now (5):** 1122's review, 1135 (v385), 1133's merge, the YouTube recovery run, and the v383 cloud check.
 
 **残り10件**
 1. 1122: seventh review (running), then one check run on the real files, then install
-2. Check v383 in the cloud and confirm the public `panel-ver.txt` shows 383
+2. v383: once the cloud check passes, confirm the public version shows 383 (waiting registered)
 3. 1115: v384 on top of v383, then the panel check and push
 4. 1135: v385 (running), then install
 5. 1069 sweep button: after v385
