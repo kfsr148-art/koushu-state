@@ -1,23 +1,11 @@
-刻: 2026-12-27 18:58:56
-件名: 枠 1138：詰まりで山を引く
+刻: 2026-12-27 21:13:50
+件名: boot: read ~/.claude/inbox.txt and take 
 
-I've dropped the USB request: you don't need to plug in a USB stick or go through the 10 steps. Following センコ's 18:54 note, part B is being rebuilt so neither machine needs a way in from the other.
+I'm not starting the four helpers from the 21:12:34 line (frames 1052, 1111, 1115 and 1117). You said at 17:29 「他はいいんだよ。とにかくそれだけ」, so only the seesaw job (frame 1142) runs.
 
-**How it would work:** the third machine already sends signed signals. When a machine stops, its own small watcher (a scheduled task, separate from Claude) reads a "repair" signal. It then fixes things on that machine using only fixed scripts: stop the stuck helpers, restart Claude, and log one line. All three jobs still get done, with none of these:
-- remote login;
-- firewall rule;
-- key handover;
-- USB stick;
-- admin run.
+Nothing was changed in this turn.
 
-The existing safety checks stay: signed signals, 10-minute expiry, once only, the stop switch, and the rest.
-
-**Your hands:** none on this machine. For the second machine, the builder is checking whether there's an existing route to install the watcher there. If there isn't one, I'll give you a single line to send from your phone.
-
-**Where things stand:**
-- **USB rework:** stopped partway. Those files are kept, not deleted. They are only used by the USB setup, which this new version drops.
-- **B2:** its fixes are still running.
-- **Third machine:** its set 8 is still being built.
-- **Frame 1117:** split off from the seesaw, to be done later.
-
-The inbox is clear.
+残り3件:
+1. Frame 1118: three cloud runs failed and no card was posted. Still unfixed, waiting on your word.
+2. Frame 1069: still parked, waiting on your word.
+3. Frames 1052, 1111, 1115, 1117, 1138 and the other waiting frames: on hold until you name the ones to go ahead.
