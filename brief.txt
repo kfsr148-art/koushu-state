@@ -3,12 +3,13 @@ head: 作業中、、、。
 subj: 枠 1143（12-27 22:50 センコ）：作り始める前に、作る物を並べて止める
 sNow:  (4/4)
 mikomi: 35分 開始 22:57 書いた 23:08 終わり 23:43
-omoteEnd: なし (今の仕事なし・順番待ち 5件はまだ始めていないので見込みに入れない（参考：一件 30分＝直近24時間の実測なし・仮に30分）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 1.7分＝直近24時間 4本の中央値）・雲 0本)
+omoteEnd: なし (今の仕事なし・順番待ち 4件はまだ始めていないので見込みに入れない（参考：一件 54.9分＝直近24時間の1枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
+uraEnd: 23:35 (下請け 1本（1本 1.7分＝直近24時間 4本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
 rl: s 10% sr 12/28 03:20 w 98%
-fable: 0% リセット 12/28 20:00（API 23:04）
+fable: 0% リセット 12/28 20:00（API 23:34）
 card: 12/27 18:46:56 🪟 止まっとるかも：枠 1138：詰まりで山を… / 止まっとるかも：枠 1138：詰まりで山を引く・始まり 12:29・窓が出した見込み 13:03 を…
-ura: 下請け動作0／直近 23:28 Verify frame… 終、22:25 Find how to … 終、22:15 Independent … 終／雲 走り0・直近 21:00 止まりの鈴 成功、14:28 止まりの鈴 成功、13:21 通しの確かめ（枠 1074） 飛ばし
-reply: 2026-12-27 22:30:24 枠 1142 足し9：乙は30分止まったら自分を再起動するだけ
-replyBody: Nothing is left to continue for this job: all 7 steps are marked done in the ledger and the closing card is posted. The stop hook's message was triggered by the background helpers finishing, not by op
-wait: 5
+ura: 下請け1本動作中（Second check o…）／直近 23:28 Verify frame… 終、22:25 Find how to … 終、22:15 Independent … 終／雲 走り0・直近 21:00 止まりの鈴 成功、14:28 止まりの鈴 成功、13:21 通しの確かめ（枠 1074） 飛ばし
+temoto: 手元：v385 パネルの panel-check --static・見込み 11:25
+reply: 2026-12-27 23:34:30 枠 1143（12-27 22:50 センコ）：作り始める前に、作る物を並べて止…
+replyBody: I've marked the first check's notice done in the inbox. It found three problems in the gate: two serious holes and one false stop. I fixed all three befor
+wait: 4
