@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-27T19:08:30+09:00",
-    "free_mb":  8557,
+    "t":  "2026-12-27T19:11:30+09:00",
+    "free_mb":  8568,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2844,
     "paper":  null,
-    "last_skip":  "2026-12-27 19:08:27 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-27 19:11:27 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-27 19:08:25 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-27 19:08:27 gh-split gh list shigoto: dns 24 ms, tcp 49 ms, spawn 59 ms, whole call 1235 ms",
-                     "2026-12-27 19:08:27 gh list shigoto done (exit 0)",
-                     "2026-12-27 19:08:27 gh list kekka begin (cut after 240 s)",
-                     "2026-12-27 19:08:28 gh list kekka done (exit 0)"
+                     "2026-12-27 19:11:25 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-27 19:11:27 gh-split gh list shigoto: dns 27 ms, tcp 42 ms, spawn 88 ms, whole call 1252 ms",
+                     "2026-12-27 19:11:27 gh list shigoto done (exit 0)",
+                     "2026-12-27 19:11:27 gh list kekka begin (cut after 240 s)",
+                     "2026-12-27 19:11:28 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-cd",
@@ -35,12 +35,12 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  885,
-    "lap":  "mem=205 loop=221 tail=326 lock=328 log=345 rc=885",
+    "ms":  888,
+    "lap":  "mem=226 loop=242 tail=350 lock=352 log=369 rc=888",
     "win_busy":  false,
-    "win_at":  1798362649,
+    "win_at":  1798366249,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "floor":  "last heiretsu row is 5554 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 5734 s old (over 1800 s)"
                  }
 }
