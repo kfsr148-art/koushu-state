@@ -1,17 +1,4 @@
-刻: 2026-12-27 15:33:27
+刻: 2026-12-27 15:33:49
 件名: 枠 1138：詰まりで山を引く
 
-Part A's two fixes are in and it's back with the same reviewer. Part B's cut-down build is finished and is getting two last changes before its independent review.
-
-**Part A:** the leftover old parts are gone, and the install steps now include copying the files into place. If the secrets check is missing or isn't starting, this machine does the job itself, so no paper quietly disappears.
-
-**Part B:** cut from 8 parts to 3, and the code from about 3,895 lines to about 1,370.
-- **Tests:** all 28 pass, and the dry run worked in both directions with no real restart.
-- **Your hands:** one admin script run, together with 1117. It opens one firewall rule for the home network and can close it again.
-- **Not touched:** the morning restart.
-
-The builder left two choices to me:
-- **Test mode:** a single marker file turns test mode on, instead of a flag in the scheduled task. Removing that file later then needs nothing from you.
-- **Public key:** the public key goes by USB during your one install sitting, and its fingerprint is checked on screen. It never goes anywhere public.
-
-I closed another reminder to start held frame 1069, since 1142 holds everything except the seesaw. The inbox is clear.
+I'm holding the hiku.py step for frame 1138, since frame 1142 holds everything except the seesaw.
