@@ -1,31 +1,27 @@
 {
-    "t":  "2026-12-28T03:29:29+09:00",
-    "free_mb":  8215,
+    "t":  "2026-12-28T03:41:05+09:00",
+    "free_mb":  8740,
     "loop_window":  true,
     "loop_how":  "title",
-    "loop_pid":  2844,
+    "loop_pid":  8796,
     "paper":  null,
-    "last_skip":  "2026-12-28 03:29:26 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-28 03:40:43 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-28 03:29:24 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-28 03:29:26 gh-split gh list shigoto: dns 29 ms, tcp 23 ms, spawn 27 ms, whole call 1567 ms",
-                     "2026-12-28 03:29:26 gh list shigoto done (exit 0)",
-                     "2026-12-28 03:29:26 gh list kekka begin (cut after 240 s)",
-                     "2026-12-28 03:29:28 gh list kekka done (exit 0)"
+                     "2026-12-28 03:39:33 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-28 03:40:43 gh-split gh list shigoto: dns 457 ms, tcp 944 ms, spawn 493 ms, whole call 67639 ms",
+                     "2026-12-28 03:40:43 gh list shigoto done (exit 0)",
+                     "2026-12-28 03:40:43 gh list kekka begin (cut after 240 s)",
+                     "2026-12-28 03:41:04 gh list kekka done (exit 0)"
                  ],
-    "rc":  {
-               "name":  "taba-cd",
-               "pid":  14316,
-               "url":  "https://claude.ai/code"
-           },
-    "claude_n":  2,
+    "rc":  null,
+    "claude_n":  1,
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  5,
+                  "gap_s":  110,
                   "late_s":  null,
-                  "last_run_wall_s":  12,
-                  "last_run_sw_s":  12
+                  "last_run_wall_s":  11,
+                  "last_run_sw_s":  11
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,12 +31,15 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1221,
-    "lap":  "mem=407 loop=434 tail=654 lock=656 log=678 rc=1221",
-    "win_busy":  false,
-    "win_at":  1798395049,
+    "ms":  486,
+    "lap":  "mem=244 loop=262 tail=392 lock=394 log=415 rc=486",
+    "win_busy":  null,
+    "win_at":  null,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "floor":  "last heiretsu row is 35614 s old (over 1800 s)"
+                     "rc":  "no live session record with bridgeSessionId in sessions/",
+                     "win_busy":  "no live interactive session record in sessions/",
+                     "win_at":  "no live interactive session record",
+                     "floor":  "last heiretsu row is 36310 s old (over 1800 s)"
                  }
 }
