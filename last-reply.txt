@@ -1,29 +1,21 @@
-刻: 2026-12-27 10:29:21
+刻: 2026-12-27 10:35:11
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm still working; the inbox is at 0.
+I'm pushing the end-to-end check fix (`dd839cbfb0`) and the 1090 push-time check against mass deletion (`284563090f`) together, detached, through the lock. A wait is registered, and when the push is done I'll see whether the end-to-end check passes in the cloud. The inbox is at 0.
 
-**Fixed: the end-to-end check ("通しの確かめ", frame 1074) has been failing since 12-26.**
-- **Cause:** the Chromium bundled with Playwright can't decode the m4a voice files. The game then falls back to `.wav.wav` copies, which were never published, and the test fails on those 404s.
-- **Change:** the test now uses Google Chrome, which ships on the Ubuntu runner and can decode m4a. If Chrome won't start, it falls back to Chromium and logs an INFO line. Only the test changed, not the game.
-- Committed as `dd839cbfb0`; it goes up with the next push, so the check hasn't run with it yet.
-- **w848 isn't broken:** GitHub's macOS runners were too busy to pick the job up. Nothing to fix; it'll go back to passing once capacity returns.
-
-**1133:** merged onto v1652 and rebuilt as v1653 in a copy. The earlier tests give the same numbers as before:
-- Presses dropped by about 20%, short of the 30% target.
-- The game behaves the same on 991–1000 of 1,000 rounds per difficulty.
-- No elements overflow the screen, and no buttons are under 44px.
-- An old v2 save opens without crashing.
-
-Its first version failed review, so I've sent v1653 to a separate reviewer. Installing comes after that and after 1122.
-
-**1137:** the prep is partly done. The table has 1,008 fixes, 60 kept as they are and 100 recurring patterns. 71 fixes overlap with 1132. Three steps aren't done yet: finding the replacement rules that caused the breakage, checking which words the voice already reads correctly, and checking that no fix changes the meaning. I've asked the helper for those.
+**Running now (6):**
+- 1122's fixes with add 11
+- 1135 with v384 and v385
+- 1133's second review
+- Finishing 1137's prep
+- Drafting the second-machine papers
+- The push above
 
 **残り12件**
 1. 1122: builder fixes with add 11 (running), then the coverage table, the eighth review, one check run on the real files, then install (around 12:30)
 2. 1115 + 1135: rebuild as v384 + v385 with adds 3 and 4 (running), then `--static`, push, restart the receiver
 3. 1069 sweep button: after v385
-4. Push the end-to-end check fix and see it pass in the cloud
+4. Push the end-to-end check fix (running), then see it pass in the cloud
 5. Second-machine papers: drafts (running), then I place them on the branch
 6. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match
 7. 1133: v1653's second review (running), then install after 1122
