@@ -1,33 +1,32 @@
-刻: 2026-12-27 09:15:29
+刻: 2026-12-27 09:17:52
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
 I'm still working; the seesaw (1122) is still first in line.
 
-**YouTube (bridge add 10 and 1136) is installed.**
-- **Recovery path:** now on a morning where the run happened but sent nothing, the recovery command retries once.
-- **1136:** the run no longer drops a video because its title couldn't be fetched. It uses the title from the channel feed, or sends with no title. On the summary page a video with no title reads "（題が取れなかった）" (title couldn't be fetched), and its summary still shows.
-- The two fake-input tests passed, 20/20 and 10/10. The old files are backed up as `.bak-w1136`.
-- **This morning's videos:** one recovery run is going (expected to finish around 09:45). It sends the 6 oldest of the 13 found, which is today's limit; the other 7 move to tomorrow, oldest first.
-- **One part of 1136 wasn't done as written:** sending the cloud only the video number doesn't work, because YouTube refuses the cloud, so the transcript has to be fetched from home.
-- **The real cause is still open:** at 7:00, every video's fetch was killed after exactly 150 seconds while getting the video's details, not just the title. The earlier 1114 card notes the CPU was pinned at 100% around then. The recovery run after startup catches it for now. I didn't lengthen the timeout because we don't know how many seconds it would need; it's in the stop log.
+- **1069 (sweep button):** it's also a change to the reply panel, so it overlaps with the panel versions being stacked (v383, then v384, then v385). It runs after them, and I've noted that reason in the inbox.
+- **1133:** I've handed it to a builder to merge onto the current main page (v1652). The earlier review left 10 conflicting spots in the merge; the builder resolves those, rebuilds the main page as v1653, and reruns the earlier tests on it.
+- The one open inbox item, the receipt reminder, is waiting on the helper doing the full bridge read.
 
-**The other pieces:**
-- The three local-only changes that passed review (1044, 983, 1002) are committed and will be pushed together with v383.
-- 1135 (hide the awaiting-answer lines, cut "くわしく" to 5 lines) is being built as v385 on top of v384.
-- The 1090 push-time check is being fixed for its two holes.
-- A helper is doing the full bridge read so the ledger rows can be closed.
+**Running now (7):**
+- 1122 seesaw rebuild
+- 1118's `--static` check (should finish around 09:35)
+- 1135 (v385)
+- 1090 fix
+- 1133 merge
+- Full bridge read
+- YouTube recovery run (should finish around 09:45)
 
 **残り11件**
 1. 1122 seesaw rebuild (running, top priority), then review, then install
 2. 1118: when `--static` passes, commit and push v383 together with the 3 commits
 3. 1115: v384 on top of v383, then the panel check and push
 4. 1135: v385 (running), then install
-5. 1090 fix (running), then commit
-6. YouTube: read the recovery run's result, and see whether tomorrow's 7:00 found and sent counts match
-7. Closing the bridge ledger (full read running)
-8. 1133: v1652 three-way merge, then install
-9. 1132 install
-10. 1069 sweep button, 1117 install (after your UAC approval)
+5. 1069 sweep button: after v385
+6. 1090 fix (running), then commit
+7. YouTube: read the recovery run's result, and see whether tomorrow's 7:00 found and sent counts match
+8. Close the bridge ledger (full read running)
+9. 1133: merge (running), then install as v1653
+10. 1132 install, and 1117 install (after your UAC approval)
 11. 1126 comparison (last in line)
 
 **Waiting on you**
