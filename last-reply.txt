@@ -1,8 +1,49 @@
-刻: 2026-12-27 11:17:23
-件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
+刻: 2026-12-27 12:35:57
+件名: 枠 1138：詰まりで山を引く
 
-I didn't place the second machine's papers because your usage limit is still reached. That reminder is marked `[x]` with a "carried over, not done" note, the same as before.
+The watcher blocked one step: running 1137's `kisoku/check.js` on this machine. It reads any script named `check.js` as a heavy local run. I didn't retry it; it's logged in the stop log and listed under the questions at the end.
 
-The four papers (1640–1643) are drafted in `~\.claude\local-only\nidaime-kami-1227\`, and placing them on the `nidaime` branch is item 3 in the list from two messages ago. The watcher will keep repeating this reminder until the papers are placed.
+**Done since the usage limit reset**
+- **Second-machine papers:** the four papers are on the `nidaime` branch as `shigoto/1640`–`1643`.
+  - I placed them at 12:24, before センコ's add 1 arrived. Add 1 says those numbers clash with papers センコ is placing and asks for numbers after 1750.
+  - Those four numbers were free when I placed them. I haven't deleted them, because removing files breaks the no-delete rule.
+- **Bridge:** I read the new part and wrote receipts under 1138 and under add 1.
+  - 1138 (look up the dig pile when work gets stuck) is queued to start after 1122.
+  - Add 1 (a second fix table, 571 entries) goes in after 1137's first table.
+- **End-to-end check:** the voice 404 is gone, and the run now gets past 9 dialect presses.
+  - It then fails because the "トップ" button (`#topBtn`) isn't visible.
+  - A helper is working out whether the game or the test is at fault.
+- **v385 `--static`:** 5 failures, not just the known line-ending one:
+  - status lines run from the monitor view
+  - the send and read points differ
+  - the panel and `panelView` disagree on the box header
+  - the frame 790–796 strings differ
+  - rows could be added above the buttons
 
-Nothing else has changed since that list.
+  I've sent them back to v385's builder to tell real gaps from old checks that clash with 1135. v385 is not committed.
+- **1133 v1653:** the second review failed on 2 conditions.
+  - **Different outcomes:** the old and new layouts don't always end the same way. Leaving a room to go to the notebook makes the crocodile and shark disappear, so one advanced-difficulty round survived that used to die. The fix is sent to the builder.
+  - **Presses:** the drop is 19–22%, short of the 30% target. Without breaking what has to stay the same, the floor is about 30%, so I'll report the shortfall as numbers.
+- **1122 seesaw:** the builder had stopped at the usage limit; I restarted it.
+
+**Running now (4 helpers):** 1122's fixes, 1133's fix, the v385 check fixes, and the end-to-end check investigation.
+
+**残り12件**
+1. 1122: fixes, then the coverage table, the eighth review, one check run on the real files, then install.
+2. v385: fixes for the 5 failures, then `--static` again, commit, push, copy in the two scripts with backups, restart the receiver.
+3. End-to-end check: the "トップ" button fix, then confirm it passes in the cloud.
+4. 1133: fix the different outcomes, rerun the 1,000-round comparison, then install as v1653 after 1122.
+5. 1132 install: after 1133.
+6. 1137: count lines that break again (blocked, see below), then add 1's second table, then install with 1132.
+7. 1138: after 1122.
+8. 1069 sweep button: after v385.
+9. YouTube: check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check the found and sent counts match.
+10. 1117 install: after your UAC approval.
+11. 1126 comparison: last in line.
+12. Write the cards for 1118, 1090 and add 10.
+
+The items waiting on you haven't changed: 1118, 1111, 1065・1066, 1124, 1125, 1113, 1131・1130 and 1117.
+
+Two questions:
+- Should the four second-machine papers at `shigoto/1640`–`1643` be deleted or renumbered after 1750? If so, you or センコ will need to remove the old ones.
+- For 1137's `kisoku/check.js`, the watcher blocked running it on this machine. Should I run it in the cloud instead, or will you add a permission to run it locally?
