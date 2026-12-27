@@ -1,21 +1,16 @@
-刻: 2026-12-27 10:35:11
+刻: 2026-12-27 10:37:46
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm pushing the end-to-end check fix (`dd839cbfb0`) and the 1090 push-time check against mass deletion (`284563090f`) together, detached, through the lock. A wait is registered, and when the push is done I'll see whether the end-to-end check passes in the cloud. The inbox is at 0.
+Registering the wait took longer than usual and moved to the background, so I'll wait for it to finish. Meanwhile:
 
-**Running now (6):**
-- 1122's fixes with add 11
-- 1135 with v384 and v385
-- 1133's second review
-- Finishing 1137's prep
-- Drafting the second-machine papers
-- The push above
+- **Pushed:** the end-to-end check fix and the 1090 push-time check against mass deletion (`efa2a92136..dd839cbfb0`). The new push-time check ran on this push and let it through, as expected.
+- **Next:** whether the end-to-end check passes in the cloud with Chrome (expected by about 11:10).
 
 **残り12件**
 1. 1122: builder fixes with add 11 (running), then the coverage table, the eighth review, one check run on the real files, then install (around 12:30)
 2. 1115 + 1135: rebuild as v384 + v385 with adds 3 and 4 (running), then `--static`, push, restart the receiver
 3. 1069 sweep button: after v385
-4. Push the end-to-end check fix (running), then see it pass in the cloud
+4. End-to-end check: check its cloud result (wait being registered)
 5. Second-machine papers: drafts (running), then I place them on the branch
 6. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match
 7. 1133: v1653's second review (running), then install after 1122
