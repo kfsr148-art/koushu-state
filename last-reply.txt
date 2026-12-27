@@ -1,4 +1,14 @@
-刻: 2026-12-27 14:31:24
+刻: 2026-12-27 14:39:11
 件名: 枠 1138：詰まりで山を引く
 
-I'm still holding 1111, 1117, 1118 and 1138, as you asked at 13:20. Both parts of the improved seesaw are with their builders for fixes.
+Part A's builder has fixed the 2 failures left from its second review:
+- **Result reading:** a second-machine result that can't be read is no longer recorded as done. It's skipped and read again on the next pass.
+- **Unreturned papers:** the install notes now agree that this machine runs any step whose paper never comes back. A late result from the second machine is kept but not used.
+
+Part A is now in its third review, and its tests are running against the fixed version.
+
+Part B's builder is still working on the 7 serious problems from its review, including the test restart that could cancel the morning restart. The path-in tests are still running detached. The inbox is clear.
+
+My two questions about part B are still open:
+- Does 1139 replace the 04:30-only restart rule?
+- Can opening the firewall count as one of your hands at install?
