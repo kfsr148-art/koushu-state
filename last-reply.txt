@@ -1,29 +1,34 @@
-刻: 2026-12-27 10:15:10
+刻: 2026-12-27 10:29:21
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I'm still working; the inbox is at 0. Bridge add 11 (センコ, 10:10) gave the builder answers for the seesaw's seventh failed review. I passed them on as written, wrote the receipt and closed the ledger.
+I'm still working; the inbox is at 0.
 
-Where they differ from what I'd sent, add 11 wins:
-- **Paper numbers:** the seesaw uses 0300–0899. The second machine takes papers in name order, so this alone puts them ahead of the filler papers, with no change needed on the second machine. センコ will only use numbers after 1000.
-- **Records:** the per-paper records become the only true record. `seesaw-state.json` becomes a copy that can always be rebuilt from them. If a write to it is refused, the step carries on and the copy is rebuilt next round.
-- **Entry with no paper:** the patrol re-places the paper under the same name, only if it doesn't exist yet.
-- **Cancelled before placing:** gets a "stopped" record on the spot and is closed.
-- **2-hour alert line:** it goes on the 5th line of "くわしく" (1135). Until that exists, it goes in the issues box.
-- **Placing papers:** my switch to contents writes without a sha was accepted.
-- **Tests:** two separate node processes must run at once, one reading while the other writes. Before the eighth review, the builder makes a table showing which test covers each reason for failing the 5th–7th reviews. If the table has a gap, it doesn't go to review.
+**Fixed: the end-to-end check ("通しの確かめ", frame 1074) has been failing since 12-26.**
+- **Cause:** the Chromium bundled with Playwright can't decode the m4a voice files. The game then falls back to `.wav.wav` copies, which were never published, and the test fails on those 404s.
+- **Change:** the test now uses Google Chrome, which ships on the Ubuntu runner and can decode m4a. If Chrome won't start, it falls back to Chromium and logs an INFO line. Only the test changed, not the game.
+- Committed as `dd839cbfb0`; it goes up with the next push, so the check hasn't run with it yet.
+- **w848 isn't broken:** GitHub's macOS runners were too busy to pick the job up. Nothing to fix; it'll go back to passing once capacity returns.
 
-The receipt has my new estimate: builder's fixes around 11:30, the eighth review around 12:10, installed and running around 12:30.
+**1133:** merged onto v1652 and rebuilt as v1653 in a copy. The earlier tests give the same numbers as before:
+- Presses dropped by about 20%, short of the 30% target.
+- The game behaves the same on 991–1000 of 1,000 rounds per difficulty.
+- No elements overflow the screen, and no buttons are under 44px.
+- An old v2 save opens without crashing.
+
+Its first version failed review, so I've sent v1653 to a separate reviewer. Installing comes after that and after 1122.
+
+**1137:** the prep is partly done. The table has 1,008 fixes, 60 kept as they are and 100 recurring patterns. 71 fixes overlap with 1132. Three steps aren't done yet: finding the replacement rules that caused the breakage, checking which words the voice already reads correctly, and checking that no fix changes the meaning. I've asked the helper for those.
 
 **残り12件**
 1. 1122: builder fixes with add 11 (running), then the coverage table, the eighth review, one check run on the real files, then install (around 12:30)
 2. 1115 + 1135: rebuild as v384 + v385 with adds 3 and 4 (running), then `--static`, push, restart the receiver
 3. 1069 sweep button: after v385
-4. Cause of the two failing cloud runs (running), then the fix
+4. Push the end-to-end check fix and see it pass in the cloud
 5. Second-machine papers: drafts (running), then I place them on the branch
 6. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match
-7. 1133: merge onto v1652 (running), then install as v1653
+7. 1133: v1653's second review (running), then install after 1122
 8. 1132 install: after 1133
-9. 1137: prep (running), then install with 1132
+9. 1137: finish the prep (running), then install with 1132
 10. 1117 install: after your UAC approval
 11. 1126 comparison (last in line)
 12. Write the cards for 1118, 1090 and add 10
