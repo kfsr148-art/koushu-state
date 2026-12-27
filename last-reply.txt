@@ -1,35 +1,26 @@
-刻: 2026-12-27 10:42:28
+刻: 2026-12-27 11:03:39
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-The wait is registered. The inbox is at 0.
+I've stopped because your usage limit was reached. I couldn't place the second-machine papers or find out why the end-to-end check still fails. The inbox lacks a "carried over" marker, so I marked both items `[x]` (which normally means done) with a note saying they're carried over and not finished. Both are still on the list below.
 
-- **End-to-end check:** the cloud run for `dd839cbf` (the Chrome fix) is in progress, expected to finish around 11:00. The first wait registration failed because this check only starts after the post-publish test finishes, so there was no run to find yet.
-- **No new helpers:** I closed the reminders to start more, since nothing left overlaps nothing:
-  - 1069 is in the same panel files as 1135.
-  - 1132 and 1137 are in the same main page files as 1133.
-  - 1111 and 1117 are waiting on you.
-  - 1126 is last in line.
+The four drafted papers (1640–1643) are in `~\.claude\local-only\nidaime-kami-1227\`. Placing them on the `nidaime` branch is the next step, and its `README.md` there lists the steps.
 
 **残り12件**
-1. 1122: builder fixes with add 11 (running), then the coverage table, the eighth review, one check run on the real files, then install (around 12:30)
-2. 1115 + 1135: rebuild as v384 + v385 with adds 3 and 4 (running), then `--static`, push, restart the receiver
-3. 1069 sweep button: after v385
-4. End-to-end check: read its cloud result (around 11:00)
-5. Second-machine papers: drafts (running), then I place them on the branch
-6. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match
-7. 1133: v1653's second review (running), then install after 1122
-8. 1132 install: after 1133
-9. 1137: finish the prep (running), then install with 1132
-10. 1117 install: after your UAC approval
-11. 1126 comparison (last in line)
-12. Write the cards for 1118, 1090 and add 10
+1. End-to-end check: open the full log of failed run `52039258517` and find the lines where the test itself fails. Searching it for FAIL lines and 404s found nothing.
+2. v385: the files are copied into the repo but not committed. Read the `--static` check result (running detached, expected around 11:25). If only the known line-ending difference fails, then:
+   - commit and push
+   - copy in the two scripts `yasumi-ichi.ps1` and `yoshi-btn-recv.js`, with backups
+   - restart the receiver
+   - close the seesaw-handover note left from 1122
+3. Second-machine papers: place 1640–1643 on the `nidaime` branch.
+4. 1122: fixes (running), then the coverage table, the eighth review, one check run on the real files, then install.
+5. 1133: second review (running), then install as v1653 after 1122.
+6. 1132 install: after 1133.
+7. 1137: prep (running), then install with 1132.
+8. 1069 sweep button: after v385.
+9. YouTube: check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match.
+10. 1117 install: after your UAC approval.
+11. 1126 comparison: last in line.
+12. Write the cards for 1118, 1090 and add 10.
 
-**Waiting on you**
-- 1118: on your phone, check the top three rows of the reply panel each have one box on the right, lined up.
-- 1111: your word to install it on the second machine.
-- 1065・1066: the visual check at width 320 on your phone.
-- 1124: your word on bridge items (1) and (2).
-- 1125: pressing the "dig until exhausted" button.
-- 1113: the second machine's two files, the key and the destination.
-- 1131・1130: your word to install, plus the new signature.
-- 1117: one UAC approval to run `kodou-touroku.ps1` as administrator, plus checking healthchecks Events for DOWN alerts around 03:18, 03:51 and 04:57 this morning.
+Four helpers are still running (1122, two parts of 1137, 1133's review) and keep using your quota until they finish. The items waiting on you haven't changed: 1118, 1111, 1065・1066, 1124, 1125, 1113, 1131・1130 and 1117.
