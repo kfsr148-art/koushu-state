@@ -1,22 +1,6 @@
-刻: 2026-12-27 13:53:23
+刻: 2026-12-27 13:53:48
 件名: 枠 1138：詰まりで山を引く
 
-Part A is rebuilt in its smallest form, and none of the old seesaw's machinery came along. It's now with the test helper.
+I'm still holding 1111, 1117, 1118 and 1138, though the watcher keeps asking me to start them. You said at 13:20 to move only the improved seesaw forward. I haven't marked 1138's first step done or popped 1111 from the queue, because both would record work that hasn't happened.
 
-**What changed**
-- **One writer:** the ledger is written only while holding a lock, so two windows can't hand out the same number.
-- **Returns:** results from the second machine are picked up and recorded automatically on every push run.
-- **Box count:** the "30 minutes' worth" counts only papers the second machine hasn't picked up yet. If that's under 30 minutes, work goes to the second machine first.
-- **Lost papers:** a paper that never comes back is marked as not returned after 30 minutes and taken out of the count. This machine doesn't take it back.
-- **Placing papers:** only a 422 that means the name already exists counts as placed.
-- **Checks before sending:** the bytes sent are exactly what the push check approved; if they differ, nothing is sent.
-
-**Builder's own runs:** all three runs in its work area came out as expected. These include two node processes handing out papers at the same moment, with no duplicate numbers.
-
-**Known weak spot:** if two processes break a stale lock at the same moment, both can hold it for a moment. That still can't produce duplicate numbers or papers, but the check that catches a step being handed out twice could miss it. The test helper will try to make that happen.
-
-**Next:** part A's test results, then an independent review, then install. Part B's restart signal and watcher are still being built, due around 15:00.
-
-My two questions about part B are still open:
-- Does 1139 replace the 04:30-only restart rule?
-- Can opening the firewall count as one of your hands at install?
+Two helpers are still running: part A's tests, and part B's restart signal and restart watcher.
