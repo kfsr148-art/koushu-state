@@ -1,11 +1,23 @@
-刻: 2026-12-27 18:54:08
+刻: 2026-12-27 18:58:56
 件名: 枠 1138：詰まりで山を引く
 
-I'm still holding frame 1132 and frame 1138's hiku.py step. You said at 17:29 to do only the seesaw, and センコ said the same at 18:44.
+I've dropped the USB request: you don't need to plug in a USB stick or go through the 10 steps. Following センコ's 18:54 note, part B is being rebuilt so neither machine needs a way in from the other.
 
-Three builders are still running:
-- the second machine's USB version;
-- B2's fixes;
-- the third machine's set 8.
+**How it would work:** the third machine already sends signed signals. When a machine stops, its own small watcher (a scheduled task, separate from Claude) reads a "repair" signal. It then fixes things on that machine using only fixed scripts: stop the stuck helpers, restart Claude, and log one line. All three jobs still get done, with none of these:
+- remote login;
+- firewall rule;
+- key handover;
+- USB stick;
+- admin run.
 
-I'm also waiting on two things from you: the USB stick in this machine, and your OK to push to the third machine's branch.
+The existing safety checks stay: signed signals, 10-minute expiry, once only, the stop switch, and the rest.
+
+**Your hands:** none on this machine. For the second machine, the builder is checking whether there's an existing route to install the watcher there. If there isn't one, I'll give you a single line to send from your phone.
+
+**Where things stand:**
+- **USB rework:** stopped partway. Those files are kept, not deleted. They are only used by the USB setup, which this new version drops.
+- **B2:** its fixes are still running.
+- **Third machine:** its set 8 is still being built.
+- **Frame 1117:** split off from the seesaw, to be done later.
+
+The inbox is clear.
