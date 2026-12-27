@@ -1,27 +1,26 @@
-刻: 2026-12-27 09:37:12
+刻: 2026-12-27 09:42:10
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I didn't act on the two reminders, one to give the second machine more papers and one to start more helpers:
-- **Second machine:** 1134 says to add no more papers ("これより足さない").
-- **More helpers:** the only frame that overlaps nothing else is 1126, and 1134 puts it last in line. The rest are held back for these reasons:
-  - 1132 overlaps 1133 (both touch the main page).
-  - 1117 needs your UAC approval.
-  - 1111 needs your word.
+I installed the YouTube header fix, and the summary page now shows this morning's sends. The inbox is at 0.
 
-**Running now (6):**
-- 1122's seventh review
-- 1135 with v384 and v385
-- 1133's merge onto v1652
-- The YouTube header-line fix
-- The v383 cloud check
-- The YouTube summaries arriving
+- **Summary page (`yoten.md`):** the top line now reads "最後に見た：2026-12-27 07:00・見た 435 本・拾った 13 本・起こした 6 本（うち起こし直し 6 本）". That's last checked 07:00, 435 seen, 13 found, 6 sent, all 6 by the recovery run.
+  - Sends from the 09:30 notify run and `--kick` also count toward "起こした", because those runs really do send videos.
+  - The old file is backed up as `.bak-w1134b`.
+  - This morning's 6 summaries aren't on the page yet; it rebuilt with 0 summaries pulled in.
+- **Usage:** 1115 has gone past its budget: estimated 0.9%, actual 2.3% so far. Pushing v383 and putting `main` back were logged under 1115, and most of the overrun is that. The weekly total went from 75.5% to 77.8%. I'm not stopping; I'll write this on 1115's card.
+- **Running now (5):**
+  - 1122's seventh review
+  - 1135 with v384 and v385
+  - 1133's merge onto v1652
+  - The v383 cloud check
+  - The YouTube summaries arriving
 
 **残り10件**
 1. 1122: seventh review (running), then one check run on the real files, then install
 2. v383: once the cloud check passes, confirm the public version shows 383
 3. 1115 + 1135: rebuild as v384 + v385 (running), then `--static`, push, restart the receiver
 4. 1069 sweep button: after v385
-5. YouTube: install the header fix (running), check this morning's 6 are on `yoten.md`, and tomorrow at 7:00 check found and sent counts match
+5. YouTube: once the summaries arrive, check this morning's 6 are on `yoten.md`; tomorrow at 7:00, check found and sent counts match
 6. 1133: merge onto v1652 (running), then install as v1653
 7. 1132 install: after 1133
 8. 1117 install: after your UAC approval
