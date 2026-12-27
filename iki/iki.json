@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-28T04:11:29+09:00",
-    "free_mb":  8842,
+    "t":  "2026-12-28T04:14:29+09:00",
+    "free_mb":  8830,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  8796,
     "paper":  null,
-    "last_skip":  "2026-12-28 04:11:27 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-28 04:14:26 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-28 04:11:25 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-28 04:11:26 gh-split gh list shigoto: dns 29 ms, tcp 23 ms, spawn 54 ms, whole call 1647 ms",
-                     "2026-12-28 04:11:26 gh list shigoto done (exit 0)",
-                     "2026-12-28 04:11:27 gh list kekka begin (cut after 240 s)",
-                     "2026-12-28 04:11:28 gh list kekka done (exit 0)"
+                     "2026-12-28 04:14:24 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-28 04:14:26 gh-split gh list shigoto: dns 29 ms, tcp 22 ms, spawn 26 ms, whole call 1054 ms",
+                     "2026-12-28 04:14:26 gh list shigoto done (exit 0)",
+                     "2026-12-28 04:14:26 gh list kekka begin (cut after 240 s)",
+                     "2026-12-28 04:14:28 gh list kekka done (exit 0)"
                  ],
     "rc":  null,
     "claude_n":  2,
@@ -31,13 +31,13 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  980,
-    "lap":  "mem=220 loop=237 tail=368 lock=369 log=395 rc=980",
+    "ms":  981,
+    "lap":  "mem=219 loop=235 tail=359 lock=361 log=382 rc=981",
     "win_busy":  false,
     "win_at":  1798396911,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
                      "rc":  "no live session record with bridgeSessionId in sessions/",
-                     "floor":  "last heiretsu row is 38134 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 38314 s old (over 1800 s)"
                  }
 }
