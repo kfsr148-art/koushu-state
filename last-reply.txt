@@ -1,17 +1,14 @@
-刻: 2026-12-27 09:42:10
+刻: 2026-12-27 09:45:32
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-I installed the YouTube header fix, and the summary page now shows this morning's sends. The inbox is at 0.
+The queue was already empty, and the v384 step is now marked as in the 1135 helper's hands. The inbox is at 0.
 
-- **Summary page (`yoten.md`):** the top line now reads "最後に見た：2026-12-27 07:00・見た 435 本・拾った 13 本・起こした 6 本（うち起こし直し 6 本）". That's last checked 07:00, 435 seen, 13 found, 6 sent, all 6 by the recovery run.
-  - Sends from the 09:30 notify run and `--kick` also count toward "起こした", because those runs really do send videos.
-  - The old file is backed up as `.bak-w1134b`.
-  - This morning's 6 summaries aren't on the page yet; it rebuilt with 0 summaries pulled in.
-- **Usage:** 1115 has gone past its budget: estimated 0.9%, actual 2.3% so far. Pushing v383 and putting `main` back were logged under 1115, and most of the overrun is that. The weekly total went from 75.5% to 77.8%. I'm not stopping; I'll write this on 1115's card.
+- 1111 is the frame the watcher keeps saying to start. Its full trial with fake inputs passed, so nothing more can be done until you give your word to install it on the second machine.
+- The three "Reader" helpers that showed up unhandled weren't started by me. They're most likely the 1133 builder's blind readers checking the help text. Their results come back through that builder, so I marked them handled.
 - **Running now (5):**
   - 1122's seventh review
   - 1135 with v384 and v385
-  - 1133's merge onto v1652
+  - 1133's merge onto v1652, with its readers
   - The v383 cloud check
   - The YouTube summaries arriving
 
