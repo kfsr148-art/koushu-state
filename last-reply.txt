@@ -1,17 +1,27 @@
-刻: 2026-12-28 16:58:41
-件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
+刻: 2026-12-28 17:08:55
+件名: 枠 1147：今：札
 
-The v1653 cloud fast check failed. The game's main check passed. The detective-mode test can't get past the notebook screens that are new in v1653, so two of its paths fail: ① the 16号室 knife trap and ② running out of action points.
+The test fix for v1653 is installed in the repo, but its commit (with the new `/mawashi` line) is still running in the background. Nothing is pushed yet. Once it lands I push and read the cloud check again. If it passes, v1653 goes out, and v1654 (1133's second version) follows.
 
-- **Live game:** the release runs after the check, so v1652 should still be the live version. I haven't confirmed the public `ver.txt` yet.
-- **Fixing forward:** I'm not reverting. An opus helper is working out whether the game or the test is at fault, and drafting the fix in `~\.claude\local-only\w1133-adv`.
-  - If the test is out of date, it gets taught the new screens. The test's checks stay as strong as before.
-  - If the game is wrong, the helper returns a fix plan for me to put in.
-- **On the bridge:** the result and the plan are written there.
-- **Also running:** three helpers, each in its own copy: 1133's second version, the "先に" fix for 996, and 1138.
+**v1653's failure was the test, not the game.** v1653 makes the notebook the hub, so the 16号室 room no longer has either button the test used to recognise a room. Test ② also started from the save that test ① left behind.
+- The helper taught the test the new screens and gave each test its own browser profile.
+- I checked the diff myself. 72 lines change, none of them pass/fail checks, and everything from line 300 to the end is identical.
+- Nothing has run in the cloud yet, so the fix itself is still unconfirmed.
+
+**Finished in this stretch:**
+- **996:** "先に" didn't work on frames waiting in the inbox. The cause was the queue-ordering script `narabi.js`, added 12-27, which never read the "先に" pick. The fix now moves the picked frame to the front, behind only the "fix now" items. It went into `~/.claude/narabi.js`, with a backup at `narabi.js.bak-w996saki`.
+  - Fake-value tests: 7 of 11 passed before, all 11 after.
+  - `job-sync next` runs cleanly with it.
+- **1138:** today's lock problem went once through look up → read → mark. The pile gave no answer; 本人's word is what cleared it.
+  - The script is in `~/.claude/local-only/hiku/` and the pile copy is confirmed to stay out of git.
+  - I wrote it in node rather than Python, because Python sometimes hangs on this machine.
+  - The new `/mawashi` line goes out with the commit above.
+- **1147 estimate:** it was 52 minutes over. I raised it from 48 to 360 minutes, since 後 grew into 28 frames. I also merged the watcher's separate fix-frame for the overrun into 1147.
+
+A read-only helper is checking which of the six remaining panel frames are still open. The inbox is empty.
 
 残り
-1. Put in the v1653 test or game fix, push, read the cloud check again, and confirm the public version.
+1. Finish the commit, push, read the cloud check. If it passes, confirm the public version is 1653 and put v1654 in.
 2. 二代目: once 本人 sends the bridge line to 二代目's window, read `kekka/ireru11.md`. When a real job over 20 minutes finishes there, lift the 20-minute cap.
-3. 後: take the helpers' drafts and put them in. Then run 1133's third version, the other panel frames, 1132 and 1137.
+3. 後: the panel frames that are still open, 1133's third version, 1132, then 1137.
 4. Card for 枠 1147. 枠 1111's card is still set aside.
