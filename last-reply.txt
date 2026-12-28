@@ -1,19 +1,20 @@
-刻: 2026-12-28 15:51:04
+刻: 2026-12-28 15:55:43
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-Both parts of 二 that I can do are finished. 二 now waits for 本人 to send one line to 二代目.
+I'm waiting on two read-only helpers before working through the frame list. Nothing new needs 本人 apart from the one line for 二代目.
 
-- **二 is ready:** the paper `ireru11.md` and the edited runner script are on the nidaime branch. The diff is exactly the 7 intended lines, and the script's hash on the branch matches what the paper expects.
-  - The paper first checks 二代目's current runner against the expected hash. If anything differs, it changes nothing and stops.
-  - The paste line for 本人 is on the bridge: `枝 nidaime の根の ireru11.md を読んで、段 0 から順にして`.
-- **20-minute cap:** it stays in furiwake for now. It comes off only after 本人 sends the line and a real job over 20 minutes finishes on 二代目.
-- **後:** the numbered order is on the bridge, 28 frames in all.
-  - Speed and job-count frames come first, then the other non-game work, then 本体 (ミシシッピー first, mahjong last).
-  - Five need 本人's hands or the real machine and go to the end: 963, 1057, 1080, 1105, 1117.
-  - A read-only helper is now checking which of the first 18 are already done, so finished ones are skipped rather than redone.
-- **Not started:** I didn't add the extra 二代目 papers or start the other frames the watcher asked for. 足し1 says to finish 1147 first.
+- **Inbox:** both new lines are handled.
+  - The watcher's four helper requests:
+    - 1147 is the work I'm already doing, so it got no extra helper.
+    - 1127 was called off on 12-27, so it got no helper either.
+    - The read-only file checks for 1132 and 1133 went to a helper.
+  - The watcher's note about a pending decision was really the wait for 本人 to send the line to 二代目. That isn't a decision, so I recorded it as waiting on 本人's hands (作法27).
+- **Running now:**
+  - One helper is checking which of the first 18 frames in the order are already done.
+  - The other is listing which files 1132 and 1133 touch and how far each got.
+  - Both only read; they write nothing.
 
 残り
 1. 本人 sends the one line to 二代目's window. Then I read `kekka/ireru11.md`, wait for a real job over 20 minutes to finish there, and lift the 20-minute cap.
-2. 後: take the helper's done-check, then run the 28 frames in the bridge order, one line on the bridge per finished frame.
+2. 後: once both helpers report, run the 28 frames in the bridge order, one line on the bridge per finished frame.
 3. Card for 枠 1147. 枠 1111's card is still set aside.
