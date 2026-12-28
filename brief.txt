@@ -9,6 +9,6 @@ rl: s % sr  w 5%
 fable: 0% リセット 1/4 20:00（API 06:42）
 card: 12/29 06:27:49 🪟 止まっとるかも：枠 1147〜1168：二… / 止まっとるかも：枠 1147〜1168：二代目へ待ちの下書きを回す（束）・始まり 14:44・窓が出…
 ura: 下請け動作0／直近 06:40 枠 1160 書き物の見… 終、06:38 枠 1161 書き物の見… 終、06:26 枠 1153 書き物の見… 終／雲 走り0・直近 06:49 通しの確かめ（枠 1074） 成功、06:45 公開の後の試し 成功、06:44 自動検査と配信 成功
-reply: 2026-12-29 06:46:40 枠 1147〜1168：二代目へ待ちの下書きを回す（束）
-replyBody: 受信箱の 06:44 の行（1154 の雲の検査が終わった知らせ）を `[x]` にしました。もう読んで、済みと控えに書いた件です（check.yml は 9b8de665b2 で success）。 **残り**
+reply: 2026-12-29 06:53:30 枠 1147〜1168：二代目へ待ちの下書きを回す（束）
+replyBody: Lock オ blocked my own note to the notes file (`w1147-ato.md`). The heredoc text contained the literal flag name, and the lock reads heredoc bodies as part of the command. Under the rules I don't retry
 wait: 2
