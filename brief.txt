@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
 subj: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
-sNow: 後 手つかずの枠の一覧と回し〔15:49 順 28 枠を橋に・16:1x 前に済んでいた 9 枠を橋に一行ずつ・16:1… (4/6)
+sNow: 後 手つかずの枠の一覧と回し〔進みは local-only/w1147-ato.md の「進み」・16:2x 1133 … (4/6)
 mikomi: 48分 開始 14:44 書いた 15:18 終わり 15:35
 omoteEnd: 15:35 (今の仕事 残り2段（始まり 14:44・見込み 48分（15:18 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 54.9分＝直近24時間の3枠の中央値）・見込みと実測の比 1.39（直近24時間 1組・参…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 85本の中央値）・雲 0本)
+uraEnd: 16:30 (下請け 2本（1本 15分＝直近24時間 85本の中央値）・雲 0本)
 rl: s % sr  w 2%
 fable: 0% リセット 20:00（API 15:52）
 card: 12/28 14:32:47 ✅ 終わりました（返事不要） / 【雲の検査が前5回の中央値の2倍（60分）を過ぎたので、結果を待たずに出す】
-ura: 下請け動作0／直近 16:08 Map files to… 終、16:07 Check remain… 終、16:01 Check which … 終／雲 走り0・直近 11:02 止まりの鈴 成功、07:43 通しの確かめ（枠 1074） 成功、07:04 止まりの鈴 成功
-reply: 2026-12-28 16:06:55 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛…
-replyBody: The returns from the three finished helpers are all used: - the 33-frame list, which became the order on the bridge; - the `ireru11` paper, now on 二代目's branch; - the done-ch
+ura: 下請け2本動作中（Judge if seesa…・Read records f…）／直近 16:08 Map files to… 終、16:07 Check remain… 終、16:01 Check which … 終／雲 走り0・直近 11:02 止まりの鈴 成功、07:43 通しの確かめ（枠 1074） 成功、0…
+reply: 2026-12-28 16:16:01 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛…
+replyBody: The first 1133 version (v1653) is in the game repo's working tree and passes the checks, but I can't commit it. A git lock file left over from 05:18 this morning is blocking every co
 wait: 0
