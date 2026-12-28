@@ -1,26 +1,17 @@
-刻: 2026-12-28 21:22:13
+刻: 2026-12-28 21:36:24
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-**v1655 is live:** the public `ver.txt` returns 1655, and the check and publish runs passed.
+1153 is installed on 一代目. This PC now restarts itself when it stays at or below 70% of normal speed for 30 minutes. The daily 04:30 restart task is switched off (disabled, not deleted), because frame 1153 says to remove it. Your CLAUDE.md still says "restart only at 04:30". I haven't changed that line; it's yours to update.
 
-**1157 (one sender for the window's wake-up keys) is installed and switched on as of 21:15.**
-- There were five places sending `next` to this window, not three. Only one sends now; the other four just add a reason to a shared queue.
-- Every existing guard is kept, and 28 tests with made-up inputs passed.
-- The watcher was restarted at 21:14 to load the new files, with backups taken first.
-- To undo, write `off` in `wake-one.txt`. I'll remove the old send paths only after a real wake-up shows up in `wake.log`.
-- Trade-off: a wake can now be up to about 60 seconds late.
+- **1153 checks:** reading the real boot records worked, all 13 tests pass, and one deliberately wrong test failed as it should. Replayed on 12-27 to 12-28, it would have fired twice, both during real slowdowns. One of those, at 20:54 today, was caused by my own heavy test runs. Each check takes about 5 seconds.
+- **二代目 works like 一代目 (1166, top priority):** four builders are running in parallel.
+  - **Script limits (甲):** removing 二代目's read-only limits from its script. Still running.
+  - **Shared queue (乙):** done. There's one shared queue, and the first machine to claim an item gets it; when both grab at once, the second takes the next item. A file one machine has claimed makes the other wait. 15 tests with made-up inputs passed. It hasn't run against the real GitHub branch yet.
+  - **Safety checks (丙):** copying 一代目's pre-commit, push and secret checks to 二代目 as a one-line paste for you. Still running.
+  - **Repo copies (丁):** bringing 二代目's copies of the game repo and CLAUDE.md up to date. Still running.
+- **1156 (panel v388):** the eight failing panel tests are updated to the new rule, and the full check is rerunning. It gets pushed if that passes with no failures.
+- **1158 (the leftover changed files):** the read-only check of each voice file against past git versions is still running.
 
-**1156 (panel v388) is in the repo but not pushed.** The pre-push panel check failed 8 items, none a real bug:
-- 6 are old tests expecting fixed problems to stay listed, which 1156 now hides on purpose.
-- 1 test has version 386 hard-coded.
-- 1 is a known false alarm from Windows line endings.
+**When 丙 is done**, I'll put the one line for you to paste into 二代目's window on the bridge.
 
-The builder is updating those tests; then I push.
-
-**1158 (the leftover changes):** 29,067 changed files: 29,056 modified voice files, 1 deleted voice file and 10 other files. There's 506 GB free. A read-only script is now checking each voice file against every past git version. Only files that match exactly will be put back, 500 at a time.
-
-**1153 (restart when slow):** the second review passed all the logic but failed the evidence. The tests that should never fire passed no matter what, and the real boot-record path was never run. The builder is redoing both; it stays uninstalled until then.
-
-**1163 and 1164 (二代目 works like 一代目):** the shared-queue rule is set and passed to the 1163 builder. One shared queue; system frames go to the top; a free machine takes the top item and marks it, and the other machine skips marked items.
-
-**Waiting on you:** frame 1149 needs you to type the settings command with `!` at the start, after I've stopped and the prompt is idle.
+**Still waiting on you (1149):** once I've stopped and the prompt is empty, type the settings command with `!` at the start.
