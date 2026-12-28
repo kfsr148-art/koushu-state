@@ -3,7 +3,7 @@
 前: python3 okutta.py mae 枠.md 言葉.txt     （同じ置き場の kurabe.md・tanomi.tsv も見る）
 作る: python3 okutta.py tsukuru 枠番号 足し "件" 枠.md （控えと比べ表を、枠の印どおりに並べて作る。前の枠の行も自分で足す）
 後: python3 okutta.py ato "2026-12-28 20:11"
-枠.md には必ず「印：速さ」（仕組みの枠・上に並ぶ）か「印：その他」（下に並ぶ）の一行を書く。無ければ送れない。
+印（速さ＝仕組み・上／その他＝下）は tsukuru が題から決めて枠に書き込む。人が付けたり変えたりすると送れない。
 枠.md は一行ごとに頭へ札を付ける： 言1=本人の言葉1番の頼み / 事=見た事実 / 無=やらない事 / 済=済みの条件 / 守=無いと壊れる物（「壊れる：訳」を書く）
 言葉.txt は「1<TAB>時刻<TAB>本人の一言を丸ごと」。公開の置き場には置かない。
 数が全部0の時だけ、押すのに要る指紋を出す。"""
@@ -16,14 +16,27 @@ def git(*a):
     if r.returncode: sys.exit('git が読めない：' + r.stderr.decode('utf-8', 'replace')[:200])
     return r.stdout.decode('utf-8')
 def gyou(t): return {m[1]: [c.strip() for c in m[0].strip().strip('|').split('|')] for m in re.finditer(r'^\| *枠 (\d+) *\|.*$', t, re.M)}
+# 印は人が決めない。題の字から道具が決める。見せ方だけの物と、ゲームの中身だけが下。迷う物は上（埋もれさせない）
+MISE = re.compile(r'パネルに.*出す|パネルの表|見た目|色|大きさ')
+KIKAI = re.compile(r'一代目|二代目|三代目|三台|二台|再起動|見張り|振|置き場|止ま|詰ま|待ち|錠|門|同時に|一列|書き出し|作業場|決め|送れる|送り出し|シーソー|割り込|読むだけ|空い|5時間枠|使用量|予定')
+GAME = re.compile(r'本体|麻雀|ミシシッピー|助言|声|言葉|セリフ|絵|YouTube|掘り出し|説明欄|物語|証拠|本を')
+def kimeru(dai):
+    if MISE.search(dai): return 'その他'
+    if KIKAI.search(dai): return '速さ'
+    return 'その他' if GAME.search(dai) else '速さ'
+def dai(waku):
+    m = re.search(r'^#+ *枠 .*?：(.*)$', open(waku, encoding='utf-8').read(), re.M)
+    return m[1] if m else ''
 def shirushi(waku):
     m = re.findall(r'^印：(速さ|その他) *$', open(waku, encoding='utf-8').read(), re.M)
-    return m[0] if len(m) == 1 else ''
+    return m[0] if len(m) == 1 and dai(waku) and m[0] == kimeru(dai(waku)) else ''
 def shikumi(c): return c[3].startswith('仕組み')
 def tsukuru(n, tashi, ken, waku):
     import datetime
-    s = shirushi(waku)
-    if not s: sys.exit('枠に「印：速さ」か「印：その他」の一行が無い。作らない')
+    w = open(waku, encoding='utf-8').read()
+    if not dai(waku): sys.exit('枠の頭に「### 枠 番号（刻 センコ）：題」が無い。作らない')
+    w = re.sub(r'^印：.*\n', '', w, flags=re.M); s = kimeru(dai(waku))
+    open(waku, 'w', encoding='utf-8').write(re.sub(r'^(#+ *枠 .*\n)', lambda m: m[1] + '印：' + s + '\n', w, count=1, flags=re.M))
     d = os.path.dirname(os.path.abspath(waku)); git('fetch', '-q', 'origin')
     k = git('show', 'origin/senko:senko/kurabe.md'); t = git('show', 'origin/senko:senko/tanomi.tsv')
     ima = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
@@ -47,7 +60,7 @@ def mae(waku, koto):
         if len(p) == 3 and p[2].strip(): K[p[0]] = p[2].strip()
     if not K: ng('言葉', '本人の言葉が一つも無い')
     shi = shirushi(waku)
-    if not shi: ng('印', '「印：速さ」か「印：その他」の一行が無い')
+    if not shi: ng('印', '印が無いか、道具の決めた印と違う（tsukuru に付けさせる）')
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
     for l in open(waku, encoding='utf-8').read().splitlines():
         if re.match(r'印：(速さ|その他) *$', l): continue
