@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """枠を送る前と後の数え。
 前: python3 okutta.py mae 枠.md 言葉.txt     （同じ置き場の kurabe.md・tanomi.tsv も見る）
+作る: python3 okutta.py tsukuru 枠番号 足し "件" 枠.md （控えと比べ表を、枠の印どおりに並べて作る。前の枠の行も自分で足す）
 後: python3 okutta.py ato "2026-12-28 20:11"
+枠.md には必ず「印：速さ」（仕組みの枠・上に並ぶ）か「印：その他」（下に並ぶ）の一行を書く。無ければ送れない。
 枠.md は一行ごとに頭へ札を付ける： 言1=本人の言葉1番の頼み / 事=見た事実 / 無=やらない事 / 済=済みの条件 / 守=無いと壊れる物（「壊れる：訳」を書く）
 言葉.txt は「1<TAB>時刻<TAB>本人の一言を丸ごと」。公開の置き場には置かない。
 数が全部0の時だけ、押すのに要る指紋を出す。"""
@@ -14,6 +16,28 @@ def git(*a):
     if r.returncode: sys.exit('git が読めない：' + r.stderr.decode('utf-8', 'replace')[:200])
     return r.stdout.decode('utf-8')
 def gyou(t): return {m[1]: [c.strip() for c in m[0].strip().strip('|').split('|')] for m in re.finditer(r'^\| *枠 (\d+) *\|.*$', t, re.M)}
+def shirushi(waku):
+    m = re.findall(r'^印：(速さ|その他) *$', open(waku, encoding='utf-8').read(), re.M)
+    return m[0] if len(m) == 1 else ''
+def shikumi(c): return c[3].startswith('仕組み')
+def tsukuru(n, tashi, ken, waku):
+    import datetime
+    s = shirushi(waku)
+    if not s: sys.exit('枠に「印：速さ」か「印：その他」の一行が無い。作らない')
+    d = os.path.dirname(os.path.abspath(waku)); git('fetch', '-q', 'origin')
+    k = git('show', 'origin/senko:senko/kurabe.md'); t = git('show', 'origin/senko:senko/tanomi.tsv')
+    ima = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
+    mae_n = re.search(r'^送る枠: (\d+)', k, re.M)[1]; g = gyou(k)
+    if mae_n != n and mae_n not in g:
+        up = any(l.split('\t')[1:2] == [mae_n] and '仕組み' in l.split('\t')[3] for l in t.splitlines() if l.count('\t') == 4)
+        g = {mae_n: ['枠 ' + mae_n, '触らない', '先' if up else '後', '仕組み' if up else 'その他'], **g}
+    g.pop(n, None) if mae_n != n else None
+    r = sorted(g.values(), key=lambda c: 0 if shikumi(c) else 1)
+    kao = k[:re.search(r'^\| *枠 \d+ *\|', k, re.M).start()]
+    kao = re.sub(r'^送る枠: .*$', '送る枠: ' + n, re.sub(r'^鈴の刻: .*$', '鈴の刻: ' + ima, kao, flags=re.M), flags=re.M)
+    open(d + '/kurabe.md', 'w', encoding='utf-8').write(kao + '\n'.join('| ' + ' | '.join(c) + ' |' for c in r) + '\n')
+    open(d + '/tanomi.tsv', 'w', encoding='utf-8').write(t.rstrip('\n') + f"\n{ima}\t{n}\t{tashi}\t{'先・仕組み' if s == '速さ' else 'その他'}\t{ken}\n")
+    print('鈴：', ima, '枠', n, '｜印', s, '｜上に並ぶ枠', [c[0] for c in r if shikumi(c)]); return 0
 def mae(waku, koto):
     d = os.path.dirname(os.path.abspath(waku)); out = {}
     def ng(k, s): out.setdefault(k, []).append(s)
@@ -22,8 +46,11 @@ def mae(waku, koto):
         p = l.rstrip('\n').split('\t')
         if len(p) == 3 and p[2].strip(): K[p[0]] = p[2].strip()
     if not K: ng('言葉', '本人の言葉が一つも無い')
+    shi = shirushi(waku)
+    if not shi: ng('印', '「印：速さ」か「印：その他」の一行が無い')
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
     for l in open(waku, encoding='utf-8').read().splitlines():
+        if re.match(r'印：(速さ|その他) *$', l): continue
         if not l.strip() or l.startswith('#'):
             if JUN.search(l) and not juno: ng('順', l)
             continue
@@ -54,12 +81,23 @@ def mae(waku, koto):
     for n, c in a.items():
         if len(c) != 4 or c[2] not in ('先', '後'): ng('表の書き方', '枠 ' + n)
         elif c != b.get(n) and JUN.search(c[3]) and not juno: ng('順', f'比べ表 枠{n} {c[3]}')
+    ka = {p[1] for p in (l.split('\t') for l in tn.splitlines()) if len(p) == 5 and '仕組み' in p[3]}
+    shita = False
+    for n, c in a.items():
+        if len(c) != 4: continue
+        if shikumi(c):
+            if shita: ng('並び', f'枠 {n} は仕組みなのに、その他より下')
+            if c[2] != '先': ng('並び', f'枠 {n} は仕組みなのに「後」')
+        else:
+            shita = True
+            if n in ka and not c[3].startswith(('済', '取り消し')): ng('並び', f'枠 {n} は仕組みの印なのに、表に出ていない')
     ta = [l for l in tn.splitlines() if l not in set(tf.splitlines())]
     if not ta: ng('控え', '頼みの行が足されていない')
     for l in ta:
         p = l.split('\t')
         if len(p) != 5: ng('控え', l); continue
         if JUN.search(p[3] + p[4]) and not juno: ng('順', '控え ' + l)
+        if shi and (shi == '速さ') != ('仕組み' in p[3]): ng('印', '枠の印と控えの印が違う ' + l)
         kai = sum(1 for x in tn.splitlines() if x[:10] == l[:10] and x.split('\t')[1:2] == [p[1]] and x.split('\t')[2] != '0')
         if kai > 3: ng('重ね', f'枠{p[1]} の足しが今日 {kai} 回')
     tot = sum(map(len, out.values()))
@@ -79,5 +117,6 @@ def ato(t):
     print('返された' if kae else '受け取られた' if ok else 'state にはまだ出ていない。橋の「受領」を見て決める'); return 0 if ok and not kae else 1
 if __name__ == '__main__':
     if len(sys.argv) == 4 and sys.argv[1] == 'mae': sys.exit(mae(*sys.argv[2:]))
+    if len(sys.argv) == 6 and sys.argv[1] == 'tsukuru': sys.exit(tsukuru(*sys.argv[2:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'ato': sys.exit(ato(sys.argv[2]))
     sys.exit(__doc__)
