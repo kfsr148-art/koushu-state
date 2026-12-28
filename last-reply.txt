@@ -1,20 +1,12 @@
-刻: 2026-12-28 22:17:28
+刻: 2026-12-28 22:23:21
 件名: 枠 1166：二代目を一代目と同じにする（最優先）
 
-The read-only check for frame 1158 (the ~29,000 leftover voice file changes) has finished:
-- **Voice files:** all 29,056 changed voice files match an earlier git version, so none of them is new content. Restoring them in batches of 500 waits until 1166 is done.
-- **Other files:** of the 20 other changed files, 1 matches and 19 don't. Those 19 are files the watcher rewrites every round, like the public panel data, and I'm leaving them alone.
-- **Deleted voice file:** the one deleted voice file stays as it is.
-- **Speed:** `git status` takes 313 seconds right now, which I'll use as the before number.
-
-For frame 1166, three parts are done: the work script for 二代目 (甲), the shared queue (乙), and the top-priority lock. The lock is live on 一代目. I've marked those three steps finished.
+I didn't start the four helpers the watcher asked for (frames 1127, 1132, 1133 and 1134). While 1166 is open, you said no other frame's work starts, and the lock now refuses it anyway. I've noted the reason on the bridge and will start them once 1166 is done and the lock is lifted.
 
 Still running:
-- **Installer for 二代目:** the one-paste-line installer. When it's built, I'll scan it for secrets, upload it to the `nidaime` branch, and put the line on the bridge.
-- **1156 push:** the panel v388 push is still under way. It's slow because of the ~29,000 changed files in the work folder.
-
-I skipped the watcher's note asking to add read-only tasks for 二代目. While 1166 is open, the lock allows only 1166 work.
+- **Installer for 二代目 (1166):** the one-paste-line installer is still being built.
+- **Panel v388 push (1156):** still under way.
 
 Waiting on you:
-- **1166:** paste the combined line into 二代目's window once it's on the bridge. Don't use the hooks-only line from 22:0x.
+- **1166:** when the combined line appears on the bridge, paste it into 二代目's window. Don't use the hooks-only line from 22:0x.
 - **1149:** type the settings command with `!` at the start, after I've stopped and the prompt is idle.
