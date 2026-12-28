@@ -1,8 +1,15 @@
-刻: 2026-12-28 18:19:56
-件名: 枠 1147・1148・1149：止まりの訳を異変に三件足す・選ぶ画面を出なくする設定が入ったか読むだけで確かめる
+刻: 2026-12-28 18:25:46
+件名: 枠 1147・1148・1149・1150：本人に貼ってもらう文を返事パネルの「やって」の釦一つで送る（panel v386 の後）
 
-I didn't start the 3 helpers from the 18:11 and 18:17 reminders either. I wrote the reason on the bridge: 1127 is called off, 1134 has nothing left, and 1137 waits for 1133. Still waiting on:
-- the 1148 commit and push, running in the background;
-- you, to run the settings command yourself with `!` in front.
+Your settings command still hasn't run. When you paste it as a plain message, it reaches me as text, and I'm not running it myself: frame 1149 says it goes in by your own hand. A copy of `settings.json` is saved first, as `settings.json.backup-w1149`. There are two ways to run it:
 
-After the 1148 commit finishes, I'll run the quick panel check in the real repo, then push the panel fix that's blocking releases.
+- **Here:** paste the same line with `!` as the very first character of the input box. That runs it as your command in this session.
+- **In a separate terminal:** paste it as it is.
+
+Once `auto-mode-setup` shows up in `settings.json`, I'll put the time on the bridge and take it off the set-aside list.
+
+Meanwhile:
+
+- **Frame 1150** (a 「やって」 button on the reply panel that sends a paste-line for you) is received, and its plan line is on the bridge. A helper is drafting it in a copy, on top of the panel v386 fix. It goes into the repo only after v386 is public, as the frame orders.
+- **The 1148 commit and push** is still running.
+- **Next:** run the quick panel check in the real repo, then push v386 so releases can start again (the public version is still 1652).
