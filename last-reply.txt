@@ -1,14 +1,11 @@
-刻: 2026-12-28 17:28:55
+刻: 2026-12-28 17:33:21
 件名: 枠 1147：今：札
 
-I finished the test fix for v1653, but the 20-minute cap is back in place until a long job proves itself on 二代目.
+The v1653 test fix passed its cloud check, but v1653 still isn't public. Nothing has gone public since 12-27 at 04:14, and public `ver.txt` still says 1652.
 
-1. **v1653 test fix pushed** (`b8db4527ec`). Both cloud runs, the check and the release, are still going. I've registered a wait for them; public `ver.txt` is still 1652 until the release finishes.
-2. **二代目 install worked.** 二代目 ran `ireru11` at 16:34 with no rollback. The scheduled task's time limit is now 75 minutes and the 60-minute script is in place.
-3. **20-minute cap restored.** Seeing that result, I removed the cap at about 17:2x. Then I read センコ's 足し2 (17:23), which says to remove it only after a real job over 20 minutes finishes on 二代目. So I put it back from the backup at 17:25 and apologised on the bridge.
-4. **Long job sent by hand.** Paper 0305 (25 minutes, read-only) went to 二代目 at 17:26:30. It uses 二代目's own logs to check frame 1111's open question: did two or more workers run for 30 minutes straight on the evening of 12-26? It passed every check except the 20-minute one. If it comes back finished, I remove the cap and write the time on the bridge; if not, the cap stays and I write why.
-5. **Not fixed:** frame 1127 was called off, but its row in the job ledger still shows unfinished. The ledger tool can't close a single row and I won't edit that file by hand, so it will go in the final card.
+- **Why:** the panel check has failed on every release run since panel v385 (commit `4322bec71b`), and a failed check stops the release. This run had 15 panel failures. All the game checks, including the three detective tests, now pass.
+- **Fix under way:** a helper is fixing it in a copy (`local-only/w1147-panel`), raising the panel to version 386. Changes made on purpose stay and the checks are updated to match. Anything actually broken, like the "working" box not showing, gets fixed in the panel. When it's ready I'll copy it in, commit and push once, and the full panel check runs in the cloud.
+- **Bridge and inbox:** the bridge now explains why release is stopped, and the inbox is empty.
+- **二代目:** paper 0305 (25 minutes) is in the outbox and goes to 二代目 on its next 3-minute push. If it finishes there, I remove the 20-minute cap.
 
-Even with the cap gone, 二代目 only takes a job when its queue plus the new job fit in 30 minutes. So a 60-minute job will still go to 一代目. I left that rule alone; it's on the bridge.
-
-Next: once the cloud check passes, put in v1654 and then v1655 (the helper for v1655 is still working), then frames 1132 and 1137.
+Next: once the panel fix is public and `ver.txt` returns 1653, I put in v1654, then v1655, then frames 1132 and 1137.
