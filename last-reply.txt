@@ -1,18 +1,20 @@
-刻: 2026-12-28 20:45:18
+刻: 2026-12-28 21:03:18
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-Frame 1153 (restarting this PC when it stays slow) is still not installed, and the 04:30 morning restart stays on.
+New frames 1163 and its add-ons 1, 2 and 3 tell me to make 二代目 work exactly like 一代目 and retire the router that splits work between them (the "seesaw"). Add-on 3 marks it urgent, so it jumped ahead. A worker is drafting it in a copy; nothing live has changed yet.
 
-The builder fixed all five problems from the review: boot and resume times now come from Windows power records, gaps are measured between log rows, the other machine's restart time is read correctly, timing was measured, and the dry run logs both checks. All 14 tests pass.
+Plan for 1163:
+- **二代目 gets the same checks 一代目 has:** the gate, the secrets check, and the checks before every push. None are looser.
+- **No router:** each machine picks frames itself, and a shared claim stops both machines taking the same frame or editing the same file at once.
+- **Order:** the router's 3-minute scheduled task is switched off (not deleted) only after 二代目 has picked up and finished one frame on its own. 二代目's five read-only limits come off in the same way, only after its checks are running.
+- **Restarts:** the 30-minute stall restart and 1153's slowness restart stay.
 
-But my rule for gaps between log rows was too strict. It cut a slow run at any gap over 60 seconds, so the trigger would never fire. Replayed on the real logs, even the slow stretch on 12-27 at 11:26 didn't trigger it.
+**v1655 is pushed** (commit `f0cd5b61f0`); 1163 add-on 3 said not to cut this push. The cloud check and publish run is still going. Public `ver.txt` still shows 1653, so I'm waiting for that run before calling it published.
 
-I've changed that rule to cut a run only at a gap of more than 10 minutes. The longest normal step in the logs is 246 seconds, and sleep is already caught by the power records. The builder is rerunning the tests and the replay on the logs. Then the change gets a second independent review before it goes in.
+**1158 count has started:** the ~35,700 leftover changes are being counted (read-only), with a wait registered so I'm woken when it finishes.
 
-Still running:
-- **v1655:** merging and pushing the game.
-- **1158:** counting the ~35,700 leftover changes starts after that push.
-- **1157:** drafting the single sender for wake keys.
-- **1156:** the slimmer panel goes in after the v1655 push.
+**1153 (restart on sustained slowness):** with the 10-minute gap rule, a replay over the real logs since 12-27 fires once, at 12-27 11:26 (31 minutes at 21% speed). All 15 tests pass and a run takes about 6 s. The second independent review is running; it goes in only if that passes.
 
-Waiting on you: **1149** — type the settings command with `!` at the start, after I've stopped and the prompt is idle.
+**Also running:** 1157 (one sender for the window's wake-up keys) and 1156 (the slimmer panel, which goes in now that the push is done).
+
+**Waiting on you (1149):** type the settings command with `!` at the start, after I've stopped and the prompt is idle.
