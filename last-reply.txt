@@ -1,13 +1,30 @@
-刻: 2026-12-28 15:30:23
+刻: 2026-12-28 15:35:46
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-I didn't add any papers for 二代目. 足し1 says to do only 枠 1147 until it's finished, so topping up 二代目's queue waits until the other frames are run together afterwards. I marked that inbox line `[x]` with this reason; the inbox is empty now.
+Step 一 of 枠 1147 is done, and an opus worker is now drafting the paper for 二. 二代目 is not doing writing jobs on its own yet. Those still need 二 to be installed and the 20-minute cap lifted afterwards.
 
-The only paper in 二代目's queue is 0304, the real writing job for step 一 that I sent at 15:23. The watcher's note shows it has been placed on 二代目's branch. I'm waiting for its reply. The helper building the list of not-yet-done frames for the 後 part is still running.
+**Step 一**
+- I removed the line in `seesaw-kou.js` that sent every non-read job to 一代目. The 20-minute cap, the 本体 rule, 二代目's gate-word table and the protected-word check are unchanged.
+- One real writing job went through: routed at 15:23, placed by the scheduled push alone, returned at 15:31:06, read at 15:31:37. The first try was turned back because its text contained 枝 ("branch"), which is on 二代目's gate list. I reworded that one word; the gate list is untouched.
+- I wrote this on the bridge.
+
+**What 二代目's draft found for 二**
+- Raising the three time limits (20, 23, 25 minutes) is not enough. 二代目 also treats a job slot as free after 60 minutes (`nidaime-shigoto.ps1` lines 907 and 1062). A 60-minute job would then get a second job in the same slot, so that limit has to go up too (to 80).
+- The self-restart watcher checks every minute and reboots only after 30 minutes with no activity at all, not after a long job. So 60-minute jobs pass as long as a job never goes quiet for more than about 25 minutes.
+- Raising the 25-minute limit means changing the scheduled task `ClaudeNidaime`. The paper names this as the one exception to "don't change scheduled tasks", as an earlier paper did.
+
+**Running now**
+- The opus worker is drafting `ireru11.md`, the edited copy of `nidaime-shigoto.ps1`, and the one line 本人 sends to 二代目, in `~\AppData\Local\Temp\claude\s\574281198326\scratchpad\w1147-ni`. Nothing goes to the branch until I've read it.
+
+**List for 後**
+- A read-only helper listed 33 unfinished frames and saved them to `~\.claude\local-only\w1147-ato.md`.
+- It's a draft. Whether each frame touches 本体, carries a speed mark or needs 本人 was guessed from the ledger titles only. Checking against reports and cards didn't happen, because the watcher blocked the helper's long command.
+- 1127 is marked "取りやめ" in the inbox but still open in the ledger, so I'll check it before running.
+
+The inbox is empty. I didn't start the other frames the watcher kept prompting for, because 足し1 says to do only 1147 first.
 
 残り
-1. Read 二代目's reply to paper 0304, mark step 一 done, and write that on the bridge.
-2. 二: write the paper that lengthens 二代目's three time limits, and put the one line 本人 pastes on the bridge.
-3. Once that paper is in, lift the 20-minute cap in furiwake.
-4. 後: put the list of frames, in order, on the bridge and work through them.
-5. Card for 枠 1147. 枠 1111's card is still set aside.
+1. Review the worker's paper and script copy, push them to the nidaime branch, and write the one line 本人 pastes on the bridge.
+2. After 本人 pastes it, confirm a job over 20 minutes runs to the end on 二代目, then lift the 20-minute cap in furiwake.
+3. 後: check the 33-frame list, put it in order on the bridge, and work through it.
+4. Card for 枠 1147. 枠 1111's card is still set aside.
