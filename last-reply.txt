@@ -1,12 +1,10 @@
-刻: 2026-12-28 17:36:10
+刻: 2026-12-28 17:42:08
 件名: 枠 1147：今：札
 
-Part 二 of frame 1147 is done, but the 60-minute limit on 二代目 is still untested.
+I didn't start anything new for this queue reminder. None of the waiting frames can go out now:
 
-- **Test paper 0305:** it was estimated at 25 minutes and finished on 二代目 at 17:29, but the real work took about 3 minutes.
-- **20-minute cap removed** from the job router at 17:35. Its syntax check passes and the backup is `seesaw-kou.js.bak-w1147-ni`. I wrote on the bridge that the run was short, and I'll add the time when a job that really runs over 20 minutes finishes there.
-- **Frame 1111 answered by the same paper:** on 12-26 between 19:00 and 24:00, 二代目 never ran two or more workers together for 30 minutes straight. The longest stretch was about 8 minutes, or about 10 if you join hand-offs logged in the same second. That's from 72 workers, with none missed.
-- **Release still blocked:** v1653 is still not public, because the panel check has failed every release run since panel v385. A helper is fixing it in a copy.
-- **Inbox:** empty. I didn't add more papers for 二代目, because the test paper was the one to watch.
+- **1127** is called off.
+- **1134** has nothing left to do.
+- **1132 and 1137** come after 1133, as you set the order, and they touch the same game files.
 
-Next: copy in the panel fix, push it once, and wait for the cloud check. When public `ver.txt` returns 1653, I put in v1654, then v1655, then frames 1132 and 1137.
+Two helpers are still running: the third version of 1133 (v1655), and the panel-check fix. That fix is what's keeping v1653 from going public. The inbox is empty. When the panel fix comes back I'll copy it in and push it.
