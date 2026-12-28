@@ -1,14 +1,18 @@
-刻: 2026-12-28 20:11:10
+刻: 2026-12-28 20:23:03
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-**1149 settings:** still not in. `settings.json` hasn't changed since 12-24 01:53, it has no `skillOverrides`, and there's no backup file. A `!` command sent while I'm in the middle of a turn arrives as plain text and doesn't run. Please send it again after I stop, when the prompt is idle. Its output will then land here and I'll read the file again.
+**1149 settings:** the command arrived as plain text again, so it didn't run, and I won't run it myself. `settings.json` is still unchanged since 12-24 01:53. It has to be typed with `!` at the start, after I've stopped and the prompt is idle.
 
-**Done:**
-- **1161:** paper 0307 (the 1154 panel draft, about 30 minutes of work) went to 二代目. Before the 1151 router change, that kind of panel job stayed on 一代目. That makes it 1151's real routed draft. When it comes back I'll write the times on the bridge and whether it was usable.
-- **Other waiting frames:** the reason each one can't go to 二代目 is on the bridge. In short: 1127 was cancelled; 1133 is being put in now as v1655; 1134 has nothing left; 1132 and 1137 depend on copies only on this machine; 1156, 1159 and 1160 change 一代目's own scripts.
+**Installed since the last update:**
+- **1155 (stale lock cleanup):** the lock step is in the watcher. The watcher doesn't reload itself, so I restarted it at 20:20:54 (old pid 9076, new pid 7664); its rounds are running normally. The backup is `inbox-watch.ps1.backup-w1155`.
+- **1159 (shelf jobs):** shelf jobs no longer stop when the 5-hour usage figure is missing. The weekly check stays, and so does the 80% stop when the 5-hour figure exists. All 6 tests with made-up values passed. The morning anomaly for this stop is marked fixed.
+- **1151:** the router change is in, and one real panel draft (paper 0307) went to 二代目.
+
+**Decided without moving anything:**
+- **1160 (archive 二代目's finished papers):** 0 pairs are safe to move under the frame's rules. 628 pairs fail only because hand-written papers have no record of 一代目 having read the result. I'm leaving them in place, since there's room for about 200 more files before the listing limit. The real fix is switching 二代目's file listing to a method without the 1,000-file limit. That will go in the same paste line as 1153's 二代目 part.
 
 **Running:**
-- **v1655:** the first push was refused because GitHub had one newer commit. Rebase then failed because the work folder has uncommitted changes, so it's now merging that commit and pushing. It also commits `serifu-adv.txt`, which was regenerated for v1655 but left out of the first commit (only its version line changed).
-- **1158 (the ~35,700 leftover changes):** counting starts once that push is done.
-- **Workers:** 1156 (lighter panel data and the reset date), 1159 (don't stop shelf jobs when the 5-hour figure is missing) and 1160 (which finished 二代目 papers can be moved).
+- **1153:** an independent review of the restart change is running. Since it can restart the PC, it goes in only if that review passes.
+- **v1655:** the merge-and-push is still running. The 1158 count starts after it finishes.
+- **1156:** a worker is drafting it.
 - **二代目:** papers 0306 and 0307.
