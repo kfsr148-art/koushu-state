@@ -1,17 +1,16 @@
-刻: 2026-12-28 16:47:07
+刻: 2026-12-28 16:52:36
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-v1653 (1133's first version) is committed as `732d45ca41`. The push is still running in the background. After it finishes I'll read the cloud's fast check before calling it delivered.
+The watcher asked for more helpers. I didn't start any, because every frame left touches the same files as a helper that's already running:
 
-- **Extra files in the commit:** it also took in two reports, `report-latest.md` and `reports/r1228-0518-2.md`. They had been staged by the git run that died at 05:18 and left the lock. They're report text only, so I left them in, and this is noted on the bridge.
-- **Seesaw frames**, now on the bridge:
-  - **1122:** closed as withdrawn. 枠 1142 cancelled it, which I checked in my notes.
-  - **1081:** replaced by 1142's slimmer seesaw. Its shelf issue stays open, because its done-conditions aren't met.
-  - **1138:** no longer waiting on 1122, so I've started it. An opus helper is drafting it in `~\.claude\local-only\w1138`. The helper won't trigger the dig-out workflow.
-- **Running now:** three helpers, all working in copies: 1133's second version, the "先に" fix for 996, and 1138. The inbox is empty.
+- **Panel frames** (1065, 1067, 1068, 1104, 1115, 1118): they share the panel files with the "先に" fix for 996. They'll run in order after it.
+- **1132 and 1137:** they share the game files with 1133, and they come last in 本人's order.
+- The other leftover frames are done, called off, or need 本人's hands.
+
+Three helpers are running, each in its own copy: 1133's second version, the 996 fix, and 1138. The v1653 cloud check is registered as a wait, due around 17:00. The inbox is empty.
 
 残り
-1. Finish the v1653 push and read the cloud check.
+1. Read the v1653 cloud check and confirm the public version.
 2. 二代目: once 本人 sends the bridge line to 二代目's window, read `kekka/ireru11.md`. When a real job over 20 minutes finishes there, lift the 20-minute cap.
 3. 後: take the three helpers' drafts and put them in. Then run 1133's third version, the other panel frames, 1132 and 1137.
 4. Card for 枠 1147. 枠 1111's card is still set aside.
