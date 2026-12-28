@@ -1,23 +1,20 @@
-刻: 2026-12-28 22:15:26
+刻: 2026-12-28 22:17:28
 件名: 枠 1166：二代目を一代目と同じにする（最優先）
 
-The top-priority lock is now live on 一代目 (since 22:13). While frame 1166 is open, any helper request that doesn't name 1166 is refused. I tested it for real: a read-only helper for frame 1158 was blocked, and the log shows `22:14:38 refused 1158 while 最優先 1166`. When 1166 is finished I'll empty the lock file, and it stops blocking.
+The read-only check for frame 1158 (the ~29,000 leftover voice file changes) has finished:
+- **Voice files:** all 29,056 changed voice files match an earlier git version, so none of them is new content. Restoring them in batches of 500 waits until 1166 is done.
+- **Other files:** of the 20 other changed files, 1 matches and 19 don't. Those 19 are files the watcher rewrites every round, like the public panel data, and I'm leaving them alone.
+- **Deleted voice file:** the one deleted voice file stays as it is.
+- **Speed:** `git status` takes 313 seconds right now, which I'll use as the before number.
 
-Two limits on this lock:
-- **Only on 一代目:** 二代目 skips this check. It will stop on the shared queue's top-priority flag instead, once the installer below puts the queue script on it.
-- **Backup:** the old check script is saved as `turn-mark.js.backup-w1166`.
+For frame 1166, three parts are done: the work script for 二代目 (甲), the shared queue (乙), and the top-priority lock. The lock is live on 一代目. I've marked those three steps finished.
 
-**Still in progress:**
-- **Installer for 二代目:** one paste line for you that installs everything 二代目 needs:
-  - the safety hooks;
-  - its work script without the old limits, now taking work from the queue;
-  - `push-mine.ps1` and the queue script;
-  - the switch that treats 二代目 like 一代目;
-  - syncing its copies of the repos.
+Still running:
+- **Installer for 二代目:** the one-paste-line installer. When it's built, I'll scan it for secrets, upload it to the `nidaime` branch, and put the line on the bridge.
+- **1156 push:** the panel v388 push is still under way. It's slow because of the ~29,000 changed files in the work folder.
 
-  When it's built, I'll scan it for secrets, upload it to the `nidaime` branch and put the line on the bridge.
-- **Already running and left alone:** the panel v388 push (1156) and the read-only voice-file check (1158).
+I skipped the watcher's note asking to add read-only tasks for 二代目. While 1166 is open, the lock allows only 1166 work.
 
-**Waiting on you:**
-- **Old paste line:** don't paste the hooks-only line from 22:0x; the combined line replaces it.
-- **Frame 1149:** type the settings command with `!` at the start, after I've stopped and the prompt is idle.
+Waiting on you:
+- **1166:** paste the combined line into 二代目's window once it's on the bridge. Don't use the hooks-only line from 22:0x.
+- **1149:** type the settings command with `!` at the start, after I've stopped and the prompt is idle.
