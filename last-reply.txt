@@ -1,26 +1,7 @@
-刻: 2026-12-28 16:16:01
+刻: 2026-12-28 16:20:23
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-The first 1133 version (v1653) is in the game repo's working tree and passes the checks, but I can't commit it. A git lock file left over from 05:18 this morning is blocking every commit.
-
-**Decision needed:** may I delete that lock file? No git process is running. On 12-26 a lock like this was removed only after you said so, so I've left it alone. The question is at the top of the bridge.
-
-**1133, v1653 (探偵の帳面):**
-- I checked that the live game was still v1652 and identical to the copy the draft was built on.
-- I copied in the three parts and `ver.txt` and rebuilt the single file. The result is byte-identical to the draft.
-- All 7 scripts pass the syntax check, and the version is 1653 in all three places.
-- I re-extracted the game lines: no tone mix-ups.
-- Once the lock is gone, I commit and push in one go and read the cloud check's result before reporting. It still needs a look on a real iPhone at five reload points listed in the draft.
-
-**Other progress on 後:**
-- Three more frames are closed out from their logs: 1134, 1082 and 1084.
-  - 1134: the morning new-video run went both days, and 12-28 handed 6 videos to the cloud on its own.
-  - 1082: the videos now get handed to the cloud on their own, so it counts as done.
-  - 1084: nothing is showing red now, though I couldn't find when it cleared.
-- Two helpers are running, both read-only:
-  - one judges whether the new seesaw already covers 1122, 1081 and 1138;
-  - the other reads the logs behind the leftovers of 1111, 1077, 1039 and 1089.
-- The inbox is empty.
+The watcher asked again for more read-only papers on 二代目's queue. I didn't add any: the read-only work right now is the two jobs local helpers are already running, and I'm not inventing papers just to fill the queue. The inbox is empty.
 
 **Decision for 本人**
 1. May I delete the stale lock file in the game repo (`.git/index.lock`, from 05:18 today) so v1653 can be committed?
