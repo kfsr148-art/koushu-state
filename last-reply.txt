@@ -1,7 +1,14 @@
-刻: 2026-12-28 16:20:23
+刻: 2026-12-28 16:23:00
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-The watcher asked again for more read-only papers on 二代目's queue. I didn't add any: the read-only work right now is the two jobs local helpers are already running, and I'm not inventing papers just to fill the queue. The inbox is empty.
+I've started an opus helper on the second 1133 version while v1653 waits on the lock. It works in a copy at `~\.claude\local-only\w1133-v3` on top of v1653 and writes nothing to the game repo. 1132 and 1137 stay after 1133, in 本人's order.
+
+Three helpers are running now:
+- the second 1133 version, in the copy;
+- a judgement on whether the new seesaw already covers 1122, 1081 and 1138 (read-only);
+- the logs behind the leftovers of 1111, 1077, 1039 and 1089 (read-only).
+
+The inbox is empty.
 
 **Decision for 本人**
 1. May I delete the stale lock file in the game repo (`.git/index.lock`, from 05:18 today) so v1653 can be committed?
@@ -9,5 +16,5 @@ The watcher asked again for more read-only papers on 二代目's queue. I didn't
 
 残り
 1. Commit and push v1653 once the lock is cleared, then read the cloud check.
-2. 後: take the two helpers' results and finish the half-done frames. Then run 1133's second and third versions, the panel frames, 1132 and 1137.
+2. 後: take the three helpers' results and finish the half-done frames. Then run 1133's remaining versions, the panel frames, 1132 and 1137.
 3. Card for 枠 1147. 枠 1111's card is still set aside.
