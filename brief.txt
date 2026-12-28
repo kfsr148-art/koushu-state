@@ -4,11 +4,11 @@ subj: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158：
 sNow: 後 手つかずの枠の一覧と回し〔進みは local-only/w1147-ato.md・17:2x 検査の直し b8db4… (4/6)
 mikomi: 48分 開始 14:44 書いた 19:53 終わり 20:02
 omoteEnd: 20:02 (今の仕事 残り2段（始まり 14:44・見込み 48分（19:53 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 54.9分＝直近24時間の3枠の中央値）・見込みと実測の比 1.39（直近24時間 1組・参…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 131本の中央値）・雲 0本)
+uraEnd: 20:09 (下請け 2本（1本 15分＝直近24時間 131本の中央値）・雲 0本)
 rl: s % sr  w 5%
 fable: 0% リセット 20:00（API 19:26）
 card: 12/28 19:26:30 ✅ 終わりました（控えから起こした札） / この間にまとまった知らせ 2本
-ura: 下請け動作0／直近 19:51 Build frame … 終、19:45 Draft frame … 終、19:04 Measure watc… 終／雲 走り0・直近 19:26 通しの確かめ（枠 1074） 成功、19:22 公開の後の試し 成功、19:21 自動検査と配信 成功
-reply: 2026-12-28 19:45:43 枠 1147・1148・1149・1150・1151・1152・1153・115…
-replyBody: The watcher had flagged two finished worker reports as not yet dealt with. Both had already been acted on, and both are now marked handled: - **1151 report:** I checked its change against the old scri
+ura: 下請け2本動作中（Draft frame 11…・Draft frame 11…）／直近 19:51 Build frame … 終、19:45 Draft frame … 終、19:04 Measure watc… 終／雲 走り0・直近 19:26 通しの確かめ（枠 1074） 成功、19:22 公開の後の試し 成功…
+reply: 2026-12-28 19:55:19 枠 1147・1148・1149・1150・1151・1152・1153・115…
+replyBody: Status, 19:5x — still working: - **1158 (top priority, the ~35,700 leftover changes):** taken first. Counting them is read-only, but `git status` can briefly lock the repo, so the count starts after t
 wait: 1
