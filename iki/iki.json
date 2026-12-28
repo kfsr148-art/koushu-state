@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-28T18:14:29+09:00",
-    "free_mb":  8396,
+    "t":  "2026-12-28T18:17:29+09:00",
+    "free_mb":  8401,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  8796,
     "paper":  null,
-    "last_skip":  "2026-12-28 18:14:27 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-28 18:17:27 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-28 18:14:25 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-28 18:14:27 gh-split gh list shigoto: dns 25 ms, tcp 56 ms, spawn 47 ms, whole call 1292 ms",
-                     "2026-12-28 18:14:27 gh list shigoto done (exit 0)",
-                     "2026-12-28 18:14:27 gh list kekka begin (cut after 240 s)",
-                     "2026-12-28 18:14:28 gh list kekka done (exit 0)"
+                     "2026-12-28 18:17:25 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-28 18:17:27 gh-split gh list shigoto: dns 23 ms, tcp 25 ms, spawn 46 ms, whole call 1319 ms",
+                     "2026-12-28 18:17:27 gh list shigoto done (exit 0)",
+                     "2026-12-28 18:17:27 gh list kekka begin (cut after 240 s)",
+                     "2026-12-28 18:17:28 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "2",
@@ -22,10 +22,10 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  5,
+                  "gap_s":  4,
                   "late_s":  null,
-                  "last_run_wall_s":  10,
-                  "last_run_sw_s":  10
+                  "last_run_wall_s":  11,
+                  "last_run_sw_s":  11
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,12 +35,12 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  917,
-    "lap":  "mem=230 loop=245 tail=364 lock=365 log=384 rc=917",
+    "ms":  954,
+    "lap":  "mem=209 loop=224 tail=347 lock=348 log=368 rc=954",
     "win_busy":  false,
     "win_at":  1798447272,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "floor":  "last heiretsu row is 2586 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 2766 s old (over 1800 s)"
                  }
 }
