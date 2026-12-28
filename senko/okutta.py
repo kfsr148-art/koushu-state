@@ -232,6 +232,7 @@ def kami(f):
     else: ng = mita(t)
     for x in ng: print('   ', x)
     if ng: print('置かない'); return 1
+    if len(open(f, encoding='utf-8').read()) < 2000: print('OK：2000字未満。sha256 では送れない。本文を直に書いて置き、置けたのを git で見る'); return 0
     print(f'sha256:{hashlib.sha256(open(f, "rb").read()).hexdigest()}:{os.path.abspath(f)}'); return 0
 HIKAE = os.environ.get('OKUTTA_TAMESHI') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tameshi.tsv')
 def yubi(f): return hashlib.sha256(open(f, 'rb').read().rstrip(b'\n')).hexdigest()
