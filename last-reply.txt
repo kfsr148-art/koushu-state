@@ -1,9 +1,8 @@
-刻: 2026-12-28 18:35:11
+刻: 2026-12-28 18:40:13
 件名: 枠 1147・1148・1149・1150：本人に貼ってもらう文を返事パネルの「やって」の釦一つで送る（panel v386 の後）
 
-Frame 1148's rule is now pushed (`20a5d33d8a`), and I've marked 1148 done on the bridge. Releases are still stopped: the public version is 1652 until the v386 panel fix is pushed and goes out.
+I didn't add papers for 二代目 this time either. Everything going on now is in 一代目's own files, which 二代目 can't read.
 
-- **Panel v386:** the 5 files are copied into the repo's working tree but not committed. The repo's parts check passes. The quick check is running in the real repo this time (`static386r`, up to 25 minutes). If it passes, I commit and push once and then wait for the cloud release.
-- **1150 (the 「やって」 button):** a helper is drafting it in a copy built on v386. It goes in after v386 is public.
-- **1149's setting:** not in yet. Still waiting for you to run that command with a `!` in front.
-- **Inbox:** empty. The queue reminder wanted more helpers, but v1654 and v1655 are already built and are only waiting for the release, so no new helper is needed.
+- **Panel check (`static386r`):** still running in the real repo, with its wait registered.
+- **Frame 1150 helper:** still drafting.
+- **Inbox:** empty.
