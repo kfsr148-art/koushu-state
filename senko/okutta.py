@@ -20,6 +20,11 @@
 台=どの台にやらせるか（「二代目は今日N枚。この枠は二代目へ」の形・枠に必ず一本）。N は道具が置き場から数えた数と合わないと通らない（数は python3 okutta.py nanmai）
 「貼った」と言われた時: python3 okutta.py hatta 一代目  （二代目 は 5 分、一代目 は 15 分経つまで、見に行く道具 matsu・iu が動かない）
 本人に見てもらう・やってもらう前: python3 okutta.py tanomu "頼む事" 自分で見る命令…  （自分で見られたら頼めない。落ちた時だけ頼む文を返す）
+錠が要る仕事を止めた時: python3 okutta.py hazusu 錠の名 "訳"  （外した錠は帳面 hazushi.tsv に残り、その後は効かない。同じ名では作り直さない）
+毎日の錠作り: python3 okutta.py jou 名 最優先か全部 "止める字の形（正規表現）" "訳" "今日の悪い行"
+   （悪い行を止め、前に送った枠を一枚も止めない時だけ jou.tsv に入る。外した錠と同じ名・同じ形は入らない）
+要る仕事を止めた時の控え: python3 okutta.py gotome 錠の名 枠 "訳"  （同じ錠が二回で、自動で外れる。本人が名指しで決めた錠 MAMORU だけは外さず知らせる）
+錠が何を何回止めたか: python3 okutta.py kazu
 言葉.txt は「1<TAB>時刻<TAB>本人の一言を丸ごと」。公開の置き場には置かない。
 数が全部0の時だけ、押すのに要る指紋を出す。"""
 import re, sys, os, json, hashlib, subprocess
@@ -155,6 +160,55 @@ def tanomu(k, cmd):
     q = subprocess.run(cmd, capture_output=True); o = (q.stdout + q.stderr).decode('utf-8', 'replace').strip()[-300:]
     if q.returncode == 0: print('自分で見られた。頼まない：\n' + o); return 1
     print('自分では見られなかった（' + ' '.join(cmd)[:80] + '）：' + o + '\n頼む文：' + k); return 0
+KOKO = os.path.dirname(os.path.abspath(__file__))
+HAZUSHI = os.environ.get('OKUTTA_HAZUSHI') or os.path.join(KOKO, 'hazushi.tsv'); TOMELOG = os.environ.get('OKUTTA_TOMELOG') or os.path.join(KOKO, 'tome-log.tsv')
+def ima_s():
+    import datetime
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
+def yomu(f): return [l.split('\t') for l in open(f, encoding='utf-8').read().splitlines()] if os.path.exists(f) else []
+def hazusu(na, wake):
+    if not wake.strip(): print('訳が無い'); return 1
+    if na in {x[1] for x in yomu(HAZUSHI)}: print('もう外してある'); return 1
+    kata = next((x[2] for x in yomu(JOU) if x[0] == na), '')
+    open(HAZUSHI, 'a', encoding='utf-8').write(f'{ima_s()}\t{na}\t{wake}\t{kata}\n'); print('外した：' + na); return 0
+def kazu():
+    n = {}
+    for x in yomu(TOMELOG): n[x[2]] = n.get(x[2], 0) + 1
+    for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
+    print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
+JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
+MAMORU = ('最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
+def jou(na, dare, kata, wake, warui):
+    import glob
+    hz = yomu(HAZUSHI); ng = []
+    try: re.compile(kata)
+    except re.error as e: print('形が読めない', e); return 1
+    if dare not in ('最優先', '全部') or not wake.strip(): ng.append('相手か訳が無い')
+    if any('\t' in x or '\n' in x for x in (na, kata, wake)): ng.append('タブか改行がある')
+    if na in {x[1] for x in hz} or kata in {x[3] for x in hz if len(x) > 3 and x[3]}: ng.append('前に外した錠と同じ。掛け直さない')
+    if na in {x[0] for x in yomu(JOU)}: ng.append('同じ名がもうある')
+    if not gyou_jou(warui, kata): ng.append('今日の悪い行を止められない')
+    for f in sorted(glob.glob(os.path.join(KOKO, 'waku-*.md'))):
+        for l in open(f, encoding='utf-8').read().splitlines():
+            if l != warui and gyou_jou(l, kata): ng.append(f'前に送った枠を止める {os.path.basename(f)}：{l[:50]}')
+    if ng: print('\n'.join(ng[:6])); print('入れない'); return 1
+    open(JOU, 'a', encoding='utf-8').write(f'{na}\t{dare}\t{kata}\t{wake}\t{ima_s()}\n'); print('入れた：' + na); return 0
+def gotome(na, waku, wake):
+    open(GOTOME, 'a', encoding='utf-8').write(f'{ima_s()}\t{na}\t{waku}\t{wake}\n')
+    c = len({x[2] for x in yomu(GOTOME) if x[1] == na}); print(f'{na}：要る仕事を止めたのが {c} 枠')
+    if c < 2: return 0
+    if na in MAMORU: print('本人が名指しで決めた錠なので、自分では外さない。本人に一行で言う'); return 0
+    return hazusu(na, '要る仕事を二回止めた：' + wake)
+SEKASU = re.compile(r'今すぐ|急いで|急ぎ|至急|大至急|すぐに|早く|さっさと')
+def onaji_dai(d, t, n, ima=''):
+    import datetime
+    f = lambda x: datetime.datetime.strptime(x, '%Y-%m-%d %H:%M'); now = f(ima or ima_s()); r = []
+    for w in ('一代目', '二代目', '三代目'):
+        if w not in d: continue
+        q = [p[1] for p in (l.split('\t') for l in t.splitlines()) if len(p) == 5 and p[2] == '0' and p[1] != n and w in p[4] and 0 <= (now - f(p[0])).total_seconds() <= 3600]
+        if len(q) >= 2: r += q
+    return sorted(set(r))
 MITA_FUN = 60
 def mita(txt):
     # 「見：枝:道」を、置き場にある本物の刻と照らす。書いただけの刻は信じない。返りは駄目な訳の一覧
@@ -218,7 +272,7 @@ def mae(waku, koto):
         if not l.strip() or l.startswith('#'):
             if JUN.search(l) and not juno: ng('順', l)
             continue
-        m = re.match(r'[-・ ]*(言(\d+)|事|無|済|守|終|見|台)[：: ](.*)', l)
+        m = re.match(r'[-・ ]*(言(\d+)|事|無|済|守|終|見|台|別)[：: ](.*)', l)
         if not m: ng('隠し（札の無い行）', l); continue
         tag, n, s = m[1], m[2], m[3]; ji += len(s)
         if n:
@@ -289,6 +343,19 @@ def mae(waku, koto):
         if shi and p[3] != JI[shi]: ng('印', '枠の印と控えの印が違う ' + l)
         kai = sum(1 for x in tn.splitlines() if x[:10] == l[:10] and x.split('\t')[1:2] == [p[1]] and x.split('\t')[2] != '0')
         if kai > 3: ng('重ね', f'枠{p[1]} の足しが今日 {kai} 回')
+    if not SHIKEN:
+        if shi == '最優先':
+            for l in open(waku, encoding='utf-8').read().splitlines():
+                if not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and SEKASU.search(l): ng('急かしている', l)
+        if shi != '最優先':
+            bt = ' '.join(re.findall(r'^[-・ ]*別[：: ](.*)$', open(waku, encoding='utf-8').read(), re.M))
+            for n in [n for n in onaji_dai(dai(waku), tf, ima_n) if n not in bt]: ng('同じ件を分けている', f'1時間の内に、同じ台の枠 {n} も出ている。一つにまとめるか、「別：枠 {n} とは…が違う」と書く')
+        for x in yomu(JOU):
+            if x[1] == '全部' or shi == x[1]:
+                for l in open(waku, encoding='utf-8').read().splitlines():
+                    if gyou_jou(l, x[2]): ng(x[0], l)
+        for k in {x[1] for x in yomu(HAZUSHI)}: out.pop(k, None)
+        if out: open(TOMELOG, 'a', encoding='utf-8').write(''.join(f'{ima_s()}\t{ima_n}\t{k}\n' for k in out))
     tot = sum(map(len, out.values()))
     for k, v in out.items():
         print(f'{k} {len(v)}')
@@ -315,6 +382,10 @@ if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == 'kami': sys.exit(kami(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'tamesu': sys.exit(tamesu(sys.argv[2], sys.argv[3:]))
     if len(sys.argv) >= 3 and sys.argv[1] == 'haru': sys.exit(haru(sys.argv[2], sys.argv[3:]))
+    if len(sys.argv) == 4 and sys.argv[1] == 'hazusu': sys.exit(hazusu(*sys.argv[2:]))
+    if len(sys.argv) == 7 and sys.argv[1] == 'jou': sys.exit(jou(*sys.argv[2:]))
+    if len(sys.argv) == 5 and sys.argv[1] == 'gotome': sys.exit(gotome(*sys.argv[2:]))
+    if len(sys.argv) == 2 and sys.argv[1] == 'kazu': sys.exit(kazu())
     if len(sys.argv) == 2 and sys.argv[1] == 'nanmai': print(nanmai()); sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == 'hatta': sys.exit(hatta(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'tanomu': sys.exit(tanomu(sys.argv[2], sys.argv[3:]))
