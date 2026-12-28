@@ -24,32 +24,46 @@ def kimeru(dai):
     if MISE.search(dai): return 'その他'
     if KIKAI.search(dai): return '速さ'
     return 'その他' if GAME.search(dai) else '速さ'
+SAI = re.compile(r'最優先(?!って言)|一番先')
+KATA = re.compile(r'って言った時|っていう仕組み|そういう型')  # 型そのものを決める話は、最優先の頼みではない
+def kotoba_no(waku):
+    p = os.path.join(os.path.dirname(os.path.abspath(waku)), re.sub(r'^waku', 'kotoba', os.path.basename(waku)).replace('.md', '.txt'))
+    return p if p.endswith('.txt') and os.path.exists(p) else ''
+def kimeru_waku(waku, koto=''):
+    # 本人が「最優先」と言った枠は、本人の言葉から道具が見て最優先にする
+    k = koto or kotoba_no(waku)
+    if k and any(SAI.search(l.split('\t')[2]) and not KATA.search(l.split('\t')[2]) for l in open(k, encoding='utf-8').read().splitlines() if l.count('\t') == 2): return '最優先'
+    return kimeru(dai(waku))
 def dai(waku):
     m = re.search(r'^#+ *枠 .*?：(.*)$', open(waku, encoding='utf-8').read(), re.M)
     return m[1] if m else ''
-def shirushi(waku):
-    m = re.findall(r'^印：(速さ|その他) *$', open(waku, encoding='utf-8').read(), re.M)
-    return m[0] if len(m) == 1 and dai(waku) and m[0] == kimeru(dai(waku)) else ''
-def shikumi(c): return c[3].startswith('仕組み')
+def shirushi(waku, koto=''):
+    m = re.findall(r'^印：(最優先|速さ|その他) *$', open(waku, encoding='utf-8').read(), re.M)
+    return m[0] if len(m) == 1 and dai(waku) and m[0] == kimeru_waku(waku, koto) else ''
+def dan(c): return 0 if c[3].startswith('最優先') else 1 if c[3].startswith('仕組み') else 2
+def shikumi(c): return dan(c) < 2
+def ran(k): return 0 if '最優先' in k else 1 if '仕組み' in k else 2
+JI = {'最優先': '先・最優先', '速さ': '先・仕組み', 'その他': 'その他'}
 def tsukuru(n, tashi, ken, waku):
     import datetime
     w = open(waku, encoding='utf-8').read()
     if not dai(waku): sys.exit('枠の頭に「### 枠 番号（刻 センコ）：題」が無い。作らない')
-    w = re.sub(r'^印：.*\n', '', w, flags=re.M); s = kimeru(dai(waku))
+    w = re.sub(r'^印：.*\n', '', w, flags=re.M); s = kimeru_waku(waku)
     open(waku, 'w', encoding='utf-8').write(re.sub(r'^(#+ *枠 .*\n)', lambda m: m[1] + '印：' + s + '\n', w, count=1, flags=re.M))
     d = os.path.dirname(os.path.abspath(waku)); git('fetch', '-q', 'origin')
     k = git('show', 'origin/senko:senko/kurabe.md'); t = git('show', 'origin/senko:senko/tanomi.tsv')
     ima = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
     mae_n = re.search(r'^送る枠: (\d+)', k, re.M)[1]; g = gyou(k)
     if mae_n != n and mae_n not in g:
-        up = any(l.split('\t')[1:2] == [mae_n] and '仕組み' in l.split('\t')[3] for l in t.splitlines() if l.count('\t') == 4)
-        g = {mae_n: ['枠 ' + mae_n, '触らない', '先' if up else '後', '仕組み' if up else 'その他'], **g}
+        d3 = [ran(l.split('\t')[3]) for l in t.splitlines() if l.count('\t') == 4 and l.split('\t')[1] == mae_n]
+        up = min(d3) if d3 else 2
+        g = {mae_n: ['枠 ' + mae_n, '触らない', '後' if up == 2 else '先', ('最優先', '仕組み', 'その他')[up]], **g}
     g.pop(n, None) if mae_n != n else None
-    r = sorted(g.values(), key=lambda c: 0 if shikumi(c) else 1)
+    r = sorted(g.values(), key=dan)
     kao = k[:re.search(r'^\| *枠 \d+ *\|', k, re.M).start()]
     kao = re.sub(r'^送る枠: .*$', '送る枠: ' + n, re.sub(r'^鈴の刻: .*$', '鈴の刻: ' + ima, kao, flags=re.M), flags=re.M)
     open(d + '/kurabe.md', 'w', encoding='utf-8').write(kao + '\n'.join('| ' + ' | '.join(c) + ' |' for c in r) + '\n')
-    open(d + '/tanomi.tsv', 'w', encoding='utf-8').write(t.rstrip('\n') + f"\n{ima}\t{n}\t{tashi}\t{'先・仕組み' if s == '速さ' else 'その他'}\t{ken}\n")
+    open(d + '/tanomi.tsv', 'w', encoding='utf-8').write(t.rstrip('\n') + f"\n{ima}\t{n}\t{tashi}\t{JI[s]}\t{ken}\n")
     print('鈴：', ima, '枠', n, '｜印', s, '｜上に並ぶ枠', [c[0] for c in r if shikumi(c)]); return 0
 def mae(waku, koto):
     d = os.path.dirname(os.path.abspath(waku)); out = {}
@@ -59,11 +73,12 @@ def mae(waku, koto):
         p = l.rstrip('\n').split('\t')
         if len(p) == 3 and p[2].strip(): K[p[0]] = p[2].strip()
     if not K: ng('言葉', '本人の言葉が一つも無い')
-    shi = shirushi(waku)
+    shi = shirushi(waku, koto)
     if not shi: ng('印', '印が無いか、道具の決めた印と違う（tsukuru に付けさせる）')
+    kju = {m for v in K.values() for m in JUN.findall(v)}   # 本人が自分で使った順の言葉は、枠でも使ってよい
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
     for l in open(waku, encoding='utf-8').read().splitlines():
-        if re.match(r'印：(速さ|その他) *$', l): continue
+        if re.match(r'印：(最優先|速さ|その他) *$', l): continue
         if not l.strip() or l.startswith('#'):
             if JUN.search(l) and not juno: ng('順', l)
             continue
@@ -78,7 +93,7 @@ def mae(waku, koto):
             for w in KURI.findall(re.sub('「.*?」', '', s)):
                 if w not in K[n]: ng('余り', f'{w} ← {l}')
         if tag == '守' and '壊れる：' not in s: ng('言葉', '守の訳が無い ' + l)
-        if tag != '守' and JUN.search(s) and not (n and JUN.search(K[n])): ng('順', l)
+        if tag != '守' and set(JUN.findall(s)) - kju: ng('順', l)
         if MOSI.search(s) and not (n and MOSI.search(K[n])): ng('もし', l)
         if tag == '守': print('見る（守）：', s)
     for n, c in tsukai.items():
@@ -95,9 +110,11 @@ def mae(waku, koto):
         if len(c) != 4 or c[2] not in ('先', '後'): ng('表の書き方', '枠 ' + n)
         elif c != b.get(n) and JUN.search(c[3]) and not juno: ng('順', f'比べ表 枠{n} {c[3]}')
     ka = {p[1] for p in (l.split('\t') for l in tn.splitlines()) if len(p) == 5 and '仕組み' in p[3]}
-    shita = False
+    shita = False; mdan = 0
     for n, c in a.items():
         if len(c) != 4: continue
+        if dan(c) < mdan and dan(c) == 0: ng('並び', f'枠 {n} は最優先なのに、上に無い')
+        mdan = max(mdan, dan(c))
         if shikumi(c):
             if shita: ng('並び', f'枠 {n} は仕組みなのに、その他より下')
             if c[2] != '先': ng('並び', f'枠 {n} は仕組みなのに「後」')
@@ -110,7 +127,7 @@ def mae(waku, koto):
         p = l.split('\t')
         if len(p) != 5: ng('控え', l); continue
         if JUN.search(p[3] + p[4]) and not juno: ng('順', '控え ' + l)
-        if shi and (shi == '速さ') != ('仕組み' in p[3]): ng('印', '枠の印と控えの印が違う ' + l)
+        if shi and p[3] != JI[shi]: ng('印', '枠の印と控えの印が違う ' + l)
         kai = sum(1 for x in tn.splitlines() if x[:10] == l[:10] and x.split('\t')[1:2] == [p[1]] and x.split('\t')[2] != '0')
         if kai > 3: ng('重ね', f'枠{p[1]} の足しが今日 {kai} 回')
     tot = sum(map(len, out.values()))
