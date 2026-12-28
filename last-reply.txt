@@ -1,20 +1,14 @@
-刻: 2026-12-28 20:38:34
+刻: 2026-12-28 20:39:56
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-**1149 settings:** the command came through as plain text for the third time, so it didn't run, and I won't run it myself. `settings.json` is still unchanged since 12-24 01:53. It only runs if you type it with `!` at the front after I've stopped and the prompt is idle; the output then shows up here and I'll check the file.
+I've dealt with the watcher's message that a helper had dropped to one: a new worker is now drafting frame 1157 in a copy. 1157 merges the three jobs that send "wake" keys to this window into a single sender, keeping all current safety checks.
 
-**1153 (restart when slow) failed its review, so it isn't installed and the 04:30 morning restart stays on.** The problems:
-- It reads boot time from `LastBootUpTime`. With Fast Startup, or after waking from sleep, that time doesn't update, so the "don't count for 2 hours after a restart" rule can be skipped.
-- It measures gaps from where a step ends, so a 30–59 minute sleep can look like one very slow pass and trigger a restart.
-- Nothing writes the other machine's restart mark yet, and if the other machine's clock runs ahead, it won't wait.
-
-The builder is fixing these in the copy, with dry runs only. It goes in only after a second review passes.
-
-**1156 (lighter panel data, reset date) is drafted as panel v388:**
-- **Data size:** `state.json` goes from 84,282 bytes to about 34,700. The YouTube list (about 26,000 bytes) is dropped, and fixed anomalies are hidden.
-- **Reset date:** week and Fable resets always show the date.
-- **Next:** it goes in after the v1655 push, because both commit to the same repo. The panel check runs before it's pushed.
+The other five waiting frames the watcher listed still have their reasons on the bridge for not going to a helper. The 1153 review it also reported was already handled.
 
 Still running:
-- **v1655:** the merge and push. It's slow because of the ~35,700 uncommitted files in the work folder.
-- **1158:** counting those files starts after the push.
+- **v1655:** the merge-and-push. It's slow because of the uncommitted files in the work folder.
+- **1158:** counting those leftover changes starts after the push.
+- **1153:** the builder is fixing the problems the review found.
+- **1156:** the panel draft goes in after the push.
+
+**Waiting on you:** frame 1149 needs you to type the settings command with `!` at the start, once I've stopped and the prompt is idle.
