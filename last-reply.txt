@@ -1,27 +1,18 @@
-刻: 2026-12-28 16:27:19
+刻: 2026-12-28 16:35:04
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-Both things blocking v1653 and the 20-minute cap still wait on 本人: the stale lock file is still in the game repo, and 二代目 hasn't run `ireru11` yet.
+I removed the lock and started the v1653 commit, but it hasn't finished. Nothing is pushed yet.
 
-**The half-done frames, now on the bridge:**
-- **1111:** not proven. 二代目 ran up to 7 jobs at once on the evening of 12-26, but only hourly peaks were recorded. That can't show 2 or more ran for 30 minutes straight, so its card stays set aside. Today's log can't be used either: its job-count column reads 2 even when 二代目 is idle, so it looks like the setting rather than jobs actually running.
-- **1077 and 1039:** nothing to do yet. Each needs something that hasn't happened:
-  - 1077 waits for a real frame that uses the light fix.
-  - 1039 waits for a network timeout on 二代目. There were none today between 08:08 and 16:23.
-- **1089:** the lookup script is in place. Still unchecked: the record that 1062 used the table to fix something, and the run on 三代目's real machine (本人's hands).
-
-**Helpers running now:**
-- whether the new seesaw already covers 1122, 1081 and 1138;
-- 1133's second version, in a copy;
-- panel frame 996, in a copy.
-
-None of them write to the repo, and the inbox is empty.
-
-**Decision for 本人**
-1. May I delete the stale lock file in the game repo (`.git/index.lock`, from 05:18 today) so v1653 can be committed?
-2. Send the one line on the bridge to 二代目's window. Then I read `kekka/ireru11.md`, wait for a real job over 20 minutes to finish there, and lift the 20-minute cap.
+- **Lock:** I checked again that no git process was running before removing it. The file was still the same empty one from 05:18.
+- **Commit:** I'm committing only the v1653 files, named one by one. Other changed files in the tree, such as `report-latest.md` and `status.md`, belong to other work. The commit has been running in the background for over a minute, probably the hook that rebuilds and checks the parts. I'm waiting for it to end and not starting any other git meanwhile. When it lands I push, then read the cloud's fast check before reporting.
+- **996:** its features are already in the panel: job count and free memory since v371, and the re-ring button since v378. But its card still records a failed check: "先に" doesn't work for frames waiting in the inbox. I found no record of that being fixed, so I'll fix it as part of the panel frames. This is on the bridge.
+- **Still running:** two helpers, one judging whether the new seesaw covers 1122, 1081 and 1138, one drafting 1133's second version in a copy.
 
 残り
-1. Commit and push v1653 once the lock is cleared, then read the cloud check.
-2. 後: take the three helpers' results. Then run 1133's remaining versions, the other panel frames, 1132 and 1137.
-3. Card for 枠 1147. 枠 1111's card is still set aside.
+1. Finish the v1653 commit, push it, and read the cloud check.
+2. 二代目: once 本人 sends the bridge line to 二代目's window, read `kekka/ireru11.md`. When a real job over 20 minutes finishes there, lift the 20-minute cap.
+3. 後:
+   - Take the two helpers' results.
+   - Fix the "先に" gap left in 996.
+   - Run 1133's remaining versions, the other panel frames, 1132 and 1137.
+4. Card for 枠 1147. 枠 1111's card is still set aside.
