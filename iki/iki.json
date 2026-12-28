@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-28T14:02:29+09:00",
-    "free_mb":  8333,
+    "t":  "2026-12-28T14:05:30+09:00",
+    "free_mb":  8336,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  8796,
     "paper":  null,
-    "last_skip":  "2026-12-28 14:02:26 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-28 14:05:26 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-28 14:02:25 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-28 14:02:26 gh-split gh list shigoto: dns 24 ms, tcp 32 ms, spawn 27 ms, whole call 1079 ms",
-                     "2026-12-28 14:02:26 gh list shigoto done (exit 0)",
-                     "2026-12-28 14:02:26 gh list kekka begin (cut after 240 s)",
-                     "2026-12-28 14:02:27 gh list kekka done (exit 0)"
+                     "2026-12-28 14:05:25 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-28 14:05:26 gh-split gh list shigoto: dns 23 ms, tcp 32 ms, spawn 59 ms, whole call 1071 ms",
+                     "2026-12-28 14:05:26 gh list shigoto done (exit 0)",
+                     "2026-12-28 14:05:26 gh list kekka begin (cut after 240 s)",
+                     "2026-12-28 14:05:28 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "2",
@@ -24,8 +24,8 @@
                   "stage":  "list",
                   "gap_s":  5,
                   "late_s":  null,
-                  "last_run_wall_s":  11,
-                  "last_run_sw_s":  11
+                  "last_run_wall_s":  14,
+                  "last_run_sw_s":  14
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1131,
-    "lap":  "mem=236 loop=252 tail=382 lock=383 log=405 rc=1131",
+    "ms":  1101,
+    "lap":  "mem=218 loop=233 tail=361 lock=362 log=383 rc=1101",
     "win_busy":  false,
     "win_at":  1798432872,
     "null_why":  {
