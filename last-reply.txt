@@ -1,16 +1,15 @@
-刻: 2026-12-28 16:00:50
+刻: 2026-12-28 16:06:09
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-Still waiting on the two read-only helpers before working through the frame list.
+Two read-only helpers are running for the 後 list. Nothing is waiting on 本人 except the one line for 二代目.
 
-The watcher asked me to start helpers on three more frames. I didn't:
-- 1127 was called off on 12-27.
-- 1134 is in the batch the first helper is already checking for whether it's done.
-- 1137 comes last in the order 本人 set, after the other 本体 frames.
-
-The inbox is empty.
+- **後 so far:** I opened the cards and confirmed that 9 of the first 18 frames were already finished. I wrote one line for each on the bridge, and I'm not redoing them: 1073, 1039, 997, 1114, 1087, 1075, 1078, 1088, 1112.
+- **Half-finished frames:** 1134, 1084, 1082, 1077 and 1039 each have a leftover check to run against a log. The second 1039 entry is the follow-up check on 二代目's next run. One helper is reading those logs, and the other is working out which files 1132 and 1133 touch.
+- **Inbox:** all handled.
+  - I didn't add papers to 二代目's queue just to keep it busy. Real jobs from these frames will be routed to it as they come up.
+  - I didn't start helpers on 1127, 1134 or 1137. 1127 is called off, 1134 is already being checked, and 1137 comes last.
 
 残り
 1. 本人 sends the one line to 二代目's window. Then I read `kekka/ireru11.md`, wait for a real job over 20 minutes to finish there, and lift the 20-minute cap.
-2. 後: once both helpers report, run the 28 frames in the bridge order, one line on the bridge per finished frame.
+2. 後: take the two helpers' results, then finish the half-done frames (1134, 1084, 1111, 1122, 1081, 1082, 1077, 1089, 1138). After those, run 1133, the panel frames, 1132 and 1137, one line on the bridge per finished frame.
 3. Card for 枠 1147. 枠 1111's card is still set aside.
