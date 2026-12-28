@@ -76,7 +76,7 @@ def ato(t):
     at = j.get('orderAt', ''); print('受け取り', at, j.get('order', ''))
     ok = at[:16] >= t[:16]
     kae = [w for w in (str(j.get('order', '')), str(j.get('warn', ''))) if '返' in w or '不備' in w]
-    print('返された' if kae else '受け取られた' if ok else 'まだ受け取られていない'); return 0 if ok and not kae else 1
+    print('返された' if kae else '受け取られた' if ok else 'state にはまだ出ていない。橋の「受領」を見て決める'); return 0 if ok and not kae else 1
 if __name__ == '__main__':
     if len(sys.argv) == 4 and sys.argv[1] == 'mae': sys.exit(mae(*sys.argv[2:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'ato': sys.exit(ato(sys.argv[2]))
