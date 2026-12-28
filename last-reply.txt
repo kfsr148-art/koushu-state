@@ -1,15 +1,20 @@
-刻: 2026-12-28 21:42:45
+刻: 2026-12-28 21:47:11
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-1167 is received. When work is marked **最優先 (top priority)**, both machines pause what they're doing and finish that one item together. **優先 (priority)** work just goes to the top of the shared queue, and nobody stops.
+The draft of 二代目's work script (part 甲 of frame 1166) is ready, in a copy only. Its four 二代目-only limits now sit behind one switch, `$Onaji`, so 二代目 can edit, commit and push through the same checks 一代目 uses. Setting the switch to false brings back the current behaviour.
 
-1167 itself is 優先, so the 1166 work for 二代目 keeps running. I've sent both tiers to the builder of that shared queue. The final order will be 最優先, then 優先, then system frames, then everything else.
+One more 二代目-only block turned up: `push-mine.ps1` refuses to push on 二代目 (frame 1008). The same builder is putting that behind a switch file, `onaji.txt`: if the file says `on`, 二代目 pushes through the same secret and pre-push checks as 一代目; if it doesn't, nothing changes.
 
-I skipped the watcher's request to add read-only tasks for 二代目. 1166 says to start no work for other frames, and 1163 retires the router that hands out those tasks.
+Before 二代目 can push, three more things are needed:
+- **Claim step:** the real claim step from the shared queue has to be wired into the script.
+- **Hooks setting:** 二代目's copy of the game repo needs `core.hooksPath` set to `.githooks`.
+- **Missing files:** 二代目 has no CLAUDE.md, no hooks in its settings, and no copy of koushu-ops.
+
+The other parts of 1166 (the repo sync, and the hooks plus your one-line paste) are still being built.
 
 Still running:
-- **1166 builders:** 甲 is removing 二代目's script limits, 丙 is writing the hook install and the line for you to paste, and 丁 is syncing 二代目's repo copies. 乙, the shared queue, is now adding the two tiers.
-- **1156:** the panel check is rerunning on v388. If it passes, I push.
-- **1158:** the voice-file check against past git versions is still running.
+- **1156:** the panel check on v388.
+- **1158:** checking each changed voice file against its past git versions.
 
-**For you:** frame 1149 is still waiting. Type the settings command with `!` at the start, once I've stopped and the prompt is idle.
+Waiting on you:
+- **1149:** type the settings command with `!` at the start, after I've stopped and the prompt is idle.
