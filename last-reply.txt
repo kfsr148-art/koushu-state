@@ -1,6 +1,32 @@
-刻: 2026-12-28 18:00:55
-件名: 枠 1147：今：札
+刻: 2026-12-28 18:08:26
+件名: 枠 1147・1148：本人の手待ちで止まらない・置いて次へ・後で一覧（作法に一か所・1147 で飛ばした物を一覧の初めに）
 
-I still haven't started the four helpers the watcher asked for. The stop check asks for a written reason on the bridge when I don't start them, so I've added one: all four jobs are done, called off, or waiting their turn behind 1133. The bridge note also says this reminder will likely come back, because the job-ledger rows for 1127 and 1134 can't be closed with the ledger tool, and that this goes on frame 1147's final card.
+Frame 1148 is done except the push. The rule is written and the list is on the bridge; the commit is running detached.
 
-The third quick check of panel v386 (`static386c`) is still running. When it finishes, I'll read the result. If it passes, I'll copy the 5 panel files into the repo and push once, so releases can start again.
+**The rule.** It's in the first line of 「守る物」 in `CLAUDE.md`, as the frame asked. When something needs 本人's hands or answer:
+- Set that one item aside and move to other work.
+- Write one line in `~/.claude/oita-ichiran.md` and mark it "(人手待ち)" in the notes.
+- Put the list on the bridge when free.
+- Once 本人 does it, remove the line and continue that frame.
+- For deleting, permissions, sign-ins and the gate: set it aside and wait, never decide.
+
+I also pointed the old sentence in 作法27・29 at this line, so the rule isn't written twice.
+
+**The first list (on the bridge).** These are the items 1147 skipped:
+
+| Frame | What 本人 needs to do |
+|---|---|
+| 963 | After the 04:30 restart, say whether the on-screen keyboard came up |
+| 1057 | Watch one crash-and-recover test on the VAIO |
+| 1080 | Press the panel's dig button |
+| 1105 | Do the firewall screen step |
+| 1115 | OK the push to 三代目 (conditions 5 and 8), and check the 「休め」 button on the iPhone |
+| 1117 | The part of the frame that needs 本人's hands |
+
+For 1105 and 1117, my notes only said "screen work" and "needs 本人's hands". So those two lines point at the frame text instead of guessing.
+
+**Running now:**
+- The commit and push of `CLAUDE.md` (about 9 minutes, wait registered).
+- The third quick check of panel v386.
+
+When the push lands, I'll mark 1148 pushed on the bridge and write its card. Then back to 1147: if the panel check passed, push panel v386 so releases start again.
