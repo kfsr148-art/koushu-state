@@ -1,13 +1,6 @@
-刻: 2026-12-28 18:00:27
+刻: 2026-12-28 18:00:55
 件名: 枠 1147：今：札
 
-The watcher asked me to start four helpers, but each of those jobs is already done or called off, so I didn't start any:
+I still haven't started the four helpers the watcher asked for. The stop check asks for a written reason on the bridge when I don't start them, so I've added one: all four jobs are done, called off, or waiting their turn behind 1133. The bridge note also says this reminder will likely come back, because the job-ledger rows for 1127 and 1134 can't be closed with the ledger tool, and that this goes on frame 1147's final card.
 
-1. **1147 (job router and 二代目 script):** finished at 17:35 when I removed the 20-minute cap.
-2. **1127:** called off on 12-27.
-3. **1134:** nothing left; both mornings' runs went.
-4. **1137:** its file survey already came back (game parts 40, 70, 90 and `advice-tone-core.js`). By your order it comes after 1133.
-
-There are no helpers running, but work isn't idle: the third quick check of panel v386 (`static386c`) is still going. I've written down why I declined in the inbox.
-
-This reminder will probably keep coming. The watcher counts 1127 and 1134 as waiting because their job-ledger rows are still open, and the ledger tool can't close them. I'm not editing that file by hand, so it goes on frame 1147's final card as a leftover.
+The third quick check of panel v386 (`static386c`) is still running. When it finishes, I'll read the result. If it passes, I'll copy the 5 panel files into the repo and push once, so releases can start again.
