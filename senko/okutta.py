@@ -6,7 +6,7 @@
 言葉.txt は「1<TAB>時刻<TAB>本人の一言を丸ごと」。公開の置き場には置かない。
 数が全部0の時だけ、押すのに要る指紋を出す。"""
 import re, sys, os, json, hashlib, subprocess
-JUN = re.compile(r'の後|後に|後で|の前|前に|先に|より先|優先|一番先|次に|その次|待ち時間|済んだら|終わったら|済ませ|てから|順[：:]|の順|今すぐ|急ぎ')
+JUN = re.compile(r'の後|後に|後で|の前|前に|先に|より先|優先|一番先|次に|その次|待ち時間|済んだら|終わったら|済ませ|てから|順[：:]|の順|今すぐ|急ぎ|割り込')
 MOSI = re.compile(r'もし|場合|念のため|万一|万が一|備え|予備')
 KURI = re.compile(r'[一-龥々ァ-ヶー]{2,}|[A-Za-z]{2,}')
 def git(*a):
@@ -25,7 +25,7 @@ def mae(waku, koto):
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
     for l in open(waku, encoding='utf-8').read().splitlines():
         if not l.strip() or l.startswith('#'):
-            if JUN.search(l): ng('順', l)
+            if JUN.search(l) and not juno: ng('順', l)
             continue
         m = re.match(r'[-・ ]*(言(\d+)|事|無|済|守)[：: ](.*)', l)
         if not m: ng('隠し（札の無い行）', l); continue
