@@ -1,18 +1,19 @@
-刻: 2026-12-28 16:35:04
+刻: 2026-12-28 16:40:44
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-I removed the lock and started the v1653 commit, but it hasn't finished. Nothing is pushed yet.
+The v1653 commit is still running in the background; I'll be notified when it ends. Nothing is pushed yet.
 
-- **Lock:** I checked again that no git process was running before removing it. The file was still the same empty one from 05:18.
-- **Commit:** I'm committing only the v1653 files, named one by one. Other changed files in the tree, such as `report-latest.md` and `status.md`, belong to other work. The commit has been running in the background for over a minute, probably the hook that rebuilds and checks the parts. I'm waiting for it to end and not starting any other git meanwhile. When it lands I push, then read the cloud's fast check before reporting.
-- **996:** its features are already in the panel: job count and free memory since v371, and the re-ring button since v378. But its card still records a failed check: "先に" doesn't work for frames waiting in the inbox. I found no record of that being fixed, so I'll fix it as part of the panel frames. This is on the bridge.
-- **Still running:** two helpers, one judging whether the new seesaw covers 1122, 1081 and 1138, one drafting 1133's second version in a copy.
+- **New helper:** I gave the "先に" gap left in 996 to an opus helper. It is to find why 先に doesn't act on frames waiting in the inbox, reproduce that with fake values, and draft a fix in `~\.claude\local-only\w996-saki`. It touches neither the live scripts nor the repo.
+- **Inbox:** both new lines are handled.
+  - I didn't add papers to 二代目's queue. The read-only work right now reads files on this machine, which 二代目 can't reach.
+  - The helper-wake request is covered by the new 996 helper.
+- **Also running:** whether the new seesaw covers 1122, 1081 and 1138, and 1133's second version in a copy.
 
 残り
 1. Finish the v1653 commit, push it, and read the cloud check.
 2. 二代目: once 本人 sends the bridge line to 二代目's window, read `kekka/ireru11.md`. When a real job over 20 minutes finishes there, lift the 20-minute cap.
 3. 後:
-   - Take the two helpers' results.
-   - Fix the "先に" gap left in 996.
+   - Take the three helpers' results.
+   - Put the 996 fix in.
    - Run 1133's remaining versions, the other panel frames, 1132 and 1137.
 4. Card for 枠 1147. 枠 1111's card is still set aside.
