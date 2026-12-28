@@ -9,6 +9,6 @@ rl: s % sr  w 2%
 fable: 0% リセット 1/4 20:00（API 21:44）
 card: 12/28 21:22:51 🪟 止まっとるかも：枠 1147・1148・1… / 止まっとるかも：枠 1147・1148・1149・1150・1151・1152・1153・1154・…
 ura: 下請け1本動作中（1166 丁: sync n…）／直近 22:12 1166 lock: o… 終、21:55 Draft 1163: … 終、21:52 1166 甲: nida… 終／雲 走り0・直近 21:09 通しの確かめ（枠 1074） 成功、21:05 公開の後の試し 成功、20:51 雲で回す 成功
-reply: 2026-12-28 22:15:26 枠 1166：二代目を一代目と同じにする（最優先）
-replyBody: The top-priority lock is now live on 一代目 (since 22:13). While frame 1166 is open, any helper request that doesn't name 1166 is refused. I tested it for real: a read-only helper for frame 1158 was bloc
+reply: 2026-12-28 22:17:28 枠 1166：二代目を一代目と同じにする（最優先）
+replyBody: The read-only check for frame 1158 (the ~29,000 leftover voice file changes) has finished: - **Voice files:** all 29,056 changed voice files match an earlier git version, so none of them is new conten
 wait: 8
