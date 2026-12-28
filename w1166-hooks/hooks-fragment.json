@@ -1,0 +1,28 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "Bash|PowerShell",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node",
+          "args": ["{{HOME}}/.claude/hooks-w1166/block-wait.js"],
+          "timeout": 10,
+          "statusMessage": "wait-command gate"
+        }
+      ]
+    },
+    {
+      "matcher": "Grep",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node",
+          "args": ["{{HOME}}/.claude/hooks-w1166/grep-gate.js"],
+          "timeout": 10,
+          "statusMessage": "wide Grep gate"
+        }
+      ]
+    }
+  ]
+}
