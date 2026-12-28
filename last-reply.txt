@@ -1,20 +1,26 @@
-刻: 2026-12-28 21:03:18
+刻: 2026-12-28 21:22:13
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-New frames 1163 and its add-ons 1, 2 and 3 tell me to make 二代目 work exactly like 一代目 and retire the router that splits work between them (the "seesaw"). Add-on 3 marks it urgent, so it jumped ahead. A worker is drafting it in a copy; nothing live has changed yet.
+**v1655 is live:** the public `ver.txt` returns 1655, and the check and publish runs passed.
 
-Plan for 1163:
-- **二代目 gets the same checks 一代目 has:** the gate, the secrets check, and the checks before every push. None are looser.
-- **No router:** each machine picks frames itself, and a shared claim stops both machines taking the same frame or editing the same file at once.
-- **Order:** the router's 3-minute scheduled task is switched off (not deleted) only after 二代目 has picked up and finished one frame on its own. 二代目's five read-only limits come off in the same way, only after its checks are running.
-- **Restarts:** the 30-minute stall restart and 1153's slowness restart stay.
+**1157 (one sender for the window's wake-up keys) is installed and switched on as of 21:15.**
+- There were five places sending `next` to this window, not three. Only one sends now; the other four just add a reason to a shared queue.
+- Every existing guard is kept, and 28 tests with made-up inputs passed.
+- The watcher was restarted at 21:14 to load the new files, with backups taken first.
+- To undo, write `off` in `wake-one.txt`. I'll remove the old send paths only after a real wake-up shows up in `wake.log`.
+- Trade-off: a wake can now be up to about 60 seconds late.
 
-**v1655 is pushed** (commit `f0cd5b61f0`); 1163 add-on 3 said not to cut this push. The cloud check and publish run is still going. Public `ver.txt` still shows 1653, so I'm waiting for that run before calling it published.
+**1156 (panel v388) is in the repo but not pushed.** The pre-push panel check failed 8 items, none a real bug:
+- 6 are old tests expecting fixed problems to stay listed, which 1156 now hides on purpose.
+- 1 test has version 386 hard-coded.
+- 1 is a known false alarm from Windows line endings.
 
-**1158 count has started:** the ~35,700 leftover changes are being counted (read-only), with a wait registered so I'm woken when it finishes.
+The builder is updating those tests; then I push.
 
-**1153 (restart on sustained slowness):** with the 10-minute gap rule, a replay over the real logs since 12-27 fires once, at 12-27 11:26 (31 minutes at 21% speed). All 15 tests pass and a run takes about 6 s. The second independent review is running; it goes in only if that passes.
+**1158 (the leftover changes):** 29,067 changed files: 29,056 modified voice files, 1 deleted voice file and 10 other files. There's 506 GB free. A read-only script is now checking each voice file against every past git version. Only files that match exactly will be put back, 500 at a time.
 
-**Also running:** 1157 (one sender for the window's wake-up keys) and 1156 (the slimmer panel, which goes in now that the push is done).
+**1153 (restart when slow):** the second review passed all the logic but failed the evidence. The tests that should never fire passed no matter what, and the real boot-record path was never run. The builder is redoing both; it stays uninstalled until then.
 
-**Waiting on you (1149):** type the settings command with `!` at the start, after I've stopped and the prompt is idle.
+**1163 and 1164 (二代目 works like 一代目):** the shared-queue rule is set and passed to the 1163 builder. One shared queue; system frames go to the top; a free machine takes the top item and marks it, and the other machine skips marked items.
+
+**Waiting on you:** frame 1149 needs you to type the settings command with `!` at the start, after I've stopped and the prompt is idle.
