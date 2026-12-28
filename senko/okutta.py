@@ -4,7 +4,7 @@
 作る: python3 okutta.py tsukuru 枠番号 足し "件" 枠.md （控えと比べ表を、枠の印どおりに並べて作る。前の枠の行も自分で足す）
 後: python3 okutta.py ato "2026-12-28 20:11"
 印（速さ＝仕組み・上／その他＝下）は tsukuru が題から決めて枠に書き込む。人が付けたり変えたりすると送れない。
-枠.md は一行ごとに頭へ札を付ける： 言1=本人の言葉1番の頼み / 事=見た事実 / 無=やらない事 / 済=済みの条件 / 守=無いと壊れる物（「壊れる：訳」を書く）
+枠.md は一行ごとに頭へ札を付ける： 言1=本人の言葉1番の頼み / 事=見た事実 / 無=やらない事 / 済=済みの条件 / 守=無いと壊れる物（「壊れる：訳」を書く） / 終=終わりの形（「本人の手はN回。…が動く」・必ず一本）
 言葉.txt は「1<TAB>時刻<TAB>本人の一言を丸ごと」。公開の置き場には置かない。
 数が全部0の時だけ、押すのに要る指紋を出す。"""
 import re, sys, os, json, hashlib, subprocess
@@ -88,7 +88,7 @@ def mae(waku, koto):
         if not l.strip() or l.startswith('#'):
             if JUN.search(l) and not juno: ng('順', l)
             continue
-        m = re.match(r'[-・ ]*(言(\d+)|事|無|済|守)[：: ](.*)', l)
+        m = re.match(r'[-・ ]*(言(\d+)|事|無|済|守|終)[：: ](.*)', l)
         if not m: ng('隠し（札の無い行）', l); continue
         tag, n, s = m[1], m[2], m[3]; ji += len(s)
         if n:
@@ -102,6 +102,11 @@ def mae(waku, koto):
         if tag != '守' and set(JUN.findall(s)) - kju: ng('順', l)
         if MOSI.search(s) and not (n and MOSI.search(K[n])): ng('もし', l)
         if tag == '守': print('見る（守）：', s)
+    # 終わりの形：全部済んだ時に、本人の手が何回で、何が動いているか。部品が出来ただけの書き方は通さない
+    ow = re.findall(r'^[-・ ]*終[：: ](.*)$', open(waku, encoding='utf-8').read(), re.M)
+    if len(ow) != 1: ng('終わりの形', f'「終：」の行が {len(ow)} 本（一本だけ書く）')
+    elif not re.search(r'本人の手は\d+回', ow[0]) or not re.search(r'(動く|動いている|使える|見える|聞ける|仕上げる|出る)[。]?$', ow[0]): ng('終わりの形', '「本人の手はN回」と、最後に動く物が書いていない ' + ow[0])
+    elif shi == '最優先' and int(re.search(r'本人の手は(\d+)回', ow[0])[1]) > 1: ng('終わりの形', '最優先は本人の手を一回までに、一つにまとめる ' + ow[0])
     for n, c in tsukai.items():
         if c > 1: ng('使い回し', f'言{n} を {c} 回')
     if not tsukai: ng('言葉', '本人の頼みの行が無い')
