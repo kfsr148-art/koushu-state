@@ -1,13 +1,11 @@
-刻: 2026-12-28 17:53:12
+刻: 2026-12-28 17:58:41
 件名: 枠 1147：今：札
 
-The panel fix isn't in the repo yet: its first quick check failed, and I'm running it again.
+The second quick check of panel v386 crashed partway through, so I'm running it a third time. The panel fix is still not in the repo, and v1653 is still not public.
 
-None of the 4 failures came from the fix. They came from the scratch copy the check ran in:
+- **What passed this time:** the three test scripts I'd added (20 and 35 items).
+- **What crashed it:** the scratch copy was also missing `panel-view.js`, which `panel-check.js` needs. So none of the checks after that point ran. It's a gap in the copy, not something the fix broke.
+- **What I changed:** I copied in all 54 top-level repo files the copy lacked, without touching the 5 changed panel files. I also confirmed nothing else `panel-check.js` reads is missing.
+- **Third run:** `static386c`, about 8 minutes, wait registered. The inbox is empty.
 
-- **3 failures:** the copy was missing three test scripts that exist in the repo.
-- **1 failure** (game and panel send and read channels differ): the copy's game file had Windows line endings. git stores that file with LF, so the cloud sees LF and this check passes there.
-
-I added the missing scripts and the modules they load, converted the copy's game file to LF, and started the quick check again (`static386b`, about 8 minutes, wait registered). The inbox is empty. I didn't add papers for 二代目, because this work is in files it can't read. The helper writing v1655 is still running.
-
-If the second run passes, I copy the 5 panel files into the repo, commit and push once, and watch the cloud check. Once the public panel shows 386 and the game's `ver.txt` shows 1653, I go on to v1654.
+If it passes, I copy the 5 panel files into the repo, commit and push once, and watch the cloud release check. After that: confirm v1653 is public, then put in v1654 and v1655.
