@@ -1,16 +1,32 @@
-刻: 2026-12-28 16:06:55
+刻: 2026-12-28 16:16:01
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-The returns from the three finished helpers are all used:
-- the 33-frame list, which became the order on the bridge;
-- the `ireru11` paper, now on 二代目's branch;
-- the done-check, whose 9 finished frames went on the bridge.
+The first 1133 version (v1653) is in the game repo's working tree and passes the checks, but I can't commit it. A git lock file left over from 05:18 this morning is blocking every commit.
 
-I've marked all three as handled.
+**Decision needed:** may I delete that lock file? No git process is running. On 12-26 a lock like this was removed only after you said so, so I've left it alone. The question is at the top of the bridge.
 
-The card for 枠 1147 is the last step. It waits until 後 is finished. Two read-only helpers are still running: one is reading the logs for the half-done frames, the other is listing the files 1132 and 1133 touch.
+**1133, v1653 (探偵の帳面):**
+- I checked that the live game was still v1652 and identical to the copy the draft was built on.
+- I copied in the three parts and `ver.txt` and rebuilt the single file. The result is byte-identical to the draft.
+- All 7 scripts pass the syntax check, and the version is 1653 in all three places.
+- I re-extracted the game lines: no tone mix-ups.
+- Once the lock is gone, I commit and push in one go and read the cloud check's result before reporting. It still needs a look on a real iPhone at five reload points listed in the draft.
+
+**Other progress on 後:**
+- Three more frames are closed out from their logs: 1134, 1082 and 1084.
+  - 1134: the morning new-video run went both days, and 12-28 handed 6 videos to the cloud on its own.
+  - 1082: the videos now get handed to the cloud on their own, so it counts as done.
+  - 1084: nothing is showing red now, though I couldn't find when it cleared.
+- Two helpers are running, both read-only:
+  - one judges whether the new seesaw already covers 1122, 1081 and 1138;
+  - the other reads the logs behind the leftovers of 1111, 1077, 1039 and 1089.
+- The inbox is empty.
+
+**Decision for 本人**
+1. May I delete the stale lock file in the game repo (`.git/index.lock`, from 05:18 today) so v1653 can be committed?
+2. Send the one line on the bridge to 二代目's window. Then I read `kekka/ireru11.md`, wait for a real job over 20 minutes to finish there, and lift the 20-minute cap.
 
 残り
-1. 本人 sends the one line to 二代目's window. Then I read `kekka/ireru11.md`, wait for a real job over 20 minutes to finish there, and lift the 20-minute cap.
-2. 後: take the two helpers' results, finish the half-done frames, then run 1133, the panel frames, 1132 and 1137.
+1. Commit and push v1653 once the lock is cleared, then read the cloud check.
+2. 後: take the two helpers' results and finish the half-done frames. Then run 1133's second and third versions, the panel frames, 1132 and 1137.
 3. Card for 枠 1147. 枠 1111's card is still set aside.
