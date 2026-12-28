@@ -1,14 +1,14 @@
-stat: 待ち
-head: 待機中、、、。
+stat: 作業中
+head: 作業中、、、。
 subj: 枠 1166：二代目を一代目と同じにする（最優先）
 sNow: 入れる 一代目に kakari・push-mine・錠を入れる (5/7)
 mikomi: 42分 開始 12/28 21:23 書いた 12/28 22:05 終わり 12/28 22:43
 omoteEnd: 22:43 (今の仕事 残り2段（始まり 21:23・見込み 42分（22:05 に書いた））・順番待ち 7件はまだ始めていないので見込みに入れない（参考：一件 60.7分＝直近24時間の2枠の中央値・合図2件は数えない）・見込みと実測の比 1.39（直…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 153本の中央値）・雲 0本)
-rl: s % sr  w 2%
-fable: 0% リセット 1/4 20:00（API 12/28 22:54）
+uraEnd: 01:14 (下請け 0本（1本 15分＝直近24時間 153本の中央値）・雲 2本（流れごと：雲で回す 7.1分＝直近7日 5本の中央値、自動検査と配信 6.6分＝直近7日 5本の中央値）)
+rl: s % sr  w 4%
+fable: 0% リセット 1/4 20:00（API 01:08）
 card: 12/29 01:00:05 ⏳ 命令が長く回っています（119分） / 命令：Bash「cd ~/.claude && D=~/AppData/Local/Temp/cla…
-ura: 下請け動作0／直近 12/28 22:24 1166 丁: sync… 終、12/28 22:12 1166 lock: o… 終、12/28 21:55 Draft 1163: … 終／雲 走り0・直近 00:42 通しの確かめ（枠 1074） 成功、00:38 公開の後の試し 成功、00:06 通しの確かめ（枠 1…
+ura: 下請け動作0／直近 12/28 22:24 1166 丁: sync… 終、12/28 22:12 1166 lock: o… 終、12/28 21:55 Draft 1163: … 終／雲 雲で回す 走行中（01:07〜）・自動検査と配信 走行中（01:07〜）・直近 00:42 通しの確かめ（枠 1074） 成功、…
 reply: 2026-12-28 22:57:16 枠 1166：二代目を一代目と同じにする（最優先）
-replyBody: The reason for not starting the 22:55 helpers is already on the bridge, in the 窓 22:5x note: while frame 1166 is open, the top-priority lock holds back work for other frames. The panel v388 update for
+replyBody: The reason for not starting the 22:55 helpers is already on the bridge, in the 窓 22:5x note: while frame 1166 is open, the top-priority lock holds back work for other frames. The panel v388 upda
 wait: 9
