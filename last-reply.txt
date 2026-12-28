@@ -1,17 +1,11 @@
-刻: 2026-12-28 19:55:19
+刻: 2026-12-28 19:56:35
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158：作業場の約35,700本を片付ける ほか
 
-Status, 19:5x — still working:
+Two finished-helper lines in the inbox (1153's slowness trigger, 1155's lock cleanup) are marked done; both results were already handled.
 
-- **1158 (top priority, the ~35,700 leftover changes):** taken first. Counting them is read-only, but `git status` can briefly lock the repo, so the count starts after the v1655 rebase-and-push finishes. Replacing files comes after that.
-- **v1655:** the first push was refused because GitHub had one newer commit (a post-publish report). It's being rebased onto it and pushed again.
-- **1151 is done on both machines:**
-  - 二代目 installed its side at 19:40 (kekka/ireru12.md).
-  - I've now put the router change into 一代目: a backup is kept, `node --check` passed, and the change matched the four reviewed edits.
-  - Still to do: route one real draft to 二代目 and read what comes back.
-- **1153:** the slowness restart is built in a copy, and all 8 dry-run tests passed. Replaying the real logs, it would have fired once (12-27 11:26). It goes in after 1158, 1156 and 1155, per 1158's order.
-- **1155:** the lock-clearing step is built and tested in a copy (14 passed, 1 note). With your OK it goes into the watcher after 1156, because both change the same watcher file.
-- **1156** (lighter panel data, plus the reset date) and **1159** (don't block shelf jobs when the 5-hour figure is missing) are being drafted by workers in copies.
-- **1157** (merge the three window-waking jobs into one) and **1154** come after those.
+Still running:
+- **v1655:** the push is still rebasing onto the one newer GitHub commit (a post-publish report). Its wait is registered.
+- **1158:** counting the leftover changes starts once that push finishes.
+- **1156 and 1159:** workers are drafting them in copies.
 
-Still waiting on you: **1149** — run the settings command here with `!` in front.
+Waiting on you: **1149** — run the settings command here with `!` in front.
