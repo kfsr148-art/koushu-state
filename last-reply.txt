@@ -1,15 +1,17 @@
-刻: 2026-12-28 19:31:41
+刻: 2026-12-28 19:44:34
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155：古い錠を自分で片付ける（入れるのは本人の一行の後）
 
-The 5 new inbox items are done and marked. Still running:
+The 1149 setting is **not in**, so the command you ran in the other window didn't reach this file.
 
-- **Game v1655 (frame 1133):** the build-and-push script. Its wait is registered, and the cloud check follows the push.
-- **1153 (restart when slow):** a worker is building it in a copy, with dry-run tests only.
-- **1155 (stale lock files):** a worker is drafting it in a copy. Putting it into the watcher waits for your 「入れてよい」 under 1155 on the bridge.
+- `~\.claude\settings.json` was last changed 12-24 01:53, and it has no `skillOverrides` key.
+- The command saves a backup (`settings.json.backup-w1149`) before writing, and that backup doesn't exist either. So it never ran against this file. It may have errored out, or it ran as another user whose home folder is different. Its output would show which.
 
-I'll pick each up when it finishes.
+The simplest fix is to run the same command here, starting with `!`, so its output lands in this conversation. Then I'll read the file again. I still won't write that file myself (frame 1050 refusal, and the 守る物 rule).
 
-Still waiting on you:
-1. **1151:** paste 「枝 nidaime の根の ireru12.md を読んで、段 0 から順にして」 into 二代目's window.
-2. **1149:** run the settings command yourself with a `!` prefix.
-3. **1155:** write 「入れてよい」 under it on the bridge if you want the lock-clearing step installed.
+**1155:** your OK is recorded on the bridge, and the item is off the set-aside list. When the worker's draft comes back, I'll check it and then put the lock-clearing step into the watcher.
+
+Still running:
+- Game v1655 being built and pushed.
+- 1153 (slowness restart) being built in a copy.
+- 1155 being drafted in a copy.
+- 二代目 paper 0306.
