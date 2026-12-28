@@ -1,11 +1,13 @@
-刻: 2026-12-28 17:58:41
+刻: 2026-12-28 18:00:27
 件名: 枠 1147：今：札
 
-The second quick check of panel v386 crashed partway through, so I'm running it a third time. The panel fix is still not in the repo, and v1653 is still not public.
+The watcher asked me to start four helpers, but each of those jobs is already done or called off, so I didn't start any:
 
-- **What passed this time:** the three test scripts I'd added (20 and 35 items).
-- **What crashed it:** the scratch copy was also missing `panel-view.js`, which `panel-check.js` needs. So none of the checks after that point ran. It's a gap in the copy, not something the fix broke.
-- **What I changed:** I copied in all 54 top-level repo files the copy lacked, without touching the 5 changed panel files. I also confirmed nothing else `panel-check.js` reads is missing.
-- **Third run:** `static386c`, about 8 minutes, wait registered. The inbox is empty.
+1. **1147 (job router and 二代目 script):** finished at 17:35 when I removed the 20-minute cap.
+2. **1127:** called off on 12-27.
+3. **1134:** nothing left; both mornings' runs went.
+4. **1137:** its file survey already came back (game parts 40, 70, 90 and `advice-tone-core.js`). By your order it comes after 1133.
 
-If it passes, I copy the 5 panel files into the repo, commit and push once, and watch the cloud release check. After that: confirm v1653 is public, then put in v1654 and v1655.
+There are no helpers running, but work isn't idle: the third quick check of panel v386 (`static386c`) is still going. I've written down why I declined in the inbox.
+
+This reminder will probably keep coming. The watcher counts 1127 and 1134 as waiting because their job-ledger rows are still open, and the ledger tool can't close them. I'm not editing that file by hand, so it goes on frame 1147's final card as a leftover.
