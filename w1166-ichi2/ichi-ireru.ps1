@@ -196,6 +196,23 @@ else {
   [void]$added.Add('onaji.txt'); Say '5) onaji.txt: written (on)'
 }
 
+# ---- 5b) can git on this machine reach the private repo (= is git signed in, so that a push can work)? ----
+#   Only when it can not, and gh is already signed in: gh auth setup-git (gh's own official way: git asks the
+#   gh that is already signed in). No new sign-in, no token is read or printed. Nothing is done when git works.
+$env:GIT_TERMINAL_PROMPT = '0'; $env:GCM_INTERACTIVE = 'never'
+$opsU = $(if ($OpsUrl) { $OpsUrl } else { 'https://github.com/kfsr148-art/koushu-ops.git' })
+function Test-GitAuth { $ErrorActionPreference = 'Continue'; $null = & git ls-remote $opsU HEAD 2>&1; return ($LASTEXITCODE -eq 0) }
+$gitAuth = Test-GitAuth
+if ($gitAuth) { Say '5b) git sign-in: ok (already)' }
+else {
+  $ErrorActionPreference = 'Continue'
+  $null = & gh auth status --hostname github.com 2>&1; $ghOk = ($LASTEXITCODE -eq 0)
+  if ($ghOk) { $null = & gh auth setup-git --hostname github.com 2>&1; $gitAuth = Test-GitAuth }
+  $ErrorActionPreference = 'Stop'
+  if ($gitAuth) { [void]$added.Add('git uses the gh sign-in'); Say '5b) git sign-in: ok now (git uses the gh that was already signed in)' }
+  else { Say ('5b) git sign-in: NOT ok (gh signed in: ' + $ghOk + '). A push from this machine will not work yet.') }
+}
+
 # ---- 6) repos ----
 Say '6) repos (tei-soroe.ps1)'
 $ta = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $got['tei-soroe.ps1'], '-Base', $Base, '-GitSec', '1800')   # 35,000 voice files: 55 s is too short
@@ -217,6 +234,7 @@ Say ('added or changed: ' + $(if ($added.Count) { $added -join ', ' } else { 'no
 Say ('repos: ' + $repoState)
 $onNow = (Test-Path -LiteralPath $on) -and (([IO.File]::ReadAllText($on)).Trim() -ceq 'on')
 Say ('onaji on: ' + $onNow)
+Say ('git sign-in: ' + $gitAuth)
 Say 'kakari narabi:'
 $kj = Join-Path $claude 'kakari.js'
 try {
