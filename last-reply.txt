@@ -1,14 +1,18 @@
-刻: 2026-12-28 20:39:56
+刻: 2026-12-28 20:45:18
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-I've dealt with the watcher's message that a helper had dropped to one: a new worker is now drafting frame 1157 in a copy. 1157 merges the three jobs that send "wake" keys to this window into a single sender, keeping all current safety checks.
+Frame 1153 (restarting this PC when it stays slow) is still not installed, and the 04:30 morning restart stays on.
 
-The other five waiting frames the watcher listed still have their reasons on the bridge for not going to a helper. The 1153 review it also reported was already handled.
+The builder fixed all five problems from the review: boot and resume times now come from Windows power records, gaps are measured between log rows, the other machine's restart time is read correctly, timing was measured, and the dry run logs both checks. All 14 tests pass.
+
+But my rule for gaps between log rows was too strict. It cut a slow run at any gap over 60 seconds, so the trigger would never fire. Replayed on the real logs, even the slow stretch on 12-27 at 11:26 didn't trigger it.
+
+I've changed that rule to cut a run only at a gap of more than 10 minutes. The longest normal step in the logs is 246 seconds, and sleep is already caught by the power records. The builder is rerunning the tests and the replay on the logs. Then the change gets a second independent review before it goes in.
 
 Still running:
-- **v1655:** the merge-and-push. It's slow because of the uncommitted files in the work folder.
-- **1158:** counting those leftover changes starts after the push.
-- **1153:** the builder is fixing the problems the review found.
-- **1156:** the panel draft goes in after the push.
+- **v1655:** merging and pushing the game.
+- **1158:** counting the ~35,700 leftover changes starts after that push.
+- **1157:** drafting the single sender for wake keys.
+- **1156:** the slimmer panel goes in after the v1655 push.
 
-**Waiting on you:** frame 1149 needs you to type the settings command with `!` at the start, once I've stopped and the prompt is idle.
+Waiting on you: **1149** — type the settings command with `!` at the start, after I've stopped and the prompt is idle.
