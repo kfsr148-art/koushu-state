@@ -1,6 +1,6 @@
 #!/bin/bash
 # 二つの錠の試し：見た物の錠・貼る一行の錠
-cd "$(dirname "$0")/.."; D=$(mktemp -d); export OKUTTA_TAMESHI=$D/t.tsv OKUTTA_TOME=$D/tome.txt OKUTTA_HATTA=$D/hatta.txt; n=0; b=0
+cd "$(dirname "$0")/.."; D=$(mktemp -d); export OKUTTA_TAMESHI=$D/t.tsv OKUTTA_TOME=$D/tome.txt OKUTTA_HATTA=$D/hatta.txt OKUTTA_HAZUSHI=$D/hz.tsv OKUTTA_TOMELOG=$D/tl.tsv OKUTTA_JOU=$D/jou.tsv OKUTTA_GOTOME=$D/go.tsv; n=0; b=0
 k(){ n=$((n+1)); w=$1; na=$2; shift 2; "$@" >$D/o 2>&1; c=$?; [ $c = $w ] && echo "ok  $na" || { b=$((b+1)); echo "NG  $na ($c)"; cat $D/o; }; }
 p(){ printf '# 紙\n%s\n' "$1" > $D/p.md; }
 p '直す'; k 1 '見た物が無い紙は止まる' python3 okutta.py kami $D/p.md
@@ -60,4 +60,21 @@ k 0 '見られない物だけ頼める' python3 okutta.py tanomu '見て' false
 u(){ python3 okutta.py mae $1 kotoba-1166-3.txt | grep -c '^見届け'; }
 grep -v '済' waku-1166-3.md > $D/w.md; echo '- 済：貼る一行を橋に書いた刻' >> $D/w.md; [ $(u $D/w.md) = 1 ] && echo 'ok  見届けの無い枠は止まる' || { echo NG4; b=$((b+1)); }
 echo '- 済：二代目が一つ仕上げたのを記録で見た刻' >> $D/w.md; [ $(u $D/w.md) = 0 ] && echo 'ok  見届けがあれば通る' || { echo NG5; b=$((b+1)); }
+g(){ python3 okutta.py mae $D/w.md kotoba-1166-3.txt | grep -c "^$1"; }; e(){ [ "$2" = "$3" ] && echo "ok  $1" || { echo "NG  $1 ($2)"; b=$((b+1)); }; }
+cp waku-1166-3.md $D/w.md; e '急かしの無い最優先は通る' $(g 急かしている) 0
+echo '- 事：今すぐやる' >> $D/w.md; e '今すぐと書いた最優先は止まる' $(g 急かしている) 1
+grep -q '急かしている' $D/tl.tsv; e '止めたのが控えに残る' $? 0
+k 1 '訳の無い解除はできない' python3 okutta.py hazusu 急かしている ''
+k 0 '訳があれば外せる' python3 okutta.py hazusu 急かしている '試し'
+e '外した錠は効かない' $(g 急かしている) 0
+k 1 '外した錠は二度書かない' python3 okutta.py hazusu 急かしている 'また'
+k 1 '前の枠を止める錠は入らない' python3 okutta.py jou 広すぎ 全部 '二代目' '訳' '- 事：二代目'
+k 1 '悪い行を止められない錠は入らない' python3 okutta.py jou 空振り 全部 'zzz' '訳' '- 事：qqq'
+k 0 '新しい形の錠が入る' python3 okutta.py jou 丸投げ 全部 'あとはよろしく' '中身を書かない' '- 事：あとはよろしく'
+echo '- 事：あとはよろしく' >> $D/w.md; e '新しい錠が効く' $(g 丸投げ) 1
+k 0 '誤って止めた一回目' python3 okutta.py gotome 丸投げ 2001 '要る字だった'; e '一回では外れない' $(g 丸投げ) 1
+k 0 '誤って止めた二回目' python3 okutta.py gotome 丸投げ 2002 '要る字だった'; e '二回で自動で外れる' $(g 丸投げ) 0
+k 1 '外した錠は同じ名で掛け直せない' python3 okutta.py jou 丸投げ 全部 'あとはよろしくね' '訳' '- 事：あとはよろしくね'
+k 1 '名を変えても同じ形は掛け直せない' python3 okutta.py jou 丸投げ2 全部 'あとはよろしく' '訳' '- 事：あとはよろしく'
+python3 okutta.py gotome 見届け 2001 a >/dev/null; python3 okutta.py gotome 見届け 2002 a >/dev/null; grep -q '見届け' $D/hz.tsv; e '本人が決めた錠は自動で外れない' $? 1
 echo "$n 本・外れ $b"; exit $b
