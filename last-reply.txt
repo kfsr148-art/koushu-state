@@ -1,13 +1,13 @@
-刻: 2026-12-28 17:46:26
+刻: 2026-12-28 17:53:12
 件名: 枠 1147：今：札
 
-Frame 1147's final card can't go out until the remaining-frames part (後) finishes, so I marked the card step as waiting (`[雲]`).
+The panel fix isn't in the repo yet: its first quick check failed, and I'm running it again.
 
-- **Ledger:** I updated the cap-removal step with what happened. The cap came off at 17:35, after test paper 0305 finished on 二代目. The 60-minute limit itself is still untested.
-- **Inbox:** this reminder came because one helper finished. It was the panel fix; I've used its result and its check is running now. I didn't start a new helper, because none of the waiting frames can go yet:
-  - 1127 is called off.
-  - 1134 has nothing left.
-  - 1132 and 1137 wait for 1133, in your order.
-- **Running:** the quick panel check on the v386 copy, and the helper writing v1655.
+None of the 4 failures came from the fix. They came from the scratch copy the check ran in:
 
-When the quick check finishes, I'll copy in the panel fix and push it if it passed, or fix the copy first if it failed.
+- **3 failures:** the copy was missing three test scripts that exist in the repo.
+- **1 failure** (game and panel send and read channels differ): the copy's game file had Windows line endings. git stores that file with LF, so the cloud sees LF and this check passes there.
+
+I added the missing scripts and the modules they load, converted the copy's game file to LF, and started the quick check again (`static386b`, about 8 minutes, wait registered). The inbox is empty. I didn't add papers for 二代目, because this work is in files it can't read. The helper writing v1655 is still running.
+
+If the second run passes, I copy the 5 panel files into the repo, commit and push once, and watch the cloud check. Once the public panel shows 386 and the game's `ver.txt` shows 1653, I go on to v1654.
