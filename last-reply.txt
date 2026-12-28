@@ -1,14 +1,19 @@
-刻: 2026-12-28 15:37:54
+刻: 2026-12-28 15:51:04
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-The paper for step 二 isn't written yet. The worker drafting it stopped because the copy of 二代目's runner script it found doesn't match what 二代目 actually runs.
+Both parts of 二 that I can do are finished. 二 now waits for 本人 to send one line to 二代目.
 
-- **What it found:** the copy at the top of the nidaime branch is 1,090 lines, and only 2 of the 9 line numbers 二代目 quoted line up with it. The other copy on that branch, `nidaime-shigoto-w1111.ps1` (1,492 lines), matches all 9.
-- **What I decided:** the paper is based on the w1111 copy. Its first step checks the script on 二代目 against that copy's SHA256. If they differ, it changes nothing and writes the value it found to `kekka/ireru11.md`.
-- **Now:** I've sent the worker back to write `ireru11.md`, the edited script, the diff and the one line 本人 sends to 二代目, all in the scratchpad. The completion notice that just came in is from its first, stopped run. The second run is still working, and nothing has been pushed.
+- **二 is ready:** the paper `ireru11.md` and the edited runner script are on the nidaime branch. The diff is exactly the 7 intended lines, and the script's hash on the branch matches what the paper expects.
+  - The paper first checks 二代目's current runner against the expected hash. If anything differs, it changes nothing and stops.
+  - The paste line for 本人 is on the bridge: `枝 nidaime の根の ireru11.md を読んで、段 0 から順にして`.
+- **20-minute cap:** it stays in furiwake for now. It comes off only after 本人 sends the line and a real job over 20 minutes finishes on 二代目.
+- **後:** the numbered order is on the bridge, 28 frames in all.
+  - Speed and job-count frames come first, then the other non-game work, then 本体 (ミシシッピー first, mahjong last).
+  - Five need 本人's hands or the real machine and go to the end: 963, 1057, 1080, 1105, 1117.
+  - A read-only helper is now checking which of the first 18 are already done, so finished ones are skipped rather than redone.
+- **Not started:** I didn't add the extra 二代目 papers or start the other frames the watcher asked for. 足し1 says to finish 1147 first.
 
 残り
-1. Review the worker's paper and edited script, push them to the nidaime branch, and put the one line 本人 sends on the bridge.
-2. After 本人 sends it, confirm a job over 20 minutes runs to the end on 二代目, then lift the 20-minute cap in furiwake.
-3. 後: check the 33-frame list, put it in order on the bridge, and work through it.
-4. Card for 枠 1147. 枠 1111's card is still set aside.
+1. 本人 sends the one line to 二代目's window. Then I read `kekka/ireru11.md`, wait for a real job over 20 minutes to finish there, and lift the 20-minute cap.
+2. 後: take the helper's done-check, then run the 28 frames in the bridge order, one line on the bridge per finished frame.
+3. Card for 枠 1147. 枠 1111's card is still set aside.
