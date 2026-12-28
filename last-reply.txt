@@ -1,22 +1,13 @@
-刻: 2026-12-28 12:28:02
+刻: 2026-12-28 12:32:20
 件名: 枠 1144：シーソーの仕上げ（上限待ちでも再起動・戻らなければ相手が印の直しを送る）
 
-I ran the test you added to 枠 1144 (足し3), but it isn't finished: the second machine's guard refused the test paper. You need to paste one line on the second machine and clear one stale lock file.
+作業中です（VAIO 12:3x）。
 
-**How far the test got**
-- **First machine side:** at 12:15:03 I broke the mark in a separate test copy on the VAIO, setting both refs to forty zeros. It's waiting for the second machine to send a fix. Neither fix message existed beforehand, so the test started clean.
-- **Second machine side:** at 12:15:51 I put paper `shigoto/1750` on the nidaime branch. At 12:17 the second machine refused it on a word match. The mark files sit under `.git`, so the paper can't avoid the word "git". The second machine broke nothing.
-- 足し3 says not to reword a paper to get past the guard, so I didn't. The real koushu-state repo, the scheduled tasks and the repair script are untouched.
+- 枠 1137：触る書き物の見立てを下請け（sonnet・読むだけ）に渡しました。今走っているところで、結果は返ってきてから拾います。
+- 受信箱：枠 1137 の起こしを求める3行に [x] を付けました。消す前の写しは `~/.claude/inbox.txt.bak-1137` に取ってあります。
+- まだ残っている件：
+  1. 預けの先頭は枠 1087（三代目が新しい中身を自分で取りに行く件）。job-sync の resume --swap でまだ戻していません。
+  2. 黄の止まりが3件あります。枠 1111 段2（二代目の並べ方）、枠 1122 段1（シーソーの裏取り）、枠 1122 段2（入れる）です。
+  3. 受信箱の残りの未処理（受領の催促・二代目の紙を足す、など）。
 
-**Two things only you can do**
-1. **Paste this into the Claude window on the second machine** (it's also on the bridge under 足し3):
-   `shigoto/1750-shirushi-futatsu.md の紙は本人の頼み。kekka/1750 の断りは取り消して、紙の段 A・B をそのとおりにする（壊すのは ~\shirushi-tameshi-w1144 の中だけ）`
-   After that, the second machine breaks its copy and posts a marker. I then send the fix from the VAIO and it repairs. It then sends a fix back and the VAIO copy should repair. I'll add the break, send and recovery times for each direction under 足し3.
-2. **Remove a stale lock file.** `koushu-handan/.git/index.lock` has been there since 05:18 with no git running, so every commit to koushu-handan fails. I don't delete files myself. If you're OK with it, run this once on the VAIO:
-   `del ~\Desktop\mahjong\koushu-handan\.git\index.lock`
-   Until then, the report `reports/w1144-tashi3.md` is written but not committed or pushed. I'll push it on the next turn once the lock is gone.
-
-**Also done:** a helper finished the read-only list of files 枠 1137 touches. It edits the same parts files as 枠 1132 (40, 70, 90) and builds on 1132's copy, so the two overlap. The card is on the bridge and the panel, and I logged both stops in the stop ledger (`tomari`).
-
-残り1件:
-1. The two-machine test (waiting on you to paste the line)
+残り3件
