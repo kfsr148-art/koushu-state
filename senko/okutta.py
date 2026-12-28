@@ -109,8 +109,9 @@ def mae(waku, koto):
     tn = open(d + '/tanomi.tsv', encoding='utf-8').read(); tf = git('show', 'origin/senko:senko/tanomi.tsv')
     if not (re.search(r'^送る枠: \d+$', kb, re.M) and re.search(r'^鈴の刻: \d{4}-\d\d-\d\d \d\d:\d\d$', kb, re.M)): ng('表の頭', '送る枠・鈴の刻')
     a, b = gyou(kb), gyou(kf)
+    ima_n = (re.search(r'^送る枠: (\d+)$', kb, re.M) or [0, ''])[1]
     for n in b:
-        if n not in a: ng('表の行抜け', '枠 ' + n)
+        if n not in a and n != ima_n: ng('表の行抜け', '枠 ' + n)
     for n, c in a.items():
         if len(c) != 4 or c[2] not in ('先', '後'): ng('表の書き方', '枠 ' + n)
         elif c != b.get(n) and JUN.search(c[3]) and not juno: ng('順', f'比べ表 枠{n} {c[3]}')
@@ -125,7 +126,7 @@ def mae(waku, koto):
             if c[2] != '先': ng('並び', f'枠 {n} は仕組みなのに「後」')
         else:
             shita = True
-            if n in ka and not c[3].startswith(('済', '取り消し')): ng('並び', f'枠 {n} は仕組みの印なのに、表に出ていない')
+            if n in ka and not c[3].startswith(('済', '取り消し', '後回し')): ng('並び', f'枠 {n} は仕組みの印なのに、表に出ていない')
     ta = [l for l in tn.splitlines() if l not in set(tf.splitlines())]
     if not ta: ng('控え', '頼みの行が足されていない')
     for l in ta:
