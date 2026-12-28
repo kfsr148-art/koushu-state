@@ -107,6 +107,9 @@ def mae(waku, koto):
     if len(ow) != 1: ng('終わりの形', f'「終：」の行が {len(ow)} 本（一本だけ書く）')
     elif not re.search(r'本人の手は\d+回', ow[0]) or not re.search(r'(動く|動いている|使える|見える|聞ける|仕上げる|出る)[。]?$', ow[0]): ng('終わりの形', '「本人の手はN回」と、最後に動く物が書いていない ' + ow[0])
     elif shi == '最優先' and int(re.search(r'本人の手は(\d+)回', ow[0])[1]) > 1: ng('終わりの形', '最優先は本人の手を一回までに、一つにまとめる ' + ow[0])
+    if shi == '最優先':   # 最優先は、終わりの形を枠の一番上に書く
+        ue = [l for l in open(waku, encoding='utf-8').read().splitlines() if l.strip() and not l.startswith(('#', '印：'))]
+        if not ue or not re.match(r'[-・ ]*終[：: ]', ue[0]): ng('終わりの形', '最優先なのに「終：」が一番上に無い')
     for n, c in tsukai.items():
         if c > 1: ng('使い回し', f'言{n} を {c} 回')
     if not tsukai: ng('言葉', '本人の頼みの行が無い')
