@@ -1,17 +1,19 @@
-刻: 2026-12-28 19:44:34
+刻: 2026-12-28 19:45:43
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155：古い錠を自分で片付ける（入れるのは本人の一行の後）
 
-The 1149 setting is **not in**, so the command you ran in the other window didn't reach this file.
+The watcher had flagged two finished worker reports as not yet dealt with. Both had already been acted on, and both are now marked handled:
 
-- `~\.claude\settings.json` was last changed 12-24 01:53, and it has no `skillOverrides` key.
-- The command saves a backup (`settings.json.backup-w1149`) before writing, and that backup doesn't exist either. So it never ran against this file. It may have errored out, or it ran as another user whose home folder is different. Its output would show which.
+- **1151 report:** I checked its change against the old script; it removes exactly the 5 lines. The new gate script and the install note `ireru12.md` are on 二代目's branch.
+- **1153 report:** I checked its two sample log lines against the log; they match. Its table and the 70%·30-minute choice are on the bridge.
 
-The simplest fix is to run the same command here, starting with `!`, so its output lands in this conversation. Then I'll read the file again. I still won't write that file myself (frame 1050 refusal, and the 守る物 rule).
-
-**1155:** your OK is recorded on the bridge, and the item is off the set-aside list. When the worker's draft comes back, I'll check it and then put the lock-clearing step into the watcher.
+The watcher also asked for more helpers to be started. The open frames it counts are 1127 (called off), 1132 and 1137 (last by your order), 1133 (being put in now as v1655), and 1134 (nothing left). So I didn't start any.
 
 Still running:
-- Game v1655 being built and pushed.
-- 1153 (slowness restart) being built in a copy.
-- 1155 being drafted in a copy.
-- 二代目 paper 0306.
+- **v1655:** the build-and-push script for the game.
+- **1153:** a worker building the slowness restart in a copy, with dry-run tests only.
+- **1155:** a worker drafting the lock-clearing step in a copy. I'll check it and put it into the watcher when it returns.
+- **0306:** 二代目's paper.
+
+Still waiting on you:
+1. **1151:** paste the line into 二代目's window.
+2. **1149:** run the settings command here with `!` in front, so I can see what it prints.
