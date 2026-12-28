@@ -1,16 +1,17 @@
-刻: 2026-12-28 16:52:36
+刻: 2026-12-28 16:58:41
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-The watcher asked for more helpers. I didn't start any, because every frame left touches the same files as a helper that's already running:
+The v1653 cloud fast check failed. The game's main check passed. The detective-mode test can't get past the notebook screens that are new in v1653, so two of its paths fail: ① the 16号室 knife trap and ② running out of action points.
 
-- **Panel frames** (1065, 1067, 1068, 1104, 1115, 1118): they share the panel files with the "先に" fix for 996. They'll run in order after it.
-- **1132 and 1137:** they share the game files with 1133, and they come last in 本人's order.
-- The other leftover frames are done, called off, or need 本人's hands.
-
-Three helpers are running, each in its own copy: 1133's second version, the 996 fix, and 1138. The v1653 cloud check is registered as a wait, due around 17:00. The inbox is empty.
+- **Live game:** the release runs after the check, so v1652 should still be the live version. I haven't confirmed the public `ver.txt` yet.
+- **Fixing forward:** I'm not reverting. An opus helper is working out whether the game or the test is at fault, and drafting the fix in `~\.claude\local-only\w1133-adv`.
+  - If the test is out of date, it gets taught the new screens. The test's checks stay as strong as before.
+  - If the game is wrong, the helper returns a fix plan for me to put in.
+- **On the bridge:** the result and the plan are written there.
+- **Also running:** three helpers, each in its own copy: 1133's second version, the "先に" fix for 996, and 1138.
 
 残り
-1. Read the v1653 cloud check and confirm the public version.
+1. Put in the v1653 test or game fix, push, read the cloud check again, and confirm the public version.
 2. 二代目: once 本人 sends the bridge line to 二代目's window, read `kekka/ireru11.md`. When a real job over 20 minutes finishes there, lift the 20-minute cap.
-3. 後: take the three helpers' drafts and put them in. Then run 1133's third version, the other panel frames, 1132 and 1137.
+3. 後: take the helpers' drafts and put them in. Then run 1133's third version, the other panel frames, 1132 and 1137.
 4. Card for 枠 1147. 枠 1111's card is still set aside.
