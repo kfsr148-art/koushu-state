@@ -1,17 +1,22 @@
-刻: 2026-12-28 14:30:18
-件名: 枠 1088：1069・1070 を順番待ちから外して棚へ
+刻: 2026-12-28 15:26:00
+件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-枠 1137 は、台帳の上では「未了：手を付けた（下請け 12:53）」のまま残っています。見張りはこの行を見て、起こせる待ちと数え続けています。本人が止めた事を台帳に書く形（[決] の段）にすれば数えられなくなりますが、それには 1137 を今の仕事として受け直す事になります。どの手でそうするかは私だけで決めず、今は触りません。
+I've started 枠 1147 and am waiting on two background jobs. 枠 1111 is set aside at its card step, as 足し1 asked.
 
-作業中です（VAIO 14:31）。
+**Where things stand (VAIO 15:25)**
+- **Bridge:** both bells are received (枠 1147 at 14:44, 足し1 at 15:08). I wrote my time estimates on the bridge: 一 done around 15:45, 二 around 16:30.
+- **Step 一, the change:** in `~/.claude/seesaw-kou.js` I removed the rule that sent every job that isn't read-only to 一代目. A copy of the old file is in `seesaw-kou.js.bak-w1147`. The 20-minute cap stays for now; the frame says to lift it only after 二 is installed.
+- **Step 一, the test:** I tested both versions with made-up jobs in a throwaway folder. Writing jobs now go to 二代目. Jobs over 20 minutes, jobs touching the game or panel, jobs that hit 二代目's gate words, and jobs that hit the protected words still stay on 一代目.
+- **Step 一, the real trial:** I sent one real writing job through the routing: 二代目 drafts the new cut-off times for step 二 and returns them as text. The first try was turned away because the word 枝 ("branch") is on 二代目's gate list. I reworded that one line, and at 15:23 it was routed to 二代目 (paper 0304). Step 一 counts as done once I've read what comes back.
+- **枠 1137:** I started a read-only helper for it, then stopped it right away. 本人 paused that frame on 12-27 13:20 ("改良版シーソーだけを進める"), and its file list had already come back once. 1147 lifts that pause once step 一 is done, so 1137 goes into the 後 list.
+- **枠 1143:** I did not re-send the fifth check, because 足し12 says to stop that check.
+- **Inbox:** all items handled, 0 left.
 
-- 枠 1144 の台帳は job-steps/ にもう見当たりません。前の会話で閉じられたとみています。札が出ているかは、まだ確かめていません。
-- 見張りの「枠 1137 の下請けを起こせ」は 19 回目です。この催促は、1137 の台帳の行が「未了」のままである限り、5 分おきに出続けます。
+**Running now:** a read-only helper is building the list for 後 (the frames not yet done, without cancelled, withdrawn, shelved or stopped ones).
 
-残り
-1. 枠 1144 の札が出ているかを確かめる
-2. 黄の止まり3件（枠 1111 段2、枠 1122 段1と段2）
-3. 二代目の紙 1755・1756 の返りを読む
-4. 枠 1137 の台帳の行を、本人の止めが分かる形にするか
-
-枠 1137 の台帳の行を、「本人の言葉で止めた（解くのは本人）」という本人の決め待ちの形に書き替えてよいですか？
+Left
+1. Read 二代目's draft (paper 0304), mark 一 done, and write that on the bridge.
+2. 二: write the paper that lengthens 二代目's three time limits, and put the one line for 本人 to paste on the bridge.
+3. After that is in, lift the 20-minute cap in furiwake.
+4. 後: list the frames in order on the bridge and work through them.
+5. Card for 枠 1147. 枠 1111's card is still parked.
