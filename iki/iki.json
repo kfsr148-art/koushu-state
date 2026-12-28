@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-29T03:18:08+09:00",
-    "free_mb":  7190,
+    "t":  "2026-12-29T03:21:11+09:00",
+    "free_mb":  7159,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  8796,
     "paper":  null,
-    "last_skip":  "2026-12-29 03:17:50 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-29 03:20:49 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-29 03:17:31 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-29 03:17:49 gh-split gh list shigoto: dns 30 ms, tcp 260 ms, spawn 35 ms, whole call 17577 ms",
-                     "2026-12-29 03:17:49 gh list shigoto done (exit 0)",
-                     "2026-12-29 03:17:50 gh list kekka begin (cut after 240 s)",
-                     "2026-12-29 03:18:03 gh list kekka done (exit 0)"
+                     "2026-12-29 03:20:31 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-29 03:20:49 gh-split gh list shigoto: dns 31 ms, tcp 187 ms, spawn 52 ms, whole call 17218 ms",
+                     "2026-12-29 03:20:49 gh list shigoto done (exit 0)",
+                     "2026-12-29 03:20:49 gh list kekka begin (cut after 240 s)",
+                     "2026-12-29 03:21:08 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "2",
@@ -22,10 +22,10 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  36,
+                  "gap_s":  41,
                   "late_s":  null,
-                  "last_run_wall_s":  18,
-                  "last_run_sw_s":  18
+                  "last_run_wall_s":  58,
+                  "last_run_sw_s":  58
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4494,
-    "lap":  "mem=698 loop=806 tail=1382 lock=1384 log=1557 rc=4494",
+    "ms":  3048,
+    "lap":  "mem=482 loop=534 tail=878 lock=880 log=958 rc=3048",
     "win_busy":  false,
     "win_at":  1798479672,
     "null_why":  {
