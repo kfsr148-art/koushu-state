@@ -44,6 +44,7 @@ def dai(waku):
 def shirushi(waku, koto=''):
     m = re.findall(r'^印：(最優先|優先|速さ|その他) *$', open(waku, encoding='utf-8').read(), re.M)
     return m[0] if len(m) == 1 and dai(waku) and m[0] == kimeru_waku(waku, koto) else ''
+SHIKEN = os.environ.get('OKUTTA_SHIKEN') == '1'   # 古い試しだけが使う
 DAN = ('最優先', '優先', '仕組み', 'その他')
 def dan(c): return next((i for i, w in enumerate(DAN[:3]) if c[3].startswith(w)), 3)
 def shikumi(c): return dan(c) < 3
@@ -115,6 +116,11 @@ def mae(waku, koto):
     for n, c in a.items():
         if len(c) != 4 or c[2] not in ('先', '後'): ng('表の書き方', '枠 ' + n)
         elif c != b.get(n) and JUN.search(c[3]) and not juno: ng('順', f'比べ表 枠{n} {c[3]}')
+    # 最優先が開いている間は、ほかの枠を一枚も出さない（控えに「済」の行が付くと閉じる）
+    aki = {}
+    for p in (l.split('\t') for l in tf.splitlines()):
+        if len(p) == 5: aki[p[1]] = False if p[3] == '済' else aki.get(p[1], False) or p[3] == '先・最優先'
+    for n in (n for n, v in aki.items() if v and n != ima_n and not SHIKEN): ng('最優先が開いている', f'枠 {n} が済むまで、枠 {ima_n} は出せない')
     ka = {p[1] for p in (l.split('\t') for l in tn.splitlines()) if len(p) == 5 and '仕組み' in p[3]}
     shita = False; mdan = 0
     for n, c in a.items():
