@@ -1,10 +1,13 @@
-刻: 2026-12-28 17:45:13
+刻: 2026-12-28 17:46:26
 件名: 枠 1147：今：札
 
-The panel fix is ready in a copy (`local-only/w1147-panel`, panel v386), but nothing is in the repo yet and v1653 is still not public.
+Frame 1147's final card can't go out until the remaining-frames part (後) finishes, so I marked the card step as waiting (`[雲]`).
 
-All 15 failures had the same cause. Panel v385 hid the progress box when 詳しく is open, as 本人 asked in frame 1135. The panel check still expected that box to show, so the helper changed 17 lines of the check and left the panel's look alone. I confirmed that hiding rule at `panel.html:427`.
+- **Ledger:** I updated the cap-removal step with what happened. The cap came off at 17:35, after test paper 0305 finished on 二代目. The 60-minute limit itself is still untested.
+- **Inbox:** this reminder came because one helper finished. It was the panel fix; I've used its result and its check is running now. I didn't start a new helper, because none of the waiting frames can go yet:
+  - 1127 is called off.
+  - 1134 has nothing left.
+  - 1132 and 1137 wait for 1133, in your order.
+- **Running:** the quick panel check on the v386 copy, and the helper writing v1655.
 
-The quick panel check (`--static`) must pass before a panel push, and it runs over 2 minutes here. So it is running detached against the scratch copy, with a wait registered (`static386`, about 8 minutes).
-
-Next, if every item passes: copy the 5 files into the repo, commit and push once, then watch the cloud check. Once the public `panel-ver.txt` shows 386 and `ver.txt` shows 1653, I'll put in v1654. If anything fails, I'll fix it in the copy first.
+When the quick check finishes, I'll copy in the panel fix and push it if it passed, or fix the copy first if it failed.
