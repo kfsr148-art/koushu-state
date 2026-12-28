@@ -1,18 +1,15 @@
-刻: 2026-12-28 19:30:23
+刻: 2026-12-28 19:31:41
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155：古い錠を自分で片付ける（入れるのは本人の一行の後）
 
-Status at 19:2x: still working, with three things running.
+The 5 new inbox items are done and marked. Still running:
 
-- **Panel v386 is live.** The release check passed, and the public site now returns panel 386 and game 1653. Releases had been stuck since 12-27 04:14; the fix only changed the panel test, not how the panel looks.
-- **Game v1655 (frame 1133) is going in now.** A script is building it, checking syntax and the three version marks, re-extracting the lines, then committing and pushing once. The 10,000-round test runs in the cloud after the push.
-- **1151:** the gate script with the 5 lines removed and paper ireru12 are on 二代目's branch. The paste line is on the bridge: in 二代目's window, paste 「枝 nidaime の根の ireru12.md を読んで、段 0 から順にして」. The router change goes into 一代目 after 二代目 reports it installed.
-- **1153 (slowness restart):** the measurement only covered 1.41 days (12-27 06:51 to 12-28 19:02), because older logs weren't kept. A normal pass takes 49 seconds.
-  - Under the final rule (70% for 30 minutes), it would have fired once, on 12-27 20:17–21:22. That one hit is thin evidence.
-  - The table is on the bridge. A worker is building the trigger in a copy and testing it with dry runs only, with no real restart.
-- **1155 (clear stale lock files):** the standing rule says no file deleting, so a worker is building and testing it in a copy only. Hooking it into the watcher is set aside until you say so.
-- **1154** (show "restarting, N min left" on the panel) comes after 1153 and 1155, then 1150.
+- **Game v1655 (frame 1133):** the build-and-push script. Its wait is registered, and the cloud check follows the push.
+- **1153 (restart when slow):** a worker is building it in a copy, with dry-run tests only.
+- **1155 (stale lock files):** a worker is drafting it in a copy. Putting it into the watcher waits for your 「入れてよい」 under 1155 on the bridge.
 
-Needs you (also in `~/.claude/oita-ichiran.md`):
-1. Paste the 1151 line above into 二代目's window.
-2. Run the 1149 settings command yourself (`!` prefix); I won't write that file.
-3. For 1155, write 「入れてよい」 under it on the bridge if you want the lock-clearing step installed.
+I'll pick each up when it finishes.
+
+Still waiting on you:
+1. **1151:** paste 「枝 nidaime の根の ireru12.md を読んで、段 0 から順にして」 into 二代目's window.
+2. **1149:** run the settings command yourself with a `!` prefix.
+3. **1155:** write 「入れてよい」 under it on the bridge if you want the lock-clearing step installed.
