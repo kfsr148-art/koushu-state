@@ -1,19 +1,54 @@
 {
- "at": 1798440620,
- "third": [
+ "at": 1798497399,
+ "third": [],
+ "oneSided": [
   {
-   "key": "koushu-handan.html｜const st｜1798193589",
-   "file": "koushu-handan.html",
-   "part": "const st",
-   "n": 3,
-   "nAll": 4,
-   "nAdd": 1,
-   "why": [
-    "v1637 枠 706（棚68）：⚙️ 設定を四つの組（表示＝猫・枝豆・紳士・兎／音＝BGM・効果音／判定＝審判の重み・猫牌率／記録＝誤診記録）にまとめ、組を押すと中の釦が出る（同",
-    "v1648 現場猫事件の帳面の表紙が狭い画面ではみ出したのを詰め、adv-check を帳面の流れに合わせた（枠 1051・v1647 の雲の検査落ちを前へ直した）",
-    "v1651 表紙の釦の間を 8px に戻す（340px の塊で箱の余白を詰める）・パネル v380 番号の無い遠隔の番地を繋がりと見る（枠 1051・1052）"
-   ]
+   "key": "74b5b2397｜serifu.txt",
+   "sha": "74b5b2397",
+   "s": "v1655 serifu-adv.txt の版の行を v1655 に（v1655 の commit で書き忘れた分）",
+   "changed": "serifu-adv.txt",
+   "missing": "serifu.txt",
+   "conf": 98
+  },
+  {
+   "key": "74b5b2397｜koushu-handan.html",
+   "sha": "74b5b2397",
+   "s": "v1655 serifu-adv.txt の版の行を v1655 に（v1655 の commit で書き忘れた分）",
+   "changed": "serifu-adv.txt",
+   "missing": "koushu-handan.html",
+   "conf": 98
+  },
+  {
+   "key": "74b5b2397｜ver.txt",
+   "sha": "74b5b2397",
+   "s": "v1655 serifu-adv.txt の版の行を v1655 に（v1655 の commit で書き忘れた分）",
+   "changed": "serifu-adv.txt",
+   "missing": "ver.txt",
+   "conf": 95
+  },
+  {
+   "key": "9d778c280｜serifu-adv.txt",
+   "sha": "9d778c280",
+   "s": "v1655 探偵の帳面：犯人が置いた偽の物証・帳面の端のネルソンと座礁の幕（枠 1133・足し8。v1654 の乗船の幕と幕切れを畳む分を含む）",
+   "changed": "serifu.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 98
+  },
+  {
+   "key": "9d778c280｜serifu-adv.txt",
+   "sha": "9d778c280",
+   "s": "v1655 探偵の帳面：犯人が置いた偽の物証・帳面の端のネルソンと座礁の幕（枠 1133・足し8。v1654 の乗船の幕と幕切れを畳む分を含む）",
+   "changed": "ver.txt",
+   "missing": "serifu-adv.txt",
+   "conf": 84
+  },
+  {
+   "key": "9d778c280｜serifu-adv.txt",
+   "sha": "9d778c280",
+   "s": "v1655 探偵の帳面：犯人が置いた偽の物証・帳面の端のネルソンと座礁の幕（枠 1133・足し8。v1654 の乗船の幕と幕切れを畳む分を含む）",
+   "changed": "koushu-handan.html",
+   "missing": "serifu-adv.txt",
+   "conf": 83
   }
- ],
- "oneSided": []
+ ]
 }
