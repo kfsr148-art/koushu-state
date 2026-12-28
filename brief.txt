@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1147：今：札
 sNow: 後 手つかずの枠の一覧と回し〔進みは local-only/w1147-ato.md・17:2x 検査の直し b8db4… (4/6)
-mikomi: 48分 開始 14:44 書いた 17:07 終わり 17:34
-omoteEnd: 17:34 (今の仕事 残り2段（始まり 14:44・見込み 48分（17:07 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 54.9分＝直近24時間の3枠の中央値）・見込みと実測の比 1.39（直近24時間 1組・参…)
-uraEnd: 17:45 (下請け 1本（1本 15分＝直近24時間 110本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+mikomi: 48分 開始 14:44 書いた 17:07 終わり 18:09
+omoteEnd: 18:09 (今の仕事 残り2段（始まり 14:44・見込み 48分（17:07 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 54.9分＝直近24時間の3枠の中央値）・見込みと実測の比 1.39（直近24時間 1組・参…)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 111本の中央値）・雲 0本)
 rl: s % sr  w 3%
 fable: 0% リセット 20:00（API 17:38）
 card: 12/28 16:38:52 🪟 止まっとるかも：枠 1147（12-28 … / 止まっとるかも：枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを…
 ura: 下請け1本動作中（Draft 1133 thi…）／直近 17:43 Fix panel-ch… 終、17:11 Check which … 終、17:05 Fix adv-chec… 終／雲 走り0・直近 17:29 通しの確かめ（枠 1074） 飛ばし、17:29 公開の後の試し 飛ばし、17:22 雲で回す 成功
-reply: 2026-12-28 17:42:08 枠 1147：今：札
-replyBody: I didn't start anything new for this queue reminder. None of the waiting frames can go out now: - **1127** is called off. - **1134** has nothing left to do. - **1132 and 1137** come after 1133, as you
+reply: 2026-12-28 17:45:13 枠 1147：今：札
+replyBody: The panel fix is ready in a copy (`local-only/w1147-panel`, panel v386), but nothing is in the repo yet and v1653 is still not public. All 15 failures had the same cause. Panel v385 hid the progress b
 wait: 0
