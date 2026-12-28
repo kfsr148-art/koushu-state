@@ -1,10 +1,10 @@
-刻: 2026-12-28 17:42:08
+刻: 2026-12-28 17:45:13
 件名: 枠 1147：今：札
 
-I didn't start anything new for this queue reminder. None of the waiting frames can go out now:
+The panel fix is ready in a copy (`local-only/w1147-panel`, panel v386), but nothing is in the repo yet and v1653 is still not public.
 
-- **1127** is called off.
-- **1134** has nothing left to do.
-- **1132 and 1137** come after 1133, as you set the order, and they touch the same game files.
+All 15 failures had the same cause. Panel v385 hid the progress box when 詳しく is open, as 本人 asked in frame 1135. The panel check still expected that box to show, so the helper changed 17 lines of the check and left the panel's look alone. I confirmed that hiding rule at `panel.html:427`.
 
-Two helpers are still running: the third version of 1133 (v1655), and the panel-check fix. That fix is what's keeping v1653 from going public. The inbox is empty. When the panel fix comes back I'll copy it in and push it.
+The quick panel check (`--static`) must pass before a panel push, and it runs over 2 minutes here. So it is running detached against the scratch copy, with a wait registered (`static386`, about 8 minutes).
+
+Next, if every item passes: copy the 5 files into the repo, commit and push once, then watch the cloud check. Once the public `panel-ver.txt` shows 386 and `ver.txt` shows 1653, I'll put in v1654. If anything fails, I'll fix it in the copy first.
