@@ -24,7 +24,8 @@ def kimeru(dai):
     if MISE.search(dai): return 'その他'
     if KIKAI.search(dai): return '速さ'
     return 'その他' if GAME.search(dai) else '速さ'
-SAI = re.compile(r'最優先(?!って言)|一番先')
+SAI = re.compile(r'最優先(?!って言)|一番先')   # 二台とも手を止めて、一気に仕上げる
+YUU = re.compile(r'(?<!最)優先(?!って言)')   # 手は止めず、列の一番上（最優先の下）に置く
 KATA = re.compile(r'って言った時|っていう仕組み|そういう型')  # 型そのものを決める話は、最優先の頼みではない
 def kotoba_no(waku):
     p = os.path.join(os.path.dirname(os.path.abspath(waku)), re.sub(r'^waku', 'kotoba', os.path.basename(waku)).replace('.md', '.txt'))
@@ -32,18 +33,22 @@ def kotoba_no(waku):
 def kimeru_waku(waku, koto=''):
     # 本人が「最優先」と言った枠は、本人の言葉から道具が見て最優先にする
     k = koto or kotoba_no(waku)
-    if k and any(SAI.search(l.split('\t')[2]) and not KATA.search(l.split('\t')[2]) for l in open(k, encoding='utf-8').read().splitlines() if l.count('\t') == 2): return '最優先'
+    kt = [l.split('\t')[2] for l in open(k, encoding='utf-8').read().splitlines() if l.count('\t') == 2] if k else []
+    kt = [x for x in kt if not KATA.search(x)]
+    if any(SAI.search(x) for x in kt): return '最優先'
+    if any(YUU.search(x) for x in kt): return '優先'
     return kimeru(dai(waku))
 def dai(waku):
     m = re.search(r'^#+ *枠 .*?：(.*)$', open(waku, encoding='utf-8').read(), re.M)
     return m[1] if m else ''
 def shirushi(waku, koto=''):
-    m = re.findall(r'^印：(最優先|速さ|その他) *$', open(waku, encoding='utf-8').read(), re.M)
+    m = re.findall(r'^印：(最優先|優先|速さ|その他) *$', open(waku, encoding='utf-8').read(), re.M)
     return m[0] if len(m) == 1 and dai(waku) and m[0] == kimeru_waku(waku, koto) else ''
-def dan(c): return 0 if c[3].startswith('最優先') else 1 if c[3].startswith('仕組み') else 2
-def shikumi(c): return dan(c) < 2
-def ran(k): return 0 if '最優先' in k else 1 if '仕組み' in k else 2
-JI = {'最優先': '先・最優先', '速さ': '先・仕組み', 'その他': 'その他'}
+DAN = ('最優先', '優先', '仕組み', 'その他')
+def dan(c): return next((i for i, w in enumerate(DAN[:3]) if c[3].startswith(w)), 3)
+def shikumi(c): return dan(c) < 3
+def ran(k): return 0 if '最優先' in k else 1 if '優先' in k else 2 if '仕組み' in k else 3
+JI = {'最優先': '先・最優先', '優先': '先・優先', '速さ': '先・仕組み', 'その他': 'その他'}
 def tsukuru(n, tashi, ken, waku):
     import datetime
     w = open(waku, encoding='utf-8').read()
@@ -56,8 +61,8 @@ def tsukuru(n, tashi, ken, waku):
     mae_n = re.search(r'^送る枠: (\d+)', k, re.M)[1]; g = gyou(k)
     if mae_n != n and mae_n not in g:
         d3 = [ran(l.split('\t')[3]) for l in t.splitlines() if l.count('\t') == 4 and l.split('\t')[1] == mae_n]
-        up = min(d3) if d3 else 2
-        g = {mae_n: ['枠 ' + mae_n, '触らない', '後' if up == 2 else '先', ('最優先', '仕組み', 'その他')[up]], **g}
+        up = min(d3) if d3 else 3
+        g = {mae_n: ['枠 ' + mae_n, '触らない', '後' if up == 3 else '先', DAN[up]], **g}
     g.pop(n, None) if mae_n != n else None
     r = sorted(g.values(), key=dan)
     kao = k[:re.search(r'^\| *枠 \d+ *\|', k, re.M).start()]
@@ -78,7 +83,7 @@ def mae(waku, koto):
     kju = {m for v in K.values() for m in JUN.findall(v)}   # 本人が自分で使った順の言葉は、枠でも使ってよい
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
     for l in open(waku, encoding='utf-8').read().splitlines():
-        if re.match(r'印：(最優先|速さ|その他) *$', l): continue
+        if re.match(r'印：(最優先|優先|速さ|その他) *$', l): continue
         if not l.strip() or l.startswith('#'):
             if JUN.search(l) and not juno: ng('順', l)
             continue
@@ -113,7 +118,7 @@ def mae(waku, koto):
     shita = False; mdan = 0
     for n, c in a.items():
         if len(c) != 4: continue
-        if dan(c) < mdan and dan(c) == 0: ng('並び', f'枠 {n} は最優先なのに、上に無い')
+        if dan(c) < mdan and dan(c) < 2: ng('並び', f'枠 {n} は{DAN[dan(c)]}なのに、上に無い')
         mdan = max(mdan, dan(c))
         if shikumi(c):
             if shita: ng('並び', f'枠 {n} は仕組みなのに、その他より下')
