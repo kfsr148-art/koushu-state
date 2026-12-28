@@ -1,23 +1,14 @@
-刻: 2026-12-28 10:22:29
-件名: 枠 1143（12-27 22:50 センコ）：作り始める前に、作る物を並べて止める
+刻: 2026-12-28 10:30:22
+件名: 枠 1069：返事パネルに横切りの釦（1088 で棚へ移した）
 
-I've done Senko's 足し11 and 足し12 and closed frame 1143 at Senko's request. The gate's checks never passed, and remote control on this window is still off. (10:22)
+作業中→いったん区切り（VAIO 12-28 10時台）
 
-**Needs you**
-1. **Remote control on 一代目:** I couldn't turn it back on myself. This window was started without remote control. I tried typing `/remote-control` into it with send-text.ps1 at 10:05, but it arrived as plain text in the chat, not as a command (that was the "C:/Program Files/Git/remote-control" message, not you). What's needed: once this window is idle, type `/remote-control` in it and press Enter.
-2. **二代目:** paste this one line into 二代目's chat window: 「枝 nidaime の根の ireru9.md を読んで、段 0 から順にして」. It sets up a task there that restarts 二代目 once after its Claude Code has been stuck on work for 30 minutes.
+1. 枠 1069（返事パネルの横切りの釦）の札を出して閉じました。この釦は枠 1088 で棚へ移してあり、棚の課題 koushu-ops #134 が開いたままで「棚-案」の印が付いているのを gh で確かめました。書き物には触っていません。裏取りは通していません（何も書いていないため `--noura` にしました）。
+2. 受信箱の2件（「残りを拾え」と「会話を切った」）に [x] を付けました。
+3. 札を出したので会話を切る印が立ち、常駐が /clear と next を打ちます。次の預けは枠 1087（三代目が新しい中身を自分で取りに行く）です。
 
-**What got done**
-- **足し11:** I ran the 足し10 item 1 dry run again at 09:47; results matched last night. Restarts still happen when Claude is frozen 30 minutes, even with a helper or an open turn listed (at most one minute late), so I changed nothing. Results are on the bridge.
-- **足し12 item 1:** I stopped the running check of frame 1143 at 09:59 and started no more. The gate is left as installed, and its known holes are listed on the 1143 card.
-- **足し12 item 2:** the 二代目 script failed its first check (5 serious holes), passed the second after fixes, and 14 dry runs gave the expected result. Both files are on the nidaime branch (commit 5e0d59a27). The script downloaded from there matches the hash in the paper. The paste line is on the bridge.
-- **Frame 1143:** all four checks failed, each finding a new way through. I fixed the holes from checks 3 and 4, but the check-4 fix (rule 六) was never re-checked, because Senko said to stop. On my own tests, 0 of 22 bad items get through, 0 of 6 good items are wrongly stopped, and Senko's test is 14 of 14. I've closed the frame in the ledger.
-- **Inbox:** empty. The 12-27 review is in `furikaeri/2026-12-27.md`. The one thing it picks to fix is that the block message for a too-short timeout doesn't say what timeout would pass. That change is for the next round and isn't made yet. The waiting-frame wake-ups I marked done without starting them, because of your 21:25 「ほかの枠は待ちのまま」.
+残り2件（受信箱に残っています）：
+1. 列の次を起こす：待ちの枠（1127・1132・1133・1134・1137）のうち、触る書き物が重ならない物を下請けに渡す
+2. 二代目の紙を足す：読むだけの紙を2〜3枚に戻す
 
-**Left over**
-- The `shelf` anomaly: since about 00:26 the usage feed returns no 5-hour figure and shows the week at 0%, so the shelf can't read usage and stops. I didn't change how the shelf reads it and left the anomaly open.
-- The gate files (yokei.js and its two tests) aren't committed. `~/.claude/.git/index.lock` has been there since 04:31 and two git processes are still running, so I didn't delete it. I logged it as a stoppage and will commit once the lock clears.
-
-残り2件
-1. 一代目の遠隔を戻す（窓が手すきの時に本人が `/remote-control` を打つ）
-2. yokei/ の commit（~/.claude の git lock が消えてから）
+待ち: なし
