@@ -1,17 +1,15 @@
-刻: 2026-12-28 21:36:24
+刻: 2026-12-28 21:42:45
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-1153 is installed on 一代目. This PC now restarts itself when it stays at or below 70% of normal speed for 30 minutes. The daily 04:30 restart task is switched off (disabled, not deleted), because frame 1153 says to remove it. Your CLAUDE.md still says "restart only at 04:30". I haven't changed that line; it's yours to update.
+1167 is received. When work is marked **最優先 (top priority)**, both machines pause what they're doing and finish that one item together. **優先 (priority)** work just goes to the top of the shared queue, and nobody stops.
 
-- **1153 checks:** reading the real boot records worked, all 13 tests pass, and one deliberately wrong test failed as it should. Replayed on 12-27 to 12-28, it would have fired twice, both during real slowdowns. One of those, at 20:54 today, was caused by my own heavy test runs. Each check takes about 5 seconds.
-- **二代目 works like 一代目 (1166, top priority):** four builders are running in parallel.
-  - **Script limits (甲):** removing 二代目's read-only limits from its script. Still running.
-  - **Shared queue (乙):** done. There's one shared queue, and the first machine to claim an item gets it; when both grab at once, the second takes the next item. A file one machine has claimed makes the other wait. 15 tests with made-up inputs passed. It hasn't run against the real GitHub branch yet.
-  - **Safety checks (丙):** copying 一代目's pre-commit, push and secret checks to 二代目 as a one-line paste for you. Still running.
-  - **Repo copies (丁):** bringing 二代目's copies of the game repo and CLAUDE.md up to date. Still running.
-- **1156 (panel v388):** the eight failing panel tests are updated to the new rule, and the full check is rerunning. It gets pushed if that passes with no failures.
-- **1158 (the leftover changed files):** the read-only check of each voice file against past git versions is still running.
+1167 itself is 優先, so the 1166 work for 二代目 keeps running. I've sent both tiers to the builder of that shared queue. The final order will be 最優先, then 優先, then system frames, then everything else.
 
-**When 丙 is done**, I'll put the one line for you to paste into 二代目's window on the bridge.
+I skipped the watcher's request to add read-only tasks for 二代目. 1166 says to start no work for other frames, and 1163 retires the router that hands out those tasks.
 
-**Still waiting on you (1149):** once I've stopped and the prompt is empty, type the settings command with `!` at the start.
+Still running:
+- **1166 builders:** 甲 is removing 二代目's script limits, 丙 is writing the hook install and the line for you to paste, and 丁 is syncing 二代目's repo copies. 乙, the shared queue, is now adding the two tiers.
+- **1156:** the panel check is rerunning on v388. If it passes, I push.
+- **1158:** the voice-file check against past git versions is still running.
+
+**For you:** frame 1149 is still waiting. Type the settings command with `!` at the start, once I've stopped and the prompt is idle.
