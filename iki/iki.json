@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-28T12:35:29+09:00",
-    "free_mb":  8222,
+    "t":  "2026-12-28T12:38:30+09:00",
+    "free_mb":  8156,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  8796,
     "paper":  null,
-    "last_skip":  "2026-12-28 12:35:26 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-28 12:38:27 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-28 12:35:25 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-28 12:35:26 gh-split gh list shigoto: dns 20 ms, tcp 30 ms, spawn 28 ms, whole call 990 ms",
-                     "2026-12-28 12:35:26 gh list shigoto done (exit 0)",
-                     "2026-12-28 12:35:26 gh list kekka begin (cut after 240 s)",
-                     "2026-12-28 12:35:27 gh list kekka done (exit 0)"
+                     "2026-12-28 12:38:25 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-28 12:38:26 gh-split gh list shigoto: dns 20 ms, tcp 24 ms, spawn 55 ms, whole call 1518 ms",
+                     "2026-12-28 12:38:26 gh list shigoto done (exit 0)",
+                     "2026-12-28 12:38:27 gh list kekka begin (cut after 240 s)",
+                     "2026-12-28 12:38:28 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "2",
@@ -24,8 +24,8 @@
                   "stage":  "list",
                   "gap_s":  5,
                   "late_s":  null,
-                  "last_run_wall_s":  12,
-                  "last_run_sw_s":  12
+                  "last_run_wall_s":  11,
+                  "last_run_sw_s":  11
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1333,
-    "lap":  "mem=312 loop=342 tail=490 lock=492 log=522 rc=1333",
+    "ms":  1459,
+    "lap":  "mem=292 loop=322 tail=571 lock=573 log=641 rc=1459",
     "win_busy":  true,
-    "win_at":  1798428881,
+    "win_at":  1798429109,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  },
