@@ -79,6 +79,16 @@ New-Item -ItemType Directory -Path $tmp | Out-Null
 function Get-One([string]$name, [string]$url, [string]$dir) {
   $dst = Join-Path $tmp $name
   if ($dir) { Copy-Item -LiteralPath (Join-Path $dir $name) -Destination $dst }
+  elseif ($name -eq 'nidaime-shigoto.ps1') {
+    # too big to be put in one piece: two parts, joined as bytes. The joined file's SHA256 is checked like any other.
+    $all = New-Object System.IO.MemoryStream
+    foreach ($k in 1, 2) {
+      $pf = Join-Path $tmp ('nidaime-shigoto.part' + $k + '.txt')
+      Invoke-WebRequest -UseBasicParsing -Uri ($url.TrimEnd('/') + '/nidaime-shigoto.part' + $k + '.txt') -OutFile $pf -TimeoutSec 30
+      $by = [IO.File]::ReadAllBytes($pf); $all.Write($by, 0, $by.Length)
+    }
+    [IO.File]::WriteAllBytes($dst, $all.ToArray())
+  }
   else { Invoke-WebRequest -UseBasicParsing -Uri ($url.TrimEnd('/') + '/' + $name) -OutFile $dst -TimeoutSec 30 }
   return $dst
 }
