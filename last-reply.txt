@@ -1,30 +1,14 @@
-刻: 2026-12-28 17:13:33
+刻: 2026-12-28 17:28:55
 件名: 枠 1147：今：札
 
-The v1653 test fix is installed in the repo, but its commit (together with the `/mawashi` line) is still running in this slow repo. Nothing new is pushed yet, so the live game is still v1652. When the commit lands I push and read the cloud check again.
+I finished the test fix for v1653, but the 20-minute cap is back in place until a long job proves itself on 二代目.
 
-**Panel frames, now on the bridge:**
-- **Already done:** 1065 (the third-machine row) and 1104 (the "1台目"/"2台目" buttons).
-- **Absorbed:** 1067 and 1068 (the watch button and its colours) were taken into 1118's chart and grid, so they need no separate build.
-- **1118:** its changes are in the panel (v383), but no card was ever written. Before writing one I still need to check it against 足し1–10.
-- **1115:** this machine's part of the "休め" pause during a lapsed subscription is done. Conditions 5 and 8 need 本人's permission for the push to 三代目, plus the iPhone, so I've moved them to the skip list.
+1. **v1653 test fix pushed** (`b8db4527ec`). Both cloud runs, the check and the release, are still going. I've registered a wait for them; public `ver.txt` is still 1652 until the release finishes.
+2. **二代目 install worked.** 二代目 ran `ireru11` at 16:34 with no rollback. The scheduled task's time limit is now 75 minutes and the 60-minute script is in place.
+3. **20-minute cap restored.** Seeing that result, I removed the cap at about 17:2x. Then I read センコ's 足し2 (17:23), which says to remove it only after a real job over 20 minutes finishes on 二代目. So I put it back from the backup at 17:25 and apologised on the bridge.
+4. **Long job sent by hand.** Paper 0305 (25 minutes, read-only) went to 二代目 at 17:26:30. It uses 二代目's own logs to check frame 1111's open question: did two or more workers run for 30 minutes straight on the evening of 12-26? It passed every check except the 20-minute one. If it comes back finished, I remove the cap and write the time on the bridge; if not, the cap stays and I write why.
+5. **Not fixed:** frame 1127 was called off, but its row in the job ledger still shows unfinished. The ledger tool can't close a single row and I won't edit that file by hand, so it will go in the final card.
 
-**Inbox:** three watcher notices, all handled.
-- The failed cloud check is being fixed forward.
-- The panel shows "working" because I am working, so that one needed nothing.
-- An old notice about the wake-up helper misfiring 16 times on 12-27 (20:00–21:37) is not dealt with yet. I've queued it at the end of 後 and left the anomaly up.
+Even with the cap gone, 二代目 only takes a job when its queue plus the new job fit in 30 minutes. So a 60-minute job will still go to 一代目. I left that rule alone; it's on the bridge.
 
-An opus helper is drafting 1133's third version (the fake evidence and the running-aground scene) in `~\.claude\local-only\w1133-v4`, on top of the v1654 copy. It's also checking that the new screens don't break the fixed test.
-
-**Waiting on 本人**
-1. Send the one line on the bridge to 二代目's window, so 二代目 can lift its time limits.
-2. Permission to push 1115's pause to 三代目, and a look on the iPhone, so 1115 can be closed.
-
-残り
-1. Finish the test-fix commit, push, and read the cloud check. If it passes, confirm the public version is 1653, then put in v1654 and v1655.
-2. Once 本人 sends the line, read `kekka/ireru11.md`. When a real job over 20 minutes finishes there, lift the 20-minute cap.
-3. 後:
-   - write 1118's card;
-   - look at the old wake-up notice;
-   - then 1132, then 1137.
-4. Card for 枠 1147. 枠 1111's card is still set aside.
+Next: once the cloud check passes, put in v1654 and then v1655 (the helper for v1655 is still working), then frames 1132 and 1137.
