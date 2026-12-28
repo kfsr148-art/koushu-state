@@ -1,27 +1,27 @@
 {
-    "t":  "2026-12-28T10:38:34+09:00",
-    "free_mb":  8083,
+    "t":  "2026-12-28T10:42:02+09:00",
+    "free_mb":  8253,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  8796,
     "paper":  null,
-    "last_skip":  "2026-12-28 10:38:31 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-28 10:41:49 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-28 10:38:27 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-28 10:38:31 gh-split gh list shigoto: dns 21 ms, tcp 27 ms, spawn 48 ms, whole call 3880 ms",
-                     "2026-12-28 10:38:31 gh list shigoto done (exit 0)",
-                     "2026-12-28 10:38:31 gh list kekka begin (cut after 240 s)",
-                     "2026-12-28 10:38:32 gh list kekka done (exit 0)"
+                     "2026-12-28 10:41:25 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-28 10:41:49 gh-split gh list shigoto: dns 30 ms, tcp 26 ms, spawn 120 ms, whole call 23486 ms",
+                     "2026-12-28 10:41:49 gh list shigoto done (exit 0)",
+                     "2026-12-28 10:41:49 gh list kekka begin (cut after 240 s)",
+                     "2026-12-28 10:42:00 gh list kekka done (exit 0)"
                  ],
     "rc":  null,
     "claude_n":  2,
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  9,
+                  "gap_s":  37,
                   "late_s":  null,
-                  "last_run_wall_s":  70,
-                  "last_run_sw_s":  70
+                  "last_run_wall_s":  15,
+                  "last_run_sw_s":  15
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -31,13 +31,13 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1143,
-    "lap":  "mem=265 loop=283 tail=426 lock=428 log=453 rc=1143",
+    "ms":  1095,
+    "lap":  "mem=226 loop=246 tail=408 lock=410 log=433 rc=1095",
     "win_busy":  false,
-    "win_at":  1798421847,
+    "win_at":  1798422072,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
                      "rc":  "no live session record with bridgeSessionId in sessions/",
-                     "floor":  "last heiretsu row is 61358 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 61566 s old (over 1800 s)"
                  }
 }
