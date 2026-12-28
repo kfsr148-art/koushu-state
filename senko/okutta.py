@@ -5,6 +5,14 @@
 後: python3 okutta.py ato "2026-12-28 20:11"
 印（速さ＝仕組み・上／その他＝下）は tsukuru が題から決めて枠に書き込む。人が付けたり変えたりすると送れない。
 枠.md は一行ごとに頭へ札を付ける： 言1=本人の言葉1番の頼み / 事=見た事実 / 無=やらない事 / 済=済みの条件 / 守=無いと壊れる物（「壊れる：訳」を書く） / 終=終わりの形（「本人の手はN回。…が動く」・必ず一本）
+見=現実に見た物（「枝:道」を書く。例 見：nidaime:kekka/1761-genba-wo-miru.md で写しの遅れを見た）。道具が置き場の刻と照らし、60分より古い物・無い物は通さない
+二代目に直に置く紙: python3 okutta.py kami 紙.md    （「見：」の行が要る。頭に「読むだけ」と書いた、見に行くための紙だけは要らない）
+貼る一行: python3 okutta.py tamesu 枠.txt 試しの命令…   （命令が 0 で終わった時だけ、試した字の指紋を控える）
+          python3 okutta.py haru 枠.txt                 （控えと一字でも違えば出さない。頭の「!」も見る。出た物をそのまま返事に写す）
+          python3 okutta.py terasu 枠.txt 返事.md       （返事の下書きの枠が、試した物と一字ずつ同じかを見る）
+止めろと言われた時: python3 okutta.py tomare "本人の言葉"  （この後、枠も紙も貼る一行も待ちも、全部出せなくなる。止める物の一覧が出る）
+次の頼みが来た時: python3 okutta.py ugoke "本人の次の頼み"  （止める言葉では開かない）
+待つ時: python3 okutta.py matsu 枝:道                    （一回60秒まで。長く待つと「止めろ」が耳に届かない）
 言葉.txt は「1<TAB>時刻<TAB>本人の一言を丸ごと」。公開の置き場には置かない。
 数が全部0の時だけ、押すのに要る指紋を出す。"""
 import re, sys, os, json, hashlib, subprocess
@@ -71,6 +79,72 @@ def tsukuru(n, tashi, ken, waku):
     open(d + '/kurabe.md', 'w', encoding='utf-8').write(kao + '\n'.join('| ' + ' | '.join(c) + ' |' for c in r) + '\n')
     open(d + '/tanomi.tsv', 'w', encoding='utf-8').write(t.rstrip('\n') + f"\n{ima}\t{n}\t{tashi}\t{JI[s]}\t{ken}\n")
     print('鈴：', ima, '枠', n, '｜印', s, '｜上に並ぶ枠', [c[0] for c in r if shikumi(c)]); return 0
+TOME = os.environ.get('OKUTTA_TOME') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tomatteru.txt')
+TOMERU = re.compile(r'やめろ|やめて|止めろ|止めて|とめろ|止まれ|書くな|動くな|送るな|出すな|取り消せ|ストップ')
+def tomatteru():
+    if not os.path.exists(TOME): return False
+    print('止まっている：' + open(TOME, encoding='utf-8').read().strip() + '\n次の頼みが来るまで、何も出さない'); return True
+def tomare(k):
+    import datetime
+    open(TOME, 'a', encoding='utf-8').write(f"{datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))):%Y-%m-%d %H:%M} 「{k}」\n")
+    print('錠を掛けた。今すぐ全部止めて、止まったのを見てから「止めた」と言う：\n 1 この会話で動かしている待ちと手伝い\n 2 この会話の予約（見張り・答え合わせ）\n 3 橋に出したばかりの頼み（取りやめを書く）\n 4 二代目に置いて、まだ取られていない紙\n 5 貼ってと頼んだ枠（貼らないでと言う）\n 6 声の側の頼み')
+    return 0
+def ugoke(k):
+    if not k.strip() or TOMERU.search(k): print('次の頼みではない。開けない'); return 1
+    if os.path.exists(TOME): os.remove(TOME)
+    print('開けた：' + k); return 0
+def matsu(x):
+    import time
+    if tomatteru(): return 1
+    b, f = x.split(':', 1); t = time.time()
+    while time.time() - t < 60:
+        git('fetch', '-q', 'origin')
+        if subprocess.run(['git', 'cat-file', '-e', f'origin/{b}:{f}'], capture_output=True).returncode == 0: print(git('show', f'origin/{b}:{f}')); return 0
+        time.sleep(10)
+    print('まだ。話が来ていないかを見てから、もう一回'); return 3
+MITA_FUN = 60
+def mita(txt):
+    # 「見：枝:道」を、置き場にある本物の刻と照らす。書いただけの刻は信じない。返りは駄目な訳の一覧
+    import time
+    ls = re.findall(r'^[-・ ]*見[：: ](.*)$', txt, re.M); ng = []; yoi = 0
+    if not ls: return ['「見：」の行が無い（現実に見た物を「枝:道」で書く）']
+    for l in ls:
+        ms = re.findall(r'(main|nidaime|senko|sandaime-oki):([\w./-]+)', l)
+        if not ms: ng.append('「枝:道」が無い ' + l); continue
+        for b, f in ms:
+            if f.startswith(('shigoto/', 'iki/')): ng.append(f'{b}:{f} は自分の頼みか息の印で、中身を見た事にならない'); continue
+            t = git('log', '-1', '--format=%ct', 'origin/' + b, '--', ':/' + f).strip()
+            if not t: ng.append(f'{b}:{f} は置き場に無い'); continue
+            m = int((time.time() - int(t)) / 60)
+            if m > MITA_FUN: ng.append(f'{b}:{f} は {m} 分前の物（{MITA_FUN} 分まで）'); continue
+            yoi += 1
+    return ng if yoi or ng else ['見た物が無い']
+def kami(f):
+    git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
+    if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
+    else: ng = mita(t)
+    for x in ng: print('   ', x)
+    if ng: print('置かない'); return 1
+    print(f'sha256:{hashlib.sha256(open(f, "rb").read()).hexdigest()}:{os.path.abspath(f)}'); return 0
+HIKAE = os.environ.get('OKUTTA_TAMESHI') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tameshi.tsv')
+def yubi(f): return hashlib.sha256(open(f, 'rb').read().rstrip(b'\n')).hexdigest()
+def tamesu(f, cmd):
+    import datetime
+    a = yubi(f); c = subprocess.run(cmd).returncode
+    if c or yubi(f) != a: print(f'試しが通っていない（{c}）。控えない'); return 1
+    open(HIKAE, 'a', encoding='utf-8').write(f"{a}\t{datetime.datetime.now():%Y-%m-%d %H:%M}\t{' '.join(cmd)[:120]}\n"); print('試しが通った。控えた'); return 0
+def haru(f):
+    t = open(f, encoding='utf-8').read().rstrip('\n'); ng = []
+    if yubi(f) not in (open(HIKAE, encoding='utf-8').read() if os.path.exists(HIKAE) else ''): ng.append('試しで通した字と違う（tamesu を通す）')
+    if not t.startswith('! '): ng.append('頭が「! 」でない（一文字目は ' + repr(t[:1]) + '）')
+    if '\n' in t: ng.append('一行でない')
+    if ng: print('\n'.join(ng)); print('出さない'); return 1
+    print('```\n' + t + '\n```'); return 0
+def terasu(f, h):
+    if haru(f): return 1
+    t = open(f, encoding='utf-8').read().rstrip('\n'); w = re.findall(r'^```[^\n]*\n(.*?)\n```', open(h, encoding='utf-8').read(), re.M | re.S)
+    if w != [t]: print(f'返事の枠が試した物と違う（枠 {len(w)} 個）。出さない'); return 1
+    print('一字ずつ同じ'); return 0
 def mae(waku, koto):
     d = os.path.dirname(os.path.abspath(waku)); out = {}
     def ng(k, s): out.setdefault(k, []).append(s)
@@ -88,7 +162,7 @@ def mae(waku, koto):
         if not l.strip() or l.startswith('#'):
             if JUN.search(l) and not juno: ng('順', l)
             continue
-        m = re.match(r'[-・ ]*(言(\d+)|事|無|済|守|終)[：: ](.*)', l)
+        m = re.match(r'[-・ ]*(言(\d+)|事|無|済|守|終|見)[：: ](.*)', l)
         if not m: ng('隠し（札の無い行）', l); continue
         tag, n, s = m[1], m[2], m[3]; ji += len(s)
         if n:
@@ -110,6 +184,9 @@ def mae(waku, koto):
     if shi == '最優先':   # 最優先は、終わりの形を枠の一番上に書く
         ue = [l for l in open(waku, encoding='utf-8').read().splitlines() if l.strip() and not l.startswith(('#', '印：'))]
         if not ue or not re.match(r'[-・ ]*終[：: ]', ue[0]): ng('終わりの形', '最優先なのに「終：」が一番上に無い')
+    if not SHIKEN:
+        git('fetch', '-q', 'origin')
+        for x in mita(open(waku, encoding='utf-8').read()): ng('現実を見ていない', x)
     for n, c in tsukai.items():
         if c > 1: ng('使い回し', f'言{n} を {c} 回')
     if not tsukai: ng('言葉', '本人の頼みの行が無い')
@@ -166,7 +243,15 @@ def ato(t):
     kae = [w for w in (str(j.get('order', '')), str(j.get('warn', ''))) if '返' in w or '不備' in w]
     print('返された' if kae else '受け取られた' if ok else 'state にはまだ出ていない。橋の「受領」を見て決める'); return 0 if ok and not kae else 1
 if __name__ == '__main__':
+    if sys.argv[1:2] and sys.argv[1] in ('mae', 'tsukuru', 'kami', 'tamesu', 'haru', 'terasu') and tomatteru(): sys.exit(1)
     if len(sys.argv) == 4 and sys.argv[1] == 'mae': sys.exit(mae(*sys.argv[2:]))
     if len(sys.argv) == 6 and sys.argv[1] == 'tsukuru': sys.exit(tsukuru(*sys.argv[2:]))
+    if len(sys.argv) == 3 and sys.argv[1] == 'tomare': sys.exit(tomare(sys.argv[2]))
+    if len(sys.argv) == 3 and sys.argv[1] == 'ugoke': sys.exit(ugoke(sys.argv[2]))
+    if len(sys.argv) == 3 and sys.argv[1] == 'matsu': sys.exit(matsu(sys.argv[2]))
+    if len(sys.argv) == 3 and sys.argv[1] == 'kami': sys.exit(kami(sys.argv[2]))
+    if len(sys.argv) >= 4 and sys.argv[1] == 'tamesu': sys.exit(tamesu(sys.argv[2], sys.argv[3:]))
+    if len(sys.argv) == 3 and sys.argv[1] == 'haru': sys.exit(haru(sys.argv[2]))
+    if len(sys.argv) == 4 and sys.argv[1] == 'terasu': sys.exit(terasu(*sys.argv[2:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'ato': sys.exit(ato(sys.argv[2]))
     sys.exit(__doc__)
