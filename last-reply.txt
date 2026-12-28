@@ -1,18 +1,20 @@
-刻: 2026-12-28 20:28:01
+刻: 2026-12-28 20:38:34
 件名: 枠 1147・1148・1149・1150・1151・1152・1153・1154・1155・1158・1160・1161：二代目へ待ちの下書きを回す
 
-Both of 二代目's papers came back usable:
+**1149 settings:** the command came through as plain text for the third time, so it didn't run, and I won't run it myself. `settings.json` is still unchanged since 12-24 01:53. It only runs if you type it with `!` at the front after I've stopped and the prompt is idle; the output then shows up here and I'll check the file.
 
-- **0306 (二代目's normal pass time, for 1153):** placed at 19:3x, back at 19:41. 二代目 normally takes 180 seconds per pass, so its 70% line is a pass longer than about 257 seconds.
-  - My paper told it to drop any gap over 60 seconds. Every one of its passes is longer than that, so it measured with a 30-minute rule instead.
-  - I'll build 二代目's trigger from this number once 一代目's version passes review.
-- **0307 (1154 panel draft):** placed at 20:0x, back at 20:11, and it wrote nothing anywhere. It found one spot in `panel-core.js` that sets all three status boxes, so 再起動中 can show everywhere from a single mark. I'll start 1154 from this draft.
+**1153 (restart when slow) failed its review, so it isn't installed and the 04:30 morning restart stays on.** The problems:
+- It reads boot time from `LastBootUpTime`. With Fast Startup, or after waking from sleep, that time doesn't update, so the "don't count for 2 hours after a restart" rule can be skipped.
+- It measures gaps from where a step ends, so a 30–59 minute sleep can look like one very slow pass and trigger a restart.
+- Nothing writes the other machine's restart mark yet, and if the other machine's clock runs ahead, it won't wait.
 
-二代目 now has no papers waiting. Nothing else in the queue can be drafted from the public repo: the rest depends on 一代目's own scripts or local copies. So I added no more papers and marked both inbox lines done. The bridge has the details.
+The builder is fixing these in the copy, with dry runs only. It goes in only after a second review passes.
+
+**1156 (lighter panel data, reset date) is drafted as panel v388:**
+- **Data size:** `state.json` goes from 84,282 bytes to about 34,700. The YouTube list (about 26,000 bytes) is dropped, and fixed anomalies are hidden.
+- **Reset date:** week and Fable resets always show the date.
+- **Next:** it goes in after the v1655 push, because both commit to the same repo. The panel check runs before it's pushed.
 
 Still running:
-- **1153:** the independent review of the restart change.
-- **v1655:** the merge-and-push. The 1158 count of the ~35,700 changes starts after it.
-- **1156:** a worker's draft.
-
-**1149 settings** still needs you: type the command with `!` at the start, once I've stopped and the prompt is idle.
+- **v1655:** the merge and push. It's slow because of the ~35,700 uncommitted files in the work folder.
+- **1158:** counting those files starts after the push.
