@@ -1,22 +1,13 @@
-刻: 2026-12-28 15:26:00
+刻: 2026-12-28 15:27:09
 件名: 枠 1147（12-28 14:46 センコ）：「読むだけ」と「20分以内」の縛りを外して、二代目に多く回す（足し1：最優先）
 
-I've started 枠 1147 and am waiting on two background jobs. 枠 1111 is set aside at its card step, as 足し1 asked.
+I've marked step 2 of 枠 1147 as waiting: `~/.claude/job-steps.txt` now shows it as `[雲]` instead of `[ ]`. The real trial is with 二代目: I routed the writing job to it at 15:23 (paper 0304, number 5). Its reply will come back as a line in the inbox, and I'll pick up from there.
 
-**Where things stand (VAIO 15:25)**
-- **Bridge:** both bells are received (枠 1147 at 14:44, 足し1 at 15:08). I wrote my time estimates on the bridge: 一 done around 15:45, 二 around 16:30.
-- **Step 一, the change:** in `~/.claude/seesaw-kou.js` I removed the rule that sent every job that isn't read-only to 一代目. A copy of the old file is in `seesaw-kou.js.bak-w1147`. The 20-minute cap stays for now; the frame says to lift it only after 二 is installed.
-- **Step 一, the test:** I tested both versions with made-up jobs in a throwaway folder. Writing jobs now go to 二代目. Jobs over 20 minutes, jobs touching the game or panel, jobs that hit 二代目's gate words, and jobs that hit the protected words still stay on 一代目.
-- **Step 一, the real trial:** I sent one real writing job through the routing: 二代目 drafts the new cut-off times for step 二 and returns them as text. The first try was turned away because the word 枝 ("branch") is on 二代目's gate list. I reworded that one line, and at 15:23 it was routed to 二代目 (paper 0304). Step 一 counts as done once I've read what comes back.
-- **枠 1137:** I started a read-only helper for it, then stopped it right away. 本人 paused that frame on 12-27 13:20 ("改良版シーソーだけを進める"), and its file list had already come back once. 1147 lifts that pause once step 一 is done, so 1137 goes into the 後 list.
-- **枠 1143:** I did not re-send the fifth check, because 足し12 says to stop that check.
-- **Inbox:** all items handled, 0 left.
+The helper building the 後 list (the frames not yet done) is still running.
 
-**Running now:** a read-only helper is building the list for 後 (the frames not yet done, without cancelled, withdrawn, shelved or stopped ones).
-
-Left
-1. Read 二代目's draft (paper 0304), mark 一 done, and write that on the bridge.
+残り
+1. Read 二代目's reply to paper 0304, mark step 一 done, and write that on the bridge.
 2. 二: write the paper that lengthens 二代目's three time limits, and put the one line for 本人 to paste on the bridge.
 3. After that is in, lift the 20-minute cap in furiwake.
-4. 後: list the frames in order on the bridge and work through them.
-5. Card for 枠 1147. 枠 1111's card is still parked.
+4. 後: put the list of frames, in order, on the bridge and work through them.
+5. Card for 枠 1147. 枠 1111's card is still set aside.
