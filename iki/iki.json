@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-28T11:59:29+09:00",
-    "free_mb":  8084,
+    "t":  "2026-12-28T12:02:29+09:00",
+    "free_mb":  8314,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  8796,
     "paper":  null,
-    "last_skip":  "2026-12-28 11:59:26 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-28 12:02:26 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-28 11:59:25 gh list shigoto begin (cut after 240 s)",
-                     "2026-12-28 11:59:26 gh-split gh list shigoto: dns 17 ms, tcp 24 ms, spawn 58 ms, whole call 1187 ms",
-                     "2026-12-28 11:59:26 gh list shigoto done (exit 0)",
-                     "2026-12-28 11:59:26 gh list kekka begin (cut after 240 s)",
-                     "2026-12-28 11:59:27 gh list kekka done (exit 0)"
+                     "2026-12-28 12:02:24 gh list shigoto begin (cut after 240 s)",
+                     "2026-12-28 12:02:26 gh-split gh list shigoto: dns 19 ms, tcp 23 ms, spawn 33 ms, whole call 964 ms",
+                     "2026-12-28 12:02:26 gh list shigoto done (exit 0)",
+                     "2026-12-28 12:02:26 gh list kekka begin (cut after 240 s)",
+                     "2026-12-28 12:02:27 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "2",
@@ -35,12 +35,12 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1434,
-    "lap":  "mem=360 loop=388 tail=615 lock=619 log=719 rc=1434",
-    "win_busy":  true,
-    "win_at":  1798426751,
+    "ms":  939,
+    "lap":  "mem=250 loop=267 tail=393 lock=395 log=419 rc=939",
+    "win_busy":  false,
+    "win_at":  1798426826,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "floor":  "last heiretsu row is 66214 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 66393 s old (over 1800 s)"
                  }
 }
