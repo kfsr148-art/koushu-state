@@ -20,6 +20,7 @@
 台=どの台にやらせるか（「二代目は今日N枚。この枠は二代目へ」の形・枠に必ず一本）。N は道具が置き場から数えた数と合わないと通らない（数は python3 okutta.py nanmai）
 「貼った」と言われた時: python3 okutta.py hatta 一代目  （二代目 は 5 分、一代目 は 15 分経つまで、見に行く道具 matsu・iu が動かない）
 本人に見てもらう・やってもらう前: python3 okutta.py tanomu "頼む事" 自分で見る命令…  （何時ごろ要るかが無いと頼めない。自分で見られても頼めない。落ちた時だけ頼む文を返す）
+返事を出す前: python3 okutta.py henji 返事.txt  （「こちらで見る」「後で渡す」「出たら押して」に何時ごろかが無いと出せない）
 錠が要る仕事を止めた時: python3 okutta.py hazusu 錠の名 "訳"  （外した錠は帳面 hazushi.tsv に残り、その後は効かない。同じ名では作り直さない）
 毎日の錠作り: python3 okutta.py jou 名 最優先か全部 "止める字の形（正規表現）" "訳" "今日の悪い行"
    （悪い行を止め、前に送った枠を一枚も止めない時だけ jou.tsv に入る。外した錠と同じ名・同じ形は入らない）
@@ -167,6 +168,17 @@ def te_no_koku(t, tanomi=False):
         for h, m in re.findall(r'(?<!\d)(\d{1,2})(?::|時)(\d{2})?', l):
             if (int(h) * 60 + int(m or 0) - now) % 1440 <= 720: return []
     return ['本人の手が要るのに、何時ごろ要るかが無い（例「13:20〜13:30 に出る」）。二代目の紙は、置いてから窓が出るまでの実測から出す']
+ATODE = re.compile(r'(こちら|こっち|自分)で(も)?[^。\n]{0,12}見(る|ます|とく|ておく|ておきます)|もう一度見(る|ます)|(後|あと)で(見|言|伝|知らせ|渡)|(済んだら|出来たら|できたら|決まったら|終わったら|見てから)[^。\n]{0,20}(渡|言|伝|知らせ)')
+TE = re.compile(r'(出たら|出てきたら|出来たら|できたら|済んだら)[^。\n]*(お願い|押し|貼っ)')
+def henji(f):
+    # 錠「手の刻」の返事の側：「こちらで見る」「後で渡す」「出たら押して」と書いたのに、その一文か隣の文に刻が無ければ出さない（2026-12-29 本人「それちゃんと時間いった？」）
+    if '手の刻' in {x[1] for x in yomu(HAZUSHI)}: print('外してある'); return 0
+    b = re.split(r'(?<=[。\n])', open(f, encoding='utf-8').read()); ng = []
+    for i, x in enumerate(b):
+        if (ATODE.search(x) or TE.search(x)) and not re.search(r'\d{1,2}(:\d{2}|時)', ''.join(b[max(0, i - 1):i + 2])): ng.append(x.strip())
+    for x in ng: print('刻が無い：' + x[:70])
+    if ng: print('出さない'); tome('手の刻'); return 1
+    print('出してよい'); return 0
 def tanomu(k, cmd):
     ng = te_no_koku(k, True)
     if ng: print(ng[0]); print("頼まない"); tome("手の刻"); return 1
@@ -406,6 +418,7 @@ if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == 'kazu': sys.exit(kazu())
     if len(sys.argv) == 2 and sys.argv[1] == 'nanmai': print(nanmai()); sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == 'hatta': sys.exit(hatta(sys.argv[2]))
+    if len(sys.argv) == 3 and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'tanomu': sys.exit(tanomu(sys.argv[2], sys.argv[3:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'mikomi': sys.exit(mikomi(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'terasu': sys.exit(terasu(sys.argv[2], sys.argv[3], sys.argv[4:]))
