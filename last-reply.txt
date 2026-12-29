@@ -1,19 +1,15 @@
-刻: 2026-12-29 10:30:17
+刻: 2026-12-29 10:42:22
 件名: 枠 1164・1132・1168：今：枠 1164・1132（12-29 09:35 センコ）：一代目が toru で 1132 を取り、本体 v1657 に合わせて通し読みの直しを続ける
 
-受信箱に 10:29 の「二代目の紙を足す」が届きました。前と同じ訳で、紙は足さずに `[x]` にしました。二代目は 03:39 から黙っていて、紙を置いても取る手が居ません。
+The inbox notice that the deploy run finished was already handled: the deploy succeeded, the public `ver.txt` returns 1658, and the card has been on the bridge since 10:39. I marked that line `[x]`.
 
-v1658 の検査と配信の走りが終わるのを待っています（見込み 11:05）。
+The verifier is still checking the card's "passed" conditions. When it reports back, I'll close the ledger rows with card-out.
 
-**残り**：
-1. 1132：配信の結果と、公開 1658 を見る。
-2. 1164・1132 の札を書く（取れた刻 09:35:42）。
-3. 1132 の続き：40 の直し（声 178本を作る回で入れる）。60000 手か 30000 手かは、二代目の直し（S262）と食い違っています。
-4. 1168 足し1：組 8 の署名（あなたの許しか、あなたの手）。そのあと押して、三代目の記録で入ったのを見る。
-5. 1168：二代目に貼る一行（あなたの手）
-6. 1168：三台の記録で確かめる（貼った後）
-7. 1169：本物の見回りで動いたのを見る（次に止まった時）
-8. 1149：settings の一行（あなたの手）
-9. 1153：CLAUDE.md の食い違い（あなたの手）
+**Remaining (5):**
+1. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
+2. 1132 follow-up: the 40 fixes go in when the 178 voice lines are made. On 60000 vs 30000 moves, our fix disagrees with 二代目's fix (S262).
+3. 1168: the line to paste into 二代目 (your hand), then checking all three machines' logs.
+4. 1149 and 1153: on your to-do list.
+5. 1169: see it work in a real patrol, at the next stall.
 
-組 8 の manifest に一代目の鍵で署名するのを、許しますか？ 許しが出れば、`sandaime-oki` へ押して三代目に届けます。
+Will you allow signing the 組 8 manifest with 一代目's key? If you do, I'll push it to `sandaime-oki` and deliver it to 三代目.
