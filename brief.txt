@@ -4,11 +4,11 @@ subj: 枠 1226：大きい仕事は初めから割って、二台で分ける
 sNow: yomu-kami.js に 300 件ずつ割る形を足す（写しで・試し） (0/5)
 mikomi: 49分 開始 01:57 書いた 02:00 終わり 02:49
 omoteEnd: 02:49 (今の仕事 残り5段（始まり 01:57・見込み 49分（02:00 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 18.3分＝直近24時間の18枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 222本の中央値）・雲 0本)
+uraEnd: 02:16 (下請け 1本（1本 15分＝直近24時間 221本の中央値）・雲 0本)
 rl: s % sr  w 19%
 fable: 0% リセット 1/4 20:00（API 01:58）
 card: 12/30 01:15:55 🪟 止まっとるかも：雲の走りが 126 分たっ… / 件名: 枠 1216：控えの鍵の検査（7600 綴り）が済んで commit が入るのを見る
-ura: 下請け動作0／直近 02:00 Frame 1216 s… 終、01:56 Frame 1221 s… 終、01:51 Third verify… 終／雲 走り0・直近 01:58 通しの確かめ（枠 1074） 成功、01:55 公開の後の試し 成功、01:51 通しの確かめ（枠 1074） 飛ばし
-reply: 2026-12-30 01:47:06 枠 1216：今：控えを打ち直して commit と押しを見る
-replyBody: There's still nothing more to hand to a helper. The watcher counted 6 frames as startable, but none of them has work yet: - **1192, 1194, 1223 and 1224:** waiting on the dig run, which is due back aro
+ura: 下請け1本動作中（Frame 1226 yom…）／直近 02:00 Frame 1216 s… 終、01:56 Frame 1221 s… 終、01:51 Third verify… 終／雲 走り0・直近 01:58 通しの確かめ（枠 1074） 成功、01:55 公開の後の試し 成功、01:51 通しの確かめ（枠 …
+reply: 2026-12-30 02:02:10 枠 1226：大きい仕事は初めから割って、二台で分ける
+replyBody: The backup's secret check timed out because the scheduled run starts at below-normal priority and the CPU was already at 100%. I've installed the helper's fix, started a fresh backup at 02:01, and tak
 wait: 0
