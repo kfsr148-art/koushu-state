@@ -1,22 +1,6 @@
-刻: 2026-12-30 01:28:41
+刻: 2026-12-30 01:29:16
 件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-Frame 1225's verifier failed it, and its reason holds. Frame 1216's backup retry also failed.
+The helper queue is empty, and frame 1192 needs no helper: it's waiting on the 「嘘 hallucination」 dig run, around 01:50. The backup's next step, "redo the backup and check the commit and push", stays open while the helper fixes the 1216 secret check. I'll pick it up when the helper reports back.
 
-**Frame 1225:** the second machine did take and return all three sheets while 1156 was still pending. But I had already moved them to the normal tier, so that doesn't show the fix working. The fix is the second machine taking a last-tier sheet while 1156 is pending. That can only be shown after your paste: I'll then put one read-only last-tier sheet in the queue, not tied to either machine, and check the record. Your parked-list entry now says this.
-
-**Frame 1216:** the 01:20 retry staged the files without errors, but the new secret check ran past its 180-second limit, so nothing was pushed. The helper's own test of the same check finished in 21.7 seconds, so something differs when it runs as a scheduled task. No lock was left behind, and the `.bak` copies are out of the staged files. I recorded the stall and started a helper (opus) to reproduce it on a copy, find the cause and fix it before the 05:00 run. If it isn't fixed by then, the 05:00 run will fail the same way and still not push.
-
-The inbox is clear.
-
-Remaining: 10
-1. Frame 1216: install the helper's fix, check the next backup run commits and pushes, then post the card.
-2. Frame 1221: rerun the verifier on the live log, then post the card.
-3. Frame 1225 (needs you): paste the line from `~\.claude\local-only\w1225\jou\hari-ichigyou.txt` once in the second machine's window. I'll then queue a test sheet, check the record and post the card.
-4. Frame 1224: check around 01:50 whether 「嘘 hallucination」 found anything new, then post the card. The other ten words follow one at a time.
-5. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-6. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-7. Frames 1192 and 1194: these finish once their dig runs, now under 1224, have gone through.
-8. Frame 1218: step 2 is still parked.
-9. Empty lock files in `~/.claude/.git`: deleting them is your call.
-10. The 1225 card waits on item 3 and goes out after the 1221 card.
+Remaining: 10, unchanged.
