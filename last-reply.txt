@@ -1,22 +1,27 @@
-刻: 2026-12-30 05:35:52
+刻: 2026-12-30 05:44:34
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-The push to `nidaime` ran past 60 seconds and moved to the background; I'll be notified when it finishes. Once it's through, I'll put sheet 28 in 二代目's queue with `kakari.js`.
+The dig for "誤検知 heartbeat" is running (run 52609938462), and the cloud wait `w1224-hori-gokenchi` is registered with an ETA of 06:45. I added the 守らない re-dig for frame 1192 (fix ①) to the end of the dig chain, after the 15 words.
 
-**State: in progress (VAIO about 05:33)**
+**State: in progress (VAIO about 05:45)**
 
-- **Frame 1192:** fix ② is under way. The reading sheet for the affected dig (sheet w9194-yomu-28, all 68 items) is placed and committed on `nidaime`, and the push is running. The other four fixes are still open. That includes re-running the cancelled 守らない dig, which is a cloud run I start myself.
+- **Frame 1192:** fix ② is done. Sheet 28 (affected, 68 items) is pushed to `nidaime` (`d449ca3f6..1bcb79229`) and queued for 二代目, last in line. A helper is doing fixes ③–⑤: checking the 26 returned results against the list and correcting the two wrong lines.
+- **Frame 1230 (new, marked priority):** count where 一代目's usage numbers go, and count 一代目's old rules. The receipt is written, and a helper is running both counts. CLAUDE.md is not changed, and the output stays on this machine only.
+- **Frames 1224 and 1228:** the digs are moving again. None had run since affected finished at 04:25.
 - **Frame 1229:** the helper building the rest signal for 三代目 is still running.
+
+An earlier `push-mine.ps1` call pushed nothing because its default repo is koushu-handan. I pushed again with `-Repo` pointed at the `nidaime` worktree.
 
 **Your actions:**
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 - Sign group 9 after frame 1229's tests pass.
 
-残り7件
-1. Frame 1192: queue sheet 28 once the push lands, then the other four fixes, then the card.
+残り8件
+1. Frame 1230: counts are running with a helper, then the card.
 2. Frame 1229: helper running, then the panel check, then the card.
-3. Frame 1227: send the card. Its check passes.
-4. Frame 1228: start the digs when frame 1224's chain resumes, then the card.
-5. Frame 1216 addendum 2: three answers. Delete ClaudeW1216Test, add the secrets gate to the notes push, and remove the git lock files only when no git is running.
-6. Frame 1226 addendum 2: let 二代目 take the split sheets without waiting for the paste.
-7. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
+3. Frame 1192: fixes ③–⑤ are with a helper and ① is in the dig chain, then the card.
+4. Frame 1227: send the card. Its check passes.
+5. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
+6. Frame 1216 addendum 2: three answers. Delete ClaudeW1216Test, add the secrets gate to the notes push, and remove the git lock files only when no git is running.
+7. Frame 1226 addendum 2: let 二代目 take the split sheets without waiting for the paste.
+8. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
