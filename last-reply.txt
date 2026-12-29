@@ -1,27 +1,27 @@
-刻: 2026-12-29 22:16:00
+刻: 2026-12-29 22:24:38
 件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
 
-Two checks are running in the background, and I'll pick both up when they finish.
+Both checks are running in the background, and the watcher will wake me for each. Nothing is done yet; both cards are still to come.
 
-**Frame 1216 (home backup, re-checked at 22:22):** the backup hasn't committed since 12-22.
-- **Cause:** both of tonight's runs (21:17 and the 21:52 retry) were cut off after 150 seconds while staging files (`git add -A`). The cut-off left a lock file, and the retry then failed on that lock.
-- **Fix:** 349 MB of changes were waiting, and the search index `omoide.db` made up 174 MB of that. `omoide.js` says that index is local-only and can be rebuilt, so I added it to `.gitignore`; that leaves 175 MB to stage.
-- **Re-run:** I didn't raise the time limits, because they already use 585 of the task's 600 seconds. I restarted the retry task at 22:10.
-- **Tracking:** the failure is recorded in tomari, and the wait is parked for when the 1221 check finishes.
+**Frame 1216 (home backup):** the 22:10 run failed again, so ignoring `omoide.db` alone wasn't enough.
+- **Why:** the first staging pass ran about 90 seconds, then failed on `ihen-hold.json`, which the watcher rewrites constantly. The retry started over from scratch and hit its 150-second limit.
+- **Second fix in `home-backup.ps1`:** the first pass now skips files that change mid-read, so they're picked up the next day, and gets 300 seconds. There's also no retry after a timeout, because the killed git always leaves a lock that the retry then trips on.
+- **Checks:** the script passed a syntax check with no errors and the BOM is intact. The backup copy is `home-backup.ps1.bak-w1216b`.
+- **Now:** I restarted the retry at 22:24 and recorded the failure in tomari.
 
-**Frame 1221 (auto-clearing the stall list):** the helper's draft passed 17 of 17 tests.
-- **What's in:** the new script `stall-auto.js`, plus a hookup in the watcher `inbox-watch.ps1` so it runs every 60 seconds. The watcher passes its syntax check with no errors, and I kept a backup copy (`inbox-watch.ps1.bak-w1221`).
-- **Not live yet:** the running watcher only picks this up after a restart. I'll restart it after the push.
-- **Waiting:** the copied-in `panel-view.js` change needs `panel-check --static` before it's pushed. The check takes over 2 minutes here, so it's running detached with a wait registered.
+**Frame 1194:** the reading sheet for the 11:57 dig run is in the second machine's `shigoto/` folder and pushed, after one retry because another commit landed first.
+- **Queue:** `kakari.js` refused to queue it because its name (`w9194-…`) doesn't match the frame number. The first sheet was never queued either; the second machine reads that folder directly, so it will still pick this one up.
+
+**Frame 1221 (auto-clearing the stall list):** `panel-check --static` is still running, so I haven't pushed `panel-view.js` yet.
 
 Remaining: 10
 1. Frame 1221: when the static check finishes, commit and push `panel-view.js`, restart the watcher, and see the first run in `stall-auto-log.tsv`.
 2. Frame 1221: post the card.
-3. Frame 1216: check the 22:22 result. If it committed, post the card; if not, narrow what gets staged further.
+3. Frame 1216: check the 22:24 run. If it committed, post the card; if not, narrow what gets staged.
 4. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
 5. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
 6. Frame 1193: check the hook format against the official docs and count the guard timeouts. Both go to the cloud.
 7. Frames 1192 and 1194 (needs you): press the five unrun dig runs on the panel.
-8. Frame 1194: place the drafted reading sheet for the second machine (its queue is empty right now), push it and queue it.
+8. Frame 1194: see the second machine read the new sheet, then post the card.
 9. Frame 1218 (auto re-push in `push-mine.ps1`): step 2 is still parked.
-10. An inbox line from 22:14 re-rang a frame numbered 11xx; it's still unchecked.
+10. Clean up the empty lock files in `~/.claude/.git` (`index.lock` and `index-hb-1` to `-4`, from 12-22 to 12-29). The script never deletes them; deleting them is yours to decide, so I've left them.
