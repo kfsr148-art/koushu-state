@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-29 12:17:47（札や枠が動くたびに作り直す）
+書いた刻：2026-12-29 12:27:49（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -46,7 +46,7 @@
 
 ## ③ 今の公開の版
 
-本体 ver.txt：1658／パネル panel-ver.txt：390（state.json の pubVer：390）／stable：v1516（commit c53acc71e）
+本体 ver.txt：1658／パネル panel-ver.txt：391（state.json の pubVer：390）／stable：v1516（commit c53acc71e）
 
 ## ④ senko 枝のファイルの今の sha（git の blob）
 
