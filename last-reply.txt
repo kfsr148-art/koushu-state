@@ -1,9 +1,12 @@
-刻: 2026-12-29 17:27:54
+刻: 2026-12-29 17:30:48
 件名: 枠 1132 の詰まり（12:02）の台帳を閉じる
 
-Nothing has changed: I closed the latest (17:27) request to add papers for machine 2 without adding any, the same as at 16:52 and 17:09. The only read-only follow-ups left are for frames 1179 and 1181, and machine 2 skips both because they're marked done in its queue. I won't write papers just to fill the slots. The inbox is empty.
+I cleared the two leftover anomalies the patrol flagged. Both came from stop records (`tomari`) still open for frames that were already finished. I marked both done and didn't retry the refused commands.
 
-This request will keep coming until new frames come in or there's a way to add papers to a done frame.
+- **1111:** today at 14:20 the safety check refused `omoide.js read 14690`, a read of a past note. The frame had already finished with its card on 12-26 at 14:35, without that read.
+- **1175/1176:** at 15:00 it refused `omoide.js read 16774`. The step it was for, "attach papers to queue items that have none", was done another way afterwards, and the frame finished with today's card.
+
+Both refusals were read-only lookups of past notes, not destructive actions. They were refused anyway, so I'm not retrying them; if you'd rather those reads be allowed, that's your call. The inbox is empty.
 
 残り5件
 1. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2 to `~/.claude/local-only/w1179/patch/` on machine 1.
