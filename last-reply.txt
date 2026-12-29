@@ -1,17 +1,21 @@
-刻: 2026-12-29 21:51:43
+刻: 2026-12-29 21:52:32
 件名: 枠 1191：denyInsteadOfPrompting の貼る一行を用意（二台・優先）
 
-Frame 1191 isn't posted yet. The verifier's second pass is still running.
+Frame 1193's helper has finished and I saved its report for when that frame resumes. I'm still waiting on the second check for frame 1191 and the frame 1194 helper.
 
 **State:** working
-- The first check passed all four conditions but failed on a gap I left. The parked-items line for the `hari.js` command didn't say that the same command also adds frame 1193's two hooks: `onFailure: block` on the guard, and the zenken Stop hook. I added that to the line. The ledger wouldn't post the card after a failed check, so a second check is running now.
-- Frames 1193 and 1194 have gone to helpers. The 1194 helper is told not to start any dig runs, because those only run when you press them (rule 61).
-- Frame 1216's last step is waiting for the backup's 21:52 re-run. The newest backup commit is still from 12-22, and a watcher script is already running for it.
-- I checked off three of the four inbox lines; the frame 1216 line stays open.
 
-Remaining: 5
-1. Frame 1191: post the card after the second check comes back.
+**Frame 1193 (the two hooks):**
+- Both changes were already in `hari.js`, and `zenken-stop.js` passed 6 of 6 of its own tests.
+- On a copy of the settings it ran twice. The first run made its five changes and the second changed nothing. The real `settings.json` was not touched.
+- A hook stopped one count the helper tried: how often the guard timed out, which meant searching all the conversation logs. It wasn't retried any other way; that count goes to the cloud.
+
+The helper's report is in `~\.claude\local-only\w1193\kaeshi-hataraki1.md`.
+
+Remaining: 6
+1. Frame 1191: post the card once the second check comes back.
 2. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-3. Frame 1193: helper still running.
-4. Frame 1194: helper still running.
-5. Frame 1216: confirm a new backup commit appears.
+3. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window. That one command applies frames 1179, 1191 and 1193 together.
+4. Frame 1193: confirm the hook formats against the official docs, and count the guard timeouts; both go to the cloud.
+5. Frame 1194: its helper is still running.
+6. Frame 1216: check that a new backup commit appears after the 21:52 re-run.
