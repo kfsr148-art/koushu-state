@@ -48,7 +48,8 @@ def kimeru(dai):
 SAI = re.compile(r'最優先(?!って言)|一番先')   # 二台とも手を止めて、一気に仕上げる
 YUU = re.compile(r'(?<!最)優先(?!って言|度)')   # 手は止めず、列の一番上（最優先の下）に置く
 KATA = re.compile(r'って言った時|っていう仕組み|そういう型')  # 型そのものを決める話は、最優先の頼みではない
-ATO = re.compile(r'優先度(が|の|は)?低|はけ切る|(後ろ|最後)の方(に|で|へ)')   # 最後の段：ほかが全部はけてから。勝手に上へ上げない（2026-12-29 本人「はけ切る最後の方で、やる作業」）
+ATO = re.compile(r'最終(?!手段|目標|的)|後回し|優先度(が|の|は)?低|はけ切る|(後ろ|最後)の方(に|で|へ)')   # 最後の段：ほかが全部はけてから。勝手に上へ上げない（2026-12-29 本人「はけ切る最後の方で、やる作業」）
+SONOTA = re.compile(r'普通で|ふつうで|その他|急ぎじゃ|急がな')   # 本人が段を言った時は、道具の見立てより本人の言葉
 def kotoba_no(waku):
     p = os.path.join(os.path.dirname(os.path.abspath(waku)), re.sub(r'^waku', 'kotoba', os.path.basename(waku)).replace('.md', '.txt'))
     return p if p.endswith('.txt') and os.path.exists(p) else ''
@@ -60,6 +61,7 @@ def kimeru_waku(waku, koto=''):
     if '段' not in dai(waku) and any(ATO.search(x) for x in kt): return '最後'
     if any(SAI.search(x) for x in kt): return '最優先'
     if any(YUU.search(x) for x in kt): return '優先'
+    if any(SONOTA.search(x) for x in kt): return 'その他'
     return kimeru(dai(waku))
 def dai(waku):
     m = re.search(r'^#+ *枠 .*?：(.*)$', open(waku, encoding='utf-8').read(), re.M)
@@ -226,7 +228,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('手の刻', '別の話', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('手の刻', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -316,6 +318,8 @@ def mae(waku, koto):
         if len(p) == 3 and p[2].strip(): K[p[0]] = p[2].strip()
     if not K: ng('言葉', '本人の言葉が一つも無い')
     shi = shirushi(waku, koto)
+    if '段' not in {x[1] for x in yomu(HAZUSHI)} and not SHIKEN and not any(p.search(v) for v in K.values() for p in (SAI, YUU, ATO, SONOTA)):
+        ng('段', '「入れて」だけで段を聞いていない。決まりは普通。送る前に「普通でいい？」と一拍置き、本人が優先・最優先・最終と足したらその段にする')   # 2026-12-29 本人「入れてって言っちゃうんだよ、その癖で」
     if not shi: ng('印', '印が無いか、道具の決めた印と違う（tsukuru に付けさせる）')
     kju = {m for v in K.values() for m in JUN.findall(v)}   # 本人が自分で使った順の言葉は、枠でも使ってよい
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
