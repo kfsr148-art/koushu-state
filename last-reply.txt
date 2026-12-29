@@ -1,13 +1,17 @@
-刻: 2026-12-29 21:47:29
+刻: 2026-12-29 21:51:43
 件名: 枠 1191：denyInsteadOfPrompting の貼る一行を用意（二台・優先）
 
-I'm waiting for the verifier to finish before posting the card.
+Frame 1191 isn't posted yet. The verifier's second pass is still running.
 
-**State:** working (frame 1191, card step 5/5)
-- This machine is on Claude Code 2.1.358, above the 2.1.319 minimum. I ran `hari.js` twice against a copy of the settings. Both times `denyInsteadOfPrompting` was set to true, auto mode stayed on and the allow list was unchanged. On the second run every change reported "already in".
-- The tool survey is done: only deep-research uses the question tool, nothing uses the planning tool, and the parked-items list (oita-ichiran) can take those questions instead.
-- I asked the second machine's window for its version, but that channel doesn't report back. The second machine has no `hari.js`, so I added a line to the parked list for you to set the flag by hand there.
+**State:** working
+- The first check passed all four conditions but failed on a gap I left. The parked-items line for the `hari.js` command didn't say that the same command also adds frame 1193's two hooks: `onFailure: block` on the guard, and the zenken Stop hook. I added that to the line. The ledger wouldn't post the card after a failed check, so a second check is running now.
+- Frames 1193 and 1194 have gone to helpers. The 1194 helper is told not to start any dig runs, because those only run when you press them (rule 61).
+- Frame 1216's last step is waiting for the backup's 21:52 re-run. The newest backup commit is still from 12-22, and a watcher script is already running for it.
+- I checked off three of the four inbox lines; the frame 1216 line stays open.
 
-Remaining: 2
-1. Post the card once the verifier reports (it needs that check first).
-2. On the second machine: check `claude --version`, and if it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json` (waiting on you).
+Remaining: 5
+1. Frame 1191: post the card after the second check comes back.
+2. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+3. Frame 1193: helper still running.
+4. Frame 1194: helper still running.
+5. Frame 1216: confirm a new backup commit appears.
