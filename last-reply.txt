@@ -1,29 +1,23 @@
-刻: 2026-12-30 05:55:09
+刻: 2026-12-30 05:57:38
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-Frame 1229's build is done and its tests pass. Group 9 needs your signature, and the panel check is running before I push.
+Frame 1192's chosen-lists step is now marked done. Its card waits for the 守らない re-dig, which is in the dig chain. The fix note is still in its ledger.
 
-**State: in progress (VAIO about 05:55)**
+**State: in progress (VAIO about 05:58)**
 
-- **Frame 1229 (rest signal for 三代目):** built and tested by the helper.
-  - The receiver now accepts `yasumi3 on/off`, the same way it handles `yasumi2`.
-  - In group 9 (not yet signed), 三代目's watcher stops sending alerts to the phone while resting, but still sends its "alive" signal. Rest lasts until you press the button again; it never times out.
-  - The panel shows the state as `panelView.sandaime.yasumi`.
-  - Tests with fake inputs passed for on, unreadable, off and file-missing, and the JS tests passed 6 of 6.
-  - `panel-check --static` takes over 2 minutes, so it's running detached (ETA 06:05). I'll push `panel-view.js` once it passes.
-  - The rest pauses only the watcher's phone alerts. The status signals from `roles/aizu.ps1` keep going, because the frame named only the watcher's alerts.
-- **Wait list:** I added the group 9 signature to `oita-ichiran.md`.
+- **Helpers:** I marked the 6 finished ones handled in the helper queue. A new one is on answer 2 of frame 1216 addendum 2: put the secrets gate on the notes push. It first checks that the original question doesn't conflict with the answer. It also finds, read-only, why koushu-handan's pre-push printed "the secrets watcher didn't run (2)" at 04:5x.
+- **Still running:** the panel check for frame 1229 (ETA 06:05), the frame 1230 audits (ETA 06:10), the "誤検知 heartbeat" dig (ETA 06:45), and the helper renaming split sheets to `y` for frame 1226 addendum 2.
 
 **Your actions:**
-- Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js` to send it to 三代目. If `oku9.js` is refused because the branch moved meanwhile, just run it again.
+- Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js`.
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 
 残り8件
-1. Frame 1229: panel check (ETA 06:05), push `panel-view.js`, then the card.
-2. Frame 1230: audits running (ETA 06:10), then the card.
+1. Frame 1229: panel check, push `panel-view.js`, then the card.
+2. Frame 1230: audits, then the card.
 3. Frame 1226 addendum 2: helper on the `y` names; move the three sheets back after the 11:00 paste; then the card.
-4. Frame 1227: send the card. Its check passes.
-5. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
-6. Frames 1224 and 1228: the "誤検知 heartbeat" dig is running (ETA 06:45), then the rest of the 15 words one at a time.
-7. Frame 1216 addendum 2: three answers. Delete ClaudeW1216Test, add the secrets gate to the notes push, and remove the git lock files only when no git is running.
+4. Frame 1216 addendum 2: answer 2 is with a helper. Answers 1 (delete ClaudeW1216Test) and 3 (remove the git lock files only when no git is running) I'll do myself. Then the card.
+5. Frame 1227: send the card. Its check passes.
+6. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
+7. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
 8. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
