@@ -1,25 +1,17 @@
-刻: 2026-12-29 16:06:57
-件名: 枠 1181（12-29 15:42 センコ）：返事パネルの待ちから済んだ物を外し、二台で分ける分を分けて出す
+刻: 2026-12-29 16:10:05
+件名: 枠 1116（12-26 16:2x センコ）：一代目の毎朝の再起動を 05:30 から 04:30 に変える
 
-Your 15:51 paste worked: 二代目 now runs the new queue rules, and I've finished 1175's setup on top of it (VAIO 16:07).
+I went through the jobs the ledger handed back to me after parking 1181 (VAIO 16:10):
 
-**1175/1176:**
-- **Papers:**
-  - 1052 kept the read-only check paper it already had, which 二代目 has answered.
-  - 1114, 1138 and 1156 each got a paper and the 一代目-only mark.
-  - 1177 (一代目's restart check) and 1178 (二代目's) are in the new last tier with papers.
-- **Queue order:** 1052, 1114, 1138, 1156, then 1177 and 1178 last.
-- **My mistake, now fixed:** I put the 一代目-only papers on the branch about 2 minutes before setting the mark in the queue. In that window 二代目 claimed 1114, 1138 and 1156, read the papers, declined to work them, and returned them half-done. It changed nothing, but each now carries a half-done count of 1, and the mark stops it from taking them again.
-- **Gap I logged:** the runner should check a paper's own 一代目-only line before claiming it, not just the queue mark. I've logged that but haven't fixed it.
+- **1181:** 一代目's step is done. The job is parked until 二代目 builds the panel table from its paper and publishes it.
+- **1115:** v384 is already on main (commit `4322bec71b`), so I marked that step done. It's back on your waiting list: what's left is the iPhone check, which only you can do. One small step I couldn't place: "back up 一代目's 2 files as `.bak-w1115b`". My notes don't say which two files, though `.bak-w1115` backups do exist. I didn't guess; it's noted on the parked job.
+- **1116** (move the daily restart from 05:30 to 04:30): closed without doing it. 1153's first addition stopped the daily restart altogether, and Senko's 1181 notes also count 1116 as done or cancelled.
 
-**1181 (the waiting list on the panel):**
-- **一代目's half is installed:** the list now leaves out what the queue marks done or cancelled, and tags each item 一代目, 二代目 or shared. It went from 18 items to 12 (1 current, 9 for 一代目, 1 for 二代目, 1 shared), with 10 left out.
-- **Changed from the worker's draft:** it also dropped frames the ledger marked timed out. 1057 and 1115 are among those, and they're still waiting on your hand, so I changed it to keep timed-out frames. The tests pass, 31 of 31. The backup is `foot-stats.js.backup-w1181`.
-- **二代目's half:** the panel paper is in the queue for 二代目. It splits the panel's waiting table into 1台目, 2台目 and shared, using the new fields.
+Inbox: 0 open. No helpers are running, because everything left is waiting on 二代目, 三代目 or the records.
 
 Remaining: 5
 1. 1175/1176: confirm in the records that 二代目 picks up a half-done job's continuation and finishes it, and that 1177/1178 are taken only once everything else is done. Then write the card.
 2. 1179: when 二代目 answers the patch paper, check the hashes, apply 甲, then the voices, then 乙, publish it, and write the card.
-3. 1181: confirm 二代目's panel goes public with the table adding up, then write the card.
+3. 1181: confirm 二代目's panel is public and the table adds up, then write the card.
 4. 1168: watch for 三代目 to report set 8, then write the card.
-5. 1052: 二代目 has answered its check. Confirm that in the queue and close it.
+5. 1052: 二代目 has answered its check. Confirm that against the queue and close it.
