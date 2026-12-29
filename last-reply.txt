@@ -1,13 +1,13 @@
-刻: 2026-12-29 18:12:10
+刻: 2026-12-29 18:12:55
 件名: 枠 1186：state.json の panelView.nidaime.iki に hatarakiAt を足す（一代目の分）
 
-I didn't hand frame 1186's `panel-view.js` edit to a helper, because it's already finished. I made the change myself and pushed it as `4fce2bf299`, and the public `state.json` already shows the new `hatarakiAt` field.
+The helper queue is empty (`{"empty":true,"left":0}`), so there's no id to record against. The hook also accepts the reason written as one line on a card instead. I'll put it in 1186's card when I write it, after the cloud check finishes. The reason is also already on the inbox line I closed.
 
-1186 is now waiting only on the cloud check for that push, which is registered as `w1186-check`. I closed the inbox line with this reason, and the inbox is empty.
+Nothing else has changed. 1186 is waiting on the cloud check `w1186-check`, and 1182 is waiting on machine 2's answer to `w1179-sa-chijimi`.
 
 残り7件
-1. 1186: once `check.yml` reports success, write the card. The display side belongs to machine 2.
-2. 1182: see the time machine 2 finishes `w1179-sa-chijimi`, then write the card. This is waiting in the queue at 4 of 6 steps.
+1. 1186: once `check.yml` reports success, write the card, including the one line on why no helper was started.
+2. 1182: see the time machine 2 finishes `w1179-sa-chijimi`, then write the card.
 3. 1179: depending on machine 2's answer, either rebuild the patches here or copy the two files by hand. Then release in order: 甲, then the 606 voices, then 乙.
 4. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
 5. 1057 (your hands): the real crash test, when you're home.
