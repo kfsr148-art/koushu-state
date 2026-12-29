@@ -1,27 +1,26 @@
-刻: 2026-12-30 05:44:34
+刻: 2026-12-30 05:51:18
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-The dig for "誤検知 heartbeat" is running (run 52609938462), and the cloud wait `w1224-hori-gokenchi` is registered with an ETA of 06:45. I added the 守らない re-dig for frame 1192 (fix ①) to the end of the dig chain, after the 15 words.
+Frame 1192's fixes ③–⑤ are done, and the 5 sheets 二代目 couldn't take are moved out of its queue. The rest is running in the background or the cloud.
 
-**State: in progress (VAIO about 05:45)**
+**State: in progress (VAIO about 05:52)**
 
-- **Frame 1192:** fix ② is done. Sheet 28 (affected, 68 items) is pushed to `nidaime` (`d449ca3f6..1bcb79229`) and queued for 二代目, last in line. A helper is doing fixes ③–⑤: checking the 26 returned results against the list and correcting the two wrong lines.
-- **Frame 1230 (new, marked priority):** count where 一代目's usage numbers go, and count 一代目's old rules. The receipt is written, and a helper is running both counts. CLAUDE.md is not changed, and the output stays on this machine only.
-- **Frames 1224 and 1228:** the digs are moving again. None had run since affected finished at 04:25.
-- **Frame 1229:** the helper building the rest signal for 三代目 is still running.
-
-An earlier `push-mine.ps1` call pushed nothing because its default repo is koushu-handan. I pushed again with `-Repo` pointed at the `nidaime` worktree.
+- **Frame 1192:** fixes ③–⑤ are done. All 26 results matched the list in `w1192-erabi.md`: issue numbers, names, and the 20 / 181 / 13 picks (214 in all). The helper corrected 1 line and rewrote the two wrong notes to match the git history. Fix ① (re-dig 守らない) is still in the dig chain, so the card waits for that.
+- **Frame 1226 addendum 2:** the 5 sheets 二代目 couldn't take (8 files with their continuations) are moved to `shigoto-yasumi/` with their contents unchanged. That's pushed to `nidaime` (`ef8f86b19`). A helper is changing split-sheet names from `w` to `y`. After the 11:00 paste, w1156, w1177 and w1178 go back to `shigoto/`.
+- **Frame 1230:** the usage-destination audits (7 days, 30 days, `kazu.py` usage and calls) are running detached, with output kept on this machine only. The second count, old rules in `~/.claude/CLAUDE.md`, has nothing to count: that file doesn't exist on this machine. The card will say so.
+- **Digs:** "誤検知 heartbeat" is running, ETA 06:45.
+- **Frame 1229:** the helper is still running.
 
 **Your actions:**
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 - Sign group 9 after frame 1229's tests pass.
 
 残り8件
-1. Frame 1230: counts are running with a helper, then the card.
+1. Frame 1230: audits running, ETA 06:10, then the card.
 2. Frame 1229: helper running, then the panel check, then the card.
-3. Frame 1192: fixes ③–⑤ are with a helper and ① is in the dig chain, then the card.
+3. Frame 1226 addendum 2: helper on the `y` names; move the three sheets back after the 11:00 paste; then the card.
 4. Frame 1227: send the card. Its check passes.
-5. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
-6. Frame 1216 addendum 2: three answers. Delete ClaudeW1216Test, add the secrets gate to the notes push, and remove the git lock files only when no git is running.
-7. Frame 1226 addendum 2: let 二代目 take the split sheets without waiting for the paste.
+5. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
+6. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
+7. Frame 1216 addendum 2: three answers. Delete ClaudeW1216Test, add the secrets gate to the notes push, and remove the git lock files only when no git is running.
 8. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
