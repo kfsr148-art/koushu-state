@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 橋（文書の枠を読む）
 sNow:  (1/1)
 mikomi: 10分 開始 12:34 書いた 13:16 終わり 13:26
@@ -9,6 +9,6 @@ rl: s % sr  w 8%
 fable: 0% リセット 1/4 20:00（API 13:28）
 card: 12/29 13:08:55 ✅ 終わりました（返事不要） / 見込み 無し→実測 24 分（手を付けていた分・使った分 約0%）／受けてから札まで 25 分（うち…
 ura: 下請け動作0／直近 13:22 Verify 1094 … 終、13:21 Verify 1138 … 終、13:19 Verify 1090 … 終／雲 走り0・直近 13:24 通しの確かめ（枠 1074） 飛ばし、13:24 公開の後の試し 飛ばし、13:11 雲で回す 成功
-reply: 2026-12-29 13:17:19 橋（文書の枠を読む）
-replyBody: The ledger won't close it as "none" without a fresh full read through `bridge-pick.js`. That's about 13 pages, and my earlier attempt broke when the rev changed mid-read. I'm leaving that ledger row o
+reply: 2026-12-29 13:30:33 橋（文書の枠を読む）
+replyBody: v1659 failed its cloud check, so it's on main but not published: the public `ver.txt` still reads 1658. Three jobs failed: 1. **yoji voices missing (23), my fault.** a3's word swaps for yoji:blunt als
 wait: 4
