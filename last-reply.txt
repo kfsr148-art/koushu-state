@@ -1,24 +1,20 @@
-刻: 2026-12-29 12:19:10
+刻: 2026-12-29 12:23:11
 件名: 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多くて10件）を付ける
 
-Senko posted four notes from 12:13 to 12:20. I wrote receipts for all of them on the bridge (12:09:29, 12:14:13, 12:14:46, 12:16:17, 12:16:53) and started two subagents in parallel.
+The second cloud voice run failed on the same 3 readings, because I'd fixed the wrong place.
 
-- **枠 1171 (印：速さ):** cap how many queue items one machine may hold marked. Add-on 1 sets the rule: at most half of all unfinished work, rounded up, and never more than 10.
-  - Right now `kakari.js`'s `toru` can't take a second item while it holds one.
-  - A worker (opus) is fixing it in a copy under `local-only/w1171/`, not the live file.
-  - It's also preparing 二代目's copy of `kakari.js` and the new SHA for the 1168 paste line.
-  - It tests the cases Senko listed against a fake store: the 10th is taken and the 11th refused; 12 items split 6 and 6; 30 split 10 and 10; one item goes to whichever machine comes first; two machines taking at once don't double-mark; one machine alone still finishes everything.
-- **The 14 deferred jobs (12:13 note, revised at 12:17):**
-  - Mark only what you start now, and put the rest in the queue unmarked. Put a paper beside each one 二代目 can do.
-  - A reader (sonnet) is checking 18 jobs against the records: the 14, plus 1052, and 1156, 1157 and 1159 from the 12:16 note.
-  - It sorts each into close it, run it now, or needs your hand, and notes where its record diverges from Senko's guesses.
-- **1132:** still waiting on the cloud voice rerun (run 52438654434).
-- **Bridge ledger:** I recorded 1171 and its add-on. The 12:13, 12:16 and 12:17 notes have no frame number, so I filed them as "the continuation of 1164", the queue frame. bridge-ledger refused to record two of those three because it needs a fresh full read of the bridge. Senko kept editing, so my page-by-page read broke partway through, when the revision changed.
+- **What went wrong:** the reading-fix file (`voice-yomi-fix.json`) isn't read when voices are made. `say()` in `voice-advice-persona.js` applies it when it builds each reading line in the voice script `dial.txt`. Voice making then uses those lines as they are. The three lines were built before I added the fix, so VOICEVOX read them the old way again.
+- **Fix:**
+  - I rebuilt the readings for all 178 lines with `say()`, and only the 3 lines changed. They now read モチュッテ, オチドコロ and ハタシュト.
+  - The same 3 lines in the copy's voice list (`kit/voice/voice-advice-dial.txt`) are rebuilt too, ready for step 4.
+- **Now:** pushing that change (`redial1132`), with a wait registered due by 12:50. If remote main has moved ahead, the script merges first. Once it's pushed, I'll start the third cloud voice run.
+
+The 1171 worker and the reader sorting the deferred jobs are still running.
 
 **Remaining (7):**
-1. 1171 + add-on 1: worker's fix → swap in the live `kakari.js` → push 二代目's copy and rebuild the 1168 paste line → see both machines take and finish items in the real queue.
-2. The 14 deferred jobs plus 1052, 1156, 1157 and 1159: sort them → close 1122 and 1116 after checking the records → put the rest in the queue unmarked, with papers for 二代目.
-3. 1132 remainder: voices in the cloud (rerun running) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
+1. 1132 remainder: push the rebuilt readings (running) → third cloud voice run → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
+2. 1171 + add-on 1: worker's fix → swap in the live `kakari.js` → push 二代目's copy and rebuild the 1168 paste line → see both machines take and finish items in the real queue.
+3. The 14 deferred jobs plus 1052, 1156, 1157 and 1159: sort them → close 1122 and 1116 after checking the records → put the rest in the queue unmarked, with papers for 二代目.
 4. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 5. 1168: the line to paste into 二代目 (your hand; 1171 will change its SHA), then checking all three machines' logs.
 6. 1149 and 1153: on your to-do list.
