@@ -4,12 +4,11 @@ subj: 枠 1229：今：札
 sNow: 札 (5/6)
 mikomi: 5分 開始 05:21 書いた 07:11 終わり 07:35
 omoteEnd: 07:35 (今の仕事 残り1段（始まり 05:21・見込み 5分（07:11 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 23分＝直近24時間の22枠の中央値）・見込みと実測の比 1.85（直近24時間 1組・参考：…)
-uraEnd: 08:13 (下請け 0本（1本 15分＝直近24時間 228本の中央値）・雲 2本（流れごと：通しの確かめ（枠 1074） 4分＝直近24時間 5本の中央値、掘り出し 52分＝直近7日 5本の中央値）)
+uraEnd: 08:13 (下請け 0本（1本 15分＝直近24時間 229本の中央値）・雲 2本（流れごと：通しの確かめ（枠 1074） 4分＝直近24時間 5本の中央値、掘り出し 52分＝直近7日 5本の中央値）)
 rl: s % sr  w 31%
 fable: 0% リセット 1/4 20:00（API 07:24）
 card: 12/30 06:59:18 🪟 枠の財布を越えた（枠 1230：一代目の使… / 「枠 1230：一代目の使用量の行き先と、一代目の古い決めを数える」は見込みの使用量 0.6% の2…
 ura: 下請け動作0／直近 07:23 Verify frame… 終、07:02 Verify frame… 終、06:57 Scope files … 終／雲 通しの確かめ（枠 1074） 走行中（07:24〜）・掘り出し 順番待ち（07:21〜）・直近 07:27 公開の後の試し 成功、07:26 自動検査と配信 成功、…
-temoto: 手元：枠 1229：panel v411（3台目の休みの行を組9 の印で出し分け）の panel-check --static・見込み 07:32
 reply: 2026-12-30 07:29:03 枠 1229：今：札
-replyBody: The check on 枠 1229 failed on one serious point, which I've fixed in panel v411. The change isn't committed ye
+replyBody: The check on 枠 1229 failed on one serious point, which I've fixed in panel v411. The change isn't committed yet: it's waiting on the panel's quick checks (`panel-check --static`), which are running no
 wait: 0
