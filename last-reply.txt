@@ -1,28 +1,24 @@
-刻: 2026-12-30 06:14:49
+刻: 2026-12-30 06:19:09
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-I've done answer 3 of frame 1216 addendum 2: with no git running, I deleted the 7 lock files named in question 3 (`index.lock` and `index-hb-1` through `-6`, all empty). I marked it done in `oita-ichiran.md`. `objects/maintenance.lock` is still there because the question didn't name it.
+I started three read-only helpers, as the watcher asked, one each for frames 1225, 1228 and 1230. Each one only reads its frame's text and ledger and reports which files the frame will touch. I marked the inbox line done, and `inbox.txt` has no BOM.
 
-**State: in progress (VAIO about 06:20)**
+**State: in progress (VAIO about 06:22)**
 
-- **Frame 1216 addendum 2:**
-  - Answers 1 and 3 are done.
-  - Answer 2 is done for the gate itself. The open part is how to handle the two lines it flags (your action below).
-  - The card is next.
-- **One slip, fixed:** marking an inbox line through PowerShell added a BOM to `inbox.txt`. I stripped it right away, and the first 3 bytes are normal again.
-- **Still running:** the frame 1229 panel check, the frame 1230 audits, and the "誤検知 heartbeat" dig (ETA 06:45). Each wakes me when it ends.
+- **Waiting on:** the frame 1229 panel check, the frame 1230 audits, the "誤検知 heartbeat" dig (ETA 06:45), and the three helpers. Each one wakes me when it ends.
 
 **Your actions:**
 - For the two lines the secrets gate flags (`orders-open.tsv` line 256 and `bridge-now.xml` line 3), pick one: mask the lines, drop those files from the notes backup, or change the gate's rules.
 - Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js`.
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 
-残り8件
+残り9件
 1. Frame 1229: panel check, then one push with the paintOkiba sheet (`d7765feecc`), then the card.
 2. Frame 1230: audits, then the card.
 3. Frame 1216 addendum 2: the card.
-4. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
-5. Frame 1227: send the card. Its check passes.
-6. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
-7. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
-8. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
+4. Frames 1225, 1228 and 1230: the three helpers report which files each will touch.
+5. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
+6. Frame 1227: send the card. Its check passes.
+7. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
+8. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
+9. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
