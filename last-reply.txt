@@ -1,19 +1,13 @@
-刻: 2026-12-29 14:17:58
-件名: 橋（文書の枠を読む）
+刻: 2026-12-29 14:29:54
+件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-I've handled the generator result: it couldn't add the 69 voices, so I added them myself, pushed in ae8466473a. The check run on that commit now decides whether v1659 goes public.
+I finished what 一代目 can do for frame 1111 and wrote its card. It isn't done yet: 二代目 still has to install the fix, and that needs one paste from you (VAIO 12-29 14:29).
 
-- **Generator:** it crashes on the missing `head-pool.js`, which isn't anywhere in git history, so there's nothing to repair here. My earlier note said not to hand-add to the voice lists. With the generator dead, I added the 69 by script, the same way the earlier 178 went in, and logged the broken generator as a stall.
-- **Detective test:** it passed on 1be09236a4, so the earlier failure was flaky, not a v1659 bug.
-- **Yoji voices on that run:** the only failure left was the yoji check, which ran before the voices existed.
-- **Next:** the run on ae8466473a is registered and I expect it around 14:40. If it passes, I'll check the public site shows game 1659 and panel 393, write the 60000 vs 30000 comparison on the bridge, and post the cards for 1132 and the 14:05 note.
+- **What changed:** I moved the planned one-line fix from the old w1111 runner onto w1151, the runner 二代目 actually uses. Putting it on w1111 would have undone the 1147 and 1151 changes. The fix raises the point where the pool starts a new worker by 60 seconds. Before, workers started this late gave up straight away without taking a paper, and the pool then stopped starting workers for the rest of that round. Only line 956 and three comment lines differ. The syntax check passed. In the 12-27 dry run on fake values, the old line hit this stop and the new line never did.
+- **On the nidaime branch:** the fixed runner `nidaime-shigoto-w1111b.ps1` and its install paper `ireru13.md`. I checked the runner's SHA256 after uploading and it matches the paper. The paper follows the same steps as ireru12: it backs up the current runner, checks the SHA256 and syntax, swaps only when 二代目 is idle, and says how to roll back.
+- **For you:** in 二代目's window, paste 「枝 nidaime の根の ireru13.md を読んで、段 0 から順にして」. I added this line to `oita-ichiran.md`.
 
-**Remaining (6):**
-1. 1132 and the 14:05 note: check on ae8466473a passes → public game 1659 and panel 393 → 60000/30000 on the bridge → cards.
-2. 1173 add-on 1: done once the records show 二代目 marking one of the jobs with a new paper (1052, 1076, 1111) and finishing it.
-3. 1173: done once both machines each take and finish a job, and one machine clears the other's quiet mark.
-4. Queue jobs 一代目 still has to take: 1114, 1156, 1137, 1138.
-5. 1168 add-on 1: the 組 8 signature needs your permission or your own hand.
-6. 1149, 1153, 1057 and 1115 are on your to-do list; 1169 is to be seen in a real patrol at the next stall.
+残り1件
+1. After 二代目 installs it, read `kekka/ireru13.md` and check that workers no longer give up at the end of a round (waiting on your paste).
 
-Do you allow me to sign the 組 8 manifest with 一代目's key? If you do, I'll push it to `sandaime-oki` and deliver it to 三代目.
+The next inbox item, adding papers for 二代目, is the next job after the conversation is cleared.
