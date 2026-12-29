@@ -1,13 +1,13 @@
-刻: 2026-12-29 23:12:49
+刻: 2026-12-29 23:16:58
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-I started a helper on frame 1216, gave the second machine a new reading job, and marked off frame 1192. The inbox is clear.
+Nothing could be handed off this time: all four waiting frames are blocked.
+- **Frames 1192 and 1194:** they need you to press the dig runs.
+- **Frame 1193:** it needs you to run `hari.js` once, plus the second machine's result.
+- **Frame 1221:** only its card is left, and I post that myself once it comes back up.
 
-- **Frame 1192:** marked handled with its reason. Its next steps need new dig results, and none of the digs has run because you haven't pressed them yet. The reason is already in its ledger.
-- **Frame 1216:** a helper is making the backup's secret scan faster, working on a copy only.
-  - **The problem:** the scan opens each staged file one at a time to look for keys. With about 7,600 files that's too slow; 13 minutes after collecting finished, the backup still hadn't committed.
-  - **What stays the same:** every file is still checked, with the same patterns, and a match still stops the push.
-  - **Next check:** a wait is set for 23:25 to see whether the current run commits.
-- **Second machine:** I pushed a short reading sheet (`w1221-resume-yomi.md`) and queued it last in its line. It asks whether job-sync can resume a parked frame by number, which is the mix-up I hit earlier.
+The line is checked off and the inbox is clear.
 
-Remaining: 9, unchanged from before.
+The frame 1216 backup still hasn't committed at 23:16. It has been in the key scan since 22:57, and the newest backup is still from 12-22. The helper making that scan faster is still working, and I'll look again at 23:25.
+
+Remaining: 9, unchanged.
