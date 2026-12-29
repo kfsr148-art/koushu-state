@@ -9,6 +9,6 @@ rl: s % sr  w 21%
 fable: 0% リセット 1/4 20:00（API 02:42）
 card: 12/30 02:46:29 🪟 枠の財布を越えた（枠 1226：大きい仕事… / 「枠 1226：大きい仕事は初めから割って、二台で分ける」は見込みの使用量 0.6% の2.5倍＝上…
 ura: 下請け1本動作中（Eighth verify …）／直近 02:51 Verify frame… 終、02:49 Frame 1221 s… 終、02:45 Seventh veri… 終／雲 掘り出し 走行中（02:04〜）・直近 02:51 通しの確かめ（枠 1074） 成功、02:48 公開の後の試し 成功、02…
-reply: 2026-12-30 02:53:35 枠 1226：今：札
-replyBody: The card step showing is frame 1226's. Its card waits on the 10:00 paste. Frame 1216's card follows the 05:15 check, and frame 1221's follows its eighth verifier run, which is still going. No card can
+reply: 2026-12-30 02:54:04 枠 1226：今：札
+replyBody: Both inbox lines are cleared. The 1216 verifier's result was already handled. There was nothing to hand to a helper, because everything except the running 1221 verifier is waiting on something: - **12
 wait: 1
