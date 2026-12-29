@@ -1,39 +1,15 @@
-刻: 2026-12-30 03:38:45
+刻: 2026-12-30 03:46:19
 件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
 
-Frame 1221 is done. It passed its check on the eleventh round, and its card is on the panel and the bridge.
-- **What it does:** when a frame appears on the "ring again" list, it rings it once. When the frame comes back, it sorts the reason into one of four kinds:
-  - waiting on something outside;
-  - my hand;
-  - your hand;
-  - re-split.
+The frame 1224 check is back. Its remaining steps touch:
+- the reading sheets;
+- `yomu-kami-last.json`;
+- the parked list;
+- the wait record;
+- its ledger, report and card.
 
-  It then handles the frame accordingly.
-- **On the panel (v407):** each row on the panel's "鳴らし直す" list shows its reason, and rows that need you start with "手が要る".
-- **Your notices now:** frame 1216's notice now lists all three things for you to decide:
-  - whether to delete the `ClaudeW1216Test` task;
-  - the secret-gate question;
-  - whether to delete the `.git` lock files.
+None of them overlap the 1194 helper's sheets, so both can keep going. Frame 1224 still waits on the "flaky incremental" dig, and I check it around 04:30.
 
-  Frame 1225 got one corrected notice that drops the "no set time" mistake.
-- **To check on the panel:** each row shows "訳：…" under the frame name, rows that need you start with "手が要る", and the 1216 row lists all three items.
-- **One small leftover:** the second 1216 item's notice title cuts off after "should the backup push also go through the gate…". The full text is on your parked list.
+Still running: helpers on frames 1193, 1194 and 1223.
 
-A monitor asked me to hand 4 frames to helpers as listed, so those are running now:
-- **1193:** the remaining work before your paste.
-- **1194:** its reading sheets.
-- **1223 and 1224:** read-only lists of which files their remaining steps touch.
-
-Remaining: 12
-1. Frame 1216: check the 05:00 backup at 05:15, then re-verify and post the card.
-2. Frame 1216 (needs your answer): should the daily backup also go through the secret gate, and what should happen to the two flagged lines?
-3. Frames 1225 and 1226 (needs you, around 10:00): one paste, which I'll post when the second machine's merged sheet comes back. After it I queue the 22 reading sheets, confirm two run at once and post both cards.
-4. Frame 1224: the "flaky incremental" dig is running, check around 04:30. 8 more words follow. A helper is listing which files its remaining steps touch.
-5. Frame 1223: a helper is listing which files its remaining steps touch.
-6. Frame 1193: a helper is doing the work before your paste. Your part stays the same: run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-7. Frame 1194: a helper is preparing the reading sheets. Frame 1192 finishes after the reading sheets come back.
-8. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-9. Frame 1218: step 2 is still parked.
-10. The lock files in `~/.claude/.git` and the disabled `ClaudeW1216Test` task: deleting them is your call.
-11. Second machine: read the results of the `w1216-catfile-batch.md` and `w1216-yuusendo-yomi.md` sheets when they come back. Its new runner also has a gap: if one of a frame's sheets comes back half-done, the frame's "taken" mark is cleared even while its other sheets are still running.
-12. The panel cuts long reasons at 80 characters, mid-word. That's a panel change for later.
+Remaining: 12, unchanged.
