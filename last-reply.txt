@@ -1,15 +1,7 @@
-刻: 2026-12-29 12:05:13
+刻: 2026-12-29 12:05:43
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-The cloud voice run failed at its last step, so I fixed the cause and am redoing it.
-
-- **What failed:** all 10 voice-making jobs succeeded and made 194 voices (our 178 plus 16 remakes from the redo list). Then the collect step's reading check failed on 3 of them, all from our 178. Nothing was pushed to main.
-  - 持ちゅって: the small ゅ was read as a full-size ユ.
-  - 押ち所: 所 was read wrong.
-  - 果たしゅと: the small ゅ was read as a full-size ユ.
-- **Fix:** I added three entries to the reading-fix file (`voice-yomi-fix.json`), giving the readings モチュッテ, オチドコロ and ハタシュト. They follow the pattern already in the file (`押ち通しゅ→オチトオシュ`, `見切り所→ミキリドコロ`). That's a reading fix for the existing text, not a wording change.
-- **Now:** pushing that one-file change through the detached runner (`yomi1132`). A wait is registered, due by 12:35. Once it's pushed, I'll make the voices in the cloud again.
-- **The two urgent alerts at 12:02:** both were about this job: the two failures and the runs past their time estimate. I marked them `[x]` as handled. The 11:51 failure was the push stopping because remote main was ahead, and the merge fixed it. The 12:02 one is the reading check above. The overrun is the cloud voice time.
+I marked the 12:02 notice that the cloud voice run failed. I'd already read it: all 10 voice-making jobs succeeded, and only the reading check in the collect step stopped, on 3 words. I added fixes for those 3 readings to `voice-yomi-fix.json` and am pushing them now (`yomi1132`). Once that's pushed, I'll make the voices in the cloud again.
 
 **Remaining (5):**
 1. 1132 remainder: push the reading fix (running) → make voices in the cloud again → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
