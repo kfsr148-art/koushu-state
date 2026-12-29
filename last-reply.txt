@@ -1,13 +1,19 @@
-刻: 2026-12-30 08:28:18
+刻: 2026-12-30 08:31:44
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-The monitor sent the same "start more helpers" notice again; I've marked it done. Nothing has changed: the waiting frames still hang on the 見積 estimation dig or need my own git work.
+I left `kakari.js` unchanged, so 枠 1226 isn't finished. Sheets named `y<frame>-` still can't go into the queue.
 
-The v412 panel check is 376 lines in, nothing failed so far.
+**What the helper did:** it found nothing in your words saying sheets should stop being queued. So it turned queueing back on in `kami-wake.js`. A test against the current script passes 26 of 27; the output is saved in `local-only/w1226/wake/tamesi-out.txt`, and the original is backed up as `kami-wake.js.bak-w1226c`.
+
+**Why the last test fails:** the queue tool (`kakari.js`) only accepts sheet names starting with `w<frame>-`, so it refuses the `y` sheets.
+
+**Why I didn't fix that one line:** a comment says it must read names the same way as the second generation's runner. That runner also only knows `w` names, and changing it needs your paste. If only `kakari.js` accepted `y` names, the queue would fill with sheets the second generation couldn't match to a frame.
+
+**My plan:** change both to accept `w` or `y` in the same commit, and add the runner side to the paste you're doing around 10:00. I've logged this so it isn't retried halfway.
 
 残り:
 1. 枠 1229: v412 check result, then commit, push, confirm the published version reads 412, a third check, the card
-2. 枠 1226: take in the helper's fix, re-check, write the card
+2. 枠 1226: change `kakari.js` and the second generation's runner together and add them to your paste; re-check, write the card
 3. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
 4. 枠 1194, 1223, 1224 and 1228: 見積 estimation is running, then 12 more words after it, one at a time
 5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
