@@ -1,4 +1,19 @@
-刻: 2026-12-29 16:44:44
-件名: 枠 1138：詰まりで山を引く
+刻: 2026-12-29 16:48:50
+件名: 預けた14件を三つに分けて下請けに並べて回す（12-29 12:13 センコ）
 
-The loop ran past its time limit and was moved to the background while it was closing 1138. I won't touch the ledgers until it finishes. 1132 and 1090 are closed. For 1076, 1057 and 1104 the card-out step printed nothing, so I'll check those once it's done.
+I went through all 14 queued items against the real files and commits. 11 are closed with cards and 3 are left (1179, 1057, 1171).
+
+- **Closed (11):** 1118, 1119, 1122, 1115, 1175/1176, 1132, 1076, 1090, 1138, 1104, 1094. Almost all of these had finished earlier, and only a copy of the old ledger was left in the queue. The exception is 1119: its finished card had never gone out, so I posted it today.
+- **The split-into-three order:** I closed it too, with a summary card.
+- **Left in the queue (3):**
+  - **1179:** waiting for machine 2's answer on how small the changed parts are. The release itself hasn't started.
+  - **1057:** the real crash test needs to run while you're home.
+  - **1171:** I left it stopped because you're still discussing it.
+- **Inbox:** empty.
+
+残り5件
+1. 1179: read machine 2's answer to `w1179-sa-chijimi`. Then either rebuild the patches here, or put copying the two files across by hand on your list. After that, release in order: 甲, then the 606 voices, then 乙, then the card.
+2. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
+3. 1057 (your hands): the real crash test, when you're home.
+4. 1115 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice.
+5. 1118 (your hands, optional): on the iPhone, tap the machine 1 and machine 2 boxes and check each one opens.
