@@ -1,15 +1,9 @@
-刻: 2026-12-29 18:20:29
+刻: 2026-12-29 18:20:40
 件名: 枠 1186：state.json の panelView.nidaime.iki に hatarakiAt を足す（一代目の分）
 
-Frames 1182 and 1186 are both closed with cards, and the inbox is empty.
+I didn't start the helper the 18:16:36 inbox line asked for. The reason is already written on frame 1186's card, posted just now: the `panel-view.js` edit was finished and pushed as `4fce2bf299`, and the cloud check passed, so a helper would only redo it. The helper queue is empty, so there was no id to record with `sub-queue.js handled`, and the hook accepts a reason line on the card instead.
 
-- **1182 (closed):** a frame marked done that gets a new paper now goes back into the queue. 1114, 1138 and 1052 are also marked done there. The finish condition was met: machine 2 took `w1179-sa-chijimi` and finished it at 18:02.
-- **1179 needs your hands:** machine 2's answer shows that even sending only the changed parts of the two patches is too big to pass back through its answers. 甲 would still be 8.2 MB and 乙 3.0 MB. The only way left is for you to copy the two patch files across. The details are in the waiting list.
-- **1186 (closed for machine 1):** the change is pushed (`4fce2bf299`). The public `state.json` shows `hatarakiAt`, and the cloud check passed.
-  - The display change is machine 2's part. It passes on screen when machine 2's box stays 「接続中」 during a job over 10 minutes and its time moves every 5 minutes.
-  - I didn't run the local static panel check, because the hook blocks it for taking over 2 minutes. The cloud check covers it.
-  - I didn't start the helper the inbox asked for twice, because the edit was already pushed. The reason is on the card.
-- **Paper counter:** the "0 papers waiting" count that keeps coming up doesn't count queue papers named `w<frame>-…`. I left that alone because it's outside these frames.
+Nothing has changed since my last report.
 
 残り5件
 1. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2's `~/.claude/nidaime-jobs/w1137-8-koe-ji/work/out/` to machine 1's `~/.claude/local-only/w1179/patch/`, or run `! node ~/.claude/local-only/w1179/hari.js` in this chat. After that, the release goes in order: 甲, then the 606 voices, then 乙.
