@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-29T18:59:30+09:00",
-    "free_mb":  9010,
+    "t":  "2026-12-29T19:02:30+09:00",
+    "free_mb":  9037,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  4760,
     "paper":  null,
-    "last_skip":  "2026-12-29 18:59:28 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-29 19:02:28 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-29 18:59:27 gh list shigoto done (exit 0)",
-                     "2026-12-29 18:59:27 gh tree nidaime (for kekka) begin (cut after 240 s)",
-                     "2026-12-29 18:59:28 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-29 18:59:28 gh list kekka begin (cut after 240 s)",
-                     "2026-12-29 18:59:29 gh list kekka done (exit 0)"
+                     "2026-12-29 19:02:27 gh list shigoto done (exit 0)",
+                     "2026-12-29 19:02:27 gh tree nidaime (for kekka) begin (cut after 240 s)",
+                     "2026-12-29 19:02:28 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-29 19:02:28 gh list kekka begin (cut after 240 s)",
+                     "2026-12-29 19:02:29 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-c1",
@@ -19,7 +19,7 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  2,
-    "matsu":  5,
+    "matsu":  11,
     "omosa":  {
                   "stage":  "list",
                   "gap_s":  6,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1142,
-    "lap":  "mem=203 loop=217 tail=310 lock=312 log=329 rc=1142",
+    "ms":  1175,
+    "lap":  "mem=224 loop=239 tail=331 lock=333 log=349 rc=1175",
     "win_busy":  false,
     "win_at":  1798536908,
     "null_why":  {
@@ -45,6 +45,6 @@
     "floor":  {
                   "floor":  4,
                   "run":  4,
-                  "m":  5
+                  "m":  11
               }
 }
