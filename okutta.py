@@ -232,7 +232,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -338,6 +338,18 @@ def terasu(f, h, dai=()):
     t = open(f, encoding='utf-8').read().rstrip('\n'); w = re.findall(r'^```[^\n]*\n(.*?)\n```', open(h, encoding='utf-8').read(), re.M | re.S)
     if w != [t]: print(f'返事の枠が試した物と違う（枠 {len(w)} 個）。出さない'); return 1
     print('一字ずつ同じ'); return 0
+HORI = os.path.join(KOKO, 'hori-kotoba.tsv')
+def utsushi(t):   # 錠「写し」（12-30 00:36 本人・優先）：掘り出しを起こす枠は、残りの言葉と本数が、決めた表（hori-kotoba.tsv）と一字も違わない時だけ送れる
+    b = [l for l in t.splitlines() if not re.match(r'[-・ ]*言\d+[：:]', l)]; bt = '\n'.join(b)
+    if not re.search(r'horidashi\.yml|(掘り|掘りの言葉|掘り出し).{0,20}(起こす|に直す)', bt): return []
+    ko = [x[0] for x in yomu(HORI) if len(x) > 1 and x[1] == '残']; ng = []
+    if not ko: return ['決めた言葉の表 hori-kotoba.tsv に残りが無い。先に表へ書く']
+    ng += [f'英語が入っていない言葉「{w}」は、英語の置き場に当たらない' for w in ko if not re.search(r'[A-Za-z]{3,}', w)]
+    na = [w for w in ko if '「' + w + '」' not in bt]
+    if na: ng.append(f'表の残りの言葉が書いていない（{len(na)}本）：' + '・'.join(na))
+    n = [int(x) for x in re.findall(r'(\d+) ?本', b[0])] if b else []
+    if any(x != len(ko) for x in n) or f'{len(ko)}本' not in bt: ng.append(f'残りの本数が表と違う（表は {len(ko)}本）')
+    return ng
 def mae(waku, koto):
     d = os.path.dirname(os.path.abspath(waku)); out = {}
     def ng(k, s): out.setdefault(k, []).append(s)
@@ -391,6 +403,7 @@ def mae(waku, koto):
     for n, c in tsukai.items():
         if c > 1: ng('使い回し', f'言{n} を {c} 回')
     if not tsukai: ng('言葉', '本人の頼みの行が無い')
+    for x in ([] if '写し' in {y[1] for y in yomu(HAZUSHI)} else utsushi(open(waku, encoding='utf-8').read())): ng('写し', x)
     if ji > 10 * max(1, sum(len(K[n]) for n in tsukai)): ng('量', f'{ji}字')
     kb = open(d + '/kurabe.md', encoding='utf-8').read(); kf = git('show', 'origin/senko:senko/kurabe.md')
     tn = open(d + '/tanomi.tsv', encoding='utf-8').read(); tf = git('show', 'origin/senko:senko/tanomi.tsv')
