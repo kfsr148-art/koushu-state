@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🪟 入力欄の止まりを送り直した",
+        "time":  1798556606,
+        "message":  "入力欄の止まりを送り直した\n窓は手番が閉じたまま（合図 Stop）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。\n入力欄の字：\u000fシ、.gitignore に足して控えを作り直して\n送りの答え：sent 2 pid=6204",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798552861,
         "message":  "この間にまとまった知らせ 3本\n\n［✅ 終わりました（返事不要）］\n枠 1191：denyInsteadOfPrompting の貼る一行を用意（二台・優先）\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 55分）。刻：着手 18:45／最初の書き込み 18:47（考え 2分）／commit 18:50〜21:11（書き込み 144分）／札 21:57。袋：40件読んだ（yt-shinchaku.js・w1191-ban-to-toi.md・hari.js・zenken-stop.js）。割った形：割らない：書くのは写しと橋の札だけ（settings は窓から書かない）。裏取り：合格（書き換えの道具を持たない裏取り係・条件 5 合格）。枠 1191：一代目は claude 2.1.358（2.1.319 以上で足りる）。貼る一行は ! node ~/.claude/local-only/w1179/hari.js（一代目の窓・枠 1179・1193 と同じ一行で denyInsteadOfPrompting も true に）。写しの家で2度試して通った：deny true・defaultMode auto のまま・許しの一覧は変わらず・2度目は全部 already in。問いと計画の道具：使う所は deep-research の訊き返し1件だけ・計画の道具は無し・手待ちの一覧で足りる（local-only/w1191-hataraki/toi-to-keikaku.md）。二代目：版は二代目の窓へ伝言で訊いた（返りの来ない道）・二代目に hari.js は無いので、本人が二代目の窓で claude --version を見て 2.1.319 以上なら settings.json の permissions に \"denyInsteadOfPrompting\": true を足す（oita-ichiran に一行）。裏取り 1 回目は不合格（同じ一行で枠 1193 の錠2つも入るのが紙に無かった）→ 足して直し、2 回目は合格（軽い直し 2 件も足した）。雲の段（2台の版）は一代目を手元で見て済・二代目は人手待ちなので --force。settings.json は窓も下請けも書いていない。下請けを起こさない訳：触る書き物が settings.json で、本人が貼る一行だけだから。残り1件：1 二代目の版と貼り（人手待ち）\nファイル: ~/.claude/oita-ichiran.md\n\n［✅ 終わりました（返事不要）］\n枠 1222：終了予定を全部の枠の終わりにする直しを、一代目に取り込む\n司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 51分）。刻：着手 22:28／最初の書き込み 22:36（考え 8分）／commit 22:31（書き込み 0分）／札 22:58。袋：7件読んだ（w1216-sweep.sh・hori-nokori.js・inbox-watch.ps1・test-hori.js）。裏取り：合格（書き換えの道具を持たない裏取り係・条件 5 合格）。枠 1222：一代目の koushu-handan に main（f1d839e17a の endat.js・panel-view.js）を取り込んだ。取り込みの前の未 commit は 8 つ（board.json など）で main が変えた 19 ファイルと重ならず、git-heavy の rebase --autostash で戻った（作りかけは消えていない）。horiNokori は働き手（opus）が作った hori-nokori.js（n＝oita-ichiran の「掘り出しの残り N 本」・min＝ura-cloud.json の掘り出しの済んだ走りの直近 5 本の中央値・gh を呼ばない）を ~/.claude に置き、inbox-watch.ps1 に 5 分に一度呼んで形の合う時だけ足す塊を入れ（写し .bak-w1222）、見張りを起こし直した（22:47・作法55）。22:48:23 の state.json で horiNokori {n:5,min:82.1}・fullSrc に 1台目 6件・2台目 1件・掘り出し 残り5本×82.1分、fullEndAt 05:40（全部の終わり＝掘り出し）。裏取り合格。残る気がかり：本人が掘り出しを押した後、oita-ichiran の「残り 5 本」の行を直さないと n が古いまま残る。併せて：枠 1221 の panel-view.js の直しを、この取り込みの後に 0e90da7945 で押した。実機：返事パネルの終了予定が 05:4x（掘り出しを含む全部の終わり）を出し、くわしくに台ごとの件数が出ていれば合格。残り0件\nファイル: ~/.claude/hori-nokori.js,~/.claude/inbox-watch.ps1,koushu-handan:0e90da7945\n\n［✅ 終わりました（返事不要）］\n写せます（2件）",
@@ -269,13 +276,6 @@
         "title":  "🪟 止まっとるかも：枠 1147〜1168：二代目へ待ちの下書きを回す（束）・始まり 14:44・窓が出した見込み 03:30 を 177分過ぎた",
         "time":  1798493269,
         "message":  "止まっとるかも：枠 1147〜1168：二代目へ待ちの下書きを回す（束）・始まり 14:44・窓が出した見込み 03:30 を 177分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 異常です：再起動の後の点検",
-        "time":  1798486890,
-        "message":  "再起動の10分後の通し点検（12-29 04:41）\n⓪ 定時の再起動 … 立ち上がってから 255分・記録の最後「2026-12-28 06:00:15  この枠（2026-12-28 05）は落とし済み（2026-12-28 04:32:38）。何もしない」\n① 予定表 Claude* … 26件（無効 ClaudeDailyReboot／ClaudeSweepChecks）・悪い結果 ClaudeDailyReboot=無効／ClaudeOskAtLogon-w963=267014\n② 見張りの生存 … 1分前\n③ ntfy.sh の応答 … HTTP 200\n④ 公開側 … パネルが読む札（koushu-state の notices.json）のいちばん新しい札 12-29 04:23:31（18分前）／panel-ver.txt 390\n欠け 1件：予定の最終結果が悪い：ClaudeDailyReboot=無効／ClaudeOskAtLogon-w963=267014",
         "eid":  "",
         "pushedAt":  0
     },
