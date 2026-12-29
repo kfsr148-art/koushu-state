@@ -1,10 +1,12 @@
-刻: 2026-12-29 12:05:43
+刻: 2026-12-29 12:09:06
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-I marked the 12:02 notice that the cloud voice run failed. I'd already read it: all 10 voice-making jobs succeeded, and only the reading check in the collect step stopped, on 3 words. I added fixes for those 3 readings to `voice-yomi-fix.json` and am pushing them now (`yomi1132`). Once that's pushed, I'll make the voices in the cloud again.
+The reading fix is pushed (`e0dd59f88a`, rc 0), and I've started the cloud voice run again as run 52438654434. A wait is registered for it.
+
+When it finishes, I'll fetch and check that all 178 voices are under `voice/advy/`. If the reading check stops it again, I'll read the failing lines and add more fixes.
 
 **Remaining (5):**
-1. 1132 remainder: push the reading fix (running) → make voices in the cloud again → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
+1. 1132 remainder: make voices in the cloud (rerun in progress) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
 2. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 3. 1168: the line to paste into 二代目 (your hand), then checking all three machines' logs.
 4. 1149 and 1153: on your to-do list.
