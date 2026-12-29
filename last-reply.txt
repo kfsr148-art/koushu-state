@@ -1,9 +1,9 @@
-刻: 2026-12-29 12:09:06
+刻: 2026-12-29 12:09:28
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-The reading fix is pushed (`e0dd59f88a`, rc 0), and I've started the cloud voice run again as run 52438654434. A wait is registered for it.
+I marked the 12:08 notice that the reading-fix push finished. I'd already read it: the push went through (`e0dd59f88a`), and the cloud voice rerun has started as run 52438654434.
 
-When it finishes, I'll fetch and check that all 178 voices are under `voice/advy/`. If the reading check stops it again, I'll read the failing lines and add more fixes.
+Now I'm waiting for that rerun to finish.
 
 **Remaining (5):**
 1. 1132 remainder: make voices in the cloud (rerun in progress) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
