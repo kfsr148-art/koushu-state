@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-29 21:12:29（札や枠が動くたびに作り直す）
+書いた刻：2026-12-29 21:15:48（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -29,7 +29,7 @@
 - 枠 1193：枠 1193（12-29 18:58 センコ）：錠の台本が壊れた時に黙って通さない設定と、「全部確かめた」に何件中何件かを書かせる錠を入れる／台帳：未了：受領
 - 枠 1194：枠 1194（12-29 18:59 センコ）：掘り出しに三つの言葉を足す（空振り・見込み・取り違え）／台帳：未了：受領
 
-今の仕事：枠 1217：YouTube のチャンネルを二つ足す（段 1/1）
+今の仕事：枠 1214：控え（棚-控え）を案から分けて出す（段 1/1）
 
 全部の枠：8 本・残りの段 21（決 3・雲 5）
 - 2026-12-29 12:16:17 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多く（窓・並び・残り 0／決 1／雲 0／全 1）
@@ -95,7 +95,7 @@
 - #139 棚：掘り出しの案：Claude Code's new safety_event finally shows which ［棚-案］
 - #140 棚：掘り出しの案：Claude Code 2.1.294 Fixed Guards That Silently Fail［棚-案］
 - #141 棚：掘り出しの案：bram-wq/agent-guardrails：Deterministic guard hooks ［棚-案］
-- #142 棚：掘り出しの案：jeremylongshore/earned-context：Measure which agent ［棚-案・棚-控え］
+- #142 棚：掘り出しの案：jeremylongshore/earned-context：Measure which agent ［棚-案］
 - #143 棚：掘り出しの案：kkrlstrm/callusguard：Guardrails for Claude Code and［棚-案］
 - #144 棚：掘り出しの案：CLAUDE.md rules only work when something enforces t［棚-案］
 
