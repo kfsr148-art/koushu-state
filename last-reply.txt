@@ -1,14 +1,14 @@
-刻: 2026-12-30 07:00:18
-件名: 枠 1230：一代目の使用量の行き先と、一代目の古い決めを数える
+刻: 2026-12-30 07:12:57
+件名: 枠 1229：今：札
 
-I haven't been able to close 枠 1229 or 枠 1230 yet. I'm waiting on two results that run on their own and will wake me when they finish.
+Two things are still running on their own, so 枠 1229 is not closed yet. The 枠 1229 commit did reach GitHub on the third push try (now d1a0182c94).
 
-- **枠 1229 (panel `sandaime.yasumi`)**: the first push failed. GitHub's main branch was 14 commits ahead, and the pre-push check stopped it. I fetched those commits and replayed my commit on top of them without conflicts; it is now a910c41949. The second push is running in the background, expected in about 6 minutes. If it goes through, I'll write the card. Your one step there is still the signature (`shomei9.js`).
-- **枠 1230 (usage and old rules)**: I wrote the last table into `shigoto/w1230-1-shiyouryou.md`. Over 7 days, re-reading old context was 81% of usage, cache writes 10% and output 9%. Helpers accounted for 61% of the weighted total. Bash was the tool that took the most waiting time. For the old rules there was nothing to check, because `~/.claude/CLAUDE.md` doesn't exist. The card couldn't go out without a check, because the last check on this kind of document failed. That check is running now. This frame used 2.5 times its planned budget.
-- **枠 1223 (helper's scoping)**: it touches the same mining run as 1224 and 1228. All three have to go one at a time, starting with the failed "誤検知 heartbeat" run.
+- **枠 1229**: the script now fetches and rebases right before each push, and that fixed it. I've reopened 1229 and marked its five work steps done, but only on the previous session's word. A check is now confirming them against the actual files, including the receiver and the third generation's group. Once it passes I'll write the card. Your one step is still the signature (`shomei9.js`).
+- **Urgent alert ("1229 failed twice with no card")**: this is the same 枠 1229, so I merged it into the job above. That card will settle it.
+- **Mining (frames 1223, 1224 and 1228)**: I wrote the reading sheet for the 誤検知 heartbeat dig, `w9194-yomu-29`, with 256 items. It's committed on the `nidaime` branch. The push and the queueing run in the background, about 10 minutes. After that I'll lower the remaining count from 15 to 14 and start watchdog flapping.
 
 残り:
-1. 枠 1229: read the second push result and write the card
-2. 枠 1230: take the check result and write the card
-3. 枠 1223, 1224 and 1228: find why the "誤検知 heartbeat" run failed. Then start the remaining mining runs one at a time; the list currently holds 15.
-4. 枠 1216 and 1225: pick up the helpers' results and put them on the cards
+1. 枠 1229: read the check result and write the card
+2. 枠 1228: read the push result, lower the remaining count from 15 to 14 and start watchdog flapping
+3. 枠 1223 and 1224: the other 13 mining words, one at a time
+4. 枠 1216 and 1225: put the helpers' results on the cards
