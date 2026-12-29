@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1216：控えの預けを直し、跡の無い枠を確かめる
-sNow: 控えの置き場に新しい commit が入るのを見る (2/3)
-mikomi: 47分 開始 20:47 書いた 21:18 終わり 22:28
-omoteEnd: 22:28 (今の仕事 残り1段（始まり 20:47・見込み 47分（21:18 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 16.3分＝直近24時間の16枠の中央値・合図1件は数えない）・見込みと実測の比 5.08（…)
-uraEnd: 21:40 (下請け 0本（1本 15分＝直近24時間 168本の中央値）・雲 4本（流れごと：通しの確かめ（枠 1074） 4分＝直近24時間 5本の中央値、雲で回す 7.1分＝直近24時間 5本の中央値、自動検査と配信 15.9分＝直近24時間 5本…)
+subj: 枠 1218：押しの自動の押し直し（push-mine.ps1）
+sNow: w1797-oshi/push-mine.ps1 を入れる（SHA と差を確かめる） (0/2)
+mikomi: 47分 開始 21:17 書いた 21:28 終わり 21:38
+omoteEnd: 21:38 (今の仕事 残り1段（始まり 21:17・見込み 47分（21:28 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 16.3分＝直近24時間の16枠の中央値・合図1件は数えない）・見込みと実測の比 5.08（…)
+uraEnd: 21:40 (下請け 0本（1本 15分＝直近24時間 168本の中央値）・雲 3本（流れごと：雲で回す 7.1分＝直近24時間 5本の中央値、自動検査と配信 15.9分＝直近24時間 5本の中央値、w848 訳す・要点を WebKit で押して知らせま…)
 rl: s % sr  w 15%
 fable: 0% リセット 1/4 20:00（API 21:02）
 card: 12/29 20:34:45 🪟 異常です（手が要ります） / --steps
-ura: 下請け動作0／直近 21:15 Investigate … 終、21:06 Draft machin… 終、19:01 Verify hook … 終／雲 通しの確かめ（枠 1074） 走行中（21:25〜）・雲で回す 走行中（21:24〜）・自動検査と配信 走行中（21:24〜）・w848 訳す・要点を WebKit…
+ura: 下請け動作0／直近 21:15 Investigate … 終、21:06 Draft machin… 終、19:01 Verify hook … 終／雲 雲で回す 走行中（21:24〜）・自動検査と配信 走行中（21:24〜）・w848 訳す・要点を WebKit で押して知らせまで 順番待ち（21:24〜）・直近 …
 reply: 2026-12-29 21:20:38 枠 1216：控えの預けを直し、跡の無い枠を確かめる
-replyBody: 1214 is closed, and I've fixed the cause behind 1216: why the backup store has had no new commit since 12-22. A backup run is going now, and I'll post the card once it's confirmed. - **1
+replyBody: 1214 is closed, and I've fixed the cause behind 1216: why the backup store has had no new commit since 12-22. A backup run is going now, and I'll post the card once it's confirmed. - 
 wait: 2
