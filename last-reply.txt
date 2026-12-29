@@ -1,14 +1,8 @@
-刻: 2026-12-30 02:29:48
+刻: 2026-12-30 02:33:36
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-I've installed the fifth auto-ring fix, with a backup at `stall-auto.js.bak-w1221f`. It passes 53 of 53 tests.
-- **Sent once:** moves and "needs your hand" notices now go out exactly once.
-- **Held while current:** for the frame I'm working on, they wait until I move off it.
+The second machine's queue was down to one sheet. I added a read-only sheet, `w1216-yuusendo-yomi.md`, which is now pushed and queued. It checks Microsoft's official docs on whether child processes inherit their parent's priority class. That's the claim the 1216 backup fix depends on, and so far only the helper's own test backs it.
 
-A sixth verifier run is now checking it against the live list. I also asked it to confirm that none of the earlier bugs have come back.
+I kept the three split 「嘘 hallucination」 sheets out of the queue. The second machine's current runner would still close the frame after the first of them.
 
-Frame 1226's step "second machine takes two sheets at once" is marked as waiting on the bundle helper, then your paste. The inbox is clear.
-
-Running: the 1221 verifier, the 1226 second-machine bundle, and the 02:27 backup, which I check at 02:45.
-
-Remaining: 12, unchanged.
+The inbox is clear. Remaining: 12, unchanged.
