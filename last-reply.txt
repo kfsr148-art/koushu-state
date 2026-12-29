@@ -1,23 +1,31 @@
-刻: 2026-12-30 05:57:38
+刻: 2026-12-30 06:04:01
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-Frame 1192's chosen-lists step is now marked done. Its card waits for the 守らない re-dig, which is in the dig chain. The fix note is still in its ledger.
+Frame 1226 addendum 2 is built except for its last condition, which needs real use. Split sheets of 一代目's frames now get `y` names, and 二代目 takes them.
 
-**State: in progress (VAIO about 05:58)**
+**State: in progress (VAIO about 06:02)**
 
-- **Helpers:** I marked the 6 finished ones handled in the helper queue. A new one is on answer 2 of frame 1216 addendum 2: put the secrets gate on the notes push. It first checks that the original question doesn't conflict with the answer. It also finds, read-only, why koushu-handan's pre-push printed "the secrets watcher didn't run (2)" at 04:5x.
-- **Still running:** the panel check for frame 1229 (ETA 06:05), the frame 1230 audits (ETA 06:10), the "誤検知 heartbeat" dig (ETA 06:45), and the helper renaming split sheets to `y` for frame 1226 addendum 2.
+- **Frame 1226 addendum 2:**
+  - `kami-wake.js` line 105 now names split sheets `y<frame>-…`. I checked that line and the syntax myself.
+  - 二代目's receiver (`nidaime-shigoto.ps1`) reads a frame number only from `w` names (line 232). A `y` sheet has no number, so 二代目 takes it without the ownership check and never marks its frame done.
+  - In the fake-input test, two `y` sheets were taken and one `w1226` sheet was refused. Frame 1226 itself stayed open.
+  - `kakari.js` won't accept `y` names, so `y` sheets skip the queue command. Dig reading sheets and the two restart sheets keep their `w` names.
+  - **Not yet met:** seeing 二代目 actually take two `y` sheets at once in the real log. That needs the next real split.
+- **New task (paintOkiba sheet):** a watcher flagged that `paintOkiba` in `panel.html` has now been fixed three times. A helper is writing its parts sheet in `docs/buhin/`, following the steps in `reports/yarikata.md`.
+- **Inbox:** I marked the 11 old lines done; they were all handled earlier in the session.
+- **Still running:** the frame 1229 panel check (ETA 06:05), the frame 1230 audits (ETA 06:10), the "誤検知 heartbeat" dig (ETA 06:45), and the frame 1216 secrets-gate helper.
 
 **Your actions:**
 - Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js`.
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 
-残り8件
+残り9件
 1. Frame 1229: panel check, push `panel-view.js`, then the card.
 2. Frame 1230: audits, then the card.
-3. Frame 1226 addendum 2: helper on the `y` names; move the three sheets back after the 11:00 paste; then the card.
-4. Frame 1216 addendum 2: answer 2 is with a helper. Answers 1 (delete ClaudeW1216Test) and 3 (remove the git lock files only when no git is running) I'll do myself. Then the card.
-5. Frame 1227: send the card. Its check passes.
-6. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
-7. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
-8. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
+3. paintOkiba sheet: helper running, then commit and push.
+4. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
+5. Frame 1216 addendum 2: answer 2 is with a helper. Answers 1 (delete ClaudeW1216Test) and 3 (remove the git lock files only when no git is running) I'll do myself. Then the card.
+6. Frame 1227: send the card. Its check passes.
+7. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
+8. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
+9. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
