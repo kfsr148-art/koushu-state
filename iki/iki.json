@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-29T16:29:30+09:00",
-    "free_mb":  8360,
+    "t":  "2026-12-29T16:32:30+09:00",
+    "free_mb":  8365,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  10300,
     "paper":  null,
-    "last_skip":  "2026-12-29 16:29:28 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-29 16:32:28 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-29 16:29:27 gh list shigoto done (exit 0)",
-                     "2026-12-29 16:29:27 gh tree nidaime (for kekka) begin (cut after 240 s)",
-                     "2026-12-29 16:29:28 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-29 16:29:28 gh list kekka begin (cut after 240 s)",
-                     "2026-12-29 16:29:29 gh list kekka done (exit 0)"
+                     "2026-12-29 16:32:27 gh list shigoto done (exit 0)",
+                     "2026-12-29 16:32:27 gh tree nidaime (for kekka) begin (cut after 240 s)",
+                     "2026-12-29 16:32:28 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-29 16:32:28 gh list kekka begin (cut after 240 s)",
+                     "2026-12-29 16:32:29 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-9e",
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1142,
-    "lap":  "mem=204 loop=217 tail=325 lock=326 log=344 rc=1142",
+    "ms":  1179,
+    "lap":  "mem=214 loop=227 tail=340 lock=341 log=360 rc=1179",
     "win_busy":  false,
     "win_at":  1798527289,
     "null_why":  {
