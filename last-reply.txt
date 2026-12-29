@@ -1,12 +1,10 @@
-刻: 2026-12-30 07:32:32
+刻: 2026-12-30 07:36:56
 件名: 枠 1229：今：札
 
-The helper-count warning was raised at 07:31, when no helpers were running. Two are running now, on 枠 1194 and 枠 1224. The rest of the waiting frames touch the same mining files or are waiting on a card. The helper queue itself also says there is no other work ready to hand out, so I didn't start extra helpers just to make up the number.
-
-The panel quick checks on v411 are still running; every result so far has passed. When they finish I'll commit and push.
+I've marked the 枠 1229 card step as waiting on the panel check that is running in the background. When the check finishes, the step will reopen on its own and I'll go on to the commit and push.
 
 残り:
 1. 枠 1229: check result, then commit, push, confirm the published version, re-run the check, write the card
-2. 枠 1194 and 1224: take in the helpers' results
+2. 枠 1194: take in the helper's result (it's still running)
 3. 枠 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
 4. 枠 1216 and 1225: put the helpers' results on the cards
