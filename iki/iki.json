@@ -1,28 +1,24 @@
 {
-    "t":  "2026-12-29T17:23:31+09:00",
-    "free_mb":  8360,
+    "t":  "2026-12-29T17:34:44+09:00",
+    "free_mb":  9080,
     "loop_window":  true,
     "loop_how":  "title",
-    "loop_pid":  10300,
+    "loop_pid":  4760,
     "paper":  null,
-    "last_skip":  "2026-12-29 17:23:28 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-29 17:34:21 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-29 17:23:27 gh list shigoto done (exit 0)",
-                     "2026-12-29 17:23:27 gh tree nidaime (for kekka) begin (cut after 240 s)",
-                     "2026-12-29 17:23:28 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-29 17:23:28 gh list kekka begin (cut after 240 s)",
-                     "2026-12-29 17:23:29 gh list kekka done (exit 0)"
+                     "2026-12-29 17:34:15 gh list shigoto done (exit 0)",
+                     "2026-12-29 17:34:15 gh tree nidaime (for kekka) begin (cut after 240 s)",
+                     "2026-12-29 17:34:21 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-29 17:34:21 gh list kekka begin (cut after 240 s)",
+                     "2026-12-29 17:34:43 gh list kekka done (exit 0)"
                  ],
-    "rc":  {
-               "name":  "taba-9e",
-               "pid":  15292,
-               "url":  "https://claude.ai/code"
-           },
-    "claude_n":  2,
+    "rc":  null,
+    "claude_n":  1,
     "matsu":  6,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  6,
+                  "gap_s":  94,
                   "late_s":  null,
                   "last_run_wall_s":  54,
                   "last_run_sw_s":  54
@@ -35,12 +31,15 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1171,
-    "lap":  "mem=198 loop=211 tail=301 lock=303 log=319 rc=1171",
-    "win_busy":  false,
-    "win_at":  1798530889,
+    "ms":  790,
+    "lap":  "mem=228 loop=242 tail=350 lock=351 log=367 rc=790",
+    "win_busy":  null,
+    "win_at":  null,
     "null_why":  {
-                     "paper":  "lock is this run (called at the head, nothing taken yet)"
+                     "paper":  "lock is this run (called at the head, nothing taken yet)",
+                     "rc":  "no live session record with bridgeSessionId in sessions/",
+                     "win_busy":  "no live interactive session record in sessions/",
+                     "win_at":  "no live interactive session record"
                  },
     "floor":  {
                   "floor":  4,
