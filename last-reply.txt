@@ -1,21 +1,19 @@
-刻: 2026-12-29 15:16:29
+刻: 2026-12-29 15:17:35
 件名: 枠 1175・1176：今：今の列の紙の無い物に紙を付ける
 
-The 15:12, 15:13 and 15:15 bells point at nothing new: the bridge has one tab and is still at rev 3716, the revision my own 15:09 receipt made. Meanwhile the hook blocks every non-bridge tool until a receipt for a 15:12 frame is written. I won't write a receipt for a frame that doesn't exist, so I'm stopping here; I'll continue once the bridge shows that frame or the hook clears (VAIO 12-29 15:17).
+I'm stopped (VAIO 12-29 15:18). Since 15:12 four signals have said Senko wrote a new frame to the bridge, but no new frame is there. I've written nothing for it, because a receipt for a frame that doesn't exist would be a false record. Meanwhile the local watcher blocks every tool except the bridge until that receipt exists, so none of the steps below can start.
 
-What's done since the last report:
-- **1175/1176 draft:** I checked the worker's draft. The tests pass (59 of 59), and the runner changes only in the four expected places; the gate words, the rules and `--permission-mode` are untouched.
-- **Installed on 一代目:** the new `kakari.js` (the queue tool), with a backup `kakari.js.backup-w1175`. The queue currently lists 1052, 1114, 1138 and 1156.
-- **1179:** the latest w848 run passed, so nothing needed fixing there. The 1149 and 1153 items are now one script for you to run, and that replaced their two lines in your waiting list:
+- **What I checked:** the bridge is at rev 3716, the version my own 15:09 receipt for 1179's addition made. It has one tab, and nothing in it is dated after 12-29 15:10. I checked that by searching the headings and by reading the whole bridge (9 pages).
+- **What I did:** I put a note at the top of the bridge's card section asking Senko to rewrite the frame if it didn't land, or to name its heading if it did. It's there now as rev 3717.
+- **To unblock it, either of these works:**
+  - Senko's frame appears on the bridge, or Senko answers the note. I'll take the frame or receive it and carry on.
+  - You clear the watcher's waiting entry for the 15:12 signal.
 
-  `! node ~/.claude/local-only/w1179/hari.js`
+The rest of the 11 inbox lines (more sub-agents, a paper for 二代目, picking up 1114) also wait on the shell, so they're blocked too.
 
-  It turns off the auto-mode-setup choose-screen. It also replaces the `CLAUDE.md` sentence "再起動は 04:30 だけ" with "only when slow or stopped". Both files are backed up as `.backup-w1179` first.
-- **1179 tier:** per your 15:07 decision it was lowered to the ordinary tier, so it's parked behind 1175.
-
-残り5件
-1. 1175/1176: build the install package for 二代目 (new `kakari.js` and runner, new manifest, new install script), put it on the branch, write your one paste line, then add the 一代目-only papers.
-2. 1179: put out 1137's text change together with its 606 voices (plus the 5 missing ones), and match S262 to 30000.
-3. 1114: the card (check this morning's video pickup).
+Remaining: 5
+1. 1175/1176: package the new `kakari.js` and runner for 二代目, push it, write your paste line, then add the 一代目-only papers and 1177/1178 to the last tier.
+2. 1179: put out 1137's text change with the 606 voices (plus the 5 missing), and change S262 to 30000.
+3. 1114: the card.
 4. 1168: confirm 三代目 took set 8.
-5. Bridge: 23 old frames from 12-24 to 12-28 have no receipt line, which stops bells being closed as "none". I logged it as a stop note.
+5. The bridge: the frames behind the 15:12–15:16 signals, plus 23 old frames from 12-24 to 12-28 that have no receipt line. Those 23 stop a signal from being closed as "nothing new".
