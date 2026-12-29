@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1186：state.json の panelView.nidaime.iki に hatarakiAt を足す（一代目の分）
 sNow: 入れて state.json に出たのを見る (2/4)
 mikomi: 49分 開始 18:03 書いた 18:04 終わり 18:29
@@ -9,6 +9,6 @@ rl: s % sr  w 10%
 fable: 0% リセット 1/4 20:00（API 18:02）
 card: 12/29 17:02:26 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 16:25 枠 1122 シーソーの… 終、16:23 枠 1179 と 117… 終、16:22 枠 1119 の残りを拾… 終／雲 自動検査と配信 走行中（18:08〜）・雲で回す 走行中（18:04〜）・自動検査と配信 走行中（18:04〜）・w848 訳す・要点を WebKit で押して知ら…
-reply: 2026-12-29 18:09:57 枠 1186：state.json の panelView.nidaime.ik…
-replyBody: Machine 1's part of frame 1186 is done and live; the panel display that uses it is machine 2's part. The cloud check for
+reply: 2026-12-29 18:12:10 枠 1186：state.json の panelView.nidaime.ik…
+replyBody: I didn't hand frame 1186's `panel-view.js` edit to a helper, because it's already finished. I made the change myself and
 wait: 1
