@@ -1,19 +1,6 @@
-刻: 2026-12-30 02:08:55
+刻: 2026-12-30 02:09:07
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-Two fixes failed their checks again: frame 1221's auto-ring and frame 1216's backup. Both are back with their helpers.
-
-**Frame 1221, auto-ring:** the fourth check failed.
-- **Version not bumped:** the helper changed the rules but left the version number the same. So frame 1223, which was filed under the older rules, was never re-filed. It still shows "reason unknown" instead of waiting on its cloud run.
-- **Old time can stick:** if the frame I'm working on had been hidden and its hide time passes, its "hidden until HH:MM" text can stay on the panel after that time. No frame is in that state right now.
-
-The fix is going back to the same helper. This is the third time the same fault has been recorded, so the rules escalate it to you. If you'd rather I stop at what's in and post the card with these two open, say so. Otherwise I'll keep going until the verifier passes.
-
-**Frame 1216, backup:** the secret-check fix worked, but the 02:01 run then ran out of time at the staging step.
-- **Leftover lock:** the script stopped waiting but left the `git add` running. That process (8776) still holds `index-hb-6.lock`. I'm leaving it to finish on its own, which should free the lock.
-- **Next fix:** the helper will apply the same priority raise to staging, commit, reset and push. When the script gives up, it will also stop the git it started.
-- **Fallback:** the 05:00 run is the next scheduled attempt.
-
-Still running: the 1226 sheet-splitting helper and the "evidence unverified" dig run.
+Frame 1226's first step, adding 300-item splitting to the sheet script, is with the helper I started at 02:01. It's working on a copy and testing there. That step stays open until it reports back. I'll install its result and move on to placing the three sheets.
 
 Remaining: 12, unchanged.
