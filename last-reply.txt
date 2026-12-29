@@ -1,25 +1,10 @@
-刻: 2026-12-29 21:37:43
+刻: 2026-12-29 21:39:05
 件名: 枠 1218：押しの自動の押し直し（push-mine.ps1）
 
-1218 is closed, machine 2 has two new reading papers, and 1194's dig 2 is moving, just slowly.
+The watcher asked a fourth time (21:38) for helpers on 1191, 1193 and 1194. I still haven't started them, and I logged the same reasons with `sub-queue.js`:
 
-- **1218 (done):**
-  - The new `push-mine.ps1` passed its first real push at 21:35, sending the two papers to `nidaime` (`951b0642e`).
-  - Just before that, one try was rejected because machine 2 pushed its heartbeat first. Its automatic retry only works for pushes to `koushu-handan`, so I pulled the new commits in and pushed again myself.
-  - The automatic retry has not yet fired on a real push. Machine 2's fake-value tests in `kekka/1797` all passed.
-- **Machine 2's papers:** its queue was empty, so I added two that only read, 20 minutes or less each.
-  - One reviews today's `panel-view.js` commits for slips.
-  - The other checks that the fields added today show up in the public `state.json`.
-- **1194:** dig 2 has 5 of its 13 jobs done, 1 running and 7 waiting for a free cloud runner. The run as a whole still shows "queued" until its last job starts. Its wait is still registered, so the next step starts when it finishes.
-- **1216:** waiting for the backup's automatic retry at 21:52, which will use the fix. A watch job will wake me when it's done.
+- **1191:** it's the change to the `settings.json` copy, which needs you to paste one line.
+- **1193:** it's waiting for machine 2's answer.
+- **1194:** its reading paper needs dig 2's `runId`, and dig 2 is still running (5 of 13 jobs done).
 
-残り9件
-1. 1216: check how the 21:52 retry went, then post the card.
-2. 1194 and 1192: when dig 2 finishes, place its reading paper and start dig 3. Digs 3 to 13 then run one at a time.
-3. 1199 (your hands): set 9 needs your OK to sign. Either allow it when Claude Code asks, or run `! cd ~/.claude/local-only/w1199/san ; node shomei9.js "YYYY-MM-DD HH:MM" ; node oku9.js` in this chat.
-4. 1191 and 1193: the watcher's worker is on 1191. 1193 waits for machine 2's answer.
-5. 1190 and 1217: confirm the summaries show up in `yoten.md`.
-6. Sign-in (your hands, before 12-30): run `! claude auth login` in this chat.
-7. 1179 + 1191 + 1193 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
-8. 1057 (your hands): the real crash test. 1115 and 1118 (your hands, optional): the iPhone checks.
-9. 1171 (on hold), and the 23 older frames with no receipt from 12-24 to 12-28.
+Starting helpers now would have nothing to do. Waits are registered for the 21:52 backup retry (1216) and for dig 2, and either one will wake me.
