@@ -1,17 +1,27 @@
-刻: 2026-12-30 08:11:58
+刻: 2026-12-30 08:21:08
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-The watchdog flapping dig finished on GitHub and found 407 new items. The reading sheets are written and the next dig is running.
+The second check on 枠 1229 failed again, so I made panel v412. It isn't committed yet; the static check is running in the background. For 枠 1226 I made one fix now and logged the rest.
 
-- **Reading sheets**: there are 413 items in all, split into two sheets, `w9194-yomu-30` (items 1–300) and `w9194-yomu-31` (items 301–413). They're being pushed to the `nidaime` branch and queued in the background, with the fixed script that names the worktree. When that finishes I'll lower the mining count from 14 to 13.
-- **Next dig**: 見積 estimation has started as run 52634234700. Recent runs took about 45 minutes.
+**枠 1229 (panel v412):** the check found one more misleading text. Right after you press 3台目's 休ませる, the button said "送った（次の見張りの巡で入る）" for 60 seconds, even though group 9 isn't running yet.
+- Until group 9 is running, the post-press text is now "送った（組9 が入るまで効かない）". Once it's running, the old text comes back.
+- The panel test now checks both cases, and the version is 412 in all five places.
+- The checker also rejected my "it just timed out" reading of the failed ledger-counting test, since I had no record for it. This run saves that test's full output and exit code to its own file.
+- The 3台目 text is long, so how it wraps on your iPhone needs a look on the device.
 
-Panel v411 still has the publishing run going, so I haven't re-read the published version yet.
+**枠 1226:** the check failed on two counts.
+- The hallucination sheets 04–06 never got into the queue. Sheet 06 stopped partway with no proposals, even though its header says done. I put 06 back in the queue so it gets read again.
+- `kami-wake.js` no longer puts sheets into the queue at all, and the test only ran against an old copy.
+- Sheet 03 was never on the remote branch, so nothing was deleted.
+- The frame says 710 items, but every count found says 824. The 824 is right, and the sheets split all 824. I'll fix the number on the card.
+
+**枠 1225:** item 1156 was already finished (panel v388 on main) but never marked done in the queue. I took it and marked it done, so it no longer blocks 9194 or the restart steps. What's left is your one-line paste, the one planned for around 10:00 (in the waiting list).
+
+**Mining:** the count is now 13. 見積 estimation is digging.
 
 残り:
-1. 枠 1229: publishing run, then confirm the published version reads 411, take the check result, write the card
-2. 枠 1225: helper's finding on 1156; after your paste, confirm in the records that 9194 or 1178 moved, then write the card
-3. 枠 1226: take the check result and write the card
-4. 枠 1223, 1224 and 1228: the sheet push result and count down to 13; 見積 estimation is running, then 12 more words after it, one at a time
-5. 枠 1194: after each dig, recount the items for its three words
-6. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
+1. 枠 1229: v412 check result, then commit, push, confirm the published version reads 412, a third check, the card
+2. 枠 1226: rework `kami-wake.js` so it queues sheets again, then test it, re-check and write the card
+3. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
+4. 枠 1194, 1223, 1224 and 1228: 見積 estimation is running, then 12 more words after it, one at a time
+5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
