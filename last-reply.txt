@@ -1,26 +1,12 @@
-刻: 2026-12-30 07:29:03
+刻: 2026-12-30 07:32:32
 件名: 枠 1229：今：札
 
-The check on 枠 1229 failed on one serious point, which I've fixed in panel v411. The change isn't committed yet: it's waiting on the panel's quick checks (`panel-check --static`), which are running now.
+The helper-count warning was raised at 07:31, when no helpers were running. Two are running now, on 枠 1194 and 枠 1224. The rest of the waiting frames touch the same mining files or are waiting on a card. The helper queue itself also says there is no other work ready to hand out, so I didn't start extra helpers just to make up the number.
 
-**The problem:** the third generation is still on group 8, and group 8 never reads the rest signal. If you pressed "休ませる" for 3台目, the panel would say "3台目：休ませ中" while the alerts kept coming.
-
-**The fix:**
-- `panel-view.js` now marks whether group 9 is actually running, using the timestamps only group 9 writes (`mita1`, `mita2`).
-- Until group 9 is in, the panel shows "3台目：休ませを送った（組9 が入るまで効かない）" instead of 休ませ中. The button stays 起こす.
-- Once group 9 is running, the old wording comes back. 1台目 and 2台目 are unchanged.
-- The wording is the checker's suggestion; tell me if you want it different.
-- I added a test for this to `panel-check.js` and moved the panel version to 411 in all five places.
-
-**The two small fixes:**
-- I merged the two lines in `oita-ichiran.md` that described your one signature step into a single line. The checker also asked for the reason behind "署名は10:30まで一回"; I couldn't find it, so I left that unexplained.
-- I added yasumi3 to the commit title in `oku9.js`.
-
-What's left for you is still two commands: sign group 9 with `shomei9.js`, then send it to the third generation with `oku9.js`.
-
-If the checks pass, I'll commit all six files at once and push. Then I'll confirm the published panel-ver.txt says 411 and run the check again before writing the card.
+The panel quick checks on v411 are still running; every result so far has passed. When they finish I'll commit and push.
 
 残り:
-1. 枠 1229: read the check result, commit, push, confirm the published version, re-run the check, write the card
-2. 枠 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
-3. 枠 1216 and 1225: put the helpers' results on the cards
+1. 枠 1229: check result, then commit, push, confirm the published version, re-run the check, write the card
+2. 枠 1194 and 1224: take in the helpers' results
+3. 枠 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
+4. 枠 1216 and 1225: put the helpers' results on the cards
