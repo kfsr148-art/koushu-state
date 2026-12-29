@@ -1,12 +1,24 @@
-刻: 2026-12-29 22:54:38
+刻: 2026-12-29 22:59:47
 件名: 枠 1222：終了予定を全部の枠の終わりにする直しを、一代目に取り込む
 
-Both inbox lines are checked off; the two still open are frame 1216's re-ring lines.
+I posted frame 1222's card. The verifier checked all 5 conditions against the files and passed it. Frame 1216's backup is past the step that failed three times, but no commit has gone in yet.
 
-At 22:54 the backup run logged that it's staging with `index-hb-6`, the slot seeded from the sweep. That means it skipped the stale 12-22 index this time. It hasn't committed yet: the newest backup commit is still from 12-22.
+**Frame 1222:**
+- **Live:** the panel's finish time now covers every frame, including the five dig runs, and shows each machine's count.
+- **Card's pass condition:** the panel shows a finish around 05:40, and the details list each machine's count.
+- **Still to watch:** after you press the dig runs, the "5 runs left" line in the parked list has to change, or the count stays stale.
 
-**State:** working. Two results are pending:
-1. **Frame 1216:** whether the backup commit goes in, which I'll check at 23:03.
-2. **Frame 1222:** the verifier's report, before its card goes out.
+**Frame 1216:** the 22:52 retry used the new `index-hb-6` slot. At 22:57:40 it collected the changed files in about 3 minutes, inside the time limit. Files that changed while it was reading were skipped and carry over to the next run. Its commit and push are still running: the newest backup is still from 12-22. I check at 23:03.
 
-Remaining: 10, the same list as my last message.
+The inbox is clear. The two 1216 re-ring lines were about this same retry.
+
+Remaining: 9
+1. Frame 1216: confirm the backup commit lands at 23:03, then post the card.
+2. Frame 1221: post the card. Auto-clearing the stall list is already running: it rang frame 1216 at 22:41.
+3. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+4. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
+5. Frame 1193: count the guard timeouts in the cloud, and read the second machine's result on the hook formats.
+6. Frames 1192 and 1194 (needs you): press the five dig runs on the panel.
+7. Frame 1194: see the second machine read the new sheet, then post the card.
+8. Frame 1218: step 2 is still parked.
+9. Empty lock files in `~/.claude/.git` (`index.lock` and `index-hb-1` to `-5`): deleting them is your call, so I've left them.
