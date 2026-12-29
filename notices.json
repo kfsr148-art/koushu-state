@@ -1,6 +1,13 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1798575418,
+        "message":  "見込み 69 分（拾うまで 1・手 59・雲の待ち 9）→実測 606 分（拾うまで 1・手 29・雲の待ち 0・ほかの枠に譲った 576）・差 +537 分・使った分 約0%\n走らせた手：書き替え＝Opus（Frame 1193 rewrite steps）／書き替え＝Opus（Frame 1193 rewrite steps）／見極め＝Opus（枠1193 札の前の裏取り）／ほかは窓＝Opus\n司令塔：呼んだ（機械）\n割らない：settings の写しと新しい台本と hari.js だけ。\n済み：守りの錠 block-wait.js に onFailure block、Stop の錠 zenken-stop.js（「全件」「すべて確認」「漏れなく」と書いて数の無い返しを一度差し戻す・読めない入力は通す）を local-only/w1179/hari.js に足した。写しで壊して二度試して通った。\n裏取り：5 条件とも合格（hari.js 18-20・30-31 行、zenken-stop.js 7-11・35-39 行、台帳、oita-ichiran.md 14 行）。\n軽い直し 1 件は残した：zenken-stop.js 8 行の数の形 [0-9]+/[0-9]+ に「12/29」のような日付も当たり、日付の入った返しは数が無くても通る。頼まれた範囲の外なので直していない。\n書き方の元：二代目が公式の頁（Hooks reference・Configure permissions）から写した一つの元で合う（onFailure は PreToolUse だけで Stop には効かない）。元が一つなので「確かめた」には数えない。\n本人の手：このチャットで ! node ~/.claude/local-only/w1179/hari.js（1179・1191 と同じ一行・settings.json の写しは .backup-w1179）。\n条件：守りの錠 block-wait.js に onFailure block を付ける（Stop には付けない）｜合格｜hari.js 18-19・30 行（裏取り）\n条件：Stop の錠 zenken-stop.js を足す｜合格｜hari.js 20・31 行（裏取り）\n条件：数の無い「全件」を一度差し戻し、読めない入力は通す｜合格｜zenken-stop.js 7-11・35-39 行・作り値六通り（裏取り）\n条件：写しで壊して試す・貼る一行に足す｜合格｜台帳 12・13・15 行と oita-ichiran.md 14 行\n条件：本人が貼って本物の settings.json に入る｜対象外｜窓の手の外（本人だけが貼れる一行・oita-ichiran.md に置いた）。まだ貼られていない\n残り0件\n見た：裏取りの返し（shigoto/w1193-ura.md）・段の台帳 job-steps/20261229-185848-1193.txt・oita-ichiran.md の枠 1179 の行\n見ていない：hari.js と zenken-stop.js の中身は窓が開き直していない（裏取り係が開いた）\n自分で足した：無し",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1798575400,
         "message":  "見込み 69 分（拾うまで 1・手 59・雲の待ち 9）→実測 605 分（拾うまで 1・手 29・雲の待ち 0・ほかの枠に譲った 575）・差 +536 分・使った分 約0%\n走らせた手：書き替え＝Opus（Frame 1193 rewrite steps）／書き替え＝Opus（Frame 1193 rewrite steps）／見極め＝Opus（枠1193 札の前の裏取り）／ほかは窓＝Opus\n司令塔：呼んだ（機械）\n割らない：settings の写しと新しい台本と hari.js だけ。\n済み：守りの錠 block-wait.js に onFailure block、Stop の錠 zenken-stop.js（「全件」「すべて確認」「漏れなく」と書いて数の無い返しを一度差し戻す・読めない入力は通す）を local-only/w1179/hari.js に足した。写しで壊して二度試して通った。\n裏取り：5 条件とも合格（hari.js 18-20・30-31 行、zenken-stop.js 7-11・35-39 行、台帳、oita-ichiran.md 14 行）。\n軽い直し 1 件は残した：zenken-stop.js 8 行の数の形 [0-9]+/[0-9]+ に「12/29」のような日付も当たり、日付の入った返しは数が無くても通る。頼まれた範囲の外なので直していない。\n書き方の元：二代目が公式の頁（Hooks reference・Configure permissions）から写した一つの元で合う（onFailure は PreToolUse だけで Stop には効かない）。元が一つなので「確かめた」には数えない。\n本人の手：このチャットで ! node ~/.claude/local-only/w1179/hari.js（1179・1191 と同じ一行・settings.json の写しは .backup-w1179）。\n条件：守りの錠 block-wait.js に onFailure block を付ける（Stop には付けない）｜合格｜hari.js 18-19・30 行（裏取り）\n条件：Stop の錠 zenken-stop.js を足す｜合格｜hari.js 20・31 行（裏取り）\n条件：数の無い「全件」を一度差し戻し、読めない入力は通す｜合格｜zenken-stop.js 7-11・35-39 行・作り値六通り（裏取り）\n条件：写しで壊して試す・貼る一行に足す｜合格｜台帳 12・13・15 行と oita-ichiran.md 14 行\n条件：本人が貼って本物の settings.json に入る｜対象外｜窓の手の外（本人だけが貼れる一行・oita-ichiran.md に置いた）。まだ貼られていない\n残り0件\n見た：裏取りの返し（shigoto/w1193-ura.md）・段の台帳 job-steps/20261229-185848-1193.txt・oita-ichiran.md の枠 1179 の行\n見ていない：hari.js と zenken-stop.js の中身は窓が開き直していない（裏取り係が開いた）\n自分で足した：無し",
         "eid":  "",
@@ -305,13 +312,6 @@
         "time":  1798508802,
         "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n写せます（4件）\n\n［✅ 終わりました（返事不要）］\n枠 1164・1132・1168：押しと配信の待ちで延びた・札は橋 10:39\n何をしたかの控えがありません（止まる側の書き忘れです）。",
         "eid":  "e1798508797",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798503915,
-        "message":  "枠 1147〜1168・1169：再起動の仕組みの線を60%にし、一つの止まりで二度かけない\n司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 360分（17:0x に延ばした：後が 28 枠の回しになり、1133 の前へ直し・v1654・v1655・パネル 6 枠・1132・1137 が残る））。刻：着手 14:44／最初の書き込み 14:53（考え 9分）／commit 16:41〜08:11（書き込み 1038分）／札 09:07。袋：160件読んだ（pages.js・nx.js・w1147-kaku.md・job-steps.txt）。割った形：割らない：紙を置くだけ。裏取り：合格（書き換えの道具を持たない裏取り係・条件 8 合格）。束（枠 1147〜1169）終わり（残り7件）",
-        "eid":  "e1798503910",
         "pushedAt":  0
     }
 ]
