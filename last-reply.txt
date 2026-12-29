@@ -1,10 +1,16 @@
-刻: 2026-12-30 03:58:45
-件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
+刻: 2026-12-30 04:10:03
+件名: 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる Stop の錠（写しで試し・貼る一行は 1191 と一つ）
 
-Both inbox lines are handled. The frame 1194 helper's result was already acted on. No new helpers were started, because all 7 frames are waiting:
-- **Frames 1223 and 1224:** the "affected" dig, around 05:00.
-- **Frame 1216:** the 05:00 backup.
-- **Frames 1225 and 1226:** the 10:00 paste.
-- **Frames 1192 and 1194:** the reading sheets.
+I'm leaving frame 1193's card and frame 1192's reading step until after the 04:30 restart.
 
-Remaining: 12, unchanged.
+**State: waiting for the 04:30 restart (VAIO about 04:10)**
+
+- **Frame 1192** (dig with three phrases and have 二代目 pick): the step "look at the 3 chosen lists" is next. The papers went out to 二代目 as `w9194-yomu-*` (split into 300-item sheets by frame 1226). Results are still coming in, and sheets 26 and 27 haven't been read yet. I tried to hand this step to a helper (hataraki-1, opus), but a guard blocked it: no long helpers in the 30 minutes before the 04:30 restart. I parked the frame, so it comes back at 05:08.
+- **Frame 1193** (guard lock `onFailure` block, and a Stop lock that sends back "全件" claims with no count): all the work steps are done and only the card is left. The dry run of `card-out` came out right. The real card needs the verifier (uradori) first, because this kind of change always gets checked, and the same guard blocked the verifier until after 04:30.
+- **Your action (unchanged):** in this chat, type `! node ~/.claude/local-only/w1179/hari.js`. The same line covers frames 1179, 1191 and 1193.
+- I marked the inbox line from the cut conversation `[x]`.
+
+残り3件
+1. Frame 1193: after 04:30, call the verifier, then send `card-out --ura`.
+2. Frame 1192: after 04:30, hand the chosen-lists step to the helper, then write the card.
+3. Frame 1194 and the other 11 queued jobs: take them in order.
