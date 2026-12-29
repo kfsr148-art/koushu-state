@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-29T18:05:31+09:00",
-    "free_mb":  9133,
+    "t":  "2026-12-29T18:08:30+09:00",
+    "free_mb":  9138,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  4760,
     "paper":  null,
-    "last_skip":  "2026-12-29 18:05:29 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-29 18:08:28 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-29 18:05:28 gh list shigoto done (exit 0)",
-                     "2026-12-29 18:05:28 gh tree nidaime (for kekka) begin (cut after 240 s)",
-                     "2026-12-29 18:05:29 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-29 18:05:29 gh list kekka begin (cut after 240 s)",
-                     "2026-12-29 18:05:30 gh list kekka done (exit 0)"
+                     "2026-12-29 18:08:27 gh list shigoto done (exit 0)",
+                     "2026-12-29 18:08:27 gh tree nidaime (for kekka) begin (cut after 240 s)",
+                     "2026-12-29 18:08:28 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-29 18:08:28 gh list kekka begin (cut after 240 s)",
+                     "2026-12-29 18:08:29 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-c1",
@@ -22,10 +22,10 @@
     "matsu":  5,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  7,
+                  "gap_s":  6,
                   "late_s":  null,
-                  "last_run_wall_s":  168,
-                  "last_run_sw_s":  168
+                  "last_run_wall_s":  50,
+                  "last_run_sw_s":  50
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1155,
-    "lap":  "mem=201 loop=216 tail=321 lock=322 log=339 rc=1155",
+    "ms":  1173,
+    "lap":  "mem=215 loop=235 tail=333 lock=335 log=350 rc=1173",
     "win_busy":  false,
     "win_at":  1798533342,
     "null_why":  {
