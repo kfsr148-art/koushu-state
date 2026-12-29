@@ -1,7 +1,30 @@
-刻: 2026-12-29 20:03:50
-件名: 枠 1200（足し1 込み）：受け口に yasumi2・nidaimeView に yasumi と iki.mita
+刻: 2026-12-29 20:39:40
+件名: --steps
 
-VAIOの状態を写したスナップショットの記事（2026-12-15 06:07:15時点）。
-返事パネルは待機中で作業も順番待ちもなく、直近の作業は枠726（725の取り消し）の札で、段の残りが2〜3件と記録されている。
-窓の画面は読めず（notfound）、失敗した走りはなし。VAIOの空きメモリは3391MB/8071MB。
-ページ自体に「5分を過ぎたら古い写し」とあるので、今日（2026-12-29）の現況ではない。
+I've finished building frame 1203, but its push to GitHub is still running in the background, so I haven't posted the card yet. The public panel showed 0 warnings at 20:19 while I was mid-turn.
+
+- **0 helpers:** this warning no longer fires while I'm in a turn. Its 5-minute count starts once I go idle.
+- **Cloud failures:** a failed cloud run is now retried once automatically. It only shows as a warning if:
+  - the retry also fails,
+  - the retry couldn't be started,
+  - 15 minutes pass with no retry, or
+  - two dig runs fail in a row. Dig runs are never retried automatically: I'm not allowed to start them.
+
+  The 19:45 failure you saw wasn't a script error: GitHub had no free Mac runner. That's the case one retry fixes. This passed tests on fake data. The live list showed no retries at 20:25 because no failed run was in the latest list, so it hasn't been seen working live yet.
+- **Screen warnings:** the receiver now accepts `ihengamen <text>` and shows it under `panelView.ihen.gamen`. Empty text and text that looks like a key are refused.
+- **Push trouble:** the warning changes in `tsumari-ban.js`, `ura.js` and `ochita.js` are already live, because those files aren't pushed anywhere. Only `panel-view.js` still has to reach GitHub, and that push kept failing:
+  - My own rebase was cut off by its time limit at 20:21 and left a stale index lock. I moved it aside to `.git/index.lock.stale-w1203-2021` rather than deleting it.
+  - The pre-push checks plus sending take longer than the 55 seconds one command is allowed, so I started the push as a separate background job and registered its wait. I'll be woken when it ends.
+- **New frame receipted:** the 1194 add-on 2 (read each search's results as soon as it finishes).
+
+残り10件
+1. 1203: once the push lands, check the public `state.json` and post the card.
+2. 1208, then the 1194 add-ons 1 and 2, then 1199, in that order.
+3. 1192 and 1194: search 1 is still running. Next come the 12 short searches from the add-on, one at a time, then the reading papers for machine 2.
+4. 1191 and 1193: the watcher's worker is on 1191's step. 1193 waits for machine 2's answer.
+5. 1190: confirm more than 6 summaries show up in `yoten.md`.
+6. Sign-in (your hands, before 12-30): run `! claude auth login` in this chat.
+7. 1179 + 1191 + 1193 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
+8. 1057 (your hands): the real crash test. 1115 and 1118 (your hands, optional): the iPhone checks.
+9. 940 and 963: your call whether to remove them from the re-ring list, once machine 2 adds the 「消す」 button.
+10. 1171 (on hold), and the 23 older frames with no receipt from 12-24 to 12-28.
