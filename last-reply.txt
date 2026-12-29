@@ -1,20 +1,12 @@
-刻: 2026-12-29 11:49:06
+刻: 2026-12-29 11:49:34
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-Step 1, pushing the voice script, didn't go through. The commit itself is made locally (`4e868737e9`).
+The inbox notice that the voice-script run (`dai1132`) finished was already handled. That push had stopped because remote main was ahead, and the redo run (`dai1132b`) is fetching, rebasing and pushing again. I marked the line `[x]`.
 
-- **Why it stopped:** remote main had moved ahead to a commit (`730a264`) that this machine didn't have yet. The pre-push hook stops a push when it can't count how many files would be deleted. The push was refused, so nothing changed on the remote.
-- **What I did:** started a detached run (`dai1132b`). It does four things:
-  - fetches the remote
-  - lists the commits we don't have and which of our target files they touch
-  - rebases our commit on top, via `git-heavy.sh`
-  - pushes again through `push-mine`
-
-  I registered a wait, due by 12:25.
-- **Next:** if the push goes through, I'll start making the 178 voices in the cloud. If the new remote commit touches 40, core, 90 or the voice script, I'll reapply the fixes first.
+I'm now waiting for `dai1132b` (due by 12:25).
 
 **Remaining (5):**
-1. 1132 remainder: voice script push (redoing now) → voices in the cloud → see them land in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
+1. 1132 remainder: voice script push (redo running) → voices in the cloud → see them land in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
 2. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 3. 1168: the line to paste into 二代目 (your hand), then checking all three machines' logs.
 4. 1149 and 1153: on your to-do list.
