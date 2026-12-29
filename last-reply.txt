@@ -1,12 +1,12 @@
-刻: 2026-12-29 16:54:57
-件名: 枠 1181：返事パネルの待ちを 1台目・2台目・共通に分ける
+刻: 2026-12-29 16:58:50
+件名: 枠 1132 の詰まり（12:02）の台帳を閉じる
 
-I didn't restore frame 1179. It's still stuck on getting the two patch files from machine 2, so I added that handoff to your waiting list (`oita-ichiran.md`) as a hands-on item. The inbox is empty.
+I closed the orders-queue row from 12:02 about frame 1132 getting stuck. 1132 had already finished, with its card posted at 14:42, so I added a card pointing to that one and changed nothing else. The waiting count is now 0.
 
-**What you'd do:** copy `kou-v1659.patch` and `otsu-v1660.patch` (25.5 MB together) from machine 2's `~/.claude/nidaime-jobs/w1137-8-koe-ji/work/out/` into machine 1's `~/.claude/local-only/w1179/patch/`, by USB or a shared folder. Once they're there, I'll check their SHA256s and release in order: 甲, then the 606 voices, then 乙. If a way to send a new paper to a finished frame gets built first, this copy isn't needed.
+The only open rows left in the orders queue are 1171, which I'm leaving stopped because you're still discussing it, and 1179, which is waiting on you.
 
 残り5件
-1. 1179 (your hands): copy the two patch files above.
+1. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2 to `~/.claude/local-only/w1179/patch/` on machine 1.
 2. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
 3. 1057 (your hands): the real crash test, when you're home.
 4. 1115 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice.
