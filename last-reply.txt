@@ -1,22 +1,32 @@
-刻: 2026-12-29 12:48:04
+刻: 2026-12-29 13:08:35
 件名: 枠 1173（12-29 12:36 センコ）：二台が列から仕事を取る決まりを四つに決めて入れる（1171 は取りやめ） 2026-12-29 12:16:17
 
-I've switched off the monthly "鳴ったら押して" test notice that goes to the phone. That was Senko's 12:46 note, part 2 of frame 1140's first add-on.
+On 一代目, the 1173 rules are in place and v1659 (the rest of 1132) is pushed. 二代目 won't get the 1173 rules until you paste a new line in its window, and 1132 isn't finished until the cloud check passes.
 
-- **Change:** in `~/.claude/beats-check.js`, the monthly block can no longer fire. The weekly test notice still goes out as before.
-- **Check:** `node --check` passes. I haven't watched the next patrol run yet to confirm nothing is sent.
-- **To undo:** a copy of the old file is at `~/.claude/beats-check.js.bak-w1140-2`.
-- **Not touched:** the panel button. 二代目 is removing it in 1174 (v393), as the note says.
-- **Logged:** receipt written on the bridge and the ledger row recorded under 1140.
-- **Not changed:** the 1173 worker is still running, and so is the third voice run for 1132.
+**1173 (how the two machines take work from the queue):**
+- **一代目:** the new `kakari.js`, the push-time check in `push-mine.ps1`, and a 5-minute alive refresh are all running now.
+  - The refresh is in `turn-mark.js`, so 一代目's mark stays alive only while this window is working.
+  - The worker's tests passed 22 of 22.
+  - After installing, `ima` returned 1132 as mine. The check passed, and a real push went through it.
+- **Fix I made to the worker's copy:** its instructions for 二代目 used `git reset --hard` when a push is refused, which frame 1158 forbids.
+  - I replaced it: the commits are set aside on a `sute/` branch, then `switch -C main origin/main`, and only when nothing is uncommitted.
+- **二代目:** its copies are on the `nidaime` branch (`2fe374f6f`), but nothing is on 二代目's machine yet.
+- **Your step:** the 1168 paste line has changed (new `jou-ireru.ps1` SHA256 `5BF3F51D…BD6F`). The full line is in the card "枠 1173・2026-12-29 12:59" on the bridge. Paste that one into 二代目's window, not the old `02DEAAAC…` one.
+- **Not done yet:** seeing in the real queue both machines take and finish a job, and a quiet mark being removed.
 
-**Remaining (7):**
-1. 1173: worker's version → install the live `kakari.js` and the push-time check → push 二代目's copy and rebuild the 1168 paste line → see in the real queue both machines take and finish jobs, and a quiet mark removed.
-2. 1132 remainder: voices in the cloud (third run in progress) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
-3. The 13 queued jobs: done as machines take them. Papers for 二代目 come with the 1173 install.
-4. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
-5. 1168: the line to paste into 二代目 (your hand; 1173 changes its SHA), then checking all three machines' logs.
-6. 1149, 1153, 1057 and 1115: on your to-do list.
-7. 1169: see it work in a real patrol, at the next stall.
+**1132 (the 178 voiced lines):**
+- **Voices:** all 178 are on main (`6b2a92461c`, third run).
+- **v1659:** pushed as one commit, `b20b12ad08`. It holds the 178 lines in 40 and core, plus 90's two notes changed to 子30000手. It also has the rebuilt voice tables (`voice-used.txt` at 40,189 lines, matching the kit), the version in all three places, the parts check, `node --check` on all 7 script blocks, and the lines re-extract.
+- **Not done yet:** cloud check `check.yml` 52446278790 (zero voice leaks, then publishing), then reading the public `ver.txt`, then writing the 60000/30000 numbers on the bridge. The wait is logged as check1659.
+
+**Monthly test notice:** stopped in `beats-check.js`, per the 12:46 note.
+
+**Remaining (6):**
+1. 1132: read check.yml 52446278790 → see the public `ver.txt` show 1659 → write 60000/30000 on the bridge → card.
+2. 1173: after you paste the line, check in the records that both machines take and finish a job and a quiet mark is removed.
+3. The 13 queued jobs: done as the machines take them.
+4. 1168 add-on 1: the 組 8 signature needs your permission or your own hand.
+5. 1149, 1153, 1057 and 1115: on your to-do list.
+6. 1169: see it work in a real patrol, at the next stall.
 
 Do you allow me to sign the 組 8 manifest with 一代目's key? If you do, I'll push it to `sandaime-oki` and deliver it to 三代目.
