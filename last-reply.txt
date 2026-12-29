@@ -1,21 +1,12 @@
-刻: 2026-12-29 18:09:57
+刻: 2026-12-29 18:12:10
 件名: 枠 1186：state.json の panelView.nidaime.iki に hatarakiAt を足す（一代目の分）
 
-Machine 1's part of frame 1186 is done and live; the panel display that uses it is machine 2's part. The cloud check for my push is still running, so I haven't written the card yet.
+I didn't hand frame 1186's `panel-view.js` edit to a helper, because it's already finished. I made the change myself and pushed it as `4fce2bf299`, and the public `state.json` already shows the new `hatarakiAt` field.
 
-1186 asks for a fix to the reply panel showing machine 2 as 「切断中」 (disconnected) while it's working.
-
-- **Bell receipts:** two bells came (18:03:45 and 18:04:16). Nothing new had been added to the bridge in between, so I treated the second one as a repeat for the same frame and wrote both receipts under 1186.
-- **Change:** `panel-view.js` now adds `hatarakiAt` to `panelView.nidaime.iki`, taken from the queue's `iki.nidaime.at`. That value keeps moving while machine 2 works, unlike the old timestamp in `iki.json`.
-  - Pushed as `4fce2bf299`.
-  - The public `state.json` on `koushu-state` main already shows `hatarakiAt` 1798535139, with `iki.at` at 1798535131.
-- **Checks:** the syntax check passes. The hook wouldn't run `panel-check --static` here because it takes over 2 minutes. The cloud's `check.yml` for `4fce2bf299` is still running, registered as `w1186-check`.
-- **Inbox:** both bell lines are closed and the inbox is empty.
-
-On the screen, 1186 passes when the public reply panel keeps showing 「接続中」 (connected) for machine 2 during a job longer than 10 minutes, and machine 2's box time keeps moving.
+1186 is now waiting only on the cloud check for that push, which is registered as `w1186-check`. I closed the inbox line with this reason, and the inbox is empty.
 
 残り7件
-1. 1186: once `check.yml` reports success, write the card. The display side, and its 10-minute-job check, belongs to machine 2 and Senko's paper.
+1. 1186: once `check.yml` reports success, write the card. The display side belongs to machine 2.
 2. 1182: see the time machine 2 finishes `w1179-sa-chijimi`, then write the card. This is waiting in the queue at 4 of 6 steps.
 3. 1179: depending on machine 2's answer, either rebuild the patches here or copy the two files by hand. Then release in order: 甲, then the 606 voices, then 乙.
 4. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
