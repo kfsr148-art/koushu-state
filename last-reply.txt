@@ -1,17 +1,11 @@
-刻: 2026-12-29 16:10:05
-件名: 枠 1116（12-26 16:2x センコ）：一代目の毎朝の再起動を 05:30 から 04:30 に変える
+刻: 2026-12-29 16:15:26
+件名: 枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、監視をます目の表に（足し 1〜10）
 
-I went through the jobs the ledger handed back to me after parking 1181 (VAIO 16:10):
+I restored frame 1118 from the deposited queue and closed it again without redoing anything. Its work was already finished and its card was posted to the bridge on 12-29 at 13:56.
 
-- **1181:** 一代目's step is done. The job is parked until 二代目 builds the panel table from its paper and publishes it.
-- **1115:** v384 is already on main (commit `4322bec71b`), so I marked that step done. It's back on your waiting list: what's left is the iPhone check, which only you can do. One small step I couldn't place: "back up 一代目's 2 files as `.bak-w1115b`". My notes don't say which two files, though `.bak-w1115` backups do exist. I didn't guess; it's noted on the parked job.
-- **1116** (move the daily restart from 05:30 to 04:30): closed without doing it. 1153's first addition stopped the daily restart altogether, and Senko's 1181 notes also count 1116 as done or cancelled.
+- **Already done:** panel v383 (commit `efa2a92136`) is on main, the cloud check passed, and the public panel version is 393. The ledger that came back from the queue was an old copy with all 5 steps still open, so I closed it with `card-out --force` and added a line saying the card already exists. I added no new code or card.
+- **Inbox:** I marked both handled lines (16:10:47 and 16:12:23) as `[x]`. No unchecked lines are left.
 
-Inbox: 0 open. No helpers are running, because everything left is waiting on 二代目, 三代目 or the records.
-
-Remaining: 5
-1. 1175/1176: confirm in the records that 二代目 picks up a half-done job's continuation and finishes it, and that 1177/1178 are taken only once everything else is done. Then write the card.
-2. 1179: when 二代目 answers the patch paper, check the hashes, apply 甲, then the voices, then 乙, publish it, and write the card.
-3. 1181: confirm 二代目's panel is public and the table adds up, then write the card.
-4. 1168: watch for 三代目 to report set 8, then write the card.
-5. 1052: 二代目 has answered its check. Confirm that against the queue and close it.
+残り2件
+1. Frame 1118 (your hands, optional): on the iPhone, tap the first-machine and second-machine boxes and check that each one opens.
+2. The next item in the queue is frame 1119 (rewrite the first machine's rules sheet from step-by-step limits into pass criteria). It has waited 4145 minutes. I'll restore it with `resume --swap` on the next turn.
