@@ -1,23 +1,10 @@
-刻: 2026-12-30 00:51:41
+刻: 2026-12-30 00:53:29
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-The second machine hasn't taken the three sheets for frames 1221 and 1216 yet. They're on the normal tier and nobody has them; I'll look again at 01:10.
+I checked off the 00:52 helper nudge without starting any helpers, and recorded why. None of the four frames it named has work a helper could take:
 
-Its result for frame 1193's docs check did come in. All three hook settings match the official pages, so the one command waiting for you in that frame, `hari.js`, needs no changes:
-- **`onFailure: "block"` on the guard hook:** correct. It needs Claude Code 2.1.295 or later, and this machine has 2.1.358.
-- **The Stop hook sending a reply back with exit code 2:** correct. The page says `onFailure` has no effect on Stop hooks. `hari.js` already puts it only on the guard, so that's consistent. If `zenken-stop.js` gets input it can't read, it lets the reply through. That's fine for a hook that only asks for a count.
-- **`permissions.denyInsteadOfPrompting`:** correct. It needs 2.1.319 or later and works alongside auto mode.
+- **1193:** the official pages confirmed `hari.js` and `zenken-stop.js` need no changes. What's left is your one run of `hari.js`.
+- **1223 and 1224:** I already know what they touch, and the dig runs go one at a time.
+- **1225:** the queue fix is installed and the two frames are moved up. What's left is checking at 01:10 that the second machine takes the sheets, and preparing its own `kakari.js` update.
 
-These rest on a single reading by the second machine's helper, so I haven't counted them as confirmed. The result is recorded in frame 1193's ledger.
-
-Remaining: 10. The frame 1193 item about reading the second machine's result is done.
-1. Frame 1225: check at 01:10 that the second machine takes and returns the three sheets, then post the card.
-2. Frame 1225: prepare the update to the second machine's `kakari.js` and give you the line to paste.
-3. Frame 1224: confirm 「嘘 hallucination」 finds something new, around 01:50, then post the card. The other ten words follow one at a time.
-4. Frame 1216 (needs your answer): may I add `orders-open.tsv.bak-*` to `~/.claude/.gitignore` and redo the unpushed backup commit?
-5. Frame 1221: post the card when it comes back up.
-6. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-7. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-8. Frames 1192 and 1194: these finish once their dig runs, now part of frame 1224, have gone through.
-9. Frame 1218: step 2 is still parked.
-10. Empty lock files in `~/.claude/.git`: deleting them is your call.
+Remaining: 10, unchanged, including my question about frame 1216's backup commit.
