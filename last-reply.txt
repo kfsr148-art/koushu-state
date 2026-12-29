@@ -1,12 +1,17 @@
-刻: 2026-12-29 15:52:51
+刻: 2026-12-29 15:56:32
 件名: 枠 1181（12-29 15:42 センコ）：返事パネルの待ちから済んだ物を外し、二台で分ける分を分けて出す
 
-1181's ledger step now shows it as handed to the worker drafting the `foot-stats.js` fix, the script that builds the panel's waiting list. I've recorded that it can't be split further for now. 二代目's half, the panel table, depends on the new list format, so its paper waits for the draft.
+1179 is blocked on something only 二代目 has. Both patches it needs (甲 and 乙) exist only on 二代目's disk; neither is on the branch. So I've put a paper on 二代目's queue asking it to copy both into its answer, each with its SHA256. When it answers, I extract them here and check them against those hashes. Then the worker's apply script puts them in your order: 甲, then the voices with no gap, then 乙. I've logged the blocker as a stop note.
 
-The watcher also suggested giving helpers items from the shelf. I left those alone. Shelf work goes beyond the frames already in hand, and the two running workers (1179 and 1181) come first.
+What the 1179 worker found:
+- **S262 needs no game change:** the game files already say 子30000手. Only one line in my own list (`w1137/ireru.tsv`, line 840) still says 60000.
+- **The 5 missing voices:** they aren't generated, because they're on the archived list, so the cloud skips them. The plan is to restore them from the voice-archive branch (about 57 KB).
+- **Voice count:** the 606 are 二代目's count, and the list itself is on 二代目 only. Other sources give different numbers (1,230, and 803 rows in my own table), so I'll reconcile them once 二代目's list arrives.
+- **Size:** the new voices add about 12–16 MB. The worker estimates the published total at about 830 MiB, under the 1 GB line, though it couldn't measure the current size.
+- **Not run yet:** the apply script has never run for real, since there were no patches to test it on.
 
 Remaining: 4
 1. 1175/1176: waiting on your paste in 二代目's window.
-2. 1179: check the worker's draft, apply it, put it out and write the card.
-3. 1181: check the `foot-stats.js` draft and install it, put the panel paper on 二代目's queue, then write the card.
+2. 1179: wait for 二代目's answer, check the hashes, apply 甲, then the voices, then 乙, publish it, and write the card.
+3. 1181: check the `foot-stats.js` draft (its worker is still running) and install it, put the panel paper on 二代目's queue, then write the card.
 4. 1168: watch for 三代目 to report set 8, then write the card.
