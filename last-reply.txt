@@ -1,15 +1,15 @@
-刻: 2026-12-30 04:18:17
+刻: 2026-12-30 04:18:48
 件名: 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる Stop の錠（写しで試し・貼る一行は 1191 と一つ）
 
-Not started again: the helper for frame 1192 was asked for once more (04:17), but this is the same request the guard turned down for the 04:30 restart. That guard is still in force until 04:30, and I don't retry a refused call. The reason is already in frame 1192's ledger (`job-steps/20261229-185034-1192.txt`), and the inbox line stays `[ ]`.
+I still haven't started the helper for frame 1192's 04:17 request. The guard on helpers before the 04:30 restart is still in force, and I don't re-send a refused call. I added the reason to frame 1192's ledger, as the hook allows.
 
-**State: waiting for the 04:30 restart (VAIO about 04:18)**
+A second hook said frame 1193's card step had run over 10 minutes and asked me to split it. I recorded it as not splittable: it is only the card, and it is waiting on the verifier, which the same guard turned down.
 
-After the restart I'll do these in order:
+**State: waiting for the 04:30 restart (VAIO about 04:19)**
 
 残り3件
-1. Frame 1193: call the verifier, then send the card with `card-out --ura`.
-2. Frame 1192: start the helper (hataraki-1, opus) for the chosen-lists step, then write the card.
-3. Frames 1194, 1216, 1223, 1224, 1225 and 1226: hand the ones that don't touch the same files to helpers.
+1. Frame 1193: after 04:30, call the verifier, then send the card with `card-out --ura`.
+2. Frame 1192: after 04:30, start the helper (hataraki-1, opus) for the chosen-lists step, then write the card.
+3. Frames 1194, 1216, 1223, 1224, 1225 and 1226: after 04:30, hand the ones that don't touch the same files to helpers.
 
 **Your action (unchanged):** in this chat, type `! node ~/.claude/local-only/w1179/hari.js`.
