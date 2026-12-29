@@ -1,17 +1,19 @@
-刻: 2026-12-29 11:53:52
+刻: 2026-12-29 11:55:58
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-I marked two inbox lines `[x]`:
-- **11:51:** the failed redo run (`dai1132b`). I'd already read its log: the commit we didn't have only updates two cloud test-result files, and the rebase was refused because of local changes that aren't mine.
-- **11:52, "add papers for 二代目":** not added. 二代目 has been silent since 03:39, so nothing would pick them up.
+Step 1 is done: the voice script for the 178 lines is now on remote main.
 
-The merge-and-push run (`dai1132c`) is still going, with a wait registered due by 12:35. If the push goes through, I'll start making the 178 voices in the cloud.
+- **Push:** I merged `origin/main` and pushed through `push-mine`, and the push went through. Remote main is now at `1b905c8b4f`. The commit we didn't have only updated two cloud test-result files, so the merge didn't conflict. The pre-push checks passed: script syntax had 0 errors and the secret check found nothing.
+- **Step 2 started:** the cloud voice run (`voice-m4a`, kind=dial) is running as run 52436864272. A wait is registered for it.
+- **Next:**
+  - When the run finishes, I fetch and check that all 178 voices are under `voice/advy/`.
+  - Then step 4 goes out as one commit: the text fix in 40, core and 90, the voice list, the published-voice list, and version 1659.
 
 **Remaining (5):**
-1. 1132 remainder: push the voice script (merging now) → make voices in the cloud → see them land in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
+1. 1132 remainder: voices in the cloud (running) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
 2. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 3. 1168: the line to paste into 二代目 (your hand), then checking all three machines' logs.
 4. 1149 and 1153: on your to-do list.
 5. 1169: see it work in a real patrol, at the next stall.
 
-Will you allow signing the 組 8 manifest with 一代目's key? If you do, I'll push it to `sandaime-oki` and deliver it to 三代目.
+Do you allow me to sign the 組 8 manifest with 一代目's key? If you do, I'll push it to `sandaime-oki` and deliver it to 三代目.
