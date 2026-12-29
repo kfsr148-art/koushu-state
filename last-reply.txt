@@ -1,6 +1,9 @@
-刻: 2026-12-30 02:53:35
+刻: 2026-12-30 02:54:04
 件名: 枠 1226：今：札
 
-The card step showing is frame 1226's. Its card waits on the 10:00 paste. Frame 1216's card follows the 05:15 check, and frame 1221's follows its eighth verifier run, which is still going. No card can go out yet.
+Both inbox lines are cleared. The 1216 verifier's result was already handled. There was nothing to hand to a helper, because everything except the running 1221 verifier is waiting on something:
+- **1216:** the 05:00 backup.
+- **1192, 1194, 1223, 1224:** the dig run.
+- **1193 and 1225:** your hand.
 
 Remaining: 13, unchanged.
