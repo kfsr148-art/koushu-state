@@ -1,11 +1,14 @@
-刻: 2026-12-30 07:51:50
+刻: 2026-12-30 07:54:35
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-The "failed" notice is from the first, stuck run that I stopped myself, so there's nothing new to fix. The rerun with the empty home folder is still going. It's 15 lines in and no check has failed so far.
+I started the check on 枠 1226 now so its card can follow right after 1225's. It covers all four steps on the 1226 list. Two of them were handed to a helper at 02:18 and 02:28, and that helper never reported back. The check also looks at whether "710 items" in the frame text and the 824 in the sheet log disagree.
+
+The v411 panel rerun is moving now: 251 lines in, nothing failed so far.
+
+The remaining waiting frames all touch the mining run that's going, or files that are already in use, so I didn't start more helpers than these.
 
 残り:
 1. 枠 1229: v411 check result, then commit, push, confirm the published version, re-run the check, write the card
-2. 枠 1225: take the check result and send the card
-3. 枠 1226: write the card (one more step on it is still with a helper)
-4. 枠 1194, 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
-5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
+2. 枠 1225 and 1226: take the check results and send the cards
+3. 枠 1194, 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
+4. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
