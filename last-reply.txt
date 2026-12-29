@@ -1,7 +1,9 @@
-刻: 2026-12-30 08:21:50
+刻: 2026-12-30 08:24:31
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-I've handed the 枠 1226 `kami-wake.js` fix to a helper; it runs on its own while the v412 panel check finishes. The script stopped queueing sheets after a later change ("足し2"). The helper first checks why that change turned queueing off. If you asked for that, it reports where you said so and changes nothing. Otherwise it turns queueing back on. It then tests the result with a throwaway queue and saves the output. It won't commit, push, or put anything into the real queue.
+I've marked this helper-count notice done. The frames waiting now either hang on the 見積 estimation dig or need my own git work. One helper is already on 枠 1226, so I didn't start any more.
+
+The v412 panel check is still running. The ledger-counting test, which failed with no output in the last run, now has a saved record: run alone in the same empty home folder, it finished in 5 seconds and matched all 35 cases.
 
 残り:
 1. 枠 1229: v412 check result, then commit, push, confirm the published version reads 412, a third check, the card
