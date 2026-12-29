@@ -1,13 +1,32 @@
-刻: 2026-12-29 23:16:58
-件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
+刻: 2026-12-29 23:39:06
+件名: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
 
-Nothing could be handed off this time: all four waiting frames are blocked.
-- **Frames 1192 and 1194:** they need you to press the dig runs.
-- **Frame 1193:** it needs you to run `hari.js` once, plus the second machine's result.
-- **Frame 1221:** only its card is left, and I post that myself once it comes back up.
+The first backup in a week committed at 23:25 but hasn't gone out: the push gate's secret check refused it, and I need your answer to unblock it. A new bridge frame, 1223, is under way: the first of the five dig runs is running.
 
-The line is checked off and the inbox is clear.
+**Frame 1216, backup:** committed at 23:25, 6,302 files.
+- **Why the backup script didn't push it:** the commit took longer than its 180-second limit, so the script treated it as failed.
+- **Why my push was refused:** the commit includes four old ledger backups (`orders-open.tsv.bak-expire-20261226` to `-20261229`), and line 256 of each has the ntfy topic name. I haven't retried or tried another route. Until this is settled, the 05:00 backup will hit the same check.
+- **Scan fix, installed:** the helper rebuilt the key scan to stream the staged contents through one git process. It took 21.7 seconds on the 12-22 to 12-29 files, against 28 minutes for the old way. It passed 16 of 16 tests, and it also catches a file changed after staging, which the old scan missed. It's installed with a backup copy and no syntax errors, and the 05:00 run will use it.
 
-The frame 1216 backup still hasn't committed at 23:16. It has been in the key scan since 22:57, and the newest backup is still from 12-22. The helper making that scan faster is still working, and I'll look again at 23:25.
+**Frame 1223, dig runs:** the frame says you asked for the five remaining runs, so I start them myself instead of waiting for a press.
+- **Now:** run 1, word「済んだと嘘」, started at 23:37. Each run takes about 82 minutes.
+- **Then:** when each run finishes, I put a reading sheet on the second machine's queue and start the next.
+- **Done when:** the record shows run 3 started and moving.
+- **Your parked list:** this item no longer needs you to press anything.
 
-Remaining: 9, unchanged.
+**Second machine:** the git-grep reading sheet is pushed and queued.
+
+Remaining: 9
+1. Frame 1223: start runs 2 and 3 as each one before them finishes, then post the card.
+2. Frame 1216 (needs your answer, below).
+3. Frame 1221: post the card when it comes back up.
+4. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+5. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
+6. Frame 1193: read the second machine's result on the hook formats.
+7. Frames 1192 and 1194: each finishes once its dig runs (now part of 1223) have gone through.
+8. Frame 1218: step 2 is still parked.
+9. Empty lock files in `~/.claude/.git`: deleting them is your call.
+
+For frame 1216, the fix would be to add `orders-open.tsv.bak-*` to `~/.claude/.gitignore`, then undo the unpushed local commit with `git reset --soft HEAD~1` and let the backup re-collect and commit. That rewrites one commit that exists only on this machine.
+
+Do you want me to add `orders-open.tsv.bak-*` to `~/.claude/.gitignore` and redo the unpushed backup commit?
