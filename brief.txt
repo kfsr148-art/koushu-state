@@ -9,6 +9,6 @@ rl: s % sr  w 20%
 fable: 0% リセット 1/4 20:00（API 02:30）
 card: 12/30 01:15:55 🪟 止まっとるかも：雲の走りが 126 分たっ… / 件名: 枠 1216：控えの鍵の検査（7600 綴り）が済んで commit が入るのを見る
 ura: 下請け2本動作中（Frame 1226 sec…・Sixth verify o…）／直近 02:28 Frame 1221 s… 終、02:26 Frame 1216 s… 終、02:26 Frame 1226 s… 終／雲 掘り出し 順番待ち（02:04〜）・直近 02:18 通しの確かめ（枠 1074） 成功、02…
-reply: 2026-12-30 02:29:48 枠 1226：大きい仕事は初めから割って、二台で分ける
-replyBody: I've installed the fifth auto-ring fix, with a backup at `stall-auto.js.bak-w1221f`. It passes 53 of 53 tests. - **Sent once:** moves and "needs your hand" notices now go out exactly once. -
+reply: 2026-12-30 02:33:36 枠 1226：大きい仕事は初めから割って、二台で分ける
+replyBody: The second machine's queue was down to one sheet. I added a read-only sheet, `w1216-yuusendo-yomi.md`, which is now pushed and queued. It checks Microsoft's official docs on whether child pr
 wait: 0
