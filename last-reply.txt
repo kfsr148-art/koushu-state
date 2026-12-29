@@ -1,18 +1,14 @@
-刻: 2026-12-29 16:48:50
-件名: 預けた14件を三つに分けて下請けに並べて回す（12-29 12:13 センコ）
+刻: 2026-12-29 16:52:54
+件名: 枠 1181：返事パネルの待ちを 1台目・2台目・共通に分ける
 
-I went through all 14 queued items against the real files and commits. 11 are closed with cards and 3 are left (1179, 1057, 1171).
+Frame 1181 is closed with its card, but frame 1179 is blocked again. Machine 2 won't run my second paper, so the 1179 release hasn't started.
 
-- **Closed (11):** 1118, 1119, 1122, 1115, 1175/1176, 1132, 1076, 1090, 1138, 1104, 1094. Almost all of these had finished earlier, and only a copy of the old ledger was left in the queue. The exception is 1119: its finished card had never gone out, so I posted it today.
-- **The split-into-three order:** I closed it too, with a summary card.
-- **Left in the queue (3):**
-  - **1179:** waiting for machine 2's answer on how small the changed parts are. The release itself hasn't started.
-  - **1057:** the real crash test needs to run while you're home.
-  - **1171:** I left it stopped because you're still discussing it.
-- **Inbox:** empty.
+- **1181:** machine 2 had already done it and published panel v395 itself (`72d0fed3f0`). I read the public `panel-ver.txt` (with a cache-busting query) and it returns 395. Machine 2 also checked the numbers: the panel's waiting list now has three rows, machine 1 / machine 2 / shared (9 + 1 + 2), and they add up to the 12 "remaining" shown above them. I didn't write anything myself. Machine 2's records don't yet show it finishing a shared item.
+- **1179, why it's blocked:** after machine 2 answered the first paper, the queue marked 1179 as done. `kakari.js` won't add a paper to a finished frame (`kakari.js:193`), and machine 2's runner skips papers for finished frames. So `w1179-sa-chijimi` is sitting in `shigoto/` but won't run.
+- **What I didn't do:** reopening the frame would mean changing `kakari.js` or editing machine 2's queue file (`narabi.json`) by hand. Both machines share these, so changing them as a side job of 1179 is out of scope (rule 59). I recorded the gap with `tomari` instead, under the same key 「枠 1179 の差の渡し」.
 
 残り5件
-1. 1179: read machine 2's answer to `w1179-sa-chijimi`. Then either rebuild the patches here, or put copying the two files across by hand on your list. After that, release in order: 甲, then the 606 voices, then 乙, then the card.
+1. 1179: there's no way yet to send a follow-up paper to a finished frame. Once that exists (for example, `ireru` reopening the frame when a new paper is added), the second paper can run. After that: either rebuild the patches here, or put copying the two files across by hand on your list. Then release in order: 甲, then the 606 voices, then 乙, then the card.
 2. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
 3. 1057 (your hands): the real crash test, when you're home.
 4. 1115 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice.
