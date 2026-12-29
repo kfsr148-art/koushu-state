@@ -1,33 +1,14 @@
-刻: 2026-12-29 12:29:20
+刻: 2026-12-29 12:29:42
 件名: 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多くて10件）を付ける
 
-The reader has finished sorting the 14 deferred jobs, plus 1052, 1156, 1157 and 1159. Add-on 2 says to hold until the approach is settled, so I haven't acted on any of it. Nothing is closed or queued, and no papers are written.
-
-- **Can close (3):**
-  - 1122: the frame was replaced by the decision to drop the job-splitting and keep only the restart.
-  - 1116: the scheduled daily restart (`ClaudeDailyReboot`) is already disabled.
-  - 1119: the ledger already has it as done.
-- **Can run now (13):**
-  - Card or check only (10): 1076, 1094, 1104, 1090, 1112, 1114, 1118, 1138, 1157 and 1159.
-  - A little work left (3): 1052 (check the public side), 1156 (re-measure the seconds in Publish-Status) and 1111 (a one-line fix is still missing from 二代目's script).
-- **Need your hand (2):** 1057 (crash a real machine once; I won't touch it) and 1115 (whether to push to 三代目, plus the iPhone button).
-
-Where the records disagree with Senko's guesses:
-- 1119 is already done, not waiting to run.
-- 1104 and 1118 are already built and pushed to main, so only their cards and checks remain.
-- 1052's swap on 二代目 was done on 12-26.
-- 1157 and 1159 are already in the live scripts.
-
-The reader only checked my local ledger, reports and logs. It didn't open the bridge, the public pages, the cloud results or 二代目's actual files. The full table is in `~\AppData\Local\Temp\claude\s\695277447368\scratchpad\azuke18.md`.
-
-Two watcher nags at 12:25 asked me to start the next queued job and add papers for 二代目. I marked both `[x]` and did neither, under the same hold.
+I marked 1171 in the step list as waiting on your decision (`[決]`), so the watcher won't keep trying to restart it. Add-on 2 passed on your words 「まだ相談中だろうが。」, and I'll wait for the next add-on to settle the approach. The worker's version stays in its copy and isn't installed.
 
 The third cloud voice run for 1132 (run 52440834996) is still going.
 
 **Remaining (7):**
 1. 1132 remainder: voices in the cloud (third run in progress) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
-2. 1171: on hold until you've decided. The copy is kept but not installed.
-3. The 14 deferred jobs plus 1052, 1156, 1157 and 1159: sorted, then on hold until the approach is settled.
+2. 1171: on hold until you've decided.
+3. The 14 deferred jobs plus 1052, 1156, 1157 and 1159: sorted, and on hold until the approach is settled.
 4. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 5. 1168: the line to paste into 二代目 (your hand), then checking all three machines' logs.
 6. 1149 and 1153: on your to-do list.
