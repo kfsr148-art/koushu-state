@@ -1,9 +1,14 @@
-刻: 2026-12-29 12:43:06
+刻: 2026-12-29 12:48:04
 件名: 枠 1173（12-29 12:36 センコ）：二台が列から仕事を取る決まりを四つに決めて入れる（1171 は取りやめ） 2026-12-29 12:16:17
 
-I didn't add papers for 二代目 for this inbox prompt (12:42), and marked it `[x]`. Under 1173, both machines take work from the queue, and there are now 13 unmarked jobs there that 二代目 can pick up. I'll put papers next to the queued jobs when I install 1173.
+I've switched off the monthly "鳴ったら押して" test notice that goes to the phone. That was Senko's 12:46 note, part 2 of frame 1140's first add-on.
 
-The 1173 worker and the third cloud voice run for 1132 are both still going.
+- **Change:** in `~/.claude/beats-check.js`, the monthly block can no longer fire. The weekly test notice still goes out as before.
+- **Check:** `node --check` passes. I haven't watched the next patrol run yet to confirm nothing is sent.
+- **To undo:** a copy of the old file is at `~/.claude/beats-check.js.bak-w1140-2`.
+- **Not touched:** the panel button. 二代目 is removing it in 1174 (v393), as the note says.
+- **Logged:** receipt written on the bridge and the ledger row recorded under 1140.
+- **Not changed:** the 1173 worker is still running, and so is the third voice run for 1132.
 
 **Remaining (7):**
 1. 1173: worker's version → install the live `kakari.js` and the push-time check → push 二代目's copy and rebuild the 1168 paste line → see in the real queue both machines take and finish jobs, and a quiet mark removed.
