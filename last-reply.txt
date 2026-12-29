@@ -1,13 +1,20 @@
-刻: 2026-12-30 07:38:47
+刻: 2026-12-30 07:42:46
 件名: 枠 1229：今：札
 
-I started a third helper, read-only, on two steps that can only be checked in the records. For 枠 1225: did the second generation (二代目) actually pick up the three sheets it couldn't take before? For 枠 1226: did it ever take two sheets from the same job at once? Neither touches the mining or panel files, so it doesn't clash with the other work.
+The helper finished the first step of 枠 1194. It went through what's already on main and listed 669 items for the three new mining words (空振り, 見込み, 取り違え). It wrote them to `shigoto/w1194-hiroi.md` and didn't commit or push anything.
+
+- **What's in the count**: 256 items from 誤検知 heartbeat, which is finished. The other 413 are from watchdog flapping; that dig is still running, so the number will grow.
+- **Not dug yet**: the five words for 見込み and 取り違え have nothing on main yet. They'll be dug one at a time after watchdog flapping.
+- **Which dig words belong to which problem**: the frame doesn't say. The helper matched 空振り to the two watchdog/heartbeat words, 見込み to the two estimate words, and 取り違え to the three clarify/misunderstand words.
+- **The 68 "affected" items**: the helper couldn't tell whether they belong to 1194 or 1192. I kept them out of 1194's count, since leaving them out is easy to undo. They'll be counted with 1192 when that sheet comes back, and I noted the decision in the file.
 
 The panel quick checks on v411 are still running.
 
+The 枠 1229 alert went over its budget: 1.9% of the week against a cap of 1.5%, taking the week from 30.3% to 32.2%. I'll put that line on the 1229 card.
+
 残り:
 1. 枠 1229: check result, then commit, push, confirm the published version, re-run the check, write the card
-2. 枠 1194: take in the helper's result
-3. 枠 1225 and 1226: read the helper's findings from the records, then write the cards
+2. 枠 1194: after watchdog flapping, write its sheet and recount; dig the five remaining words; once the second generation returns the sheets, collect what it chose into `shigoto/w1194-erabi.md`
+3. 枠 1225 and 1226: take in the helper's findings from the records, then write the cards
 4. 枠 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
 5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
