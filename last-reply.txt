@@ -1,8 +1,14 @@
-刻: 2026-12-29 23:50:11
+刻: 2026-12-29 23:56:49
 件名: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
 
-The helper nudge still repeats every 5 minutes for frames 1192, 1216 and 1223. Each frame's ledger records why it needs no helper, but the watcher doesn't read those notes. The "handled" command doesn't work either, because the queue it marks is empty. I've logged this as a gap in tomari, with two possible fixes:
-- have the watcher count the ledger's "no helper, because…" lines;
-- let the "handled" command take a frame number.
+The repeating helper nudge for frames 1192, 1216 and 1223 is now answered in the form its hook reads. That hook doesn't look at the ledgers: it only counts a row in `sub-handled.tsv` written after the nudge. I'd been writing the reasons in the frames' ledgers, so it never saw them. I've now added a row there with the reason for each frame:
 
-Nothing else has changed. Dig run 1 is still going, and run 2 starts when it finishes, around 00:55. Remaining: 9, including my open question about frame 1216's backup commit.
+- **1192:** dig run 1 is still going, so there's nothing to pick up yet.
+- **1216:** the faster key scan is installed; what's left is your answer below.
+- **1223:** I already listed the files it touches, and the runs go one at a time.
+
+The tool reported 8 helpers short and noted that the gap shouldn't be filled with invented work, so I've left it.
+
+Dig run 1 is still going, and run 2 starts when it finishes, around 00:55.
+
+Remaining: 9, unchanged. That still includes my question from before on frame 1216: may I add `orders-open.tsv.bak-*` to `~/.claude/.gitignore` and redo the unpushed backup commit?
