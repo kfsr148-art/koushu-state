@@ -1,9 +1,15 @@
-刻: 2026-12-30 03:04:14
+刻: 2026-12-30 03:08:05
 件名: 枠 1226：今：札
 
-No card is ready yet:
-- **Frame 1226:** waits on the 10:00 paste.
-- **Frame 1216:** waits on the 05:15 backup check.
-- **Frame 1221:** waits on its ninth verifier run, which is still going.
+The ninth check of frame 1221 failed on one problem, partly caused by my own wording. Everything else passed on the live list:
+- **Frame 1225:** its notice no longer says "no set time".
+- **Frame 1216:** its notice now includes the secret-gate question, and one corrected notice went out.
+- **No leaks:** neither the log nor the state file holds any secret, link or address.
+
+**The problem:** two of frame 1216's parked-list lines ended in the same words, "deleting them is your call". One was the test task and one was the lock files. The script merged them as one item, so the lock files never appeared in your notice.
+
+**My part:** I reworded both lines. One now names `ClaudeW1216Test` and the other names the `.git` lock files, with a backup of the list at `oita-ichiran.md.bak-w1221-word`.
+
+**Helper's part:** the script should only merge lines that are entirely identical, and I've sent that back. The next round should then also send you a corrected 1216 notice that includes the lock files.
 
 Remaining: 13, unchanged.
