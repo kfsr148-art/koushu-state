@@ -1,13 +1,9 @@
-刻: 2026-12-29 11:55:58
+刻: 2026-12-29 11:56:34
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-Step 1 is done: the voice script for the 178 lines is now on remote main.
+I marked the inbox notice for the merge-and-push run `[x]`. I'd already read that run's log: the push went through (`1b905c8b4f`) and the cloud voice run has started.
 
-- **Push:** I merged `origin/main` and pushed through `push-mine`, and the push went through. Remote main is now at `1b905c8b4f`. The commit we didn't have only updated two cloud test-result files, so the merge didn't conflict. The pre-push checks passed: script syntax had 0 errors and the secret check found nothing.
-- **Step 2 started:** the cloud voice run (`voice-m4a`, kind=dial) is running as run 52436864272. A wait is registered for it.
-- **Next:**
-  - When the run finishes, I fetch and check that all 178 voices are under `voice/advy/`.
-  - Then step 4 goes out as one commit: the text fix in 40, core and 90, the voice list, the published-voice list, and version 1659.
+Now I'm waiting on the cloud voice run (run 52436864272) to make the 178 voices.
 
 **Remaining (5):**
 1. 1132 remainder: voices in the cloud (running) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
