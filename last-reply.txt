@@ -1,23 +1,32 @@
-刻: 2026-12-30 06:06:30
+刻: 2026-12-30 06:08:50
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-That inbox line (the `y`-name helper finishing) was already handled last turn, so I've marked it done.
+I've done answer 2 of frame 1216 addendum 2: the daily notes push (`home-backup.ps1`) now runs the secrets gate first. The script parses with 0 errors.
 
-**State: in progress (VAIO about 06:06)**
+**State: in progress (VAIO about 06:10)**
 
-- **Frame 1229:** `panel-check --static` is still running. Every check in its log so far passes. It wakes me when it ends, and then I push `panel-view.js`.
-- **Still running:** the frame 1230 audits (ETA 06:10), the "誤検知 heartbeat" dig (ETA 06:45), the frame 1216 secrets-gate helper, and the paintOkiba-sheet helper.
+**What the gate does:**
+- It uses the same check as `push-mine.ps1`, so the notes push now behaves the same way.
+- In the test with fake inputs, it let a push with no secrets through and stopped one that had a fake secret. The real push, commit and ntfy were never touched.
+- If it finds something, it doesn't push and keeps the commit on this machine, so the next night's run hits the same check.
+- If the gate itself fails or times out, it writes one line to the log and pushes anyway, just like `push-mine.ps1` does.
+
+**Why pre-push printed "the secrets watcher didn't run (2)" at 04:58:** this machine hadn't yet fetched the cloud's commit `6d7d4b23`. The range it needed to read failed, so it returned 2. The fetch at 05:00 fixed that, and the next push's check at 05:01 passed with 0 hits.
+
+**Your decision:**
+The gate already flags two lines in the private repo: `orders-open.tsv` line 256 and `bridge-now.xml` line 3. How should they be handled? Your answer covered whether to add the gate, but not this part of the question. The options from the question are to mask the lines, drop those files from the notes backup, or change the gate's rules. Until you pick one, the notes push stops on any night these two lines are in what's being pushed. I added this to `oita-ichiran.md`.
 
 **Your actions:**
+- Pick one of the three options above, on the bridge or the panel.
 - Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js`.
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 
 残り9件
-1. Frame 1229: panel check, push `panel-view.js`, then the card.
+1. Frame 1229: panel check is still running, then push `panel-view.js`, then the card.
 2. Frame 1230: audits, then the card.
 3. paintOkiba sheet: helper running, then commit and push.
-4. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
-5. Frame 1216 addendum 2: answer 2 is with a helper. Answers 1 (delete ClaudeW1216Test) and 3 (remove the git lock files only when no git is running) I'll do myself. Then the card.
+4. Frame 1216 addendum 2: answers 1 (delete ClaudeW1216Test) and 3 (remove the git lock files only when no git is running), then the card.
+5. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
 6. Frame 1227: send the card. Its check passes.
 7. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
 8. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
