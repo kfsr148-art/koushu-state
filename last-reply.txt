@@ -1,35 +1,14 @@
-刻: 2026-12-29 15:35:58
+刻: 2026-12-29 15:37:22
 件名: 枠 1114：新着動画の拾いと要点が朝から見えない件を直す
 
-1175/1176 is built and up on the bridge. It needs one paste from you before 二代目 gets it (VAIO 12-29 15:38).
+Nothing new is needed from you beyond the paste line from my last message, which is still the one open action. Three things are running:
 
-**Your one action:** paste the line from the 「枠 1175・1176」 card on the bridge into 二代目's Claude window. A copy is in `~/.claude/local-only/w1175/hari-nidaime.txt`, and it replaces the old 1173 line in your waiting list. Running it swaps in two files on 二代目: the queue tool `kakari.js` and the job runner.
-
-**What the change does:**
-- A job can't enter the queue without its paper.
-- A job that comes back half-done returns to the queue with a paper listing what's left; after three half-done returns in a row it goes to your waiting list instead.
-- Papers marked 一代目-only are skipped by 二代目.
-- There's a new 最後 tier at the bottom, taken only once nothing else is left.
-- 1111's runner fix rides along in the same package.
-
-**Checks so far:**
-- The new `kakari.js` passes its tests (59 of 59) and is already installed on 一代目, with a backup.
-- The package is one commit (`27e05149a3`) on the nidaime branch. Reading it back gave the same SHAs as my local copies.
-- A dry run of the install script on a throwaway home passed both halves: 7 of 7 for the push lock and 7 of 7 for the commit lock.
-- On 二代目 the replaced files are backed up as `.backup-w1175`, so the existing w1168 backups stay untouched.
-
-**Not done yet:**
-- The papers for the jobs that lack one, and putting 1177/1178 into the 最後 tier, wait until after your paste. 二代目's current runner doesn't know the 一代目-only mark or the new tier, so it would grab them.
-- So the final check also waits: 二代目 picking up a half-done job's continuation and finishing it.
-- I slipped in the ledger: a `step-done` with no argument marked the "add papers" step done. job-sync can't undo it, so I logged it as a stop note, and the card shows that step as not done.
-
-**Other things this turn:**
-- **1114:** this morning's video pickup ran (29 found), but none of the 6 summaries reached the cloud. Both tries hit timeouts reaching GitHub, at 07:05 and 09:34. I'm re-sending today's 6 as a detached run; when it finishes I'll check the summaries came back and write the card.
-- **二代目:** I put two read-only papers on its queue. One lines up S262's 60000 against the 30000 figure, for 1179. The other diagnoses the runner's empty-answer bug and proposes fixes.
-- **Inbox:** 0 open.
+- **1179 (優先):** a worker is drafting the main step in a copy, with no git and nothing published. That step puts out 1137's text change with the 606 voices and the 5 missing ones, and changes S262 to 30000. I'll check its draft before applying anything for real.
+- **1114:** the step ledger now shows its card as waiting on the cloud. The card waits until today's re-send of the 6 summaries finishes, around 15:45.
+- **Helpers:** the four finished helpers are marked handled.
 
 Remaining: 4
-1. 1175/1176: after your paste, add the papers and 1177/1178, then confirm the finish in the records.
-2. 1179 (優先): put out 1137's text change with the 606 voices (plus the 5 missing), and change S262 to 30000.
-3. 1114: check today's summaries when the re-send finishes, then the card.
+1. 1175/1176: after your paste, add the papers and put 1177/1178 in the last tier, then confirm the finish in the records.
+2. 1179: check the worker's draft, apply it, put it out and write the card.
+3. 1114: check today's summaries when the re-send finishes, then write the card.
 4. 1168: confirm 三代目 took set 8.
