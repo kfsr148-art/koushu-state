@@ -1,13 +1,33 @@
-刻: 2026-12-29 20:45:40
+刻: 2026-12-29 20:49:14
 件名: 枠 1208：「分かりやすく」で貼った文も受ける
 
-令和9年度の住民税（自分で納める「普通徴収」）の納税通知です。
+I'm partway through 1208. The 「分かりやすく」 button now accepts pasted text as well as photos. I tested text with a made-up tax notice, and the photo test is running now. 1203 is closed.
 
-**大事な所**
-- **期限**：1回目（第1期）は**令和9年6月30日まで**に払います。
-- **金額**：第1期は12,300円、第2〜4期は各12,000円で、合わせて48,300円です。
-- **しなければならない事**：同封の納付書を使い、金融機関かコンビニで払います。
-- **口座振替の人**：各期限の日に口座から引き落とされるので、前日までに残高を確かめてください。
-- **してはいけない事**：期限を過ぎないようにしてください。遅れると延滞金（遅れた分の追加のお金）が足されることがあります。
+- **1203 (done):** in the latest public panel at 20:39 there were 0 warnings, and the change is live (`492180fd0e`).
+  - The "0 helpers" warning no longer fires while I'm in a turn.
+  - A failed cloud run is now retried once automatically. It only shows as a warning if the retry fails too, or if two searches fail in a row; searches are never retried automatically. No real failure has come along to try it on yet. The 19:45 failure was GitHub having no free Mac runner, which one retry fixes.
+  - The receiver accepts `ihengamen <text>` and shows it under `panelView.ihen.gamen`.
+  - My own rebase was cut off by its time limit and left a stale lock file. I moved it aside to `.git/index.lock.stale-w1203-2021`; nothing was deleted.
+- **1208 (testing):**
+  - The receive port now takes `text/plain` up to 20,000 characters for 「分かりやすく」. I restarted it at 20:46:25 so the change took effect.
+  - Text test: the answer came back in 28 seconds, in the same shape as for a photo:
+    - what the notice is;
+    - the deadline, 6/30;
+    - the amounts, 12,300 yen plus 12,000 yen ×3;
+    - what you must do, and the late fee;
+    - what it couldn't work out.
+  - The test didn't send anything to your notifications.
+  - Photo test: my first run found no image file, so I drew a small image of the same notice and started it again in the background. I'll write the card once it comes back.
+- **New frames receipted, not started:** 1214 (show the options that weren't picked separately as a "kept aside" list) and 1216 (use machine 1's records to check frames marked done that left no trace).
 
-**分からなかった所**：第2〜4期の納期限は、この文には書かれていません。
+残り10件
+1. 1208: once the photo test comes back, post the card.
+2. The 1194 add-ons 1 and 2, then 1199, 1214 and 1216, in that order.
+3. 1192 and 1194: search 1 is still running. Then the 12 short searches one at a time, then the reading papers for machine 2.
+4. 1191 and 1193: the watcher's worker is on 1191. 1193 waits for machine 2's answer.
+5. 1190: confirm more than 6 summaries show up in `yoten.md`.
+6. Sign-in (your hands, before 12-30): run `! claude auth login` in this chat.
+7. 1179 + 1191 + 1193 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
+8. 1057 (your hands): the real crash test. 1115 and 1118 (your hands, optional): the iPhone checks.
+9. 940 and 963: your call whether to remove them from the re-ring list, once machine 2 adds the 「消す」 button.
+10. 1171 (on hold), and the 23 older frames with no receipt from 12-24 to 12-28.
