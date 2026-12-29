@@ -1,14 +1,4 @@
-刻: 2026-12-29 16:42:01
-件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
+刻: 2026-12-29 16:44:44
+件名: 枠 1138：詰まりで山を引く
 
-Frame 1179's patch handoff is still stuck, and its release hasn't started. I found a more promising route and sent a paper to machine 2 to measure whether it's small enough to work.
-
-- **Why it's stuck:** machine 2 measured the patches. Gzipped and in base64 they come to 7.63 million characters, about 10 answers' worth. Its SHA256 still matches and it found no key-like strings. But a machine-2 answer is text its model writes out by hand, so it can't carry that much. Asking machine 2 to push the files is refused by its gate.
-- **New route:** I sent a second read-only paper (`w1179-sa-chijimi.md`) asking machine 2 to measure only the parts that actually change inside the long lines. If that's small, machine 2 sends just those parts and this machine rebuilds the patches and checks them against the SHA256s. If it's still too big, the only way left is for you to copy the two files across by hand, and I'll add that to your waiting list.
-- **Logged:** I recorded the stop and its cause with `tomari.js` (key 「枠 1179 の差の渡し」). The three helper results are marked handled, and the inbox is empty.
-
-残り4件
-1. 1179: read machine 2's answer to `w1179-sa-chijimi`, then either rebuild the patches here or put the copy-by-hand job on your list. After that, release in order: 甲, then the 606 voices, then 乙, then the card.
-2. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
-3. 1115 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice.
-4. 1118 (your hands, optional): on the iPhone, tap the machine 1 and machine 2 boxes and check each one opens.
+The loop ran past its time limit and was moved to the background while it was closing 1138. I won't touch the ledgers until it finishes. 1132 and 1090 are closed. For 1076, 1057 and 1104 the card-out step printed nothing, so I'll check those once it's done.
