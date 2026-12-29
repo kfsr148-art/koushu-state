@@ -1,34 +1,12 @@
-刻: 2026-12-29 22:53:45
+刻: 2026-12-29 22:54:38
 件名: 枠 1222：終了予定を全部の枠の終わりにする直しを、一代目に取り込む
 
-Three things moved forward; no frame is fully done yet.
+Both inbox lines are checked off; the two still open are frame 1216's re-ring lines.
 
-**Frame 1222 (end time = all frames done):** working on the live machine. The verifier is checking it before the card goes out.
-- **Bringing main in:** only 8 files were uncommitted, and none overlapped the 19 files main changed. The rebase with autostash brought them back intact.
-- **`horiNokori`:** a helper built `hori-nokori.js`. It counts runs left from the parked-items list and takes minutes per run from the stored record of cloud runs, without calling GitHub. I installed it, put the hookup in the watcher, and restarted the watcher.
-- **Result:** the 22:48:23 `state.json` shows `horiNokori {"n":5,"min":82.1}`. The end time moved to 05:40, because the five unrun dig runs finish last, and each machine's count is listed.
-- **Known gap:** after you press the dig runs, the "5 runs left" line in the parked list has to be updated, or the count stays stale.
+At 22:54 the backup run logged that it's staging with `index-hb-6`, the slot seeded from the sweep. That means it skipped the stale 12-22 index this time. It hasn't committed yet: the newest backup commit is still from 12-22.
 
-**Frame 1221 (auto-clearing the stall list):** it's live. The watcher restarted at 22:34. At 22:35 it tried frame 1194 once, but that frame had been rung within the last 30 minutes, so the ring was declined. The attempt is logged so it won't repeat. The frame is parked behind 1222 for its card.
+**State:** working. Two results are pending:
+1. **Frame 1216:** whether the backup commit goes in, which I'll check at 23:03.
+2. **Frame 1222:** the verifier's report, before its card goes out.
 
-**Frame 1216 (home backup):** third try running.
-- **Third failure:** even 300 seconds wasn't enough at 22:29.
-- **Root cause:** a timed-out run leaves a lock on its index slot. So each new run starts from the 12-22 index and re-reads all 7,664 files from scratch, and on this machine that takes longer than any limit. A sweep that staged entries one at a time finished without timing out.
-- **Fix:** I seeded a new slot, `index-hb-6`, from the sweep's freshly staged index and started the retry at 22:52. I'll check it at 23:03.
-- **Escalation:** this is the third time-out, so tomari marks it for you. The card will say so at the top.
-
-**Frame 1193:** the docs-check sheet is in the second machine's queue.
-
-**Second machine's branch:** it changes every few minutes, so pushes there kept getting rejected until a retry landed. One of my attempts was refused by the guard because I'd added a `core.hooksPath` override. That was a mistake. I didn't retry it another way; it goes on the card.
-
-Remaining: 10
-1. Frame 1222: post the card after the verifier passes.
-2. Frame 1221: resume it, then post its card.
-3. Frame 1216: check the 23:03 result and post the card.
-4. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-5. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-6. Frame 1193: count the guard timeouts in the cloud, and read the second machine's result on the hook formats.
-7. Frames 1192 and 1194 (needs you): press the five unrun dig runs on the panel.
-8. Frame 1194: see the second machine read the new sheet, then post the card.
-9. Frame 1218 (auto re-push in `push-mine.ps1`): step 2 is still parked.
-10. The empty lock files in `~/.claude/.git` (`index.lock` and `index-hb-1` to `-5`, from 12-22 to 12-29): whether to delete them is your call, so I've left them.
+Remaining: 10, the same list as my last message.
