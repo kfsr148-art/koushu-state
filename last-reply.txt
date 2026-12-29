@@ -1,29 +1,31 @@
-刻: 2026-12-30 06:23:44
-件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
+刻: 2026-12-30 06:42:47
+件名: 枠 1227：やめた4時半の再起動を待つ所を、残らず外す
 
-Frame 1230's count of 一代目's old rules is 0 lines: `~/.claude/CLAUDE.md` doesn't exist on this machine. I checked myself, and `~/.claude`'s git history has no such file either. That's the same result 二代目 got. The frame names only that file, so I didn't extend the count to `~/.claude/rules`. I recorded this in the old-rules table.
+Frame 1227 is finished. Its card is on the panel and the bridge (rev 3807).
 
-**State: in progress (VAIO about 06:25)**
+**State: in progress (VAIO about 06:45)**
 
-- **Frame 1225:** only two steps are left: confirming from 二代目's log that it took a sheet and returned it, and the card. Neither adds files to edit.
-  - The files it does touch overlap frame 1226 (`kakari.js`, line 19 of the wait list, and 二代目's queue), but not anything else running now.
-  - Its card goes after the 10:00 paste.
-- **Frame 1228:** that helper is still running.
-- **Still running:** the frame 1229 panel check, the frame 1230 audits, and the "誤検知 heartbeat" dig (ETA 06:45). Each wakes me when it ends.
+- **Frame 1227:** every wait tied to the old 04:30 restart is gone. Helpers and long runs can now start at any hour.
+  - The checker passed all 5 conditions on its third try. For condition 4, it went through the 18 hits I saved from all 224 top-level scripts, and none of them can still run.
+  - The card was refused twice, and the cause was my mistake in the command, not the check. `--done` takes the card text as its own argument, so `--ura` was read as the text and the check sheet never got through. With the arguments in the right order it went through.
+- **Frame 1230:** the usage audits finished with no errors.
+  - Over 7 days, helpers account for 61% of total usage. They ran 1,010 times, against 57 sessions for the main window.
+  - Bash is the most-used tool: 9,343 calls, 785 of them errors.
+  - The full tables are in `shigoto/w1230-1-shiyouryou.md` and stay on this machine. The card is next.
+- **Still running:** the frame 1229 panel check (every check in its log passes so far) and the "誤検知 heartbeat" dig (past its 06:45 ETA).
 
 **Your actions:**
 - For the two lines the secrets gate flags (`orders-open.tsv` line 256 and `bridge-now.xml` line 3), pick one: mask the lines, drop those files from the notes backup, or change the gate's rules.
 - Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js`.
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 
-残り10件
-1. Frame 1229: panel check, then one push with the paintOkiba sheet (`d7765feecc`), then the card.
-2. Frame 1230: the usage audits are still running; the old-rules count is done (0 lines). Then the card.
+残り9件
+1. Frame 1230: the card.
+2. Frame 1229: panel check, then one push with the paintOkiba sheet (`d7765feecc`), then the card.
 3. Frame 1216 addendum 2: the card.
 4. Frame 1225: confirm 二代目 took and returned a sheet, then the card after the 10:00 paste.
-5. Frame 1228: the helper is still finding which files it will touch.
-6. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
-7. Frame 1227: send the card. Its check passes.
-8. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
-9. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
-10. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
+5. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
+6. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
+7. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
+8. Frame 1194: the watcher flagged it as the next frame to start, and nothing has been done on it yet.
+9. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close, then archive frame 1227 (作法51).
