@@ -1,15 +1,14 @@
-刻: 2026-12-30 06:50:49
-件名: 枠 1227：やめた4時半の再起動を待つ所を、残らず外す
+刻: 2026-12-30 07:00:18
+件名: 枠 1230：一代目の使用量の行き先と、一代目の古い決めを数える
 
-I've committed 枠 1229 locally but it isn't on GitHub yet: the push is running in the background. Its result hasn't come back, so I can't say yet whether it went through.
+I haven't been able to close 枠 1229 or 枠 1230 yet. I'm waiting on two results that run on their own and will wake me when they finish.
 
-- **Previous frame (枠 1227)**: already finished before the conversation was cleared. The check came back as a pass and the card had been written, so the inbox line about it was already covered.
-- **枠 1229**: the panel check passed on every item, with a note that some items couldn't be measured. I committed the change to `panel-view.js`, which adds the third generation's rest state (`sandaime.yasumi`) to the panel data, as commit ee9602ad8f. When I tried to push directly, the hook blocked it because a push can take longer than allowed. So I started it as a separate background run and registered the wait as `w1229-push`, expected around 6 minutes. When it finishes, I'll read its log and write the 枠 1229 card. Your one step there is still the signature: `node ~/.claude/local-only/w1199/san/shomei9.js`.
-- **Inbox**: I marked 4 handled lines with [x].
+- **枠 1229 (panel `sandaime.yasumi`)**: the first push failed. GitHub's main branch was 14 commits ahead, and the pre-push check stopped it. I fetched those commits and replayed my commit on top of them without conflicts; it is now a910c41949. The second push is running in the background, expected in about 6 minutes. If it goes through, I'll write the card. Your one step there is still the signature (`shomei9.js`).
+- **枠 1230 (usage and old rules)**: I wrote the last table into `shigoto/w1230-1-shiyouryou.md`. Over 7 days, re-reading old context was 81% of usage, cache writes 10% and output 9%. Helpers accounted for 61% of the weighted total. Bash was the tool that took the most waiting time. For the old rules there was nothing to check, because `~/.claude/CLAUDE.md` doesn't exist. The card couldn't go out without a check, because the last check on this kind of document failed. That check is running now. This frame used 2.5 times its planned budget.
+- **枠 1223 (helper's scoping)**: it touches the same mining run as 1224 and 1228. All three have to go one at a time, starting with the failed "誤検知 heartbeat" run.
 
 残り:
-1. 枠 1229: read the push result and write the card
-2. 枠 1230: add the line counts and top destinations from the cloud run results (the run finished, status ready) to the usage table in `shigoto/w1230-1-shiyouryou.md`
-3. 枠 1224 and 1228: the cloud run that mines false positives ("誤検知 heartbeat") failed; I need to check why and rerun it
-4. 枠 1216, 1225 and 1230: pick up the helpers' results and put them on the cards
-5. Restart helpers on queued frames whose files don't overlap; no helpers are running right now
+1. 枠 1229: read the second push result and write the card
+2. 枠 1230: take the check result and write the card
+3. 枠 1223, 1224 and 1228: find why the "誤検知 heartbeat" run failed. Then start the remaining mining runs one at a time; the list currently holds 15.
+4. 枠 1216 and 1225: pick up the helpers' results and put them on the cards
