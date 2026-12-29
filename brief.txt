@@ -4,11 +4,11 @@ subj: 枠 1216：今：控えを打ち直して commit と押しを見る
 sNow: 控えを打ち直して commit と押しを見る (2/4)
 mikomi: 49分 開始 01:12 書いた 01:19 終わり 01:33
 omoteEnd: 01:33 (今の仕事 残り2段（始まり 01:12・見込み 49分（01:19 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 18.3分＝直近24時間の18枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: 01:53 (下請け 2本（1本 15分＝直近24時間 222本の中央値）・雲 0本)
+uraEnd: 01:53 (下請け 2本（1本 15分＝直近24時間 221本の中央値）・雲 1本（流れごと：自動検査と配信 11.5分＝直近24時間 5本の中央値）)
 rl: s % sr  w 18%
 fable: 0% リセット 1/4 20:00（API 01:26）
 card: 12/30 01:15:55 🪟 止まっとるかも：雲の走りが 126 分たっ… / 件名: 枠 1216：控えの鍵の検査（7600 綴り）が済んで commit が入るのを見る
-ura: 下請け2本動作中（Frame 1216 sca…・Frame 1221 sta…）／直近 01:37 Re-verify fr… 終、01:26 Verify frame… 終、01:10 Verify frame… 終／雲 走り0・直近 01:25 通しの確かめ（枠 1074） 飛ばし、01:25 公開の後の試し 飛…
-reply: 2026-12-30 01:33:22 枠 1216：今：控えを打ち直して commit と押しを見る
-replyBody: I've started a second verifier on frame 1221, now that the auto-ring fix is in. Since the 01:19 install, the live log has three entries: - **01:23:** it re-rang 1225. - **01:29 (two entries):** 1221 c
+ura: 下請け2本動作中（Frame 1216 sca…・Frame 1221 sta…）／直近 01:37 Re-verify fr… 終、01:26 Verify frame… 終、01:10 Verify frame… 終／雲 自動検査と配信 走行中（01:39〜）・直近 01:25 通しの確かめ（枠 1074） 飛ばし…
+reply: 2026-12-30 01:41:33 枠 1216：今：控えを打ち直して commit と押しを見る
+replyBody: The 1221 auto-ring fix failed its second verifier check, so I've sent it back to the helper that wrote it. Separately, the second machine has a new sheet queued. **Frame 1221:** the fix itself is in, 
 wait: 0
