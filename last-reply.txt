@@ -1,25 +1,22 @@
-刻: 2026-12-29 21:20:38
-件名: 枠 1216：控えの預けを直し、跡の無い枠を確かめる
+刻: 2026-12-29 21:29:26
+件名: 枠 1218：押しの自動の押し直し（push-mine.ps1）
 
-1214 is closed, and I've fixed the cause behind 1216: why the backup store has had no new commit since 12-22. A backup run is going now, and I'll post the card once it's confirmed.
+The backup still hasn't gone through. The 21:22 run failed on a different problem, so I fixed the script again and its automatic retry at 21:52 will use the fix; a watch job will tell me how it went. 1218's new push script is installed, but it hasn't done a real push yet.
 
-- **1214 (done):** ideas with the 「棚-控え」 label now show separately, as the kept-aside list (`hikaeList`).
-  - Test: I put the label on #142 at 21:06. The public panel then had it in the kept-aside list and not among the ideas.
-  - I removed the label at 21:13, and by the 21:13:27 refresh it was back (ideas 25 → 26).
-  - The button on the screen is machine 2's part.
-- **1216 (fixed, being confirmed):**
-  - The cause: the nightly backup works in its own index files, numbered 1 to 3 only. All three still had lock files left by runs that were killed (12-22, 12-25, and the 04:30 restart on 12-26). Since then every run has just skipped itself.
-  - I didn't touch or delete the locks. The script now uses the next number when every index is locked; its first run picked `index-hb-4`.
-  - Why there was no warning: the check runs at 04:45, but it exited at once for anything before 05:40, so it never got far enough to raise one. I moved that cutoff to 04:40.
-  - I started the backup task at 21:17:51. A detached job watches for it to finish, and its wait is registered.
-  - For 958, 944, 806 and 828, the files machine 2 reported missing are present here.
-  - 840 has its log file, but no record of the after-restart test turned up.
-  - 992 is missing two records, the same as machine 2 found: how many cloud runs ran at once, and the public page saying it costs nothing.
-- **1218 (receipted):** when a push collides, pull in the other changes and push again, up to 5 tries, 30 seconds apart. That's next.
+- **1216:** the new index file worked. This time `git add` stopped on `wait-oldest.json`, a file the watcher rewrites constantly, because it changed while git was reading it. Machine 2's report saw the same failure on 12-23 and 12-25.
+  - The script already retries the add once after 45 seconds. That retry now skips any file that changes mid-read and backs up the rest; skipped files go in the next night.
+  - A real fatal error still stops the run.
+  - The watch job runs until today's date appears in the backup record, or 22:20 at the latest. Then I'll post the card.
+- **1218:** I installed machine 2's new `push-mine.ps1`.
+  - When a push to `koushu-handan` is rejected because someone pushed first, it waits 30 seconds, pulls the new commits in and pushes again, up to 5 times.
+  - It skips that and stops when the other commit touched the same files.
+  - Its hash matches the frame (`c32870c2…`), it parses cleanly, and every line of the old script is still in it.
+  - The secret check, the queue mark check and pre-push still run on every try. The old one is kept as `push-mine.ps1.bak-20261229-w1218`.
+  - Nothing is waiting to be pushed in `koushu-handan` right now, so I'll confirm it on the next real push.
 
 残り10件
-1. 1216: once the backup confirms, post the card.
-2. 1218: automatic re-push on collision.
+1. 1216: check how the 21:52 retry went, then post the card.
+2. 1218: once a real push goes through the new script, post the card.
 3. 1199 (your hands): set 9 needs your OK to sign. Either allow it when Claude Code asks, or run `! cd ~/.claude/local-only/w1199/san ; node shomei9.js "YYYY-MM-DD HH:MM" ; node oku9.js` in this chat.
 4. 1194 and 1192: dig 2 is running. Then digs 3 to 13 one at a time, placing each one's reading paper as it finishes.
 5. 1191 and 1193: the watcher's worker is on 1191. 1193 waits for machine 2's answer.
