@@ -1,6 +1,14 @@
-刻: 2026-12-30 02:18:31
+刻: 2026-12-30 02:21:47
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-Frame 1226's sheet step is now marked as handed to the bundle helper. The sheets are placed and pushed. They go into the queue after the helper's bundle is ready and you've pasted it on the second machine. Next is the general rule for splitting read, compare and test jobs into sheets. The 1226 bundle is part of that, so it waits on the same helper.
+The fifth check of frame 1221 failed on one remaining bug, though every condition passed on the live list:
+- **Re-filing works:** frame 1223 is now marked as waiting on its cloud run, and 1192 and 1194 as waiting on their dig runs.
+- **Clean:** no wrong times, no wrong "needs your hand", and no notices were sent during the re-filing.
+
+**The one bug:** suppose the frame I'm working on gets re-filed as "needs your hand". When I move off it, its single notice to you is never sent. No frame is in that state now, so it hasn't happened yet. It's back with the helper, along with some text being cut off mid-word.
+
+**Left for later:** the panel also cuts long reasons at 80 characters, mid-word. I've kept that out of this fix, because changing the panel means a version bump.
+
+Still running: the 1221 fix, the 1216 backup fix and the 1226 second-machine bundle.
 
 Remaining: 12, unchanged.
