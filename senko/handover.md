@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-30 02:49:53（札や枠が動くたびに作り直す）
+書いた刻：2026-12-30 03:33:07（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -27,30 +27,26 @@
 - 枠 1192：枠 1192（12-29 18:50 センコ）：三つの困り事を尽きるまで掘り、読んで使える物を選ぶ／台帳：未了：受領
 - 枠 1193：枠 1193（12-29 18:58 センコ）：錠の台本が壊れた時に黙って通さない設定と、「全部確かめた」に何件中何件かを書かせる錠を入れる／台帳：未了：受領
 - 枠 1194：枠 1194（12-29 18:59 センコ）：掘り出しに三つの言葉を足す（空振り・見込み・取り違え）／台帳：未了：受領
-- 枠 1221：枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける／台帳：未了：受領
 - 枠 1223：枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす／台帳：未了：受領
 - 枠 1224：枠 1224：残りの掘り出しの言葉を、足し1の11本に直す／台帳：未了：受領
 - 枠 1225：枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす／台帳：未了：受領
 - 枠 1226：枠 1226：大きい仕事は初めから割って、二台で分ける／台帳：未了：受領
 
-今の仕事：枠 1226：今：札（段 2/5）
-  [下] 嘘 hallucination の 710 件の紙を割って置き直し列へ〔手：Frame 1226 second machine bundle・渡し 12-30 02:18〕
-  [下] 二代目が1つの仕事の紙を2枚以上同時に取ったのを記録で見る〔手：Frame 1226 second machine bundle・渡し 12-30 02:28〕
-  [ ] 札
+今の仕事：枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける（段 6/6）
 
-全部の枠：11 本・残りの段 24（決 3・雲 6）
+全部の枠：10 本・残りの段 23（決 3・雲 6）
 - 2026-12-29 12:16:17 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多く（窓・並び・残り 0／決 1／雲 0／全 1）
 - 2026-12-29 15:07:28 枠 1179：今：1137 甲・声 606 本・乙の順で出す（声の無い 5 本も）（窓・並び・残り 0／決 2／雲 0／全 4）
 - 2026-12-29 18:50:34 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（窓・取りかかり・残り 2／決 0／雲 1／全 5）
 - 2026-12-29 18:58:48 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる Stop の錠（写（窓・取りかかり・残り 6／決 0／雲 1／全 7）
 - 2026-12-29 19:01:01 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）（窓・取りかかり・残り 4／決 0／雲 1／全 5）
 - 2026-12-29 19:20:00 枠 1199：三代目の印に見た刻（mita1・mita2）（窓・取りかかり・残り 3／決 0／雲 1／全 4）
-- 2026-12-29 21:55:57 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける（窓・並び・残り 1／決 0／雲 0／全 6）
 - 2026-12-29 23:32:42 枠 1223・1224：今：3本目が動いたのを記録で見る（窓・並び・残り 5／決 0／雲 0／全 9）
 - 2026-12-30 00:36:21 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす（窓・並び・残り 2／決 0／雲 0／全 6）
 - 2026-12-30 01:57:43 枠 1226：今：札（窓・並び・残り 1／決 0／雲 2／全 5）
 
 預けた仕事 13 件：
+- 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす（残りの段 2）
 - 枠 1057（12-25 14:1x センコ）：訳が何であっても、窓が消えた所から戻れるかを、本当に落として確かめる（残りの段 2）
 - 枠 1179：今：1137 甲・声 606 本・乙の順で出す（声の無い 5 本も）（残りの段 2）
 - 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多くて10件）を付ける（残りの段 1）
@@ -61,7 +57,6 @@
 - 枠 1216：控えの預けを直し、跡の無い枠を確かめる（残りの段 1）
 - 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（残りの段 3）
 - 枠 1223・1224：今：3本目が動いたのを記録で見る（残りの段 5）
-- 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける（残りの段 1）
 - 枠 1216：今：控えを打ち直して commit と押しを見る（残りの段 2）
 
 ## ③ 今の公開の版
@@ -76,51 +71,66 @@
 
 ## ⑤ 棚の開いている課題と「案」（題だけ）
 
-- #74 棚：掘り出し 12-17 その3：affaan-m/ECC（エージェントの走りの速さを良くする仕組み）を窓に使えるか見る［棚-案・棚-着手］
-- #75 棚：掘り出し 12-17 その4：career-ops-hq/career-ops（仕事探しのエージェント）を窓に使える［棚-案・棚-着手］
-- #104 棚：要点の残り その1：会話同士の伝言と常駐の差し込みを、受信箱と鈴の代わりに使えるか（束5）［棚-案・棚-着手］
-- #105 棚：要点の残り その2：安いモデル・別のモデルへ回す、要所だけ上のモデルに助言を求める（束8 と束2の一部）［棚-案・棚-着手］
-- #107 棚：要点の残り その4：本体の画面とデザインの作り方（束11）［棚-案・棚-着手］
-- #111 棚：掘り出しの案：aiwg：Reusable project context and specialist workfl［棚-案・棚-着手］
-- #112 棚：掘り出しの案：jaibencata/agentic-harness-dojo：Stay ahead in agent［棚-案・棚-着手］
-- #113 棚：掘り出しの案：dsh-oh-my-claude：Claude Code for dsh (DeepSeek Harn［棚-案・棚-着手］
-- #114 棚：掘り出しの案：hardikrana111h-spec/trade-stories-dsl：Write trading［棚-案・棚-着手］
-- #115 棚：掘り出しの案：Show HN: Track what all your AI agents did in one f［棚-案・棚-着手］
-- #116 棚：掘り出しの案：Claude Code を毎日自動で動かして分かった、止まる理由と止める仕組み｜launchd・1日の［棚-案・棚-着手］
-- #117 棚：掘り出しの案：songyz-623/24-billys：Turn any AI coding agent into ［棚-案・棚-着手］
-- #118 棚：掘り出しの案：shipafk/afk-build：Claude Code plugin that turns an ［棚-案・棚-着手］
-- #119 棚：掘り出しの案：ashalzaryab/website-factory：A Claude Code plugin th［棚-案・棚-着手］
-- #120 棚：掘り出しの案：Parallel – run many Claude Code agents side by side［棚-案・棚-着手］
-- #121 棚：済みになっている枠が、本当に済んでいるかを記録と突き合わせ、怪しい物だけ裏取りに通し直す［棚-採用・棚-着手］
-- #122 棚：枠 959 の続き（YouTube の検索で知らないチャンネルを拾う・鍵待ち）
-- #123 棚：枠 960 の続き（断りの元と、受けた記録を橋の受領と突き合わせる）［棚-着手］
-- #125 棚：枠 967 の残り（同時に回す形の、枠ごとの裏取り・空きメモリ・フックの切れ）［棚-着手］
-- #128 棚：枠 954 の続き（置き場の設定と押す前の見張り・裏取り2回不合格）［棚-着手］
-- #129 棚：枠 955 の続き（記憶の自動整理・04:10 の自動の回の後）［棚-着手］
-- #130 棚：枠 957 の続き（札の前の確かめを抜き取りに）［棚-着手］
-- #131 棚：枠 964 の続き（掘り出しの物を棚の「案」へ）［棚-着手］
-- #132 棚：枠 965 の続き（パネルの「棚 N件」と「案 N件」の釦）［棚-着手］
-- #134 横切りの釦（白い猫が走って横切る・枠 1069・1070）［棚-案］
-- #135 棚：掘り出しの案：My Claude Code Guardrails Passed Every Test. On Win［棚-案］
-- #136 棚：掘り出しの案：brefledev/claudemd-prove-it：Find which CLAUDE.md ru［棚-案・棚-控え］
-- #137 棚：掘り出しの案：DrJieTao/agent-enforcement-audit：Which of your agen［棚-案］
-- #138 棚：掘り出しの案：rohitayy/abide：Did your coding agent actually follo［棚-案・棚-控え］
-- #139 棚：掘り出しの案：Claude Code's new safety_event finally shows which ［棚-案］
-- #140 棚：掘り出しの案：Claude Code 2.1.294 Fixed Guards That Silently Fail［棚-案］
-- #141 棚：掘り出しの案：bram-wq/agent-guardrails：Deterministic guard hooks ［棚-案］
-- #142 棚：掘り出しの案：jeremylongshore/earned-context：Measure which agent ［棚-案］
-- #143 棚：掘り出しの案：kkrlstrm/callusguard：Guardrails for Claude Code and［棚-案］
-- #144 棚：掘り出しの案：CLAUDE.md rules only work when something enforces t［棚-案］
-- #145 棚：掘り出しの案：Claude Code 2.1.309 and 2.1.310 patched 15 guardrai［棚-案・棚-控え］
-- #146 棚：掘り出しの案：braxtonmensah/refusal-uptime：Did your AI agents' gu［棚-案・棚-控え］
-- #147 棚：掘り出しの案：waitdeadai/hookbench：Design-surface calibration for［棚-案］
-- #148 棚：掘り出しの案：MaxKarasha/agent-setup：Make every Claude Code agent［棚-案］
-- #149 棚：掘り出しの案：itsthecsguy/ratchet：Typecheck your skills. Turn CLA［棚-案］
-- #150 棚：掘り出しの案：eragonlonelyboy-lab/horkos：Guardrails for AI agents［棚-案］
-- #151 棚：掘り出しの案：Tenormusica2024/claude-code-hooks：Claude Code stop ［棚-案］
-- #152 棚：掘り出しの案：cosmichackerx/agent-context-diff：Diff AGENTS.md, CL［棚-案］
 - #153 棚：掘り出しの案：yyy900/claude-night-guard：Safety guardrails for Cla［棚-案］
 - #154 棚：掘り出しの案：wshallwshall/claude-multisession：Multi-session coor［棚-案］
+- #155 棚：掘り出しの案：AIが「異常0件です」と嘘をつくのを防ぐ──Python標準ライブラリで作る陽性対照テストとfail-［棚-案］
+- #156 棚：掘り出しの案：furkiak/claude-receipts：Claude Code plugin: gets Cl［棚-案］
+- #157 棚：掘り出しの案：keienhrri-bit/agent-cite-check：Check an AI agent's ［棚-案］
+- #158 棚：掘り出しの案：hyderhusainarastu/agent-report-evidence-gate：CLI th［棚-案］
+- #159 棚：掘り出しの案：LLM as a judgeは10通り壊して試す、本番で嘘を言わせないために［棚-案］
+- #160 棚：掘り出しの案：LLhuede/tattle：Catch your AI coding agent's halluci［棚-案］
+- #161 棚：掘り出しの案：manuelpaulo/flag-act-gap：Asked if the tool result i［棚-案］
+- #162 棚：掘り出しの案：isaacbitran/numguard：Your agent can't state a numbe［棚-案］
+- #163 棚：掘り出しの案：AnonZ7/fact-gate：Verify what an AI wrote against wh［棚-案］
+- #164 棚：掘り出しの案：ErickShepherd/did-it：Reconcile an AI coding agent's［棚-案］
+- #165 棚：掘り出しの案：ErickShepherd/did-it：Reconcile an AI coding agent's［棚-案］
+- #166 棚：掘り出しの案：ProjectDopus/dopus：Does Claude cave? Measuring capi［棚-案］
+- #167 棚：掘り出しの案：TJ11000/low-pressure-claude-md：Always-loaded CLAUDE［棚-案］
+- #168 棚：掘り出しの案：frizfealer/ground-check：Claude Code plugin for grou［棚-案］
+- #169 棚：掘り出しの案：lolhaise/claude-code-gates：Claude Code hooks that b［棚-案］
+- #170 棚：掘り出しの案：dualform-labs/review-audit-pro：A read-only, thoroug［棚-案］
+- #171 棚：掘り出しの案：glassbox-trace：Other tools show what happened in a ［棚-案］
+- #172 棚：掘り出しの案：pedroreisper/still-true：Claude Code skill: re-verif［棚-案］
+- #173 棚：掘り出しの案：hyntx：CLI that turns Claude Code session logs into ［棚-案］
+- #174 棚：掘り出しの案：resoresot/evidence-gates：Claude Code hooks that sto［棚-案］
+- #175 棚：掘り出しの案：@akslcw/dsh-negative-ledger：Host-agnostic agent neg［棚-案］
+- #176 棚：掘り出しの案：wald21x6-ops/skills-on-steroid：Upgrades the Claude ［棚-案］
+- #177 棚：掘り出しの案：mcmilad/multi-agent-coding： A Claude Code multi-age［棚-案］
+- #178 棚：掘り出しの案：Wavez/debrief-skill：A Claude Code skill that catche［棚-案］
+- #179 棚：掘り出しの案：egemenozen1/ai-session-doctor：Local-first diagnosti［棚-案］
+- #180 棚：掘り出しの案：yesmerge/yesmerge：Nothing merges without evidence. ［棚-案］
+- #181 棚：掘り出しの案：@consultingcloud/docket：Version control for autonom［棚-案］
+- #182 棚：掘り出しの案：momomuchu/make-no-mistakes：Stop trusting 'done'. Ma［棚-案］
+- #183 棚：掘り出しの案：GammaHH/Dune-Agent-Hooks：Approval-gated Stop hooks ［棚-案］
+- #184 棚：掘り出しの案：philip-bankiers-helper/ship-real-work：Done means a ［棚-案］
+- #185 棚：掘り出しの案：@nullius-inverba/claims：Deterministic checker for E［棚-案］
+- #186 棚：掘り出しの案：fholmboe/observation-gate：The gate that decides whe［棚-案］
+- #187 棚：掘り出しの案：sg9215/grantblast：What your coding agent's allow ru［棚-案］
+- #188 棚：掘り出しの案：martinCouso/resourceful-agent：Stop Claude Code from［棚-案］
+- #189 棚：掘り出しの案：Forge-the-Kingdom/andon-verify-gate-plugin：Claude C［棚-案］
+- #190 棚：掘り出しの案：ankitkpandey1/aligned-work：A Claude Code plugin tha［棚-案］
+- #191 棚：掘り出しの案：fholmboe/observation-gate：The gate that decides whe［棚-案］
+- #192 棚：掘り出しの案：ajaysurya1221/frontier-scout：Check agent PRs agains［棚-案］
+- #193 棚：掘り出しの案：martinCouso/resourceful-agent：Stop Claude Code from［棚-案］
+- #194 棚：掘り出しの案：bold-minds/skillz_botz：Claude Code plugin for writi［棚-案］
+- #195 棚：掘り出しの案：wjw12/claude-research-audit：How much scientific evi［棚-案］
+- #196 棚：掘り出しの案：Evolutionairy-AI/MINDLAS：Mindlas catches your codin［棚-案］
+- #197 棚：掘り出しの案：JacobYZ/gitvouch：Zero-config test/contract tamper g［棚-案］
+- #198 棚：掘り出しの案：evidence-layer：Checks that turn a review's assertio［棚-案］
+- #199 棚：掘り出しの案：Cindragon/claude-workflow-audit：Claude Code skill：讀［棚-案］
+- #200 棚：掘り出しの案：pigfox/pigfox-guard：Access control, approvals and a［棚-案］
+- #201 棚：掘り出しの案：nogataka/dev-harness：Claude Code plugin harness: ta［棚-案］
+- #202 棚：掘り出しの案：SpiderCivi/claude-self-improvements：Tools that make［棚-案］
+- #203 棚：掘り出しの案：Pratham9112004/trustchain：Independent audit layer f［棚-案］
+- #204 棚：掘り出しの案：skcrackers/batonpass：Evidence-backed handoffs betwe［棚-案］
+- #205 棚：掘り出しの案：itminhnhut/provenflow：Claude Code plugin: plan, get［棚-案］
+- #206 棚：掘り出しの案：@promptia-labs/agent-receipt：AI work audit receipts［棚-案］
+- #207 棚：掘り出しの案：TahaSaiyed08/goal-to-done：Claude Code plugin for au［棚-案］
+- #208 棚：掘り出しの案：role-os：Role OS — a repo-native operating layer tha［棚-案］
+- #209 棚：掘り出しの案：backpass：Gradient descent for your agent memory - a［棚-案］
+- #210 棚：掘り出しの案：DrewDawson2027/agent-completion-system：Completion g［棚-案］
+- #211 棚：掘り出しの案：@wisdomlayer/wisdom：A local evidence ledger for cod［棚-案］
+- #212 棚：掘り出しの案：manuelpaulo/judge-flip：Counterfactual evidence audi［棚-案］
 
 ## ⑥ decisions.md（センコが書く・そのまま写す）
 
@@ -138,8 +148,3 @@
 - 12-15 Defender の除外は足さない。錠が残ったら刻と名を札に出すだけ（枠 733）。
 - 12-15 読むだけの枠を雲へ逃がす口は案B（Agent の isolation: remote・鍵を雲に置かない）。案A（order-in.yml に鍵）は取らない。口ができたら空き 1.5GB 未満は「雲へ」に寄せる（作法52 三に揃える）（枠 737）。
 
-## 退けた道（蒸し返さない）
-- 11-26 写し（VAIO の様子）を札に載せる形（枠 三百三十二）。本人がたとえた「様子を写すの VAIO 版」と同じ形で作る。
-- 11-26 写真取込の直しを今すぐ控える件：本人「直す事があまりない」で今は回さず案へ。
-- 11-26 待ちの枠が多くて予定%が100%を越えても、棚へ戻さずそのまま回す（予定%が決め打ちで多めに出ていただけ・本人と決めた）。
-- 12-15 判定を「いつも攻め」に替える道（打ち比べ v2 でいつも攻めが上でも、攻守を判じる道具なので替えない。線を引き直して攻めへ寄せる方を取る・枠 737）。
