@@ -1,9 +1,9 @@
-刻: 2026-12-29 23:45:11
+刻: 2026-12-29 23:45:30
 件名: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
 
-Nothing new finished, and the inbox is clear.
-- **23:42 helper nudge:** it named the same three frames as the 23:37 one. Their ledgers already say why no helper was needed, so I checked it off.
-- **Second machine:** its queue was down to one sheet, so I added a read-only one. It asks for the official git settings that make commits faster on a large index, since frame 1216's commit also went past its 180-second limit. The sheet is pushed and queued after the git-grep sheet. That queueing call didn't wake the second machine, so it'll take them when it next checks.
-- **Dig run 1:** one of its 13 jobs finished, one is running, and the rest are queued.
+I added a line for the 23:42 nudge to the ledgers of frames 1192, 1216 and 1223. It names the same three frames as the 23:37 nudge, and the reasons haven't changed:
+- **Frame 1192:** it can't move until dig run 1 finishes.
+- **Frame 1216:** the faster backup check is installed. It's waiting on your answer about the backup commit.
+- **Frame 1223:** it already knows what it touches.
 
-Remaining: 9, the same list as my last message. That includes the question I asked you there about frame 1216's backup commit.
+Dig run 1 is still going, and run 2 starts when it finishes, around 00:55. Remaining: 9, unchanged.
