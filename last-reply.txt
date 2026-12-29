@@ -1,5 +1,32 @@
-刻: 2026-12-29 19:05:54
-件名: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
+刻: 2026-12-29 19:14:06
+件名: 枠 1197：受け口に keshi <枠>（鳴らし直すの一覧から job-steps/keshi/ へ移す）
 
-全部確かめました。
-数えていません。この返しは指示された文をそのまま返しただけで、実際には何も確かめていません（0 件）。
+The search isn't stuck after all. It runs in 12 rounds, one at a time: round 1 is finished and round 2 is running. The run only shows as queued because its later rounds are waiting their turn. At up to 10 minutes per round, the first search could take until about 21:00. The cloud wait is registered, and when it ends I'll start search 2.
+
+- **1197 (done):** the reply endpoint now takes `keshi <frame>`. That moves the frame's ledger file into `job-steps/keshi/`, so it drops out of the 鳴らし直す (re-ring) list. Nothing is deleted.
+  - It refuses a frame that isn't in the list (which includes a second press), and the frame being worked on now. Every accept and refuse is logged.
+  - All four cases passed on a fake home folder. The endpoint polls once per run, so no restart was needed.
+  - 940 and 963 haven't been moved; that's yours to decide with the button. The 「消す」 button itself is machine 2's panel work, and I've left its paper to Senko.
+- **1193 (tested, waiting on machine 2):**
+  - A broken guard with `onFailure: block` did stop the command in a live `claude -p` run.
+  - The new Stop hook sent an uncounted "全部確かめました" reply back once, and the second reply added the count.
+  - Both are now in the `hari.js` line. On copies it adds `onFailure` only to the `block-wait.js` guard and one Stop hook, and leaves your allow and deny lists alone.
+  - Machine 1's guard runs in 0.6 to 2.2 seconds and failed 0 times in 6 sessions.
+  - Machine 2's hook list and failure count are on a read-only paper it hasn't answered yet.
+- **1191:** machine 2 runs 2.1.356, so its one-line paste is ready. The only thing it changes there is that a synced deep-research skill can no longer ask follow-up questions.
+- **1192 and 1194:** six searches in all, run one at a time.
+- **New and urgent: machine 1's Claude sign-in ends between 12-30 and 01-02.** When it lapses, this window and the `claude -p` helpers stop. I've put it on the waiting list.
+
+残り7件
+1. Sign-in (your hands, before 12-30): run `! claude auth login` in this chat. Also check whether machine 2 shows the same warning.
+2. 1179 + 1191 + 1193 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat. It backs up `settings.json` and `CLAUDE.md`, then:
+   - turns off the picker screen;
+   - refuses permission prompts instead of stopping;
+   - makes the push and key guard block when it breaks;
+   - adds the "N of N" Stop hook;
+   - replaces the 04:30-only restart sentence in `CLAUDE.md`.
+3. 1192 and 1194: run searches 2 to 6 one at a time, then hand machine 2 the six reading papers.
+4. 1193: when machine 2 answers `w1193-ni-jou`, write machine 2's line. The line for 1191 is already written; 1193 still needs that answer. Then post the 1191 and 1193 cards.
+5. 1190: confirm more than 6 summaries show up in `yoten.md`.
+6. 1057 (your hands): the real crash test. 1115 and 1118 (your hands, optional): the iPhone checks.
+7. 1171 (on hold), and the 23 older frames with no receipt from 12-24 to 12-28.
