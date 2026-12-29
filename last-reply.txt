@@ -1,13 +1,10 @@
-刻: 2026-12-30 01:03:47
+刻: 2026-12-30 01:06:10
 件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
 
-Frame 1221 is current again, and its card is waiting only on the verifier.
+Frame 1221's next step is its card, which waits on the verifier, still running. Nothing else to act on right now.
 
-- **How I got it back:** `resume` needs `--job 1221`. Earlier I passed the number as a bare argument, which `resume` ignores, so it brought back frame 1192 instead. I've added the right form to the tomari note on that mistake.
-- **Live check:** the auto-ring ran a full cycle on frame 1223. It rang at 00:41, the frame dropped off the stall list at 00:43 and came back at 00:58. It was then sorted as "unclear reason", since ringing didn't move it.
-- **Ledger:** the push and live-run steps are now marked done. The verifier is checking the five done conditions against the files.
-- **Second machine:** the helper is still building its `kakari.js` update.
+- **Second machine's three sheets:** I check at 01:10 whether it has taken them.
+- **「嘘 hallucination」:** I check about 01:50 whether it found anything new.
+- **The helper:** still building the second machine's `kakari.js` update.
 
-Next checks are 01:10 for the second machine's three sheets and about 01:50 for 「嘘 hallucination」.
-
-The inbox is clear. Remaining: 10, unchanged, including my question about frame 1216's backup commit.
+Remaining: 10, unchanged, including my question about frame 1216's backup commit.
