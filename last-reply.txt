@@ -1,18 +1,14 @@
-刻: 2026-12-29 16:35:58
+刻: 2026-12-29 16:42:01
 件名: 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）
 
-Working: frames 1118, 1119, 1122, 1115 and 1175/1176 are closed with cards, and frame 1179's patches are still stuck on machine 2. Nothing has gone to the game itself yet.
+Frame 1179's patch handoff is still stuck, and its release hasn't started. I found a more promising route and sent a paper to machine 2 to measure whether it's small enough to work.
 
-- **Stale queue items:** four of them came back from the queue with their steps still open, but the work had been done long ago. I checked each one against the real files or commits, then wrote a card.
-  - **1119:** all four rules-file bundles were already on main. Only the "finished" card had never gone out, so I posted it now.
-  - **1122:** the seesaw (which splits work between machine 1 and machine 2) is live through frame 1142. Not checked: the before/after 30-minute count, and whether it still lets machine 1 and machine 2 run the same step.
-  - **1115:** both machine-1 files already had the change, so I didn't touch them.
-  - **1175/1176:** I opened the three queue rules in `kakari.js`, and its syntax check passes. Machine 2 is already running them.
-- **1179 (stuck):** the two patches (25.5 MB together) exist only on machine 2 and are too big for its 900 KB answer limit. Machine 2's gate refuses any paper that asks it to commit or push, so I sent a read-only paper instead (`w1179-patch-ookisa.md`, pushed through `push-mine.ps1`). It measures the gzipped size and how many answer pieces that needs, re-checks the SHA256s, and counts key-like strings.
-- **Inbox:** empty. It asked for 2–3 papers for machine 2; I added only that one.
+- **Why it's stuck:** machine 2 measured the patches. Gzipped and in base64 they come to 7.63 million characters, about 10 answers' worth. Its SHA256 still matches and it found no key-like strings. But a machine-2 answer is text its model writes out by hand, so it can't carry that much. Asking machine 2 to push the files is refused by its gate.
+- **New route:** I sent a second read-only paper (`w1179-sa-chijimi.md`) asking machine 2 to measure only the parts that actually change inside the long lines. If that's small, machine 2 sends just those parts and this machine rebuilds the patches and checks them against the SHA256s. If it's still too big, the only way left is for you to copy the two files across by hand, and I'll add that to your waiting list.
+- **Logged:** I recorded the stop and its cause with `tomari.js` (key 「枠 1179 の差の渡し」). The three helper results are marked handled, and the inbox is empty.
 
 残り4件
-1. 1179: once the size answer comes back, have machine 2 send the gzipped pieces, put them back together and check the SHA256 here. Then release in order: 甲, then the 606 voices made in the cloud, then 乙 (v1660), then the card.
-2. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat. This was already on the waiting list.
-3. 1115 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice. It passes if the line changes to 「休み（手・HH:MM まで）」.
+1. 1179: read machine 2's answer to `w1179-sa-chijimi`, then either rebuild the patches here or put the copy-by-hand job on your list. After that, release in order: 甲, then the 606 voices, then 乙, then the card.
+2. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
+3. 1115 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice.
 4. 1118 (your hands, optional): on the iPhone, tap the machine 1 and machine 2 boxes and check each one opens.
