@@ -9,6 +9,6 @@ rl: s % sr  w 8%
 fable: 0% リセット 1/4 20:00（API 13:56）
 card: 12/29 14:09:35 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
 ura: 下請け動作0／直近 13:41 Verify 1104 … 終、13:40 Verify 1157 … 終、13:22 Verify 1094 … 終／雲 走り0・直近 14:11 通しの確かめ（枠 1074） 飛ばし、14:11 公開の後の試し 飛ばし、14:02 通しの確かめ（枠 1074） 飛ばし
-reply: 2026-12-29 13:32:02 橋（文書の枠を読む）
-replyBody: I took four more card-only jobs from the queue (1104, 1118, 1157 and 1159) and gave them to two read-only helpers. One checks the two panel jobs (1104, 1118). The other checks 1157 and 1159, which are
+reply: 2026-12-29 14:12:54 橋（文書の枠を読む）
+replyBody: I've found the cause of the 23 yoji voice leaks that were blocking v1659 (1132), and the 69 voices are made, but they aren't published yet. The public game is still 1658 and the public panel is still 
 wait: 2
