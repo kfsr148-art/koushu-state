@@ -1,27 +1,6 @@
-刻: 2026-12-30 02:39:55
+刻: 2026-12-30 02:42:36
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-The backup is working again. It pushed at 02:32 with 4,109 changes, and `~/.claude` now matches its remote. That meets frame 1216's done condition.
+The hook says all helpers are done, but neither verifier report (1216 or 1221) has reached me. They were both started just a few minutes ago. This hook has misreported before, so I'll wait for the reports. Frame 1226's remaining steps all wait on your paste on the second machine.
 
-**Frame 1216:** I've started the verifier for its card. The card covers three things:
-- **The backup fix itself.**
-- **Senko's addition:** the old ledger copies are out of the backup, and all 61 are still on disk.
-- **The 22:07 urgent alert:** it was about this same backup, so I merged it into this frame.
-
-**Frame 1221:** the sixth fix is installed, with a backup at `stall-auto.js.bak-w1221g`. It passes 60 of 60 tests. A seventh verifier run is checking it against the live list.
-
-**Frame 1192:** the stuck-work watcher asked me to resume it. I didn't, because there's nothing for me to do on it. Its next steps are the running dig and the sheets that wait on your paste.
-
-Remaining: 12
-1. Frame 1216: verifier, then the card.
-2. Frame 1221: seventh verifier run, then the card.
-3. Frames 1225 and 1226 (needs you): paste the line from `~\.claude\local-only\w1226\jou\hari-ichigyou.txt` once in the second machine's window. I'll then queue the three sheets, confirm two run at once and post both cards.
-4. Frame 1224: "evidence unverified" dig is running, check around 03:30.
-5. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-6. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-7. Frames 1192 and 1194: these finish after the reading sheets come back.
-8. Frame 1218: step 2 is still parked.
-9. Empty lock files in `~/.claude/.git`, plus `index-hb-6.lock` and the disabled `ClaudeW1216Test` task: deleting them is your call.
-10. Second machine: read the results of the `w1216-catfile-batch.md` and `w1216-yuusendo-yomi.md` sheets when they come back.
-11. The second machine's new runner has one gap outside this frame. If one of a frame's sheets comes back half-done, the frame's "taken" mark is cleared even while its other sheets are still running.
-12. The panel cuts long reasons at 80 characters, mid-word. That's a panel change for later.
+Remaining: 12, unchanged.
