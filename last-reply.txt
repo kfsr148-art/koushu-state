@@ -1,29 +1,15 @@
-刻: 2026-12-29 13:08:35
+刻: 2026-12-29 13:09:37
 件名: 枠 1173（12-29 12:36 センコ）：二台が列から仕事を取る決まりを四つに決めて入れる（1171 は取りやめ） 2026-12-29 12:16:17
 
-On 一代目, the 1173 rules are in place and v1659 (the rest of 1132) is pushed. 二代目 won't get the 1173 rules until you paste a new line in its window, and 1132 isn't finished until the cloud check passes.
+I've closed the 1173 step and marked the four inbox reminders done. None of them needed new work:
 
-**1173 (how the two machines take work from the queue):**
-- **一代目:** the new `kakari.js`, the push-time check in `push-mine.ps1`, and a 5-minute alive refresh are all running now.
-  - The refresh is in `turn-mark.js`, so 一代目's mark stays alive only while this window is working.
-  - The worker's tests passed 22 of 22.
-  - After installing, `ima` returned 1132 as mine. The check passed, and a real push went through it.
-- **Fix I made to the worker's copy:** its instructions for 二代目 used `git reset --hard` when a push is refused, which frame 1158 forbids.
-  - I replaced it: the commits are set aside on a `sute/` branch, then `switch -C main origin/main`, and only when nothing is uncommitted.
-- **二代目:** its copies are on the `nidaime` branch (`2fe374f6f`), but nothing is on 二代目's machine yet.
-- **Your step:** the 1168 paste line has changed (new `jou-ireru.ps1` SHA256 `5BF3F51D…BD6F`). The full line is in the card "枠 1173・2026-12-29 12:59" on the bridge. Paste that one into 二代目's window, not the old `02DEAAAC…` one.
-- **Not done yet:** seeing in the real queue both machines take and finish a job, and a quiet mark being removed.
-
-**1132 (the 178 voiced lines):**
-- **Voices:** all 178 are on main (`6b2a92461c`, third run).
-- **v1659:** pushed as one commit, `b20b12ad08`. It holds the 178 lines in 40 and core, plus 90's two notes changed to 子30000手. It also has the rebuilt voice tables (`voice-used.txt` at 40,189 lines, matching the kit), the version in all three places, the parts check, `node --check` on all 7 script blocks, and the lines re-extract.
-- **Not done yet:** cloud check `check.yml` 52446278790 (zero voice leaks, then publishing), then reading the public `ver.txt`, then writing the 60000/30000 numbers on the bridge. The wait is logged as check1659.
-
-**Monthly test notice:** stopped in `beats-check.js`, per the 12:46 note.
+- **Two "wake the next job" reminders (12:52, 13:02):** both pointed at 1173. It's installed on 一代目, its card is on the bridge, and its step is closed, so there's nothing to wake.
+- **Third voice run finished (12:54):** already handled. All 178 voices were on main, and v1659 is pushed.
+- **"Add papers for 二代目" (13:00):** I didn't add papers. Under 1173 both machines take work from the queue, and the 13 queued jobs are waiting there unmarked. 二代目 can start taking them once you paste the 1173 line.
 
 **Remaining (6):**
-1. 1132: read check.yml 52446278790 → see the public `ver.txt` show 1659 → write 60000/30000 on the bridge → card.
-2. 1173: after you paste the line, check in the records that both machines take and finish a job and a quiet mark is removed.
+1. 1132: read check.yml 52446278790 (zero voice leaks, then publishing) → see the public `ver.txt` show 1659 → write 60000/30000 on the bridge → card.
+2. 1173: after you paste the line from the card "枠 1173・2026-12-29 12:59" into 二代目, check in the records that both machines take and finish a job and a quiet mark is removed.
 3. The 13 queued jobs: done as the machines take them.
 4. 1168 add-on 1: the 組 8 signature needs your permission or your own hand.
 5. 1149, 1153, 1057 and 1115: on your to-do list.
