@@ -1,11 +1,11 @@
-刻: 2026-12-29 11:53:03
+刻: 2026-12-29 11:53:52
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-The redo of the voice-script push failed too, so I'm trying a merge instead.
+I marked two inbox lines `[x]`:
+- **11:51:** the failed redo run (`dai1132b`). I'd already read its log: the commit we didn't have only updates two cloud test-result files, and the rebase was refused because of local changes that aren't mine.
+- **11:52, "add papers for 二代目":** not added. 二代目 has been silent since 03:39, so nothing would pick them up.
 
-- **Why the redo failed:** the commit we didn't have (`730a264`) only updates two cloud test-result files under `reports/post-publish/`. The rebase refused because the working tree has unstaged changes, such as the state and notice files the watcher keeps rewriting. Those changes aren't mine, so I didn't stash them.
-- **The fix:** neither of those two report files has local changes, so I'm merging instead of rebasing. A merge needs no stash and doesn't rewrite history. A detached run (`dai1132c`) merges `origin/main` through `git-heavy.sh`, then pushes through `push-mine`. I registered a wait, due by 12:35.
-- **Next:** if the push goes through, I'll start making the 178 voices in the cloud.
+The merge-and-push run (`dai1132c`) is still going, with a wait registered due by 12:35. If the push goes through, I'll start making the 178 voices in the cloud.
 
 **Remaining (5):**
 1. 1132 remainder: push the voice script (merging now) → make voices in the cloud → see them land in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
