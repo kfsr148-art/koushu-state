@@ -20,7 +20,7 @@
 台=どの台にやらせるか（「二代目は今日N枚。この枠は二代目へ」の形・枠に必ず一本）。N は道具が置き場から数えた数と合わないと通らない（数は python3 okutta.py nanmai）
 「貼った」と言われた時: python3 okutta.py hatta 一代目  （二代目 は 5 分、一代目 は 15 分経つまで、見に行く道具 matsu・iu が動かない）
 本人に見てもらう・やってもらう前: python3 okutta.py tanomu "頼む事" 自分で見る命令…  （何時ごろ要るかが無いと頼めない。自分で見られても頼めない。落ちた時だけ頼む文を返す）
-返事を出す前: python3 okutta.py henji 返事.txt [soudan]  （相談の返事は soudan を付ける。想定の話は止めない。「こちらで見る」「後で渡す」「出たら押して」に何時ごろかが無いと出せない）
+返事を出す前: python3 okutta.py henji 返事.txt 話=今の話の言葉,… [soudan]  （今決めている話の言葉が無い段落と、「それと」で始まる段落は出せない。相談の返事は soudan を付ける。想定の話は止めない。「こちらで見る」「後で渡す」「出たら押して」に何時ごろかが無いと出せない）
 錠が要る仕事を止めた時: python3 okutta.py hazusu 錠の名 "訳"  （外した錠は帳面 hazushi.tsv に残り、その後は効かない。同じ名では作り直さない）
 毎日の錠作り: python3 okutta.py jou 名 最優先か全部 "止める字の形（正規表現）" "訳" "今日の悪い行"
    （悪い行を止め、前に送った枠を一枚も止めない時だけ jou.tsv に入る。外した錠と同じ名・同じ形は入らない）
@@ -29,7 +29,7 @@
 言葉.txt は「1<TAB>時刻<TAB>本人の一言を丸ごと」。公開の置き場には置かない。
 数が全部0の時だけ、押すのに要る指紋を出す。"""
 import re, sys, os, json, hashlib, subprocess
-JUN = re.compile(r'の後|後に|後で|の前|前に|先に|より先|優先|一番先|次に|その次|待ち時間|済んだら|終わったら|済ませ|てから|順[：:]|の順|今すぐ|急ぎ|割り込')
+JUN = re.compile(r'の後|(?<!最)後に|(?<!最)後で|の前|前に|先に|より先|優先|一番先|次に|その次|待ち時間|済んだら|終わったら|済ませ|てから|順[：:]|の順|今すぐ|急ぎ|割り込')
 MOSI = re.compile(r'もし|場合|念のため|万一|万が一|備え|予備')
 KURI = re.compile(r'[一-龥々ァ-ヶー]{2,}|[A-Za-z]{2,}')
 def git(*a):
@@ -46,8 +46,9 @@ def kimeru(dai):
     if KIKAI.search(dai): return '速さ'
     return 'その他' if GAME.search(dai) else '速さ'
 SAI = re.compile(r'最優先(?!って言)|一番先')   # 二台とも手を止めて、一気に仕上げる
-YUU = re.compile(r'(?<!最)優先(?!って言)')   # 手は止めず、列の一番上（最優先の下）に置く
+YUU = re.compile(r'(?<!最)優先(?!って言|度)')   # 手は止めず、列の一番上（最優先の下）に置く
 KATA = re.compile(r'って言った時|っていう仕組み|そういう型')  # 型そのものを決める話は、最優先の頼みではない
+ATO = re.compile(r'優先度(が|の|は)?低|はけ切る|(後ろ|最後)の方(に|で|へ)')   # 最後の段：ほかが全部はけてから。勝手に上へ上げない（2026-12-29 本人「はけ切る最後の方で、やる作業」）
 def kotoba_no(waku):
     p = os.path.join(os.path.dirname(os.path.abspath(waku)), re.sub(r'^waku', 'kotoba', os.path.basename(waku)).replace('.md', '.txt'))
     return p if p.endswith('.txt') and os.path.exists(p) else ''
@@ -56,6 +57,7 @@ def kimeru_waku(waku, koto=''):
     k = koto or kotoba_no(waku)
     kt = [l.split('\t')[2] for l in open(k, encoding='utf-8').read().splitlines() if l.count('\t') == 2] if k else []
     kt = [x for x in kt if not KATA.search(x)]
+    if '段' not in dai(waku) and any(ATO.search(x) for x in kt): return '最後'
     if any(SAI.search(x) for x in kt): return '最優先'
     if any(YUU.search(x) for x in kt): return '優先'
     return kimeru(dai(waku))
@@ -63,14 +65,14 @@ def dai(waku):
     m = re.search(r'^#+ *枠 .*?：(.*)$', open(waku, encoding='utf-8').read(), re.M)
     return m[1] if m else ''
 def shirushi(waku, koto=''):
-    m = re.findall(r'^印：(最優先|優先|速さ|その他) *$', open(waku, encoding='utf-8').read(), re.M)
+    m = re.findall(r'^印：(最優先|優先|速さ|その他|最後) *$', open(waku, encoding='utf-8').read(), re.M)
     return m[0] if len(m) == 1 and dai(waku) and m[0] == kimeru_waku(waku, koto) else ''
 SHIKEN = os.environ.get('OKUTTA_SHIKEN') == '1'   # 古い試しだけが使う
-DAN = ('最優先', '優先', '仕組み', 'その他')
-def dan(c): return next((i for i, w in enumerate(DAN[:3]) if c[3].startswith(w)), 3)
+DAN = ('最優先', '優先', '仕組み', 'その他', '最後')
+def dan(c): return next((i for i, w in enumerate(DAN[:3]) if c[3].startswith(w)), 4 if c[3].startswith('最後') else 3)
 def shikumi(c): return dan(c) < 3
-def ran(k): return 0 if '最優先' in k else 1 if '優先' in k else 2 if '仕組み' in k else 3
-JI = {'最優先': '先・最優先', '優先': '先・優先', '速さ': '先・仕組み', 'その他': 'その他'}
+def ran(k): return 4 if k.startswith('最後') else 0 if '最優先' in k else 1 if '優先' in k else 2 if '仕組み' in k else 3
+JI = {'最優先': '先・最優先', '優先': '先・優先', '速さ': '先・仕組み', 'その他': 'その他', '最後': '最後'}
 def tsukuru(n, tashi, ken, waku):
     import datetime
     w = open(waku, encoding='utf-8').read()
@@ -84,7 +86,7 @@ def tsukuru(n, tashi, ken, waku):
     if mae_n != n and mae_n not in g:
         d3 = [ran(l.split('\t')[3]) for l in t.splitlines() if l.count('\t') == 4 and l.split('\t')[1] == mae_n]
         up = min(d3) if d3 else 3
-        g = {mae_n: ['枠 ' + mae_n, '触らない', '後' if up == 3 else '先', DAN[up]], **g}
+        g = {mae_n: ['枠 ' + mae_n, '触らない', '後' if up >= 3 else '先', DAN[up]], **g}
     g.pop(n, None) if mae_n != n else None
     r = sorted(g.values(), key=dan)
     kao = k[:re.search(r'^\| *枠 \d+ *\|', k, re.M).start()]
@@ -172,7 +174,20 @@ ATODE = re.compile(r'(こちら|こっち|自分)で(も)?[^。\n]{0,12}見(る|
 TE = re.compile(r'(出たら|出てきたら|出来たら|できたら|済んだら)[^。\n]*(お願い|押し|貼っ)')
 KAMO = re.compile(r'(窓|画面)[^。\n]*(出るかもしれ|出るなら|出た時だけ|出たら)|(もし|また)[^。\n]*(窓|画面)[^。\n]*出')
 SOUTEI = re.compile(r'もし[^。\n]*(なら|たら|れば)|(聞かれたら|出たら|残っていたら|違う[^。\n]{0,8}なら|出なければ|出ていなければ|の場合は|時だけ)[^。\n]*(クリック|ください|お願い|大丈夫|教えて|押)')
-def henji(f, soudan=False):
+BETSU = re.compile(r'^(それと|それから|あと|ちなみに|ついでに|もう一つ|別の話|話は変わ|ところで)')
+def betsu(t, hanashi):
+    # 錠「別の話」：今決めている話だけを言う。hanashi＝今の話の言葉（読点区切り）。どれも入っていない段落、「それと」で始まる段落は出さない（2026-12-29 本人「今これから決める話に集中したい」）
+    if '別の話' in {x[1] for x in yomu(HAZUSHI)}: return []
+    k = [w for w in re.split(r'[,、]', hanashi) if w.strip()]
+    if not k: return ['今の話が何かが無い（例 話=停電,サインイン）']
+    d = []
+    for p in re.split(r'\n\s*\n', t.strip()):
+        if d and re.match(r'([-・*]|\d+\.)\s|```', p): d[-1] += '\n' + p
+        else: d.append(p)
+    return ['別の話。今は言わない：' + p.strip()[:60] for p in d if BETSU.search(p.strip()) or not any(w in p for w in k)]
+def henji(f, soudan=False, hanashi=''):
+    bt = betsu(open(f, encoding='utf-8').read(), hanashi)
+    if bt: print('\n'.join(bt)); print('出さない'); tome('別の話'); return 1
     # 錠「手の刻」の返事の側：「こちらで見る」「後で渡す」「出たら押して」と書いたのに、その一文か隣の文に刻が無ければ出さない（2026-12-29 本人「それちゃんと時間いった？」）
     if '手の刻' in {x[1] for x in yomu(HAZUSHI)}: print('外してある'); return 0
     b = re.split(r'(?<=[。\n])', open(f, encoding='utf-8').read()); ng = []
@@ -211,7 +226,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('手の刻', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('手の刻', '別の話', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -305,7 +320,7 @@ def mae(waku, koto):
     kju = {m for v in K.values() for m in JUN.findall(v)}   # 本人が自分で使った順の言葉は、枠でも使ってよい
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
     for l in open(waku, encoding='utf-8').read().splitlines():
-        if re.match(r'印：(最優先|優先|速さ|その他) *$', l): continue
+        if re.match(r'印：(最優先|優先|速さ|その他|最後) *$', l): continue
         if not l.strip() or l.startswith('#'):
             if JUN.search(l) and not juno: ng('順', l)
             continue
@@ -425,7 +440,7 @@ if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == 'kazu': sys.exit(kazu())
     if len(sys.argv) == 2 and sys.argv[1] == 'nanmai': print(nanmai()); sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == 'hatta': sys.exit(hatta(sys.argv[2]))
-    if len(sys.argv) in (3, 4) and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2], sys.argv[3:] == ['soudan']))
+    if len(sys.argv) >= 3 and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2], 'soudan' in sys.argv[3:], next((a[2:] for a in sys.argv[3:] if a.startswith('話=')), '')))
     if len(sys.argv) >= 4 and sys.argv[1] == 'tanomu': sys.exit(tanomu(sys.argv[2], sys.argv[3:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'mikomi': sys.exit(mikomi(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'terasu': sys.exit(terasu(sys.argv[2], sys.argv[3], sys.argv[4:]))
