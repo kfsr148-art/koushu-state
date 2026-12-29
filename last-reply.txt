@@ -1,19 +1,12 @@
-刻: 2026-12-30 06:04:01
+刻: 2026-12-30 06:06:30
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-Frame 1226 addendum 2 is built except for its last condition, which needs real use. Split sheets of 一代目's frames now get `y` names, and 二代目 takes them.
+That inbox line (the `y`-name helper finishing) was already handled last turn, so I've marked it done.
 
-**State: in progress (VAIO about 06:02)**
+**State: in progress (VAIO about 06:06)**
 
-- **Frame 1226 addendum 2:**
-  - `kami-wake.js` line 105 now names split sheets `y<frame>-…`. I checked that line and the syntax myself.
-  - 二代目's receiver (`nidaime-shigoto.ps1`) reads a frame number only from `w` names (line 232). A `y` sheet has no number, so 二代目 takes it without the ownership check and never marks its frame done.
-  - In the fake-input test, two `y` sheets were taken and one `w1226` sheet was refused. Frame 1226 itself stayed open.
-  - `kakari.js` won't accept `y` names, so `y` sheets skip the queue command. Dig reading sheets and the two restart sheets keep their `w` names.
-  - **Not yet met:** seeing 二代目 actually take two `y` sheets at once in the real log. That needs the next real split.
-- **New task (paintOkiba sheet):** a watcher flagged that `paintOkiba` in `panel.html` has now been fixed three times. A helper is writing its parts sheet in `docs/buhin/`, following the steps in `reports/yarikata.md`.
-- **Inbox:** I marked the 11 old lines done; they were all handled earlier in the session.
-- **Still running:** the frame 1229 panel check (ETA 06:05), the frame 1230 audits (ETA 06:10), the "誤検知 heartbeat" dig (ETA 06:45), and the frame 1216 secrets-gate helper.
+- **Frame 1229:** `panel-check --static` is still running. Every check in its log so far passes. It wakes me when it ends, and then I push `panel-view.js`.
+- **Still running:** the frame 1230 audits (ETA 06:10), the "誤検知 heartbeat" dig (ETA 06:45), the frame 1216 secrets-gate helper, and the paintOkiba-sheet helper.
 
 **Your actions:**
 - Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js`.
