@@ -4,11 +4,11 @@ subj: 枠 1191：denyInsteadOfPrompting の貼る一行を用意（二台・優�
 sNow: 2台の版が 2.1.319 以上かを見る (3/5)
 mikomi: 55分 開始 18:45 書いた 21:42 終わり 22:01
 omoteEnd: 22:01 (今の仕事 残り2段（始まり 18:45・見込み 55分（21:42 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 17.4分＝直近24時間の17枠の中央値・合図1件は数えない）・見込みと実測の比 5.08（…)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 167本の中央値）・雲 0本)
+uraEnd: 22:02 (下請け 1本（1本 15分＝直近24時間 167本の中央値）・雲 0本)
 rl: s % sr  w 15%
 fable: 0% リセット 1/4 20:00（API 21:32）
 card: 12/29 20:34:45 🪟 異常です（手が要ります） / --steps
-ura: 下請け動作0／直近 21:15 Investigate … 終、21:06 Draft machin… 終、19:01 Verify hook … 終／雲 走り0・直近 21:42 通しの確かめ（枠 1074） 成功、21:39 公開の後の試し 成功、21:39 札と状態の配信 成功
-reply: 2026-12-29 21:39:05 枠 1218：押しの自動の押し直し（push-mine.ps1）
-replyBody: The watcher asked a fourth time (21:38) for helpers on 1191, 1193 and 1194. I still haven't started them, and I logged the same reasons with `sub-queue.js`: - **1191:** it's the change to the `setting
+ura: 下請け1本動作中（Verify frame 1…）／直近 21:15 Investigate … 終、21:06 Draft machin… 終、19:01 Verify hook … 終／雲 走り0・直近 21:42 通しの確かめ（枠 1074） 成功、21:39 公開の後の試し 成功、21:39 札と状態の配信 成…
+reply: 2026-12-29 21:47:29 枠 1191：denyInsteadOfPrompting の貼る一行を用意（二…
+replyBody: I'm waiting for the verifier to finish before posting the card. **State:** working (frame 1191, card step 5/5) - This machine is on Claude Code 2.1.358, above the 2.1.319 minimum. I ran `hari.js` twic
 wait: 1
