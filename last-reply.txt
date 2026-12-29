@@ -1,19 +1,15 @@
-刻: 2026-12-30 04:11:04
+刻: 2026-12-30 04:18:17
 件名: 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる Stop の錠（写しで試し・貼る一行は 1191 と一つ）
 
-I didn't start the helper the Stop hook asked for. The guard against long jobs before the 04:30 restart already turned it down, and I don't re-send a refused call. I wrote that reason into the ledgers for frames 1192 and 1193 instead. `sub-queue.js` shows nothing queued, so there was no `handled` id to close.
+Not started again: the helper for frame 1192 was asked for once more (04:17), but this is the same request the guard turned down for the 04:30 restart. That guard is still in force until 04:30, and I don't retry a refused call. The reason is already in frame 1192's ledger (`job-steps/20261229-185034-1192.txt`), and the inbox line stays `[ ]`.
 
-**State: waiting for the 04:30 restart (VAIO about 04:12)**
+**State: waiting for the 04:30 restart (VAIO about 04:18)**
 
-- **Frame 1192:** the next step is reading the lists 二代目 chose. The helper (hataraki-1, opus) starts after 04:30.
-- **Frame 1193:** all the work is done and only the card is left. After 04:30 I'll call the verifier (uradori), then send the card with `card-out --ura`.
-- **The 04:09 "start the next waiting job" line** (frames 1192, 1194, 1216, 1223, 1224, 1225, 1226): it needs helpers too, so it also waits until after 04:30.
-
-The three inbox lines aren't done, so they stay `[ ]`.
-
-**Your action (unchanged):** in this chat, type `! node ~/.claude/local-only/w1179/hari.js`. It covers frames 1179, 1191 and 1193.
+After the restart I'll do these in order:
 
 残り3件
-1. Frame 1193: after 04:30, verifier, then send the card.
-2. Frame 1192: after 04:30, start the helper for the chosen-lists step, then write the card.
-3. Frames 1194, 1216, 1223, 1224, 1225 and 1226: after 04:30, hand the ones that don't touch the same files to helpers.
+1. Frame 1193: call the verifier, then send the card with `card-out --ura`.
+2. Frame 1192: start the helper (hataraki-1, opus) for the chosen-lists step, then write the card.
+3. Frames 1194, 1216, 1223, 1224, 1225 and 1226: hand the ones that don't touch the same files to helpers.
+
+**Your action (unchanged):** in this chat, type `! node ~/.claude/local-only/w1179/hari.js`.
