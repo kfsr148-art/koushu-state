@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1076（12-25 16:3x センコ）：できた声を文字に戻して、元の文と比べる（YouTube の 80 位）
+subj: 枠 1138：詰まりで山を引く
 sNow:  (4/4)
-mikomi: 6分 開始 12/25 16:29 書いた 16:43 終わり 16:49
+mikomi: 31分 開始 12/27 12:29 書いた 16:44 終わり 17:15
 omoteEnd: なし (今の仕事なし・順番待ち 2件はまだ始めていないので見込みに入れない（参考：一件 97.1分＝直近24時間の5枠の中央値）・見込みと実測の比 15.56（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
 uraEnd: なし (下請け 0本（1本 15分＝直近24時間 188本の中央値）・雲 0本)
 rl: s % sr  w 10%
 fable: 0% リセット 1/4 20:00（API 16:28）
 card: 12/29 16:38:23 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
 ura: 下請け動作0／直近 16:25 枠 1122 シーソーの… 終、16:23 枠 1179 と 117… 終、16:22 枠 1119 の残りを拾… 終／雲 走り0・直近 16:29 通しの確かめ（枠 1074） 成功、16:25 公開の後の試し 成功、16:20 雲で回す 成功
-reply: 2026-12-29 16:42:01 枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v38…
-replyBody: Frame 1179's patch handoff is still stuck, and its release hasn't started. I found a more promising route and sent a paper to machine 2 to measure whether it's small enough to work. - **Why it's stuck
+reply: 2026-12-29 16:44:44 枠 1138：詰まりで山を引く
+replyBody: The loop ran past its time limit and was moved to the background while it was closing 1138. I won't touch the ledgers until it finishes. 1132 and 1090 are closed. For 1076, 1057 and 1104 the card-out 
 wait: 2
