@@ -1,19 +1,13 @@
-刻: 2026-12-29 10:57:37
-件名: 枠 1164・1132・1168：押しと配信の待ちで延びた・札は橋 10:39
+刻: 2026-12-29 11:20:46
+件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-The bundle 枠 1164・1132・1168 add-on 1 is closed. The second check passed, and card-out went through.
+I didn't add papers for 二代目, for the same reason as before. 二代目 has been silent since 03:39, so nothing would pick them up. I marked the 11:18 inbox line `[x]`.
 
-- **Second verifier**: it re-checked the 3 corrected spots and all 3 passed. There were 2 small notes:
-  - The voice-leak check covers 9 dialects (with miyazaki), not 8. My job list was cut off after 12 lines, so I saw only 8. The run passed, so all 9 passed.
-  - The cited range should be `ireru.md:99-117`.
-- **Ledger rows** (`orders-open.tsv`):
-  - The 10:38 overrun alert's row is "済" (done).
-  - The 09:31 bell row (1164/1132) and the 09:47 bell row (1168 add-on 1) were closed as "該当せず" (not applicable) by the bridge ledger tool. Their work went into the merged job.
-  - The "done" notice went out at 10:50.
+The worker is still drafting the rest of 1132 in its copy.
 
 **Remaining (5):**
-1. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
-2. 1132 follow-up: the 40 fixes go in when the 178 voice lines are made. On 60000 vs 30000 moves, our fix disagrees with 二代目's fix (S262).
+1. 1132 remainder: worker's draft → voices in the cloud → push the text fix → see the published `ver.txt` go up with zero voice leaks.
+2. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 3. 1168: the line to paste into 二代目 (your hand), then checking all three machines' logs.
 4. 1149 and 1153: on your to-do list.
 5. 1169: see it work in a real patrol, at the next stall.
