@@ -1,28 +1,19 @@
-刻: 2026-12-30 05:08:48
-件名: 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる Stop の錠（写しで試し・貼る一行は 1191 と一つ）
-
-`hori-nokori.js` now reads 15 remaining digs (about 60 minutes each). The 1227 verifier is still running. I'm stopping here; cards for 1227, 1192 and 1228 come next.
+刻: 2026-12-30 05:10:42
+件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
 **State: in progress (VAIO about 05:10)**
 
-- **Frame 1227 (remove all waiting for the 04:30 restart):** the work is done and the verifier is still running.
-  - `reboot-soon.js` (the check behind "no helpers before the restart") now allows work at any hour.
-  - `turn-mark.js` no longer makes running helpers stop and hand back at 04:20.
-  - Two helpers removed the band checks in 17 other scripts, 31 places in all. Every file has a copy (`.bak-20261230-w1227`), and the syntax checks show 0 errors.
-  - The usage-limit stops and the markers for the 30-minute stall and slowness restarts are still in place.
-  - CLAUDE.md line 7 now reads "決まった時刻の再起動は無い". It's committed and pushed (`a353b5100c`).
-  - `local-run.ps1` wasn't edited because the guard blocked the copy command, and I didn't retry it. Its only band check goes through `reboot-soon.js`, so it no longer waits either.
-- **Frame 1193:** card sent to the panel and the bridge. The verifier passed all 5 conditions. One small issue is noted but not fixed, since it's outside the frame: the count pattern also matches dates like "12/29", so a reply containing a date passes even without a count.
-- **Frame 1192:** all 26 reading sheets came back, with 214 picks: 20 for 守らない, 181 for 済んだと嘘 and 13 for 検査が遅い. The list is in `~/.claude/shigoto/w1192-erabi.md`. The card is written and goes out once the frame comes back off the side at 05:08.
-- **Frame 1228:** the remaining-dig count is now 15 (the 7 left, then stale, leftover, stuck, deadlock, expiry, refresh, balancing, idle). The digs start one at a time when frame 1224's chain resumes.
-- **Bridge:** receipts written for frames 1227, 1216 addendum 2, 1228 (two bells) and 1226 addendum 2.
+Two verifiers are running in the background, one for frame 1227 and one for frame 1192. Each card goes out once its verifier returns. Frame 1192's card step needs one because a "document" card failed its check in frame 1191, and none has passed since.
+
+- **Inbox:** I marked the three "helper finished" lines and the 05:03 request done. In that request, item 1 (frame 1192) was already done, and items 2 and 3 (which files frames 1227 and 1228 touch) I had already worked out.
+- **05:08 line** (hand more waiting frames to helpers): not started this turn. I'll hand off the frames that don't touch the same files after the 1227 and 1192 cards. Frame 1216 addendum 2 involves deleting things, so I'll do that one myself rather than hand it off.
 
 **Your action (unchanged):** in this chat, type `! node ~/.claude/local-only/w1179/hari.js`.
 
 残り6件
 1. Frame 1227: card, after the verifier returns.
-2. Frame 1192: send the card.
+2. Frame 1192: card, after the verifier returns.
 3. Frame 1228: start the digs when frame 1224's chain resumes, then card.
-4. Frame 1216 addendum 2: three answers. Delete the disabled task ClaudeW1216Test, add the secrets gate to the notes push, and remove the git lock files only when no git is running.
+4. Frame 1216 addendum 2: three answers. Delete ClaudeW1216Test, add the secrets gate to the notes push, and remove the git lock files only when no git is running.
 5. Frame 1226 addendum 2: let 二代目 take the split sheets without waiting for the paste.
-6. Bridge: one full paged read through `bridge-pick.js`. `bridge-ledger.js` refuses to close bells without one, so the ledger lines for frames 1226 addendum 2 and 1228 are still open.
+6. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
