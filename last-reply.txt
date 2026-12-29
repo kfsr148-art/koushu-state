@@ -1,32 +1,6 @@
-刻: 2026-12-30 01:20:13
+刻: 2026-12-30 01:21:45
 件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-Three things moved: the backup retry is running, the auto-ring fix is live, and an urgent alert is folded into the backup work.
+The retry started at 01:20 and is staging with `index-hb-6`, the index I cleaned. It hasn't committed yet. The wait for 01:32 is registered, and I'll check the commit and push then.
 
-**Frame 1216, backup** (Senko's addition with your answer 「うん、そうして」):
-- **Ignore rule:** `orders-open.tsv.bak-*` is now in `~/.claude/.gitignore`, with a backup of the old file.
-- **Unpushed commit:** I undid it with `reset --soft`, so all its changes stayed staged. Its id is saved in `local-only/w1216-undo-head.txt`.
-- **The copies themselves:** I unstaged them from the backup's index only. All 61 files are still on disk. The 46 already in the pushed backup will drop out of future backups.
-- **Retry:** started at 01:19:44 with the faster key scan, with a check at 01:32. If the commit step runs past its 180-second limit again, the 05:00 run retries.
-- **Urgent alert:** the 22:07 watcher alert said 1216's run failed twice with no card. It's about this same work, so I merged it into this frame.
-
-**Frame 1221, auto-ring:** the fixed `stall-auto.js` is installed, with a backup at `stall-auto.js.bak-w1221b`.
-- **Fixes:**
-  - It no longer takes times from your parked-list lines.
-  - It marks a frame as needing your hand only when the line actually says so.
-  - It ignores expired waits when deciding how long to hide a frame.
-- **Tests:** 25 of 25 pass. The old version reproduced all 10 of the bad outputs from the live run.
-- **Now:** on the current list, frames 1192 and 1194 no longer show as needing you.
-- **Still to do:** I'll rerun the verifier on its next live round before the card.
-
-Remaining: 10
-1. Frame 1216: check the backup commit and push at 01:32, then post the card.
-2. Frame 1221: rerun the verifier on the live log, then post the card.
-3. Frame 1225: verifier, then the card with the paste line.
-4. Frame 1225 (needs you): paste the line from `~\.claude\local-only\w1225\jou\hari-ichigyou.txt` once in the second machine's window.
-5. Frame 1224: check around 01:50 whether 「嘘 hallucination」 found anything new, then post the card. The other ten words follow one at a time.
-6. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-7. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-8. Frames 1192 and 1194: these finish once their dig runs, now under 1224, have gone through.
-9. Frame 1218: step 2 is still parked.
-10. Empty lock files in `~/.claude/.git`: deleting them is your call.
+Remaining: 10, unchanged.
