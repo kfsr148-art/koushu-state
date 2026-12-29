@@ -1,14 +1,15 @@
 stat: 作業中
 head: 作業中、、、。
 subj: 枠 1217：YouTube のチャンネルを二つ足す
-sNow: yt-channels.txt に2行足す (0/1)
+sNow:  (1/1)
 mikomi: 40分 開始 20:54 書いた 21:12 終わり 21:52
-omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 15.3分＝直近24時間の15枠の中央値・合図3件は数えない）・見込みと実測の比 15.56（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 21:28 (下請け 1本（1本 15分＝直近24時間 168本の中央値）・雲 5本（流れごと：自動検査と配信 15.9分＝直近24時間 5本の中央値、雲で回す 7.1分＝直近24時間 5本の中央値、自動検査と配信 15.9分＝直近24時間 5本の中央値…)
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 16.3分＝直近24時間の16枠の中央値）・見込みと実測の比 15.56（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
+uraEnd: 21:28 (下請け 1本（1本 15分＝直近24時間 169本の中央値）・雲 5本（流れごと：自動検査と配信 15.9分＝直近24時間 5本の中央値、雲で回す 7.1分＝直近24時間 5本の中央値、自動検査と配信 15.9分＝直近24時間 5本の中央値…)
 rl: s % sr  w 15%
 fable: 0% リセット 1/4 20:00（API 21:02）
 card: 12/29 20:34:45 🪟 異常です（手が要ります） / --steps
 ura: 下請け1本動作中（Investigate 12…）／直近 21:06 Draft machin… 終、19:01 Verify hook … 終、18:51 Verify denyI… 終／雲 自動検査と配信 走行中（21:12〜）・雲で回す 走行中（21:09〜）・自動検査と配信 走行中（21:09〜）・w848 訳…
-reply: 2026-12-29 20:49:43 枠 1208：「分かりやすく」で貼った文も受ける
-replyBody: I didn't start the three helpers the 20:48 line asked for, and I logged why with `sub-queue.js`: - **1191:** it needs you to paste one line, and the watcher's own worker is already on its step. - **11
-wait: 3
+temoto: 手元：枠 1214：panel-view の押し（手元で切り離し）・見込み 21:30
+reply: 2026-12-29 21:14:10 枠 1217：YouTube のチャンネルを二つ足す
+replyBody: 1208 and 1217 are closed and 1214 is mid-test, but 1199 is stuck: auto mode refused my step that signs machine 3's set 9 with machine 1's key. I haven't signed or pushed anything. The draft is ready i
+wait: 0
