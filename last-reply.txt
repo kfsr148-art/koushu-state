@@ -1,31 +1,28 @@
-刻: 2026-12-30 06:12:47
+刻: 2026-12-30 06:14:49
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-I've done answer 1 of frame 1216 addendum 2, but answer 3 is on hold. The paintOkiba parts sheet is committed and waiting to push.
+I've done answer 3 of frame 1216 addendum 2: with no git running, I deleted the 7 lock files named in question 3 (`index.lock` and `index-hb-1` through `-6`, all empty). I marked it done in `oita-ichiran.md`. `objects/maintenance.lock` is still there because the question didn't name it.
 
-**State: in progress (VAIO about 06:15)**
+**State: in progress (VAIO about 06:20)**
 
-- **Answer 1:** I deleted the test task ClaudeW1216Test. It was disabled, and it ran a test script in `local-only/w1216`. I marked it done in `oita-ichiran.md`.
-- **Answer 3 (git lock files):** nothing deleted yet. A git process started between my check and the delete, and your rule says delete only when no git is running. I'll try again on a later turn.
-  - I'll delete only the 7 files the question named: `index.lock` and `index-hb-1` through `-6`, all 0 bytes.
-  - There is also an `objects/maintenance.lock` from 12-29 23:25. The question didn't name it, so I'm leaving it alone.
-- **paintOkiba sheet:** a helper wrote `docs/buhin/panel-okiba.md`, committed as `d7765feecc` but not pushed yet.
-  - The three times it changed were all requested additions or swaps, not bug fixes: `ec294de892` (v353), `b0d61459a9` (v367) and `69660b0d6b` (v405).
-  - I'll push it together with frame 1229's `panel-view.js` once the panel check passes.
-- **Still running:** the frame 1229 panel check (past its 06:05 ETA), the frame 1230 audits, and the "誤検知 heartbeat" dig (ETA 06:45). Each wakes me when it ends.
+- **Frame 1216 addendum 2:**
+  - Answers 1 and 3 are done.
+  - Answer 2 is done for the gate itself. The open part is how to handle the two lines it flags (your action below).
+  - The card is next.
+- **One slip, fixed:** marking an inbox line through PowerShell added a BOM to `inbox.txt`. I stripped it right away, and the first 3 bytes are normal again.
+- **Still running:** the frame 1229 panel check, the frame 1230 audits, and the "誤検知 heartbeat" dig (ETA 06:45). Each wakes me when it ends.
 
 **Your actions:**
 - For the two lines the secrets gate flags (`orders-open.tsv` line 256 and `bridge-now.xml` line 3), pick one: mask the lines, drop those files from the notes backup, or change the gate's rules.
 - Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js`.
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 
-残り9件
-1. Frame 1229: panel check, then one push with the paintOkiba sheet, then the card.
+残り8件
+1. Frame 1229: panel check, then one push with the paintOkiba sheet (`d7765feecc`), then the card.
 2. Frame 1230: audits, then the card.
-3. Frame 1216 addendum 2: delete the 7 lock files once no git is running, then the card.
-4. paintOkiba sheet: push it (with frame 1229's push).
-5. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
-6. Frame 1227: send the card. Its check passes.
-7. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
-8. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
-9. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
+3. Frame 1216 addendum 2: the card.
+4. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
+5. Frame 1227: send the card. Its check passes.
+6. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
+7. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
+8. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
