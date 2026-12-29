@@ -1,7 +1,61 @@
 {
- "at": 1798528698,
- "third": [],
+ "at": 1798574694,
+ "third": [
+  {
+   "key": "panel.html｜function paintOkiba｜1798547009",
+   "file": "panel.html",
+   "part": "function paintOkiba",
+   "n": 3,
+   "nAll": 4,
+   "nAdd": 1,
+   "why": [
+    "v373 枠 998：パネルに「置き場 N件」の釦・上の10件・棚へ（落ちた後の押し直しも通す）",
+    "v378 パネル：枠 1041 の続き（溜まっていた v378 の直しを、置き去りの錠を退けた後に入れる・枠 1050）",
+    "panel v405 「案」の箱の中に「控え N件」（hikaeList・新しい順・箱の中で動かして読む）・「鳴らし直す」の各行に「消す」（二度押し 5 秒・keshi <枠>・送"
+   ]
+  }
+ ],
  "oneSided": [
+  {
+   "key": "47603d0bc｜panel.html",
+   "sha": "47603d0bc",
+   "s": "w1219-kensa-2：panel-check の三つ並び（二段目）が v406 で外した空き #akiShots を測っていたのを「並べ直す」（#btnNarabe）に合わせ",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 87
+  },
+  {
+   "key": "47603d0bc｜panel-ver.txt",
+   "sha": "47603d0bc",
+   "s": "w1219-kensa-2：panel-check の三つ並び（二段目）が v406 で外した空き #akiShots を測っていたのを「並べ直す」（#btnNarabe）に合わせ",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 85
+  },
+  {
+   "key": "f1d839e17｜panel.html",
+   "sha": "f1d839e17",
+   "s": "w1222 endat：全部の終わり（fullEndAt）を残っている枠が全部終わる刻にする（foot.allList の今でない行＋直に置いた紙を台ごとに一件ずつ・二代目の紙一枚",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 87
+  },
+  {
+   "key": "f1d839e17｜panel-ver.txt",
+   "sha": "f1d839e17",
+   "s": "w1222 endat：全部の終わり（fullEndAt）を残っている枠が全部終わる刻にする（foot.allList の今でない行＋直に置いた紙を台ごとに一件ずつ・二代目の紙一枚",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 85
+  },
+  {
+   "key": "12a9fb1d7｜panel-check.js",
+   "sha": "12a9fb1d7",
+   "s": "panel v402 画面の下に漏れた字を外し版の行を p だけに戻す（枠 1210・本人 12-29 19:58）",
+   "changed": "panel-core.js",
+   "missing": "panel-check.js",
+   "conf": 87
+  },
   {
    "key": "74b5b2397｜serifu.txt",
    "sha": "74b5b2397",
