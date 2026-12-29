@@ -1,28 +1,6 @@
-刻: 2026-12-30 02:37:08
+刻: 2026-12-30 02:37:46
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-The second machine's update is ready to paste: one line covers both frames 1225 and 1226. It's on the second machine's branch as `w1226-jou`, and the files there match the checksum in the line you'll paste.
+All three inbox lines are cleared. The bundle and sixth-verifier notices were already handled, and the nudge had nothing to hand out. The only helper running is the 1221 fix. Everything else is waiting on the dig run, your pastes, or the backup check at 02:45.
 
-**What it changes on the second machine:**
-- **Frame 1225:** it can take last-tier sheets that aren't tied to a machine, even while 1156 is still pending.
-- **Frame 1226:** it takes and closes the sheets of one frame one at a time, so a frame only counts as done when all its sheets are done.
-
-**Tests:** 15 of 15 pass, including taking two sheets of one frame at the same time. Run against the old runner, the same test reproduces the bug where the later sheets get refused. If any file in the bundle is damaged, the install stops and changes nothing.
-
-**Use the new line:** please use `~\.claude\local-only\w1226\jou\hari-ichigyou.txt`, and not the earlier `w1225` line. After you paste it, I'll queue the three 「嘘 hallucination」 sheets and check that the second machine takes two at once. Then I post the 1225 and 1226 cards. Your parked-list entry now says this.
-
-**Timing:** if the second machine's runner is busy when you paste, the runner script may take a while to swap in. Until it does, the second machine works exactly as it does now.
-
-Remaining: 12
-1. Frames 1225 and 1226 (needs you): paste the line from `~\.claude\local-only\w1226\jou\hari-ichigyou.txt` once in the second machine's window. I'll then queue the three sheets, confirm two run at once and post both cards.
-2. Frame 1216: check the 02:27 backup at 02:45, then post the card.
-3. Frame 1221: install the helper's sixth fix, run the verifier again, then post the card.
-4. Frame 1224: "evidence unverified" dig is running, check around 03:30.
-5. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-6. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-7. Frames 1192 and 1194: these finish after the reading sheets come back.
-8. Frame 1218: step 2 is still parked.
-9. Empty lock files in `~/.claude/.git`, plus `index-hb-6.lock` and the disabled `ClaudeW1216Test` task: deleting them is your call.
-10. Second machine: read the results of the `w1216-catfile-batch.md` and `w1216-yuusendo-yomi.md` sheets when they come back.
-11. The second machine's new runner has one gap outside this frame. If one of a frame's sheets comes back half-done, the frame's "taken" mark is cleared even while its other sheets are still running.
-12. The panel cuts long reasons at 80 characters, mid-word. That's a panel change for later.
+Remaining: 12, unchanged.
