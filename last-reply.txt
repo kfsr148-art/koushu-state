@@ -1,9 +1,9 @@
-刻: 2026-12-30 08:24:31
+刻: 2026-12-30 08:28:18
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-I've marked this helper-count notice done. The frames waiting now either hang on the 見積 estimation dig or need my own git work. One helper is already on 枠 1226, so I didn't start any more.
+The monitor sent the same "start more helpers" notice again; I've marked it done. Nothing has changed: the waiting frames still hang on the 見積 estimation dig or need my own git work.
 
-The v412 panel check is still running. The ledger-counting test, which failed with no output in the last run, now has a saved record: run alone in the same empty home folder, it finished in 5 seconds and matched all 35 cases.
+The v412 panel check is 376 lines in, nothing failed so far.
 
 残り:
 1. 枠 1229: v412 check result, then commit, push, confirm the published version reads 412, a third check, the card
