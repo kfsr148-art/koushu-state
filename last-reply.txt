@@ -1,34 +1,6 @@
-刻: 2026-12-30 03:52:34
+刻: 2026-12-30 03:53:09
 件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
 
-Frame 1193's work is done except for your paste. The helper tested `hari.js` and `zenken-stop.js` on copies and found nothing to fix.
-- **First paste:** on the copies, it adds all five changes. These include the guard's `onFailure: "block"` and the Stop hook.
-- **Second paste:** it changes nothing.
-- **Real settings:** not touched.
-- **The new Stop hook:** it blocks a "checked everything" message that gives no count. Broken input passes through.
+That inbox line was the same nudge to start more helpers. All 6 frames it lists are still waiting on the dig, the 05:00 backup, the 10:00 paste or the reading sheets, so I didn't start any. The frame 1194 helper is still running. The inbox is clear.
 
-The helper found one gap. The guard swallows its own crashes without logging them, so how often it times out or crashes can't be counted. The guard is `block-wait.js`, and push, secret and delete rules all live in it. It handled 1,922 to 4,771 shell calls a day from 12-25 to 12-29, and no call went untracked. Whether `onFailure: "block"` really stops a call when the guard crashes depends on Claude Code itself, so it can only be checked after your paste.
-
-The guard blocked one of the helper's searches for asking for too long a timeout. The helper didn't retry it, and counted from the hook logs instead.
-
-The monitors asked for more helpers, but every other frame is waiting:
-- **Frames 1223 and 1224:** the dig, around 04:30.
-- **Frame 1216:** the 05:00 backup.
-- **Frames 1225 and 1226:** the 10:00 paste.
-- **Frame 1192:** the reading sheets.
-
-Only the frame 1194 helper is still running.
-
-Remaining: 12
-1. Frame 1216: check the 05:00 backup at 05:15, then re-verify and post the card.
-2. Frame 1216 (needs your answer): should the daily backup also go through the secret gate, and what should happen to the two flagged lines?
-3. Frames 1225 and 1226 (needs you, around 10:00): one paste, which I'll post when the second machine's merged sheet comes back. After it I queue the 22 reading sheets, confirm two run at once and post both cards.
-4. Frame 1224: the "flaky incremental" dig is running, check around 04:30. 8 more words follow.
-5. Frame 1223: update its ledger to match the dig when I check it around 04:30.
-6. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window. After that I confirm the guard and Stop hook took effect and post the card.
-7. Frame 1194: a helper is preparing the reading sheets. Frame 1192 finishes after the reading sheets come back.
-8. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-9. Frame 1218: step 2 is still parked.
-10. The lock files in `~/.claude/.git` and the disabled `ClaudeW1216Test` task: deleting them is your call.
-11. Second machine: read the results of the `w1216-catfile-batch.md` and `w1216-yuusendo-yomi.md` sheets when they come back. Its new runner also has a gap: if one of a frame's sheets comes back half-done, the frame's "taken" mark is cleared even while its other sheets are still running.
-12. The panel cuts long reasons at 80 characters, mid-word. That's a panel change for later.
+Remaining: 12, unchanged.
