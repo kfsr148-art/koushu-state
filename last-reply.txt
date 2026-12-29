@@ -1,6 +1,12 @@
-刻: 2026-12-30 01:30:07
+刻: 2026-12-30 01:33:22
 件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-That inbox line was the delayed notice for frame 1225's verifier, which I'd already handled. It failed 1225, and the fix waits on your paste. I've marked the line done. The inbox is clear, and the 1216 helper is still running.
+I've started a second verifier on frame 1221, now that the auto-ring fix is in. Since the 01:19 install, the live log has three entries:
+- **01:23:** it re-rang 1225.
+- **01:29 (two entries):** 1221 came back, and it filed it as "reason unknown". That fits, because 1221 is only waiting for this verifier before its card.
+
+None of the three shows the old wrong times or a wrong "needs your hand".
+
+Frame 1223's re-ring needs nothing yet: its next step waits on the 「嘘 hallucination」 dig run, around 01:50. The inbox is clear. Two helpers are running: the 1216 secret-check fix and the 1221 verifier.
 
 Remaining: 10, unchanged.
