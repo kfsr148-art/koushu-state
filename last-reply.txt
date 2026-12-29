@@ -1,10 +1,8 @@
-刻: 2026-12-30 00:01:28
+刻: 2026-12-30 00:06:43
 件名: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
 
-The same helper nudge came again at 00:00, its fifth time. I checked it off and added a new row to `sub-handled.tsv`, which this hook reads. The reasons for frames 1192, 1216 and 1223 haven't changed.
+The same helper nudge came again at 00:05, its sixth time. I checked it off and wrote a new row in `sub-handled.tsv` with the same reasons for frames 1192, 1216 and 1223.
 
-The row stops the hook from blocking my stop, but the watcher still sends a new nudge every 5 minutes, so I'll keep answering them the same way.
+I haven't changed the watcher that sends these every 5 minutes. That gap is in tomari, so for now I'll keep answering them this way.
 
-Dig run 1 is still going, and run 2 starts when it finishes, around 00:55.
-
-Remaining: 9, including my open question about frame 1216's backup commit.
+Dig run 1 is still going. Remaining: 9, including my open question about frame 1216's backup commit.
