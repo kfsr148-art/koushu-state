@@ -6,6 +6,12 @@
 //   二つとも koushu-state の枝 nidaime の narabi/ に置く（narabi.json＝列・kakari.json＝書き物の札）。
 //   書く時は必ず中身の sha を添える（contents API の sha の前提）。ほかの機械が先に書いていれば断られ（409/422）、読み直して次へ進む。
 //   列には枠の番号・見出しが仕組みかどうか・着いた順・印だけを書く（見出しや本文の字は書かない＝秘密が載らない）。
+//   枠 1173（本人の四つの決まり・印：優先）：
+//     ① 印を付けて持つのは今動かしている物だけ（動かしていない物は kaesu で印なしに戻す）。
+//     ② toru・toru-na が新しく取るのは、この機械の空きメモリが 1.5GB 以上の時だけ（幾つでも取れる）。未満なら取らず、取りかけの続きを返す。
+//     ③ 生きている印＝narabi.json の iki[台].at（toru・toru-na・ima・nobasu のたびにこの台の刻を今に）。
+//        取る直前と ima で、もう一台の生きている刻が 一代目 60 分／二代目 30 分 より古ければ、その台の印を外して列に戻す（sha の前提・kiroku と kakari.log に一行）。
+//     ④ oseru：押す前に、押す commit の枠に自分の印がまだ付いているかを列で見る。外れていれば終了 5（押さずに捨てて列に戻る）。
 //
 //   使い方（ME は machine-role.txt から：second→nidaime・ほか→ichidai。KAKARI_ME で上書き）
 //     node kakari.js ireru <枠番号> [--sys]        … 列に足す（同じ番号は二度足さない）。--sys＝見出しが「印：速さ」で始まる
@@ -18,7 +24,7 @@
 //     node kakari.js bubun-sumi <枠番号> <部の名>   … 自分の部を済みに
 //     node kakari.js saisaki-owari <枠番号>        … 最優先を済みにして旗を下ろす（止めた枠へ戻れる）
 //     node kakari.js saiyusen-file                 … 旗を読み、この機械の ~/.claude/saiyusen.txt を揃える（立っていれば番号・下りていれば空）（枠 1166 足し 2）
-//     node kakari.js toru                          … 列の一番上を取る（自分の取りかけがあればそれを返す）。出力 JSON
+//     node kakari.js toru                          … 列の一番上を取る（枠 1173：空きメモリ 1.5GB 以上なら取りかけがあっても取る・未満なら取らず取りかけを返す）。出力 JSON（mochi＝自分の取りかけ全部）
 //     node kakari.js toru-na <枠番号>              … その枠だけを名指しで取る（二代目が紙を取る時）
 //     node kakari.js kaesu <枠番号>                … 自分の取りかけの印を外して列に返す
 //     node kakari.js jun                           … 済んでいない枠の番号を並びの順に JSON で出す
@@ -31,7 +37,9 @@
 //     node kakari.js hanasu [<道…>]                … 自分の札を外す（道を省けば全部）
 //     node kakari.js dare <道…>                    … 札の持ち主を出す
 //     node kakari.js mieru <repo>                  … 押す前の関門：押す commit で変わる書き物のうち、もう一つの機械の生きた札がある物（あれば終了 1）
+//     node kakari.js oseru [<repo>] [--waku N…]    … 枠 1173 ④：押す枠（--waku・KAKARI_WAKU・押す commit の題の「枠 N」「wN」）に自分の印がまだあるか。外れていれば終了 5
 //   試しの作り値：KAKARI_STORE=<置き場の道> で GitHub の代わりに手元の置き場（sha の前提つき）を使う。KAKARI_NOW=<秒> で今の刻。
+//     KAKARI_FREE_MB=<MB> で空きメモリ（無ければ os.freemem()）。KAKARI_IKI_MAI_S=<秒> で自分の生きている刻を書き直す最短の間（既定 60）。
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), crypto = require('crypto');
 
@@ -141,37 +149,104 @@ function ireru(st, waku, tier) {
     return { ireta: String(waku), tier: t, dan: TIER_NA[t], sys: t === 1 };
   });
 }
+// ---- 枠 1173：空きメモリ（②）・生きている印（③）・記録 ----
+const MEM_MIN = 1.5 * 1024 * 1024 * 1024;   // ② 1.5GB（job-sync.js の MEM_MIN と同じ値）
+const freeB = () => (process.env.KAKARI_FREE_MB !== undefined && process.env.KAKARI_FREE_MB !== '') ? Number(process.env.KAKARI_FREE_MB) * 1048576 : os.freemem();
+const memOf = () => { const b = freeB(); return { ok: b >= MEM_MIN, akiMB: Math.round(b / 1048576), yukaMB: 1536 }; };
+const IKI_KIRE = { ichidai: 60 * 60, nidaime: 30 * 60 };   // ③ 一代目 60 分・二代目 30 分
+const IKI_MAI_S = () => (process.env.KAKARI_IKI_MAI_S !== undefined && process.env.KAKARI_IKI_MAI_S !== '') ? Number(process.env.KAKARI_IKI_MAI_S) : 60;
+const KIROKU_MAX = 200;
+const hokaOf = who => who === 'ichidai' ? 'nidaime' : who === 'nidaime' ? 'ichidai' : null;
+const mochiOf = (d, who) => juni(d.items).filter(x => x.taken && x.taken.by === who && !x.sumi && tierOf(x) < 3);
+// 自分の生きている刻を今に（前に書いてから IKI_MAI_S 秒より短ければ書き直さない＝一手ごとに commit を積まない）。書き直したら true
+function ikiTsukeru(d, who, tsuyoku) {
+  d.iki = d.iki || {}; const t = nowS(), c = d.iki[who];
+  if (!tsuyoku && c && t - Number(c.at) >= 0 && t - Number(c.at) < IKI_MAI_S()) return false;
+  d.iki[who] = { at: t }; return true;
+}
+// その台の生きている刻：iki[台].at。前の kakari.js の台は iki を書かないので、その台の印の taken.at（取った刻）の新しい方も見る
+function ikiOf(d, o) {
+  let a = d.iki && d.iki[o] ? Number(d.iki[o].at) || 0 : 0;
+  for (const x of d.items) if (x.taken && x.taken.by === o && Number(x.taken.at) > a) a = Number(x.taken.at);
+  return a;
+}
+function kirokuKaku(d, x) {
+  d.kiroku = d.kiroku || []; d.kiroku.push(Object.assign({ at: nowS() }, x));
+  if (d.kiroku.length > KIROKU_MAX) d.kiroku.splice(0, d.kiroku.length - KIROKU_MAX);
+}
+// ③ もう一台の生きている刻が切れていれば、その台の印（済んでいない・最優先の段でない枠）を外して列に戻す。外した枠には hazushi を残す（④ がこれを見る）
+function hazusu(d, who) {
+  const o = hokaOf(who); if (!o) return [];
+  const t = nowS(), its = d.items.filter(x => x.taken && x.taken.by === o && !x.sumi && tierOf(x) < 3);
+  if (!its.length) return [];
+  const last = ikiOf(d, o);
+  if (t - last <= IKI_KIRE[o]) return [];
+  const out = [];
+  for (const x of its) {
+    x.hazushi = { kara: o, by: who, at: t, iki: last }; x.taken = null;
+    kirokuKaku(d, { ji: 'hazushita', waku: x.waku, kara: o, by: who, iki: last });
+    out.push({ waku: x.waku, kara: o, ikiMae: Math.floor((t - last) / 60) });
+  }
+  return out;
+}
+// 外した事を手元の記録にも一行（書けた後だけ呼ぶ）。置き場は saiyusen.txt と同じ所の kakari.log
+function hazushiLog(who, hz) {
+  if (!hz || !hz.length) return;
+  try {
+    const d0 = new Date(nowS() * 1000), z = x => String(x).padStart(2, '0');
+    const ts = d0.getFullYear() + '-' + z(d0.getMonth() + 1) + '-' + z(d0.getDate()) + ' ' + z(d0.getHours()) + ':' + z(d0.getMinutes()) + ':' + z(d0.getSeconds());
+    fs.appendFileSync(path.join(SAIYU_DIR(), 'kakari.log'), hz.map(h => ts + ' hazushita ' + h.waku + ' kara ' + h.kara + ' by ' + who + '（生きている印は ' + h.ikiMae + ' 分前）\n').join(''));
+  } catch (e) { }
+}
 function toru(st, who) {
   // 最優先の旗が立っている間は新しい枠を取らず、止まれと返す。
-  // 自分の取りかけ（取ったが済んでいない）があればそれを返す（止まって起こし直された時・最優先が済んだ時に続きから）。無ければ一番上の印の無い枠に印を付ける。
-  return kawaru(st, P_NARABI, EMPTY_N, d => {
+  // 枠 1173 ②：空きメモリが 1.5GB 以上なら、取りかけがあっても一番上の印の無い枠に印を付ける（幾つでも）。未満なら取らず、自分の取りかけ（一番上）を続きとして返す。
+  // 枠 1173 ③：取る直前に自分の生きている刻を今にし、もう一台の切れた印を外す（同じ書き込みの中＝sha の前提）。
+  const mem = memOf();
+  const r = kawaru(st, P_NARABI, EMPTY_N, d => {
+    let kaku = ikiTsukeru(d, who);
+    const hz = hazusu(d, who); if (hz.length) kaku = true;
+    const base = { hazushita: hz.length ? hz : undefined, akiMB: mem.akiMB };
     // 枠 1166 足し 2：旗の間は取りかけも新しい枠も渡さない。渡すはずだった枠（取りかけ・一番上）を断りとして控える。
     const hata = hataOf(d);
     if (hata) {
-      const would = juni(d.items).find(x => x.taken && x.taken.by === who && !x.sumi && tierOf(x) < 3) || juni(d.items).find(x => !x.taken && !x.sumi && tierOf(x) < 3);
+      const would = mochiOf(d, who)[0] || juni(d.items).find(x => !x.taken && !x.sumi && tierOf(x) < 3);
       if (would) kotowariKaku(would.waku, hata);
-      return { kakanai: true, tomare: true, saisaki: hata };
+      return Object.assign({ kakanai: !kaku, tomare: true, saisaki: hata }, base);
     }
-    const mine = juni(d.items).find(x => x.taken && x.taken.by === who && !x.sumi && tierOf(x) < 3);   // ima の tometa・tsuzuki と同じ決め（最優先の段は印にしない）
-    if (mine) return { kakanai: true, waku: mine.waku, tier: tierOf(mine), sys: tierOf(mine) === 1, tsuzuki: true };
+    const mochi = mochiOf(d, who), mine = mochi[0];
+    if (!mem.ok) {
+      if (mine) return Object.assign({ kakanai: !kaku, waku: mine.waku, tier: tierOf(mine), sys: tierOf(mine) === 1, tsuzuki: true, memTarinai: true, mochi: mochi.map(x => x.waku) }, base);
+      return Object.assign({ kakanai: !kaku, nashi: true, memTarinai: true, mochi: [] }, base);
+    }
     const top = juni(d.items).find(x => !x.taken && !x.sumi && tierOf(x) < 3);
-    if (!top) return { kakanai: true, nashi: true };
+    if (!top) return Object.assign({ kakanai: !kaku, nashi: true, mochi: mochi.map(x => x.waku) }, base);
     top.taken = { by: who, at: nowS() };
-    return { waku: top.waku, tier: tierOf(top), sys: tierOf(top) === 1, at: top.taken.at };
+    kirokuKaku(d, { ji: 'toru', waku: top.waku, by: who });
+    return Object.assign({ waku: top.waku, tier: tierOf(top), sys: tierOf(top) === 1, at: top.taken.at, mochi: mochi.map(x => x.waku).concat([top.waku]) }, base);
   });
+  if (!r.dame) hazushiLog(who, r.hazushita);
+  return r;
 }
-// ima：回りが一手ごとに呼ぶ。最優先の旗があれば tomare と手伝う番・空いている部の数・自分の止めた枠を返す。無ければ続ける枠（取りかけ）を返す。書かない。
+// ima：回りが一手ごとに呼ぶ。最優先の旗があれば tomare と手伝う番・空いている部の数・自分の止めた枠を返す。無ければ続ける枠（取りかけ）を返す。
+//   枠 1173 ③：自分の生きている刻を今にし、もう一台の切れた印を外す（どちらも要る時だけ書く）。出力に mochi（自分の取りかけ全部）。
 function ima(st, who) {
-  const g = st.get(P_NARABI), d = g ? JSON.parse(g.text) : EMPTY_N;
-  const mine = juni(d.items).find(x => x.taken && x.taken.by === who && !x.sumi && tierOf(x) < 3);
-  hataUtsusu(d);   // 枠 1166 足し 2：一手ごとに錠の写しを旗に揃える（もう一つの機械が立てた・下ろした旗もここで追う）
-  const hata = hataOf(d);
-  if (hata) {
-    const x = d.items.find(y => y.waku === hata) || { bubun: [] };
-    const bb = x.bubun || [];
-    return { tomare: true, tetsudau: hata, aki: bb.filter(b => !b.taken && !b.sumi).length, jibun: bb.filter(b => b.taken && b.taken.by === who && !b.sumi).map(b => b.id), tometa: mine ? mine.waku : null };
-  }
-  return { tomare: false, tsuzuki: mine ? mine.waku : null };
+  const r = kawaru(st, P_NARABI, EMPTY_N, d => {
+    let kaku = ikiTsukeru(d, who);
+    const hz = hazusu(d, who); if (hz.length) kaku = true;
+    const mochi = mochiOf(d, who), mine = mochi[0];
+    const hata = hataOf(d);   // 枠 1166 足し 2：kawaru が錠の写しを旗に揃える（もう一つの機械が立てた・下ろした旗もここで追う）
+    const base = { kakanai: !kaku, hazushita: hz.length ? hz : undefined, mochi: mochi.map(x => x.waku) };
+    if (hata) {
+      const x = d.items.find(y => y.waku === hata) || { bubun: [] };
+      const bb = x.bubun || [];
+      return Object.assign({ tomare: true, tetsudau: hata, aki: bb.filter(b => !b.taken && !b.sumi).length, jibun: bb.filter(b => b.taken && b.taken.by === who && !b.sumi).map(b => b.id), tometa: mine ? mine.waku : null }, base);
+    }
+    return Object.assign({ tomare: false, tsuzuki: mine ? mine.waku : null }, base);
+  });
+  if (!r.dame) hazushiLog(who, r.hazushita);
+  if (r.dame) return r;
+  delete r.kakanai; return r;
 }
 function saisaki(st, waku) {
   return kawaru(st, P_NARABI, EMPTY_N, d => {
@@ -231,25 +306,34 @@ function saisakiOwari(st, waku) {
   });
 }
 // 枠 1166（ichi2）：名指しで取る。二代目の紙（shigoto/w<枠>-….md）の枠だけに印を付ける。中身の無い印が残らないように、列の一番上を黙って取る形はやめた。
+//   枠 1173：取る直前に生きている刻を今にし、もう一台の切れた印を外す（③）。新しく印を付けるのは空きメモリが 1.5GB 以上の時だけ（②・未満なら tarinai）。
 function toruNa(st, who, waku) {
-  return kawaru(st, P_NARABI, EMPTY_N, d => {
+  const mem = memOf();
+  const r = kawaru(st, P_NARABI, EMPTY_N, d => {
+    let kaku = ikiTsukeru(d, who);
+    const hz = hazusu(d, who); if (hz.length) kaku = true;
+    const base = { kakanai: !kaku, hazushita: hz.length ? hz : undefined, akiMB: mem.akiMB };
     const hata = hataOf(d);
-    if (hata) { kotowariKaku(String(waku), hata); return { kakanai: true, tomare: true, saisaki: hata }; }
+    if (hata) { kotowariKaku(String(waku), hata); return Object.assign({ tomare: true, saisaki: hata }, base); }
     const x = d.items.find(y => y.waku === String(waku));
-    if (!x) return { kakanai: true, nashi: true };
-    if (x.sumi) return { kakanai: true, sunda: true };
-    if (x.taken && x.taken.by !== who) return { kakanai: true, hoka: x.taken.by };
-    if (x.taken) return { kakanai: true, waku: x.waku, tsuzuki: true };
+    if (!x) return Object.assign({ nashi: true }, base);
+    if (x.sumi) return Object.assign({ sunda: true }, base);
+    if (x.taken && x.taken.by !== who) return Object.assign({ hoka: x.taken.by }, base);
+    if (x.taken) return Object.assign({ waku: x.waku, tsuzuki: true }, base);
+    if (!mem.ok) return Object.assign({ tarinai: true, memTarinai: true }, base);
     x.taken = { by: who, at: nowS() };
-    return { waku: x.waku };
+    kirokuKaku(d, { ji: 'toru', waku: x.waku, by: who });
+    return Object.assign({}, base, { kakanai: false, waku: x.waku });
   });
+  if (!r.dame) hazushiLog(who, r.hazushita);
+  return r;
 }
 // 仕上がらなかった枠の印を外して、列に返す（自分の印だけ）
 function kaesu(st, who, waku) {
   return kawaru(st, P_NARABI, EMPTY_N, d => {
     const x = d.items.find(y => y.waku === String(waku));
     if (!x || x.sumi || !x.taken || x.taken.by !== who) return { kakanai: true, dame: true, why: '自分の取りかけではない' };
-    x.taken = null; return { kaeshita: x.waku };
+    x.taken = null; kirokuKaku(d, { ji: 'kaesu', waku: x.waku, by: who }); return { kaeshita: x.waku };
   });
 }
 function sumi(st, who, waku) {
@@ -257,7 +341,7 @@ function sumi(st, who, waku) {
     const x = d.items.find(y => y.waku === String(waku));
     if (!x || !x.taken || x.taken.by !== who) return { kakanai: true, dame: true, why: '自分の取った枠ではない' };
     if (x.sumi) return { kakanai: true, sumi: true };
-    x.sumi = { at: nowS() }; return { sumi: true };
+    x.sumi = { at: nowS() }; kirokuKaku(d, { ji: 'sumi', waku: x.waku, by: who }); return { sumi: true };
   });
 }
 
@@ -277,12 +361,15 @@ function fuda(st, who, waku, files) {
 }
 function nobasu(st, who) {
   const t = nowS();
-  return kawaru(st, P_KAKARI, EMPTY_K, d => {
+  const r = kawaru(st, P_KAKARI, EMPTY_K, d => {
     const ps = Object.keys(d.files).filter(p => d.files[p].by === who && ikiru(d.files[p], t));
     if (!ps.length) return { kakanai: true, nobashita: [] };
     for (const p of ps) d.files[p].until = t + TTL_MIN * 60;
     return { nobashita: ps };
   });
+  // 枠 1173 ③：nobasu のたびに列の生きている刻も今に（二代目の回りが仕事中に一定の間隔で呼ぶ＝仕事中に黙らない）
+  const k = kawaru(st, P_NARABI, EMPTY_N, d => ({ kakanai: !ikiTsukeru(d, who), iki: d.iki[who].at }));
+  return Object.assign({}, r, { kakanai: undefined, iki: k.dame ? null : k.iki });
 }
 function hanasu(st, who, files) {
   const want = files && files.length ? new Set(files.map(norm)) : null;
@@ -305,6 +392,38 @@ function mieru(st, who, repo) {
   const ch = [...new Set(r.stdout.split(/\r?\n/).map(s => s.trim()).filter(Boolean))];
   const hito = dare(st, ch).filter(x => x.by && x.by !== who);
   return { kawaru: ch.length, hito };
+}
+// 枠 1173 ④：押す前に列で自分の印を見る。見る枠＝--waku の番号・KAKARI_WAKU（二代目の回りが claude を起こす前に置く）・押す commit（HEAD --not --remotes）の題の「枠 N」「wN」。
+//   列に無い枠は列の外の仕事なので見ない。印が自分なら通す。名指し（--waku・KAKARI_WAKU）の枠は、もう一台の印・もう一台が済ませた・自分の印が外された（hazushi.kara＝自分）の時に断る（終了 5）。
+//   題から拾っただけの枠は、自分の印が外された跡がある時だけ断る。
+//   印の無い枠で外された跡も無い物（取らずにした仕事）は通す（mita に shirushiNashi）。
+const wakuOfText = s => { const o = []; const re = /(?:枠\s*|\bw)([0-9]{3,5})(?![0-9])/g; let m; while ((m = re.exec(String(s || '')))) o.push(m[1]); return o; };
+function oseru(st, who, repo, na) {
+  let ws = (na || []).map(String).filter(s => /^[0-9]{3,5}$/.test(s));
+  if (process.env.KAKARI_WAKU && /^[0-9]{3,5}$/.test(process.env.KAKARI_WAKU)) ws.push(process.env.KAKARI_WAKU);
+  if (repo) {
+    const r = cp.spawnSync('git', ['-C', repo, 'log', '--format=%s', 'HEAD', '--not', '--remotes'], { encoding: 'utf8', timeout: 25000, windowsHide: true });
+    if (r.status !== 0) return { dame: true, yomenai: true, why: 'git log 落ちた' };
+    ws = ws.concat(wakuOfText(r.stdout).map(w => '~' + w));
+  }
+  // 題から拾っただけの枠（頭に ~）は、自分の印が外された跡（hazushi.kara＝自分）がある時だけ断る（題に別の台の枠の番号が出る commit＝控え・札を止めない）
+  const meiji = new Set(ws.filter(w => w[0] !== '~'));
+  ws = [...new Set(ws.map(w => w.replace(/^~/, '')))];
+  const g = st.get(P_NARABI), d = g ? JSON.parse(g.text) : EMPTY_N;
+  const tooru = [], kotowari = [];
+  for (const w of ws) {
+    const x = d.items.find(y => y.waku === w);
+    if (!x || tierOf(x) >= 3) continue;
+    if (x.taken && x.taken.by === who) { tooru.push({ waku: w }); continue; }
+    if (!meiji.has(w) && !(x.hazushi && x.hazushi.kara === who)) { tooru.push({ waku: w, daiDake: true }); continue; }
+    if (x.taken && x.sumi) { kotowari.push({ waku: w, why: x.taken.by + ' が済ませた' }); continue; }
+    if (x.taken) { kotowari.push({ waku: w, why: '印は ' + x.taken.by }); continue; }
+    if (x.hazushi && x.hazushi.kara === who) { kotowari.push({ waku: w, why: '自分の印は ' + x.hazushi.by + ' が外した（生きている印が切れた）' }); continue; }
+    tooru.push({ waku: w, shirushiNashi: true });
+  }
+  if (!kotowari.length) return { ok: true, mita: ws, tooru };
+  const kotoba = '押す前の関門（枠 1173 ④）：枠 ' + kotowari.map(k => k.waku + '（' + k.why + '）').join('・') + ' に自分の印が無い。押さずに捨てて列に戻る（kakari.js toru で取り直す）';
+  return { ok: false, oseru: false, mita: ws, tooru, kotowari, kotoba };
 }
 
 // 枠 1168 ア（12-28・29 の過ち：押した物を見ずに「済み」「OWARI」と書いた）：押した commit が main に無ければ済みにしない。
@@ -354,7 +473,7 @@ const optOf = a => {
   return o;
 };
 
-module.exports = { jouA, oshitaMiru, ireru, toru, toruNa, kaesu, sumi, ima, saisaki, bubunIreru, toruBubun, bubunSumi, saisakiOwari, tierOfHead, fuda, nobasu, hanasu, dare, mieru, juni, dirStore, ghStore, SYS_HEAD };
+module.exports = { jouA, oshitaMiru, ireru, toru, toruNa, kaesu, sumi, ima, saisaki, bubunIreru, toruBubun, bubunSumi, saisakiOwari, tierOfHead, fuda, nobasu, hanasu, dare, mieru, oseru, wakuOfText, juni, dirStore, ghStore, SYS_HEAD, MEM_MIN, IKI_KIRE };
 
 if (require.main === module) {
   const a = process.argv.slice(2), st = store(), who = me(), out = o => console.log(JSON.stringify(o));
@@ -386,6 +505,13 @@ if (require.main === module) {
     else if (a[0] === 'hanasu') out(hanasu(st, who, a.slice(1)));
     else if (a[0] === 'dare') out(dare(st, a.slice(1)));
     else if (a[0] === 'mieru') { const r = mieru(st, who, a[1] || process.cwd()); out(r); if (r.dame) process.exitCode = 2; else if (r.hito.length) process.exitCode = 1; }
+    // 枠 1173 ④：oseru [<repo>] [--waku N]…。断れば終了 5 と「押さずに捨てて列に戻る」（標準エラーにも一行）。見られない時は終了 2
+    else if (a[0] === 'oseru') {
+      const na = [], rest = a.slice(1); let repo = '';
+      for (let i = 0; i < rest.length; i++) { if (rest[i] === '--waku') na.push(...String(rest[++i] || '').split(/[,\s]+/).filter(Boolean)); else if (!repo) repo = rest[i]; }
+      const r = oseru(st, who, repo, na); out(r);
+      if (r.dame) process.exitCode = 2; else if (!r.ok) { console.error(r.kotoba); process.exitCode = 5; }
+    }
     else { console.error('使い方は頭の注釈'); process.exitCode = 2; }
   } catch (e) { console.error('kakari: ' + String(e && e.message || e).split('\n')[0]); process.exitCode = 2; }
 }

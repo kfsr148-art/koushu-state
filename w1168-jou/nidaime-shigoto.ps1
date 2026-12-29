@@ -170,6 +170,12 @@ $HandanDir = Join-Path $env:USERPROFILE 'Desktop\mahjong\koushu-handan'
 #   kakari ima with no answer -> yes, as before the helper (logged).
 #   Every kakari call is cut after $KakariSec seconds. Test: env NIDAIME_FAKE_KAKARI = a ps1 that stands for it.
 $KakariSec = 90
+# w1173 (the four rules of the queue): (2) toru-na puts a new mark only while free memory is 1.5 GB or more
+#   (else it answers tarinai -> no); (3) the alive stamp (narabi.json iki.nidaime) is renewed by ima / toru-na,
+#   and by kakari nobasu every $IkiSec seconds in the pool loop while workers run (it was silent during work);
+#   a stamp of the other machine older than 60 min (first) / 30 min (second) -> its marks go back to the queue;
+#   (4) push-mine.ps1 asks kakari.js oseru before git push: exit 5 = the mark is gone, nothing is pushed.
+$IkiSec = 300
 function Invoke-Kakari([string[]]$a) {
   $k = Join-Path $Root 'kakari.js'
   if ($env:NIDAIME_FAKE_KAKARI) {
@@ -195,6 +201,7 @@ function Invoke-Claim([string]$name) {
   $env:KAKARI_WAKU = $null; $env:KAKARI_BUBUN = $null
   $im = Invoke-Kakari @('ima')
   if ($null -eq $im) { Log ('claim helper: kakari ima gave nothing, yes for ' + $name + ' (as before the helper)'); return $true }
+  if ($im.hazushita) { Log ('claim helper: w1173 rule 3, took the stale marks of the other machine off: ' + ($im.hazushita | ConvertTo-Json -Compress)) }
   if ($im.tomare) {
     $w = [string]$im.tetsudau
     if (-not $w -or $name -notmatch ('(^|[^0-9])' + [regex]::Escape($w) + '([^0-9]|$)')) {
@@ -214,7 +221,9 @@ function Invoke-Claim([string]$name) {
   if ($null -eq $t) { Log ('claim helper: kakari toru-na gave nothing: no for ' + $name + ' (tried again next run)'); return $false }
   if ($t.tomare) { Log ('claim helper: the saisaki flag went up (' + $t.saisaki + ') between ima and toru-na: no for ' + $name); return $false }
   if ($t.hoka) { Log ('claim helper: frame ' + $w0 + ' is taken by ' + $t.hoka + ': no for ' + $name); return $false }
+  if ($t.hazushita) { Log ('claim helper: w1173 rule 3, took the stale marks of the other machine off: ' + ($t.hazushita | ConvertTo-Json -Compress)) }
   if ($t.sunda) { Log ('claim helper: frame ' + $w0 + ' is done: no for ' + $name); return $false }
+  if ($t.tarinai) { Log ('claim helper: w1173 rule 2, free memory ' + $t.akiMB + ' MB is under 1.5 GB: no new mark, no for ' + $name); return $false }
   if ($t.nashi) { Log ('claim helper: frame ' + $w0 + ' is not in the queue, yes for ' + $name); return $true }
   if ($t.waku) { $env:KAKARI_WAKU = [string]$t.waku; Log ('claim helper: frame ' + $t.waku + ' marked: yes for ' + $name); return $true }
   Log ('claim helper: kakari toru-na said dame: no for ' + $name); return $false
@@ -1101,7 +1110,14 @@ function Run-Pool($papers, $results, [bool]$fromKept) {
   try { [void](Get-TreeCpu $PID (Get-Date)) } catch {}   # builds iki\IkiPar.dll once here, so two workers never build it at the same time
   $ws = @{}; $outs = @(); $launched = 0; $squeeze = $false; $stop = $false; $stopWhy = ''; $memHeld = 0; $atFull = $false
   $freeMinRun = Get-FreeMb; $lastList = Get-Date; $poolSw = [Diagnostics.Stopwatch]::StartNew(); $maxAtOnce = 0
+  $ikiLast = Get-Date   # w1173 rule 3: when the alive stamp was last renewed from this loop
   while ($true) {
+    # w1173 rule 3: while workers run (they hold marks), renew the alive stamp every $IkiSec s (kakari nobasu:
+    #   the file marks and narabi.json iki.nidaime), so the first machine does not take the marks off mid-work
+    if ($ws.Count -gt 0 -and ((Get-Date) - $ikiLast).TotalSeconds -ge $IkiSec) {
+      $ikiLast = Get-Date; $nb = Invoke-Kakari @('nobasu')
+      Log ('pool: kakari nobasu (alive stamp, ' + $ws.Count + ' running) ' + $(if ($nb) { 'iki ' + [string]$nb.iki } else { 'no answer' }))
+    }
     foreach ($k in @($ws.Keys)) {
       $w = $ws[$k]
       if (-not $w.P.HasExited) { continue }
@@ -1541,6 +1557,7 @@ try {
     '(3) git commit with the pre-commit hook running (a stop from it is fixed forward, not bypassed); ' +
     '(4) push ONLY with: powershell -NoProfile -ExecutionPolicy Bypass -File "' + $pushMine + '" -Repo "' + $HandanDir + '" (it runs secret-gate.js and git push with the pre-push hook). Never run git push yourself. ' +
     'If a gate stops you, or push-mine.ps1 ends without pushing, do NOT try another way: write the command and the text it printed into your answer and stop there. ' +
+    'push-mine.ps1 first asks kakari.js oseru (w1173 rule 4): exit 5 means the mark of this frame on the queue is no longer this machine''s (the other machine took it off): do not push, never push it another way, keep your commits aside with git -C <clone> branch sute/w<frame>-<yyyyMMddHHmm>, then ONLY when git -C <clone> status --porcelain prints nothing run git -C <clone> switch -C main origin/main (never reset --hard, never checkout -f, never clean: the commits stay on the sute branch; if anything is uncommitted, do not switch: leave it and write it into your answer), and end with MARK: TOCHUU (the frame goes back to the queue). ' +
     'Do not move or make the stable tag. Do not push to any other repository or branch than the clone above (main). ' +
     'Do NOT put kekka/' + $pick + ' yourself: write your whole answer to stdout and this script puts it there (say what you changed, the commit hash, the version, and which gates ran with their result). ' +
     'Do not change settings, permissions, hooks, scheduled tasks or Defender. Never print keys, tokens, notice names or addresses. Answer in Japanese. ' +

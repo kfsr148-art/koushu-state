@@ -8,6 +8,9 @@
 #     ~/.claude/hooks-w1166/block-wait.js   lock O: --no-verify, core.hooksPath, force push, a push not through
 #                                       push-mine.ps1 are stopped (the hook entry in settings.json is already there
 #                                       since w1166 and points at this file: only the file is changed)
+#   w1173 (the four rules of the queue): kakari.js and nidaime-shigoto.ps1 carry rules 2-4; when the manifest
+#     lists push-mine.ps1, it is placed too (rule 4: kakari.js oseru before git push, exit 5 = not pushed), but
+#     only over a push-mine.ps1 that is the w1166 one (it names onaji.txt); else it is left and said so.
 #   Lock E (.githooks/pre-commit) comes with koushu-handan main; step 5 brings the clone up with tei-soroe.ps1.
 #   Lock U (kumo-set.ps1) is a first-machine script; this machine has none (its own "three outside falls" close is in
 #   nidaime-shigoto.ps1 already).
@@ -41,7 +44,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch { }
-$MANIFEST_SHA = 'E4F34F215067D1EF1BB90145B3FC654C771657B8D6B8A1C10EDFAA6E7B3716D9'
+$MANIFEST_SHA = '0618BB10D5B7816F450DD6F7D00E970FF60222F6B55DE85FBF9395A4C7EB5523'
 $claude = Join-Path $HomeDir '.claude'
 $hooksD = Join-Path $claude 'hooks-w1166'
 $kekkaF = Join-Path $claude 'jou-ireru-kekka.txt'
@@ -112,6 +115,12 @@ $null = [System.Management.Automation.Language.Parser]::ParseFile($got['nidaime-
 if ($err.Count -gt 0) { Stop-Here ('nidaime-shigoto.ps1 has ' + $err.Count + ' parse error(s). Nothing changed.') 3 }
 $wired = [IO.File]::ReadAllText($got['nidaime-shigoto.ps1'])
 if ($wired -notmatch 'function Test-JouA' -or $wired -notmatch 'function Close-Waku' -or $wired -notmatch "'toru-na'") { Stop-Here 'nidaime-shigoto.ps1 is not the w1168 one. Nothing changed.' 3 }
+if ($want.Contains('push-mine.ps1')) {
+  $tok = $null; $err = $null
+  $null = [System.Management.Automation.Language.Parser]::ParseFile($got['push-mine.ps1'], [ref]$tok, [ref]$err)
+  if ($err.Count -gt 0) { Stop-Here ('push-mine.ps1 has ' + $err.Count + ' parse error(s). Nothing changed.') 3 }
+  if ([IO.File]::ReadAllText($got['push-mine.ps1']) -notmatch 'kakari\.js') { Stop-Here 'push-mine.ps1 is not the w1173 one. Nothing changed.' 3 }
+}
 $node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $node) { Stop-Here 'node is not on PATH. Nothing changed.' 2 }
 $ErrorActionPreference = 'Continue'
@@ -176,6 +185,12 @@ $x = Run-Node @($kk, 'oshita', '9903', '--commits', $B) '' $ke; T 'lock A is off
 $jf = Join-Path $jd 'jou-a.json'; $jj = $null; try { $jj = [IO.File]::ReadAllText($jf) | ConvertFrom-Json } catch { }
 T 'jou-a.json says off, n=2' ($jj -and $jj.off -eq $true -and $jj.n -eq 2) ''
 $x = Run-Node @((Join-Path $cc 'jou.js'), 'on', 'o') '' @{ JOU_DIR = $jd }; T 'lock O is never off (jou.js on o = 0)' ($x.Code -eq 0) ''
+# w1173 rule 4 on a temp queue (KAKARI_STORE: nothing goes to GitHub): a frame whose mark was taken off is refused
+$ks = Join-Path $tmp 'kstore'; New-Item -ItemType Directory -Path (Join-Path $ks 'narabi') -Force | Out-Null
+[IO.File]::WriteAllText((Join-Path $ks 'narabi\narabi.json'), '{"v":1,"seq":2,"saisaki":null,"items":[{"waku":"9904","tier":0,"sys":0,"seq":1,"at":1,"taken":null,"sumi":null,"bubun":[],"hazushi":{"kara":"nidaime","by":"ichidai","at":2,"iki":1}},{"waku":"9905","tier":0,"sys":0,"seq":2,"at":1,"taken":{"by":"nidaime","at":1},"sumi":null,"bubun":[]}]}', $U8)
+$ke2 = @{ KAKARI_STORE = $ks; KAKARI_ME = 'nidaime'; KAKARI_SAIYUSEN_DIR = $ks }
+$x = Run-Node @($kk, 'oseru', '--waku', '9904') '' $ke2; T 'w1173 rule 4: oseru refuses a frame whose mark was taken off (exit 5)' ($x.Code -eq 5) ''
+$x = Run-Node @($kk, 'oseru', '--waku', '9905') '' $ke2; T 'w1173 rule 4: oseru lets its own mark through (exit 0)' ($x.Code -eq 0) ''
 }
 if ($Part) { Say ('   copy try part ' + $Part + ': PASS ' + $script:okN + ', FAIL ' + $script:ngN + ' (-Part: stopped here)'); Put-Kekka; exit $(if ($script:ngN) { 4 } else { 0 }) }
 if ($script:ngN -gt 0) { Stop-Here ('the copy try had ' + $script:ngN + ' FAIL. The real ~/.claude is not changed.') 4 }
@@ -216,6 +231,11 @@ Say '4) the real place'
 Place 'jou.js' (Join-Path $claude 'jou.js')
 Place 'kakari.js' (Join-Path $claude 'kakari.js')
 Place 'block-wait.js' (Join-Path $hooksD 'block-wait.js')
+if ($want.Contains('push-mine.ps1')) {
+  $pm = Join-Path $claude 'push-mine.ps1'
+  if ((Test-Path -LiteralPath $pm) -and ([IO.File]::ReadAllText($pm) -notmatch 'onaji\.txt')) { Say '   NOT placed: push-mine.ps1 (the one here is not the w1166 one that names onaji.txt; rule 4 is then only in the rules of nidaime-shigoto.ps1)' }
+  else { Place 'push-mine.ps1' $pm }
+}
 $ns = Join-Path $claude 'nidaime-shigoto.ps1'
 if ((Test-Path -LiteralPath $ns) -and (Sha $ns) -eq $want['nidaime-shigoto.ps1']) { Say '   kept (same): nidaime-shigoto.ps1' }
 else {

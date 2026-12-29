@@ -170,6 +170,12 @@ $HandanDir = Join-Path $env:USERPROFILE 'Desktop\mahjong\koushu-handan'
 #   kakari ima with no answer -> yes, as before the helper (logged).
 #   Every kakari call is cut after $KakariSec seconds. Test: env NIDAIME_FAKE_KAKARI = a ps1 that stands for it.
 $KakariSec = 90
+# w1173 (the four rules of the queue): (2) toru-na puts a new mark only while free memory is 1.5 GB or more
+#   (else it answers tarinai -> no); (3) the alive stamp (narabi.json iki.nidaime) is renewed by ima / toru-na,
+#   and by kakari nobasu every $IkiSec seconds in the pool loop while workers run (it was silent during work);
+#   a stamp of the other machine older than 60 min (first) / 30 min (second) -> its marks go back to the queue;
+#   (4) push-mine.ps1 asks kakari.js oseru before git push: exit 5 = the mark is gone, nothing is pushed.
+$IkiSec = 300
 function Invoke-Kakari([string[]]$a) {
   $k = Join-Path $Root 'kakari.js'
   if ($env:NIDAIME_FAKE_KAKARI) {
@@ -195,6 +201,7 @@ function Invoke-Claim([string]$name) {
   $env:KAKARI_WAKU = $null; $env:KAKARI_BUBUN = $null
   $im = Invoke-Kakari @('ima')
   if ($null -eq $im) { Log ('claim helper: kakari ima gave nothing, yes for ' + $name + ' (as before the helper)'); return $true }
+  if ($im.hazushita) { Log ('claim helper: w1173 rule 3, took the stale marks of the other machine off: ' + ($im.hazushita | ConvertTo-Json -Compress)) }
   if ($im.tomare) {
     $w = [string]$im.tetsudau
     if (-not $w -or $name -notmatch ('(^|[^0-9])' + [regex]::Escape($w) + '([^0-9]|$)')) {
@@ -214,7 +221,9 @@ function Invoke-Claim([string]$name) {
   if ($null -eq $t) { Log ('claim helper: kakari toru-na gave nothing: no for ' + $name + ' (tried again next run)'); return $false }
   if ($t.tomare) { Log ('claim helper: the saisaki flag went up (' + $t.saisaki + ') between ima and toru-na: no for ' + $name); return $false }
   if ($t.hoka) { Log ('claim helper: frame ' + $w0 + ' is taken by ' + $t.hoka + ': no for ' + $name); return $false }
+  if ($t.hazushita) { Log ('claim helper: w1173 rule 3, took the stale marks of the other machine off: ' + ($t.hazushita | ConvertTo-Json -Compress)) }
   if ($t.sunda) { Log ('claim helper: frame ' + $w0 + ' is done: no for ' + $name); return $false }
+  if ($t.tarinai) { Log ('claim helper: w1173 rule 2, free memory ' + $t.akiMB + ' MB is under 1.5 GB: no new mark, no for ' + $name); return $false }
   if ($t.nashi) { Log ('claim helper: frame ' + $w0 + ' is not in the queue, yes for ' + $name); return $true }
   if ($t.waku) { $env:KAKARI_WAKU = [string]$t.waku; Log ('claim helper: frame ' + $t.waku + ' marked: yes for ' + $name); return $true }
   Log ('claim helper: kakari toru-na said dame: no for ' + $name); return $false
