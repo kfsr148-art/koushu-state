@@ -1,10 +1,33 @@
-刻: 2026-12-30 01:06:10
+刻: 2026-12-30 01:13:30
 件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
 
-Frame 1221's next step is its card, which waits on the verifier, still running. Nothing else to act on right now.
+The verifier failed frame 1221, so its card is on hold while a helper fixes the auto-ring script. Frame 1225 is nearly done: the second machine is unblocked, and its update now needs your one paste.
 
-- **Second machine's three sheets:** I check at 01:10 whether it has taken them.
-- **「嘘 hallucination」:** I check about 01:50 whether it found anything new.
-- **The helper:** still building the second machine's `kakari.js` update.
+**Frame 1221: three bugs in the auto-ring, found on live data**
+1. **Past times in notices:** it took the first time it found in a parked-list line as "around HH:MM". So you got "around 11:57" for frames 1192 and 1194, and "around 23:25" for 1216. Those times had already passed, and they were really when something had happened.
+2. **Wrong "needs your hand":** any frame listed in your parked list was treated as needing you. Frame 1192 was notified as needing your hand, though its line says it doesn't.
+3. **Frames not hiding:** it used an expired wait's time as "hide until". So frame 1216 never hid and kept re-filing every minute.
 
-Remaining: 10, unchanged, including my question about frame 1216's backup commit.
+A helper (opus) is fixing all three on a copy, plus two smaller ones. It is adding these real cases to the tests. Once I install it, I'll rerun the verifier. Until then the notices may repeat the same mistakes. You can ignore the "around 11:57" and "around 23:25" ones, and the "needs your hand" one for frame 1192.
+
+**Frame 1225: queue fix**
+- **Results:** the second machine took and returned all three sheets between 01:05 and 01:06, while frame 1156 was still pending.
+- **Install bundle:** it's on the second machine's branch as `w1225-jou`. Both checksums on the branch match, so the files arrived unchanged. The full line to paste is in `~\.claude\local-only\w1225\jou\hari-ichigyou.txt`, and it will be on the card.
+
+**Second machine's other findings:**
+- To resume a named frame, use `resume --job`. That explains my mix-up earlier tonight.
+- For frame 1216: of the settings the docs list, only `index.skipHash` is named as speeding up commits, and `feature.manyFiles` turns it on.
+
+The inbox is clear.
+
+Remaining: 10
+1. Frame 1221: install the helper's fix, rerun the verifier, post the card.
+2. Frame 1225: post the card, which includes the paste line.
+3. Frame 1225 (needs you): paste that line once in the second machine's window.
+4. Frame 1224: check around 01:50 whether 「嘘 hallucination」 found anything new, then post the card. The other ten words follow one at a time.
+5. Frame 1216 (needs your answer): may I add `orders-open.tsv.bak-*` to `~/.claude/.gitignore` and redo the unpushed backup commit?
+6. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+7. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window. The official docs confirm it needs no changes.
+8. Frames 1192 and 1194: these finish once their dig runs, now under 1224, have gone through.
+9. Frame 1218: step 2 is still parked.
+10. Empty lock files in `~/.claude/.git`: deleting them is your call.
