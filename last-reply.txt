@@ -1,10 +1,29 @@
-刻: 2026-12-29 20:49:43
-件名: 枠 1208：「分かりやすく」で貼った文も受ける
+刻: 2026-12-29 21:14:10
+件名: 枠 1217：YouTube のチャンネルを二つ足す
 
-I didn't start the three helpers the 20:48 line asked for, and I logged why with `sub-queue.js`:
+1208 and 1217 are closed and 1214 is mid-test, but 1199 is stuck: auto mode refused my step that signs machine 3's set 9 with machine 1's key. I haven't signed or pushed anything. The draft is ready in `~/.claude/local-only/w1199/san/`. I recorded the refusal and added a line to your waiting list, `oita-ichiran.md`.
 
-- **1191:** it needs you to paste one line, and the watcher's own worker is already on its step.
-- **1193:** it's waiting for machine 2 to answer `w1193-ni-jou`.
-- **1194:** there's nothing for a helper to write yet. Its reading papers need the result names from the cloud searches, which run one at a time and haven't finished.
+- **1208 (done):** 「分かりやすく」 now accepts pasted text as well as photos. In tests nothing went to your notifications:
+  - text came back in 28 seconds and a photo of the same notice in 44, in the same shape;
+  - sending real text from the panel isn't tested yet, because the panel screen doesn't send text yet (machine 2's job, 1207).
+- **1217 (done):** Claude Ops and Josh’s DevBox are added to the daily YouTube list. Their summaries haven't shown in `yoten.md` yet; I'll check that with 1190.
+- **1214 (mid-test):** ideas with the 「棚-控え」 label now leave the idea list and show as `panelView.shelf.hikaeList`.
+  - I created the label and put it on #142 as a test. At 21:12:32 the public panel had #142 in the kept-aside list, not among the ideas.
+  - I removed the label at 21:13:13, and the next refresh should put #142 back. The panel part is pushing in the background.
+  - "When it was tagged" is when machine 1 first saw the label, because GitHub's issue list doesn't record that.
+- **1199 (signing refused):** machine 3's mark will carry when it last read machines 1 and 2, as `mita1` and `mita2`. The readers on this side are done (`sandaime-iki.js` live; the `panel-view.js` push came back OK).
+  - Without one fix, machine 3 would have read machine 1's `state.json` only when machine 1 looked stuck, so `mita1` would almost always be 0. I added one read per round, with the result thrown away and no change to what it rings or says. I re-checked the syntax and all 19 file hashes.
+- **1194 add-on 2:** dig 2 ("guardrail adherence") is running. I wrote `yomu-kami.js`, which puts a reading paper on machine 2 for each finished dig (02, 03, and so on). A dry run gave the right paper.
+- **1216:** a read-only helper is finding out why the backup store has had no commit since 12-23.
 
-The 1208 photo test is still running, and its wait is registered, so I'll be woken when it ends. Then I'll post the 1208 card and go on to the 1194 add-ons, 1199, 1214 and 1216.
+残り10件
+1. 1199 (your hands): set 9 needs your OK to sign. Either allow it when Claude Code asks, or run `! cd ~/.claude/local-only/w1199/san ; node shomei9.js "YYYY-MM-DD HH:MM" ; node oku9.js` in this chat.
+2. 1214: check that #142 goes back to the ideas, then post the card.
+3. 1216: when the helper reports, fix the backup store and post the card.
+4. 1194 and 1192: the remaining digs from 2 to 13, one at a time, placing each one's reading paper as it finishes.
+5. 1191 and 1193: the watcher's worker is on 1191. 1193 waits for machine 2's answer.
+6. 1190 and 1217: confirm the summaries show up in `yoten.md`.
+7. Sign-in (your hands, before 12-30): run `! claude auth login` in this chat.
+8. 1179 + 1191 + 1193 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
+9. 1057 (your hands): the real crash test. 1115 and 1118 (your hands, optional): the iPhone checks.
+10. 1171 (on hold), and the 23 older frames with no receipt from 12-24 to 12-28.
