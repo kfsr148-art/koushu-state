@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 待機中、、、。
 subj: 枠 1132 の詰まり（12:02）の台帳を閉じる
 sNow:  (1/1)
 mikomi: 33分 開始 12:02 書いた 16:58 終わり 17:31
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 58分＝直近24時間の7枠の中央値・合図1件は数えない）・見込みと実測の比 15.56（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 185本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 184本の中央値）・雲 0本)
 rl: s % sr  w 10%
 fable: 0% リセット 1/4 20:00（API 17:32）
 card: 12/29 17:02:26 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 16:25 枠 1122 シーソーの… 終、16:23 枠 1179 と 117… 終、16:22 枠 1119 の残りを拾… 終／雲 走り0・直近 16:29 通しの確かめ（枠 1074） 成功、16:25 公開の後の試し 成功、16:20 雲で回す 成功
-reply: 2026-12-29 17:30:48 枠 1132 の詰まり（12:02）の台帳を閉じる
-replyBody: I cleared the two leftover anomalies the patrol flagged. Both came from stop records (`tomari`) still open for frames that were already finished. I marked both done and didn't retry the refused comman
+reply: 2026-12-29 17:42:21 枠 1132 の詰まり（12:02）の台帳を閉じる
+replyBody: I wrote the receipt for frame 1182, but I couldn't finish taking the frame in. The rest of the bridge handling is stuck behind the safety hook. - **What's done:** the bell (17:39) was for frame 1182 (
 wait: 1
