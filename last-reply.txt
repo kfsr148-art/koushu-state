@@ -1,26 +1,6 @@
-刻: 2026-12-30 02:17:02
+刻: 2026-12-30 02:18:31
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-The 710-item 「嘘 hallucination」 sheet is now three sheets on the second machine's branch, but I'm holding them out of its queue for now. The second machine's runner marks a whole frame done when its first sheet returns, so the other two would be refused.
+Frame 1226's sheet step is now marked as handed to the bundle helper. The sheets are placed and pushed. They go into the queue after the helper's bundle is ready and you've pasted it on the second machine. Next is the general rule for splitting read, compare and test jobs into sheets. The 1226 bundle is part of that, so it waits on the same helper.
 
-**Frame 1226:** the splitting tools are installed here, with backups at `yomu-kami.js.bak-w1226` and `kakari.js.bak-w1226`. The sheets cover items 1–300, 301–600 and 601–824. That's 824 in all, more than the 710 new items, because the script counted the whole run.
-
-**To fix the second machine with one paste:** a helper is rebuilding its update as one bundle. The bundle combines frame 1225's queue fix with the new per-sheet tracking, so a frame only counts as done once all its sheets are done. Once it's ready, the one line you paste covers both 1225 and 1226. The line I gave you earlier is now out of date, so please don't paste it.
-
-**Old sheet:** I undid the unpushed single-sheet commit. The old sheet is moved to `local-only/w1226/old/`, not deleted, and its record is set aside with a backup.
-
-**Frame 1221:** the fourth fix is in, with a backup at `stall-auto.js.bak-w1221e`. It passes 47 of 47 tests, and a fifth verifier run is checking it against the live list.
-
-Remaining: 12
-1. Frame 1226: helper is building the combined second-machine bundle; I'll then place it and give you the one paste line.
-2. Frame 1226: after your paste, queue the three sheets and confirm the second machine takes two at once.
-3. Frame 1221: fifth verifier run, then the card.
-4. Frame 1216: the backup helper is extending the priority raise to the staging, commit and reset steps. Then the backup runs again and the card goes out.
-5. Frame 1224: "evidence unverified" dig is running, check around 03:30.
-6. Frame 1225: folded into item 1; its card follows your paste.
-7. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-8. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-9. Frames 1192 and 1194: these finish after the reading sheets come back.
-10. Frame 1218: step 2 is still parked.
-11. Empty lock files in `~/.claude/.git`, and the disabled `ClaudeW1216Test` task: deleting them is your call.
-12. Second machine: read the result of the `w1216-catfile-batch.md` sheet when it comes back.
+Remaining: 12, unchanged.
