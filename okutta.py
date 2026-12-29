@@ -232,7 +232,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('手の刻', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('手の刻', '版', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -281,11 +281,18 @@ def mita(txt):
             if m > MITA_FUN: ng.append(f'{b}:{f} は {m} 分前の物（{MITA_FUN} 分まで）'); continue
             yoi += 1
     return ng if yoi or ng else ['見た物が無い']
+def han(t):   # 錠「版」（12-29 20:20 本人・優先）：公開に出す紙は、版の番号を上げると書いてあるか。pre-commit は panel.html・koushu-handan.html を入れる commit に版の上げを求める
+    if not re.search(r'push-mine|公開の|押し直', t) or not re.search(r'panel\.html|parts/panel|パネル|panel-core|koushu-handan\.html|本体', t): return []
+    ng = []; t = re.sub(r'「[^」\n]*」', '', t)   # 引いた字（前の紙の言葉）は見ない
+    if re.search(r'版(の番号)?[はを][^。\n]{0,12}(のまま|上げない|上げなくて|変えない)', t): ng.append('版を上げないと書いている。panel.html・koushu-handan.html を入れる commit は、小さい直しでも版を上げないと門（.githooks/pre-commit）で止まる')
+    if not re.search(r'版(の番号)?[をはの][^。\n]{0,16}(上げ(?!な)|揃え|\d{3,4})', t): ng.append('版の番号を上げると書いていない（門 .githooks/pre-commit を読んでから書く）')
+    return ng
 def kami(f):
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
     if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
     else:
-        ng = mita(t); tk = te_no_koku(t); ng += tk
+        ng = mita(t); tk = te_no_koku(t); hn = han(t); ng += tk + hn
+        if hn: tome('版')
         if tk: tome('手の刻')
     for x in ng: print('   ', x)
     if ng: print('置かない'); return 1
@@ -316,15 +323,14 @@ def terasu(f, h, dai=()):
 def mae(waku, koto):
     d = os.path.dirname(os.path.abspath(waku)); out = {}
     def ng(k, s): out.setdefault(k, []).append(s)
-    K = {}; toi = ''
+    K = {}
     for l in open(koto, encoding='utf-8'):
         p = l.rstrip('\n').split('\t')
-        if len(p) == 3 and p[0] == '問': toi = p[2].strip(); continue   # こちらの聞き返し。「うん」だけの返事の時に添える（本人の言葉には数えない）
         if len(p) == 3 and p[2].strip(): K[p[0]] = p[2].strip()
     if not K: ng('言葉', '本人の言葉が一つも無い')
     shi = shirushi(waku, koto)
-    if '段' not in {x[1] for x in yomu(HAZUSHI)} and not SHIKEN and not (toi == 'ニンニク入れますか？' and K) and not any(p.search(v) for v in K.values() for p in (SAI, YUU, ATO, SONOTA)):
-        ng('段', '「入れて」だけで段を聞いていない。決まりはニンニク（普通）。送る前に「ニンニク入れますか？」と一拍置き、本人がニンニクマシ（優先）・ニンニクマシマシ（最優先）・ニンニク少なめ（最終）と足したらその段にする')   # 2026-12-29 本人「入れてって言っちゃうんだよ、その癖で」
+    if '段' not in {x[1] for x in yomu(HAZUSHI)} and not SHIKEN and not any(p.search(v) for v in K.values() for p in (SAI, YUU, ATO, SONOTA)):
+        ng('段', '「入れて」だけで段を聞いていない。送る前に「ニンニク入れますか？」と一拍置き、段の名が返るまで送らない（「うん」は段の返事ではない）。本人がニンニクマシ（優先）・ニンニクマシマシ（最優先）・ニンニク少なめ（最終）と足したらその段にする')   # 2026-12-29 本人「入れてって言っちゃうんだよ、その癖で」
     if not shi: ng('印', '印が無いか、道具の決めた印と違う（tsukuru に付けさせる）')
     kju = {m for v in K.values() for m in JUN.findall(v)}   # 本人が自分で使った順の言葉は、枠でも使ってよい
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
@@ -400,7 +406,7 @@ def mae(waku, koto):
     for l in ta:
         p = l.split('\t')
         if len(p) != 5: ng('控え', l); continue
-        if JUN.search(p[3] + p[4]) and not juno: ng('順', '控え ' + l)
+        if JUN.search(('' if shi and p[3] == JI[shi] else p[3]) + p[4]) and not juno: ng('順', '控え ' + l)   # 段の印は、本人の段の言葉と合う事を「段」「印」で見ている（2026-12-29 「ニンニク増し」の優先を順と取り違えた）
         if shi and p[3] != JI[shi]: ng('印', '枠の印と控えの印が違う ' + l)
         kai = sum(1 for x in tn.splitlines() if x[:10] == l[:10] and x.split('\t')[1:2] == [p[1]] and x.split('\t')[2] != '0')
         if kai > 3: ng('重ね', f'枠{p[1]} の足しが今日 {kai} 回')
