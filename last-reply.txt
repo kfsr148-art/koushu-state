@@ -1,19 +1,15 @@
-刻: 2026-12-29 14:17:22
+刻: 2026-12-29 14:17:58
 件名: 橋（文書の枠を読む）
 
-The 69 yoji voices for 1132 are made and now on the publish list. v1659 isn't public yet: it's waiting on a new check run on ae8466473a, which I expect to finish around 14:40.
+I've handled the generator result: it couldn't add the 69 voices, so I added them myself, pushed in ae8466473a. The check run on that commit now decides whether v1659 goes public.
 
-- **Publish list:** the generator for the voice list files (`voice-advice-dial.js`) crashed with `Cannot find module './head-pool.js'`. That file isn't in the repo or its history, so the generator can't run here. I added the 69 to the files directly instead, the same way the earlier 178 went in, and rebuilt `voice-used.txt` (40189 → 40258). That adds about 1MB to the public site. I logged the broken generator as a stall; fixing or retiring it would be a separate job.
-- **What the check run must show:**
-  - no missing yoji voices;
-  - the detective time-out test passes (it passed twice before on the same game code, so I treat its last failure as flaky);
-  - panel A and B pass.
-
-  If all pass, I'll read the public `ver.txt` and `panel-ver.txt` for 1659 and 393. Then I'll write the 60000 vs 30000 comparison on the bridge and post the cards for 1132 and Senko's 14:05 note.
-- **The helper report nag:** the earlier "handled" call never ran because the hook refused that command. It's marked now.
+- **Generator:** it crashes on the missing `head-pool.js`, which isn't anywhere in git history, so there's nothing to repair here. My earlier note said not to hand-add to the voice lists. With the generator dead, I added the 69 by script, the same way the earlier 178 went in, and logged the broken generator as a stall.
+- **Detective test:** it passed on 1be09236a4, so the earlier failure was flaky, not a v1659 bug.
+- **Yoji voices on that run:** the only failure left was the yoji check, which ran before the voices existed.
+- **Next:** the run on ae8466473a is registered and I expect it around 14:40. If it passes, I'll check the public site shows game 1659 and panel 393, write the 60000 vs 30000 comparison on the bridge, and post the cards for 1132 and the 14:05 note.
 
 **Remaining (6):**
-1. 1132 and the 14:05 note: check run passes → public game 1659 and panel 393 → 60000/30000 on the bridge → cards.
+1. 1132 and the 14:05 note: check on ae8466473a passes → public game 1659 and panel 393 → 60000/30000 on the bridge → cards.
 2. 1173 add-on 1: done once the records show 二代目 marking one of the jobs with a new paper (1052, 1076, 1111) and finishing it.
 3. 1173: done once both machines each take and finish a job, and one machine clears the other's quiet mark.
 4. Queue jobs 一代目 still has to take: 1114, 1156, 1137, 1138.
