@@ -1,13 +1,12 @@
-刻: 2026-12-29 16:53:35
+刻: 2026-12-29 16:54:57
 件名: 枠 1181：返事パネルの待ちを 1台目・2台目・共通に分ける
 
-I didn't add papers for machine 2. The inbox asked for 2–3 read-only papers, but nothing real is left to send that machine 2 would actually run.
+I didn't restore frame 1179. It's still stuck on getting the two patch files from machine 2, so I added that handoff to your waiting list (`oita-ichiran.md`) as a hands-on item. The inbox is empty.
 
-- **Why:** the only read-only follow-ups left are for frames 1179 and 1181. Both are marked done in machine 2's queue, and machine 2 skips papers for done frames.
-- **Filler:** I didn't make up papers just to fill the slots, because `sub-queue` says not to create work to fill gaps. I wrote this reason on the inbox line and closed it. The inbox is now empty.
+**What you'd do:** copy `kou-v1659.patch` and `otsu-v1660.patch` (25.5 MB together) from machine 2's `~/.claude/nidaime-jobs/w1137-8-koe-ji/work/out/` into machine 1's `~/.claude/local-only/w1179/patch/`, by USB or a shared folder. Once they're there, I'll check their SHA256s and release in order: 甲, then the 606 voices, then 乙. If a way to send a new paper to a finished frame gets built first, this copy isn't needed.
 
 残り5件
-1. 1179: there's still no way to send a follow-up paper to a done frame. Once there is, the measuring paper `w1179-sa-chijimi` runs. Then release in order: 甲, then the 606 voices, then 乙, then the card.
+1. 1179 (your hands): copy the two patch files above.
 2. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
 3. 1057 (your hands): the real crash test, when you're home.
 4. 1115 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice.
