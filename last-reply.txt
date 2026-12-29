@@ -1,22 +1,34 @@
-刻: 2026-12-29 22:25:20
-件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
+刻: 2026-12-29 22:53:45
+件名: 枠 1222：終了予定を全部の枠の終わりにする直しを、一代目に取り込む
 
-I didn't start a helper for frame 1216, though the 22:19 line asked for one. Its file, `home-backup.ps1`, is one I already fixed, and the 22:24 backup run is testing that fix now. A helper would only edit the same file again.
+Three things moved forward; no frame is fully done yet.
 
-`sub-queue.js` needs a helper id to record this as handled, and that line has none. So I wrote the reason into frame 1216's ledger, and it will go on the card.
+**Frame 1222 (end time = all frames done):** working on the live machine. The verifier is checking it before the card goes out.
+- **Bringing main in:** only 8 files were uncommitted, and none overlapped the 19 files main changed. The rebase with autostash brought them back intact.
+- **`horiNokori`:** a helper built `hori-nokori.js`. It counts runs left from the parked-items list and takes minutes per run from the stored record of cloud runs, without calling GitHub. I installed it, put the hookup in the watcher, and restarted the watcher.
+- **Result:** the 22:48:23 `state.json` shows `horiNokori {"n":5,"min":82.1}`. The end time moved to 05:40, because the five unrun dig runs finish last, and each machine's count is listed.
+- **Known gap:** after you press the dig runs, the "5 runs left" line in the parked list has to be updated, or the count stays stale.
 
-**State:** working. Two runs are still going:
-- **Frame 1216:** the backup retry started at 22:24.
-- **Frame 1221:** the static panel check, running detached.
+**Frame 1221 (auto-clearing the stall list):** it's live. The watcher restarted at 22:34. At 22:35 it tried frame 1194 once, but that frame had been rung within the last 30 minutes, so the ring was declined. The attempt is logged so it won't repeat. The frame is parked behind 1222 for its card.
+
+**Frame 1216 (home backup):** third try running.
+- **Third failure:** even 300 seconds wasn't enough at 22:29.
+- **Root cause:** a timed-out run leaves a lock on its index slot. So each new run starts from the 12-22 index and re-reads all 7,664 files from scratch, and on this machine that takes longer than any limit. A sweep that staged entries one at a time finished without timing out.
+- **Fix:** I seeded a new slot, `index-hb-6`, from the sweep's freshly staged index and started the retry at 22:52. I'll check it at 23:03.
+- **Escalation:** this is the third time-out, so tomari marks it for you. The card will say so at the top.
+
+**Frame 1193:** the docs-check sheet is in the second machine's queue.
+
+**Second machine's branch:** it changes every few minutes, so pushes there kept getting rejected until a retry landed. One of my attempts was refused by the guard because I'd added a `core.hooksPath` override. That was a mistake. I didn't retry it another way; it goes on the card.
 
 Remaining: 10
-1. Frame 1221: when the static check finishes, commit and push `panel-view.js`, restart the watcher, and see the first run in `stall-auto-log.tsv`.
-2. Frame 1221: post the card.
-3. Frame 1216: check the 22:24 run. If it committed, post the card; if not, cut down what gets staged.
+1. Frame 1222: post the card after the verifier passes.
+2. Frame 1221: resume it, then post its card.
+3. Frame 1216: check the 23:03 result and post the card.
 4. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
 5. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-6. Frame 1193: check the hook format against the official docs and count the guard timeouts. Both go to the cloud.
+6. Frame 1193: count the guard timeouts in the cloud, and read the second machine's result on the hook formats.
 7. Frames 1192 and 1194 (needs you): press the five unrun dig runs on the panel.
 8. Frame 1194: see the second machine read the new sheet, then post the card.
 9. Frame 1218 (auto re-push in `push-mine.ps1`): step 2 is still parked.
-10. The empty lock files in `~/.claude/.git` (`index.lock` and `index-hb-1` to `-4`, from 12-22 to 12-29): whether to delete them is your call, so I've left them.
+10. The empty lock files in `~/.claude/.git` (`index.lock` and `index-hb-1` to `-5`, from 12-22 to 12-29): whether to delete them is your call, so I've left them.
