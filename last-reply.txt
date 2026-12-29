@@ -1,17 +1,35 @@
-刻: 2026-12-29 15:20:54
-件名: 枠 1175・1176・1179：今：今の列の紙の無い物に紙を付ける
+刻: 2026-12-29 15:35:58
+件名: 枠 1114：新着動画の拾いと要点が朝から見えない件を直す
 
-The block on my tools has cleared. Senko's 15:18 frame (枠 1179 足し2) says the four signals from 15:12 to 15:16 carried no frame. Its tool logs had been pushed to the senko branch by mistake. I've written the receipt under that frame and closed all five bridge-ledger rows; the four signals are recorded there as having no frame (VAIO 12-29 15:21).
+1175/1176 is built and up on the bridge. It needs one paste from you before 二代目 gets it (VAIO 12-29 15:38).
 
-- **1179:** raised to 優先 as you decided, replacing the "その他" from the first addition. It isn't in the queue, so only the ledger tier needed changing.
-- **Helpers:** the three read-only helpers the watcher asked for are running now. They're listing the files 1175, 1176 and 1179 will touch.
-- **Inbox:** 10 lines are marked done. Two are still open:
-  - Resume 1114 ahead of new frames.
-  - Add papers for 二代目. Those go up together with the 1175 install.
+**Your one action:** paste the line from the 「枠 1175・1176」 card on the bridge into 二代目's Claude window. A copy is in `~/.claude/local-only/w1175/hari-nidaime.txt`, and it replaces the old 1173 line in your waiting list. Running it swaps in two files on 二代目: the queue tool `kakari.js` and the job runner.
 
-Remaining: 5
-1. 1175/1176: package the new `kakari.js` and runner for 二代目, push them, write your paste line, then add the 一代目-only papers and put 1177/1178 in the last tier.
-2. 1179: put out 1137's text change with the 606 voices (plus the 5 missing), and change S262 to 30000.
-3. 1114: the card.
+**What the change does:**
+- A job can't enter the queue without its paper.
+- A job that comes back half-done returns to the queue with a paper listing what's left; after three half-done returns in a row it goes to your waiting list instead.
+- Papers marked 一代目-only are skipped by 二代目.
+- There's a new 最後 tier at the bottom, taken only once nothing else is left.
+- 1111's runner fix rides along in the same package.
+
+**Checks so far:**
+- The new `kakari.js` passes its tests (59 of 59) and is already installed on 一代目, with a backup.
+- The package is one commit (`27e05149a3`) on the nidaime branch. Reading it back gave the same SHAs as my local copies.
+- A dry run of the install script on a throwaway home passed both halves: 7 of 7 for the push lock and 7 of 7 for the commit lock.
+- On 二代目 the replaced files are backed up as `.backup-w1175`, so the existing w1168 backups stay untouched.
+
+**Not done yet:**
+- The papers for the jobs that lack one, and putting 1177/1178 into the 最後 tier, wait until after your paste. 二代目's current runner doesn't know the 一代目-only mark or the new tier, so it would grab them.
+- So the final check also waits: 二代目 picking up a half-done job's continuation and finishing it.
+- I slipped in the ledger: a `step-done` with no argument marked the "add papers" step done. job-sync can't undo it, so I logged it as a stop note, and the card shows that step as not done.
+
+**Other things this turn:**
+- **1114:** this morning's video pickup ran (29 found), but none of the 6 summaries reached the cloud. Both tries hit timeouts reaching GitHub, at 07:05 and 09:34. I'm re-sending today's 6 as a detached run; when it finishes I'll check the summaries came back and write the card.
+- **二代目:** I put two read-only papers on its queue. One lines up S262's 60000 against the 30000 figure, for 1179. The other diagnoses the runner's empty-answer bug and proposes fixes.
+- **Inbox:** 0 open.
+
+Remaining: 4
+1. 1175/1176: after your paste, add the papers and 1177/1178, then confirm the finish in the records.
+2. 1179 (優先): put out 1137's text change with the 606 voices (plus the 5 missing), and change S262 to 30000.
+3. 1114: check today's summaries when the re-send finishes, then the card.
 4. 1168: confirm 三代目 took set 8.
-5. The bridge: 23 old frames from 12-24 to 12-28 have no receipt line, which stops a signal from being closed as "nothing new". It's logged as a stop note.
