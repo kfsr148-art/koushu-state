@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
-sNow: [雲]二代目が紙を取って返ったのを記録で見る (4/6)
-mikomi: 45分 開始 00:36 書いた 00:38 終わり 01:14
-omoteEnd: 01:14 (今の仕事 残り2段（始まり 00:36・見込み 45分（00:38 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 19.2分＝直近24時間の19枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
-uraEnd: 01:10 (下請け 0本（1本 15分＝直近24時間 209本の中央値）・雲 1本（流れごと：掘り出し 44.6分＝直近30日 5本の中央値）)
+subj: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
+sNow: 札 (5/6)
+mikomi: 28分 開始 12/29 21:55 書いた 01:02 終わり 01:09
+omoteEnd: 01:09 (今の仕事 残り1段（始まり 21:55・見込み 28分（01:02 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 18.3分＝直近24時間の18枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
+uraEnd: 01:18 (下請け 2本（1本 15分＝直近24時間 211本の中央値）・雲 1本（流れごと：掘り出し 44.6分＝直近30日 5本の中央値）)
 rl: s % sr  w 18%
-fable: 0% リセット 1/4 20:00（API 00:52）
+fable: 0% リセット 1/4 20:00（API 01:04）
 card: 12/30 00:45:18 🪟 入力欄の止まりを送り直した / 入力欄の止まりを送り直した
-ura: 下請け動作0／直近 00:45 Frame 1225 k… 終、12/29 23:31 Frame 1216 f… 終、12/29 22:56 Verify frame… 終／雲 掘り出し 順番待ち（00:25〜）・直近 12/29 23:53 通しの確かめ（枠 1074） 成功、12/29 23:49 公開の後の試し…
-reply: 2026-12-30 00:59:33 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無く…
-replyBody: Nothing new happened. I checked off the 00:58 helper nudge without starting a helper, and recorded why: - **Frame 1194:** its reading sheets only go out for dig runs that find something new, so there'
+ura: 下請け2本動作中（Frame 1225 sec…・Verify frame 1…）／直近 00:45 Frame 1225 k… 終、12/29 23:31 Frame 1216 f… 終、12/29 22:56 Verify frame… 終／雲 掘り出し 順番待ち（00:25〜）・直近 12/29 23:53 通し…
+reply: 2026-12-30 01:03:47 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付…
+replyBody: Frame 1221 is current again, and its card is waiting only on the verifier. - **How I got it back:** `resume` needs `--job 1221`. Earlier I passed the number as a bare argument, which `resume` ignores,
 wait: 0
