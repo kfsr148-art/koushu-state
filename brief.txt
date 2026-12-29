@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
 sNow: [雲]1本目が済んだら紙を置いて2本目 (2/6)
 mikomi: 45分 開始 12/29 23:32 書いた 12/29 23:35 終わり 00:58
@@ -9,6 +9,6 @@ rl: s % sr  w 17%
 fable: 0% リセット 1/4 20:00（API 00:00）
 card: 12/29 23:01:01 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
 ura: 下請け動作0／直近 12/29 23:31 Frame 1216 f… 終、12/29 22:56 Verify frame… 終、12/29 22:43 Frame 1222 h… 終／雲 掘り出し 順番待ち（12/29 23:36〜）・直近 12/29 23:53 通しの確かめ（枠 1074） 成功、12/29 2…
-reply: 2026-12-29 23:56:49 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ…
-replyBody: The repeating helper nudge for frames 1192, 1216 and 1223 is now answered in the form its hook reads. That hook doesn't look at the ledgers: it only counts a row in `sub-handled.tsv` written after the
+reply: 2026-12-30 00:01:28 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ…
+replyBody: The same helper nudge came again at 00:00, its fifth time. I checked it off and added a new row to `sub-handled.tsv`, which this hook reads. The reasons for frames 1192, 1216 and 1223 haven't changed.
 wait: 0
