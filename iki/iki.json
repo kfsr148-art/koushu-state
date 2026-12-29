@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-29T15:50:33+09:00",
-    "free_mb":  8332,
+    "t":  "2026-12-29T15:53:32+09:00",
+    "free_mb":  8169,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  10300,
     "paper":  null,
-    "last_skip":  "2026-12-29 15:50:31 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-29 15:53:29 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-29 15:50:30 gh list shigoto done (exit 0)",
-                     "2026-12-29 15:50:30 gh tree nidaime (for kekka) begin (cut after 240 s)",
-                     "2026-12-29 15:50:30 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-29 15:50:31 gh list kekka begin (cut after 240 s)",
-                     "2026-12-29 15:50:32 gh list kekka done (exit 0)"
+                     "2026-12-29 15:53:28 gh list shigoto done (exit 0)",
+                     "2026-12-29 15:53:28 gh tree nidaime (for kekka) begin (cut after 240 s)",
+                     "2026-12-29 15:53:29 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-29 15:53:29 gh list kekka begin (cut after 240 s)",
+                     "2026-12-29 15:53:30 gh list kekka done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-9e",
@@ -22,10 +22,10 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  9,
+                  "gap_s":  7,
                   "late_s":  null,
-                  "last_run_wall_s":  574,
-                  "last_run_sw_s":  574
+                  "last_run_wall_s":  15,
+                  "last_run_sw_s":  15
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1365,
-    "lap":  "mem=245 loop=265 tail=397 lock=399 log=424 rc=1365",
+    "ms":  1403,
+    "lap":  "mem=283 loop=297 tail=423 lock=425 log=447 rc=1403",
     "win_busy":  false,
-    "win_at":  1798523689,
+    "win_at":  1798527119,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)"
                  },
