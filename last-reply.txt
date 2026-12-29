@@ -1,29 +1,6 @@
-刻: 2026-12-30 02:51:08
+刻: 2026-12-30 02:53:35
 件名: 枠 1226：今：札
 
-You no longer need to paste anything for frames 1225 and 1226 separately: Senko's new addition folds them into your single 10:00 paste. That paste also carries sheet 1814's fix, so neither fix can overwrite the other. The second machine's sheet 1824 merges the two. I'll post the line once that merged sheet comes back. The parked list now says this, and please don't paste the `w1225` or `w1226` lines on their own.
+The card step showing is frame 1226's. Its card waits on the 10:00 paste. Frame 1216's card follows the 05:15 check, and frame 1221's follows its eighth verifier run, which is still going. No card can go out yet.
 
-**Bridge:** I wrote the receipt for the addition. Its two bells both pointed at it, so it has two receipt lines.
-
-**Frame 1221:** the seventh fix is installed, with a backup at `stall-auto.js.bak-w1221h`. It passes 70 of 70 tests.
-- **Re-checks:** a frame that needed your hand is checked again when it reappears.
-- **Stale marks:** the leftover "notice sent" marks on frames 1192 and 1194 are cleared.
-- **Corrected notices:** if a frame's instructions change, one corrected notice goes out. So you should get one for frame 1225, pointing to the 10:00 paste.
-
-An eighth verifier run is checking it against the live list.
-
-Still running: the 1216 verifier and the 1221 verifier.
-
-Remaining: 12
-1. Frame 1216: verifier, then the card.
-2. Frame 1221: eighth verifier run, then the card.
-3. Frames 1225 and 1226 (needs you, around 10:00): one paste, which I'll post when the second machine's merged sheet comes back. After it I queue the three sheets, confirm two run at once and post both cards.
-4. Frame 1224: "evidence unverified" dig is running, check around 03:30.
-5. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-6. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-7. Frames 1192 and 1194: these finish after the reading sheets come back.
-8. Frame 1218: step 2 is still parked.
-9. Empty lock files in `~/.claude/.git`, plus `index-hb-6.lock` and the disabled `ClaudeW1216Test` task: deleting them is your call.
-10. Second machine: read the results of the `w1216-catfile-batch.md` and `w1216-yuusendo-yomi.md` sheets when they come back.
-11. The second machine's new runner has one gap outside this frame. If one of a frame's sheets comes back half-done, the frame's "taken" mark is cleared even while its other sheets are still running.
-12. The panel cuts long reasons at 80 characters, mid-word. That's a panel change for later.
+Remaining: 13, unchanged.
