@@ -1,26 +1,9 @@
-刻: 2026-12-30 00:47:22
+刻: 2026-12-30 00:47:49
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-The queue jam from frame 1225 is cleared: the second machine can now take the three sheets for frames 1221 and 1216.
+The stop hook asked for three pieces of bookkeeping, and they're done:
+- **Helper reports:** both are marked handled. The backup key-scan fix and the queue fix for the second machine are each installed and backed up.
+- **Frame 1225:** its step now shows as a wait, `w1225-kami`. At 01:10 I'll check whether the second machine has taken the three sheets and returned them.
+- **Frame 1192:** there's nothing to hand a helper until the 「嘘 hallucination」 dig run started at 00:25 finishes. I recorded that.
 
-- **What changed:**
-  - **This machine's `kakari.js`:** I installed the helper's fix, with a backup at `kakari.js.bak-w1225`. Before installing I checked that it changes only `saigoMae` and adds the new command. When the second machine reads the queue, last-tier sheets no longer wait on frames only this machine can do. The restart frames 1177 and 1178 still wait for everything, so the second machine can't restart tonight.
-  - **The queue:** with the new `ageru` command I moved 1221 and 1216 from the last tier to the normal tier. That's what makes the sheets takeable right away.
-- **Tests:** 34 of 34 passed for each machine's copy. They covered both ways the second machine picks a sheet, the restart frames staying blocked while 1156 is pending, and this machine's behaviour staying the same.
-- **Still to confirm:** a wait is set for 01:10 to see whether the second machine takes the sheets and returns results. Frame 1225 counts as done when those results come in.
-- **Needs you later:** the same fix has to go into the second machine's own `kakari.js`, which gets updated by a script you paste in once. I've put that on your parked list. I'll set up the files on the second machine's branch and give you the one line to paste on the card.
-
-The 「嘘 hallucination」 dig run is still going; I check it around 01:50. The inbox is clear.
-
-Remaining: 11
-1. Frame 1225: confirm the three sheets come back (01:10), then post the card.
-2. Frame 1225: prepare the second machine's `kakari.js` update and give you the paste line.
-3. Frame 1224: confirm 「嘘 hallucination」 finds something new, then post the card; the other ten words follow one at a time.
-4. Frame 1216 (needs your answer): may I add `orders-open.tsv.bak-*` to `~/.claude/.gitignore` and redo the unpushed backup commit?
-5. Frame 1221: post the card when it comes back up.
-6. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
-7. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-8. Frame 1193: read the second machine's result on the hook formats.
-9. Frames 1192 and 1194: they finish once their dig runs, now under 1224, have gone through.
-10. Frame 1218: step 2 is still parked.
-11. Empty lock files in `~/.claude/.git`: deleting them is your call.
+Remaining: 11, unchanged from my last message, including my question about frame 1216's backup commit.
