@@ -1,17 +1,26 @@
-刻: 2026-12-29 21:55:32
-件名: 枠 1191：denyInsteadOfPrompting の貼る一行を用意（二台・優先）
+刻: 2026-12-29 22:03:59
+件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
 
-I didn't start any new helpers: frames 1192, 1193 and 1194 can't move until you act or the cloud runs.
-- **Frames 1192 and 1194:** five dig runs haven't run yet. Frame 1192 needs "済んだと嘘" and "検査が遅い"; frame 1194 needs "空振り", "見込み" and "取り違え". Only you press those (rule 61), and every later step in both frames depends on them. I've added this to the parked-items list.
-- **Frame 1193:** what's left is your `hari.js` command and two cloud tasks.
+I posted frame 1191's card, took the new bridge frame 1221 and handed it to a helper.
 
-**State:** working. Waiting on the second check for frame 1191.
+**State:** working
 
-Remaining: 7
-1. Frame 1191: post the card after the second check.
+**Frame 1191 (stop at permission prompts):** card posted after the second check passed. The parked-items line now also says:
+- the same `hari.js` command adds frame 1193's two hooks;
+- the Stop hook catches phrases like 「すべて確認」 and 「漏れなく」, not just 「全件」;
+- `settings.json` will be rewritten with a different layout but the same contents.
+
+**Bridge:** I read the whole bridge and wrote the receipt under frame 1221.
+- Frame 1221 changes the stall list: each stalled frame gets rung once without checking. Anything still listed after 30 minutes is checked by a script and sorted four ways: waiting for a set time, idle 7 days, needs you, or unknown.
+- A helper is building it on copies only and won't touch the "鳴らす"/"消す" buttons. I'll do the hookup, push and live check myself.
+- Bridge-pick also listed 23 older frames (12-24 to 12-26) with no receipt line under the heading. I'm leaving those alone; nothing in tonight's frames points to them.
+
+Remaining: 8
+1. Frame 1221: the helper is still running. After it, I'll hook it in, push, see it run once on the real list, and post the card.
 2. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
 3. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-4. Frame 1193: check the hook formats against the official docs and count the guard timeouts. Both go to the cloud.
-5. Frames 1192 and 1194 (needs you): press the five dig runs on the panel.
-6. Frame 1194: when it resumes, I'll place the drafted reading sheet `shigoto/w1194-yomu-02.md` for the second machine, push it and queue it.
+4. Frame 1193: check the hook format against the official docs and count the guard timeouts. Both go to the cloud.
+5. Frames 1192 and 1194 (needs you): press the five unrun dig runs on the panel.
+6. Frame 1194: put the drafted reading sheet where the second machine picks it up, push it and queue it.
 7. Frame 1216: check that a new backup commit appears after the 21:52 re-run.
+8. Frame 1218 (auto re-push in `push-mine.ps1`): its second step is parked, with about 10 parked jobs behind it.
