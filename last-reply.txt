@@ -1,7 +1,9 @@
-刻: 2026-12-29 21:54:47
+刻: 2026-12-29 21:55:32
 件名: 枠 1191：denyInsteadOfPrompting の貼る一行を用意（二台・優先）
 
-The frame 1194 helper is back. It drafted one reading sheet, `~\.claude\shigoto\w1194-yomu-02.md` (my previous message misspelled it as w1994). That sheet covers the one dig run from today that got into main: 2,425 items, none overlapping the earlier run. The helper didn't start any dig runs.
+I didn't start any new helpers: frames 1192, 1193 and 1194 can't move until you act or the cloud runs.
+- **Frames 1192 and 1194:** five dig runs haven't run yet. Frame 1192 needs "済んだと嘘" and "検査が遅い"; frame 1194 needs "空振り", "見込み" and "取り違え". Only you press those (rule 61), and every later step in both frames depends on them. I've added this to the parked-items list.
+- **Frame 1193:** what's left is your `hari.js` command and two cloud tasks.
 
 **State:** working. Waiting on the second check for frame 1191.
 
@@ -9,7 +11,7 @@ Remaining: 7
 1. Frame 1191: post the card after the second check.
 2. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
 3. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
-4. Frame 1193: check the hook formats against the official docs, and count the guard timeouts. Both go to the cloud.
-5. Frame 1194 (needs you): press the dig runs for the five words that haven't run yet. Three are for frame 1194 and two are frame 1192's second and third runs. Only you start those (rule 61).
-6. Frame 1194: I'll put the reading sheet where the second machine picks it up, push it and queue it when this frame resumes.
+4. Frame 1193: check the hook formats against the official docs and count the guard timeouts. Both go to the cloud.
+5. Frames 1192 and 1194 (needs you): press the five dig runs on the panel.
+6. Frame 1194: when it resumes, I'll place the drafted reading sheet `shigoto/w1194-yomu-02.md` for the second machine, push it and queue it.
 7. Frame 1216: check that a new backup commit appears after the 21:52 re-run.
