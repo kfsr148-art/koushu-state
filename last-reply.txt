@@ -1,12 +1,16 @@
-刻: 2026-12-30 01:33:22
+刻: 2026-12-30 01:41:33
 件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-I've started a second verifier on frame 1221, now that the auto-ring fix is in. Since the 01:19 install, the live log has three entries:
-- **01:23:** it re-rang 1225.
-- **01:29 (two entries):** 1221 came back, and it filed it as "reason unknown". That fits, because 1221 is only waiting for this verifier before its card.
+The 1221 auto-ring fix failed its second verifier check, so I've sent it back to the helper that wrote it. Separately, the second machine has a new sheet queued.
 
-None of the three shows the old wrong times or a wrong "needs your hand".
+**Frame 1221:** the fix itself is in, and the live log since 01:19 has no wrong notices. Two problems remain:
+- **Old entries kept:** the script never re-checks a frame it has already filed. So frames 1192 and 1194 still show "needs your hand, around 11:57" on the panel, and 1216 still shows "around 23:25". Treat those three panel entries as wrong for now.
+- **Day-old times:** it reads a time written the previous day as later today. "Around 23:30" written on 12-29 would be announced as 22 hours from now.
 
-Frame 1223's re-ring needs nothing yet: its next step waits on the 「嘘 hallucination」 dig run, around 01:50. The inbox is clear. Two helpers are running: the 1216 secret-check fix and the 1221 verifier.
+I asked the helper to re-file each frame once under the new rules without sending notices, and to only state times that come after the line was written. I also asked it to save a record of the passing test run, which was missing.
+
+**Second machine:** after one rejected push (the branch had moved, same as earlier), I pushed and queued `w1216-catfile-batch.md`. It's read-only: it looks up in the official git and .NET docs why `git cat-file --batch` can stall when another program drives it. That's the likely cause of the 1216 backup timeout. Its queue was down to 1 sheet and now has 2.
+
+Still running: the 1216 secret-check helper and the 1221 helper. The inbox is clear.
 
 Remaining: 10, unchanged.
