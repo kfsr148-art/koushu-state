@@ -4,12 +4,12 @@ subj: 枠 1218：押しの自動の押し直し（push-mine.ps1）
 sNow: 本物の押しが1回通るのを見る (1/2)
 mikomi: 47分 開始 21:17 書いた 21:28 終わり 21:38
 omoteEnd: 21:38 (今の仕事 残り1段（始まり 21:17・見込み 47分（21:28 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 16.3分＝直近24時間の16枠の中央値・合図1件は数えない）・見込みと実測の比 5.08（…)
-uraEnd: 21:40 (下請け 0本（1本 15分＝直近24時間 168本の中央値）・雲 3本（流れごと：雲で回す 7.1分＝直近24時間 5本の中央値、自動検査と配信 15.9分＝直近24時間 5本の中央値、w848 訳す・要点を WebKit で押して知らせま…)
+uraEnd: 21:40 (下請け 0本（1本 15分＝直近24時間 170本の中央値）・雲 3本（流れごと：雲で回す 7.1分＝直近24時間 5本の中央値、自動検査と配信 15.9分＝直近24時間 5本の中央値、w848 訳す・要点を WebKit で押して知らせま…)
 rl: s % sr  w 15%
 fable: 0% リセット 1/4 20:00（API 21:02）
 card: 12/29 20:34:45 🪟 異常です（手が要ります） / --steps
 ura: 下請け動作0／直近 21:15 Investigate … 終、21:06 Draft machin… 終、19:01 Verify hook … 終／雲 雲で回す 走行中（21:24〜）・自動検査と配信 走行中（21:24〜）・w848 訳す・要点を WebKit で押して知らせまで 順番待ち（21:24〜）・直近 …
 temoto: 手元：枠 1216：控えの預けの打ち直し（21:52）を見る・見込み 22:22
-reply: 2026-12-29 21:29:26 枠 1218：押しの自動の押し直し（push-mine.ps1）
-replyBody: The backup still hasn't gone through. The 21:22 run failed on a different problem, so I fixed the script again and its aut
+reply: 2026-12-29 21:29:45 枠 1218：押しの自動の押し直し（push-mine.ps1）
+replyBody: I didn't start helpers for the 21:27 request, for the same reasons as before, and I logged that with `sub-queue.js`: - **1
 wait: 1
