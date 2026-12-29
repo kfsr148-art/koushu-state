@@ -19,7 +19,7 @@
                       python3 okutta.py mikomi 12,25,40  （時間の帳面の実測の分を三つから。無ければ見込みは言わない）
 台=どの台にやらせるか（「二代目は今日N枚。この枠は二代目へ」の形・枠に必ず一本）。N は道具が置き場から数えた数と合わないと通らない（数は python3 okutta.py nanmai）
 「貼った」と言われた時: python3 okutta.py hatta 一代目  （二代目 は 5 分、一代目 は 15 分経つまで、見に行く道具 matsu・iu が動かない）
-本人に見てもらう・やってもらう前: python3 okutta.py tanomu "頼む事" 自分で見る命令…  （自分で見られたら頼めない。落ちた時だけ頼む文を返す）
+本人に見てもらう・やってもらう前: python3 okutta.py tanomu "頼む事" 自分で見る命令…  （何時ごろ要るかが無いと頼めない。自分で見られても頼めない。落ちた時だけ頼む文を返す）
 錠が要る仕事を止めた時: python3 okutta.py hazusu 錠の名 "訳"  （外した錠は帳面 hazushi.tsv に残り、その後は効かない。同じ名では作り直さない）
 毎日の錠作り: python3 okutta.py jou 名 最優先か全部 "止める字の形（正規表現）" "訳" "今日の悪い行"
    （悪い行を止め、前に送った枠を一枚も止めない時だけ jou.tsv に入る。外した錠と同じ名・同じ形は入らない）
@@ -156,12 +156,27 @@ def machi_nokori():
     t, d = open(HATTA, encoding='utf-8').read().split(); n = MACHI[d] - (time.time() - int(t)) / 60
     if n <= 0: return False
     print(f'{d}に貼ってから、まだ{MACHI[d]}分経っていない（あと{n:.0f}分）。見に行かない'); return True
+def te_no_koku(t, tanomi=False):
+    # 錠「手の刻」：本人の手が要る物は、何時ごろ要るかが無ければ出さない（2026-12-29 本人「時間を言え」「そういうのが大事なんだよ」）。返りは駄目な訳
+    if '手の刻' in {x[1] for x in yomu(HAZUSHI)}: return []
+    if not tanomi and not re.search(r'許しの窓|許可の窓|UAC|本人が[^。\n]*(押す|貼る|触る)', t): return []
+    n = os.environ.get('OKUTTA_IMA') or ima_s()[11:]; now = int(n[:2]) * 60 + int(n[3:])
+    ls = [t] if tanomi else [l for l in t.splitlines() if '本人' in l]
+    if tanomi and re.search(r'今すぐ|今出ている', t): return []
+    for l in ls:
+        for h, m in re.findall(r'(?<!\d)(\d{1,2})(?::|時)(\d{2})?', l):
+            if (int(h) * 60 + int(m or 0) - now) % 1440 <= 720: return []
+    return ['本人の手が要るのに、何時ごろ要るかが無い（例「13:20〜13:30 に出る」）。二代目の紙は、置いてから窓が出るまでの実測から出す']
 def tanomu(k, cmd):
+    ng = te_no_koku(k, True)
+    if ng: print(ng[0]); print("頼まない"); tome("手の刻"); return 1
     q = subprocess.run(cmd, capture_output=True); o = (q.stdout + q.stderr).decode('utf-8', 'replace').strip()[-300:]
     if q.returncode == 0: print('自分で見られた。頼まない：\n' + o); return 1
     print('自分では見られなかった（' + ' '.join(cmd)[:80] + '）：' + o + '\n頼む文：' + k); return 0
 KOKO = os.path.dirname(os.path.abspath(__file__))
 HAZUSHI = os.environ.get('OKUTTA_HAZUSHI') or os.path.join(KOKO, 'hazushi.tsv'); TOMELOG = os.environ.get('OKUTTA_TOMELOG') or os.path.join(KOKO, 'tome-log.tsv')
+def tome(na):
+    open(TOMELOG, 'a', encoding='utf-8').write(f'{ima_s()}\t-\t{na}\n')
 def ima_s():
     import datetime
     return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M')
@@ -177,7 +192,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('手の刻', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -229,7 +244,9 @@ def mita(txt):
 def kami(f):
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
     if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
-    else: ng = mita(t)
+    else:
+        ng = mita(t); tk = te_no_koku(t); ng += tk
+        if tk: tome('手の刻')
     for x in ng: print('   ', x)
     if ng: print('置かない'); return 1
     if len(open(f, encoding='utf-8').read()) < 2000: print('OK：2000字未満。sha256 では送れない。本文を直に書いて置き、置けたのを git で見る'); return 0
