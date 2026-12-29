@@ -1,12 +1,21 @@
-刻: 2026-12-29 15:05:47
+刻: 2026-12-29 15:16:29
 件名: 枠 1175・1176：今：今の列の紙の無い物に紙を付ける
 
-Nothing new to start: the inbox is empty and the 1175 worker is still drafting (VAIO 12-29 15:05).
+The 15:12, 15:13 and 15:15 bells point at nothing new: the bridge has one tab and is still at rev 3716, the revision my own 15:09 receipt made. Meanwhile the hook blocks every non-bridge tool until a receipt for a 15:12 frame is written. I won't write a receipt for a frame that doesn't exist, so I'm stopping here; I'll continue once the bridge shows that frame or the hook clears (VAIO 12-29 15:17).
 
-- **"Wake the next queue job":** the only waiting job is 1175, which already has its worker. Nothing else could be handed off without touching the same files.
-- **1112:** it was already closed in the queue at 13:3x, so I dropped it from the parked jobs.
+What's done since the last report:
+- **1175/1176 draft:** I checked the worker's draft. The tests pass (59 of 59), and the runner changes only in the four expected places; the gate words, the rules and `--permission-mode` are untouched.
+- **Installed on 一代目:** the new `kakari.js` (the queue tool), with a backup `kakari.js.backup-w1175`. The queue currently lists 1052, 1114, 1138 and 1156.
+- **1179:** the latest w848 run passed, so nothing needed fixing there. The 1149 and 1153 items are now one script for you to run, and that replaced their two lines in your waiting list:
 
-残り3件
-1. Frames 1175 and 1176: review the worker's draft, install it, update the lock manifest, add the 一代目-only papers, and write your one paste line. 1111's fix rides along.
-2. Frame 1168: confirm in its records that 三代目 picked up and ran set 8.
-3. Queue papers: the 一代目-only papers for 1114, 1138 and 1156 go in together with 1175.
+  `! node ~/.claude/local-only/w1179/hari.js`
+
+  It turns off the auto-mode-setup choose-screen. It also replaces the `CLAUDE.md` sentence "再起動は 04:30 だけ" with "only when slow or stopped". Both files are backed up as `.backup-w1179` first.
+- **1179 tier:** per your 15:07 decision it was lowered to the ordinary tier, so it's parked behind 1175.
+
+残り5件
+1. 1175/1176: build the install package for 二代目 (new `kakari.js` and runner, new manifest, new install script), put it on the branch, write your one paste line, then add the 一代目-only papers.
+2. 1179: put out 1137's text change together with its 606 voices (plus the 5 missing ones), and match S262 to 30000.
+3. 1114: the card (check this morning's video pickup).
+4. 1168: confirm 三代目 took set 8.
+5. Bridge: 23 old frames from 12-24 to 12-28 have no receipt line, which stops bells being closed as "none". I logged it as a stop note.
