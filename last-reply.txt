@@ -1,16 +1,14 @@
-刻: 2026-12-30 01:41:33
+刻: 2026-12-30 01:43:05
 件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-The 1221 auto-ring fix failed its second verifier check, so I've sent it back to the helper that wrote it. Separately, the second machine has a new sheet queued.
+The second auto-ring fix is now live, with a backup of the previous version at `stall-auto.js.bak-w1221c`.
+- **Old entries:** the next round re-files each frame once under the new rules, without sending notices.
+- **Times:** it only states times that come after the line was written.
 
-**Frame 1221:** the fix itself is in, and the live log since 01:19 has no wrong notices. Two problems remain:
-- **Old entries kept:** the script never re-checks a frame it has already filed. So frames 1192 and 1194 still show "needs your hand, around 11:57" on the panel, and 1216 still shows "around 23:25". Treat those three panel entries as wrong for now.
-- **Day-old times:** it reads a time written the previous day as later today. "Around 23:30" written on 12-29 would be announced as 22 hours from now.
+The helper's tests pass 32 of 32 and are saved this time.
+- **Expected after the re-file:** frames 1192 and 1194 hide until their dig runs. Frame 1216 still shows "needs your hand" but drops the "around 23:25".
+- **One known gap:** if a ledger file's modified time moves after a line is written, a day-old time could still be read as today.
 
-I asked the helper to re-file each frame once under the new rules without sending notices, and to only state times that come after the line was written. I also asked it to save a record of the passing test run, which was missing.
-
-**Second machine:** after one rejected push (the branch had moved, same as earlier), I pushed and queued `w1216-catfile-batch.md`. It's read-only: it looks up in the official git and .NET docs why `git cat-file --batch` can stall when another program drives it. That's the likely cause of the 1216 backup timeout. Its queue was down to 1 sheet and now has 2.
-
-Still running: the 1216 secret-check helper and the 1221 helper. The inbox is clear.
+On the next round I'll check that the re-file happened, then run the verifier a third time.
 
 Remaining: 10, unchanged.
