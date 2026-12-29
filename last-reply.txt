@@ -1,16 +1,19 @@
-刻: 2026-12-30 04:10:03
+刻: 2026-12-30 04:11:04
 件名: 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる Stop の錠（写しで試し・貼る一行は 1191 と一つ）
 
-I'm leaving frame 1193's card and frame 1192's reading step until after the 04:30 restart.
+I didn't start the helper the Stop hook asked for. The guard against long jobs before the 04:30 restart already turned it down, and I don't re-send a refused call. I wrote that reason into the ledgers for frames 1192 and 1193 instead. `sub-queue.js` shows nothing queued, so there was no `handled` id to close.
 
-**State: waiting for the 04:30 restart (VAIO about 04:10)**
+**State: waiting for the 04:30 restart (VAIO about 04:12)**
 
-- **Frame 1192** (dig with three phrases and have 二代目 pick): the step "look at the 3 chosen lists" is next. The papers went out to 二代目 as `w9194-yomu-*` (split into 300-item sheets by frame 1226). Results are still coming in, and sheets 26 and 27 haven't been read yet. I tried to hand this step to a helper (hataraki-1, opus), but a guard blocked it: no long helpers in the 30 minutes before the 04:30 restart. I parked the frame, so it comes back at 05:08.
-- **Frame 1193** (guard lock `onFailure` block, and a Stop lock that sends back "全件" claims with no count): all the work steps are done and only the card is left. The dry run of `card-out` came out right. The real card needs the verifier (uradori) first, because this kind of change always gets checked, and the same guard blocked the verifier until after 04:30.
-- **Your action (unchanged):** in this chat, type `! node ~/.claude/local-only/w1179/hari.js`. The same line covers frames 1179, 1191 and 1193.
-- I marked the inbox line from the cut conversation `[x]`.
+- **Frame 1192:** the next step is reading the lists 二代目 chose. The helper (hataraki-1, opus) starts after 04:30.
+- **Frame 1193:** all the work is done and only the card is left. After 04:30 I'll call the verifier (uradori), then send the card with `card-out --ura`.
+- **The 04:09 "start the next waiting job" line** (frames 1192, 1194, 1216, 1223, 1224, 1225, 1226): it needs helpers too, so it also waits until after 04:30.
+
+The three inbox lines aren't done, so they stay `[ ]`.
+
+**Your action (unchanged):** in this chat, type `! node ~/.claude/local-only/w1179/hari.js`. It covers frames 1179, 1191 and 1193.
 
 残り3件
-1. Frame 1193: after 04:30, call the verifier, then send `card-out --ura`.
-2. Frame 1192: after 04:30, hand the chosen-lists step to the helper, then write the card.
-3. Frame 1194 and the other 11 queued jobs: take them in order.
+1. Frame 1193: after 04:30, verifier, then send the card.
+2. Frame 1192: after 04:30, start the helper for the chosen-lists step, then write the card.
+3. Frames 1194, 1216, 1223, 1224, 1225 and 1226: after 04:30, hand the ones that don't touch the same files to helpers.
