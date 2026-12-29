@@ -1,8 +1,8 @@
-刻: 2026-12-29 23:49:46
+刻: 2026-12-29 23:50:11
 件名: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
 
-Nothing has moved since my last update. Dig run 1 is still going, and run 2 starts when it finishes, about 00:55.
+The helper nudge still repeats every 5 minutes for frames 1192, 1216 and 1223. Each frame's ledger records why it needs no helper, but the watcher doesn't read those notes. The "handled" command doesn't work either, because the queue it marks is empty. I've logged this as a gap in tomari, with two possible fixes:
+- have the watcher count the ledger's "no helper, because…" lines;
+- let the "handled" command take a frame number.
 
-The 23:48 helper nudge was a third repeat of the same three frames: 1192, 1216 and 1223. The reasons are unchanged and are now noted in all three ledgers, so I checked it off. The step-time hook flagged the 1223 waiting step for running over 10 minutes. I recorded that it can't be split, because the frame says the runs must not overlap, so they go one at a time.
-
-The inbox is clear. Remaining: 9, including my open question about frame 1216's backup commit.
+Nothing else has changed. Dig run 1 is still going, and run 2 starts when it finishes, around 00:55. Remaining: 9, including my open question about frame 1216's backup commit.
