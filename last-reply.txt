@@ -1,10 +1,10 @@
-刻: 2026-12-30 00:53:29
+刻: 2026-12-30 00:59:33
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-I checked off the 00:52 helper nudge without starting any helpers, and recorded why. None of the four frames it named has work a helper could take:
+Nothing new happened. I checked off the 00:58 helper nudge without starting a helper, and recorded why:
+- **Frame 1194:** its reading sheets only go out for dig runs that find something new, so there's nothing to write until 「嘘 hallucination」 finishes, around 01:50.
+- **Frames 1193, 1223 and 1224:** the same reasons I recorded at 00:53.
 
-- **1193:** the official pages confirmed `hari.js` and `zenken-stop.js` need no changes. What's left is your one run of `hari.js`.
-- **1223 and 1224:** I already know what they touch, and the dig runs go one at a time.
-- **1225:** the queue fix is installed and the two frames are moved up. What's left is checking at 01:10 that the second machine takes the sheets, and preparing its own `kakari.js` update.
+The step timer flagged frame 1225's wait, which has been open more than 10 minutes. I logged that it can't be split: it's waiting on the second machine, with a check set for 01:10.
 
 Remaining: 10, unchanged, including my question about frame 1216's backup commit.
