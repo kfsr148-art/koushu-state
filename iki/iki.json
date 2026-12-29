@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-29T22:47:32+09:00",
-    "free_mb":  8600,
+    "t":  "2026-12-29T22:50:32+09:00",
+    "free_mb":  8540,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  4760,
     "paper":  null,
-    "last_skip":  "2026-12-29 22:47:30 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2026-12-29 22:50:29 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-29 22:47:28 gh list kekka begin (cut after 240 s)",
-                     "2026-12-29 22:47:29 gh list kekka done (exit 0)",
-                     "2026-12-29 22:47:30 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2026-12-29 22:47:30 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2026-12-29 22:47:30 gh read iki/yasumi-ni.json fell: exit 1, free 8602MB, err: gh: Not Found (HTTP 404)"
+                     "2026-12-29 22:50:28 gh list kekka begin (cut after 240 s)",
+                     "2026-12-29 22:50:29 gh list kekka done (exit 0)",
+                     "2026-12-29 22:50:29 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2026-12-29 22:50:30 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2026-12-29 22:50:30 gh read iki/yasumi-ni.json fell: exit 1, free 8543MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-c1",
@@ -19,7 +19,7 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  2,
-    "matsu":  5,
+    "matsu":  6,
     "omosa":  {
                   "stage":  "list",
                   "gap_s":  7,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1899,
-    "lap":  "mem=257 loop=272 tail=366 lock=368 log=382 rc=1899",
+    "ms":  1802,
+    "lap":  "mem=249 loop=263 tail=363 lock=365 log=382 rc=1802",
     "win_busy":  false,
     "win_at":  1798551308,
     "yasumi":  false,
@@ -46,10 +46,10 @@
     "floor":  {
                   "floor":  4,
                   "run":  4,
-                  "m":  5
+                  "m":  6
               },
     "mita":  {
-                 "ichi":  1798551821,
+                 "ichi":  1798552103,
                  "san":  1798551008
              }
 }
