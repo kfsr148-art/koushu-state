@@ -1,10 +1,13 @@
-刻: 2026-12-29 21:39:05
-件名: 枠 1218：押しの自動の押し直し（push-mine.ps1）
+刻: 2026-12-29 21:47:29
+件名: 枠 1191：denyInsteadOfPrompting の貼る一行を用意（二台・優先）
 
-The watcher asked a fourth time (21:38) for helpers on 1191, 1193 and 1194. I still haven't started them, and I logged the same reasons with `sub-queue.js`:
+I'm waiting for the verifier to finish before posting the card.
 
-- **1191:** it's the change to the `settings.json` copy, which needs you to paste one line.
-- **1193:** it's waiting for machine 2's answer.
-- **1194:** its reading paper needs dig 2's `runId`, and dig 2 is still running (5 of 13 jobs done).
+**State:** working (frame 1191, card step 5/5)
+- This machine is on Claude Code 2.1.358, above the 2.1.319 minimum. I ran `hari.js` twice against a copy of the settings. Both times `denyInsteadOfPrompting` was set to true, auto mode stayed on and the allow list was unchanged. On the second run every change reported "already in".
+- The tool survey is done: only deep-research uses the question tool, nothing uses the planning tool, and the parked-items list (oita-ichiran) can take those questions instead.
+- I asked the second machine's window for its version, but that channel doesn't report back. The second machine has no `hari.js`, so I added a line to the parked list for you to set the flag by hand there.
 
-Starting helpers now would have nothing to do. Waits are registered for the 21:52 backup retry (1216) and for dig 2, and either one will wake me.
+Remaining: 2
+1. Post the card once the verifier reports (it needs that check first).
+2. On the second machine: check `claude --version`, and if it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json` (waiting on you).
