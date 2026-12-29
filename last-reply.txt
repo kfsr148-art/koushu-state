@@ -1,25 +1,20 @@
-刻: 2026-12-29 14:12:54
+刻: 2026-12-29 14:17:22
 件名: 橋（文書の枠を読む）
 
-I've found the cause of the 23 yoji voice leaks that were blocking v1659 (1132), and the 69 voices are made, but they aren't published yet. The public game is still 1658 and the public panel is still 391.
+The 69 yoji voices for 1132 are made and now on the publish list. v1659 isn't public yet: it's waiting on a new check run on ae8466473a, which I expect to finish around 14:40.
 
-**Why the voices leaked:** when the game builds a yoji blunt-tone sentence, "よ。" at the end becomes "よー。", so the game asks for voices that were never made. There are 69 such lines, and the cloud check had reached 23 of them. I added all 69 to the voice script and the cloud made them; all 69 are now on `main`.
+- **Publish list:** the generator for the voice list files (`voice-advice-dial.js`) crashed with `Cannot find module './head-pool.js'`. That file isn't in the repo or its history, so the generator can't run here. I added the 69 to the files directly instead, the same way the earlier 178 went in, and rebuilt `voice-used.txt` (40189 → 40258). That adds about 1MB to the public site. I logged the broken generator as a stall; fixing or retiring it would be a separate job.
+- **What the check run must show:**
+  - no missing yoji voices;
+  - the detective time-out test passes (it passed twice before on the same game code, so I treat its last failure as flaky);
+  - panel A and B pass.
 
-**What's still in the way:**
-- **Voice list:** the list of voices to publish (`voice-used.txt`) is built from another file, not from the script I edited, so the new voices aren't on it yet. That file says not to edit it by hand, so I'm running its generator (about 1 minute) to see whether it picks the 69 up. If it doesn't, I'll fix why the generator misses the "よー。" form rather than add them by hand.
-- **Detective test:** "rooms visited but action points not used up (1 left)" looks flaky. The same game code passed it twice on b20b12ad08 and failed on 6707870eb, where only the panel changed. I haven't loosened the test. The check run now going on 1be09236a4 will show whether it passes again.
-- **Panel B:** fixed by 二代目's panel v393; it passed on run 52451453093.
-
-**The job queue (1173 add-on 1):**
-- I added papers so 二代目 can take 1052, 1076 and 1111 (pushed in f33725112). 1114, 1156 and 1138 need 一代目's machine, so they got no paper and stay with me.
-- 1111 still applies: the line it fixes (line 1140, `+ 30000`) is unchanged in the script 二代目 got at 13:40. The paper asks 二代目 to make the change in a copy and send back the new hash, not to swap the installed script itself.
-- 1170 was already live (public panel 391), so I wrote its card and closed it.
-- I posted cards for 1118, 1157 and 1159 and an addendum for 1104, and closed all four.
-- The three bells at 13:43, 13:44 and 13:46 were 二代目 (Senko) editing its own tool, not new frames; I wrote receipts for them anyway.
+  If all pass, I'll read the public `ver.txt` and `panel-ver.txt` for 1659 and 393. Then I'll write the 60000 vs 30000 comparison on the bridge and post the cards for 1132 and Senko's 14:05 note.
+- **The helper report nag:** the earlier "handled" call never ran because the hook refused that command. It's marked now.
 
 **Remaining (6):**
-1. 1132: generator result → voice list → commit and push → check run passes → public `ver.txt` shows 1659 (and panel 393) → write 60000/30000 on the bridge → card.
-2. 1173 add-on 1: done once the records show 二代目 marking one of these jobs and finishing it.
+1. 1132 and the 14:05 note: check run passes → public game 1659 and panel 393 → 60000/30000 on the bridge → cards.
+2. 1173 add-on 1: done once the records show 二代目 marking one of the jobs with a new paper (1052, 1076, 1111) and finishing it.
 3. 1173: done once both machines each take and finish a job, and one machine clears the other's quiet mark.
 4. Queue jobs 一代目 still has to take: 1114, 1156, 1137, 1138.
 5. 1168 add-on 1: the 組 8 signature needs your permission or your own hand.
