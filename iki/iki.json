@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-29T20:02:34+09:00",
-    "free_mb":  8851,
+    "t":  "2026-12-29T20:05:34+09:00",
+    "free_mb":  8854,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  4760,
     "paper":  null,
-    "last_skip":  "2026-12-29 20:02:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2026-12-29 20:05:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-29 20:02:30 gh list kekka begin (cut after 240 s)",
-                     "2026-12-29 20:02:31 gh list kekka done (exit 0)",
-                     "2026-12-29 20:02:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2026-12-29 20:02:32 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2026-12-29 20:02:32 gh read iki/yasumi-ni.json fell: exit 1, free 8853MB, err: gh: Not Found (HTTP 404)"
+                     "2026-12-29 20:05:30 gh list kekka begin (cut after 240 s)",
+                     "2026-12-29 20:05:31 gh list kekka done (exit 0)",
+                     "2026-12-29 20:05:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2026-12-29 20:05:32 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2026-12-29 20:05:32 gh read iki/yasumi-ni.json fell: exit 1, free 8858MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-c1",
@@ -19,13 +19,13 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  2,
-    "matsu":  6,
+    "matsu":  5,
     "omosa":  {
                   "stage":  "list",
                   "gap_s":  9,
                   "late_s":  null,
-                  "last_run_wall_s":  783,
-                  "last_run_sw_s":  783
+                  "last_run_wall_s":  130,
+                  "last_run_sw_s":  130
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1860,
-    "lap":  "mem=245 loop=261 tail=355 lock=356 log=373 rc=1860",
+    "ms":  1804,
+    "lap":  "mem=273 loop=290 tail=388 lock=390 log=404 rc=1804",
     "win_busy":  false,
     "win_at":  1798540508,
     "yasumi":  false,
@@ -46,10 +46,10 @@
     "floor":  {
                   "floor":  4,
                   "run":  4,
-                  "m":  6
+                  "m":  5
               },
     "mita":  {
-                 "ichi":  1798542069,
-                 "san":  1798540207
+                 "ichi":  1798542257,
+                 "san":  1798542008
              }
 }
