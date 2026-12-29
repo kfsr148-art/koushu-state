@@ -232,7 +232,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('手の刻', '版', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -281,6 +281,23 @@ def mita(txt):
             if m > MITA_FUN: ng.append(f'{b}:{f} は {m} 分前の物（{MITA_FUN} 分まで）'); continue
             yoi += 1
     return ng if yoi or ng else ['見た物が無い']
+HANDAN = os.environ.get('OKUTTA_HANDAN') or '/tmp/t3/Desktop/mahjong/koushu-handan'
+def kensa(t):   # 錠「検」（12-29 20:47 本人・優先）：画面を動かす紙は、動かす物を見ている検査（panel-check.js）を数えて、一緒に合わせると書く
+    #   動かす物＝「動：」の行の、釦や箱の id と画面の字（、区切り）。その字が載っている検査の行を、本物の main から数える
+    r = subprocess.run(['git', '-C', HANDAN, 'show', 'origin/main:panel-check.js'], capture_output=True)
+    if r.returncode: return None, []
+    m = re.search(r'^[-・ ]*動[：:](.*)$', t, re.M); na = [x.strip(' 　`。「」') for x in re.split(r'[、,]', m[1])] if m else []
+    ls = r.stdout.decode('utf-8', 'replace').splitlines()
+    return [x for x in na if x], [(i + 1, l) for i, l in enumerate(ls) if any(x and x in l for x in na) and not re.match(r'\s*(/\*|//|\*)', l)]
+def ken(t):
+    if not re.search(r'push-mine|公開の|押し直', t) or not re.search(r'panel\.html|parts/panel|パネル|panel-core', t): return []
+    na, hit = kensa(t)
+    if na is None: return ['検査の本物（koushu-handan の origin/main）が読めない。読めてから置く']
+    if not na: return ['画面で動かす・消す・替える物が書いていない。「動：id・画面の字、…」の一行を足す（画面を変えない紙は「動：無し」）']
+    if na[0].startswith('無し'): return []
+    m = re.search(r'^[-・ ]*検[：:].*?(\d+) ?か所', t, re.M)
+    if not m or int(m[1]) != len(hit): return [f'動かす物を見ている検査は {len(hit)} か所（panel-check.js の {"・".join(str(i) for i, _ in hit[:40])} 行）。読んでから「検：… {len(hit)} か所」と、合わせ方を書く']
+    return []
 def han(t):   # 錠「版」（12-29 20:20 本人・優先）：公開に出す紙は、版の番号を上げると書いてあるか。pre-commit は panel.html・koushu-handan.html を入れる commit に版の上げを求める
     if not re.search(r'push-mine|公開の|押し直', t) or not re.search(r'panel\.html|parts/panel|パネル|panel-core|koushu-handan\.html|本体', t): return []
     ng = []; t = re.sub(r'「[^」\n]*」', '', t)   # 引いた字（前の紙の言葉）は見ない
@@ -291,7 +308,8 @@ def kami(f):
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
     if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
     else:
-        ng = mita(t); tk = te_no_koku(t); hn = han(t); ng += tk + hn
+        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); ng += tk + hn + kn
+        if kn: tome('検')
         if hn: tome('版')
         if tk: tome('手の刻')
     for x in ng: print('   ', x)
