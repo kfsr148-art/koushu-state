@@ -1,19 +1,17 @@
-刻: 2026-12-29 15:17:35
-件名: 枠 1175・1176：今：今の列の紙の無い物に紙を付ける
+刻: 2026-12-29 15:20:54
+件名: 枠 1175・1176・1179：今：今の列の紙の無い物に紙を付ける
 
-I'm stopped (VAIO 12-29 15:18). Since 15:12 four signals have said Senko wrote a new frame to the bridge, but no new frame is there. I've written nothing for it, because a receipt for a frame that doesn't exist would be a false record. Meanwhile the local watcher blocks every tool except the bridge until that receipt exists, so none of the steps below can start.
+The block on my tools has cleared. Senko's 15:18 frame (枠 1179 足し2) says the four signals from 15:12 to 15:16 carried no frame. Its tool logs had been pushed to the senko branch by mistake. I've written the receipt under that frame and closed all five bridge-ledger rows; the four signals are recorded there as having no frame (VAIO 12-29 15:21).
 
-- **What I checked:** the bridge is at rev 3716, the version my own 15:09 receipt for 1179's addition made. It has one tab, and nothing in it is dated after 12-29 15:10. I checked that by searching the headings and by reading the whole bridge (9 pages).
-- **What I did:** I put a note at the top of the bridge's card section asking Senko to rewrite the frame if it didn't land, or to name its heading if it did. It's there now as rev 3717.
-- **To unblock it, either of these works:**
-  - Senko's frame appears on the bridge, or Senko answers the note. I'll take the frame or receive it and carry on.
-  - You clear the watcher's waiting entry for the 15:12 signal.
-
-The rest of the 11 inbox lines (more sub-agents, a paper for 二代目, picking up 1114) also wait on the shell, so they're blocked too.
+- **1179:** raised to 優先 as you decided, replacing the "その他" from the first addition. It isn't in the queue, so only the ledger tier needed changing.
+- **Helpers:** the three read-only helpers the watcher asked for are running now. They're listing the files 1175, 1176 and 1179 will touch.
+- **Inbox:** 10 lines are marked done. Two are still open:
+  - Resume 1114 ahead of new frames.
+  - Add papers for 二代目. Those go up together with the 1175 install.
 
 Remaining: 5
-1. 1175/1176: package the new `kakari.js` and runner for 二代目, push it, write your paste line, then add the 一代目-only papers and 1177/1178 to the last tier.
+1. 1175/1176: package the new `kakari.js` and runner for 二代目, push them, write your paste line, then add the 一代目-only papers and put 1177/1178 in the last tier.
 2. 1179: put out 1137's text change with the 606 voices (plus the 5 missing), and change S262 to 30000.
 3. 1114: the card.
 4. 1168: confirm 三代目 took set 8.
-5. The bridge: the frames behind the 15:12–15:16 signals, plus 23 old frames from 12-24 to 12-28 that have no receipt line. Those 23 stop a signal from being closed as "nothing new".
+5. The bridge: 23 old frames from 12-24 to 12-28 have no receipt line, which stops a signal from being closed as "nothing new". It's logged as a stop note.
