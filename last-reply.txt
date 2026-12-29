@@ -1,23 +1,10 @@
-刻: 2026-12-29 19:17:53
-件名: 枠 1197：受け口に keshi <枠>（鳴らし直すの一覧から job-steps/keshi/ へ移す）
+刻: 2026-12-29 19:43:07
+件名: 枠 1200（足し1 込み）：受け口に yasumi2・nidaimeView に yasumi と iki.mita
 
-The same hand-off line came again at 19:17 for the same four frames. I closed it with the same reasons as at 19:11, which are already written in each frame's ledger. The inbox is empty.
+確かめられない
 
-None of the four has editing a helper could take:
+元を読む前に PC の hook に止められ、本体 v1659・stable v1516・枠 1197・下請けや雲の時刻は、どれも元と照らせていません。橋の合図（19:36:06）の受領を先に書けという止めですが、この確認用の窓で書くと本窓が受けた扱いになりかねないので、書かず、回り道もしていません。
+字の中の計算は合っています（0/5＋32/33＝32/38、19:09＋69分＝20:18、順番待ちの合図は4行で4件）。ただし、これは事実の裏づけではありません。
+本窓で受領が済んでから同じ頼みを出し直せば、調べられます。受信箱の未処理4件にも手を付けていません。
 
-- **1191 and 1193:** the copy tests and scripts are done, and they're waiting on machine 2's answers.
-- **1192 and 1194:** they're waiting on the cloud search (round 2 of 12), then on machine 2's reading.
-
-残り7件
-1. Sign-in (your hands, before 12-30): run `! claude auth login` in this chat. Also check whether machine 2 shows the same warning.
-2. 1179 + 1191 + 1193 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat. It backs up `settings.json` and `CLAUDE.md`, then:
-   - turns off the picker screen;
-   - refuses permission prompts instead of stopping;
-   - makes the push and key guard block when it breaks;
-   - adds the "N of N" Stop hook;
-   - replaces the 04:30-only restart sentence in `CLAUDE.md`.
-3. 1192 and 1194: run searches 2 to 6 one at a time, then hand machine 2 the six reading papers.
-4. 1193: when machine 2 answers `w1193-ni-jou`, write machine 2's line. The line for 1191 is already written; 1193 still needs that answer. Then post the 1191 and 1193 cards.
-5. 1190: confirm more than 6 summaries show up in `yoten.md`.
-6. 1057 (your hands): the real crash test. 1115 and 1118 (your hands, optional): the iPhone checks.
-7. 1171 (on hold), and the 23 older frames with no receipt from 12-24 to 12-28.
+元（未読）：https://kfsr148-art.github.io/koushu-state/vaio-snap.md
