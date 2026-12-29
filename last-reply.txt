@@ -1,6 +1,16 @@
-刻: 2026-12-30 02:45:01
+刻: 2026-12-30 02:46:53
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-That inbox line was another helper nudge. The 1216 and 1221 verifiers are both running, and the other frames are waiting on the dig run or your pastes, so I recorded why and cleared it.
+Frame 1221's seventh check failed on two new issues, and both are back with the helper:
+- **Never re-checked:** once a frame's "needs your hand" notice has gone out, it is never re-filed. So the label stays after you've done the thing. Frames 1192 and 1194 also still carry "notice sent" marks from the earlier wrong notices.
+- **Stale notice:** the 1225 notice you got points at the old `w1225` paste line. Use the `w1226` line from your parked list.
+
+The 02:44 re-check went cleanly: 1192, 1194 and 1223 are hidden until 03:14, with no wrong times or notices.
+
+**Parked list:** I took off the old frame 1216 question about the `.bak` copies, since you answered it and the backup has pushed. There's a backup of the list at `oita-ichiran.md.bak-w1216-done`.
+
+**Budget:** frame 1226 is over its usage budget: the estimate was 0.6% and the limit 1.5%. Its remaining steps wait on your paste, so it won't use more until then.
+
+Still running: the 1216 verifier and the 1221 fix.
 
 Remaining: 12, unchanged.
