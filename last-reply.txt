@@ -1,10 +1,13 @@
-刻: 2026-12-30 07:36:56
+刻: 2026-12-30 07:38:47
 件名: 枠 1229：今：札
 
-I've marked the 枠 1229 card step as waiting on the panel check that is running in the background. When the check finishes, the step will reopen on its own and I'll go on to the commit and push.
+I started a third helper, read-only, on two steps that can only be checked in the records. For 枠 1225: did the second generation (二代目) actually pick up the three sheets it couldn't take before? For 枠 1226: did it ever take two sheets from the same job at once? Neither touches the mining or panel files, so it doesn't clash with the other work.
+
+The panel quick checks on v411 are still running.
 
 残り:
 1. 枠 1229: check result, then commit, push, confirm the published version, re-run the check, write the card
-2. 枠 1194: take in the helper's result (it's still running)
-3. 枠 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
-4. 枠 1216 and 1225: put the helpers' results on the cards
+2. 枠 1194: take in the helper's result
+3. 枠 1225 and 1226: read the helper's findings from the records, then write the cards
+4. 枠 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
+5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
