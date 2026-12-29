@@ -1,9 +1,8 @@
-刻: 2026-12-29 23:45:30
+刻: 2026-12-29 23:49:46
 件名: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
 
-I added a line for the 23:42 nudge to the ledgers of frames 1192, 1216 and 1223. It names the same three frames as the 23:37 nudge, and the reasons haven't changed:
-- **Frame 1192:** it can't move until dig run 1 finishes.
-- **Frame 1216:** the faster backup check is installed. It's waiting on your answer about the backup commit.
-- **Frame 1223:** it already knows what it touches.
+Nothing has moved since my last update. Dig run 1 is still going, and run 2 starts when it finishes, about 00:55.
 
-Dig run 1 is still going, and run 2 starts when it finishes, around 00:55. Remaining: 9, unchanged.
+The 23:48 helper nudge was a third repeat of the same three frames: 1192, 1216 and 1223. The reasons are unchanged and are now noted in all three ledgers, so I checked it off. The step-time hook flagged the 1223 waiting step for running over 10 minutes. I recorded that it can't be split, because the frame says the runs must not overlap, so they go one at a time.
+
+The inbox is clear. Remaining: 9, including my open question about frame 1216's backup commit.
