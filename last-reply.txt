@@ -1,13 +1,17 @@
-刻: 2026-12-29 14:44:05
-件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
+刻: 2026-12-29 14:55:17
+件名: 枠 1175（12-29 14:48 センコ）：列の仕事に紙が必ず付き、途中の続きも自動で列に戻る
 
-v1659 of the game (本体) and panel 393 are now public. I wrote cards on the bridge for both frame 1132 and the 14:05 letter (VAIO 12-29 14:43).
+Frame 1175 is in progress: a worker is drafting the code changes, and the rest waits on its return (VAIO 12-29 14:55).
 
-- **Check:** the cloud check on the commit with the 69 added yoji "よー。" voices (ae8466473a) passed every job. That includes the voice-leak check for all 9 speakers, honta, panels A and B, and the deploy.
-- **Public:** at 14:37:01, with a random query string, `ver.txt` read 1659 and `panel-ver.txt` read 393.
-- **60000 / 30000:** the game uses 30000 non-dealer (子) moves, per the game text and the original record. S262 drops 子 and keeps 60000, so the two numbers differ, and I wrote both on the bridge. The S262 wording comes from this morning's reading; I didn't reread it this time.
-- **The 14:05 letter's two failures:** the yoji voice leak is fixed by the 69 added voices. The 探偵編 regression failure went away on the next run with nothing changed, so I treated it as flakiness. I didn't fix it, didn't loosen any check, and don't know its cause.
+- **Frame 1175 (priority):** rule: every queue entry needs a paper, and half-done work goes back in the queue by itself. A worker (opus) is drafting changes to `kakari.js` and 二代目's runner in `local-only/w1175/shita/` and testing them on fake data. Nothing real is touched.
+  - The draft refuses queue entries with no paper.
+  - It adds a command that writes the remainder as a new paper and requeues the job, stopping after 3 half-done returns in a row.
+  - It marks some jobs as 一代目-only so 二代目 skips them.
+  - It also carries the 1111 one-line fix.
+- **ireru13 withdrawn:** 二代目 has been running a different runner (w1168-jou) since 13:40, not the w1151 one I built ireru13 against. I marked the paper as withdrawn on the branch and removed its paste line from your waiting list, so you don't need to paste anything for it. The 1111 fix now goes in with 1175.
+- **二代目's papers:** I added two read-only papers, asking 二代目 to find why ⑯ and the 探偵編 check each failed once. I also marked 1132 done in the queue.
 
-残り2件
-1. Frame 1111: paste 「枝 nidaime の根の ireru13.md を読んで、段 0 から順にして」 into 二代目's window. It is listed in `oita-ichiran.md`.
-2. Inbox: add papers for 二代目 (2 lines, 14:20 and 14:37).
+残り3件
+1. Frame 1175: review the worker's draft, install it on 一代目, update the lock manifest, add 一代目-only papers for 1114, 1138 and 1156, and write the one line for you to paste into 二代目's window.
+2. Frame 1111: waiting on 1175.
+3. Frame 1112: still parked (the inbox nudge to pick it up).
