@@ -205,16 +205,20 @@
    "sys": 0,
    "seq": 14,
    "at": 1798515445,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798527770
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
-    "w1138-ichidai.md"
+    "w1138-ichidai.md",
+    "w1138-ichidai-tsuzuki-1.md"
    ],
-   "ichidaiDake": 1
+   "ichidaiDake": 1,
+   "tochuu": {
+    "n": 1,
+    "at": 1798527806,
+    "by": "nidaime",
+    "kami": "w1138-ichidai-tsuzuki-1.md"
+   }
   },
   {
    "waku": "1156",
@@ -480,6 +484,13 @@
    "at": 1798527797,
    "ji": "tochuu",
    "waku": "1156",
+   "by": "nidaime",
+   "n": 1
+  },
+  {
+   "at": 1798527806,
+   "ji": "tochuu",
+   "waku": "1138",
    "by": "nidaime",
    "n": 1
   }
