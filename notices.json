@@ -1,6 +1,13 @@
 [
     {
         "title":  "🪟 入力欄の止まりを送り直した",
+        "time":  1798559118,
+        "message":  "入力欄の止まりを送り直した\n窓は手番が閉じたまま（合図 Stop）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。\n入力欄の字：\u000f\u000fシ、.gitignore に足して控えを作り直して\n送りの答え：sent 2 pid=6204",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "🪟 入力欄の止まりを送り直した",
         "time":  1798557679,
         "message":  "入力欄の止まりを送り直した\n窓は手番が閉じたまま（合図 idle_prompt）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。\n入力欄の字：\u000fシ、.gitignore に足して控えを作り直して\n送りの答え：sent 2 pid=6204",
         "eid":  "",
@@ -269,13 +276,6 @@
         "title":  "🪟 止まっとるかも：枠 1147〜1168・1169：再起動の仕組みの線を60%にし、一つの止まりで二度かけない・始まり 14:44・窓が出した見込み 07:56 を 70分過ぎた",
         "time":  1798502781,
         "message":  "止まっとるかも：枠 1147〜1168・1169：再起動の仕組みの線を60%にし、一つの止まりで二度かけない・始まり 14:44・窓が出した見込み 07:56 を 70分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🔁 直しの溜まり場の知らせ（三度目 0・片方だけ 6）",
-        "time":  1798499298,
-        "message":  "\n一緒に変わる組の片方だけ変わった直し（直近3日）：6 件。先頭：\n・v1655 serifu-adv.txt の版の行を v1655 に（v1655 の commit （74b5b2397）：serifu-adv.txt は変わったが serifu.txt は変わっていない（いつもは 98%）\n・v1655 serifu-adv.txt の版の行を v1655 に（v1655 の commit （74b5b2397）：serifu-adv.txt は変わったが koushu-handan.html は変わっていない（いつもは 98%）\n・v1655 serifu-adv.txt の版の行を v1655 に（v1655 の commit （74b5b2397）：serifu-adv.txt は変わったが ver.txt は変わっていない（いつもは 95%）\n・v1655 探偵の帳面：犯人が置いた偽の物証・帳面の端のネルソンと座礁の幕（枠 1133・足し8。v（9d778c280）：serifu.txt は変わったが serifu-adv.txt は変わっていない（いつもは 98%）\n・v1655 探偵の帳面：犯人が置いた偽の物証・帳面の端のネルソンと座礁の幕（枠 1133・足し8。v（9d778c280）：ver.txt は変わったが serifu-adv.txt は変わっていない（いつもは 84%）\n・v1655 探偵の帳面：犯人が置いた偽の物証・帳面の端のネルソンと座礁の幕（枠 1133・足し8。v（9d778c280）：koushu-handan.html は変わったが serifu-adv.txt は変わっていない（いつもは 83%）\n\n先に読む一枚：serifu.txt＝docs/buhin/serifu-futatsu.md／serifu-adv.txt＝docs/buhin/serifu-futatsu.md\n\n一覧は senko/hotspots.md と senko/cochange.md。",
         "eid":  "",
         "pushedAt":  0
     },
