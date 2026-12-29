@@ -1,14 +1,12 @@
-刻: 2026-12-30 02:21:47
+刻: 2026-12-30 02:22:57
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-The fifth check of frame 1221 failed on one remaining bug, though every condition passed on the live list:
-- **Re-filing works:** frame 1223 is now marked as waiting on its cloud run, and 1192 and 1194 as waiting on their dig runs.
-- **Clean:** no wrong times, no wrong "needs your hand", and no notices were sent during the re-filing.
+I've started a fourth helper for frame 1226's step-to-sheet tool:
+- **What it does:** takes a frame's steps and turns everything except first-machine-only work into second-machine sheets.
+- **Same file:** steps that touch the same file always share one sheet, so the two machines never edit the same file.
+- **Safe by default:** it only lists the sheets and queue commands until I say to write them.
+- **Where:** a separate folder, so it doesn't overlap the other helpers' work.
 
-**The one bug:** suppose the frame I'm working on gets re-filed as "needs your hand". When I move off it, its single notice to you is never sent. No frame is in that state now, so it hasn't happened yet. It's back with the helper, along with some text being cut off mid-word.
-
-**Left for later:** the panel also cuts long reasons at 80 characters, mid-word. I've kept that out of this fix, because changing the panel means a version bump.
-
-Still running: the 1221 fix, the 1216 backup fix and the 1226 second-machine bundle.
+Running now: the 1221 fix, the 1216 backup fix, the 1226 second-machine bundle and this tool. The inbox is clear.
 
 Remaining: 12, unchanged.
