@@ -1,14 +1,20 @@
-刻: 2026-12-30 01:43:05
+刻: 2026-12-30 01:44:49
 件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-The second auto-ring fix is now live, with a backup of the previous version at `stall-auto.js.bak-w1221c`.
-- **Old entries:** the next round re-files each frame once under the new rules, without sending notices.
-- **Times:** it only states times that come after the line was written.
+The auto-ring fix works on live data. At 01:43 it re-filed every frame once and sent no notices:
+- **1192 and 1194:** now shown as waiting for their dig runs, no longer as needing you.
+- **1221 and 1223:** filed as "reason unknown". That fits, since both are only waiting on work I'm already tracking.
 
-The helper's tests pass 32 of 32 and are saved this time.
-- **Expected after the re-file:** frames 1192 and 1194 hide until their dig runs. Frame 1216 still shows "needs your hand" but drops the "around 23:25".
-- **One known gap:** if a ledger file's modified time moves after a line is written, a day-old time could still be read as today.
+The backup's next step, redoing the backup and checking the commit and push, waits on the helper fixing the secret-check timeout. I've registered a check for 05:10, just after the 05:00 run. If the helper reports back sooner, I'll install its fix and check then.
 
-On the next round I'll check that the re-file happened, then run the verifier a third time.
-
-Remaining: 10, unchanged.
+Remaining: 10
+1. Frame 1216: install the helper's fix, check that the 05:00 backup commits and pushes, then post the card.
+2. Frame 1221: run the verifier a third time, then post the card.
+3. Frame 1224: check around 01:50 whether 「嘘 hallucination」 found anything new, then post the card. The other ten words follow one at a time.
+4. Frame 1225 (needs you): paste the line from `~\.claude\local-only\w1225\jou\hari-ichigyou.txt` once in the second machine's window. I'll then queue a test sheet and post the card.
+5. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+6. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
+7. Frames 1192 and 1194: these finish once their dig runs, now under 1224, have gone through.
+8. Frame 1218: step 2 is still parked.
+9. Empty lock files in `~/.claude/.git`: deleting them is your call.
+10. Second machine: sheet `w1216-catfile-batch.md` is queued, and I'll read its result when it comes back.
