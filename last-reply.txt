@@ -1,6 +1,15 @@
-刻: 2026-12-30 03:12:31
+刻: 2026-12-30 03:14:58
 件名: 枠 1226：今：札
 
-The second machine is down to one queued sheet, but I didn't add any. The 22 reading sheets I have ready all belong to one frame, and its current runner closes a frame after the first sheet comes back. Queued now, only that first sheet would get read. I'll queue all 22 together after your 10:00 paste fixes the runner.
+Frame 1221's tenth check failed, and both problems are in the notices you actually received:
+- **Frame 1216's 03:08 notice:** each of its three items was cut to 12 characters. The lock-file item and what you're asked to decide got cut off.
+- **Frame 1225's 02:51 notice:** it still says "no set time", and nothing corrects it. The script compares only the item text, which hasn't changed, not the notice it sent.
 
-The inbox is clear. Remaining: 13, unchanged.
+The stored state behind the notices is now correct for 1216, 1225 and the other frames. Until the fix lands, go by the parked list for these two frames.
+
+I've sent the fix back to the helper, which will:
+- cut notice titles so each item keeps the action you need to take;
+- send a correction when the sent title differs, which fixes 1225 once;
+- stop cutting names mid-word.
+
+Remaining: 13, unchanged.
