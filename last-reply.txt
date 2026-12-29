@@ -1,6 +1,22 @@
-刻: 2026-12-30 03:53:09
+刻: 2026-12-30 03:57:47
 件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
 
-That inbox line was the same nudge to start more helpers. All 6 frames it lists are still waiting on the dig, the 05:00 backup, the 10:00 paste or the reading sheets, so I didn't start any. The frame 1194 helper is still running. The inbox is clear.
+"flaky incremental" brought 415 new items. Its two reading sheets, `w9194-yomu-26` and `w9194-yomu-27`, are pushed to the second machine's branch. That makes 24 reading sheets waiting for the queue after your 10:00 paste. The next word, "affected", started at 03:56. Counting it, 8 dig runs are left, and I check it around 05:00.
 
-Remaining: 12, unchanged.
+The frame 1194 helper made no sheets, because its three words haven't been dug yet. By the meaning of those words, they look like 「見積 estimation」, 「misunderstood」 and probably 「watchdog flapping」, all still waiting in the dig order. Their sheets will be placed as each dig finishes.
+
+All helpers are finished now.
+
+Remaining: 12
+1. Frame 1216: check the 05:00 backup at 05:15, then re-verify and post the card.
+2. Frame 1216 (needs your answer): should the daily backup also go through the secret gate, and what should happen to the two flagged lines?
+3. Frames 1225 and 1226 (needs you, around 10:00): one paste, which I'll post when the second machine's merged sheet comes back. After it I queue the 24 reading sheets, confirm two run at once and post both cards.
+4. Frame 1224: the "affected" dig is running, check around 05:00. 7 more words follow.
+5. Frame 1223: update its ledger to match the dig at that same check.
+6. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window. After that I confirm the guard and Stop hook took effect and post the card.
+7. Frames 1192 and 1194: their three words get their sheets as each dig finishes. Both finish after the reading sheets come back.
+8. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+9. Frame 1218: step 2 is still parked.
+10. The lock files in `~/.claude/.git` and the disabled `ClaudeW1216Test` task: deleting them is your call.
+11. Second machine: read the results of the `w1216-catfile-batch.md` and `w1216-yuusendo-yomi.md` sheets when they come back. Its new runner also has a gap: if one of a frame's sheets comes back half-done, the frame's "taken" mark is cleared even while its other sheets are still running.
+12. The panel cuts long reasons at 80 characters, mid-word. That's a panel change for later.
