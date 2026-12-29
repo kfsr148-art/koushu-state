@@ -1,5 +1,11 @@
 [
     {
+        "title":  "🪟 止まっとるかも：雲の走りが 41 分たっても終わりません（pcs385）",
+        "time":  1798338954,
+        "message":  "件名: v385 パネルの panel-check --static\n走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。",
+        "eid":  ""
+    },
+    {
         "title":  "🪟 止まっとるかも：枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）・始まり 16:21・窓が出した見込み 11:30 を 5分過ぎた",
         "time":  1798338899,
         "message":  "止まっとるかも：枠 1115：返事パネルの監視の中に手の休み／起こしの釦と今の様子の一行（v384・写しで済み）・始まり 16:21・窓が出した見込み 11:30 を 5分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
@@ -291,12 +297,6 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798284778,
         "message":  "走らせた手：書き替え＝Opus（1113 auto-append from 3rd unit notices）／書き替え＝Opus（1113 receiver and floor writer）／見極め＝Opus（Review 1113 package 4a and receiver）／見極め＝Opus（Second review of 1113 package 4a）／見極め＝Opus（Third review of 1113 fixes）／書き替え＝Opus（1113 ireru8 steps 11-13 draft）／見極め＝Opus（Review ireru8 steps 11-13）／見極め＝Opus（Second review ireru8 steps 11-13）／見極め＝Opus（Third review ireru8 rebase on w1066）／ほかは窓＝Opus\n枠 1113 の足し 12（ireru8 の段 11〜13）を二代目の枝へ置いた\n\n置いた所：koushu-state の枝 nidaime の根へ 3 本（86025ac53 → 62ba0e151・force なし・段 0〜10 の ireru8.md は一字も変えていない）。\n- ireru8-tsuika.md（段 11〜13 の手順。頭に「段 0〜10 は変えない」の例外の一行）\n- nidaime-iki-w1113.ps1（SHA256 F87DCB0F8F9DAB924945376645B698C5CFA9865BDAF465816073F47451E51EBA）\n- nidaime-aizu-uke-w1113.ps1（SHA256 02574A15BCC5F354F85CB25E520A5729E7670B4ED6DCEC64C6F9B2ED35B25E2D）\n\n遅れ：19:55 の約束に対して 20:2x。訳は裏取りが二度落ちたため（一度目：重い 5 件。二度目：足しの元の台本を、段 3 が入れ替える前の物（その6）にしていた。段 0〜10 の後の二代目はその7（4DB2DE40…・say_held 入り）を持つので、そのままだと段 11 は照らし合わせで必ず止まっていた）。裏取りは飛ばしていない。\n\n条件：段 11 iki に win_busy・win_at・floor を書く台本｜合格｜その7 の上に足しだけ（w1066 の行は一本も消えていない・say_held は 2 か所に残る）。作り値の試し 10/10\n条件：段 12 一代目と同じ鍵の渡し方の受け手｜合格｜aizu-kagi-ni.txt・aizu-saki.txt を読む。run-hidden.vbs 越し・Interactive・Limited・-Password 無し・IgnoreNew・作るだけで走らせない。試し 6/6・2/2\n条件：段 13 入れた後に三つの値を読み直す｜未実行｜手順は紙に書いた。二代目が入れた後に二代目の手で走る\n条件：秘密が iki.json と記録に出ない｜合格｜catch と null_why は型の名と決まった字だけ（三度目の裏取り new/nidaime-iki.ps1:304・354、nidaime-aizu-uke.ps1:130・141・143）\n条件：別の目の裏取り｜合格｜三度目で合格（一度目・二度目は不合格→直した）\n条件：段 0〜10 の字を変えない｜合格｜足しは別のファイル。ireru8.md・nidaime-shigoto-w1111.ps1・nidaime-reboot-w1116.ps1 は触っていない\n\n見た：三度目の裏取りの返し・窓が数えた二本の SHA256 と紙の中の 64 桁（三つだけ）・その7 と足した台本の差（消えた行 0）・押した後の ls-remote。\n見ていない：二代目が実際に入れて段 13 を走らせた結果（二代目の番）。\n自分で足した：置き場の名を nidaime-iki-w1113.ps1・nidaime-aizu-uke-w1113.ps1 にしたのは、紙がその名で取りに行くため（紙の字に合わせた）。\n",
-        "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798283181,
-        "message":  "走らせた手：見極め＝Opus（1051 re-check on v1651 evidence）／見極め＝Opus（1051 narrow re-check of fixes）／見極め＝Opus（1051 fourth check, condition 5）／見極め＝Opus（1084 gather evidence for card）／書き替え＝Opus（1072 run voice diff and probe tests）／書き替え＝Opus（1084 run fake-value tests 1-5）／見極め＝Opus（1066 check alive-reader draft）／書き替え＝Opus（1066 set 70min and run net tests）／見極め＝Opus（1078 gather evidence for card）／拾い集め＝Sonnet（1052 public site check）／書き替え＝Opus（1052 nidaime iki.json leak fix draft）／書き替え＝Opus（1052 write ireru6 install paper）／見極め＝Opus（Verify ireru6 paper and iki script）／書き替え＝Opus（1052 card draft from records）／書き替え＝Opus（1052 card draft）／書き替え＝Opus（Frame 1052 helper）／ほかは窓＝Opus\n枠 1052 の札（二代目の生きている印から会話の番号と動画のリンクを伏せる）\n\n二代目が ireru6 を読んで新しい台本に入れ替えた（kekka/ireru6.md：19:35:18 に置いた・SHA が表と合った・構文 ok・戻しはしない）。入れ替えた後に書かれた枝 nidaime の iki/iki.json（19:47:32）を窓が下ろして数えた。\n\n条件：新しい iki 台本が会話の番号を伏せる（rc から bridge を外し、url は番号なし）｜合格｜19:47:32 の iki.json で rc の鍵は name・pid・url。「bridge」の字 0 件。url は claude.ai の一段だけの道（4 字・数字 0・問いの字なし）で、会話の番号は無い（値は写していない）\n条件：動画のリンクと裸の session_・cse_ を伏せる｜合格｜同じ iki.json で session_ 0 件・cse_ 0 件・動画のリンク 0 件。二代目の数え（kekka/ireru6.md 段 4：session ids 0・video links 0）とも合う\n条件：二代目が入れ替えて結果を返す｜合格｜kekka/ireru6.md（段 0〜6 済み・断られた命令なし）\n条件：入れ替えの後も二代目の仕事が回っている｜合格｜同じ紙の段 4：19:35:36 に iki を置き、19:38:10 に調べの紙 0960 を返した。空き 6852 MB・ClaudeNidaime は走っていて取りこぼし 0\n条件：公開のページ側の漏れが 0 件｜未実行｜パネルの画面は見ていない。公開されているのは枝 nidaime の iki/iki.json そのもので、上のとおり 0 件\n条件：過去の commit に残る番号とリンク｜対象外｜force の押しはしない（前の札 2026-12-25 20:15 のとおり）\n\n実機：パネルの二代目の行に、会話への飛び先（番号つきの URL）が出ていなければ合格。\n\n見た：枝 nidaime の kekka/ireru6.md（全部・40 行に収まる）・iki/iki.json（19:47:32・鍵と字の数えと url の形だけ）・前の下書き local-only/w1052/card.md。\n見ていない：二代目のパソコンの実物・パネルの画面。\n自分で足した：無し。\n",
         "eid":  ""
     }
 ]
