@@ -1,5 +1,19 @@
 [
     {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1798549593,
+        "message":  "この間にまとまった知らせ 6本\n\n［✅ 終わりました（返事不要）］\n枠 1208：「分かりやすく」で貼った文も受ける\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 39分）。刻：着手 19:47／最初の書き込み 20:11（考え 24分）／commit 19:47〜20:35（書き込み 25分）／札 20:54。袋：10件読んだ（tsumari-ban.js・ura.js・ochita.js・yoshi-btn-recv.js）。割った形：割らない：受け口と panel-ask.js の2つだけで、窓が一本で直す。裏取り：通していない（窓が試しの記録を開いて2つの答えを読んだ）。状態：済み（受け口は 20:46:25 に起こし直して今の作りで動いている）。① 受け口（gate-w625/lib/panel-route.js の /ask）：種類 wakari で写真（JPEG・PNG）でない時、Content-Type が text/plain なら字として受ける（UTF-8 でない字は 415・20000 字を超えたら 413）。写真の道は今のまま。② panel-ask.js：wakari の中身が字（.txt）なら、字を \u003c写した物\u003e に入れて写真と同じ形（何の知らせか・大事な所 3〜6 行・分からなかった所）で返す。字の時は道具を渡さない。③ 試し（PANEL_ASK_DRY＝知らせは送らない・作法14）：作り値の住民税の通知の字は 28 秒で答え（期限 6/30・各期の金額・延滞金・分からなかった所）、同じ字を描いた写真は 44 秒で答えが出た（local-run-w1208-test.log・test2.log・panel-ask.log の2行）。④ 試していない所：本物のパネルから受け口へ字を送る道（合言葉が要る）は、パネルの画面が字を送るようになってから（画面は二代目の紙・枠 1207）。⑤ 受け口は作法55 で起こし直した（20:46:05 に止め、輪が 20:46:25 に起こした・写し backup-w1208）。\nファイル: panel-route.js,panel-ask.js\n\n［✅ 終わりました（返事不要）］\n枠 1217：YouTube のチャンネルを二つ足す\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 40分）。刻：着手 20:54／最初の書き込み 20:56（考え 2分）／commit 21:04〜21:11（書き込み 15分）／札 21:12。袋：12件読んだ（yomu-kami.js・sandaime-iki.js・panel-view.js・tomari.ps1）。裏取り：通していない（窓が足した2行と行の数（35→37）を開いて見た）。状態：一代目の分は済み（要点に出たのはまだ見ていない）。① ~/.claude/local-only/yt-channels.txt に今の書き方（チャンネルの id・名・覚え書きをタブで）のまま2行足した：UCzi04Gv_miY5P8jo64M5CSA Claude Ops／UCpozECHF9QxfEu6LfWYVfKw Josh’s DevBox（36・37 行目・写し yt-channels.txt.bak-20261229-w1217）。② どちらも英語の動画で、要点は今の作り（日本語で書く）のまま。③ 済みの条件（2つのどちらかの新しい動画の要点が senko/yoten.md の「新着から」に出た刻）は、次の新着の拾いの後に見る。枠 1190 の『要点が 6 本より多く出るか』と同じ回で見る。\nファイル: local-only/yt-channels.txt\n\n［✅ 終わりました（返事不要）］\n枠 1214：控え（棚-控え）を案から分けて出す\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 38分）。刻：着手 20:39／最初の書き込み 20:44（考え 5分）／commit 20:42〜21:11（書き込み 27分）／札 21:15。袋：16件読んだ（panel-route.js・panel-ask.js・test-w1208.sh・test-w1208b.sh）。裏取り：通していない（窓が shelf.json と公開の state.json を開いて付けた時と外した時を見た）。状態：済み（一代目の分・画面の釦は二代目）。① koushu-ops に札「棚-控え」を作った（無かった）。② shelf-tag.js の buildShelf：札「棚-控え」の付いた案の課題を案の一覧（ideaList）と数（ideasLeft・ideas）から外し、hikaeList（no・title・what・why・at＝札を付けた刻・新しい順・200 件まで）で返す。課題は閉じない。札を付けた刻は gh の一覧に無いので、この台本が初めて札を見た刻（hikae-at.json）を使う（見張りの1回の巡りの幅でずれる）。③ shadow-run.js が shelf.json に hikaeList を書き、案の数から控えを外す。④ panel-view.js が panelView.shelf.hikaeList に出す（コミット済み・押しは OK）。⑤ 試し：21:06:59 に #142 へ札を付け、shelf.json（21:09:08）と公開の state.json（21:12:32）で #142 が hikaeList に出て ideaList から消えた（ideas 10）。21:13:13 に札を外し、shelf.json（21:13:27）で hikaeList が空・#142 が案に戻った（ideas 25→26）。作り値でも同じ動きを見た。写し：shelf-tag.js・shadow-run.js の .bak-20261229-w1214。\nファイル: shelf-tag.js,shadow-run.js,panel-view.js\n\n［✅ 終わりました（返事不要）］\n枠 1218：押しの自動の押し直し（push-mine.ps1）\n司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 47分）。刻：着手 21:17／最初の書き込み 21:20（考え 2分）／札 21:37。袋：4件読んだ（wait-hb.sh・wait-hb2.sh・w1220-yomu-panelview.md・w1220-yomu-state.md）。裏取り：通していない（窓が SHA・行の比べ・本物の押しの終了コードを見た）。状態：済み。① 枝 nidaime の w1797-oshi/push-mine.ps1 を ~/.claude/push-mine.ps1 に入れた。SHA256 は枠の値 c32870c2…a85a と同じ・BOM 有り・構文 0。写しは push-mine.ps1.bak-20261229-w1218。② 今の一枚と比べ、一代目の字は全部新しい方に残っていた（無くなった行は『[int]＄WaitSec = 600』の後ろに , が付いた一行と、『押します』が1回目だけ出る形になった一行だけ）。secret-gate・列の印・pre-push は押し直しのたびに通る形のまま。③ 本物の押し：21:35 に二代目の紙 2 枚を nidaime へ新しい一枚で押し、通った（951b0642e・終了 0）。その前に一度、二代目の iki の commit に先を越されて弾かれた。自動の押し直しは koushu-handan の時だけ働く作りなので git の番号 1 で止まり、窓が取り込んで押し直した。koushu-handan で追い越された時の自動の押し直しは、本物ではまだ起きていない（作り値の試しは kekka/1797 で全部通っている）。\nファイル: push-mine.ps1\n\n［✅ 終わりました（返事不要）］\n写せます（1件）\n\n［✅ 終わりました（返事不要）］\n枠 1218：押しの自動の押し直し（push-mine.ps1）\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 47分）。刻：着手 21:17／最初の書き込み 21:20（考え 2分）／札 21:37。袋：4件読んだ（wait-hb.sh・wait-hb2.sh・w1220-yomu-panelview.md・w1220-yomu-state.md）。裏取り：通していない（窓が SHA・行の比べ・本物の押しの終了コードを見た）。状態：済み。① 枝 nidaime の w1797-oshi/push-mine.ps1 を ~/.claude/push-mine.ps1 に入れた。SHA256 は枠の値 c32870c2…a85a と同じ・BOM 有り・構文 0。写しは push-mine.ps1.bak-20261229-w1218。② 今の一枚と比べ、一代目の字は全部新しい方に残っていた（無くなった行は『[int]＄WaitSec = 600』の後ろに , が付いた一行と、『押します』が1回目だけ出る形になった一行だけ）。secret-gate・列の印・pre-push は押し直しのたびに通る形のまま。③ 本物の押し：21:35 に二代目の紙 2 枚を nidaime へ新しい一枚で押し、通った（951b0642e・終了 0）。その前に一度、二代目の iki の commit に先を越されて弾かれた。自動の押し直しは koushu-handan の時だけ働く作りなので git の番号 1 で止まり、窓が取り込んで押し直した。koushu-handan で追い越された時の自動の押し直しは、本物ではまだ起きていない（作り値の試しは kekka/1797 で全部通っている）。\nファイル: push-mine.ps1",
+        "eid":  "e1798549589",
+        "pushedAt":  0
+    },
+    {
+        "title":  "🪟 異常です（手が要ります）",
+        "time":  1798545737,
+        "message":  "枠 1199：三代目の印に見た刻（mita1・mita2）\n起こした働き手が落ちました。\n中身：claude.exe : Warning: this sign-in ends between 2026-12-30 and 2027-01-02 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-toke…\nこちらがすること：端末で受信箱の未処理を確かめてください。指示が拾われずに残っています。",
+        "eid":  "e1798545733",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 異常です（手が要ります）",
         "time":  1798544085,
         "message":  "--steps\n起こした働き手が落ちました。\n中身：claude.exe : Warning: this sign-in ends between 2026-12-30 and 2027-01-02 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-toke…\nこちらがすること：端末で受信箱の未処理を確かめてください。指示が拾われずに残っています。",
@@ -266,20 +280,6 @@
         "pushedAt":  0
     },
     {
-        "title":  "🪟 止まっとるかも：枠 1147〜1167：二代目へ待ちの下書きを回す（束）・始まり 14:44・窓が出した見込み 02:39 を 15分過ぎた",
-        "time":  1798480519,
-        "message":  "止まっとるかも：枠 1147〜1167：二代目へ待ちの下書きを回す（束）・始まり 14:44・窓が出した見込み 02:39 を 15分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 止まっとるかも：枠 1147〜1167：二代目へ待ちの下書きを回す（束）・始まり 14:44・窓が出した見込み 02:39 を 10分過ぎた",
-        "time":  1798480198,
-        "message":  "止まっとるかも：枠 1147〜1167：二代目へ待ちの下書きを回す（束）・始まり 14:44・窓が出した見込み 02:39 を 10分過ぎた\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798477055,
         "message":  "見込み 83 分（拾うまで 41・手 41・雲の待ち 1）→実測 263 分（拾うまで 41・手 221・雲の待ち 0・ほかの枠に譲った 1）・差 +180 分・使った分 約0%\n走らせた手：全部 窓＝Opus（下請け無し）\n司令塔：呼んだ（機械）\n割らない：二代目に入れるのは本人が貼る一行（橋 22:3x）を待つ人手待ち・一代目の錠は 22:13 に入れた（割り直し 22:45・前は 割らない：甲乙丙丁は下請けで並べて済み・残りは窓が入れる段）\n枠 1166（二代目を一代目と同じにする・最優先）：済み。センコ 12-29 00:49 の知らせのとおり、二代目は自分で列から枠 1154 を取り、panel v389 を公開に出した（公開 00:36）。\n残りの段「一代目に kakari・push-mine・錠を入れる」を 01:34 に入れた：枝 nidaime の w1166-ichi2/ から kakari.js と push-mine.ps1 を取り、目録の SHA256 と二本とも一致を確かめて ~/.claude に置いた（kakari.js は新しく置いた・node --check 通る。push-mine.ps1 は前の物を push-mine.ps1.backup-w1166 へ写してから替えた・BOM あり・PowerShell の構文の誤り 0）。push-mine の違いは二代目の止めの一行（onaji.txt が on の時だけ二代目も押す）と、その注釈 2 行だけ。一代目の動きは変わらない。\n最優先の錠：センコの許しで ~/.claude/saiyusen.txt を空にした（写しは saiyusen.txt.backup-w1166）。これで 1127・1132・1133・1134 などほかの枠の下請けがまた起こせる。\n1137 の前半は二代目が取るので、parts/koushu-handan の 40・70・90 と advice-tone-core.js は一代目では触らない。\n橋の鈴 23:40・00:56 の二つは新しい枠ではなかった（bell.txt は 22:02 の枠 1166 のまま・00:47 の押しは「tanomi 1166 sumi」）。枠 1166 の見出しの下に受領を書いた。\n戻し方：cp ~/.claude/push-mine.ps1.backup-w1166 ~/.claude/push-mine.ps1（kakari.js は消さずにそのまま置いておけば使われない）。\n見た：橋の枠 1166・足し1〜3 とセンコ 12-29 00:49 の知らせ（頁 7・8 の全文）・枝 nidaime の w1166-ichi2/ の目録と kakari.js・push-mine.ps1・入れた後の三つのファイル・裏取り係の返し（合格）\n見ていない：二代目の側の kekka（1768-koukai-389.md）と公開の panel-ver.txt（389 はセンコの知らせによる）\n自分で足した：無し\n条件：一代目に kakari・push-mine を入れる｜合格｜w1166-ichi2/ の目録の SHA256 と一致（sha256sum）・裏取りで字も全部同じ\n条件：kakari.js は w1166-ichi2/ の物と同じ｜合格｜SHA256 E4D7B074… 一致\n条件：錠（最優先の門）｜合格｜turn-mark.js:237-252 に 22:13 から入っている・saiyusen.txt はセンコの許しで空にした\n条件：二代目が列から枠を取り公開まで出す｜未実行｜こちらでは見ていない・センコ 00:49 の知らせ（panel v389・公開 00:36）による",
@@ -298,13 +298,6 @@
         "time":  1798474711,
         "message":  "枠 1166：二代目を一代目と同じにする（最優先）\n見えていた画面が 2 枚から 1 枚になりました。claude のプロセスも 2 本から 1 本へ、同じだけ終わっています。\n閉じられたか、こちらで止めたものです。残っている物は無いので、手は要りません。",
         "eid":  "e1798474705",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798464985,
-        "message":  "【雲の検査が前5回の中央値の2倍（40分）を過ぎたので、結果を待たずに出す】\n\n写せます（6件）",
-        "eid":  "e1798464981",
         "pushedAt":  0
     }
 ]
