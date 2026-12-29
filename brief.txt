@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1222：終了予定を全部の枠の終わりにする直しを、一代目に取り込む
 sNow:  (5/5)
 mikomi: 51分 開始 22:28 書いた 22:30 終わり 23:21
-omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 19.2分＝直近24時間の19枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 184本の中央値）・雲 0本)
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 19.2分＝直近24時間の19枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 185本の中央値）・雲 0本)
 rl: s % sr  w 17%
 fable: 0% リセット 1/4 20:00（API 22:18）
 card: 12/29 22:52:37 🪟 止まっとるかも：雲の走りが 41 分たって… / 件名: 枠 1216：控えの打ち直し（omoide.db を外した後）
 ura: 下請け動作0／直近 22:56 Verify frame… 終、22:43 Frame 1222 h… 終、22:13 Frame 1221 a… 終／雲 走り0・直近 22:50 通しの確かめ（枠 1074） 成功、22:46 公開の後の試し 成功、22:44 自動検査と配信 成功
-reply: 2026-12-29 22:54:38 枠 1222：終了予定を全部の枠の終わりにする直しを、一代目に取り込む
-replyBody: Both inbox lines are checked off; the two still open are frame 1216's re-ring lines. At 22:54 the backup run logged that it's staging with `index-hb-6`, the slot seeded from the sweep. That means it s
-wait: 1
+reply: 2026-12-29 22:59:47 枠 1222：終了予定を全部の枠の終わりにする直しを、一代目に取り込む
+replyBody: I posted frame 1222's card. The verifier checked all 5 conditions against the files and passed it. Frame 1216's backup is past the step that failed three times, but no commit has gone in yet. **Frame 
+wait: 0
