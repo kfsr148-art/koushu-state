@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる Stop の錠（写しで試し・貼る一行は 1191 と一つ）
 sNow: 札 (6/7)
 mikomi: 8分 開始 12/29 18:58 書いた 04:08 終わり 04:12
 omoteEnd: 04:12 (今の仕事 残り1段（始まり 18:58・見込み 8分（04:08 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 19.2分＝直近24時間の19枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24…)
-uraEnd: 04:49 (下請け 0本（1本 15分＝直近24時間 218本の中央値）・雲 1本（流れごと：掘り出し 52分＝直近7日 5本の中央値）)
+uraEnd: 04:49 (下請け 0本（1本 15分＝直近24時間 220本の中央値）・雲 1本（流れごと：掘り出し 52分＝直近7日 5本の中央値）)
 rl: s % sr  w 24%
 fable: 0% リセット 1/4 20:00（API 04:10）
 card: 12/30 03:54:15 🪟 止まっとるかも：枠 1221：鳴らし直すの… / 止まっとるかも：枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける…
 ura: 下請け動作0／直近 03:53 Frame 1194 s… 終、03:50 Frame 1193 r… 終、03:47 Frame 1223 f… 終／雲 掘り出し 順番待ち（03:57〜）・直近 04:12 通しの確かめ（枠 1074） 成功、04:09 公開の後の試し 成功、04:15 声をm4aで作る＝出来た声を…
-reply: 2026-12-30 04:11:04 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる…
-replyBody: I didn't start the helper the Stop hook asked for. The guard against long jobs before the 04:30 restart already turned it
+reply: 2026-12-30 04:18:48 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる…
+replyBody: I still haven't started the helper for frame 1192's 04:17 request. The guard on helpers before the 04:30 restart is still
 wait: 1
