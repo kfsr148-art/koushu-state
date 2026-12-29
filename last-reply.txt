@@ -1,20 +1,24 @@
-刻: 2026-12-29 18:01:47
-件名: 枠 1182：列の三つを片付け・済みの枠に紙を足したら起こす
+刻: 2026-12-29 18:09:57
+件名: 枠 1186：state.json の panelView.nidaime.iki に hatarakiAt を足す（一代目の分）
 
-The counter's zero isn't related to 1179. It only counts papers named in the numbered style (`[0-9]{4}-….md`, like `1782-machi-kazoekata.md`), so `w<frame>-…` queue papers such as `w1179-sa-chijimi.md` are never counted. I've left that as it is because it's outside this frame.
+Machine 1's part of frame 1186 is done and live; the panel display that uses it is machine 2's part. The cloud check for my push is still running, so I haven't written the card yet.
 
-So far for frame 1182:
+1186 asks for a fix to the reply panel showing machine 2 as 「切断中」 (disconnected) while it's working.
 
-- **Public `status.md`:** read at 18:00 with a cache-busting query, it has 0 conversation links. 1052's fix is live, and I've marked 1052 done in the queue.
-- **1179:** it's open in the queue and has its second paper, but machine 2 hasn't taken it yet.
-- **Inbox:** empty.
+- **Bell receipts:** two bells came (18:03:45 and 18:04:16). Nothing new had been added to the bridge in between, so I treated the second one as a repeat for the same frame and wrote both receipts under 1186.
+- **Change:** `panel-view.js` now adds `hatarakiAt` to `panelView.nidaime.iki`, taken from the queue's `iki.nidaime.at`. That value keeps moving while machine 2 works, unlike the old timestamp in `iki.json`.
+  - Pushed as `4fce2bf299`.
+  - The public `state.json` on `koushu-state` main already shows `hatarakiAt` 1798535139, with `iki.at` at 1798535131.
+- **Checks:** the syntax check passes. The hook wouldn't run `panel-check --static` here because it takes over 2 minutes. The cloud's `check.yml` for `4fce2bf299` is still running, registered as `w1186-check`.
+- **Inbox:** both bell lines are closed and the inbox is empty.
 
-Frame 1182 is at 4 of 6 steps. Its finish condition is seeing machine 2 finish that paper, so I'll write the card once the answer is in.
+On the screen, 1186 passes when the public reply panel keeps showing 「接続中」 (connected) for machine 2 during a job longer than 10 minutes, and machine 2's box time keeps moving.
 
-残り6件
-1. 1182: see the time machine 2 finishes `w1179-sa-chijimi`, then write the card.
-2. 1179: depending on machine 2's answer, either rebuild the patches here or copy the two files by hand. Then release in order: 甲, then the 606 voices, then 乙.
-3. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
-4. 1057 (your hands): the real crash test, when you're home.
-5. 1115 and 1118 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice; tap the machine 1 and machine 2 boxes and check each one opens.
-6. The 23 older frames with no receipt that the full bridge read listed (12-24 to 12-28 add-ons): check whether each was already handled under its parent frame.
+残り7件
+1. 1186: once `check.yml` reports success, write the card. The display side, and its 10-minute-job check, belongs to machine 2 and Senko's paper.
+2. 1182: see the time machine 2 finishes `w1179-sa-chijimi`, then write the card. This is waiting in the queue at 4 of 6 steps.
+3. 1179: depending on machine 2's answer, either rebuild the patches here or copy the two files by hand. Then release in order: 甲, then the 606 voices, then 乙.
+4. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
+5. 1057 (your hands): the real crash test, when you're home.
+6. 1115 and 1118 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice; tap the machine 1 and machine 2 boxes and check each one opens.
+7. The 23 older frames with no receipt that the full bridge read listed (12-24 to 12-28 add-ons): check whether each was already handled under its parent frame.
