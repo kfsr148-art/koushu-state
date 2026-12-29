@@ -1,8 +1,16 @@
-刻: 2026-12-30 00:06:43
-件名: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
+刻: 2026-12-30 00:14:57
+件名: 枠 1223・1224：今：[雲]2本目が済んだら紙を置いて3本目
 
-The same helper nudge came again at 00:05, its sixth time. I checked it off and wrote a new row in `sub-handled.tsv` with the same reasons for frames 1192, 1216 and 1223.
+I took in bridge frame 1224. It corrects 1223's plan for the remaining dig runs: 11 runs, not 5, using the 11 words it lists, in order. The first is 「嘘 hallucination」 and the last is 「misunderstood」.
+- **Why:** Japanese-only words don't match the English sources. Run 1's word, 「済んだと嘘」, found nothing new in its first 4 legs.
+- **Run 1:** it's still going (9 of 13 legs done). The frame says not to overlap runs and doesn't say to cancel it, so I'm letting it finish. It gets no reading sheet, since the frame says not to place one for a run that found nothing.
+- **What's updated:**
+  - The run-1 wait now starts the 11 words one at a time.
+  - Each run gets a wait, and the parked count goes down by one as each starts.
+  - A sheet is placed only when a run finds something new.
+- **Panel count:** it now reads 11. At first it still showed 5, because the count is taken from the first number in a line, and the older text earlier in the same line still said 5. I reworded that.
+- **Ledger mistake, fixed:** merging 1224 into 1223 put 1224's steps after 1223's, so my "step done" marked run 1's step instead of the re-plan step. I swapped the two marks back by hand and noted it in the ledger.
+- **Frame 1192's ledger:** its two middle steps show as done again. I didn't do that; its own worker likely did, so I've left it.
+- **Done when:** the 「嘘 hallucination」 run finds at least one new item. It starts after run 1, around 00:55.
 
-I haven't changed the watcher that sends these every 5 minutes. That gap is in tomari, so for now I'll keep answering them this way.
-
-Dig run 1 is still going. Remaining: 9, including my open question about frame 1216's backup commit.
+The inbox is clear. Remaining: 9, including my open question about frame 1216's backup commit.
