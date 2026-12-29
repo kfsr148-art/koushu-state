@@ -1,20 +1,20 @@
-刻: 2026-12-29 17:58:34
+刻: 2026-12-29 18:01:47
 件名: 枠 1182：列の三つを片付け・済みの枠に紙を足したら起こす
 
-1179 is open in the queue, but machine 2 hasn't taken the paper yet (17:58). Frame 1182 is at 4 of 6 steps. What's left is to see machine 2 finish that paper, then write the card.
+The counter's zero isn't related to 1179. It only counts papers named in the numbered style (`[0-9]{4}-….md`, like `1782-machi-kazoekata.md`), so `w<frame>-…` queue papers such as `w1179-sa-chijimi.md` are never counted. I've left that as it is because it's outside this frame.
 
-- **Bridge:** I read all 12 pages at rev 3728 and wrote the receipt directly under frame 1182, then opened the job with the bell's stamp.
-  - One read wasn't saved properly: `bridge-pick`'s record shows it as incomplete, because the three short pages that came back inline weren't saved to files.
-  - The read still lists 23 older frames (12-24 to 12-28 add-ons) with no receipt line; I haven't gone through them.
-- **Done frames can take a new paper now:** in `kakari.js`, adding a new paper to a frame marked done now clears its done and taken marks and puts it back in the queue. Adding the same paper again changes nothing, and a frame that isn't done keeps its taken mark. I tested all three cases on a local copy, and the syntax check passes. Backup: `kakari.js.bak-20261229-w1182`. This is only machine 1's `kakari.js`; machine 2's copy is unchanged.
-- **1179:** I added `w1179-sa-chijimi` and the queue reopened it: no longer done, no longer taken.
-- **1114 and 1138:** marked done in the queue too, and the queue file on GitHub confirms both. The first attempt on 1114 was refused; a second try worked, probably because machine 2 was writing the same file at that moment.
-- **1052:** the public `status.md` still had line 257, a link to a conversation URL. I committed only that one line's removal (`a05a6534e9`, pushed). The other 547/298 lines of auto-generated changes in the working copy were left uncommitted. The current `status.md` has 0 conversation numbers and 0 video links. I haven't checked the public page after the redeploy yet.
+So far for frame 1182:
+
+- **Public `status.md`:** read at 18:00 with a cache-busting query, it has 0 conversation links. 1052's fix is live, and I've marked 1052 done in the queue.
+- **1179:** it's open in the queue and has its second paper, but machine 2 hasn't taken it yet.
+- **Inbox:** empty.
+
+Frame 1182 is at 4 of 6 steps. Its finish condition is seeing machine 2 finish that paper, so I'll write the card once the answer is in.
 
 残り6件
-1. 1182: see the time machine 2 finishes `w1179-sa-chijimi`. Read the public `status.md` (with a cache-busting query) to confirm the link is gone, mark 1052 done in the queue, then write the card.
+1. 1182: see the time machine 2 finishes `w1179-sa-chijimi`, then write the card.
 2. 1179: depending on machine 2's answer, either rebuild the patches here or copy the two files by hand. Then release in order: 甲, then the 606 voices, then 乙.
 3. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
 4. 1057 (your hands): the real crash test, when you're home.
 5. 1115 and 1118 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice; tap the machine 1 and machine 2 boxes and check each one opens.
-6. The 23 older frames with no receipt that the full read listed (12-24 to 12-28 add-ons): check whether each was already handled under its parent frame.
+6. The 23 older frames with no receipt that the full bridge read listed (12-24 to 12-28 add-ons): check whether each was already handled under its parent frame.
