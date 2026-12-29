@@ -1,10 +1,13 @@
-刻: 2026-12-30 00:59:33
-件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
+刻: 2026-12-30 01:03:47
+件名: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける
 
-Nothing new happened. I checked off the 00:58 helper nudge without starting a helper, and recorded why:
-- **Frame 1194:** its reading sheets only go out for dig runs that find something new, so there's nothing to write until 「嘘 hallucination」 finishes, around 01:50.
-- **Frames 1193, 1223 and 1224:** the same reasons I recorded at 00:53.
+Frame 1221 is current again, and its card is waiting only on the verifier.
 
-The step timer flagged frame 1225's wait, which has been open more than 10 minutes. I logged that it can't be split: it's waiting on the second machine, with a check set for 01:10.
+- **How I got it back:** `resume` needs `--job 1221`. Earlier I passed the number as a bare argument, which `resume` ignores, so it brought back frame 1192 instead. I've added the right form to the tomari note on that mistake.
+- **Live check:** the auto-ring ran a full cycle on frame 1223. It rang at 00:41, the frame dropped off the stall list at 00:43 and came back at 00:58. It was then sorted as "unclear reason", since ringing didn't move it.
+- **Ledger:** the push and live-run steps are now marked done. The verifier is checking the five done conditions against the files.
+- **Second machine:** the helper is still building its `kakari.js` update.
 
-Remaining: 10, unchanged, including my question about frame 1216's backup commit.
+Next checks are 01:10 for the second machine's three sheets and about 01:50 for 「嘘 hallucination」.
+
+The inbox is clear. Remaining: 10, unchanged, including my question about frame 1216's backup commit.
