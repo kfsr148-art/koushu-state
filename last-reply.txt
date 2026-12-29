@@ -1,15 +1,11 @@
-刻: 2026-12-30 03:14:58
+刻: 2026-12-30 03:17:01
 件名: 枠 1226：今：札
 
-Frame 1221's tenth check failed, and both problems are in the notices you actually received:
-- **Frame 1216's 03:08 notice:** each of its three items was cut to 12 characters. The lock-file item and what you're asked to decide got cut off.
-- **Frame 1225's 02:51 notice:** it still says "no set time", and nothing corrects it. The script compares only the item text, which hasn't changed, not the notice it sent.
+A monitor asked for more helpers, but I didn't start any: the 7 frames it counts as startable are all waiting on something outside my hands:
+- **1216:** the 05:00 backup.
+- **1192, 1194, 1223 and 1224:** the running dig and the 10:00 paste.
+- **1193 and 1225:** you.
 
-The stored state behind the notices is now correct for 1216, 1225 and the other frames. Until the fix lands, go by the parked list for these two frames.
-
-I've sent the fix back to the helper, which will:
-- cut notice titles so each item keeps the action you need to take;
-- send a correction when the sent title differs, which fixes 1225 once;
-- stop cutting names mid-word.
+The one helper running is on frame 1221's fix. The inbox is clear.
 
 Remaining: 13, unchanged.
