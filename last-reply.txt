@@ -1,15 +1,19 @@
-刻: 2026-12-29 18:12:55
+刻: 2026-12-29 18:20:29
 件名: 枠 1186：state.json の panelView.nidaime.iki に hatarakiAt を足す（一代目の分）
 
-The helper queue is empty (`{"empty":true,"left":0}`), so there's no id to record against. The hook also accepts the reason written as one line on a card instead. I'll put it in 1186's card when I write it, after the cloud check finishes. The reason is also already on the inbox line I closed.
+Frames 1182 and 1186 are both closed with cards, and the inbox is empty.
 
-Nothing else has changed. 1186 is waiting on the cloud check `w1186-check`, and 1182 is waiting on machine 2's answer to `w1179-sa-chijimi`.
+- **1182 (closed):** a frame marked done that gets a new paper now goes back into the queue. 1114, 1138 and 1052 are also marked done there. The finish condition was met: machine 2 took `w1179-sa-chijimi` and finished it at 18:02.
+- **1179 needs your hands:** machine 2's answer shows that even sending only the changed parts of the two patches is too big to pass back through its answers. 甲 would still be 8.2 MB and 乙 3.0 MB. The only way left is for you to copy the two patch files across. The details are in the waiting list.
+- **1186 (closed for machine 1):** the change is pushed (`4fce2bf299`). The public `state.json` shows `hatarakiAt`, and the cloud check passed.
+  - The display change is machine 2's part. It passes on screen when machine 2's box stays 「接続中」 during a job over 10 minutes and its time moves every 5 minutes.
+  - I didn't run the local static panel check, because the hook blocks it for taking over 2 minutes. The cloud check covers it.
+  - I didn't start the helper the inbox asked for twice, because the edit was already pushed. The reason is on the card.
+- **Paper counter:** the "0 papers waiting" count that keeps coming up doesn't count queue papers named `w<frame>-…`. I left that alone because it's outside these frames.
 
-残り7件
-1. 1186: once `check.yml` reports success, write the card, including the one line on why no helper was started.
-2. 1182: see the time machine 2 finishes `w1179-sa-chijimi`, then write the card.
-3. 1179: depending on machine 2's answer, either rebuild the patches here or copy the two files by hand. Then release in order: 甲, then the 606 voices, then 乙.
-4. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
-5. 1057 (your hands): the real crash test, when you're home.
-6. 1115 and 1118 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice; tap the machine 1 and machine 2 boxes and check each one opens.
-7. The 23 older frames with no receipt that the full bridge read listed (12-24 to 12-28 add-ons): check whether each was already handled under its parent frame.
+残り5件
+1. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2's `~/.claude/nidaime-jobs/w1137-8-koe-ji/work/out/` to machine 1's `~/.claude/local-only/w1179/patch/`, or run `! node ~/.claude/local-only/w1179/hari.js` in this chat. After that, the release goes in order: 甲, then the 606 voices, then 乙.
+2. 1057 (your hands): the real crash test, when you're home.
+3. 1115 and 1118 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice; tap the machine 1 and machine 2 boxes and check each one opens.
+4. 1171: on hold, still under discussion.
+5. The 23 older frames with no receipt that the full bridge read listed (12-24 to 12-28 add-ons): check whether each was already handled under its parent frame.
