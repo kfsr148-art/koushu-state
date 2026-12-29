@@ -1,8 +1,21 @@
-刻: 2026-12-30 02:33:36
+刻: 2026-12-30 02:34:35
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-The second machine's queue was down to one sheet. I added a read-only sheet, `w1216-yuusendo-yomi.md`, which is now pushed and queued. It checks Microsoft's official docs on whether child processes inherit their parent's priority class. That's the claim the 1216 backup fix depends on, and so far only the helper's own test backs it.
+The sixth check of frame 1221 failed on one new bug. Everything it checked on the live list passed:
+- **Live state:** frames 1192, 1194 and 1223 are hidden until 02:43.
+- **Your hand:** 1216 and 1225 are the only frames that say they need you.
+- **Old bugs:** none of the earlier ones have come back.
 
-I kept the three split 「嘘 hallucination」 sheets out of the queue. The second machine's current runner would still close the frame after the first of them.
+**The one bug:** while I'm on a frame, it can be filed as "needs your hand". If you then deal with it before I move off it, the "needs your hand" label stays on the panel for good. No frame is in that state now.
 
-The inbox is clear. Remaining: 12, unchanged.
+The helper is fixing that, plus four smaller text problems:
+- doubled brackets;
+- a bracket left open where text was cut;
+- old wording still showing on 1216 and 1225, because the rule version wasn't bumped;
+- a "minutes idle" count that goes stale.
+
+I'll install the fix and run the verifier again.
+
+Still running: the 1226 second-machine bundle, and the 02:27 backup, which I check at 02:45.
+
+Remaining: 12, unchanged.
