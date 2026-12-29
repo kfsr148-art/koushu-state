@@ -170,13 +170,17 @@ def te_no_koku(t, tanomi=False):
     return ['本人の手が要るのに、何時ごろ要るかが無い（例「13:20〜13:30 に出る」）。二代目の紙は、置いてから窓が出るまでの実測から出す']
 ATODE = re.compile(r'(こちら|こっち|自分)で(も)?[^。\n]{0,12}見(る|ます|とく|ておく|ておきます)|もう一度見(る|ます)|(後|あと)で(見|言|伝|知らせ|渡)|(済んだら|出来たら|できたら|決まったら|終わったら|見てから)[^。\n]{0,20}(渡|言|伝|知らせ)')
 TE = re.compile(r'(出たら|出てきたら|出来たら|できたら|済んだら)[^。\n]*(お願い|押し|貼っ)')
+KAMO = re.compile(r'(窓|画面)[^。\n]*(出るかもしれ|出るなら|出た時だけ|出たら)|(もし|また)[^。\n]*(窓|画面)[^。\n]*出')
 def henji(f):
     # 錠「手の刻」の返事の側：「こちらで見る」「後で渡す」「出たら押して」と書いたのに、その一文か隣の文に刻が無ければ出さない（2026-12-29 本人「それちゃんと時間いった？」）
     if '手の刻' in {x[1] for x in yomu(HAZUSHI)}: print('外してある'); return 0
     b = re.split(r'(?<=[。\n])', open(f, encoding='utf-8').read()); ng = []
     for i, x in enumerate(b):
         if (ATODE.search(x) or TE.search(x)) and not re.search(r'\d{1,2}(:\d{2}|時)', ''.join(b[max(0, i - 1):i + 2])): ng.append(x.strip())
+    km = [x.strip() for x in b if KAMO.search(x)]   # 出るか分からない窓は、出てから言う（2026-12-29 本人「出てから言うようにしてくれよ」）
+    for x in km: print('出てから言う：' + x[:70])
     for x in ng: print('刻が無い：' + x[:70])
+    ng += km
     if ng: print('出さない'); tome('手の刻'); return 1
     print('出してよい'); return 0
 def tanomu(k, cmd):
