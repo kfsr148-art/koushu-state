@@ -1,11 +1,19 @@
-刻: 2026-12-29 16:15:26
+刻: 2026-12-29 16:21:03
 件名: 枠 1118：遠隔の釦を一台目・二台目とも上の行の右へ移し、監視をます目の表に（足し 1〜10）
 
-I restored frame 1118 from the deposited queue and closed it again without redoing anything. Its work was already finished and its card was posted to the bridge on 12-29 at 13:56.
+I've started 3 read-only helpers (sonnet, `effort: low`). They write nothing; they only gather what's left on frames that still show open steps:
 
-- **Already done:** panel v383 (commit `efa2a92136`) is on main, the cloud check passed, and the public panel version is 393. The ledger that came back from the queue was an old copy with all 5 steps still open, so I closed it with `card-out --force` and added a line saying the card already exists. I added no new code or card.
-- **Inbox:** I marked both handled lines (16:10:47 and 16:12:23) as `[x]`. No unchecked lines are left.
+- **Frame 1119:** a card was already posted 12-26 20:26, but the step "apply the bundles one at a time and compare before and after" is still open. The helper checks whether that step was actually finished.
+- **Frame 1122 (the "seesaw" that splits work between machine 1 and machine 2):** the redo was handed to an earlier helper 12-27 02:29 and never came back. The helper looks at how far the drafts and checks got.
+- **Frames 1179 and 1175:** the helper finds out what "release 1137 甲 → 606 voices → 乙" refers to, and checks whether the three steps handed off at 14:53 were written into `kakari.js` and the second-machine runner.
 
-残り2件
-1. Frame 1118 (your hands, optional): on the iPhone, tap the first-machine and second-machine boxes and check that each one opens.
-2. The next item in the queue is frame 1119 (rewrite the first machine's rules sheet from step-by-step limits into pass criteria). It has waited 4145 minutes. I'll restore it with `resume --swap` on the next turn.
+I also checked the other queued frames against `bridge-cards.log`. Frames 1076, 1057, 1104, 1090, 1138, 1132 and 1094 have no open steps left. Each has a card posted except 1094, which has none in the log.
+
+The inbox lines that the helpers cover are marked `[x]`. One line is still open: "add papers for machine 2." I'll work out the paper format from the 1175 results first, then add them.
+
+残り5件
+1. Frame 1119: read the helper's result and decide what's really left.
+2. Frame 1122: read the helper's result and decide how to apply the change and which files it touches.
+3. Frames 1179 and 1175: read the helper's result, then release in order and write their card.
+4. Frame 1115: back up machine 1's two files and restart the receiver. After that, viewing it on the iPhone is your step.
+5. Inbox: add 2–3 papers for machine 2.
