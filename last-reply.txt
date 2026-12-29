@@ -1,11 +1,11 @@
-刻: 2026-12-30 04:18:48
+刻: 2026-12-30 04:23:52
 件名: 枠 1193：守りの錠に onFailure block・「全件」に数を書かせる Stop の錠（写しで試し・貼る一行は 1191 と一つ）
 
-I still haven't started the helper for frame 1192's 04:17 request. The guard on helpers before the 04:30 restart is still in force, and I don't re-send a refused call. I added the reason to frame 1192's ledger, as the hook allows.
+I've marked the 04:22 helper request as handled in the helper queue, with the reason that the restart guard is blocking helpers until 04:30. Nothing has been started.
 
-A second hook said frame 1193's card step had run over 10 minutes and asked me to split it. I recorded it as not splittable: it is only the card, and it is waiting on the verifier, which the same guard turned down.
+The queue also reports 7 jobs that could start, all waiting until after 04:30. Besides those, 1 job needs only its card and 2 are waiting on decisions. I'm not making up extra work to fill the empty helper slots.
 
-**State: waiting for the 04:30 restart (VAIO about 04:19)**
+**State: waiting for the 04:30 restart (VAIO about 04:24)**
 
 残り3件
 1. Frame 1193: after 04:30, call the verifier, then send the card with `card-out --ura`.
