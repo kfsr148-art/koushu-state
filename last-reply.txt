@@ -1,16 +1,28 @@
-刻: 2026-12-29 13:32:02
+刻: 2026-12-29 14:12:54
 件名: 橋（文書の枠を読む）
 
-I took four more card-only jobs from the queue (1104, 1118, 1157 and 1159) and gave them to two read-only helpers. One checks the two panel jobs (1104, 1118). The other checks 1157 and 1159, which are already in the live scripts. Each will draft a card, and I'll check the key points before posting.
+I've found the cause of the 23 yoji voice leaks that were blocking v1659 (1132), and the 69 voices are made, but they aren't published yet. The public game is still 1658 and the public panel is still 391.
 
-The v1659 check failure is the one from the last report: 23 missing yoji voices, ⑯, and 二代目's panel B. The yoji recount (`yoji1659`) is still running.
+**Why the voices leaked:** when the game builds a yoji blunt-tone sentence, "よ。" at the end becomes "よー。", so the game asks for voices that were never made. There are 69 such lines, and the cloud check had reached 23 of them. I added all 69 to the voice script and the cloud made them; all 69 are now on `main`.
+
+**What's still in the way:**
+- **Voice list:** the list of voices to publish (`voice-used.txt`) is built from another file, not from the script I edited, so the new voices aren't on it yet. That file says not to edit it by hand, so I'm running its generator (about 1 minute) to see whether it picks the 69 up. If it doesn't, I'll fix why the generator misses the "よー。" form rather than add them by hand.
+- **Detective test:** "rooms visited but action points not used up (1 left)" looks flaky. The same game code passed it twice on b20b12ad08 and failed on 6707870eb, where only the panel changed. I haven't loosened the test. The check run now going on 1be09236a4 will show whether it passes again.
+- **Panel B:** fixed by 二代目's panel v393; it passed on run 52451453093.
+
+**The job queue (1173 add-on 1):**
+- I added papers so 二代目 can take 1052, 1076 and 1111 (pushed in f33725112). 1114, 1156 and 1138 need 一代目's machine, so they got no paper and stay with me.
+- 1111 still applies: the line it fixes (line 1140, `+ 30000`) is unchanged in the script 二代目 got at 13:40. The paper asks 二代目 to make the change in a copy and send back the new hash, not to swap the installed script itself.
+- 1170 was already live (public panel 391), so I wrote its card and closed it.
+- I posted cards for 1118, 1157 and 1159 and an addendum for 1104, and closed all four.
+- The three bells at 13:43, 13:44 and 13:46 were 二代目 (Senko) editing its own tool, not new frames; I wrote receipts for them anyway.
 
 **Remaining (6):**
-1. 1132: the 23 yoji voices → dial lines → cloud voices → rerun check → publishing also needs 二代目's panel B fix → public `ver.txt` 1659 → write 60000/30000 on the bridge → card.
-2. 1173: after you paste the line from the card "枠 1173・2026-12-29 12:59" into 二代目, check in the records that both machines take and finish a job and a quiet mark is removed.
-3. The queue: 1104, 1118, 1157 and 1159 are being checked, and 6 more are waiting, including 1137 and 1138.
-4. 1168 add-on 1: the 組 8 signature needs your permission or your own hand.
-5. 1149, 1153, 1057 and 1115: on your to-do list.
-6. 1169: see it work in a real patrol, at the next stall.
+1. 1132: generator result → voice list → commit and push → check run passes → public `ver.txt` shows 1659 (and panel 393) → write 60000/30000 on the bridge → card.
+2. 1173 add-on 1: done once the records show 二代目 marking one of these jobs and finishing it.
+3. 1173: done once both machines each take and finish a job, and one machine clears the other's quiet mark.
+4. Queue jobs 一代目 still has to take: 1114, 1156, 1137, 1138.
+5. 1168 add-on 1: the 組 8 signature needs your permission or your own hand.
+6. 1149, 1153, 1057 and 1115 are on your to-do list; 1169 is to be seen in a real patrol at the next stall.
 
 Do you allow me to sign the 組 8 manifest with 一代目's key? If you do, I'll push it to `sandaime-oki` and deliver it to 三代目.
