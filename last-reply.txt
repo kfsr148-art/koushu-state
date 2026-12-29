@@ -1,9 +1,9 @@
-刻: 2026-12-29 23:39:36
+刻: 2026-12-29 23:45:11
 件名: 枠 1223：残り5本の掘り出しは本人が頼んだ物なので、押すのを待たずに一本ずつ起こす
 
-I didn't start helpers for any of the three frames in the 23:37 nudge, and each frame's ledger now says why:
-- **Frame 1192:** its next steps need dig results. The first of the five runs only started at 23:37, so there's nothing to pick up or turn into a sheet yet.
-- **Frame 1216:** the helper's faster key scan is already installed. What's left is your answer on the push the secret check refused.
-- **Frame 1223:** I already listed what it touches when I took it in: the dig runs it starts, the second machine's reading sheets, and the run count in your parked list. Asking a helper for that list would return the same thing.
+Nothing new finished, and the inbox is clear.
+- **23:42 helper nudge:** it named the same three frames as the 23:37 one. Their ledgers already say why no helper was needed, so I checked it off.
+- **Second machine:** its queue was down to one sheet, so I added a read-only one. It asks for the official git settings that make commits faster on a large index, since frame 1216's commit also went past its 180-second limit. The sheet is pushed and queued after the git-grep sheet. That queueing call didn't wake the second machine, so it'll take them when it next checks.
+- **Dig run 1:** one of its 13 jobs finished, one is running, and the rest are queued.
 
-Status: working. Dig run 1 is going, and run 2 starts when it finishes, around 00:55. Remaining: 9, unchanged from my last message, including the question to you about frame 1216's backup commit.
+Remaining: 9, the same list as my last message. That includes the question I asked you there about frame 1216's backup commit.
