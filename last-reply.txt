@@ -1,22 +1,11 @@
-刻: 2026-12-29 18:57:42
+刻: 2026-12-29 18:58:07
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-The first search for 1192 is running in the cloud (run 52495984866) and registered as `w1192-hori1`. Up to 12 rounds of 10 minutes each means it could take about 2 hours.
+I didn't start the helper the 18:55:00 inbox line asked for on 1191, and I've written the reason into 1191's ledger. The file it would touch is `settings.json`, which neither I nor a helper may write; you paste that change yourself. The copy test and the paste lines are already done.
 
-- **1189 (done):** the reply panel's warnings now come only from what's actually happening. The public panel showed 0 at 18:44, down from 3.
-  - Stuck-work log entries no longer appear there. Anything that needs your hands still shows in the waiting list.
-  - A live check flags git locks older than 30 minutes in the main repos. It ignores leftover helper worktrees and git temp files, because those would have added 5 warnings that never clear.
-  - Pushed as `93f94a66de`. The fake lock tests passed.
-  - Following the frame, 1179 won't carry the patches to machine 1. Machine 2 releases 甲 and 乙, and machine 1 makes the voices. **Your patch-copying step is gone from the waiting list.**
-- **1190 (built, not yet visible):** the daily limit for new-video summaries goes from 6 to 50.
-  - The first 6 run as before. The rest start only when the queue has no open work above 最後.
-  - Right now one item sits above 最後, so the extra summaries begin once it clears. I haven't yet seen more than 6 land in `yoten.md`.
-- **1191 (half ready, priority):** this is the setting that refuses permission prompts instead of stopping.
-  - The official docs confirm it needs v2.1.319 or later. Machine 1 runs 2.1.358.
-  - With it on, the question tool and both plan-mode tools stop working. Nothing in machine 1's scripts uses them.
-  - I added it to the same `hari.js` line you'd paste for 1179. On copies it adds just the two keys, and your allow, deny and ask lists and auto mode stay the same.
-  - Machine 2's version and its own use of those tools are on a read-only paper it hasn't answered yet. Its paste line goes on the card once that answer is in.
-- **1192:** after the first search, I'll start the second and third the same way. Then machine 2 gets three papers to read, and picks what's useful from each search.
+The 1191 card will repeat that reason when I write it, once machine 2 answers its paper.
+
+Nothing else has changed. The first 1192 search is still running in the cloud (`w1192-hori1`).
 
 残り7件
 1. 1192: run search 2 ("嘘 hallucination evidence unverified") and search 3 ("flaky incremental affected"), then hand machine 2 the three reading papers.
