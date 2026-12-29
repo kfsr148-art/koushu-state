@@ -20,7 +20,7 @@
 台=どの台にやらせるか（「二代目は今日N枚。この枠は二代目へ」の形・枠に必ず一本）。N は道具が置き場から数えた数と合わないと通らない（数は python3 okutta.py nanmai）
 「貼った」と言われた時: python3 okutta.py hatta 一代目  （二代目 は 5 分、一代目 は 15 分経つまで、見に行く道具 matsu・iu が動かない）
 本人に見てもらう・やってもらう前: python3 okutta.py tanomu "頼む事" 自分で見る命令…  （何時ごろ要るかが無いと頼めない。自分で見られても頼めない。落ちた時だけ頼む文を返す）
-返事を出す前: python3 okutta.py henji 返事.txt  （「こちらで見る」「後で渡す」「出たら押して」に何時ごろかが無いと出せない）
+返事を出す前: python3 okutta.py henji 返事.txt [soudan]  （相談の返事は soudan を付ける。想定の話は止めない。「こちらで見る」「後で渡す」「出たら押して」に何時ごろかが無いと出せない）
 錠が要る仕事を止めた時: python3 okutta.py hazusu 錠の名 "訳"  （外した錠は帳面 hazushi.tsv に残り、その後は効かない。同じ名では作り直さない）
 毎日の錠作り: python3 okutta.py jou 名 最優先か全部 "止める字の形（正規表現）" "訳" "今日の悪い行"
    （悪い行を止め、前に送った枠を一枚も止めない時だけ jou.tsv に入る。外した錠と同じ名・同じ形は入らない）
@@ -172,7 +172,7 @@ ATODE = re.compile(r'(こちら|こっち|自分)で(も)?[^。\n]{0,12}見(る|
 TE = re.compile(r'(出たら|出てきたら|出来たら|できたら|済んだら)[^。\n]*(お願い|押し|貼っ)')
 KAMO = re.compile(r'(窓|画面)[^。\n]*(出るかもしれ|出るなら|出た時だけ|出たら)|(もし|また)[^。\n]*(窓|画面)[^。\n]*出')
 SOUTEI = re.compile(r'もし[^。\n]*(なら|たら|れば)|(聞かれたら|出たら|残っていたら|違う[^。\n]{0,8}なら|出なければ|出ていなければ|の場合は|時だけ)[^。\n]*(クリック|ください|お願い|大丈夫|教えて|押)')
-def henji(f):
+def henji(f, soudan=False):
     # 錠「手の刻」の返事の側：「こちらで見る」「後で渡す」「出たら押して」と書いたのに、その一文か隣の文に刻が無ければ出さない（2026-12-29 本人「それちゃんと時間いった？」）
     if '手の刻' in {x[1] for x in yomu(HAZUSHI)}: print('外してある'); return 0
     b = re.split(r'(?<=[。\n])', open(f, encoding='utf-8').read()); ng = []
@@ -181,7 +181,7 @@ def henji(f):
     km = [x.strip() for x in b if KAMO.search(x)]   # 出るか分からない窓は、出てから言う（2026-12-29 本人「出てから言うようにしてくれよ」）
     for x in km: print('出てから言う：' + x[:70])
     for x in ng: print('刻が無い：' + x[:70])
-    so = [x.strip() for x in b if SOUTEI.search(x) and x.strip() not in km]   # 想定の話は先に並べない。今の事と次の一手だけ（2026-12-29 本人「前もってその情報いらない」）
+    so = [] if soudan else [x.strip() for x in b if SOUTEI.search(x) and x.strip() not in km]   # 想定の話は先に並べない。今の事と次の一手だけ（2026-12-29 本人「前もってその情報いらない」）
     for x in so: print('想定の話。起きてから言う：' + x[:70])
     ng += km + so
     if ng: print('出さない'); tome('手の刻'); return 1
@@ -425,7 +425,7 @@ if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == 'kazu': sys.exit(kazu())
     if len(sys.argv) == 2 and sys.argv[1] == 'nanmai': print(nanmai()); sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == 'hatta': sys.exit(hatta(sys.argv[2]))
-    if len(sys.argv) == 3 and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2]))
+    if len(sys.argv) in (3, 4) and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2], sys.argv[3:] == ['soudan']))
     if len(sys.argv) >= 4 and sys.argv[1] == 'tanomu': sys.exit(tanomu(sys.argv[2], sys.argv[3:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'mikomi': sys.exit(mikomi(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'terasu': sys.exit(terasu(sys.argv[2], sys.argv[3], sys.argv[4:]))
