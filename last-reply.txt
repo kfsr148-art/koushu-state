@@ -1,20 +1,21 @@
-刻: 2026-12-30 05:28:39
-件名: 枠 1229：三代目の見張りを休ませる合図を受ける
+刻: 2026-12-30 05:35:52
+件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-Frame 1229's first step is now marked as being with a helper, who is building all four parts and testing on and off. When that comes back, I'll run `panel-check --static` myself before any push, as the panel rule requires. Nothing has been signed; group 9 still needs your signature. If the tests don't pass by 10:30, group 9 stays as it is and this goes into group 10.
+The push to `nidaime` ran past 60 seconds and moved to the background; I'll be notified when it finishes. Once it's through, I'll put sheet 28 in 二代目's queue with `kakari.js`.
 
-**State: in progress (VAIO about 05:28)**
+**State: in progress (VAIO about 05:33)**
 
-The inbox says frame 1192 is next, so I'll take it while frame 1229 runs. Its verifier failed it, and the five fixes are in its ledger: re-run the cancelled 守らない dig, make the affected reading sheet, check the results against the list, and correct two lines. No 1192 card has been sent.
+- **Frame 1192:** fix ② is under way. The reading sheet for the affected dig (sheet w9194-yomu-28, all 68 items) is placed and committed on `nidaime`, and the push is running. The other four fixes are still open. That includes re-running the cancelled 守らない dig, which is a cloud run I start myself.
+- **Frame 1229:** the helper building the rest signal for 三代目 is still running.
 
 **Your actions:**
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 - Sign group 9 after frame 1229's tests pass.
 
 残り7件
-1. Frame 1229: the rest signal for 三代目. The helper is running; then the panel check, then the card.
-2. Frame 1227: send the card. Its check passes.
-3. Frame 1192: the five fixes from the failed check, then the card.
+1. Frame 1192: queue sheet 28 once the push lands, then the other four fixes, then the card.
+2. Frame 1229: helper running, then the panel check, then the card.
+3. Frame 1227: send the card. Its check passes.
 4. Frame 1228: start the digs when frame 1224's chain resumes, then the card.
 5. Frame 1216 addendum 2: three answers. Delete ClaudeW1216Test, add the secrets gate to the notes push, and remove the git lock files only when no git is running.
 6. Frame 1226 addendum 2: let 二代目 take the split sheets without waiting for the paste.
