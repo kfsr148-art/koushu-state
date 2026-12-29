@@ -1,12 +1,11 @@
-刻: 2026-12-30 07:18:02
+刻: 2026-12-30 07:22:36
 件名: 枠 1229：今：札
 
-The first push of the mining sheet failed. My script ran the rebase and push without naming the `nidaime` worktree, so both acted on koushu-handan, which has no `nidaime` branch. I logged why it stopped and named the worktree explicitly in both steps. The second try is running in the background, about 10 minutes.
+Nothing new came in: that inbox line was the 枠 1228 push I had already finished last turn, so I marked it done along with the other lines it settled. 枠 1229 has been on its card step for 11 minutes, so I logged that the step can't be split; it only waits on the check.
 
-When it finishes I'll lower the remaining mining count from 15 to 14 and start the next run, watchdog flapping. 枠 1229 still needs its check result before the card goes out.
+The watchdog flapping dig is still running on GitHub.
 
 残り:
 1. 枠 1229: read the check result and write the card
-2. 枠 1228: read the push result, lower the count to 14 and start watchdog flapping
-3. 枠 1223 and 1224: the other 13 mining words, one at a time
-4. 枠 1216 and 1225: put the helpers' results on the cards
+2. 枠 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
+3. 枠 1216 and 1225: put the helpers' results on the cards
