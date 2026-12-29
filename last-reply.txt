@@ -1,15 +1,13 @@
-刻: 2026-12-29 23:09:51
+刻: 2026-12-29 23:12:49
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-Nothing new finished this turn. I made a ledger mistake and fixed it, and frame 1216's backup is still running.
+I started a helper on frame 1216, gave the second machine a new reading job, and marked off frame 1192. The inbox is clear.
 
-**My mistake:** to post frame 1221's card I resumed it with `resume --swap 1221`. That command ignores the number and resumes whichever parked frame has waited longest, which was frame 1192. I didn't check the reply and marked two steps done, so two of 1192's steps showed as done when they weren't. That could have made its worker skip them. I set them back by hand, since job-sync has no undo, and recorded the trap in tomari. Frame 1221's card goes out when it comes back up; its push and first live run are already done.
+- **Frame 1192:** marked handled with its reason. Its next steps need new dig results, and none of the digs has run because you haven't pressed them yet. The reason is already in its ledger.
+- **Frame 1216:** a helper is making the backup's secret scan faster, working on a copy only.
+  - **The problem:** the scan opens each staged file one at a time to look for keys. With about 7,600 files that's too slow; 13 minutes after collecting finished, the backup still hadn't committed.
+  - **What stays the same:** every file is still checked, with the same patterns, and a match still stops the push.
+  - **Next check:** a wait is set for 23:25 to see whether the current run commits.
+- **Second machine:** I pushed a short reading sheet (`w1221-resume-yomi.md`) and queued it last in its line. It asks whether job-sync can resume a parked frame by number, which is the mix-up I hit earlier.
 
-**Frame 1192:** I didn't start a helper. Its next steps need fresh dig results, and none of the digs has run because you haven't pressed them yet.
-
-**Frame 1216 backup:** still running, with no commit yet. The newest backup is still from 12-22.
-- **Done so far:** collecting the files finished at 22:57.
-- **Where it is now:** it is reading all ~7,600 staged files one at a time to check for keys before committing. The 12-22 run only had 1,025 files.
-- **Next check:** I'll look at 23:25. If it still hasn't committed, I'll make that scan collect fewer files.
-
-The inbox is clear. Remaining: 9, the same as before; frame 1221's card now waits for it to come back up.
+Remaining: 9, unchanged from before.
