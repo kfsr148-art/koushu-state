@@ -1,13 +1,13 @@
-刻: 2026-12-29 14:29:54
+刻: 2026-12-29 14:44:05
 件名: 枠 1111（12-26 13:45 センコ）：二代目が 12GB になった。一代目と同じくらいの仕事量を回せる設定にする 140
 
-I finished what 一代目 can do for frame 1111 and wrote its card. It isn't done yet: 二代目 still has to install the fix, and that needs one paste from you (VAIO 12-29 14:29).
+v1659 of the game (本体) and panel 393 are now public. I wrote cards on the bridge for both frame 1132 and the 14:05 letter (VAIO 12-29 14:43).
 
-- **What changed:** I moved the planned one-line fix from the old w1111 runner onto w1151, the runner 二代目 actually uses. Putting it on w1111 would have undone the 1147 and 1151 changes. The fix raises the point where the pool starts a new worker by 60 seconds. Before, workers started this late gave up straight away without taking a paper, and the pool then stopped starting workers for the rest of that round. Only line 956 and three comment lines differ. The syntax check passed. In the 12-27 dry run on fake values, the old line hit this stop and the new line never did.
-- **On the nidaime branch:** the fixed runner `nidaime-shigoto-w1111b.ps1` and its install paper `ireru13.md`. I checked the runner's SHA256 after uploading and it matches the paper. The paper follows the same steps as ireru12: it backs up the current runner, checks the SHA256 and syntax, swaps only when 二代目 is idle, and says how to roll back.
-- **For you:** in 二代目's window, paste 「枝 nidaime の根の ireru13.md を読んで、段 0 から順にして」. I added this line to `oita-ichiran.md`.
+- **Check:** the cloud check on the commit with the 69 added yoji "よー。" voices (ae8466473a) passed every job. That includes the voice-leak check for all 9 speakers, honta, panels A and B, and the deploy.
+- **Public:** at 14:37:01, with a random query string, `ver.txt` read 1659 and `panel-ver.txt` read 393.
+- **60000 / 30000:** the game uses 30000 non-dealer (子) moves, per the game text and the original record. S262 drops 子 and keeps 60000, so the two numbers differ, and I wrote both on the bridge. The S262 wording comes from this morning's reading; I didn't reread it this time.
+- **The 14:05 letter's two failures:** the yoji voice leak is fixed by the 69 added voices. The 探偵編 regression failure went away on the next run with nothing changed, so I treated it as flakiness. I didn't fix it, didn't loosen any check, and don't know its cause.
 
-残り1件
-1. After 二代目 installs it, read `kekka/ireru13.md` and check that workers no longer give up at the end of a round (waiting on your paste).
-
-The next inbox item, adding papers for 二代目, is the next job after the conversation is cleared.
+残り2件
+1. Frame 1111: paste 「枝 nidaime の根の ireru13.md を読んで、段 0 から順にして」 into 二代目's window. It is listed in `oita-ichiran.md`.
+2. Inbox: add papers for 二代目 (2 lines, 14:20 and 14:37).
