@@ -1,24 +1,29 @@
-刻: 2026-12-30 06:19:09
+刻: 2026-12-30 06:23:44
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-I started three read-only helpers, as the watcher asked, one each for frames 1225, 1228 and 1230. Each one only reads its frame's text and ledger and reports which files the frame will touch. I marked the inbox line done, and `inbox.txt` has no BOM.
+Frame 1230's count of 一代目's old rules is 0 lines: `~/.claude/CLAUDE.md` doesn't exist on this machine. I checked myself, and `~/.claude`'s git history has no such file either. That's the same result 二代目 got. The frame names only that file, so I didn't extend the count to `~/.claude/rules`. I recorded this in the old-rules table.
 
-**State: in progress (VAIO about 06:22)**
+**State: in progress (VAIO about 06:25)**
 
-- **Waiting on:** the frame 1229 panel check, the frame 1230 audits, the "誤検知 heartbeat" dig (ETA 06:45), and the three helpers. Each one wakes me when it ends.
+- **Frame 1225:** only two steps are left: confirming from 二代目's log that it took a sheet and returned it, and the card. Neither adds files to edit.
+  - The files it does touch overlap frame 1226 (`kakari.js`, line 19 of the wait list, and 二代目's queue), but not anything else running now.
+  - Its card goes after the 10:00 paste.
+- **Frame 1228:** that helper is still running.
+- **Still running:** the frame 1229 panel check, the frame 1230 audits, and the "誤検知 heartbeat" dig (ETA 06:45). Each wakes me when it ends.
 
 **Your actions:**
 - For the two lines the secrets gate flags (`orders-open.tsv` line 256 and `bridge-now.xml` line 3), pick one: mask the lines, drop those files from the notes backup, or change the gate's rules.
 - Sign group 9 by 10:30. In this chat, type `! node ~/.claude/local-only/w1199/san/shomei9.js "2026-12-30 HH:MM"`, then `! node ~/.claude/local-only/w1199/san/oku9.js`.
 - In this chat, type `! node ~/.claude/local-only/w1179/hari.js` (unchanged).
 
-残り9件
+残り10件
 1. Frame 1229: panel check, then one push with the paintOkiba sheet (`d7765feecc`), then the card.
-2. Frame 1230: audits, then the card.
+2. Frame 1230: the usage audits are still running; the old-rules count is done (0 lines). Then the card.
 3. Frame 1216 addendum 2: the card.
-4. Frames 1225, 1228 and 1230: the three helpers report which files each will touch.
-5. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
-6. Frame 1227: send the card. Its check passes.
-7. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
-8. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
-9. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
+4. Frame 1225: confirm 二代目 took and returned a sheet, then the card after the 10:00 paste.
+5. Frame 1228: the helper is still finding which files it will touch.
+6. Frame 1226 addendum 2: watch the real log for two `y` sheets taken at once; move the three sheets back after the 11:00 paste; then the card.
+7. Frame 1227: send the card. Its check passes.
+8. Frame 1192: the 守らない re-dig (in the dig chain), then the card.
+9. Frames 1224 and 1228: 15 words dig one at a time, waking me when each ends.
+10. Bridge: one full paged read through `bridge-pick.js`, so the open ledger lines can close.
