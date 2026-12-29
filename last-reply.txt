@@ -1,11 +1,12 @@
-刻: 2026-12-29 13:12:47
-件名: 枠 1173（12-29 12:36 センコ）：二台が列から仕事を取る決まりを四つに決めて入れる（1171 は取りやめ） 2026-12-29 12:16:17
+刻: 2026-12-29 13:17:19
+件名: 橋（文書の枠を読む）
 
-一代目 is now taking work from the queue under the 1173 rules.
+The ledger won't close it as "none" without a fresh full read through `bridge-pick.js`. That's about 13 pages, and my earlier attempt broke when the rev changed mid-read. I'm leaving that ledger row open. If Senko writes a frame, the next bell will catch it.
 
-- **1137:** came out first, but I put it back unmarked. 1168 says not to touch 1137's run (`w1137-5-reach`) or its work in progress.
-- **Four started:** I took 1090, 1094, 1112 and 1138 by name. These are jobs my earlier sort said only need checking and a card. There's 3.5 GB free, well above the 1.5 GB line.
-- **Four helpers:** one read-only helper (sonnet) per job. Each opens the commits and files, checks every done-condition, and drafts a card in the scratchpad. When the drafts come back I'll check the key points myself before writing the cards on the bridge.
+Taking stock:
+- **"Add papers for 二代目" (13:15):** marked done, same reason as before. Under 1173, 二代目 takes from the queue, and 9 jobs are waiting there unmarked.
+- **Bridge bell (13:16):** there's no new frame. The bridge is still at rev 3688, my own 1173 card. I marked the inbox line `[x]` (its note says "closed as none"), but the ledger row is still open.
+- **Still running:** the four helpers (1090, 1094, 1112, 1138) and the cloud check for v1659.
 
 **Remaining (6):**
 1. 1132: read check.yml 52446278790 (zero voice leaks, then publishing) → see the public `ver.txt` show 1659 → write 60000/30000 on the bridge → card.
