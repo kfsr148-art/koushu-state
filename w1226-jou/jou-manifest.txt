@@ -1,0 +1,14 @@
+# jou-manifest.txt (w1226): <name> <SHA256>. nidaime-shigoto.ps1 = part1 + part2 joined as bytes.
+# w1226 takes the place of w1225-jou. Changed against w1225-jou: kakari.js and nidaime-shigoto.ps1 (part1 only).
+#   kakari.js = the second machine's kakari.js (w1225-jou) + the first machine's frame 1226 hunks (toru-na / kaesu /
+#     sumi take --kami <paper>; x.hashiru, x.kamiSumi; the frame is done only when all its papers are done).
+#     The frame 1225 fix (saigoMae, ageru) is in as in w1225-jou. Kept from the second machine (not the first's):
+#     ireru on a frame already in the queue (the first machine's frame 1182 lines are NOT taken in).
+#   nidaime-shigoto.ps1 part1: Invoke-Claim runs toru-na <frame> --kami <name> (and says no on kamiSunda);
+#     Close-Waku runs sumi / kaesu <frame> --kami <name>. tochuu, toru-bubun and papers with no frame are unchanged.
+#   jou.js, block-wait.js, push-mine.ps1, nidaime-shigoto part2: the same bytes as w1225-jou.
+jou.js 8D64EA7617DF36D4404F432552253ABB4770D885ED07A41C3FB07C7C4F1D0A87
+kakari.js 26C21E738A8BA1097C98CB9BECC36ABCAEC29EFC03DA88116C7476C4565D98F1
+block-wait.js 6D68C1FA7398107E000CA7CD70D6C0872C20560CA22F6D16689C3B9D9A0327D3
+nidaime-shigoto.ps1 F18429AD653772E3A2C892915997115F24B1EADF65E7E78830740391E5522FD7
+push-mine.ps1 A13476F8AEEDC29757BA5854992A8D1A50645D5954906FEC8A7D196164D0226A
