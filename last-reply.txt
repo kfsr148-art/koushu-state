@@ -1,23 +1,17 @@
-刻: 2026-12-30 08:07:23
+刻: 2026-12-30 08:11:58
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-Panel v411 is pushed to GitHub, but the published panel still reads 410. The publishing run (check.yml) for this commit is still in progress, and I'll read the published version again once it finishes.
+The watchdog flapping dig finished on GitHub and found 407 new items. The reading sheets are written and the next dig is running.
 
-In the meantime I restarted the check on 枠 1229. This time it covers:
-- whether the "休ませ中" problem is really fixed
-- whether the version matches in all five places
-- whether I read the one timed-out test correctly
-- the two small fixes
+- **Reading sheets**: there are 413 items in all, split into two sheets, `w9194-yomu-30` (items 1–300) and `w9194-yomu-31` (items 301–413). They're being pushed to the `nidaime` branch and queued in the background, with the fixed script that names the worktree. When that finishes I'll lower the mining count from 14 to 13.
+- **Next dig**: 見積 estimation has started as run 52634234700. Recent runs took about 45 minutes.
 
-Running in the background now:
-- the 1229 check
-- the 1226 check
-- the helper looking at why 1156 is stuck
-- the watchdog flapping dig
+Panel v411 still has the publishing run going, so I haven't re-read the published version yet.
 
 残り:
 1. 枠 1229: publishing run, then confirm the published version reads 411, take the check result, write the card
 2. 枠 1225: helper's finding on 1156; after your paste, confirm in the records that 9194 or 1178 moved, then write the card
 3. 枠 1226: take the check result and write the card
-4. 枠 1194, 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
-5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
+4. 枠 1223, 1224 and 1228: the sheet push result and count down to 13; 見積 estimation is running, then 12 more words after it, one at a time
+5. 枠 1194: after each dig, recount the items for its three words
+6. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
