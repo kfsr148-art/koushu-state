@@ -4,11 +4,11 @@ subj: 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし
 sNow:  (6/6)
 mikomi: 9分 開始 12/29 21:55 書いた 03:28 終わり 03:37
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 19.2分＝直近24時間の19枠の中央値・合図1件は数えない）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 218本の中央値）・雲 0本)
+uraEnd: 04:49 (下請け 0本（1本 15分＝直近24時間 219本の中央値）・雲 1本（流れごと：掘り出し 52分＝直近7日 5本の中央値）)
 rl: s % sr  w 23%
 fable: 0% リセット 1/4 20:00（API 03:50）
 card: 12/30 03:54:15 🪟 止まっとるかも：枠 1221：鳴らし直すの… / 止まっとるかも：枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付ける…
-ura: 下請け動作0／直近 03:53 Frame 1194 s… 終、03:50 Frame 1193 r… 終、03:47 Frame 1223 f… 終／雲 走り0・直近 03:55 止まりの鈴 成功、03:19 通しの確かめ（枠 1074） 成功、03:12 公開の後の試し 成功
-reply: 2026-12-30 03:57:47 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付…
-replyBody: "flaky incremental" brought 415 new items. Its two reading sheets, `w9194-yomu-26` and `w9194-yomu-27`, are pushed to the second machine's branch. That makes 24 reading sheets waiting for the queue af
+ura: 下請け動作0／直近 03:53 Frame 1194 s… 終、03:50 Frame 1193 r… 終、03:47 Frame 1223 f… 終／雲 掘り出し 順番待ち（03:57〜）・直近 03:55 止まりの鈴 成功、03:19 通しの確かめ（枠 1074） 成功、03:12 公開の後の試し 成功
+reply: 2026-12-30 03:58:45 枠 1221：鳴らし直すの一覧に出た枠を、まず一回鳴らし、戻ってきたら調べて片付…
+replyBody: Both inbox lines are handled. The frame 1194 helper's result was already acted on. No new helpers were started, because all 7 frames are w
 wait: 1
