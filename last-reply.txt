@@ -1,10 +1,12 @@
-刻: 2026-12-29 15:51:46
+刻: 2026-12-29 15:52:51
 件名: 枠 1181（12-29 15:42 センコ）：返事パネルの待ちから済んだ物を外し、二台で分ける分を分けて出す
 
-三代目 hasn't taken set 8 yet: every heartbeat from 12:50 through 15:25 still reports set 7, installed 12-26 23:45. Set 8 has been on its branch since 15:01. The pickup runs from a starter script on 三代目 itself, and 一代目 has no copy of it, so I can't tell whether it checks on a schedule or only when 三代目 restarts. I'll read the heartbeat record again for "ban 8" and write the 1168 card once it appears.
+1181's ledger step now shows it as handed to the worker drafting the `foot-stats.js` fix, the script that builds the panel's waiting list. I've recorded that it can't be split further for now. 二代目's half, the panel table, depends on the new list format, so its paper waits for the draft.
+
+The watcher also suggested giving helpers items from the shelf. I left those alone. Shelf work goes beyond the frames already in hand, and the two running workers (1179 and 1181) come first.
 
 Remaining: 4
 1. 1175/1176: waiting on your paste in 二代目's window.
-2. 1179: its worker is still drafting the 1137 text change and voices. When it reports back I check the draft, apply it, put it out and write the card.
-3. 1181: its worker is still drafting the waiting-list fix. When it reports back I check and install it, put a paper for the panel part on 二代目's queue, and write the card.
-4. 1168: see whether 三代目 reports set 8, then write the card.
+2. 1179: check the worker's draft, apply it, put it out and write the card.
+3. 1181: check the `foot-stats.js` draft and install it, put the panel paper on 二代目's queue, then write the card.
+4. 1168: watch for 三代目 to report set 8, then write the card.
