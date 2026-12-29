@@ -1,12 +1,18 @@
-刻: 2026-12-29 11:56:34
+刻: 2026-12-29 12:05:13
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-I marked the inbox notice for the merge-and-push run `[x]`. I'd already read that run's log: the push went through (`1b905c8b4f`) and the cloud voice run has started.
+The cloud voice run failed at its last step, so I fixed the cause and am redoing it.
 
-Now I'm waiting on the cloud voice run (run 52436864272) to make the 178 voices.
+- **What failed:** all 10 voice-making jobs succeeded and made 194 voices (our 178 plus 16 remakes from the redo list). Then the collect step's reading check failed on 3 of them, all from our 178. Nothing was pushed to main.
+  - 持ちゅって: the small ゅ was read as a full-size ユ.
+  - 押ち所: 所 was read wrong.
+  - 果たしゅと: the small ゅ was read as a full-size ユ.
+- **Fix:** I added three entries to the reading-fix file (`voice-yomi-fix.json`), giving the readings モチュッテ, オチドコロ and ハタシュト. They follow the pattern already in the file (`押ち通しゅ→オチトオシュ`, `見切り所→ミキリドコロ`). That's a reading fix for the existing text, not a wording change.
+- **Now:** pushing that one-file change through the detached runner (`yomi1132`). A wait is registered, due by 12:35. Once it's pushed, I'll make the voices in the cloud again.
+- **The two urgent alerts at 12:02:** both were about this job: the two failures and the runs past their time estimate. I marked them `[x]` as handled. The 11:51 failure was the push stopping because remote main was ahead, and the merge fixed it. The 12:02 one is the reading check above. The overrun is the cloud voice time.
 
 **Remaining (5):**
-1. 1132 remainder: voices in the cloud (running) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
+1. 1132 remainder: push the reading fix (running) → make voices in the cloud again → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
 2. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 3. 1168: the line to paste into 二代目 (your hand), then checking all three machines' logs.
 4. 1149 and 1153: on your to-do list.
