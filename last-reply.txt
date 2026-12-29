@@ -1,6 +1,11 @@
-刻: 2026-12-30 01:21:45
+刻: 2026-12-30 01:24:43
 件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-The retry started at 01:20 and is staging with `index-hb-6`, the index I cleaned. It hasn't committed yet. The wait for 01:32 is registered, and I'll check the commit and push then.
+The verifier for frame 1225 is now running. An earlier start was blocked by the bridge-receipt hook, so this is the first real run. I asked it to judge one point against the frame's exact words. The second machine took the sheets only after I moved them to the normal tier, so it hasn't actually taken a last-tier sheet yet. That only happens once you paste the update.
 
-Remaining: 10, unchanged.
+The other four frames in the helper nudge have nothing a helper can do yet, and I recorded why:
+- **1193:** no changes needed; it's waiting on your one `hari.js` run.
+- **1194 and 1223:** waiting on the 「嘘 hallucination」 dig run, around 01:50.
+- **1216:** the backup retry is running, and I check it at 01:32.
+
+The inbox is clear. Remaining: 10, unchanged.
