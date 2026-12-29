@@ -217,7 +217,9 @@
     "by": "ichidai",
     "at": 1798534390
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798534394
+   },
    "bubun": [],
    "kami": [
     "w1138-ichidai.md",
@@ -225,7 +227,7 @@
    ],
    "ichidaiDake": 1,
    "tochuu": {
-    "n": 1,
+    "n": 0,
     "at": 1798527806,
     "by": "nidaime",
     "kami": "w1138-ichidai-tsuzuki-1.md"
@@ -639,6 +641,12 @@
   {
    "at": 1798534390,
    "ji": "toru",
+   "waku": "1138",
+   "by": "ichidai"
+  },
+  {
+   "at": 1798534394,
+   "ji": "sumi",
    "waku": "1138",
    "by": "ichidai"
   }
