@@ -1,17 +1,22 @@
-刻: 2026-12-29 14:55:17
-件名: 枠 1175（12-29 14:48 センコ）：列の仕事に紙が必ず付き、途中の続きも自動で列に戻る
+刻: 2026-12-29 15:04:41
+件名: 枠 1175・1176：今：今の列の紙の無い物に紙を付ける
 
-Frame 1175 is in progress: a worker is drafting the code changes, and the rest waits on its return (VAIO 12-29 14:55).
+Set 8 for 三代目 (frame 1168) is signed and pushed to sandaime-oki, after checking it against set 7 as you asked (VAIO 12-29 15:03). I haven't yet seen 三代目 pick it up.
 
-- **Frame 1175 (priority):** rule: every queue entry needs a paper, and half-done work goes back in the queue by itself. A worker (opus) is drafting changes to `kakari.js` and 二代目's runner in `local-only/w1175/shita/` and testing them on fake data. Nothing real is touched.
-  - The draft refuses queue entries with no paper.
-  - It adds a command that writes the remainder as a new paper and requeues the job, stopping after 3 half-done returns in a row.
-  - It marks some jobs as 一代目-only so 二代目 skips them.
-  - It also carries the 1111 one-line fix.
-- **ireru13 withdrawn:** 二代目 has been running a different runner (w1168-jou) since 13:40, not the w1151 one I built ireru13 against. I marked the paper as withdrawn on the branch and removed its paste line from your waiting list, so you don't need to paste anything for it. The 1111 fix now goes in with 1175.
-- **二代目's papers:** I added two read-only papers, asking 二代目 to find why ⑯ and the 探偵編 check each failed once. I also marked 1132 done in the queue.
+- **Only your two changes differ:** I compared all 19 files by SHA256, and 17 are byte-identical to set 7. The other two:
+  - `roles/tomari.ps1` only adds a lock that stops the "maybe stopped" alerts while the records are still moving. If it holds back 2 alerts that turn out to be needed, it switches itself off for good.
+  - `sandaime-mihari.ps1` only removes the 05:30 morning restart and its 05:30–06:00 quiet window.
+- **Signing:** before signing, I checked that the same key verifies set 7's signature. Set 8's signature verifies.
+- **Push:** one commit (09706b24f7) on sandaime-oki, no force. It adds folder `8/` and the signed `manifest.txt`; folders `1/`–`7/` are still there. Reading the branch back afterwards, the version, the manifest and both changed files all match.
+- **To roll back:** put set 7's `manifest.txt` back on sandaime-oki.
+- **Records:** the card is on the bridge, and I removed the signing line from your waiting list.
 
-残り3件
-1. Frame 1175: review the worker's draft, install it on 一代目, update the lock manifest, add 一代目-only papers for 1114, 1138 and 1156, and write the one line for you to paste into 二代目's window.
-2. Frame 1111: waiting on 1175.
-3. Frame 1112: still parked (the inbox nudge to pick it up).
+Since the last report:
+- **Frame 1176:** the queue gets a new lowest tier for the restart checks. It changes the same `kakari.js` as 1175, so I merged it into 1175 and gave it to the same worker; one paste line will cover both.
+- **二代目:** I added two more read-only papers. Its earlier answers say both one-off check failures come from random seeds the checks don't fix.
+
+残り4件
+1. Frame 1168: confirm in its records that 三代目 picked up and ran set 8.
+2. Frames 1175 and 1176: review the worker's draft, install it, update the lock manifest, add the 一代目-only papers, and write your one paste line (1111's fix rides along).
+3. Frame 1112: still parked.
+4. Inbox: wake the next queue job (14:58).
