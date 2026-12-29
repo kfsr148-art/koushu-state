@@ -1,17 +1,18 @@
-刻: 2026-12-29 17:42:21
+刻: 2026-12-29 17:43:24
 件名: 枠 1132 の詰まり（12:02）の台帳を閉じる
 
-I wrote the receipt for frame 1182, but I couldn't finish taking the frame in. The rest of the bridge handling is stuck behind the safety hook.
+I'm stopping here. Frame 1182 is stuck between two of the system's own checks, and I can't get past either one without working around a refusal, which the rules forbid.
 
-- **What's done:** the bell (17:39) was for frame 1182 (12-29 17:38 from Senko): clear the three items left in the queue, and stop frames that still have a follow-up paper from being left as done. I wrote 「受領 2026-12-29 17:39:04」 directly under its heading, and a fresh search finds that line in the bridge (rev 3728).
-- **Where it's stuck:** the hook still says no receipt has been written, and it now blocks every shell and file command. Its message names the target frame as blank (「鈴の枠 の見出しの下」), so it seems unable to work out which frame the bell meant. It has blocked 5 times so far, and the limit it shows is 6. I'm not trying other ways around it.
-- **Not yet done:** recording the receipt with `bridge-ledger.js`. It refuses until the whole bridge has been read and run through `bridge-pick.js` within the last 30 minutes. The bridge is now at least 3 pages and I've saved only 2. The partial run also showed old frames with no receipt (1040 and others), which still need checking once the full read is done.
-- **About 1182 itself:** this frame directly addresses the 1179 problem, a follow-up paper that won't run because its frame is marked done. Taking it on means changing `kakari.js`, which both machines share. Once the hook lets me through, I'll read the full text of 1182 before changing anything.
+- **The two checks:** the safety hook blocks every shell and file command until a receipt is written under "the frame the bell named". But its message leaves that frame blank (「鈴の枠 の見出しの下」), so it can't recognise the receipt I've already written. `bridge-ledger.js` won't record the receipt until the whole bridge has been read. To read the rest I need page 2's next pointer, and the hook blocks the command that would get it.
+- **What's already in place:** 「受領 2026-12-29 17:39:04」 sits directly under frame 1182's heading in the bridge (rev 3728), and a fresh search confirms it.
+- **Refused command:** `node -e "…"` (pulling page 2's next pointer out of the saved page file). The hook replied 「受けていない橋の合図（枠 823）…鈴の枠 の見出しの下に「受領 2026-12-29 17:39:04」（今 0／1）…（6/6 回目）」. It has now reached the 6 of 6 its message shows. I haven't retried in other forms.
+
+**Do you want to send 「橋」 yourself to restart the bridge read?** It might let the hook find the frame from a fresh signal. Otherwise, I'll carry on from page 2 once the hook stops blocking.
 
 残り6件
-1. 1182: read the rest of the bridge, run `bridge-pick.js` on all pages, and record the receipt in the ledger. Then read 1182's full text and do it, including fixing it so a frame with a follow-up paper isn't left as done.
-2. 1179: once 1182 is done, the second paper (`w1179-sa-chijimi`) can run. Copying the two files by hand (below) may then not be needed.
-3. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2 to `~/.claude/local-only/w1179/patch/` on machine 1.
+1. 1182: read the bridge from page 3 onward, run `bridge-pick.js` on all pages, and record the receipt in the ledger. Then read 1182's full text and do it, including fixing it so a frame with a follow-up paper isn't left as done.
+2. 1179: after 1182, run the second paper (`w1179-sa-chijimi`), then release 甲, then the 606 voices, then 乙.
+3. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2 to `~/.claude/local-only/w1179/patch/` on machine 1. This may not be needed once 1182 is done.
 4. 1179 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
 5. 1057 (your hands): the real crash test, when you're home.
 6. 1115 and 1118 (your hands, optional): on the iPhone, open the monitor panel and press 「休ませる」 twice; tap the machine 1 and machine 2 boxes and check each one opens.
