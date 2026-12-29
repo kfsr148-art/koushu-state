@@ -1,9 +1,23 @@
-刻: 2026-12-30 02:54:04
+刻: 2026-12-30 02:58:31
 件名: 枠 1226：今：札
 
-Both inbox lines are cleared. The 1216 verifier's result was already handled. There was nothing to hand to a helper, because everything except the running 1221 verifier is waiting on something:
-- **1216:** the 05:00 backup.
-- **1192, 1194, 1223, 1224:** the dig run.
-- **1193 and 1225:** your hand.
+「evidence unverified」 found 5,623 new items, so the dig is paying off. I've placed and pushed them as 19 reading sheets of 300 each, `w9194-yomu-07` to `w9194-yomu-25`.
 
-Remaining: 13, unchanged.
+All 22 reading sheets go into the second machine's queue only after your 10:00 paste: these 19 and the three 「嘘 hallucination」 ones. Until then its runner would close the frame after the first sheet. The parked list says this, and it needs nothing extra from you.
+
+The next dig word, "flaky incremental", started at 03:0x. That leaves 9 dig runs, counting this one, and I check it around 04:30.
+
+Remaining: 13
+1. Frame 1216: check the 05:00 backup at 05:15, then re-verify and post the card.
+2. Frame 1216 (needs your answer): should the daily backup also go through the secret gate, and what should happen to the two flagged lines?
+3. Frame 1221: eighth verifier run, then the card.
+4. Frames 1225 and 1226 (needs you, around 10:00): one paste, which I'll post when the second machine's merged sheet comes back. After it I queue the 22 reading sheets, confirm two run at once and post both cards.
+5. Frame 1224: "flaky incremental" is running, check around 04:30. 8 more words follow.
+6. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+7. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
+8. Frames 1192 and 1194: these finish after the reading sheets come back.
+9. Frame 1218: step 2 is still parked.
+10. The lock files in `~/.claude/.git` and the disabled `ClaudeW1216Test` task: deleting them is your call.
+11. Second machine: read the results of the `w1216-catfile-batch.md` and `w1216-yuusendo-yomi.md` sheets when they come back.
+12. The second machine's new runner has one gap outside this frame. If one of a frame's sheets comes back half-done, the frame's "taken" mark is cleared even while its other sheets are still running.
+13. The panel cuts long reasons at 80 characters, mid-word. That's a panel change for later.
