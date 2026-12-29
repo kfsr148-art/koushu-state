@@ -9,6 +9,6 @@ rl: s % sr  w 18%
 fable: 0% リセット 1/4 20:00（API 01:42）
 card: 12/30 01:15:55 🪟 止まっとるかも：雲の走りが 126 分たっ… / 件名: 枠 1216：控えの鍵の検査（7600 綴り）が済んで commit が入るのを見る
 ura: 下請け1本動作中（Frame 1216 sca…）／直近 01:42 Frame 1221 s… 終、01:37 Re-verify fr… 終、01:26 Verify frame… 終／雲 自動検査と配信 走行中（01:39〜）・直近 01:25 通しの確かめ（枠 1074） 飛ばし、01:25 公開の後の試し 飛…
-reply: 2026-12-30 01:41:33 枠 1216：今：控えを打ち直して commit と押しを見る
-replyBody: The 1221 auto-ring fix failed its second verifier check, so I've sent it back to the helper that wrote it. Separately, the second machine has a new sheet queued. **Frame 1221:** the fix itself is in, 
+reply: 2026-12-30 01:43:05 枠 1216：今：控えを打ち直して commit と押しを見る
+replyBody: The second auto-ring fix is now live, with a backup of the previous version at `stall-auto.js.bak-w1221c`. - **Old entries:** the next round re-files each frame once under the new rules, without sendi
 wait: 0
