@@ -424,7 +424,10 @@
    "sys": 0,
    "seq": 25,
    "at": 1798555122,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798562510
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -825,6 +828,12 @@
   {
    "at": 1798560422,
    "ji": "sumi",
+   "waku": "1216",
+   "by": "nidaime"
+  },
+  {
+   "at": 1798562510,
+   "ji": "toru",
    "waku": "1216",
    "by": "nidaime"
   }
