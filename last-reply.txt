@@ -1,7 +1,9 @@
-刻: 2026-12-29 17:20:43
+刻: 2026-12-29 17:27:54
 件名: 枠 1132 の詰まり（12:02）の台帳を閉じる
 
-Frame 1179 is no longer counted as startable. The watcher reads the ledger file `job-steps/20261229-150728-1179.txt`, not the queue file I edited before, and that file still had both steps open. I marked those two steps as waiting (`[決]`) there too. A fresh run of `heiretsu-check.js` now lists 1179 (and 1171) as held for your decision, with 0 waiting groups. I also closed the inbox line.
+Nothing has changed: I closed the latest (17:27) request to add papers for machine 2 without adding any, the same as at 16:52 and 17:09. The only read-only follow-ups left are for frames 1179 and 1181, and machine 2 skips both because they're marked done in its queue. I won't write papers just to fill the slots. The inbox is empty.
+
+This request will keep coming until new frames come in or there's a way to add papers to a done frame.
 
 残り5件
 1. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2 to `~/.claude/local-only/w1179/patch/` on machine 1.
