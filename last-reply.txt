@@ -1,15 +1,11 @@
-刻: 2026-12-30 02:59:39
+刻: 2026-12-30 03:00:16
 件名: 枠 1226：今：札
 
-Frame 1221's eighth check failed, and both problems are in the text of your notices. The fix is back with the helper.
-- **Frame 1225:** the notice says "the one paste around 10:00" and also "no set time" in the same line. The script only reads times written as HH:MM, so it missed "10時".
-- **Frame 1216:** it has three entries on your parked list, but the notice reflects only the first. So it mentions the test task, but not the secret-gate question or the lock files. Go by the parked list for 1216.
+No card can go out yet:
+- **Frame 1226:** waits on the 10:00 paste.
+- **Frame 1216:** waits on the 05:15 backup check.
+- **Frame 1221:** waits on the helper's eighth fix and another verifier run.
 
-The rest passed on the live list:
-- frames 1192 and 1194 lost their leftover "notice sent" marks;
-- frame 1225 got its one corrected notice;
-- no old bug has come back.
-
-This is the eighth round on frame 1221. Each round has fixed what was found, and the verifier has found smaller new edge cases each time. If you'd rather I post the card now and list the leftover points on it, say so. Otherwise I'll keep going until it passes.
+I've cleared the inbox.
 
 Remaining: 13, unchanged.
