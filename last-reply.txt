@@ -1,12 +1,28 @@
-刻: 2026-12-30 02:22:57
+刻: 2026-12-30 02:28:32
 件名: 枠 1226：大きい仕事は初めから割って、二台で分ける
 
-I've started a fourth helper for frame 1226's step-to-sheet tool:
-- **What it does:** takes a frame's steps and turns everything except first-machine-only work into second-machine sheets.
-- **Same file:** steps that touch the same file always share one sheet, so the two machines never edit the same file.
-- **Safe by default:** it only lists the sheets and queue commands until I say to write them.
-- **Where:** a separate folder, so it doesn't overlap the other helpers' work.
+The backup fix from the helper is installed, and I started a new backup at 02:27. It hasn't written to the log yet, and I check it at 02:45. One problem may block it: the earlier stuck `git add` has exited, but it left `index-hb-6.lock` behind. If the backup stops on that lock, I'll add it to your parked list. Deleting it is your call.
 
-Running now: the 1221 fix, the 1216 backup fix, the 1226 second-machine bundle and this tool. The inbox is clear.
+The helper found the earlier timeout had two causes:
+- **Low priority:** only the secret check had been raised to normal priority. The whole script now runs at normal priority, staging included.
+- **Leftover process:** when the script gave up, it stopped only a wrapper process. The real `git` inside kept running and held the lock. Now it stops everything it started.
 
-Remaining: 12, unchanged.
+It passes 6 of 6 tests run the same way as the real scheduled task. The secret check still flags planted secrets, including ones added later.
+
+**Frame 1226:** the step-to-sheet tool, `kami-wake.js`, is installed in `~/.claude` (26 of 26 tests). It only takes 4-digit frame numbers, which is what the queue needs to match sheets to frames.
+
+Still running: the 1221 auto-ring fix and the 1226 second-machine bundle.
+
+Remaining: 12
+1. Frame 1216: check the 02:27 backup at 02:45, then post the card.
+2. Frame 1226: helper is building the combined second-machine bundle; I'll give you the one paste line once it's placed.
+3. Frame 1226: after your paste, queue the three sheets and confirm the second machine takes two at once.
+4. Frame 1221: install the helper's fix, run the verifier again, then post the card.
+5. Frame 1224: "evidence unverified" dig is running, check around 03:30.
+6. Frame 1225: folded into item 2.
+7. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+8. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
+9. Frames 1192 and 1194: these finish after the reading sheets come back.
+10. Frame 1218: step 2 is still parked.
+11. Empty lock files in `~/.claude/.git`, and the disabled `ClaudeW1216Test` task: deleting them is your call.
+12. Second machine: read the result of the `w1216-catfile-batch.md` sheet when it comes back.
