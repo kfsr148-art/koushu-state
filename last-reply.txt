@@ -1,14 +1,21 @@
-刻: 2026-12-30 07:54:35
+刻: 2026-12-30 08:05:19
 件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-I started the check on 枠 1226 now so its card can follow right after 1225's. It covers all four steps on the 1226 list. Two of them were handed to a helper at 02:18 and 02:28, and that helper never reported back. The check also looks at whether "710 items" in the frame text and the 824 in the sheet log disagree.
+Panel v411 is committed (444b8f610a) and being pushed. 枠 1225 failed its check, so its card is held back.
 
-The v411 panel rerun is moving now: 251 lines in, nothing failed so far.
+**枠 1229:** the panel quick check passed except one item, the ledger-counting test. That one printed nothing at all, which looks like it hit its 60-second limit while the machine was busy. Run on its own with the same setup, it passes (35 cases match). The push runs in the background with the fetch-and-rebase-first script. After it, I'll confirm the published panel version reads 411, run the check again, then write the card.
 
-The remaining waiting frames all touch the mining run that's going, or files that are already in use, so I didn't start more helpers than these.
+**枠 1225:** the three sheets were picked up, but the fix doesn't cure the jam. Two things are still blocking the second generation's queue:
+- **1156:** an item only the first machine can take has sat untaken since 12-29 15:49. Everything after it waits behind it, including 9194 and the two restart steps. A helper is checking whether it's actually finished and just not marked done, or genuinely still open.
+- **The second generation's old `kakari.js`:** it stays until your one-line paste, the one planned for around 10:00 (it's in the waiting list). Until that paste goes in, 9194 can't move.
+
+I've logged both causes. The 1225 card waits until the records show 9194 or 1178 being taken.
+
+The two restart steps are meant to wait until the rest of the queue is done, as the code says, so I left that as it is.
 
 残り:
-1. 枠 1229: v411 check result, then commit, push, confirm the published version, re-run the check, write the card
-2. 枠 1225 and 1226: take the check results and send the cards
-3. 枠 1194, 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
-4. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
+1. 枠 1229: push result, confirm the published version reads 411, re-run the check, write the card
+2. 枠 1225: helper's finding on 1156; after your paste, confirm in the records that 9194 or 1178 moved, then write the card
+3. 枠 1226: take the check result and write the card
+4. 枠 1194, 1223, 1224 and 1228: watchdog flapping is running; 13 words remain after it, one run at a time
+5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
