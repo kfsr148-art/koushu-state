@@ -309,21 +309,19 @@
    "sys": 0,
    "seq": 20,
    "at": 1798527986,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798528676
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1181-panel-wake.md",
-    "w1181-panel-wake-tsuzuki-1.md"
+    "w1181-panel-wake-tsuzuki-1.md",
+    "w1181-panel-wake-tsuzuki-2.md"
    ],
    "tochuu": {
-    "n": 1,
-    "at": 1798528517,
+    "n": 2,
+    "at": 1798528823,
     "by": "nidaime",
-    "kami": "w1181-panel-wake-tsuzuki-1.md"
+    "kami": "w1181-panel-wake-tsuzuki-2.md"
    }
   }
  ],
@@ -567,6 +565,13 @@
    "ji": "toru",
    "waku": "1181",
    "by": "nidaime"
+  },
+  {
+   "at": 1798528823,
+   "ji": "tochuu",
+   "waku": "1181",
+   "by": "nidaime",
+   "n": 2
   }
  ]
 }
