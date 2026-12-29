@@ -1,13 +1,15 @@
-刻: 2026-12-29 10:54:36
+刻: 2026-12-29 10:57:37
 件名: 枠 1164・1132・1168：押しと配信の待ちで延びた・札は橋 10:39
 
-The fix step is done, and the second check of the corrected card is running.
+The bundle 枠 1164・1132・1168 add-on 1 is closed. The second check passed, and card-out went through.
 
-- **Fix step**: The card's "zero voice leaks" condition is now written honestly. Before the push I only had a prediction of zero. After the push, the cloud deploy run showed all 8 dialects passed. In the step list (`job-steps.txt`) the fix step is marked done (step 2 of 4).
-- **Next step**: The second verifier is re-checking just the three corrected spots. When it passes, I'll close the job with card-out.
-- **Inbox**: I marked two lines `[x]`:
-  - 10:51, "hand shelf tasks to a helper". I didn't start any: they aren't written in any frame (作法59).
-  - 10:54, "the first verifier finished". I've read its result.
+- **Second verifier**: it re-checked the 3 corrected spots and all 3 passed. There were 2 small notes:
+  - The voice-leak check covers 9 dialects (with miyazaki), not 8. My job list was cut off after 12 lines, so I saw only 8. The run passed, so all 9 passed.
+  - The cited range should be `ireru.md:99-117`.
+- **Ledger rows** (`orders-open.tsv`):
+  - The 10:38 overrun alert's row is "済" (done).
+  - The 09:31 bell row (1164/1132) and the 09:47 bell row (1168 add-on 1) were closed as "該当せず" (not applicable) by the bridge ledger tool. Their work went into the merged job.
+  - The "done" notice went out at 10:50.
 
 **Remaining (5):**
 1. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
