@@ -1,26 +1,14 @@
-刻: 2026-12-29 12:38:20
+刻: 2026-12-29 12:43:06
 件名: 枠 1173（12-29 12:36 センコ）：二台が列から仕事を取る決まりを四つに決めて入れる（1171 は取りやめ） 2026-12-29 12:16:17
 
-Senko's 枠 1173 (12:36, 印：優先) settled the approach, and I've started on it. 本人 said 「じゃあそれで作ってみて」「優先でね」. 1173 also calls off 1171 and its add-on 1.
+I didn't add papers for 二代目 for this inbox prompt (12:42), and marked it `[x]`. Under 1173, both machines take work from the queue, and there are now 13 unmarked jobs there that 二代目 can pick up. I'll put papers next to the queued jobs when I install 1173.
 
-- **The four rules:**
-  - ① Mark only what's actually running. Everything else sits in the queue unmarked.
-  - ② Both machines run as many jobs as fit while free memory stays above 1.5 GB.
-  - ③ If a machine's "alive" mark goes quiet (1 hour for 一代目, 30 minutes for 二代目), the other machine removes its marks and returns those jobs to the queue.
-  - ④ Before pushing, a machine checks its own mark is still in the queue. If it's gone, it discards the work and goes back to the queue.
-- **Worker (opus):** building these in a copy (`~/.claude/local-only/w1173/`), not the live files. It covers `kakari.js`, 二代目's copy and loop script, and the new SHA for the 1168 paste line.
-  - It tests on a fake store: 3 jobs taken in a row with 2 GB free, none with 1.4 GB, a mark removed at 61 minutes but not 59, and the same at 31 and 29 for 二代目. Also that a machine whose mark was removed is stopped at push time.
-  - I'll install it once the results are back.
-- **Queue:** the 13 deferred jobs that aren't finished are now in the real queue, unmarked: 1052, 1076, 1090, 1094, 1104, 1111, 1112, 1114, 1118, 1138, 1156, 1157 and 1159.
-  - I left out the three already done (1122, 1116, 1119) and the two that need your hand (1057, 1115).
-  - The order is 1137, 1132 and 1170, then those 13.
-- **1171:** I didn't install it. Its copy stays in `w1171/`.
-- **1132:** still waiting on the third cloud voice run (run 52440834996).
+The 1173 worker and the third cloud voice run for 1132 are both still going.
 
 **Remaining (7):**
 1. 1173: worker's version → install the live `kakari.js` and the push-time check → push 二代目's copy and rebuild the 1168 paste line → see in the real queue both machines take and finish jobs, and a quiet mark removed.
 2. 1132 remainder: voices in the cloud (third run in progress) → see all 178 in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
-3. The 13 queued jobs: done as machines take them. Papers for 二代目, from the 12:17 note, are still to do.
+3. The 13 queued jobs: done as machines take them. Papers for 二代目 come with the 1173 install.
 4. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 5. 1168: the line to paste into 二代目 (your hand; 1173 changes its SHA), then checking all three machines' logs.
 6. 1149, 1153, 1057 and 1115: on your to-do list.
