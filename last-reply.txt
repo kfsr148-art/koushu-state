@@ -1,27 +1,10 @@
-刻: 2026-12-29 21:29:26
+刻: 2026-12-29 21:29:45
 件名: 枠 1218：押しの自動の押し直し（push-mine.ps1）
 
-The backup still hasn't gone through. The 21:22 run failed on a different problem, so I fixed the script again and its automatic retry at 21:52 will use the fix; a watch job will tell me how it went. 1218's new push script is installed, but it hasn't done a real push yet.
+I didn't start helpers for the 21:27 request, for the same reasons as before, and I logged that with `sub-queue.js`:
 
-- **1216:** the new index file worked. This time `git add` stopped on `wait-oldest.json`, a file the watcher rewrites constantly, because it changed while git was reading it. Machine 2's report saw the same failure on 12-23 and 12-25.
-  - The script already retries the add once after 45 seconds. That retry now skips any file that changes mid-read and backs up the rest; skipped files go in the next night.
-  - A real fatal error still stops the run.
-  - The watch job runs until today's date appears in the backup record, or 22:20 at the latest. Then I'll post the card.
-- **1218:** I installed machine 2's new `push-mine.ps1`.
-  - When a push to `koushu-handan` is rejected because someone pushed first, it waits 30 seconds, pulls the new commits in and pushes again, up to 5 times.
-  - It skips that and stops when the other commit touched the same files.
-  - Its hash matches the frame (`c32870c2…`), it parses cleanly, and every line of the old script is still in it.
-  - The secret check, the queue mark check and pre-push still run on every try. The old one is kept as `push-mine.ps1.bak-20261229-w1218`.
-  - Nothing is waiting to be pushed in `koushu-handan` right now, so I'll confirm it on the next real push.
+- **1191:** it needs you to paste one line, and the watcher's own worker already has its step.
+- **1193:** it's waiting for machine 2's answer.
+- **1194:** nothing for a helper to write until dig 2 finishes; each reading paper needs that dig's `runId`.
 
-残り10件
-1. 1216: check how the 21:52 retry went, then post the card.
-2. 1218: once a real push goes through the new script, post the card.
-3. 1199 (your hands): set 9 needs your OK to sign. Either allow it when Claude Code asks, or run `! cd ~/.claude/local-only/w1199/san ; node shomei9.js "YYYY-MM-DD HH:MM" ; node oku9.js` in this chat.
-4. 1194 and 1192: dig 2 is running. Then digs 3 to 13 one at a time, placing each one's reading paper as it finishes.
-5. 1191 and 1193: the watcher's worker is on 1191. 1193 waits for machine 2's answer.
-6. 1190 and 1217: confirm the summaries show up in `yoten.md`.
-7. Sign-in (your hands, before 12-30): run `! claude auth login` in this chat.
-8. 1179 + 1191 + 1193 (your hands): run `! node ~/.claude/local-only/w1179/hari.js` in this chat.
-9. 1057 (your hands): the real crash test. 1115 and 1118 (your hands, optional): the iPhone checks.
-10. 1171 (on hold), and the 23 older frames with no receipt from 12-24 to 12-28.
+Two waits are registered and will wake me: the 21:52 backup retry for 1216, and dig 2 for 1194.
