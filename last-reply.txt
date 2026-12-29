@@ -1,9 +1,9 @@
-刻: 2026-12-29 17:10:14
+刻: 2026-12-29 17:11:43
 件名: 枠 1132 の詰まり（12:02）の台帳を閉じる
 
-Frame 1179 should drop off the watcher's list of startable work on its next pass. Its last open step, writing the card, is now marked as a waiting step, `[決]`. The card can only be written after the release, and the release is waiting on you to copy the files.
+I closed the repeat request (17:09) to add papers for machine 2 without adding any, for the same reason as at 16:52. The only read-only follow-ups left are for frames 1179 and 1181, both marked done in machine 2's queue, so machine 2 would skip those papers. Writing papers just to fill the slots would go against `sub-queue`'s note not to make up work. The inbox is empty.
 
-1179's remaining steps are now the release (甲, then the 606 voices, then 乙) and its card. I rewrote `job-stack.json` in its original one-line form again, and I closed the inbox line.
+This request will probably keep coming back until either a way to add papers to a done frame exists, or new frames come in. Every other open item is waiting on you.
 
 残り5件
 1. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2 to `~/.claude/local-only/w1179/patch/` on machine 1.
