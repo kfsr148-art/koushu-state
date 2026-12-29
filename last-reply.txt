@@ -1,9 +1,9 @@
-刻: 2026-12-29 16:58:50
+刻: 2026-12-29 17:10:14
 件名: 枠 1132 の詰まり（12:02）の台帳を閉じる
 
-I closed the orders-queue row from 12:02 about frame 1132 getting stuck. 1132 had already finished, with its card posted at 14:42, so I added a card pointing to that one and changed nothing else. The waiting count is now 0.
+Frame 1179 should drop off the watcher's list of startable work on its next pass. Its last open step, writing the card, is now marked as a waiting step, `[決]`. The card can only be written after the release, and the release is waiting on you to copy the files.
 
-The only open rows left in the orders queue are 1171, which I'm leaving stopped because you're still discussing it, and 1179, which is waiting on you.
+1179's remaining steps are now the release (甲, then the 606 voices, then 乙) and its card. I rewrote `job-stack.json` in its original one-line form again, and I closed the inbox line.
 
 残り5件
 1. 1179 (your hands): copy `kou-v1659.patch` and `otsu-v1660.patch` from machine 2 to `~/.claude/local-only/w1179/patch/` on machine 1.
