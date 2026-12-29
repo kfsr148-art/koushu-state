@@ -1,5 +1,5 @@
-stat: 検査中
-head: 検査中、、、。
+stat: 作業中
+head: 作業中、、、。
 subj: 橋（文書の枠を読む）
 sNow:  (1/1)
 mikomi: 10分 開始 12:34 書いた 13:16 終わり 13:26
@@ -9,6 +9,6 @@ rl: s % sr  w 8%
 fable: 0% リセット 1/4 20:00（API 14:16）
 card: 12/29 14:09:35 ✅ 終わりました（返事不要） / 走らせた手：全部 窓＝Opus（下請け無し）
 ura: 下請け動作0／直近 13:41 Verify 1104 … 終、13:40 Verify 1157 … 終、13:22 Verify 1094 … 終／雲 自動検査と配信 走行中（14:16〜）・直近 14:11 通しの確かめ（枠 1074） 飛ばし、14:11 公開の後の試し 飛ばし、14:02 通しの確かめ（枠 1…
-reply: 2026-12-29 14:17:22 橋（文書の枠を読む）
-replyBody: The 69 yoji voices for 1132 are made and now on the publish list. v1659 isn't public yet: it's waiting on a new check run on ae8466473a, which I expect to finish around 14:40. - **Publish list:** the 
+reply: 2026-12-29 14:17:58 橋（文書の枠を読む）
+replyBody: I've handled the generator result: it couldn't add the 69 voices, so I added them myself, pushed in ae8466473a. The check run on that commit now decides whether v1659 goes public. - **Generator:** it 
 wait: 2
