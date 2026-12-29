@@ -1,9 +1,32 @@
-刻: 2026-12-30 00:35:53
-件名: 枠 1223・1224：今：3本目が動いたのを記録で見る
+刻: 2026-12-30 00:41:33
+件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
 
-I checked off both 00:35 lines and recorded why.
+I took in bridge frame 1225, which is marked priority. Your words in it: 「明らかに1しか働いてないようにしか見えないんだよ」 and 「じゃあ入れて」. A helper is now fixing the queue so the second machine can take its waiting sheets. Nothing is installed yet.
 
-- **Helper nudge:** this is the 11th repeat, with the same four frames and the same reasons as before.
-- **Sheet request:** the second machine has finished all four sheets I gave it in the last hour. I'm not writing filler sheets. The next real sheet comes if 「嘘 hallucination」 finds anything new; that run started at 00:25 and its wait is set for around 01:50.
+**The jam:** the second machine can't take any of the three waiting sheets for frames 1221 and 1216.
+- **Cause:** I queued them on the last tier. The second machine only takes last-tier sheets once everything else is done, and it counts frame 1156 in that, which only this machine can do.
+- **First fix tried:** re-queuing them on the normal tier didn't work, because `kakari.js` won't change the tier of an entry already in the queue. So this needs a code change.
 
-Remaining: 9, including my open question about frame 1216's backup commit.
+**The trap I'm avoiding:** if the second machine simply stops counting 1156, nothing will be left ahead of 1178, its restart, and it could restart tonight. The frame warns about exactly this. So the new rule only applies to last-tier items that aren't assigned to a specific machine. The two restart frames, 1177 and 1178, keep waiting for everything as they do now.
+
+**What the helper is doing (opus, on copies only):**
+- making that change in both places the second machine picks sheets;
+- adding a way to move 1221 and 1216 up to the normal tier;
+- making the same fix in the second machine's copy of `kakari.js`, and working out how that copy gets updated;
+- testing that the second machine can take the waiting sheets, that 1177 and 1178 stay blocked, and that this machine's behaviour doesn't change.
+
+**Dig runs:** 「嘘 hallucination」 is still going, and its wait is set for around 01:50.
+
+The inbox is clear.
+
+Remaining: 10
+1. Frame 1225: install the helper's fix, move 1221 and 1216 up, push, and confirm the second machine takes and returns the sheets, then post the card.
+2. Frame 1224: confirm 「嘘 hallucination」 finds something new, then post the card. The other ten words follow one at a time.
+3. Frame 1216 (needs your answer): may I add `orders-open.tsv.bak-*` to `~/.claude/.gitignore` and redo the unpushed backup commit?
+4. Frame 1221: post the card when it comes back up.
+5. Frame 1191, second machine (needs you): in its window run `claude --version`. If it's 2.1.319 or higher, add `"denyInsteadOfPrompting": true` under `permissions` in its `settings.json`.
+6. Frame 1193 (needs you): run `! node ~/.claude/local-only/w1179/hari.js` once in this window.
+7. Frame 1193: read the second machine's result on the hook formats.
+8. Frames 1192 and 1194: these finish once their dig runs, now under 1224, have gone through.
+9. Frame 1218: step 2 is still parked.
+10. Empty lock files in `~/.claude/.git`: deleting them is your call.
