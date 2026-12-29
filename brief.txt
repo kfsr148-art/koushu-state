@@ -1,15 +1,14 @@
-stat: 検査中
-head: 検査中、、、。
+stat: 作業中
+head: 作業中、、、。
 subj: 枠 1216：控えの預けを直し、跡の無い枠を確かめる
 sNow: 控えの置き場に新しい commit が入るのを見る (2/3)
-mikomi: 47分 開始 20:47 書いた 21:18 終わり 21:51
-omoteEnd: 21:51 (今の仕事 残り1段（始まり 20:47・見込み 47分（21:18 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 16.3分＝直近24時間の16枠の中央値・合図1件は数えない）・見込みと実測の比 15.56…)
+mikomi: 47分 開始 20:47 書いた 21:18 終わり 21:24
+omoteEnd: 21:24 (今の仕事 残り1段（始まり 20:47・見込み 47分（21:18 に書いた））・順番待ち 1件はまだ始めていないので見込みに入れない（参考：一件 16.3分＝直近24時間の16枠の中央値・合図1件は数えない）・見込みと実測の比 5.08（…)
 uraEnd: 21:26 (下請け 0本（1本 15分＝直近24時間 170本の中央値）・雲 2本（流れごと：公開の後の試し 0.1分＝直近24時間 5本の中央値、札と状態の配信 3分＝直近24時間 5本の中央値）)
 rl: s % sr  w 15%
 fable: 0% リセット 1/4 20:00（API 21:02）
 card: 12/29 20:34:45 🪟 異常です（手が要ります） / --steps
 ura: 下請け動作0／直近 21:15 Investigate … 終、21:06 Draft machin… 終、19:01 Verify hook … 終／雲 公開の後の試し 走行中（21:23〜）・札と状態の配信 走行中（21:23〜）・直近 21:22 通しの確かめ（枠 1074） 成功、21:19 公開の後の試し 成…
-temoto: 手元：枠 1216：控えの預け（index-hb-4）が押し終わるのを見る・見込み 21:45
 reply: 2026-12-29 21:20:38 枠 1216：控えの預けを直し、跡の無い枠を確かめる
-replyBody: 1214 is closed, and I've fixed the cause behind 1216: why the backup store has had no new commit since 12-22. A backup run is goin
+replyBody: 1214 is closed, and I've fixed the cause behind 1216: why the backup store has had no new commit since 12-22. A backup run is going now, and I'll post the card once it's confirmed. - **1214 (done):** 
 wait: 2
