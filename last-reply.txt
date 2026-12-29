@@ -1,16 +1,10 @@
-刻: 2026-12-29 15:45:18
+刻: 2026-12-29 15:46:58
 件名: 枠 1181（12-29 15:42 センコ）：返事パネルの待ちから済んだ物を外し、二台で分ける分を分けて出す
 
-I've posted 1114's card on the bridge and the check passed, but I couldn't close 1114 in the ledger. Its order row was already marked timed out on 12-28, and receiving 1181 replaced the finished 1114 job, so `card-out` no longer finds it. The card stands as the record, and I'm not rebuilding the ledger by hand.
-
-- **1114:** the check passed all four conditions. Its one small correction: this morning's failures ran 07:05–07:08, not only 07:05. Bridge cards can't be edited without your OK, so the correction is in the check notes.
-- **1181 (new, 15:42):** drop finished items from the panel's waiting list and show the work the two machines share as its own line. I've written the receipt.
-  - **一代目's part:** the panel's waiting list comes from `foot-stats.js`, which still counts parked frames the queue already marks done. A worker is drafting the fix in a copy.
-  - **二代目's part:** the panel table itself. I'll put a paper for it on 二代目's queue once the new list format is settled.
-- **1179:** the worker drafting 1137's text change, the voices and the S262 change is still running.
+Three helpers are running now: the 1179 voice and text draft, the 1181 waiting-list fix, and the 1168 check of whether 三代目 took set 8. I'll check each one's result before using it. Inbox: 0 open.
 
 Remaining: 4
-1. 1175/1176: still needs your paste in 二代目's window. After that I add the papers and 1177/1178, then confirm the finish in the records.
+1. 1175/1176: still waits on your paste in 二代目's window. After that I add the missing papers and put 1177/1178 in the last tier.
 2. 1179: check the worker's draft, apply it, put it out and write the card.
-3. 1181: check the `foot-stats.js` draft and install it, put the panel paper on 二代目's queue, then write the card.
-4. 1168: confirm 三代目 took set 8.
+3. 1181: check the waiting-list fix and install it, put a paper for the panel part on 二代目's queue, then write the card.
+4. 1168: check the helper's findings, then write the card.
