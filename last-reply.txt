@@ -1,12 +1,12 @@
-刻: 2026-12-29 19:14:42
+刻: 2026-12-29 19:17:53
 件名: 枠 1197：受け口に keshi <枠>（鳴らし直すの一覧から job-steps/keshi/ へ移す）
 
-I didn't start helpers for the four frames in the 19:11 inbox line (1191, 1192, 1193 and 1194). Each one's reason is now in its ledger, so its card will carry it:
+The same hand-off line came again at 19:17 for the same four frames. I closed it with the same reasons as at 19:11, which are already written in each frame's ledger. The inbox is empty.
 
-- **1191 and 1193:** the only file left to change is `settings.json`. Neither I nor a helper writes that; you paste the change. The copy tests and the paste line are done, and what's left is machine 2's answer on its 1193 paper.
-- **1192 and 1194:** the searches run in the cloud, one at a time (`w1192-hori1`), and machine 2 does the reading. There's no editing to hand out.
+None of the four has editing a helper could take:
 
-Nothing else has changed. Search 1 is on round 2 of 12.
+- **1191 and 1193:** the copy tests and scripts are done, and they're waiting on machine 2's answers.
+- **1192 and 1194:** they're waiting on the cloud search (round 2 of 12), then on machine 2's reading.
 
 残り7件
 1. Sign-in (your hands, before 12-30): run `! claude auth login` in this chat. Also check whether machine 2 shows the same warning.
