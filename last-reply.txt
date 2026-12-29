@@ -1,26 +1,14 @@
-刻: 2026-12-29 11:43:57
+刻: 2026-12-29 11:44:40
 件名: 枠 1132 の残り（12-29 11:18 センコ）：40 と advice-tone-core.js の直しを声 178 本と一緒に出す
 
-I've started the rest of 1132. Step 1, the voice script, is being pushed now.
+I set the 1132 remainder step to cloud-wait (`[雲]`) in the step list and marked two inbox lines `[x]`:
+- 11:41, "hand shelf tasks to a helper": I didn't start any. They aren't written in any frame (作法59).
+- 11:44, "the draft worker finished": I've already read its results and started step 1.
 
-**The worker's draft:**
-- **178 lines re-applied**: The 40 and core fixes are back on v1658 (a9: 46, A2: 90, a3: 42). Where the code checks that the tone section matches between 40 and core, the two are identical.
-- **Voice script**: It adds 178 lines to `voice-plan/dial.txt`. None of the 178 names overlaps an existing voice, and old voices are not deleted.
-- **Size (作法42)**: 178 voices add about 3.6 MiB. Published voices go from 810.1 to about 813.7 MiB, leaving about 210 MiB under the 1,024 MiB limit.
-- **60000 vs 30000**: The code actually uses 30000.
-  - The chart's base data matches `reports/y1123-0730-neko-rate2.txt`, which counts only non-dealer hands and totals 30000.
-  - The log behind it has only 40,000 hands in all, so 60000 doesn't come from anywhere.
-  - 二代目's fix (S262) drops "子" and keeps 60000, so its number differs from ours.
-  - I'll write both numbers on the bridge, as Senko asked. Part 90 gets "子30000手" in two places, lines 935 and 993.
-
-**Order and where it stands:**
-1. Push the voice script. In progress (`dai1132`): `dial.txt` gains 179 lines (one note line plus the 178), and `w1132-add.json` is added. The body is unchanged. I registered a wait, due by 12:10.
-2. Make the 178 voices in the cloud (`voice-m4a`, kind=dial).
-3. See all 178 voices land in the repo.
-4. Push in one commit: 40, core and 90, the voice list, the published-voice list (`voice-used.txt`), and version 1659. If this went first, the voice-leak check would fail on 178 lines and stop deployment.
+Step 1, the voice-script commit and push (`dai1132`), is still running, with a wait registered due by 12:10. Once it's pushed, I'll start making the 178 voices in the cloud.
 
 **Remaining (5):**
-1. 1132 remainder: steps 1–4 above, then see the published `ver.txt` go up with zero voice leaks, and write the 60000/30000 numbers on the bridge.
+1. 1132 remainder: voice script push → voices in the cloud → see them land in the repo → push the text fix as v1659 → see the published `ver.txt` go up with zero voice leaks. I'll also write the 60000/30000 numbers on the bridge.
 2. 1168 add-on 1: the 組 8 signature needs your permission or your own hand. Then I push it and check 三代目's log to see it went in.
 3. 1168: the line to paste into 二代目 (your hand), then checking all three machines' logs.
 4. 1149 and 1153: on your to-do list.
