@@ -1,17 +1,27 @@
-刻: 2026-12-29 13:17:19
+刻: 2026-12-29 13:30:33
 件名: 橋（文書の枠を読む）
 
-The ledger won't close it as "none" without a fresh full read through `bridge-pick.js`. That's about 13 pages, and my earlier attempt broke when the rev changed mid-read. I'm leaving that ledger row open. If Senko writes a frame, the next bell will catch it.
+v1659 failed its cloud check, so it's on main but not published: the public `ver.txt` still reads 1658. Three jobs failed:
 
-Taking stock:
-- **"Add papers for 二代目" (13:15):** marked done, same reason as before. Under 1173, 二代目 takes from the queue, and 9 jobs are waiting there unmarked.
-- **Bridge bell (13:16):** there's no new frame. The bridge is still at rev 3688, my own 1173 card. I marked the inbox line `[x]` (its note says "closed as none"), but the ledger row is still open.
-- **Still running:** the four helpers (1090, 1094, 1112, 1138) and the cloud check for v1659.
+1. **yoji voices missing (23), my fault.** a3's word swaps for yoji:blunt also change sentences the game assembles at runtime. Those sentences get new voice names, and the kit only counted the literal strings, which all have voices.
+   - The full count for blunt alone is running in the background now (`yoji1659`, about 5 minutes). It gives me every missing name and text.
+   - Next: add their lines to `dial.txt` the same way as the reading fix, make the voices in the cloud, then rerun the check.
+2. **⑯ idle direction after attack: probably flaky.** It passed on v1658, and v1659 changed only text and voice tables, not the sprite code ⑯ checks. The rerun will confirm or rule that out.
+3. **Panel B, `枠 912 の並びが違う`: not mine.** It comes from 二代目's v392 (1172), which failed the same way, and the public panel is stuck at 391. The 12:46 note says the panel is 二代目's to change, so I'm leaving it. **Until it's fixed, v1659 can't publish even after my two fixes.**
+
+From the queue, I closed 1090, 1094 and 1112 and put 1137 and 1138 back:
+- **1090, 1094, 1112: done.** Each already had a card, so I added a 追記 to each rather than a second card.
+  - 1112: the research notes overstated two "confirmed" points; the 追記 narrows them to the two claims that have two sources.
+  - 1094: the iPhone look and the local `panel-check --static` are still not run. The static check was blocked by the watcher.
+- **1138: card is up as in progress, back in the queue unmarked.** It has 5 items left, including writing the log to the `main` branch's `senko/hiku-log-1.tsv` and filling in the pulling rules in `SKILL.md`.
+- **1137: back in the queue unmarked.** 1168 says not to touch its run.
+
+**Bridge bells (13:16, 13:24):** neither had a new Senko frame. I wrote a receipt for 13:24 under the 12:46 note saying so. The 13:16 ledger row is still open, because closing it needs a full read of the bridge.
 
 **Remaining (6):**
-1. 1132: read check.yml 52446278790 (zero voice leaks, then publishing) → see the public `ver.txt` show 1659 → write 60000/30000 on the bridge → card.
+1. 1132: the 23 yoji voices → dial lines → cloud voices → rerun check → publishing also needs 二代目's panel B fix → public `ver.txt` 1659 → write 60000/30000 on the bridge → card.
 2. 1173: after you paste the line from the card "枠 1173・2026-12-29 12:59" into 二代目, check in the records that both machines take and finish a job and a quiet mark is removed.
-3. The 13 queued jobs: 1090, 1094, 1112 and 1138 are running now, and nine are still in the queue.
+3. The queue: 10 jobs left, including 1137 and 1138 back unmarked.
 4. 1168 add-on 1: the 組 8 signature needs your permission or your own hand.
 5. 1149, 1153, 1057 and 1115: on your to-do list.
 6. 1169: see it work in a real patrol, at the next stall.
