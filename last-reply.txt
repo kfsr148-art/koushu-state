@@ -1,14 +1,16 @@
-刻: 2026-12-29 15:37:22
-件名: 枠 1114：新着動画の拾いと要点が朝から見えない件を直す
+刻: 2026-12-29 15:45:18
+件名: 枠 1181（12-29 15:42 センコ）：返事パネルの待ちから済んだ物を外し、二台で分ける分を分けて出す
 
-Nothing new is needed from you beyond the paste line from my last message, which is still the one open action. Three things are running:
+I've posted 1114's card on the bridge and the check passed, but I couldn't close 1114 in the ledger. Its order row was already marked timed out on 12-28, and receiving 1181 replaced the finished 1114 job, so `card-out` no longer finds it. The card stands as the record, and I'm not rebuilding the ledger by hand.
 
-- **1179 (優先):** a worker is drafting the main step in a copy, with no git and nothing published. That step puts out 1137's text change with the 606 voices and the 5 missing ones, and changes S262 to 30000. I'll check its draft before applying anything for real.
-- **1114:** the step ledger now shows its card as waiting on the cloud. The card waits until today's re-send of the 6 summaries finishes, around 15:45.
-- **Helpers:** the four finished helpers are marked handled.
+- **1114:** the check passed all four conditions. Its one small correction: this morning's failures ran 07:05–07:08, not only 07:05. Bridge cards can't be edited without your OK, so the correction is in the check notes.
+- **1181 (new, 15:42):** drop finished items from the panel's waiting list and show the work the two machines share as its own line. I've written the receipt.
+  - **一代目's part:** the panel's waiting list comes from `foot-stats.js`, which still counts parked frames the queue already marks done. A worker is drafting the fix in a copy.
+  - **二代目's part:** the panel table itself. I'll put a paper for it on 二代目's queue once the new list format is settled.
+- **1179:** the worker drafting 1137's text change, the voices and the S262 change is still running.
 
 Remaining: 4
-1. 1175/1176: after your paste, add the papers and put 1177/1178 in the last tier, then confirm the finish in the records.
+1. 1175/1176: still needs your paste in 二代目's window. After that I add the papers and 1177/1178, then confirm the finish in the records.
 2. 1179: check the worker's draft, apply it, put it out and write the card.
-3. 1114: check today's summaries when the re-send finishes, then write the card.
+3. 1181: check the `foot-stats.js` draft and install it, put the panel paper on 二代目's queue, then write the card.
 4. 1168: confirm 三代目 took set 8.
