@@ -1,22 +1,12 @@
-刻: 2026-12-29 15:04:41
+刻: 2026-12-29 15:05:47
 件名: 枠 1175・1176：今：今の列の紙の無い物に紙を付ける
 
-Set 8 for 三代目 (frame 1168) is signed and pushed to sandaime-oki, after checking it against set 7 as you asked (VAIO 12-29 15:03). I haven't yet seen 三代目 pick it up.
+Nothing new to start: the inbox is empty and the 1175 worker is still drafting (VAIO 12-29 15:05).
 
-- **Only your two changes differ:** I compared all 19 files by SHA256, and 17 are byte-identical to set 7. The other two:
-  - `roles/tomari.ps1` only adds a lock that stops the "maybe stopped" alerts while the records are still moving. If it holds back 2 alerts that turn out to be needed, it switches itself off for good.
-  - `sandaime-mihari.ps1` only removes the 05:30 morning restart and its 05:30–06:00 quiet window.
-- **Signing:** before signing, I checked that the same key verifies set 7's signature. Set 8's signature verifies.
-- **Push:** one commit (09706b24f7) on sandaime-oki, no force. It adds folder `8/` and the signed `manifest.txt`; folders `1/`–`7/` are still there. Reading the branch back afterwards, the version, the manifest and both changed files all match.
-- **To roll back:** put set 7's `manifest.txt` back on sandaime-oki.
-- **Records:** the card is on the bridge, and I removed the signing line from your waiting list.
+- **"Wake the next queue job":** the only waiting job is 1175, which already has its worker. Nothing else could be handed off without touching the same files.
+- **1112:** it was already closed in the queue at 13:3x, so I dropped it from the parked jobs.
 
-Since the last report:
-- **Frame 1176:** the queue gets a new lowest tier for the restart checks. It changes the same `kakari.js` as 1175, so I merged it into 1175 and gave it to the same worker; one paste line will cover both.
-- **二代目:** I added two more read-only papers. Its earlier answers say both one-off check failures come from random seeds the checks don't fix.
-
-残り4件
-1. Frame 1168: confirm in its records that 三代目 picked up and ran set 8.
-2. Frames 1175 and 1176: review the worker's draft, install it, update the lock manifest, add the 一代目-only papers, and write your one paste line (1111's fix rides along).
-3. Frame 1112: still parked.
-4. Inbox: wake the next queue job (14:58).
+残り3件
+1. Frames 1175 and 1176: review the worker's draft, install it, update the lock manifest, add the 一代目-only papers, and write your one paste line. 1111's fix rides along.
+2. Frame 1168: confirm in its records that 三代目 picked up and ran set 8.
+3. Queue papers: the 一代目-only papers for 1114, 1138 and 1156 go in together with 1175.
