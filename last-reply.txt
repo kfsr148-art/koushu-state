@@ -1,36 +1,24 @@
-刻: 2026-12-30 18:54:28
+刻: 2026-12-30 19:02:51
 件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-Status: working (VAIO clock about 18:56). Frame 1231's second switch attempt is running detached, with its wait registered (expected by 19:05). Nothing can be lost now: every change in the working folder is saved on a branch.
+Status: working (VAIO clock about 19:04). Frame 1231's third switch attempt is running detached, with its wait registered (expected by 19:15).
 
-**Frame 1231:**
-- The helper sorted all 41 uncommitted entries:
-  - 28 are already on origin with the same content, left over from the cut rebase.
-  - 4 are in the saved autostash.
-  - 8 exist in no commit. One is frame 1234's `panel-view.js` edit, which I also have as a patch. The other 7 are files the watchers write.
-- I moved the 3 untracked dig files to `~/.claude/local-only/w1231/untracked/`. They match origin's copies.
-- I committed all the tracked changes as one save commit on the branch `w1231-wip` (2b365222a0).
-  - The pre-commit hook first refused it, because `ver.txt` still said 1664 while `koushu-handan.html` held origin's v1665.
-  - I set `ver.txt` to origin's 1665 for that commit only, so the saved state is consistent.
-- The detached script:
-  - commits anything the watchers wrote since into a second save branch, `w1231-wip2`;
-  - runs `switch -C main origin/main`, with the file-handle check pointed at one small file so `handle64` doesn't hang on the voice folder again.
-- Branches holding everything: `w1231-tematoko` (the 3 local-only commits), `w1231-autostash` (the rebase's saved dirty state), and `w1231-wip`, plus `w1231-wip2` if needed.
+**Why the second attempt stopped:** between the save commit and the switch, the wrapper spent several seconds checking file handles. During that gap the watcher rewrote `state.json` (it writes every few seconds), so git refused again. Nothing was lost: the second save branch `w1231-wip2` (285f5f2b4b) holds that write. Main is 5 commits ahead (the original 3 plus the 2 save commits) and 52 behind.
 
-**Frame 1234:**
-- My attempt to build it in a separate worktree was cut off by a timeout. It was checking out 68,430 files.
-- Git undid the worktree entry itself, but the folder `~/Desktop/mahjong/w1234-wt` was left with 422 partly checked-out files. I didn't delete them, and recorded this in tomari (`w1234-worktree-cut`).
-- Once main matches origin, I'll reapply the `panel-view.js` patch directly on main and continue frame 1234 there.
+**What the third attempt does differently:**
+- It runs the file-handle check first (`--check-only`).
+- Only after that does it make the last save commit (branch `w1231-wip3` if there are new changes) and the switch, back to back.
+- I'd written the save commit with `--no-verify` to skip the slow pre-commit check. I removed it before running, so the hook runs normally.
+- If it still stops on `state.json`, I'll record it in tomari and look for a way to pause the watcher's writes for just the switch.
 
-**Running:**
-- Frame 1232: the "ambiguity" dig in the cloud, which was due around 18:50.
+**Running:** a helper is drafting two read-only sheets for nidaime. The "ambiguity" dig for frame 1232 is in the cloud (it was due around 18:50).
 
 残り8件
 1. Frame 1231 extra 1: read the switch result, confirm main matches origin and a push goes through, card.
 2. Frame 1234: reapply the `panel-view.js` patch on main, bump the panel version in five places, run panel-check in the cloud, push, confirm on the public page, card (with the usage).
 3. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
-4. Frame 1194: re-place the missing sheets 36 and 37 on nidaime.
-5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
-6. Add 1–2 read-only sheets (20 minutes or less) to nidaime.
+4. Nidaime: push the two read-only sheets once the helper returns them.
+5. Frame 1194: re-place the missing sheets 36 and 37 on nidaime.
+6. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
 7. Frame 1199: check whether it's already done and fix its ledger.
 8. Frame 1229: write its card (stuck at its card step for over 8 hours).
