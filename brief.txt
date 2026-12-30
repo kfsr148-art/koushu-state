@@ -1,14 +1,14 @@
-stat: 検査中
-head: 検査中、、、。
+stat: 作業中
+head: 作業中、、、。
 subj: 枠 1236：今：次の1本を起こす（重ねない）
 sNow: 次の1本を起こす（重ねない） (2/4)
 mikomi: 29分 開始 12/30 20:01 書いた 02:43 終わり 03:02
 omoteEnd: 03:02 (今の仕事 残り2段（始まり 20:01・見込み 29分（02:43 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 16分＝直近24時間の15枠の中央値）・見込みと実測の比 0.03（直近24時間 1組・参考…)
-uraEnd: 03:05 (下請け 0本（1本 15分＝直近24時間 315本の中央値）・雲 1本（流れごと：掘り出し 1.4分＝直近24時間 5本の中央値）・見込みを過ぎて動いているので今から5分刻みで延ばした)
+uraEnd: 03:19 (下請け 1本（1本 15分＝直近24時間 315本の中央値）・雲 1本（流れごと：掘り出し 1.4分＝直近24時間 5本の中央値）)
 rl: s % sr  w 54%
 fable: 0% リセット 1/4 20:00（API 02:52）
 card: 12/31 02:12:21 ✅ 終わりました（返事不要） / 枠 1233：見終わった案を、自動で「控え」へ移す
-ura: 下請け動作0／直近 02:43 枠1236 書き物の見立… 終、02:33 枠1243 裏取り2回目 終、02:23 枠1243 裏取り 終／雲 掘り出し 順番待ち（02:56〜）・直近 02:54 掘り出し 成功、02:50 掘り出し 成功、02:47 掘り出し 成功
-reply: 2026-12-31 02:58:46 枠 1236：今：次の1本を起こす（重ねない）
-replyBody: The watcher asked a fourth time for a helper to survey which files 枠 1236 touches, so I've logged it as a stuck item. A helper already did that survey at 02:40. I logged the reason with `sub-queue.js 
+ura: 下請け1本動作中（枠1236 書き物と済みの見…）／直近 02:43 枠1236 書き物の見立… 終、02:33 枠1243 裏取り2回目 終、02:23 枠1243 裏取り 終／雲 掘り出し 順番待ち（02:56〜）・直近 02:54 掘り出し 成功、02:50 掘り出し 成功、02:47 掘り出し 成功
+reply: 2026-12-31 03:04:47 枠 1236：今：次の1本を起こす（重ねない）
+replyBody: I started the helper the watcher kept asking for. It's a cheap, read-only one with a real job: lay out 枠 1236's done condition and the 13 digs started since 01:58 (with how many new items each found),
 wait: 0
