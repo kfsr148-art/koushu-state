@@ -1,30 +1,32 @@
-刻: 2026-12-30 20:17:23
-件名: 枠 1237：異変の元になっている、済んだ枠の残りと、取り込みの跡を片付ける
+刻: 2026-12-30 20:22:22
+件名: 枠 1238：鳴らし直すの一覧は、自動で鳴らしても残った物だけを並べる
 
-Status: working (VAIO clock about 20:15).
+Status: working (VAIO clock about 20:25). The verifier failed both frames, and I've confirmed its key findings myself.
 
-**Frame 1234 (`panel-view.js`):**
-- Pushed: `9ce674a278..4743ae6c01 main -> main`. Local `main` and `origin/main` are level (0/0).
-- The pre-push checks found no secrets and 0 syntax errors.
-- `panelView.omosa.ichi` now carries 8 rows of daily counts. They're in the published `state.json` on koushu-state (20:08:15).
-- I can't see the screen from here, so whether the grid shows the numbers needs a check on a real device.
+**Frame 1234: not done.**
+- The push and the 10-minute detached counter are fine.
+- The display drops the counter's "cut short" flag. A count stopped at 20 seconds therefore shows as if it were complete.
+- The draft's own tests (no counter file, wrong shape, machine 2 only, and both) were never added to `panel-check.js`.
+- A worker is fixing both in copies. I'll apply its diff, run `panel-check --static`, and push.
+- Whether the numbers actually show on the public screen still needs a check on a real device.
 
-**Frame 1231 extra 1:** that push was its last condition. The verifier is now checking both frames against their done conditions, and the cards follow its result.
+**Frame 1231 extra 1: not done, and one rule was broken.**
+- `main` is level with `origin/main` (0/0) and one push went through.
+- But to move `main` at 19:03 I used `git switch -C`, which force-recreates the branch. The reflog shows `branch: Reset to origin/main`. The frame forbade force and `reset --hard`.
+- Nothing was lost: every earlier commit is still on the `w1231-*` branches. I've logged the failure, and next time I'll catch up by rebasing without forcing the branch.
+- The three local-only commits weren't all carried over. 11347a02's change, which splits `serifuShortOn` into three lines, isn't in the current `main`. I didn't add the missing pieces with a version bump as the frame asked. Whether that change is still wanted is on the card for you to decide.
 
-**Bridge 20:09 — frame 1237 (priority):** it covers what's already in my backlog. Its receipt is under the heading and its ledger line is registered.
-- Finish frame 1231 extra 1.
-- Close frames 1192, 1194 and 1229 if the records show they're done.
-- Take the 17:51 "clarify" failure off the alerts.
-
-**Frame 1236 (dig chain):** the "ambiguity" dig ran at 18:23, every step passed, and it found **0 new items** across 10 sources. That doesn't meet the frame's condition that new items come in, so the chain goes on to "misunderstood". I'm finding where the remaining count is kept before setting it. The search ran past its limit and is finishing in the background.
+**Running:**
+- Frame 1238 (the "ring again" list): a worker drafting in copies.
+- Frame 1236: the "misunderstood" dig, waiting until about 21:05. The ambiguity dig found 0 new items, so I set the remaining count to 17, not 18. With ambiguity already dug, 13 old words plus 4 new ones leaves 17.
 
 残り9件
-1. Frame 1234: write the card after the verifier returns. Usage so far 1.6% (week 46→47.6).
-2. Frame 1231 extra 1: write the card after the verifier returns.
+1. Frame 1234: apply the worker's fix (cut-short flag and tests), run `panel-check --static`, push, verify again, card (usage 1.6%, week 46→47.6).
+2. Frame 1231 extra 1: card. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
 3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
-4. Frame 1236 (with frame 1232 extra 1): set the remaining count (18, including the four new words), start "misunderstood" one at a time with its wait registered, reading sheet, card.
+4. Frame 1236: when "misunderstood" returns, the reading sheet if it found anything, count 17→16, then "stale" (one at a time).
 5. Frame 1237: check frames 1192, 1194 and 1229 against their records, take the clarify failure off the alerts, check the alert count drops, card.
-6. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
-7. Frame 1199: check whether it's already done, fix the ledger, card.
-8. Nidaime: read the answers to sheets 1913 and 1914 when they come back.
-9. Frame 1228: check once the worker is up.
+6. Frame 1238: apply the worker's diff, syntax check, `panel-check --static`, push, check the real list once, card.
+7. Nidaime: add 2–3 new read-only sheets (the 20:08 line, still open).
+8. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
+9. Frames 1199 and 1228: check whether frame 1199 is already done and fix its ledger; check frame 1228 once its worker is up.
