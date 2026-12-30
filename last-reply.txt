@@ -1,19 +1,15 @@
-刻: 2026-12-30 09:25:28
+刻: 2026-12-30 09:34:40
 件名: 枠 1229：今：札
 
-The koushu-handan checkout is still half-rebased. The abort finally started at 09:22, once the resident monitor's slow `git pull` in koushu-state let go of the lock it held from 08:39, and it's still running. Nothing is lost: `main` still points at my commit 18c18791a5, and the working-tree changes are in the stash.
+The abort worked: the koushu-handan checkout is out of the half-done rebase. `main` is back on my v412 commit (1 ahead, 6 behind origin/main), and the stash was put back.
 
-**The third check on 枠 1229** failed, but only because it read the tree mid-rebase. It did confirm one thing: the ledger-counting test's saved record is good evidence now. It also confirmed I have to renumber. 紙 1852 already published v412, so a device holding that v412 would never reload to pick up my fix, so mine has to go out as v413.
-
-**While the abort runs:** I'm not touching git in koushu-handan. That holds back the 見積 estimation reading sheet as well. The dig finished on GitHub, but writing the sheet reads and fetches from this same repository.
-
-**The resident monitor:** its notifier (`watch-notify`) was stuck for 8 minutes at 08:56, and it restarted it on its own.
-
-I marked the seven inbox lines this covers as done.
+- **枠 1229:** 紙 1852's v412 overlaps mine only a little. It changed one line, 3台目's idle text, from 見張り to 契約切り替えボタン, plus the matching test expectations. Everything else clashes only on version strings. I'm redoing my change as v413 in a separate worktree based on origin/main. That keeps it away from the main checkout the resident monitor keeps writing to. The worktree is being created in the background and my commit applied there; then I'll line up the versions and the 3台目 text by hand, run the static check and push. After that, `main` drops my old v412 commit and simply follows origin/main.
+- **見積 estimation sheet:** writing it failed on a git lock in koushu-state's second-machine worktree (`w1168-ni-wt`). The lock is a minute old, so some other git process is using it; I didn't remove it. I'll retry once after the worktree build reports back.
+- **Helpers:** one is working on the 枠 1216 backup fix, finding why the secret check (the 秘密の門) runs past 180 seconds. One is updating the 枠 1194 item counts with the watchdog flapping and 見積 estimation results. I didn't redo the scoping for 1223 and 1224 that the monitor asked for, because both were already scoped earlier this session.
 
 残り:
-1. 枠 1229: the abort result, then fold onto 紙 1852's v412 as v413, static check, push, confirm the published version reads 413, a fourth check, the card
-2. 枠 1194, 1223, 1224 and 1228: after the abort, write and push the 見積 estimation sheets, lower the count to 12, start estimate duration
-3. 枠 1226: after your paste goes in, build the next bundle from the `w`/`y` draft, re-check, write the card
-4. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
-5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
+1. 枠 1229: the worktree result, then v413, static check, push, confirm the published version reads 413, a fourth check, the card
+2. 枠 1223, 1224 and 1228: write and push the 見積 estimation sheets, lower the count to 12, start estimate duration
+3. 枠 1194 and 1216: take in the helpers' results
+4. 枠 1226: after your paste goes in, build the next bundle from the `w`/`y` draft, re-check, write the card
+5. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
