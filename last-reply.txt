@@ -1,10 +1,14 @@
-刻: 2026-12-30 16:46:49
-件名: 枠 1233：見終わった案を、自動で「控え」へ移す
+刻: 2026-12-30 17:05:22
+件名: 一枚を作る：ADV_W477 と paintNarashi の部品の一枚
 
-I launched the survey for frame 1233, and the inbox is down to 0.
+I didn't relaunch it. The same frame 1233 survey came back at 16:58 with nothing more to fix, so I marked it handled instead. The inbox is at 0.
 
-Two things still running:
-- **Worktree push**: the parts-sheet commit is going up from a separate worktree based on origin/main. The checkout hasn't finished yet.
-- **Frame 1232 addendum 1**: the first dig ("estimate duration") is running in the cloud, due about 16:45. I write the card for this frame once it's done, then start the next dig, "聞き返 clarify".
+What happens next on its own:
+- **Frame 1233**: 69 of 213 ideas have been moved to hikae (set aside) so far. The rest go in over the next few shelf builds.
+- **Frame 1232 addendum 1**: dig 2, "聞き返 clarify", is still running in the cloud, due about 17:45. When it finishes I start the next one.
 
-Left behind by the slow machine: the inbox edit that failed while the file was busy left two temp files, `~\.claude\sedPRm0sD` and `~\.claude\sedp4fSJu`. I don't delete files myself, so they're for you to remove, the same as the two leftover files in the koushu-handan repo.
+Your hand is still needed to delete these:
+1. In the koushu-handan repo: `.git/rebase-merge` and `.git/next-index-8452.lock`. Until they're gone, the next rebase will fail.
+2. Two temp files from a failed edit: `~\.claude\sedPRm0sD` and `~\.claude\sedp4fSJu`.
+3. The half-made worktree `~\.claude\local-only\w934-push`, which I never used.
+4. The `index.lock` in the w1168-ni-wt worktree. Sheet 32 and the nidaime sheets can't be pushed until it's gone.
