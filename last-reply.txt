@@ -1,11 +1,12 @@
-刻: 2026-12-31 06:21:49
+刻: 2026-12-31 06:27:56
 件名: 枠 1236：今：札
 
-The ambiguity dig in dig-until-done mode found 44 new items. That covers the part of 枠 1236's done condition the checker said was missing: the ambiguity dig had to bring in new items.
+The second check on 枠 1236 failed on one thing: the stuck item's line on the waiting list didn't say what you'd need to answer. I've fixed that, and a third check is running now. If it fails too, the job stops under the three-fail rule.
 
-- **Reading sheet:** yomu-42 is on nidaime for 二代目 to read the 44 items.
-- **Checker:** 1236 is back with it for a second check.
-- **1192's re-dig:** 守らない (guardrail adherence) started next, in dig-until-done mode (run 52842146077, cloud wait registered). Its first dig-until-done run, on 12-29, was cancelled early.
-- **Waiting list:** line 18 records all of this.
+- **Waiting list:** 1236 now has its own line saying what's held up and what you'd answer. I also removed the contradiction where the old line still said "nothing needs you".
+- **Note:** `work-note.txt` now has a 未検収 (人手待ち) line pointing to it.
+- **Not through `job-sync`:** `job-sync` has no event for the 未検収 field, so I rewrote the note directly, keeping a backup. I asked the checker to rule on whether that breaks 作法25.
 
-The inbox is empty.
+Your one question, for when you're back: should the single new item from the stuck dig skip a reading sheet? It looks like spam, a repo named like a billing-address guide that borrows Claude model names (`reports/horidashi/20261230-1139.md` line 7). Answer 「しないでよい」 to skip it or 「読ませて」 to have 二代目 read it.
+
+The 守らない re-dig for 1192 (run 52842146077) is still running. The inbox is empty.
