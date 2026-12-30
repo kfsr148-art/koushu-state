@@ -1,14 +1,17 @@
-刻: 2026-12-30 19:47:24
+刻: 2026-12-30 19:47:45
 件名: 枠 1235：取り込みと押しの git を途中で切らない形にする
 
-Status: blocked by the bridge gate (VAIO clock about 19:49). I've made no tool calls.
+Status: blocked by the bridge gate (VAIO clock about 19:50). I haven't started the three helpers from the 19:46 line:
+- **Frames 1228 and 1234:** their file lists already came back earlier today, so starting them again would repeat the same work.
+- **Frame 1235:** this one is new, but a helper would have to run the git reads that the gate is stopping me from running. Handing it off would just be going around the gate, so I'm holding it until the gate lifts.
 
-The 19:46 line asks for three read-only helpers to list the files that frames 1228, 1234 and 1235 touch. Frames 1228 and 1234 already have their lists. Frame 1235's list is new and worth having, and I'll start that helper first once the gate clears. The gate has used all 6 of its allowed refusals on the stuck 19:33:15 bell, so I'm not making any calls until it lifts.
+I can't record this with `sub-queue.js handled` because that needs the shell, so I'm giving the reason here.
 
-Send `next` once the gate clears; the two earlier gates today cleared by themselves. Then, in order:
+Send `next` once the gate clears. Then, in order:
 1. Push frame 1234; this push also closes frame 1231.
-2. Start the helper that lists frame 1235's files, and read frame 1235's README.
+2. Start frame 1235's helper and read its README.
 3. Push the two nidaime sheets.
+4. Record the helper as handled.
 
 残り8件
 1. Frame 1234: commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
