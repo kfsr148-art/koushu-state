@@ -1,15 +1,28 @@
-刻: 2026-12-30 19:29:35
-件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
+刻: 2026-12-30 19:36:47
+件名: 枠 1235：取り込みと押しの git を途中で切らない形にする
 
-Status: working (VAIO clock about 19:29). Frame 1234's panel-check is still running detached, now about 24 minutes, and the watcher will wake me when it finishes.
+Status: blocked by the bridge gate (VAIO clock about 19:37). It now blocks the editor too, so I've stopped instead of trying another way around it. It has 3 attempts left out of 6.
 
-The 19:28 "start helpers" line is the fourth notice naming frames 1228 and 1234. I recorded the same reason and marked it [x]. Both frames already have their file lists, and frame 1234 is the job I'm actively working on. The watcher will likely keep re-sending this every 5 minutes. The queue itself says there's nothing new to start and not to invent work.
+**Frame 1235's receipts are already in place:** "受領 2026-12-30 19:33:15" and "19:32:20" sit directly under its heading. The gate still reports the 19:33:15 bell as unreceived.
 
-残り7件
-1. Frame 1234: read the panel-check result, commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
-2. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
-3. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
-4. Frame 1194: read nidaime's answer to sheet 1911, and add sheets 36 and 37 to the sheet log.
-5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
-6. Frame 1199: check whether it's already done and fix its ledger.
-7. Frame 1229: write its card (stuck at its card step for over 8 hours).
+**Why the gate is likely stuck:**
+- When I logged frame 1235 against the 19:32:20 mark, the ledger closed that bell's line automatically.
+- The 19:33:15 bell for the same frame got no ledger entry.
+- The two fixes the gate itself offers (`bridge-ledger.js`, or `frame-in --merge` with the 19:33:15 mark) both need the shell, and the shell is what's blocked.
+- Last time, at 17:44, it released by itself about 14 minutes after the bell.
+
+**Running (unaffected by the gate):**
+- Frame 1234: `panel-check --static`, detached, with its wait registered.
+- A helper drafting two read-only sheets for nidaime.
+
+**If the gate is still on when you're back:** the 19:33:15 bell may need its ledger line closed by hand. One option is running `node ~/.claude/bridge-ledger.js "2026-12-30 19:33:15" "枠 1235：取り込みと押しの git を途中で切らない形にする"` (type `!` before it to run it in this session). Either way, the gate needs a fix so a frame's second bell counts as received once its receipt is under the heading.
+
+残り8件
+1. Frame 1235 (priority): read section 5 of `w1909-tomari/README.md`, compare both files' sha1, back up, apply the diff when no git is running, syntax check, watch one pull and one push go through, card. Blocked by the gate.
+2. Frame 1234: read the panel-check result, commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
+3. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
+4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
+5. Nidaime: put up the two new read-only sheets once the helper returns them.
+6. Frame 1194: read nidaime's answer to sheet 1911, and add sheets 36 and 37 to the sheet log.
+7. Close the bridge ledger for the 17:43, 17:44, 18:01, 19:32 and 19:33 signals.
+8. Frames 1199 and 1229: check whether they're already done, fix the ledger, and write their cards.
