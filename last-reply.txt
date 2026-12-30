@@ -1,17 +1,13 @@
-刻: 2026-12-31 01:50:46
+刻: 2026-12-31 01:53:27
 件名: 枠 1233：見終わった案を、自動で「控え」へ移す
 
-I'm still on 枠 1233. Its third and last 裏取り is running, and if it passes I'll commit, push and write the card.
+The dig chain has stopped because no window carried it on, not because of an error. The user asked in 枠 1223 for the window to start the digs one at a time. Since 12-30 12:52 (UTC), nobody started the next one. 枠 1236's next word is race, and the chain is about halfway through: idle and the words before it are done. Its queue doesn't include the two words 枠 1194 still needs (空振り, 取り違え).
 
-The second 裏取り passed the code fix and confirmed nothing else broke. It still failed on evidence, so I fixed that:
-- **Counts:** corrected in `shelf-mita-done.json` from the log, after taking a backup. The 18:54 sweep goes from 17 to 31 and the 19:59 sweep from 27 to 45; the log shows 50, but 5 of those were labelled twice.
-- **Saved counts:** written to `~/.claude/local-only/w1233-snap-20261231.txt`. There are 281 open 棚-案 and 272 棚-控え, and the dry run says 0 left to label.
-
-The two sheets I put up at 01:30 (1949, 1950) were already answered by 01:34. I added two more (1951, 1952), both read only and using only what gh can see.
-
-Sheet 1950 reports that the dig chain stopped at the clarify run (12-30 08:40 UTC). The three words still to dig (守らない, 空振り, 取り違え) won't be reached unless something restarts it. That affects 枠 1192, 1194 and 1236. Once 1233's card is out, I'll bring 1194 and 1236 back with this.
+Where things stand:
+- **枠 1194:** put back aside with this finding. Its next step is to add 空振り and 取り違え after the end of 1236's queue.
+- **枠 1233:** on top again, waiting for its third and last 裏取り. If it passes: commit and push `shelf-tag.js`, then the card.
 
 残り3件：
-1. 枠 1233：third 裏取り running. If it passes: commit, push, card.
-2. 枠 1236 and 枠 1194：back after 1233. The chain has stopped (sheet 1950).
+1. 枠 1233：third 裏取り running, then commit, push and the card.
+2. 枠 1236：next, start the race dig after checking what's already running. Then go down its queue one at a time, then 空振り and 取り違え for 1194.
 3. 枠 1192 and 枠 1216：set aside. 1216 waits for the 05:00 run.
