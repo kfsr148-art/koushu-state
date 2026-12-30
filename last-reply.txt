@@ -1,14 +1,29 @@
-刻: 2026-12-30 20:57:14
+刻: 2026-12-30 21:02:40
 件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-I closed that inbox line; the "expiry" dig was already handled. It found 0 new items, the count is down to 11, and "refresh" is running in the cloud until about 21:25. The second check on frames 1234 and 1238 is still running too.
+Status: working (VAIO clock about 21:05).
 
-残り8件
-1. Frames 1234 and 1238: when the second check returns, write their cards (usage 1.6%, week 46→47.6). That includes checking the local folder path that shows on the public panel.
-2. Frame 1231 extra 1: card. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
-3. Frame 1235: card. I didn't apply the diffs, because both files' sha1s differ from the originals named in the README.
-4. Frame 1236: when "refresh" returns, read its record, lower the count 11→10, then start the next word (one at a time). Card at the end.
-5. Frame 1237: card. It covers what's still open in frames 1192, 1194 and 1229, the alert count at 0, and the clarify alert being a false failure.
-6. Nidaime: read the answers to sheets 1913–1918 when they come back.
-7. Close the bridge ledger lines for 17:43 and 18:01 (needs a full bridge read).
-8. Frames 1199 and 1228: check whether they're done, fix their ledgers, cards.
+**Frame 1234 (watch-load numbers): done and carded.** The second verifier passed it.
+- The panel now carries machine 1's numbers. They're counted detached, at most once every 10 minutes, without Claude.
+- When a count gets cut short, a "counted only partway" row appears.
+- Pushed as `5936e3ca80`. `state.json` already shows 8 rows from 20:52.
+- `nidaime-iki.ps1` wasn't touched.
+- The public panel is the one thing left for you to look at on the device. Open the "watch load" button: machine 1's column should show numbers in 8 rows.
+
+**Frame 1238 (ring-again list): failed its second check.** `stall-auto.js` treats any commit or card that mentions "枠 N" anywhere in its title as frame N's done record. A commit about frames 1231 and 1234 could therefore close frame 1234, which the frame's own rule forbids. The real run hasn't done this yet; it closed only frame 1229, which has its own commits. A worker is fixing it on a copy so that only the frame's own records count, with four test cases.
+
+**Running:**
+- the frame 1238 fix;
+- the verifier for frames 1235, 1237 and 1231 extra 1;
+- the "refresh" dig.
+
+Frame 1234's card set the marker to clear the conversation when I'm idle. The rest carries over through the ledger and inbox.
+
+残り7件
+1. Frame 1238: when the worker's fix and tests return, apply them to `stall-auto.js` and verify a third time, then card.
+2. Frame 1231 extra 1: card once its verifier returns. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
+3. Frame 1235: card once its verifier returns. I didn't apply the diffs, because the sha1s differ from the README's.
+4. Frame 1236: when "refresh" returns, read its record, lower the count 11→10, then the next word. Card at the end.
+5. Frame 1237: card once its verifier returns.
+6. Nidaime: read the answers to sheets 1913–1918.
+7. Bridge ledger lines for 17:43 and 18:01, and frames 1199 and 1228: check whether they're done, then fix their ledgers and write their cards.
