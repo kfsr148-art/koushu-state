@@ -1,12 +1,13 @@
-刻: 2026-12-30 09:39:07
+刻: 2026-12-30 09:40:12
 件名: 枠 1229：今：札
 
-I need your hands for one thing. A git lock in koushu-state's second-machine worktree is blocking the mining sheets:
-`~\Desktop\mahjong\koushu-state\.git\worktrees\w1168-ni-wt\index.lock` (0 bytes, from 09:33). No git process for koushu-state is running, so it looks stale. I'm not allowed to delete files, so please check that no git is running and delete it yourself, for example by typing `! del` followed by that path. I've added it to `oita-ichiran.md`.
+I've marked this helper-count notice done. Nothing new can go to a helper right now:
+- 枠 1194 was just recounted, and its next step waits on the 見積 dig.
+- 1223, 1224 and 1228 wait on the same dig and on the lock you need to delete.
+- 1226 waits on your paste.
+- One helper is still on 枠 1216.
 
-- **見積 estimation:** the GitHub run reported success, but the dig isn't actually finished. Two of its searches stopped partway, so its state still says not done. I've started it again as run 52647499938, and I'll write its sheet once it's done and the lock is gone.
-- **枠 1194 count:** a helper updated `shigoto/w1194-hiroi.md`. There are 892 new items so far: 254 from heartbeat, 407 from watchdog and 231 from 見積, which will grow. The 68 "affected" items are still left out.
-- **枠 1229:** the v413 worktree checkout is still running.
+The v413 worktree checkout is still running.
 
 残り:
 1. 枠 1229: the worktree result, then v413, static check, push, confirm the published version reads 413, a fourth check, the card
