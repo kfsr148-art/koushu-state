@@ -1,4 +1,11 @@
-刻: 2026-12-30 16:13:43
-件名: 一枚を作る：ADV_W477 と paintNarashi の部品の一枚
+刻: 2026-12-30 16:44:00
+件名: 枠 1233：見終わった案を、自動で「控え」へ移す
 
-The two lines are closed with the reason. I've already opened the key code for both parts. Only the ADV_W477 sheet is left to write, once its gatherer reports back.
+The machine is slow right now while the worktree checkout fills in the voice files. One inbox edit failed because the file was busy, and the background grep is still running. I'll pick up once the checkout finishes.
+
+Current state:
+- **Frame 1232 addendum 1**: the first dig ("estimate duration") is running in the cloud with tsukusu=1. The cloud wait is registered for about 16:45. The remaining 15 digs start one at a time after it.
+- **Parts sheets (frame 934 notice)**: two written, `docs/buhin/panel-narashi.md` and `docs/buhin/honntai-adv-w477.md`. They're committed locally but not pushed yet. I'm pushing just that commit from a separate worktree based on origin/main.
+- **Frame 1233**: shelf-tag.js now tags the ideas left over after the user finishes looking (`--mita`). The dry run shows 213 to tag. Tagging starts on the next shelf build. I'm waiting to see 218 set aside and 7 ideas in the record.
+- **Frame 1231's v1664 is held back**: origin already has a different v1664 (sheet 1857) that fixes the same delivery break. Layering both risks a double fix, so I didn't push mine.
+- **For the user**: an aborted rebase left two files in the koushu-handan repo, `.git/rebase-merge` and `.git/next-index-8452.lock`. Please delete both; until they're gone, the next rebase will fail. This is on the waiting list.
