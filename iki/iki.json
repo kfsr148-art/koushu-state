@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-30T21:11:33+09:00",
-    "free_mb":  7881,
+    "t":  "2026-12-30T21:14:34+09:00",
+    "free_mb":  7865,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-30 21:11:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2026-12-30 21:14:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-30 21:11:29 gh list kekka begin (cut after 240 s)",
-                     "2026-12-30 21:11:30 gh list kekka done (exit 0)",
-                     "2026-12-30 21:11:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2026-12-30 21:11:31 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2026-12-30 21:11:31 gh read iki/yasumi-ni.json fell: exit 1, free 7884MB, err: gh: Not Found (HTTP 404)"
+                     "2026-12-30 21:14:29 gh list kekka begin (cut after 240 s)",
+                     "2026-12-30 21:14:31 gh list kekka done (exit 0)",
+                     "2026-12-30 21:14:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2026-12-30 21:14:32 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2026-12-30 21:14:32 gh read iki/yasumi-ni.json fell: exit 1, free 7864MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -22,7 +22,7 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  8,
+                  "gap_s":  9,
                   "late_s":  null,
                   "last_run_wall_s":  16,
                   "last_run_sw_s":  16
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2115,
-    "lap":  "mem=278 loop=293 tail=402 lock=403 log=421 rc=2115",
+    "ms":  2094,
+    "lap":  "mem=272 loop=288 tail=398 lock=400 log=417 rc=2094",
     "win_busy":  false,
     "win_at":  1798629869,
     "yasumi":  false,
