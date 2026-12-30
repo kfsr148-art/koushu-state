@@ -1,6 +1,18 @@
-刻: 2026-12-31 07:41:42
+刻: 2026-12-31 07:46:59
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-I tried 枠 1216 again, and it's still stuck on the same two lock files in `~/.claude/.git`. Until they're gone, the daily backup of `~/.claude` can't run. I've set 1216 aside again, and its next retry comes after twice the wait. 1192 is back in front, waiting on its cross-check helper. The inbox is empty.
+I've sent 枠 1192 back to the checker for its second check. This is the second of three tries: if it fails again I can fix it once more, and a third fail stops the job.
 
-Can I delete `index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`?
+The fixes since the first check:
+- **守らない re-dig:** found 35 new items. 二代目 picked 4 of them, filed as #409–#412.
+- **affected sheet:** 二代目 answered it and picked 2, filed as #342–#343.
+- **Cross-check:** a helper compared all 28 of 1192's answered sheets with the issues filed from them. All 213 named issues exist, none is missing, and no 1192 issue was filed without being named. The 3 duplicate issues are already explained in 二代目's answers.
+- **Sheet 06:** 二代目 picked 10 items there, but a hook blocked the filing. None of the 10 is in any issue, and the card will say so.
+- **Counts:** nearly every mismatch is explained. The raw item count is the new count plus the items dropped as duplicates; for 嘘 hallucination, 824 = 710 + 114.
+- **Still unexplained:**
+  - **468:** the first checker gave it for 嘘 hallucination with no source, and no record I or the helper opened has it.
+  - **Leg count:** sheet 02 said only leg 1 of the cancelled 守らない run reached main. I checked on GitHub, and legs 1 to 5 did, so the sheet was wrong.
+
+The inbox is empty.
+
+Still waiting on you: whether I can delete the two stale lock files blocking the `~/.claude` backup (枠 1216), and whether the stuck dig's spam item needs a reading sheet (枠 1236).
