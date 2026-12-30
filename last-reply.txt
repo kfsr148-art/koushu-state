@@ -1,14 +1,15 @@
-刻: 2026-12-30 17:05:22
+刻: 2026-12-30 17:21:50
 件名: 一枚を作る：ADV_W477 と paintNarashi の部品の一枚
 
-I didn't relaunch it. The same frame 1233 survey came back at 16:58 with nothing more to fix, so I marked it handled instead. The inbox is at 0.
+I handled all four of the watcher's lines and marked each one done in the inbox.
 
-What happens next on its own:
-- **Frame 1233**: 69 of 213 ideas have been moved to hikae (set aside) so far. The rest go in over the next few shelf builds.
-- **Frame 1232 addendum 1**: dig 2, "聞き返 clarify", is still running in the cloud, due about 17:45. When it finishes I start the next one.
+- **Nidaime sheets**: sheet 32 (read dig 32, 233 items, and pick ideas for the panel) was written but stuck behind the old `index.lock`. I added it straight to the nidaime branch through the GitHub API, which doesn't touch the lock (fc4d00a97c). Nidaime now has 2 sheets waiting.
+- **Repeated "launch a helper for frame 1233"**: I didn't launch one. That survey already came back at 16:58 with nothing more to fix, and moving the ideas to hikae is going on its own (69 of 213 so far). I marked the step as a cloud wait (`[雲]`) in the 1233 ledger.
+- **"Not enough helpers running"**: I'm not starting more. Frames 1223, 1224 and 1228 use the same dig queue as frame 1232, which is limited to one dig at a time. Frame 1194 is waiting on you.
+- **Frame 1232 addendum 1**: dig 2, "聞き返 clarify", is still running, due about 17:45. The next dig starts when it finishes.
 
-Your hand is still needed to delete these:
-1. In the koushu-handan repo: `.git/rebase-merge` and `.git/next-index-8452.lock`. Until they're gone, the next rebase will fail.
-2. Two temp files from a failed edit: `~\.claude\sedPRm0sD` and `~\.claude\sedp4fSJu`.
-3. The half-made worktree `~\.claude\local-only\w934-push`, which I never used.
-4. The `index.lock` in the w1168-ni-wt worktree. Sheet 32 and the nidaime sheets can't be pushed until it's gone.
+Your hand is still needed for these. Some are only cleanup, but the first one blocks the next rebase:
+1. In the koushu-handan repo, delete `.git/rebase-merge` and `.git/next-index-8452.lock`.
+2. Delete the temp files `~\.claude\sedPRm0sD` and `~\.claude\sedp4fSJu`.
+3. Remove the half-made worktree `~\.claude\local-only\w934-push`.
+4. Delete the old `index.lock` in the w1168-ni-wt worktree. Sheet 32 no longer needs it; this is just cleanup now.
