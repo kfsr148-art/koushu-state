@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-30T22:51:58+09:00",
-    "free_mb":  7174,
+    "t":  "2026-12-30T22:57:04+09:00",
+    "free_mb":  6374,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-30 22:51:53 gh list shigoto begin (cut after 240 s)",
+    "last_skip":  "2026-12-30 22:56:17 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-30 22:49:56 pool: listed again, 0 waiting",
-                     "2026-12-30 22:51:51 pool: kakari nobasu (alive stamp, 2 running) iki 1798638708",
-                     "2026-12-30 22:51:52 gh tree nidaime (for shigoto) begin (cut after 240 s)",
-                     "2026-12-30 22:51:53 gh tree nidaime (for shigoto) done (exit 0)",
-                     "2026-12-30 22:51:53 gh list shigoto begin (cut after 240 s)"
+                     "2026-12-30 22:56:17 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-30 22:56:17 gh list kekka begin (cut after 240 s)",
+                     "2026-12-30 22:56:25 gh list kekka done (exit 0)",
+                     "2026-12-30 22:56:30 pool: listed again, 0 waiting",
+                     "2026-12-30 22:56:58 pool: kakari nobasu (alive stamp, 2 running) iki 1798639016"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  5490,
-    "lap":  "mem=1011 loop=1075 tail=1283 lock=1299 log=1402 rc=5490",
+    "ms":  4893,
+    "lap":  "mem=577 loop=661 tail=842 lock=854 log=896 rc=4893",
     "win_busy":  true,
-    "win_at":  1798638718,
+    "win_at":  1798639023,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)"
@@ -49,7 +49,7 @@
                   "m":  2
               },
     "mita":  {
-                 "ichi":  1798638690,
+                 "ichi":  1798638979,
                  "san":  1798636510
              }
 }
