@@ -1,26 +1,6 @@
-刻: 2026-12-30 21:57:28
-件名: 枠 1241：一代目の手元の本体を、公開の方に合わせる
+刻: 2026-12-30 22:07:44
+件名: 枠 1240：サインインの切れる日を見る・YouTubeの落ちる3本で列が詰まるのを直す
 
-I wrote frame 1241's card, so that frame is done. VAIO clock about 21:57.
+The fix for 1240 is already in and the records show it working. I'm waiting on the checker before writing the card.
 
-**Frame 1241 (bring local `main` level with the public copy): done and carded.** The verifier passed it.
-- Local `main` was 0 commits ahead and 8 behind, so there were no local-only commits to save on a backup branch.
-- A detached rebase through `git-heavy.sh` with `--autostash` brought it level, 0 ahead and 0 behind. The uncommitted files were stashed and restored without conflicts.
-- No reset `--hard` and no force.
-- The push exited 0 between 21:50:01 and 21:50:38, with nothing to send ("Everything up-to-date").
-- Right after, someone else added 1 commit to origin, so local is 1 behind again. The records don't show whether that came from the cloud.
-
-**Still running:**
-- Frame 1240's real queue run, checking that the videos behind the 3 failing ones now start (about 22:15).
-- The "race" search word in the cloud.
-
-**Decision needed:** may frames 1231 extra 1 and 1237 close with the rule breach written on their cards? If yes, a bridge frame saying "1231足し1・1237 は破りを書いて閉じてよい" will do.
-
-残り7件
-1. Frame 1240: read the queue run's log and check in the records that the other videos started. Then verify and card.
-2. Frames 1231 extra 1 and 1237: waiting on your word above.
-3. Frame 1236 (search words): when "race" returns, lower the count to 7 and start "premature". Card at the end.
-4. Frame 1194: read the 3 sheets and push them to nidaime.
-5. Frames 1223 and 1224: tick 1223's step from the `fcd4dda21f` record, then cards. For frame 1224, sort out "clarify".
-6. Nidaime: read its answers to sheets 1913–1922.
-7. Frames 1199 and 1228, and the bridge ledger lines: check whether they're done, then fix their ledgers and write their cards.
+<system-reminder>Waiting on background agent.</system-reminder>
