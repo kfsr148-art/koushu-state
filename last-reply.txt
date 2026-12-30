@@ -1,23 +1,29 @@
-刻: 2026-12-31 06:30:18
+刻: 2026-12-31 06:34:21
 件名: 枠 1236：今：札
 
-枠 1236's card is out through `job-sync` (4 of 4 steps). The card also has to be written onto the bridge and archived (the `/hashi` steps), and I haven't done that yet.
+The card for 枠 1236 is now on the bridge, at the top of the cards section. The frame is finished except for one question for you.
+
+**Your question:** should one item from the stuck dig skip a reading sheet? It looks like spam: a repo named like a billing-address guide that borrows Claude model names (`reports/horidashi/20261230-1139.md` line 7). Reply 「しないでよい」 to skip it or 「読ませて」 to have 二代目 read it.
 
 What the card says:
-- **Done:** every word in the chain was dug one at a time, never overlapping. ambiguity, re-dug in dig-until-done mode, found 44 new items (sheet yomu-42).
-- **Other yields:** 取り違え found 5 and 空振り 341. 二代目 judged 4 of them usable and filed them as #400–#403.
-- **One-shot digs:** nearly all found nothing, because each one starts from the same 259 items.
+- **Digs:** every word in the chain was dug one at a time, never overlapping.
+  - ambiguity, re-dug in dig-until-done mode, found 44 new items (sheet yomu-42, sent to 二代目).
+  - 取り違え found 5 and 空振り found 341. 二代目 judged 4 of them usable and filed them as koushu-ops #400–#403.
+  - The one-shot digs found almost nothing, because each one starts from the same 259 items.
+- **Fixes to the tooling:** `job-sync.js` gained a `step-kumo` event for marking a step as a cloud wait, and the stop gate's message was corrected (commit a3666945).
 - **Not reached:**
-  - the stuck item, waiting on your word;
-  - yomu-42, not answered yet;
-  - #400–#403, known only from 二代目's report;
-  - yomu-41's mismatch, 346 picked up against 341 new;
-  - race dug twice.
+  - yomu-42 hasn't been answered.
+  - #400–#403 are known only from 二代目's report; I haven't opened them.
+  - yomu-41 picked up 346 items against 341 counted new, and nothing explains the gap.
+  - race was dug twice.
+- **Time:** estimated 31 minutes, actual 632, of which 406 were spent on other frames.
 
-Your one question: should the stuck dig's single item, which looks like spam, skip a reading sheet? Answer 「しないでよい」 to skip it or 「読ませて」 to have 二代目 read it.
+**Problem with the card tool:** `bridge-card.js` hung for 15 seconds on its relay-registration step. In dry mode it ran instantly, so I posted the card from the dry output. The card isn't registered with the relay, and I've logged the hang in `tomari`.
+
+I haven't yet moved older bridge cards past the newest five into 済んだ札, archived the frame, or committed the reports copy. I'll do those next.
 
 残り4件：
-1. 枠 1236: write the card onto the bridge and archive it.
-2. 枠 1192: the 守らない re-dig is running (run 52842146077). After it come the affected sheet and the cross-check, then the card.
+1. 枠 1236: your answer on the stuck item.
+2. 枠 1192: the 守らない re-dig is running (run 52842146077). After it come the affected sheet and the cross-check.
 3. 枠 1194: waiting on 二代目's answers to kami-1 and kami-3.
-4. 枠 1216: waiting for the next backup run, after the 03:40 failure.
+4. 枠 1216: waiting for the next backup run after the 03:40 failure.
