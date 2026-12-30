@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 裏方作業中、、、。
 subj: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 sNow:  (10/10)
 mikomi: 23分 開始 12/29 19:01 書いた 08:32 終わり 08:55
@@ -9,6 +9,6 @@ rl: s % sr  w 56%
 fable: 0% リセット 1/4 20:00（API 08:40）
 card: 12/31 08:40:45 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け動作0／直近 08:43 枠1244 書き物の見立… 終、08:35 裏取り3：枠1194 三… 終、08:31 裏取り2：枠1194 三… 終／雲 較正の対局 走行中（07:34〜）・直近 07:39 通しの確かめ（枠 1074） 成功、07:33 公開の後の試し 成功、07:31 自動検査と配信 成功
-reply: 2026-12-31 08:42:49 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
-replyBody: As the watcher asked, I gave a helper (sonnet) a read-only job for 枠 1244: list the files its remaining steps would touch. It writes nothing. 1244 still can't move until the `workflow` scope is added:
+reply: 2026-12-31 08:44:03 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
+replyBody: The helper listed the files 枠 1244's remaining steps would touch. Nothing was written. 1. **Place the cleanup workflow:** `.github/workflows/katazuke-oki.yml` on koushu-state main. This one waits on y
 wait: 0
