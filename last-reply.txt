@@ -1,24 +1,32 @@
-刻: 2026-12-30 20:42:16
+刻: 2026-12-30 20:46:33
 件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-Status: working (VAIO clock about 20:45). I retried frame 1192 once as the inbox asked, and parked it again.
+Status: working (VAIO clock 20:46).
 
-Frame 1192's ledger shows 3 of 5 steps done. Its only open step, apart from the dig wait, is the card. That supports closing it under frame 1237 once the verifier confirms. Its digs run in the chain I'm starting one at a time ("stuck" is running now, 14 words left), so there's nothing new to do on frame 1192 yet.
+**Frames 1234 and 1238:**
+- `panel-check --static` passed.
+- Committed `panel-view.js` and `panel-check.js` together as `a8d303421a`; the pre-commit checks passed.
+- The push is running detached through the same script as the earlier frame 1234 push. It catches `main` up by rebasing through `git-heavy.sh`, which doesn't force-recreate the branch, and it won't push if a rebase is left half-done. Its wait is registered until about 21:10.
+- Once it's pushed, I'll check the real "ring again" list and the "counted only partway" row in `state.json`, then rerun the verifier.
 
-The ledger's active job switched to frame 1194 extra 2 when 1192 was parked. Its next step is to see nidaime's answer to the second reading sheet show up in `kekka`.
+**Frame 1236 (dig chain):**
+- "stuck" found **1 new item**, the first in five digs. That meets the frame's condition of a dig bringing new items in.
+- The item is a GitHub repo named after a Claude model, with a "billing address guide" title and nothing about usage or verification. It looks like spam, so I didn't make a reading sheet from it.
+- The count is now 13, and "deadlock" is running (run 52742946467).
 
-Still running:
-- panel-check for frames 1234 and 1238 (about 21:20);
-- the "stuck" dig;
-- the frame 1237 verifier.
+**Frame 1237:** the verifier's results:
+- **Done:** only frame 1229 extra 1, which was already carded at 15:47.
+- **Still open:** frames 1192 and 1194, and the main and urgent parts of frame 1229. Each has unfinished work in its records, so I'm leaving them open as frame 1237 requires. Their remaining items go on the card.
+- **Alerts:** the alert box is already at 0, down from the 4 the frame counted.
+- **Clarify alert:** the 17:51 "clarify cancelled" alert was a false failure. The dig had finished at 17:40 and was cancelled only at its post step.
 
 残り9件
-1. Frames 1234 and 1238: read the panel-check result, commit, catch up and push once, check `omosa.ichi`'s cut-short row and the real "ring again" list, rerun the verifier, cards (usage 1.6%, week 46→47.6).
+1. Frames 1234 and 1238: when the push finishes, check the real "ring again" list and the "counted only partway" row, rerun the verifier, cards (usage 1.6%, week 46→47.6).
 2. Frame 1231 extra 1: card. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
 3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
-4. Frame 1236: when "stuck" returns, the reading sheet if it found anything, count 14→13, then "deadlock" (one at a time). The card notes that the word doesn't change what is searched.
-5. Frame 1237: once the verifier returns, close the frames among 1192, 1194 and 1229 that are done (1192's only open step is its card), take the clarify failure off the alerts, check the alert count drops, card.
-6. Nidaime: read the answers to sheets 1913–1916 when they come back. That includes frame 1194 extra 2's wait for the second sheet's answer.
+4. Frame 1236: when "deadlock" returns, the reading sheet if it found anything, count 13→12, then "expiry" (one at a time). The card notes that the word doesn't change what is searched.
+5. Frame 1237: card. It covers what's still open in frames 1192, 1194 and 1229, the alert count at 0, and the clarify alert being a false failure.
+6. Nidaime: read the answers to sheets 1913–1916 when they come back.
 7. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
 8. Frame 1199: check whether it's already done, fix its ledger, card.
 9. Frame 1228: check once its worker is up.
