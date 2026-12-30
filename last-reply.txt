@@ -1,15 +1,22 @@
-刻: 2026-12-31 00:06:50
-件名: 枠 1237：異変の元になっている、済んだ枠の残りと、取り込みの跡を片付ける
+刻: 2026-12-31 00:10:31
+件名: 枠 1226：今：札
 
-Frame 1237's card is out; every step in its ledger is now closed.
+**State: in progress (VAIO about 00:10)**
 
-- **What cleared:** the two warnings this frame was about are gone. The 17:51 clarify failure cleared at 20:26, and the 19:38 "not running in parallel" warning at 20:10.
-- **What I can't claim:** that the number of warnings went down. The records don't settle how many there were when the frame arrived, 2 or 3. There are 3 now, and all of them appeared after that.
+1. **Frame 1226: card is out.** The third check passed.
+   - **Done:** sheets are split 300 items at a time, and the tool that splits steps into sheets is built. Machine 2 took two sheets of one job at the same time.
+   - **Fixed:** the queue tool now accepts the new `y` sheet names. Its test passes 27 of 27.
+   - **Still open:**
+     - Machine 2 picks up `y` sheets without going through the queue, so their queue entries have to be closed by hand when the frame closes.
+     - 4 out-of-date comments, which I haven't changed.
+2. **Frame 1237: card is out.**
+   - **Done:** the old warnings this frame was about are gone.
+   - **Not shown:** that the count went down. When the frame arrived it was 2 or 3, depending on which record you read; it's 3 now.
+3. **Frame 1229 (the signal that tells machine 3 to rest):** the first check failed for lack of test output; the second is running.
+   - **Tested:** I ran the receiver against a scratch folder. The on and off signals worked, and a stale timestamp was rejected. The real state file was not touched.
+   - **Not tested:** set 9, the part that stops machine 3's alerts during a rest. It has only been checked by reading the code. A simulated run takes about 14 minutes in the test house. The card will say so.
 
-The first check failed because I had treated a number worked backward from the removal log as the count at that moment. The second check passed after I stated it as undetermined.
-
-残り4件
-1. Frame 1226: third check, then the card.
-2. Frame 1229: check, then the card.
-3. Frame 1228: one dig in frame 1236's chain, then the card.
-4. Frame 1194: two words to dig in frame 1236's chain, then the reading sheets.
+残り3件
+1. Frame 1229: second check, then the card.
+2. Frame 1228: one dig in frame 1236's chain, then the card.
+3. Frame 1194: two words to dig in frame 1236's chain, then the reading sheets.
