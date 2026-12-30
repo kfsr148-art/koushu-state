@@ -1,24 +1,14 @@
-刻: 2026-12-30 20:46:33
+刻: 2026-12-30 20:49:53
 件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-Status: working (VAIO clock 20:46).
+Status: working (VAIO clock about 20:48). A helper is drafting two more read-only sheets for nidaime, and I've closed the 20:48 inbox line.
 
-**Frames 1234 and 1238:**
-- `panel-check --static` passed.
-- Committed `panel-view.js` and `panel-check.js` together as `a8d303421a`; the pre-commit checks passed.
-- The push is running detached through the same script as the earlier frame 1234 push. It catches `main` up by rebasing through `git-heavy.sh`, which doesn't force-recreate the branch, and it won't push if a rebase is left half-done. Its wait is registered until about 21:10.
-- Once it's pushed, I'll check the real "ring again" list and the "counted only partway" row in `state.json`, then rerun the verifier.
+- **Sheet A:** a table of today's digs, one row per run (word, places searched, fetched, new, picked). It also checks whether anything off-topic got picked, such as the spam-looking repo the "stuck" dig found. If so, it shows where in the code a match gets decided.
+- **Sheet B:** collects what the repo's documents say about using `git-heavy.sh`, `push-mine.ps1` and `local-run.ps1` without cutting a pull or push halfway, and lists up to three places where they contradict each other. This ties in with frame 1235 and with today's forced branch move.
 
-**Frame 1236 (dig chain):**
-- "stuck" found **1 new item**, the first in five digs. That meets the frame's condition of a dig bringing new items in.
-- The item is a GitHub repo named after a Claude model, with a "billing address guide" title and nothing about usage or verification. It looks like spam, so I didn't make a reading sheet from it.
-- The count is now 13, and "deadlock" is running (run 52742946467).
-
-**Frame 1237:** the verifier's results:
-- **Done:** only frame 1229 extra 1, which was already carded at 15:47.
-- **Still open:** frames 1192 and 1194, and the main and urgent parts of frame 1229. Each has unfinished work in its records, so I'm leaving them open as frame 1237 requires. Their remaining items go on the card.
-- **Alerts:** the alert box is already at 0, down from the 4 the frame counted.
-- **Clarify alert:** the 17:51 "clarify cancelled" alert was a false failure. The dig had finished at 17:40 and was cancelled only at its post step.
+Still running:
+- frames 1234 and 1238's push, detached (about 21:10);
+- the "deadlock" dig in the cloud.
 
 残り9件
 1. Frames 1234 and 1238: when the push finishes, check the real "ring again" list and the "counted only partway" row, rerun the verifier, cards (usage 1.6%, week 46→47.6).
@@ -26,7 +16,7 @@ Status: working (VAIO clock 20:46).
 3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
 4. Frame 1236: when "deadlock" returns, the reading sheet if it found anything, count 13→12, then "expiry" (one at a time). The card notes that the word doesn't change what is searched.
 5. Frame 1237: card. It covers what's still open in frames 1192, 1194 and 1229, the alert count at 0, and the clarify alert being a false failure.
-6. Nidaime: read the answers to sheets 1913–1916 when they come back.
+6. Nidaime: read and push the two new sheets when the helper returns them, and read the answers to sheets 1913–1916.
 7. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
 8. Frame 1199: check whether it's already done, fix its ledger, card.
 9. Frame 1228: check once its worker is up.
