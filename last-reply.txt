@@ -1,15 +1,17 @@
-刻: 2026-12-31 08:00:53
-件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
+刻: 2026-12-31 08:02:55
+件名: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 
-I've made three of the four fixes the checker asked for on 枠 1192. The fourth, filing sheet 06's 10 picks, is still being drafted by a helper.
+二代目 has answered both of 1194's remaining sheets, so all three of its problem words now have a picked list.
 
-- **Frame wording:** 1192's own text is on the bridge under its heading (`.1863411`), with its list at `.1863467`. Its done condition: "the three picked lists came out", with the actual install left for later.
-- **Picked list:** `w1192-erabi.md` now shows 28 of 28 sheets back, including sheets 28 and 43. It also gives both totals: 214 in the old list and 210 from the cross-check (213 issues less 3 duplicates). Nothing written records why the old list said 214, and the card will say so.
-- **Stale drafts:** I marked `w1192-card.md` as not to be used, since it says "pass, 0 left". I also corrected `w1194-yomu-02.md`'s claim that only leg 1 reached main.
-- **Sheet 06:** 二代目 picked 10 items, but a hook blocked them before any issue was filed. A helper is drafting them as 案 issues: shortening the titles and checking each against existing issues for duplicates. I'll file them myself.
+- **取り違え (kami-1):** 二代目 read all 224 clarify items and picked 10. None of them was picked before. As the frame says, I haven't filed them as issues.
+- **Items the first filter dropped (kami-3):** 20 of the 96 may have been dropped by mistake: 8 tagged as not running on Windows, and 12 tagged as duplicates. My sheet also miscounted the split: it is 47 not-on-Windows and 49 duplicates, not 39 and 57.
+- **空振り and 見込み:** sheets 29–38 cover these.
 
-After that come the card, with its five gaps, and the third check. If the third check fails, the job stops.
+I ticked 1194's dig and list-review steps and sent it to the checker. Its card waits on that verdict.
 
-枠 1244, the twice-monthly cleanup, is half done. The template is on nidaime (b64ca506), but the cleanup workflow can't go onto koushu-state main. The `gh` token's scopes are only `gist`, `read:org` and `repo`, so writing a workflow file returns 404. Adding the `workflow` scope takes a browser sign-in that only you can do: type `! gh auth refresh -h github.com -s workflow` in this window. Then I'll place the workflow and start it once.
+1192 is waiting on the helper drafting sheet 06's 10 picks as issues, which I'll file myself. The inbox is empty.
 
-Still waiting on you: whether I can delete the two stale lock files blocking the `~/.claude` backup (1216), and whether the stuck dig's spam item needs a reading sheet (1236).
+Still waiting on you:
+- **枠 1216:** permission to delete the two stale lock files blocking the `~/.claude` backup.
+- **枠 1236:** whether the stuck dig's spam item needs a reading sheet.
+- **枠 1244:** adding the `workflow` scope with `! gh auth refresh -h github.com -s workflow`.
