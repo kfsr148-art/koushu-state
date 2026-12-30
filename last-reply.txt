@@ -1,12 +1,10 @@
-刻: 2026-12-31 03:12:17
+刻: 2026-12-31 03:15:06
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-The panel flagged 枠 1236 as stalled, but it isn't: its last step is waiting on the 取り違え dig in the cloud.
+The watcher asked again for a helper to survey which files 枠 1236 touches. I didn't start one, because that survey has already been done twice (02:40 and 03:04). I logged the reason in the helper queue and closed the line. If it keeps coming back every 5 minutes, that's the loop sheet 1961 is investigating.
 
-That run (52807479550) only looked stuck because it shows as queued. It's a 12-job run (`dig-deep`): 2 jobs are done, 1 is running and 9 are waiting their turn. I've kept its estimate of about 03:45.
+Still waiting on two things:
+- **The 取り違え dig:** run 52807479550, due around 03:45.
+- **Sheets 1960 and 1961:** 二代目 is working on them.
 
-二代目 had no sheets waiting, so I added two read-only ones:
-- **1960** times each job in these 12-job runs, to give a real finish estimate.
-- **1961** reads the watcher's code to find why its "start a helper" nudge kept repeating after the helper had finished. That's the loop I logged as a stuck item earlier.
-
-Both inbox lines are closed and the inbox is empty. When the dig ends I'll read what it found and write 1236's card.
+The inbox is empty.
