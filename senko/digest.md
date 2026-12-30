@@ -1,4 +1,4 @@
-# 写した刻 2026-12-30 21:03:41（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
+# 写した刻 2026-12-30 21:04:25（中身が同じ間は15分に一度だけ打ち直す・20分を過ぎていたら古い写し）
 
 ## むだ帳の学んだ事
 むだ帳：読めなかった
@@ -8,14 +8,141 @@
 本人がした事：12-24 01:53 settings.json が書き替わった（中身は写さない）／許し：既定の許し一式・koushu-handan の CLAUDE.md の書き換え・koushu-handan の CLAUDE.md の書き換え・Rescheduling my own Claude tasks in Task…／手待ち：なし（枠 568・senko/genjou.md）
 
 状態：作業中｜件名：枠 1234：「見張りの重さ」の釦に、1台目の数を載せる｜見込み：7分｜セッション —｜週 49%｜Fable 0%
-知らせ：最後のまとめ 12-29／週の見直し：直近7日：鳴らした 67件のうち、30分の内に誰も動かなかった 3件（🪟 異常です 1・🪟 異常です（控えの預けが落ちました） 1・🪟 オヌシがCodeタブを開いて窓が動いている 1）。減らす・まとめる案は推しのまま作る（作法60）。
+知らせ：最後のまとめ 12-30／週の見直し：直近7日：鳴らした 67件のうち、30分の内に誰も動かなかった 3件（🪟 異常です 1・🪟 異常です（控えの預けが落ちました） 1・🪟 オヌシがCodeタブを開いて窓が動いている 1）。減らす・まとめる案は推しのまま作る（作法60）。
 受領：最後に受け取った枠 枠 1238（12-30 20:17:20）／まだ受け取っていない枠：なし
 VAIOの写し：書いた刻 2026-12-30 20:58:43／番地 senko/snap-ring/20261230-205842.md／今の段 札／落ちた走り あり／空きメモリ 3894MB
 消えた段：無し
 雲の落ちた走り：koushu-handan『panel v417 紙 1904：監視の表の 3台目→1台目・3台目→2台目に…』（w848 訳す・要点を WebKit で…・12-30 18:04）
 一番古い待ち：無し
 
-書いた刻：2026-12-30 21:03:41／読み印：2026-12-25 15:05:19／札 54件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+書いた刻：2026-12-30 21:04:25／読み印：2026-12-25 15:05:19／札 54件（パネルの『まとめて写す』の残りと同じ数・読み印より後・新しい順）
+
+## ✅ 終わりました（控えから起こした札）｜12-30 21:04
+
+この間にまとまった知らせ 9本
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：一枚を作る：ADV_W477 と paintNarashi の部品の一枚
+触ったファイル（1）：docs/buhin/panel-narashi.md
+押した sha：（記録に無い）
+操作の数：25
+最後の言葉：A new bridge frame came in at 16:13. I'm writing its receipt first, before the ADV_W477 sheet.
+
+［✅ 終わりました（返事不要）］
+写せます（19件）
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く
+触ったファイル（1）：~/.claude/inbox.txt
+押した sha：（記録に無い）
+操作の数：46
+最後の言葉：The receipt is in, but the ledger won't close without a full bridge read run through the picker, so I'll leave that and log the frame itself.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く
+触ったファイル（1）：~/.claude/inbox.txt
+押した sha：（記録に無い）
+操作の数：47
+最後の言葉：The receipt is in, but the ledger won't close without a full bridge read run through the picker, so I'll leave that and log the frame itself.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1231 の足し1：一代目の koushu-handan に残った取り込みの跡をよけて、押せる形に戻す
+触ったファイル（1）：~/.claude/inbox.txt
+押した sha：（記録に無い）
+操作の数：64
+最後の言葉：Receipt is in place. Queuing frame 1234 behind frame 1231 (it touches panel-view.js, not git leftovers).
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
+触ったファイル（5）：~/.claude/inbox.txt・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch2.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch3.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-pcheck.sh
+押した sha：（記録に無い）
+操作の数：164
+最後の言葉：No newer frame exists, so the 19:33 signal is for frame 1235 too. Writing its receipt directly under the heading.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1235：取り込みと押しの git を途中で切らない形にする
+触ったファイル（5）：~/.claude/inbox.txt・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch2.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch3.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-push.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-push2.sh
+押した sha：（記録に無い）
+操作の数：101
+最後の言葉：New bridge signal at 20:01. This time I'll do the full read and run `bridge-pick.js` first, so the ledger can close and the gate doesn't lock up like it did at 19:33.
+
+［👀 見てください（返事不要）］
+枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
+司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 45分）。刻：着手 18:01／最初の書き込み 18:18（考え 17分）／commit 18:03〜20:46（書き込み 148分）／札 21:02。袋：26件読んだ（omosa-kazoe.js・panel-view.js・count.js・w1231-switch.sh）。裏取り：合格（書き換えの道具を持たない裏取り係・条件 0 合格）。枠 1234：「見張りの重さ」の釦に1台目の数を載せた。panel-view.js に omosaOne・omosaView・omosaKick（切り離して10分に一度・Claude は使わない）・数えを切り上げた時は「途中まで数えた」の行。panel-check --static 通過・5936e3ca80 で押した（0/0）。state.json の panelView.omosa.ichi に 8 行（20:52）。nidaime-iki.ps1 は触っていない。公開の画面のます目は実機で見てもらう所（裏取り 2回目 合格）
+ファイル: panel-view.js panel-check.js
+実機: パネルの「見張りの重さ」の釦を押した画面で、1台目の列に秒の書き忘れ・長い命令などの8行の数が出ていれば合格（数えが途中で切れた時は一番上に「途中まで数えた」の行と－が並ぶ）
+
+［✅ 終わりました（控えから起こした札）］
+この間にまとまった知らせ 7本
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：一枚を作る：ADV_W477 と paintNarashi の部品の一枚
+触ったファイル（1）：docs/buhin/panel-narashi.md
+押した sha：（記録に無い）
+操作の数：25
+最後の言葉：A new bridge frame came in at 16:13. I'm writing its receipt first, before the ADV_W477 sheet.
+
+［✅ 終わりました（返事不要）］
+写せます（19件）
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く
+触ったファイル（1）：~/.claude/inbox.txt
+押した sha：（記録に無い）
+操作の数：46
+最後の言葉：The receipt is in, but the ledger won't close without a full bridge read run through the picker, so I'll leave that and log the frame itself.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く
+触ったファイル（1）：~/.claude/inbox.txt
+押した sha：（記録に無い）
+操作の数：47
+最後の言葉：The receipt is in, but the ledger won't close without a full bridge read run through the picker, so I'll leave that and log the frame itself.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1231 の足し1：一代目の koushu-handan に残った取り込みの跡をよけて、押せる形に戻す
+触ったファイル（1）：~/.claude/inbox.txt
+押した sha：（記録に無い）
+操作の数：64
+最後の言葉：Receipt is in place. Queuing frame 1234 behind frame 1231 (it touches panel-view.js, not git leftovers).
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
+触ったファイル（5）：~/.claude/inbox.txt・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch2.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch3.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-pcheck.sh
+押した sha：（記録に無い）
+操作の数：164
+最後の言葉：No newer frame exists, so the 19:33 signal is for frame 1235 too. Writing its receipt directly under the heading.
+
+［✅ 終わりました（控えから起こした札）］
+（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）
+
+仕事：枠 1235：取り込みと押しの git を途中で切らない形にする
+触ったファイル（5）：~/.claude/inbox.txt・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch2.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch3.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-push.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-push2.sh
+押した sha：（記録に無い）
+操作の数：101
+最後の言葉：New bridge signal at 20:01. This time I'll do the full read and run `bridge-pick.js` first, so the ledger can close and the gate doesn't lock up like it did at 19:33.
 
 ## 😺 今日の知らせのまとめ（12-30）｜12-30 21:03
 
@@ -670,22 +797,3 @@ VAIOの写し：書いた刻 2026-12-30 20:58:43／番地 senko/snap-ring/202612
 
 完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 30分）。刻：着手 14:47／最初の書き込み 14:47（考え 0分）／札 16:26。袋：38件読んだ（w1140-1-tantei.md・join.js・tanomi.md・w1140-1-juroku2.md）。割った形：割らない：入れるのは窓が一本で（本物の書き物が一つずつ）。作り直しと裏取りは手伝いが回している（割り直し 02:42・前は 割らない：裏取りと直しを働き手と裏取り係が回し、入れるのは窓が一本で）。裏取り：通していない（窓が本物の頭・seesaw.txt・札1173を開いて確かめた）。状態：預けの古い台帳を閉じる（シーソーは枠 1142 の甲で本物に入って動いている）。証拠：seesaw-kou.js の頭「枠 1142 シーソーの甲（削った形・本人 12-27 14:56）」・seesaw.txt=on・予定 ClaudeSeesawKou が 3 分おきに回る（owari 12-29 16:22）・seesaw-kami/ に紙 0300〜0307。札 1173 で「外した：済み 1122」と既に書いてある。12-27 02:29 に下請けへ渡した2段は会話を切った時に鉤が失われ [下] のまま残っていた。作業場 local-only/w1122-seesaw の seesaw-kou.js は本物と中身が違う（後の枠 1145・1147・1151 で直された）ので写し戻さない。測っていない物：台帳の「前後 30 分の本数を比べる」はしていない／九-4（同じ段が二代目と一代目で走る）を今の本物が塞いでいるかの通しの合格は、開いた範囲で見つからない。
 ファイル: seesaw-kou.js,seesaw.txt
-
-## ✅ 終わりました（返事不要）｜12-29 16:18
-
-この間にまとまった知らせ 3本
-
-［✅ 終わりました（返事不要）］
-枠 1116（12-26 16:2x センコ）：一代目の毎朝の再起動を 05:30 から 04:30 に変える
-（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）
-完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 32分）。刻：着手 16:27／最初の書き込み 16:27（考え 0分）／commit 17:33〜14:15（書き込み 4188分）／札 16:09。袋：1039件読んだ（chk.js・foot-stats.js・0918-claude-code-keiyaku-kire-no-henji.md・0919-task-scheduler-jikoku-kae.md）。割った形：2本：拾い（下請け）と予定表（窓）／順：台本の直しは拾いの後。裏取り：通していない（何も書いていない（やらないで閉じた））。1116：やらないで閉じた。枠 1153 足し1 で毎朝の再起動そのものを止めたので、05:30→04:30 の移しは古い
-
-［✅ 終わりました（返事不要）］
-枠 1118：遠隔の釦を1台目・2台目とも上の行の右へ移し、監視をます目の表に（足し 1〜10）
-司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 38分）。刻：着手 18:53／最初の書き込み 18:59（考え 6分）／commit 19:49〜14:15（書き込み 4036分）／札 16:14。袋：984件読んだ（card-1086.md・card-1107.md・nidaime-shigoto-w1111.ps1・dodai-yasumi.part）。割った形：1本：パネルの同じ書き物（panel.html・部品）に触るので割れない／順：v382 の後。裏取り：通していない（札は既出・作り直しなし）。枠 1118 は 12-29 13:56 に札を出し済み（bridge-cards.log:827・panel v383 efa2a92136・公開の panel-ver 393）。預けから戻ったのは古い台帳で、作り直さず閉じる。残り：iPhone で四角を押して開くか（本人の手・任意）
-ファイル: panel.html,panel-core.js
-
-［✅ 終わりました（返事不要）］
-枠 1116（12-26 16:2x センコ）：一代目の毎朝の再起動を 05:30 から 04:30 に変える
-
-完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 32分）。刻：着手 16:27／最初の書き込み 16:27（考え 0分）／commit 17:33〜14:15（書き込み 4188分）／札 16:09。袋：1039件読んだ（chk.js・foot-stats.js・0918-claude-code-keiyaku-kire-no-henji.md・0919-task-scheduler-jikoku-kae.md）。割った形：2本：拾い（下請け）と予定表（窓）／順：台本の直しは拾いの後。裏取り：通していない（何も書いていない（やらないで閉じた））。1116：やらないで閉じた。枠 1153 足し1 で毎朝の再起動そのものを止めたので、05:30→04:30 の移しは古い
