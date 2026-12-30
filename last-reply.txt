@@ -1,19 +1,22 @@
-刻: 2026-12-30 08:31:44
-件名: 枠 1225：二代目が取れずに空いている紙3枚を取れるようにし、同じ詰まりを無くす
+刻: 2026-12-30 09:22:40
+件名: 枠 1229：今：札
 
-I left `kakari.js` unchanged, so 枠 1226 isn't finished. Sheets named `y<frame>-` still can't go into the queue.
+Panel v412 didn't reach GitHub, and the push left koushu-handan stuck halfway through a rebase. Nothing is lost: `main` still points at my commit 18c18791a5, and the working-tree changes are saved in git's stash.
 
-**What the helper did:** it found nothing in your words saying sheets should stop being queued. So it turned queueing back on in `kami-wake.js`. A test against the current script passes 26 of 27; the output is saved in `local-only/w1226/wake/tamesi-out.txt`, and the original is backed up as `kami-wake.js.bak-w1226c`.
+**What happened:**
+- Another process had already pushed its own "panel v412 紙 1852" to main. It changes the same 3台目 rest line in the panel.
+- My push script's rebase then stopped with "cannot rebase: You have unstaged changes". That left HEAD detached at origin/main's commit, with the rebase's work folder still there.
+- I tried to abort it twice. Both times the heavy-git wrapper sat waiting for its lock, held by the resident monitor's slow `git pull` in koushu-state. That process isn't mine, so I didn't stop it.
 
-**Why the last test fails:** the queue tool (`kakari.js`) only accepts sheet names starting with `w<frame>-`, so it refuses the `y` sheets.
+**What's running now:** the abort, detached, waiting for that lock to free up. I've registered it and logged why the push stopped.
 
-**Why I didn't fix that one line:** a comment says it must read names the same way as the second generation's runner. That runner also only knows `w` names, and changing it needs your paste. If only `kakari.js` accepted `y` names, the queue would fill with sheets the second generation couldn't match to a frame.
+**After the abort:** I'll check that the branch, HEAD and the stash are back. Then I'll fold my change on top of 紙 1852's v412 as v413, line up the shared lines by hand (the version part, the panel script, the test), rerun the static check, and push. The third check on 1229 is still running, but it read v412 before the merge, so it will need re-running once v413 is in.
 
-**My plan:** change both to accept `w` or `y` in the same commit, and add the runner side to the paste you're doing around 10:00. I've logged this so it isn't retried halfway.
+Until the abort finishes, the koushu-handan checkout is in a half-rebased state. If the resident monitor's own commit-and-push runs on this repo before then, it may hit that state.
 
 残り:
-1. 枠 1229: v412 check result, then commit, push, confirm the published version reads 412, a third check, the card
-2. 枠 1226: change `kakari.js` and the second generation's runner together and add them to your paste; re-check, write the card
+1. 枠 1229: the abort result, then fold onto 紙 1852's v412 as v413, static check, push, confirm the published version, a check, the card
+2. 枠 1226: after your paste goes in, build the next bundle from the `w`/`y` draft, re-check, write the card
 3. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
 4. 枠 1194, 1223, 1224 and 1228: 見積 estimation is running, then 12 more words after it, one at a time
 5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
