@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 休憩中、、、。
 subj: 枠 1229：今：札
-sNow: 札〔手：local-w1229abort 終わった 12-30 09:28・次は裏取り〕 (5/6)
-mikomi: 6分 開始 12/30 05:21 書いた 00:17 終わり 00:32
-omoteEnd: 00:32 (今の仕事 残り1段（始まり 05:21・見込み 6分（00:17 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 15.5分＝直近24時間の14枠の中央値）・見込みと実測の比 0.03（直近24時間 1組・参…)
+sNow:  (6/6)
+mikomi: 6分 開始 12/30 05:21 書いた 00:17 終わり 00:23
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 15.5分＝直近24時間の14枠の中央値）・見込みと実測の比 0.03（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
 uraEnd: なし (下請け 0本（1本 15分＝直近24時間 318本の中央値）・雲 0本)
 rl: s % sr  w 52%
 fable: 0% リセット 1/4 20:00（API 00:14）
 card: 12/31 00:14:59 ✅ 終わりました（返事不要） / 枠 1226：今：札
 ura: 下請け動作0／直近 00:16 裏取り：枠 1229（2… 終、00:07 裏取り：枠 1229 終、00:07 裏取り：枠 1226（3… 終／雲 走り0・直近 00:00 止まりの鈴 成功、12/30 23:59 通しの確かめ（枠 1074） 成功、12/30 23:56 公開の後の試し 成功
-reply: 2026-12-31 00:13:33 枠 1226：今：札
-replyBody: I didn't start a helper. The only frames that could be started, 1228 and 1236, are both waiting on the dig chain, and this window doesn't start digs. That leaves nothing to hand off. Frame 1229's seco
+reply: 2026-12-31 00:17:40 枠 1229：今：札
+replyBody: Frame 1229's card is out. The machine-3 rest signal from the panel is built. - **Receiver:** it throws away any press older than 15 minutes. It saves the rest marker only after the write to machine 3'
 wait: 0
