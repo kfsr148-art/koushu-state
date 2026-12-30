@@ -1,22 +1,22 @@
-刻: 2026-12-30 10:40:15
+刻: 2026-12-30 10:42:04
 件名: 枠 1216：控えの預けを直し、跡の無い枠を確かめる
 
-I haven't written the receipt for the 10:32 bridge signal yet. I couldn't find which frame it points to, and the guard on receipts is now blocking every shell and search command until that receipt exists.
+I've marked the inbox lines for the 1223 and 1224 helpers done. The line for the 1216 helper is still open: the bridge-receipt guard blocked that edit, its 6th and last warning.
 
-**Done this turn:**
-- **Inbox line (hand the 4 frames to helpers):** all 4 were started. The guard first sent them back because the depth level and the task type weren't named. I added those and restarted them. The line is marked `[x]`.
-- **Frame 1223 (find files it touches):** the helper is back. The files are `~/.claude/oita-ichiran.md`, `~/.claude/yomu-kami.js` and the `shigoto/` pages on branch `nidaime`, plus `reports/horidashi/` (only the cloud writes there). Frames 1223 and 1224 both use the same `horidashi` group, so they have to run one after the other.
-- **Frame 1224 (find files it touches):** the helper is back. It overlaps with 1223 in the same places. It has no step ledger in `job-steps/`; the order table still shows it as "not received".
-- **Frame 1216:** the remaining step was already done (the backup was pushed at 02:32, and the remote matches local). The helper changed nothing. What's left is to tick that step and close the card with job-sync. The next nightly backup will still be stopped by the secrets check, at two places: line 256 of `orders-open.tsv` and line 3 of `bridge-now.xml`. You have to decide what to do with those two.
-- **Panel v414:** it is in `origin/main`. The public `panel-ver.txt` still shows 412, and the deploy run was still going when I checked. So v414 is in the code, but I haven't confirmed it on the public site.
+**Still blocked:** the receipt for the 10:32 bridge signal. The guard is blocking every tool except reading the bridge. To write the receipt I need the frame the signal points to, so the next step is to read the bridge page saved at `~\.claude\projects\C--Users-user-Desktop-mahjong-koushu-handan\1ee9544d-da02-4272-8470-99e83225b1a4\tool-results\mcp-claude_ai_Claude_Docs-read-aveyeoxiunxq.txt` in smaller parts. It covers 12-25 onward and is too big to read at once. I'm leaving the guard alone rather than trying other ways around it.
 
-**Stuck:**
-- **The 10:32 signal:** a full read of the bridge comes back in pages of about 170,000 characters each. I've read through the 12-25 frames and still haven't reached the newest ones. `senko-bells.tsv` stopped at 12-27, so it doesn't name the frame either. The guard says this was its 5th of 6 warnings. I'm leaving it alone rather than trying other ways around it.
-- **Frame 1194:** its helper is still running.
+**Status of the 4 frames handed to helpers:**
+1. **Frame 1194:** the helper is still running.
+2. **Frame 1216:** it was already finished, and the helper changed nothing. Its last step and its card are still open. The next nightly backup will stop at the secrets check on two lines that need your decision: line 256 of `orders-open.tsv` (the ntfy topic) and line 3 of `bridge-now.xml` (the pasted playlist links).
+3. **Frame 1223:** the helper listed the files it touches.
+4. **Frame 1224:** the helper listed the files it touches. It overlaps 1223 in the `horidashi` group, so the two must run one after the other.
 
-The next step is to pick up the bridge read from the next page (the unread part after 12-25), write "受領 2026-12-30 10:32:46" under the frame the signal names, and close it with `bridge-ledger.js`.
+Panel v414 is on main. The public site still showed 412 and the deploy was still running, so I haven't confirmed v414 is live.
 
-Remaining: 3
-1. Receipt and ledger entry for the 10:32 bridge signal.
-2. Collect the frame 1194 helper's result.
-3. Close frame 1216's card, and confirm public v414.
+Remaining: 6
+1. Receipt for the 10:32 signal and its ledger entry.
+2. Collect the result from the frame 1194 helper.
+3. Close the frame 1216 card and its last step.
+4. Confirm the public panel shows v414.
+5. Mark the open inbox lines done: the 1216 helper line (10:39) and the conversation-cut line (10:29).
+6. Unstarted inbox jobs: add short read-only pages to the second machine's queue (it has 1 waiting), and start the next queued frames (1223, 1226, 1228).
