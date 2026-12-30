@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-30 17:03:02（札や枠が動くたびに作り直す）
+書いた刻：2026-12-30 17:48:42（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -31,104 +31,107 @@
 - 枠 1228：枠 1228：掘り出しの続きに新しい言葉を足し、残り15本にする／台帳：未了：受領
 - 枠 1233：枠 1233：見終わった案を、自動で「控え」へ移す／台帳：未了：受領
 
-今の仕事：一枚を作る：ADV_W477 と paintNarashi の部品の一枚（段 5/5）
+今の仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く（段 1/3）
+  [雲] 掘り出し 2〜13 を1本ずつ・済むたびに紙を置く
+  [ ] 2本目を読んだ一枚が kekka に出るのを見る
 
-全部の枠：9 本・残りの段 18（決 3・雲 3）
+全部の枠：10 本・残りの段 18（決 3・雲 5）
 - 2026-12-29 12:16:17 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多く（窓・並び・残り 0／決 1／雲 0／全 1）
 - 2026-12-29 15:07:28 枠 1179：今：1137 甲・声 606 本・乙の順で出す（声の無い 5 本も）（窓・並び・残り 0／決 2／雲 0／全 4）
 - 2026-12-29 18:50:34 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（窓・取りかかり・残り 1／決 0／雲 1／全 5）
 - 2026-12-29 19:01:01 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）（窓・取りかかり・残り 4／決 0／雲 1／全 5）
 - 2026-12-29 19:20:00 枠 1199：三代目の印に見た刻（mita1・mita2）（窓・取りかかり・残り 3／決 0／雲 1／全 4）
+- 2026-12-29 20:32:42 枠 1194 の足し2：掘るたびに読む紙を自動で置く（窓・取りかかり・残り 1／決 0／雲 1／全 3）
 - 2026-12-29 23:32:42 枠 1223・1224：今：3本目が動いたのを記録で見る（窓・並び・残り 5／決 0／雲 0／全 9）
 - 2026-12-30 04:44:04 枠 1228：掘り出しの続きに新しい言葉を足し、残り15本にする（窓・並び・残り 3／決 0／雲 0／全 3）
-- 2026-12-30 16:13:49 枠 1233：見終わった案を、自動で「控え」へ移す（窓・並び・残り 2／決 0／雲 0／全 5）
+- 2026-12-30 16:13:49 枠 1233：見終わった案を、自動で「控え」へ移す（窓・並び・残り 1／決 0／雲 1／全 5）
 
-預けた仕事 13 件：
-- 枠 1229：今：札（残りの段 1）
+預けた仕事 12 件：
+- 枠 1199：三代目の印に見た刻（mita1・mita2）（残りの段 4）
 - 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）（残りの段 5）
 - 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（残りの段 2）
+- 枠 1233：見終わった案を、自動で「控え」へ移す（残りの段 2）
+- 枠 1229：今：札（残りの段 1）
 - 枠 1228：掘り出しの続きに新しい言葉を足し、残り15本にする（残りの段 3）
 - 枠 1226：今：札（残りの段 3）
 - 枠 1057（12-25 14:1x センコ）：訳が何であっても、窓が消えた所から戻れるかを、本当に落として確かめる（残りの段 2）
 - 枠 1179：今：1137 甲・声 606 本・乙の順で出す（声の無い 5 本も）（残りの段 2）
 - 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多くて10件）を付ける（残りの段 1）
-- 枠 1194 の足し2：掘るたびに読む紙を自動で置く（残りの段 2）
-- 枠 1199：三代目の印に見た刻（mita1・mita2）（残りの段 4）
 - 枠 1223・1224：今：3本目が動いたのを記録で見る（残りの段 5）
 - 枠 1216：今：控えを打ち直して commit と押しを見る（残りの段 2）
 
 ## ③ 今の公開の版
 
-本体 ver.txt：1664／パネル panel-ver.txt：414（state.json の pubVer：415）／stable：v1516（commit c53acc71e）
+本体 ver.txt：1664／パネル panel-ver.txt：414（state.json の pubVer：416）／stable：v1516（commit c53acc71e）
 
 ## ④ senko 枝のファイルの今の sha（git の blob）
 
-- senko/bell.txt：eb43e20f500c
+- senko/bell.txt：a717f1e9e1b6
 - senko/snap-ask.txt：567a7b0da938
 - senko/shelf-in.md：8c7e0ec59fe6
 
 ## ⑤ 棚の開いている課題と「案」（題だけ）
 
-- #284 棚：掘り出しの案：abhimanyusingh-gh/Arkon：Evidence-backed engineering［棚-案］
-- #285 棚：掘り出しの案：jjanczur/tyran：A task conductor for Claude Code tha［棚-案］
-- #286 棚：掘り出しの案：Nemorensis32/vg-ai：🧠 VG-AI 👁️ — adversarial secon［棚-案］
-- #287 棚：掘り出しの案：pragmavision/agent-workflow-boundaries：Skills that ［棚-案］
-- #288 棚：掘り出しの案：jdrurka/claude-style-wardrobe：20 output styles for ［棚-案］
-- #289 棚：掘り出しの案：priyanshujain10/claude-assessor-toolkit：A Claude Co［棚-案］
-- #290 棚：掘り出しの案：prarambh-labs/provalot：Deterministic evidence gate ［棚-案］
-- #291 棚：掘り出しの案：yiyang774/scriptorium：Layered discipline for Claude［棚-案］
-- #292 棚：掘り出しの案：OpenScribbler/subtract：Evidence-based subtraction a［棚-案］
-- #293 棚：掘り出しの案：stilletto/analyzing-by-region：A Claude Code skill w［棚-案］
-- #294 棚：掘り出しの案：timgillASA/review-room：A review room for coding-age［棚-案］
-- #295 棚：掘り出しの案：Santhosh-Stalin/Rework：MCP server for verified, evi［棚-案］
-- #296 棚：掘り出しの案：sjh9714/red-handed：Audits what your Claude Code age［棚-案］
-- #297 棚：掘り出しの案：Hedde/trigger_tree：Documentation-discovery telemetr［棚-案］
-- #298 棚：掘り出しの案：miqcie/claude-config-evals：A/B eval harness for tri［棚-案］
-- #299 棚：掘り出しの案：acertainKnight/self-optimize：A measured self-optimi［棚-案］
-- #300 棚：掘り出しの案：jellologic/claude-fleet：Run many parallel Claude Co［棚-案］
-- #301 棚：掘り出しの案：aaarslan/claude-rules：A modular engineering-rule sy［棚-案］
-- #302 棚：掘り出しの案：adnan4k/repo_mind：Mine years of PR feedback into ev［棚-案］
-- #303 棚：掘り出しの案：trin-zenityx/lanes：LANES — ทำงานกับ Claude Code หลา［棚-案］
-- #304 棚：掘り出しの案：Eslam93/agentic-methodology：A Claude Code harness a［棚-案］
-- #305 棚：掘り出しの案：hah23255/auto-selector：Deterministic task-archetype［棚-案］
-- #306 棚：掘り出しの案：kalshamsi/fable-discipline-skills：11 evidence-backe［棚-案］
-- #307 棚：掘り出しの案：Kayaba-Attribution/claude-cheap-agents：Cheap OpenRo［棚-案］
-- #308 棚：掘り出しの案：Naveja00/OverReach：AI PR review assistant. Checks w［棚-案］
-- #309 棚：掘り出しの案：Vahn84/claude-expert-mode：15 verb-triggered enginee［棚-案］
-- #310 棚：掘り出しの案：sgharlow/skillcrossroads：Evidence-cited grades for ［棚-案］
-- #311 棚：掘り出しの案：rishbjain1/claude-stack：Orchestration doctrine, loo［棚-案］
-- #312 棚：掘り出しの案：monolith/context-governor：Evidence-backed context g［棚-案］
-- #313 棚：掘り出しの案：kevincui1034/proofjury：The correctness gate for AI-［棚-案］
-- #314 棚：掘り出しの案：Aloim/metis：Session-audit companion for Claude Code［棚-案］
-- #315 棚：掘り出しの案：gaia-research/skill-context-diet：Claude Code may tr［棚-案］
-- #316 棚：掘り出しの案：ncoevoet/claude-markdown-health-check：Audits the .c［棚-案］
-- #317 棚：掘り出しの案：nhangen/cc-pattern-tracker：Capture (features, label［棚-案］
-- #318 棚：掘り出しの案：az9713/agent-balance-kit：A Windows-first Claude Cod［棚-案］
-- #319 棚：掘り出しの案：fadymondy/gh-pms：GitHub Issues as a project-managem［棚-案］
-- #320 棚：掘り出しの案：void2610/loop：Loop Engineering measurement plumbing［棚-案］
-- #321 棚：掘り出しの案：Aftermath-Technologies-Ltd/depose：Hash-chained, sig［棚-案］
-- #322 棚：掘り出しの案：stifler7/memex：Open-source MCP server and hook serv［棚-案］
-- #323 棚：掘り出しの案：varmabudharaju/agent-pd：A police department for you［棚-案］
-- #324 棚：掘り出しの案：waitdeadai/agentqa：Deterministic, agent-agnostic QA［棚-案］
-- #325 棚：掘り出しの案：kylejtobin/bounded-adjudication：Constitutional revi［棚-案］
-- #326 棚：掘り出しの案：0xNyk/lacp：Local-first policy, evidence, memory, an［棚-案］
-- #327 棚：掘り出しの案：Yugoge/awesome-claude-harness：A self-governing agen［棚-案］
-- #328 棚：掘り出しの案：gangj277/hack-your-agent：The native red-team skill ［棚-案］
-- #329 棚：掘り出しの案：wenxuec/llm-judge：LLM as a Judge for AI Evaluation ［棚-案］
-- #330 棚：掘り出しの案：veezbo/aegis：Agent Execution Governance with Increm［棚-案］
-- #331 棚：掘り出しの案：CingyQ/ccusage-hub：Aggregate ccusage (Claude Code /［棚-案］
-- #332 棚：掘り出しの案：zaidwhy/flake-laundering：Does a coding agent fix a ［棚-案］
 - #333 棚：掘り出しの案：aideakit/aiefficiency：Local hooks and a CLI for Cla［棚-案］
 - #334 棚：掘り出しの案：prompt-flips：Regression tests for LLM prompts that ［棚-案］
 - #335 棚：掘り出しの案：BazooAlchemist/dual-agent-code-audit：Budgeted Codex［棚-案］
 - #336 棚：掘り出しの案：ArtJack/verdict：Claude Code QA agent with memory, p［棚-案］
 - #337 棚：掘り出しの案：emergentai/factlock：Audit your whole repo with an L［棚-案］
-- #338 棚：掘り出しの案：Yuwangzhi/expression-policy：Default expression poli［棚-案］
-- #339 棚：掘り出しの案：JohnRiceML/aidiff-gate：Claude Code plugin: flags fl［棚-案］
+- #338 棚：掘り出しの案：Yuwangzhi/expression-policy：Default expression poli［棚-案・棚-控え］
+- #339 棚：掘り出しの案：JohnRiceML/aidiff-gate：Claude Code plugin: flags fl［棚-案・棚-控え］
 - #340 棚：掘り出しの案：tstanmay13/agent-replay：Record, deterministically r［棚-案］
-- #341 棚：掘り出しの案：gomboczmarton/speckit-harness：Incrementally I exten［棚-案］
+- #341 棚：掘り出しの案：gomboczmarton/speckit-harness：Incrementally I exten［棚-案・棚-控え］
 - #342 棚：掘り出しの案：actually-done/getactuallydone：Make your coding agen［棚-案］
-- #343 棚：掘り出しの案：whipforaweeb-skills：WhipForAWeeb Claude Code Skills［棚-案］
+- #343 棚：掘り出しの案：whipforaweeb-skills：WhipForAWeeb Claude Code Skills［棚-案・棚-控え］
+- #344 棚：掘り出しの案：無害な grep が安全フックに止められる——誤検知を対照8件で測る［棚-案］
+- #345 棚：掘り出しの案：matantsach/heartbeat：Watchdog plugin for AI coding ［棚-案］
+- #346 棚：掘り出しの案：assafkip/finish-the-day：End a Claude Code session b［棚-案］
+- #347 棚：掘り出しの案：eprouveze/heartbeat：An autonomous heartbeat loop fo［棚-案］
+- #348 棚：掘り出しの案：guymcmaster/agent-tripwire：Hard caps, loop killer, ［棚-案］
+- #349 棚：掘り出しの案：tnn1t1s/run-supervised：Deterministic watchdog for a［棚-案］
+- #350 棚：掘り出しの案：ruslanlap/loopguard：Stop AI agent loops before they［棚-案］
+- #351 棚：掘り出しの案：devonmvfisher/session-counter：Recount failed reques［棚-案］
+- #352 棚：掘り出しの案：BaiYao-studio/rottie：Rottie — The local watchdog fo［棚-案］
+- #353 棚：掘り出しの案：mixocreative/cia：Code Integrity Auditor AI skill — ［棚-案］
+- #354 棚：掘り出しの案：Luis-avalos1/lore：Claude Code Plugin: watchdog plug［棚-案］
+- #355 棚：掘り出しの案：ArtyaEXE/claude-mods：Windows-focused Claude Code mo［棚-案］
+- #356 棚：掘り出しの案：umerdarazkha-debug/run-watchdog：Claude Code skill: ［棚-案］
+- #357 棚：掘り出しの案：nathaliespb7-creator/memsentry：Catch agent memory o［棚-案］
+- #358 棚：掘り出しの案：kobie3717/autoclaw：Self-healing infrastructure watc［棚-案］
+- #359 棚：掘り出しの案：Lethe044/hermes-incident-commander：Observe-first in［棚-案］
+- #360 棚：掘り出しの案：bhusingh/ai-watchdog：Stop your AI coding assistant ［棚-案］
+- #361 棚：掘り出しの案：Temikus/claude-watchdog：Claude Code plugin that aut［棚-案］
+- #362 棚：掘り出しの案：My Coding Agent Waited 2 Hours on a 20-Minute Job.［棚-案］
+- #363 棚：掘り出しの案：waitdeadai/honest-eta：Claude Code Stop hook that bl［棚-案］
+- #364 棚：掘り出しの案：iamkorun/hydra：Autonomous CTF batch solver with 3-l［棚-案］
+- #365 棚：掘り出しの案：agent-token-sentinel：Local-first watchdog and conte［棚-案］
+- #366 棚：掘り出しの案：richardchoism/duo-consensus-harness：A portable shel［棚-案］
+- #367 棚：掘り出しの案：oscarangulo/claude-status：Real-time spending alerts［棚-案］
+- #368 棚：掘り出しの案：ElliotJLT/dog-years：Fixes Claude's time-estimation ［棚-案］
+- #369 棚：掘り出しの案：admpluscontactbe-crypto/Entreprise-Martinni：Équipe ［棚-案］
+- #370 棚：掘り出しの案：MrBogomips/claude-code：Claude Code plugins for proj［棚-案］
+- #371 棚：掘り出しの案：NikOneZ1/agentic-estimates：Claude Code skill: reali［棚-案］
+- #372 棚：掘り出しの案：gxxxr-111/skill-recall：Which of your agent skills s［棚-案］
+- #373 棚：掘り出しの案：Jacksonx01/context-budget：Estimate how much context［棚-案］
+- #374 棚：掘り出しの案：lnmunhoz/agent-instructions-map：See what Claude Cod［棚-案］
+- #375 棚：掘り出しの案：isquividet/claude-code-session-report：Turn your loc［棚-案］
+- #376 棚：掘り出しの案：huiming23344/Runlens：Local-first replay and analyti［棚-案］
+- #377 棚：掘り出しの案：Habibeyilmazz/tracelens：Local viewer and analytics ［棚-案］
+- #378 棚：掘り出しの案：clankercode/claude-inject-idle-time：Claude Code plu［棚-案］
+- #379 棚：掘り出しの案：turinglabsorg/doc：Doc, Scott's sidekick: Jev (TypeS［棚-案］
+- #380 棚：掘り出しの案：marcelomiyake/session-autopsy：Local session analyti［棚-案］
+- #381 棚：掘り出しの案：bondie/agent-harness：A ticket team for Claude Code ［棚-案］
+- #382 棚：掘り出しの案：shawnpetros/claude-receipts：Claude Code mod: milest［棚-案］
+- #383 棚：掘り出しの案：v2.1.119［棚-案］
+- #384 棚：掘り出しの案：quisbaum-prog/occam：Occam's razor for Claude Code a［棚-案］
+- #385 棚：掘り出しの案：cacawaca/ctxbill：Shows what a coding agent loads be［棚-案］
+- #386 棚：掘り出しの案：jasonaden/ccfiles：ccfiles: a docked side panel for ［棚-案］
+- #387 棚：掘り出しの案：aicraftbook/aicraftbook-skills：Open-source agent sk［棚-案］
+- #388 棚：掘り出しの案：v2.1.335［棚-案］
+- #389 棚：掘り出しの案：QidarSarhan/descbudget：Lint Agent Skill frontmatter［棚-案］
+- #390 棚：掘り出しの案：TreeStan/tokenroast：Your coding-agent bill, roasted［棚-案］
+- #391 棚：掘り出しの案：@fonecc/skill-trigger：Zero-dependency CLI to lint S［棚-案］
+- #392 棚：掘り出しの案：PIYUSH-KUMAR1809/prehello：See what Claude Code, Cur［棚-案］
 
 ## ⑥ decisions.md（センコが書く・そのまま写す）
 
@@ -145,6 +148,3 @@
 - 12-15 Tailscale の道はやめる（本人のアカウントのログインが要る）。番地は今の cloudflared と ntfy の拾い直しのまま（枠 733・#71 取り消し）。
 - 12-15 Defender の除外は足さない。錠が残ったら刻と名を札に出すだけ（枠 733）。
 - 12-15 読むだけの枠を雲へ逃がす口は案B（Agent の isolation: remote・鍵を雲に置かない）。案A（order-in.yml に鍵）は取らない。口ができたら空き 1.5GB 未満は「雲へ」に寄せる（作法52 三に揃える）（枠 737）。
-
-## 退けた道（蒸し返さない）
-- 11-26 写し（VAIO の様子）を札に載せる形（枠 三百三十二）。本人がたとえた「様子を写すの VAIO 版」と同じ形で作る。
