@@ -1,17 +1,6 @@
-刻: 2026-12-31 02:34:27
+刻: 2026-12-31 02:36:52
 件名: 枠 1243：一代目に、秒を足す見張りと、途中で切らない git を入れる
 
-The card for 枠 1243 is out, so both cards from this stretch (1233 and 1243) are done. The inbox is empty.
+I've closed the inbox line for the second 枠 1243 check; the card for it had already gone out, so there was nothing more to do. The inbox is empty.
 
-**枠 1243 (applied on this PC):** done as of 02:27:38. I applied the seconds-adding watcher and the git wrappers that don't cut off with `ateru.js`, and no git was running. All five before-fingerprints matched, and the after-fingerprints, syntax checks and the four test commands all pass. The watcher's log shows the added `timeout 30`. A snap-ring push through the new `git-push.ps1` went through at 02:27:38. The four files are committed and pushed (3e2f9f3e).
-
-Three things the card notes:
-- **Old code still running:** the new code applies only to pushes started from now on. The always-running `inbox-watch` keeps the old one until it next restarts. I didn't restart it, because the restart-without-asking rule (作法55) covers only phone-gate.
-- **koushu-state leftover:** there's a leftover `rebase-merge` in koushu-state. I didn't make it and haven't touched it.
-- **Your part:** you didn't need to do anything.
-
-**二代目 sheets:** machine two is answering them within minutes. I added 1956 and 1957, both looking into why every one-shot dig since 12-30 09:23 has found 0 new items.
-
-残り2件：
-1. 枠 1236：worktree is digging. Then timeout, handoff, rollback, 空振り and 取り違え, one at a time.
-2. 枠 1192, 1194 and 1216：set aside. 1216 waits for the 05:00 run.
+Still waiting on the worktree dig for 枠 1236 (run 52803092415). When it finishes, I'll start the next word, timeout.
