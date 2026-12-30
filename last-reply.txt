@@ -1,8 +1,9 @@
-刻: 2026-12-31 02:56:39
+刻: 2026-12-31 02:58:46
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-The 空振り dig found nothing, as sheet 1956 predicted for a one-shot run. That leaves one word in 枠 1236's chain, and it's running now.
+The watcher asked a fourth time for a helper to survey which files 枠 1236 touches, so I've logged it as a stuck item. A helper already did that survey at 02:40. I logged the reason with `sub-queue.js handled` three times, and the request still comes back every 5 minutes. So the watcher seems not to count finished helpers.
 
-- **取り違え misunderstand** started in the dig-until-done mode (`tsukusu=1`), because 枠 1194 asked for each word to be dug until done. It's run 52807479550, due around 03:45. Earlier runs in this mode took about 45 minutes.
-- **The waiting list** (line 18) counts 1 left and now explains why the one-shot runs found nothing. The inbox is empty.
-- **When it finishes:** I'll check how many new items it brought in. If any, I'll write a reading sheet for 二代目 and re-dig 空振り in the same mode. Then 枠 1236's card.
+- **What I did:** recorded it as a 作りの穴 (design gap) stuck item in `tomari.js`, with the times and the inbox lines it came from, and closed the inbox line.
+- **The fix, not yet started:** have the watcher count finished helpers. That needs its own frame, so I haven't changed the watcher.
+
+The 取り違え dig (run 52807479550, dig-until-done mode) is still running, due around 03:45. The inbox is empty.
