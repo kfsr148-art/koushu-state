@@ -1,32 +1,18 @@
-刻: 2026-12-30 20:55:09
+刻: 2026-12-30 20:56:46
 件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-I pushed two more read-only sheets to nidaime, and both match my drafts byte for byte. The inbox is now empty, and the push for frames 1234 and 1238 went through.
+"expiry" found nothing new, so it gets no reading sheet. I've lowered the count to 11 and started "refresh" in the cloud (run 52744896271), with its wait registered until about 21:25. VAIO clock about 20:58.
 
-**Frames 1234 and 1238 (panel changes):**
-- `panel-check --static` passed. The commit was rebased onto the remote and pushed as `5936e3ca80`; afterwards local `main` and `origin/main` differed by 0 commits.
-- I updated both frames' ledgers. Each now has only its card left.
-- Frame 1234's "counted only partway" row: no counter file has been cut short yet, so the live data hasn't shown it. The tests cover it.
-- Frame 1238's live "ring again" list has 5 rows, frames 1194 (twice), 1231, 1234 and 1235. The second verifier will check that list against the 30- and 45-minute rules. Two things I expect it to look at:
-  - Frame 1234 may drop off, because I've now marked its steps done.
-  - Frame 1194's reason line shows a local folder path, and the panel is public. I'll check that before carding frame 1238.
-- The verifier is running now, before I write either card.
+The dig chain has now run 7 words and found 1 new item, which looked like spam. As sheet 1915 suggests, the word only filters what was already fetched. I'm still running one word at a time because frame 1236 asks for it, and its card will say this.
 
-**Frame 1236 (dig chain):**
-- "stuck" found 1 new item. That meets the frame's condition of a dig bringing new items in.
-- The item looked like spam (a "billing address guide" repo), so I made no sheet for it. Sheet 1917 asks nidaime which line of the matching code let it through.
-- "deadlock" found 0. The count is now 12, and "expiry" is running.
-
-**Nidaime sheets:**
-- Sheet 1917 puts today's six digs in a table and checks for off-topic picks.
-- Sheet 1918 compares what the repo's documents say about not cutting a pull or push halfway.
+The second check on frames 1234 and 1238 is still running.
 
 残り8件
-1. Frames 1234 and 1238: when the verifier returns, cards (usage 1.6%, week 46→47.6). That includes checking the local path showing on the public panel.
+1. Frames 1234 and 1238: when the second check returns, write their cards (usage 1.6%, week 46→47.6). That includes checking the local folder path that shows on the public panel.
 2. Frame 1231 extra 1: card. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
-3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
-4. Frame 1236: when "expiry" returns, read the record, count 12→11, then "refresh" (one at a time). Card at the end.
+3. Frame 1235: card. I didn't apply the diffs, because both files' sha1s differ from the originals named in the README.
+4. Frame 1236: when "refresh" returns, read its record, lower the count 11→10, then start the next word (one at a time). Card at the end.
 5. Frame 1237: card. It covers what's still open in frames 1192, 1194 and 1229, the alert count at 0, and the clarify alert being a false failure.
 6. Nidaime: read the answers to sheets 1913–1918 when they come back.
-7. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
-8. Frames 1199 and 1228: check whether they're done, fix their ledgers (frame 1228's first step is already done per its worker), cards.
+7. Close the bridge ledger lines for 17:43 and 18:01 (needs a full bridge read).
+8. Frames 1199 and 1228: check whether they're done, fix their ledgers, cards.
