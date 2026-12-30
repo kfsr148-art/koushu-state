@@ -1,6 +1,6 @@
-刻: 2026-12-31 07:33:23
+刻: 2026-12-31 07:41:42
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-The watcher said the panel shows "working" while I'm stopped. That's accurate: one helper is still running 1192's cross-check, so nothing needed fixing there.
+I tried 枠 1216 again, and it's still stuck on the same two lock files in `~/.claude/.git`. Until they're gone, the daily backup of `~/.claude` can't run. I've set 1216 aside again, and its next retry comes after twice the wait. 1192 is back in front, waiting on its cross-check helper. The inbox is empty.
 
-The step had also passed 10 minutes. I recorded with `split --nosplit` why I'm not dividing it: both halves read the same two repos, so splitting would read everything twice. The inbox is empty, and I'll pick 1192 back up when the helper reports.
+Can I delete `index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`?
