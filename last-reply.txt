@@ -1,19 +1,15 @@
-刻: 2026-12-30 11:21:57
+刻: 2026-12-30 11:28:14
 件名: 枠 1231：声の検査で止まった公開を、一行を三行に開いて通す
 
-I closed frame 1231 without building anything. Paper 1857 had already put the same fix on `main` (v1664, `55780e114d`) before I got to it, and the bot's after-publish test came back OK. On the public site, `ver.txt` shows 1664 and `panel-ver.txt` shows 414 (checked at 10:56). Add-on 1 said the same thing: build nothing, just check the public version.
+作業中（VAIO 12-30 11:2x）。見張りに言われたとおり、手伝いを4本出しました。窓の側で組み直してはいません。
 
-- **Bridge:** I wrote receipts for both signals (10:32 for frame 1231, 10:53 for add-on 1), closed their ledger rows, and posted the card on the bridge.
-- **My duplicate fix:** before I saw paper 1857's commit, I made and committed the same change myself (`11347a02b8`). The push script didn't send it, and I haven't pushed it since. It's saved on branch `backup-w1231-local-v1664`.
-- **Rebase stalled:** I tried twice to drop that commit from local `main` with `git-heavy`. Both times it stopped at the 45-second limit and changed nothing. Local `main` is still 1 ahead and 5 behind the remote, and the next push from this machine will hit that. I logged it in the stop log as `w1231-rebase` and haven't retried.
-- **Old bridge frames:** reading the whole bridge (13 pages), `bridge-pick` turned up 23 old frames from 12-24 to 12-28 with no receipt directly under their heading. They may have been handled already, but I haven't checked them yet.
-- **Inbox:** two of the four inbox lines I meant to tick got marked; the other two weren't matched.
-- **Not checked:** I haven't seen whether the second machine's "記録待ち" and "セリフ" buttons on the panel actually work. That needs your eyes.
+1. 枠 1194：書き替え（opus）。触ってよいのは `shigoto/w1194-*.md` だけです。
+2. 枠 1223：書き物の見立て（sonnet）。読むだけです。
+3. 枠 1224：書き物の見立て（sonnet）。読むだけです。
+4. 枠 1228：書き物の見立て（sonnet）。読むだけです。この1本は振り分けの関門に2回差し戻されました。「段の種：拾い集め」の一行と effort low を足すように言われたので、足して起こし直し、3回目で起きました。
 
-Remaining: 6
-1. Get local `main` level with the remote by running the rebase in the background, without waiting in front.
-2. Check the 23 old bridge frames with no receipt (12-24 to 12-28).
-3. Frame 1194: commit page `w9194-yomu-32` and push it to branch `nidaime`.
-4. Find the two unticked inbox lines and mark them done. Also mark the conversation-cut line done (10:29) after running `job-sync.js next`.
-5. Start the queued frames (1223, 1226, 1228) and the helpers the inbox keeps asking for. Add 2–3 read-only papers to the second machine's queue, which is empty now.
-6. Decide what the nightly backup's secrets check should do about line 256 of `orders-open.tsv` and line 3 of `bridge-now.xml` (your call).
+受信箱の 11:19（手伝い0本）と 11:25（会話を切った）は [x] にしました。それより前に出ていた同じ「手伝い0本」の5行（10:48〜11:12）は、まだ [ ] のままです。
+
+4本の返しが来たら、それを読んでから先へ進みます。続きは、枠 1231 の段 6/6（札）、預けの枠 1192 を戻す `resume --swap`、黄色の3件（1226 段 2 と段 4、1229 段 6 の札）です。main への押しは窓が後で一本でやります。
+
+残り4件：①手伝い4本の返しを読む ②枠 1231 の札 ③枠 1192 を預けから戻す ④黄色の3件
