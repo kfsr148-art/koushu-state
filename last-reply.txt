@@ -1,22 +1,17 @@
-刻: 2026-12-31 07:01:39
-件名: 枠 1236：今：札
+刻: 2026-12-31 07:20:51
+件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-The watcher flagged 枠 1216 as finished but still showing a warning. It isn't finished: 1216 is the `~/.claude` daily backup job, and the backup hasn't gone through since 12-31 03:40. Its ledger row was closed automatically on 12-29, which is why the watcher thinks it's done.
+The 守らない (guardrail adherence) re-dig for 枠 1192 finished in dig-until-done mode and found 35 new items. That was the dig whose earlier run was cancelled, and the checker had failed 1192 over it.
 
-The backup fails because two empty lock files were left behind in `~/.claude/.git`:
-- `index-hb-7.lock` (12-31 03:34)
-- `index-hb-6.lock` (12-31 04:16)
+- **Sheet out:** I put reading sheet yomu-43 for those 35 items on nidaime.
+- **Next piece:** the other half of 1192's fix has gone to a helper. It will check 二代目's answers against the 案 issues filed from them, and trace where each disagreeing count came from. 二代目 has also answered the affected sheet (sheet 28) now.
+- **1236's sheet:** 二代目 answered yomu-42. It picked 5 of the 44 ambiguity items and filed them as #404–#408, which I haven't opened yet. 1236's card had listed that answer as still missing.
+- **Waiting list:** no digs are left on it.
 
-The backup's `git reset` stops on "File exists" (exit 128, line 734 of `git-push-full.log`). No git process is running, so both locks are stale. The last backup commit is still 12-30 02:31.
-
-I don't delete files, so I've added this to your waiting list. Until you answer, the watcher's warning on 1216 stays, since the cause isn't fixed.
-
-Can I delete those two lock files (`index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`) so the next backup can run?
-
-Once they're gone, I'll check that the next backup commits and pushes, then write 1216's card.
+The inbox is empty.
 
 残り4件：
-1. 枠 1216: your answer on the two lock files.
-2. 枠 1236: your answer on the stuck item, plus moving older bridge cards and archiving the frame.
-3. 枠 1192: the 守らない re-dig is running (run 52842146077).
+1. 枠 1192: the cross-check helper is running; then sheet 43's answer and the re-check.
+2. 枠 1216: your answer on deleting the two stale lock files.
+3. 枠 1236: your answer on the stuck item, plus moving the older bridge cards and archiving the frame.
 4. 枠 1194: waiting on 二代目's answers to kami-1 and kami-3.
