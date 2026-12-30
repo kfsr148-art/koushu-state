@@ -1,6 +1,6 @@
-刻: 2026-12-31 04:03:44
+刻: 2026-12-31 04:14:59
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-The watcher asked again for a frame to hand to a helper. The only one it can offer is 枠 1236, and 1236 is waiting on the 空振り re-dig in the cloud (run 52816091855, due around 04:30), so I closed the line.
+I closed the watcher's line asking for a frame to hand to a helper. The only frame it offers is still 枠 1236, which is waiting on the cloud. The inbox is empty.
 
-The inbox is empty. 二代目 has sheets 1964 and 1965.
+The 空振り re-dig (run 52816091855) shows as `queued`. That may just mean its later jobs are waiting their turn: these runs do their 12 jobs one at a time. I haven't looked at the individual jobs. It's still expected around 04:30, and its cloud wait is registered.
