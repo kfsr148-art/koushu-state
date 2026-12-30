@@ -1,19 +1,30 @@
-刻: 2026-12-30 20:23:13
+刻: 2026-12-30 20:27:04
 件名: 枠 1238：鳴らし直すの一覧は、自動で鳴らしても残った物だけを並べる
 
-Status: working (VAIO clock about 20:27). I closed the inbox line about the verifier finishing. I'd already acted on its results:
-- **Frame 1234:** it failed. A worker is fixing the dropped "cut short" flag and adding the missing tests, in copies.
-- **Frame 1231:** it failed. My forced branch move is recorded as a failure, and the card will say so.
+Status: working (VAIO clock about 20:35).
 
-Frame 1238's first step is recorded as handed to a worker. The "misunderstood" dig is running in the cloud, with its wait registered until about 21:05.
+**Frame 1238 (the "ring again" list):** the worker's fix is applied to the real files.
+- `stall-auto.js` was patched and now matches the worker's copy exactly.
+- `panel-view.js` was replaced with the worker's copy instead of patched, because the file is CRLF and the diff wasn't. Only the 6 intended lines changed, and every line keeps its CRLF ending.
+- Both files pass the syntax check. The pre-change copies are backed up in `~/.claude/local-only/`.
+- The worker's tests in a throwaway folder passed 10 of 10:
+  - frames not yet re-rung, or re-rung under 30 minutes ago, stay hidden;
+  - finished frames get their ledger closed and drop off the list;
+  - frames still stuck are listed with a reason;
+  - the 45-minute guard still shows frames whose re-ring never happened.
+- Not run yet: `panel-check --static`, the push, and one check of the real list.
+
+**Frame 1236 (dig chain):** "misunderstood" also found 0 new items, so there's no reading sheet. The count went from 17 to 16, and "stale" is now running (run 52740124158), with its wait registered until about 21:25.
+
+**Frame 1234:** a worker is still fixing the dropped "cut short" flag and adding the missing tests. When it's done I'll run `panel-check --static` once and push frames 1234 and 1238 together.
 
 残り9件
-1. Frame 1234: apply the worker's fix (cut-short flag and tests), run `panel-check --static`, push, verify again, card (usage 1.6%, week 46→47.6).
+1. Frames 1234 and 1238: apply frame 1234's fix, run one `panel-check --static`, push once, check `omosa.ichi` and the real "ring again" list, verify again, cards (usage 1.6%, week 46→47.6).
 2. Frame 1231 extra 1: card. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
 3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
-4. Frame 1236: when "misunderstood" returns, the reading sheet if it found anything, count 17→16, then "stale" (one at a time).
+4. Frame 1236: when "stale" returns, the reading sheet if it found anything, count 16→15, then "leftover" (one at a time).
 5. Frame 1237: check frames 1192, 1194 and 1229 against their records, take the clarify failure off the alerts, check the alert count drops, card.
-6. Frame 1238: apply the worker's diff, syntax check, `panel-check --static`, push, check the real list once, card.
-7. Nidaime: add 2–3 new read-only sheets (the 20:08 line, still open).
-8. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
-9. Frames 1199 and 1228: check whether frame 1199 is already done and fix its ledger; check frame 1228 once its worker is up.
+6. Nidaime: add 2–3 new read-only sheets (the 20:08 line, still open).
+7. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
+8. Frame 1199: check whether it's already done, fix its ledger, card.
+9. Frame 1228: check once its worker is up.
