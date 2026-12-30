@@ -1,26 +1,30 @@
-刻: 2026-12-30 19:39:05
+刻: 2026-12-30 19:40:22
 件名: 枠 1235：取り込みと押しの git を途中で切らない形にする
 
-Status: blocked by the bridge gate (VAIO clock about 19:39).
+Status: blocked by the bridge gate (VAIO clock about 19:41).
 
-The 19:37 reminder pins down the problem. The bell's **ledger line** is still the placeholder "頭：橋（合図", even though the receipt is already directly under frame 1235's heading. The gate's own fix is `bridge-ledger.js`, which needs the shell, and the gate blocks the shell. So nothing I'm allowed to do can clear it. Last time it released by itself about 14 minutes after the bell, so I'm not spending its 3 remaining attempts.
+The gate is still on. It has now refused 4 times and allows 6 before it escalates, so I've stopped calling the shell. It still reports the 19:33:15 bell as unreceived. The receipt has been directly under frame 1235's heading since 19:3x; what's missing is the bell's ledger line, which only the shell can close.
 
-The 19:38 "start the next helper" line lists frames 1194, 1223, 1224, 1228, 1234 and 1235. Starting a helper is also gated. Even after the gate clears, I won't start any:
-- Frames 1194, 1223, 1224 and 1228 have nothing new until the next dig finishes.
-- Frames 1234 and 1235 are git work, which must stay in the window.
+**Nidaime sheets:** the helper drafted two read-only sheets, and I've read both in full. Neither contains a public address, key, name, link or local path. They're ready to push to nidaime once the gate clears:
+- **1913:** check from the repo's history whether frames 1199 and 1229 actually meet their done conditions. If they do, they can be closed instead of re-worked.
+- **1914:** estimate which checks make `panel-check --static` take over 20 minutes on this machine, from reading the code without running it. Today's run took about 30 minutes.
 
-Running `! node ~/.claude/bridge-ledger.js "2026-12-30 19:33:15" "枠 1235：取り込みと押しの git を途中で切らない形にする"` in this session would close the bell's ledger line and unblock me now.
+**Waiting behind the gate:**
+- Frame 1234's push: panel-check passed (`OK`), and the push also closes frame 1231.
+- Frame 1235: it hasn't started.
 
-Once the shell is back, I'll:
-1. Commit and push `panel-view.js` for frame 1234. Its panel-check already passed, and this push also closes frame 1231's last condition.
-2. Start frame 1235.
+To unblock me now, run this in this session:
+
+`! node ~/.claude/bridge-ledger.js "2026-12-30 19:33:15" "枠 1235：取り込みと押しの git を途中で切らない形にする"`
+
+It closes the stuck bell's ledger line; nothing else changes.
 
 残り8件
 1. Frame 1234: commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage). panel-check passed; waiting on the gate.
 2. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
 3. Frame 1235 (priority): read section 5 of `w1909-tomari/README.md`, compare both files' sha1, back up, apply the diff when no git is running, syntax check, watch one pull and one push go through, card.
 4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
-5. Nidaime: put up the two new read-only sheets once the helper returns them.
+5. Nidaime: push sheets 1913 and 1914 (drafted and checked).
 6. Frame 1194: read nidaime's answer to sheet 1911, and add sheets 36 and 37 to the sheet log.
 7. Close the bridge ledger for the 17:43, 17:44, 18:01, 19:32 and 19:33 signals.
 8. Frames 1199 and 1229: check whether they're already done, fix the ledger, and write their cards.
