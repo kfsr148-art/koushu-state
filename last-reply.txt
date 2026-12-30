@@ -1,12 +1,8 @@
-刻: 2026-12-30 23:18:41
-件名: 枠 1223・1224：今：札
+刻: 2026-12-30 23:20:21
+件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-I added two read-only sheets to machine 2's branch, so it now has 3 waiting. The copies on the branch are byte-for-byte the same as what I wrote.
+Frame 1194 addendum 2's card is out, after the second check passed. `yomu-kami.js` puts out a reading sheet for each finished dig, and every sheet it put out has its result back. The script's header had claimed it also pushes and queues the sheets; it now says only the window does that. The code itself is unchanged.
 
-- **Sheet 1934:** compares the three first-machine scripts now on main in `w1242-ichi/` with older copies of the same files already on main. The aim is to see which copy a fix should be applied to.
-- **Sheet 1935:** lists which `docs/buhin` sheets have CR line endings, and the commit that introduced them.
-
-残り3件
-1. Frame 1194 addendum 2: second check running, then the card.
-2. Frames 1223 and 1224: check running, then the card.
-3. Frame 1237: steps 2–5.
+残り2件
+1. Frames 1223 and 1224: check running, then the card. This job went back to the parked list when 1194 addendum 2 came back, so I'll swap it in again for the card.
+2. Frame 1237: steps 2–5.
