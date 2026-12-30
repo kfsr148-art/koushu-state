@@ -1,14 +1,12 @@
-刻: 2026-12-31 05:34:44
-件名: 枠 1236：今：札
+刻: 2026-12-31 05:40:42
+件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-The checker failed 1236's card, so its card waits for one more dig. The frame's done condition needs the ambiguity dig to bring in new items. Until now ambiguity had only been dug in one-shot mode, before the frame began, and found nothing.
+The watcher brought back 枠 1192 and 1216 to try once. 1192 can finish, 1216 can't yet, and along the way I found a stuck rebase in koushu-state.
 
-- **ambiguity:** now digging in dig-until-done mode, the mode that found 5 and 341 items earlier (run 52834615831, due around 06:25). The cloud wait is registered.
-- **1236's step list:** I marked its last step [雲] with the new `step-kumo`, so the overrun alarm won't fire while it waits.
-- **stuck:** its single new item gets no reading sheet. It looks like spam: a repo named like a billing-address guide that borrows Claude model names and has nothing about following rules. I put that reason and its source (`reports/horidashi/20261230-1139.md` line 7) on the waiting list for you to judge.
+- **枠 1192:** all three of its words were dug in dig-until-done mode on 12-29, and its other steps were already ticked. Its card is now with the checker.
+- **枠 1216:** the backup commit it's waiting for hasn't come. The log shows `home-backup.ps1` failing at 03:40, exit 128 during `git reset`. I set 1216 aside again until the next backup run.
+- **koushu-state stuck mid-rebase:** git says all conflicts are fixed and it's waiting for `git rebase --continue`. The resident's pushes to koushu-state failed at 04:41–04:44. The `git add` failures at 05:08 and 05:37 were an index lock that has since cleared.
 
-The waiting list (line 18) also now records two other facts:
-- race was dug twice (52753700849 and 52796958754).
-- One-shot runs haven't produced useful digs, per sheets 1956 and 1965.
+I didn't start that rebase, and finishing or aborting it is a heavy git operation, so I've left it untouched and logged it in the stuck log. Tell me if you want me to finish or abort it.
 
-When ambiguity finishes, I'll read what it found, send out a sheet if there's anything, and resubmit 1236 to the checker. The inbox is empty.
+The ambiguity dig for 1236 is still running, due about 06:25. The inbox is empty.
