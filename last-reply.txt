@@ -1,25 +1,28 @@
-刻: 2026-12-30 18:09:13
+刻: 2026-12-30 18:16:57
 件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-Status: working (VAIO clock about 18:09). The inbox cleanup finished, and frame 1231 is still stopped on your question below.
+Status: working (VAIO clock about 18:12). The parked frames got their one retry and are parked again; frame 1234 is the active job, with its helper still running.
 
-**Inbox:**
-- The command that timed out and moved to the background finished with exit code 0.
-- All 8 targeted lines are marked [x]. That includes the three bridge signals (17:43, 17:44 and 18:01) and the three helper returns.
-- 5 unhandled lines remain.
+**Retried and parked again:**
+- **Frame 1194:** the next digs (4–6) haven't been started, and only you can start them (作法61).
+- **Frame 1194 extra 2:** the second reading sheet waits on a dig run.
+- **Frame 1223・1224:** this came up as the active job when I parked frame 1194 extra 2. Its next step waits on the third dig run, so I set it aside and brought frame 1234 back.
+- **Frame 1199:** my park reason may be wrong. I parked it as waiting on frame 1232's dig chain, but its next step is actually a helper drafting group 9 (`tomari.ps1`, sandaime), not a cloud wait. Frames 1199 and 1229 were finished around 15:4x, so the ledger is probably out of date. I'll fix the reason when I next pick it up.
 
-**Running:** the frame 1234 helper, which is editing `panel-view.js` to show machine 1's watcher-load counts. Its edit, push and public check aren't done yet.
+**Inbox:** the 4 lines for these retries are marked [x].
 
-**Waiting on you:** frame 1231 allows moving the leftover rebase files only when no git is running. Every check shows 3 git processes, each started seconds earlier with a new id, so they look like short-lived calls, but I can't read their command lines. I've left the leftovers untouched and recorded the stall in tomari (`w1231-git0`).
+**Still running:** the frame 1234 helper (editing `panel-view.js`) and the frame 1228 read-only helper.
+
+**Waiting on you:** frame 1231 allows moving the leftover rebase files only when no git is running. Every check shows 3 git processes, each started seconds earlier with a new id, and I can't read their command lines. The leftovers are untouched, and the stall is recorded in tomari (`w1231-git0`).
 
 Should short-lived git processes like these count as "git running" for frame 1231? If not, I'll move the leftovers to `~/.claude/local-only/w1231/` and continue.
 
 残り8件
 1. Frame 1231 extra 1: steps 2–5 (move the leftovers, compare the 3 local commits with origin, add what's missing and push, card). Stopped at step 2.
 2. Frame 1234: wait for the helper, then run panel-check, push, confirm on the public page, card.
-3. Frame 1228's read-only helper: not started yet.
+3. Frame 1228: wait for the read-only helper.
 4. Frame 1232 extra 1: the cloud run for "clarify" failed. Confirm it, then start the next search ("ambiguity").
 5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals with bridge-ledger.js.
-6. The third machine's "not enough helpers" notice.
-7. Add 2–3 read-only sheets to the nidaime branch.
-8. Unpark frame 1194 extra 2.
+6. Add 1–2 read-only sheets to the nidaime branch.
+7. Frame 1199: check whether it's already done and fix its ledger.
+8. The third machine's "not enough helpers" notice.
