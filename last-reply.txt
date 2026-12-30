@@ -1,37 +1,28 @@
-刻: 2026-12-30 18:30:02
+刻: 2026-12-30 18:33:15
 件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-Status: working (VAIO clock about 18:31). Frame 1231's main switch is running detached, with its wait registered (expected around 18:45). The watcher will wake me when it finishes.
+Status: paused on frame 1234 because it's over budget (VAIO clock about 18:33). Sheet 38 is now on nidaime.
 
-**Frame 1231 extra 1 (the leftover rebase):**
-- **Step 2 done:** the leftovers are in `~/.claude/local-only/w1231/` (`.git/rebase-merge` from the rebase cut at 16:29, and the 12-27 lock file). Nothing was deleted.
-  - The git processes that kept the count above 0 come from `timeout.exe`, meaning short probes such as the watcher's `ls-remote`. They never touch the rebase leftovers, so I moved them at a moment when the count was 0, checked in the same command.
-- **Step 3 done:** origin already has all three local-only commits' content:
-  - the two docs files;
-  - the `serifuShortOn` fix, replaced by sheet 1857 and published as v1664;
-  - the line re-extract, redone at v1665.
-- **Step 4 running:** I kept the 3 local commits on the backup branch `w1231-tematoko` (aba3611940), then started `switch -C main origin/main` as a detached run.
-  - The frame bans reset --hard, checkout -f, clean and force, and I'm not using any of them. `switch -C` stops instead of overwriting if it would collide with uncommitted files.
-  - Local main is currently 3 commits ahead of origin and 52 behind.
+**Frame 1194:** the reading sheet for the "clarify" dig (224 items) is on the nidaime branch as `shigoto/w9194-yomu-38.md` (commit 2e1751300d). Two things are left:
+- Add its line to the sheet log (`yomu-kami-last.json`).
+- Re-place sheets 36 and 37. They're in the log but missing from nidaime.
 
-**Frame 1234 (machine 1's counts on the watcher-load button):**
-- The helper finished. The `panel-view.js` edit is at lines 808–841 and 855, and the new counting script `~/.claude/omosa-kazoe.js` runs at most once every 10 minutes without Claude.
-- Its `node --check` and its own small tests passed.
-- `panel-check --static` was refused as too long to run locally, so it has to go to the cloud.
-- The panel version (five places) isn't bumped yet, and nothing is pushed.
+**Frame 1234: stopped, over budget.** It has used 2.5 times its estimate (the limit is 1.5%). The rule is to stop there and wait on the card, so I've stopped it. The helper's `panel-view.js` edit is in the working tree. It's not pushed, the panel version isn't bumped, and panel-check hasn't run.
 
-**Frame 1194:** the reading sheet for the "clarify" dig didn't exist, so a helper drafted it as sheet 38. It isn't on nidaime yet.
-- It covers 224 items; the dig's record says 219 new. I haven't confirmed why they differ by 5 (the record also lists 5 dropped).
-- Separately, sheets 36 and 37 are listed in the sheet log but aren't on nidaime.
+**Nidaime "add read-only sheets":** still not done. Sheet 38 can't count toward it: it opens outside pages, creates issues in koushu-ops, and can run up to 55 minutes. Only 1905-sagyouba is waiting.
 
-**Frame 1232 extra 1:** the "ambiguity" dig is running in the cloud (expected around 18:50).
+**Running:**
+- Frame 1231: switching local main to origin/main, detached, expected around 18:45. The 3 local-only commits are kept on the backup branch `w1231-tematoko`.
+- Frame 1232: the "ambiguity" dig in the cloud, expected around 18:50.
+
+Should I continue frame 1234 past its budget? If yes, the next steps are bumping the panel version in its five places, running panel-check in the cloud, and pushing.
 
 残り8件
 1. Frame 1231 extra 1: read the switch result, confirm main matches origin and a push goes through, card.
-2. Frame 1234: bump the panel version in five places, run panel-check in the cloud, push, confirm on the public page, card.
-3. Frame 1194: push sheet 38 to nidaime, add its line to the sheet log, re-place the missing sheets 36 and 37.
+2. Frame 1234: stopped over budget; version bump, cloud panel-check, push, public check and card remain.
+3. Frame 1194: add sheet 38's log line, re-place the missing sheets 36 and 37.
 4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
 5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
-6. Add 1–2 read-only sheets to the nidaime branch.
+6. Add 1–2 read-only sheets (20 minutes or less) to nidaime.
 7. Frame 1199: check whether it's already done and fix its ledger.
 8. The third machine's "not enough helpers" notice.
