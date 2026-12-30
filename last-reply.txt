@@ -1,15 +1,23 @@
-刻: 2026-12-30 10:15:44
+刻: 2026-12-30 10:25:06
 件名: 枠 1216：控えの預けを直し、跡の無い枠を確かめる
 
-I didn't start any of the four helpers the monitor named at 10:11, and I've recorded why in the helper queue. None of them has new work:
+Panel v414 for 枠 1229 is committed and the push is running. It passed the static check (all PASS).
 
-- **枠 1194:** already recounted this morning (892 new items so far). Its next step waits on the 見積 dig.
-- **枠 1223, 1224 and 1228:** each was already scoped earlier this session. They're waiting on the 見積 rerun on GitHub and on the stale lock you need to delete.
+- **Commit:** merge commit 80751c252f, on top of 紙 1852's v412 and 紙 1854's v413.
+- **Push:** this time it merges with origin/main instead of rebasing, so the merge commit stays intact.
+- **Push guard:** the push wait at first refused to register, because this kind of push had failed three times today. I listed the three causes and what's different now: a merge instead of a rebase, run only when origin/main has moved. It then registered.
+- **After the push:** I'll check that the published `panel-ver.txt` reads 414, get a fourth check, then write the card.
 
-Separately, the static check for panel v414 (枠 1229) is still running.
+The 見積 estimation dig is finished. The rerun found nothing new, so it stays at 233 items. I've closed its wait.
+
+- **Its sheet:** writing it needs only that lock gone. The lock file is still there (`~\Desktop\mahjong\koushu-state\.git\worktrees\w1168-ni-wt\index.lock`), and I've noted in `oita-ichiran.md` that it's the only thing in the way.
+- **A slip:** when I resumed from the static check's wait, the system picked the 見積 wait by mistake. No harm came of it, since the dig had already finished.
+- **Side effect:** closing that wait put back an older parked wait for 枠 1216's nightly backup (`w1216-hb9`). It's back in the list of pending waits.
+
+The monitor's "start helpers" notices at 10:17 and 10:23 named the same four frames as at 10:11. None has new work, so I recorded that and started none.
 
 残り:
-1. 枠 1229: the static check result, then commit the merge, push it without a rebase, confirm the published version reads 414, a fourth check, the card
-2. 枠 1223, 1224 and 1228: after the 見積 rerun and the lock removal, write and push its sheets, lower the count to 12, start estimate duration
+1. 枠 1229: the push result, confirm the published version reads 414, a fourth check, the card
+2. 枠 1223, 1224 and 1228: after you delete the lock, write and push the 見積 sheets, lower the count to 12, start estimate duration
 3. 枠 1226: after your paste goes in, build the next bundle from the `w`/`y` draft, re-check, write the card
 4. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
