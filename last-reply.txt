@@ -1,16 +1,12 @@
-刻: 2026-12-30 23:57:43
+刻: 2026-12-30 23:58:30
 件名: 枠 1226：今：札
 
-**State: in progress (VAIO about 00:00)**
+I ticked that inbox line without starting a helper, because nothing on the list can run right now.
 
-1. **Frame 1226:** the second check found a real fault, which I fixed; the third check is running.
-   - **Fault:** the step-splitting tool (`kami-wake.js`) names its sheets with a `y` prefix. The queue tool (`kakari.js`) only accepts `w` + 4-digit names, so those sheets could never be queued.
-   - **Fix:** `kakari.js` now accepts `y` + 4-digit names for the matching frame, but only in the queue step. The shared name reader still matches machine 2's, and `w` names are handled as before.
-   - **Tests:** it passes the syntax check. The tool's test now passes 27 of 27, against 26 of 27 before. The old copy is backed up at `local-only/kakari.js.bak-w1226-y`.
-2. **Frame 1237:** check running. The 17:51 clarify failure came off the warning list at 20:26.
-   - The warning count did not drop: it went from 2 to 3.
-   - Both warnings present when the frame arrived are gone. The three on the list now all appeared after the frame arrived: two cloud failures at 23:25 and 23:26, plus parked frame 1192.
-3. **Machine 2:** sheet 1940 is up. It lists every place in `w1922-haru` that writes the worker count as a literal number.
+- **1237:** its check is already running.
+- **1194, 1228 and 1236:** all three are waiting on the dig chain, which this window doesn't start.
+
+Two checks are still running: 1226 (third round) and 1237.
 
 残り4件
 1. Frame 1226: third check, then the card.
