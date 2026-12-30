@@ -1,11 +1,8 @@
-刻: 2026-12-31 08:24:56
-件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
+刻: 2026-12-31 08:28:33
+件名: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 
-The watcher asked me to start 枠 1244 next, but nothing in it can run yet. I've recorded it as handled so the watcher stops asking.
+The watcher asked a second time to start 枠 1244. Nothing in it can run until the GitHub token has the `workflow` scope, which only you can add. I've already recorded that, so I'm not starting a helper for it.
 
-- **Why it's blocked:** its cleanup workflow has to go onto koushu-state main, and the GitHub token has no `workflow` scope, so the write fails.
-- **What's done:** its template is already on nidaime.
-- **What's next:** the workflow, then one start, after you add the scope. The command is `! gh auth refresh -h github.com -s workflow`.
-- **Still counted as startable:** the record didn't change the watcher's count; it still shows 1 startable item. If it asks again, I'll close the line without starting anything.
+The one helper running is the second check on 1194. The inbox is empty.
 
-The one helper running is building 1194's per-problem list.
+To unblock 1244, type `! gh auth refresh -h github.com -s workflow`.
