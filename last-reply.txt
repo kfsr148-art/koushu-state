@@ -1,9 +1,18 @@
-刻: 2026-12-31 08:49:08
-件名: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
+刻: 2026-12-31 08:56:10
+件名: 枠 1245：一代目に、四人で働く形を入れる
 
-The watcher asked again to start 1244. I closed that line without starting anything, for the same reason as before: 1244 can't move until you add the `workflow` scope.
+I stopped 枠 1245 (put the four-worker setup on 一代目) before installing anything. Its card is drafted and a check is running on it.
 
-No helpers are running and the inbox is empty. Every open frame now waits on you:
+**Why it stopped:** the frame says "if even one fingerprint differs, don't install," and one did. The README's pre-check 4 expects `push-mine.ps1` to have fingerprint `d783397e…`. This machine's copy is `7979bf37…`. So I didn't copy, place, run or schedule anything.
+
+**What I found:**
+- **Also off:** `omosa-kazoe.js` and `kumo-set.ps1` don't match any of the README's expected starting versions. `hooks-w1166` doesn't exist here.
+- **Matched:** pre-checks 1–3, 5 and 6 (machine role, required tools, push lock, the clone's hooks setting, free space).
+- **Likely cause:** the README's fingerprint table was written from 二代目's machine, and this machine has different versions of those files. Installing here needs a sheet written against this machine's current files. That's a request for センコ.
+
+You don't need to do anything for 1245. The bridge receipt is written and the inbox is empty.
+
+Still waiting on you:
 - **枠 1244:** type `! gh auth refresh -h github.com -s workflow`.
 - **枠 1192:** it stopped after three failed checks; restarting it is your call.
 - **枠 1236:** say whether the stuck dig's spam item needs a reading sheet: 「しないでよい」 or 「読ませて」.
