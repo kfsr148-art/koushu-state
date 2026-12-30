@@ -1,21 +1,19 @@
-刻: 2026-12-30 10:42:38
-件名: 枠 1216：控えの預けを直し、跡の無い枠を確かめる
+刻: 2026-12-30 11:21:57
+件名: 枠 1231：声の検査で止まった公開を、一行を三行に開いて通す
 
-The frame 1194 helper is back. It only wrote to `~/.claude/shigoto/w1194-hiroi.md` and did no git writes.
+I closed frame 1231 without building anything. Paper 1857 had already put the same fix on `main` (v1664, `55780e114d`) before I got to it, and the bot's after-publish test came back OK. On the public site, `ver.txt` shows 1664 and `panel-ver.txt` shows 414 (checked at 10:56). Add-on 1 said the same thing: build nothing, just check the public version.
 
-**Frame 1194:**
-- The estimate dig finished on leg 4 with 233 items (231 new, 2 dropped). A second run of the same keyword found 0 new items. The overall table stays at 892 items. The helper changed 4 places in the file.
-- **Left for me:** the page `w9194-yomu-32`, which holds those 233 items, is staged in `local-only/w1168-ni-wt` but not committed. It still needs a commit and a push to branch `nidaime`.
-- **Waiting on the second machine:** pages 29–31 were moved to the rest folder under frame 1229. Results have come back only up to page 28, so 29–32 are still out.
-- **Waiting on you:** the remaining digs (estimate duration, clarify / ambiguity / misunderstood) only run when you start them yourself, under rule 61. I won't start them.
+- **Bridge:** I wrote receipts for both signals (10:32 for frame 1231, 10:53 for add-on 1), closed their ledger rows, and posted the card on the bridge.
+- **My duplicate fix:** before I saw paper 1857's commit, I made and committed the same change myself (`11347a02b8`). The push script didn't send it, and I haven't pushed it since. It's saved on branch `backup-w1231-local-v1664`.
+- **Rebase stalled:** I tried twice to drop that commit from local `main` with `git-heavy`. Both times it stopped at the 45-second limit and changed nothing. Local `main` is still 1 ahead and 5 behind the remote, and the next push from this machine will hit that. I logged it in the stop log as `w1231-rebase` and haven't retried.
+- **Old bridge frames:** reading the whole bridge (13 pages), `bridge-pick` turned up 23 old frames from 12-24 to 12-28 with no receipt directly under their heading. They may have been handled already, but I haven't checked them yet.
+- **Inbox:** two of the four inbox lines I meant to tick got marked; the other two weren't matched.
+- **Not checked:** I haven't seen whether the second machine's "記録待ち" and "セリフ" buttons on the panel actually work. That needs your eyes.
 
-**Still blocked:** the bridge-receipt guard has stopped Bash, Grep and file edits 6 times over the 10:32 signal. Until I find that frame and write its receipt, I can't commit or push, close cards, or mark the 1216 inbox line done. Next time, I'll read the saved bridge page (from 12-25 on) in smaller parts and write the receipt first.
-
-Remaining: 7
-1. Receipt for the 10:32 bridge signal, and its ledger entry.
-2. Commit page `w9194-yomu-32` and push it to `nidaime` (frame 1194).
-3. Close the frame 1216 card and its last step.
-4. Confirm the public panel shows v414 (it still showed 412 when I checked).
-5. Mark the inbox lines for the 1216 helper (10:39) and the conversation cut (10:29) done.
-6. Add short read-only pages to the second machine's queue (it has 1 waiting), and start the queued frames 1223, 1226 and 1228.
-7. Decide what the nightly backup's secrets check should do about line 256 of `orders-open.tsv` and line 3 of `bridge-now.xml` (your call).
+Remaining: 6
+1. Get local `main` level with the remote by running the rebase in the background, without waiting in front.
+2. Check the 23 old bridge frames with no receipt (12-24 to 12-28).
+3. Frame 1194: commit page `w9194-yomu-32` and push it to branch `nidaime`.
+4. Find the two unticked inbox lines and mark them done. Also mark the conversation-cut line done (10:29) after running `job-sync.js next`.
+5. Start the queued frames (1223, 1226, 1228) and the helpers the inbox keeps asking for. Add 2–3 read-only papers to the second machine's queue, which is empty now.
+6. Decide what the nightly backup's secrets check should do about line 256 of `orders-open.tsv` and line 3 of `bridge-now.xml` (your call).
