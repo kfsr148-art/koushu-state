@@ -1,8 +1,15 @@
-刻: 2026-12-31 02:21:52
+刻: 2026-12-31 02:31:39
 件名: 枠 1243：一代目に、秒を足す見張りと、途中で切らない git を入れる
 
-I didn't start a new helper. The one job the watcher counted as startable is 枠 1236, and its retry dig is already running in the cloud, so a helper would have nothing to do. I closed that inbox line, and the inbox is empty again.
+The 枠 1243 fix is in, and its second 裏取り is running. The first 裏取り failed one condition: there was no proof that a push had gone through the new `git-push.ps1`.
 
-Still waiting on two things:
-- **枠 1243:** the 裏取り for the watcher and git wrappers I applied on this PC. The card goes out when it returns.
-- **枠 1236:** the retry dig, due about 02:32.
+- **Proof of the push:** `snap-ring.js` starts a fresh PowerShell for every push, so each one loads `git-push.ps1` new. Its push at 02:27:37, 16 minutes after the apply, reached GitHub as 45359cd7d.
+- **Saved the applied files:** I committed the four applied files in `~/.claude` (3e2f9f3e) and pushed them (b6362b3b..3e2f9f3e). I first tried pushing through `Git-CommitPush` itself. That push failed only because it pushes the `main` branch and this repo uses `master`, and it backed out cleanly.
+- **`inbox-watch` not restarted:** it still runs the old code until its next restart. The rule that lets me restart without asking (作法55) covers only phone-gate, so I left it alone.
+- **Dig chain:** secret leak found 0 new items, and worktree is digging now (run 52803092415). The waiting list says 6 left.
+- **Inbox:** empty.
+
+残り3件：
+1. 枠 1243：second 裏取り running, then the card.
+2. 枠 1236：worktree is digging. Then timeout, handoff, rollback, 空振り and 取り違え, one at a time.
+3. 枠 1192, 1194 and 1216：set aside. 1216 waits for the 05:00 run.
