@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T04:50:35+09:00",
-    "free_mb":  7510,
+    "t":  "2026-12-31T04:53:35+09:00",
+    "free_mb":  7513,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 04:50:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 04:53:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 04:50:31 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 04:50:32 gh list kekka done (exit 0)",
-                     "2026-12-31 04:50:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2026-12-31 04:50:33 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2026-12-31 04:50:33 gh read iki/yasumi-ni.json fell: exit 1, free 7513MB, err: gh: Not Found (HTTP 404)"
+                     "2026-12-31 04:53:30 gh list kekka begin (cut after 240 s)",
+                     "2026-12-31 04:53:32 gh list kekka done (exit 0)",
+                     "2026-12-31 04:53:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2026-12-31 04:53:33 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2026-12-31 04:53:33 gh read iki/yasumi-ni.json fell: exit 1, free 7513MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -22,7 +22,7 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  10,
+                  "gap_s":  9,
                   "late_s":  null,
                   "last_run_wall_s":  21,
                   "last_run_sw_s":  21
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2256,
-    "lap":  "mem=282 loop=298 tail=413 lock=415 log=434 rc=2256",
+    "ms":  2362,
+    "lap":  "mem=258 loop=275 tail=385 lock=386 log=406 rc=2362",
     "win_busy":  false,
     "win_at":  1798658670,
     "yasumi":  false,
@@ -49,7 +49,7 @@
                   "m":  0
               },
     "mita":  {
-                 "ichi":  1798660176,
+                 "ichi":  1798660307,
                  "san":  1798658709
              }
 }
