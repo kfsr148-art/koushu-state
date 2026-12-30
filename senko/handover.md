@@ -1,10 +1,10 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-30 19:34:44（札や枠が動くたびに作り直す）
+書いた刻：2026-12-30 20:03:28（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
-枠 1236 — 台帳に受けた橋の枠の最大は 枠 1235
+枠 1237 — 台帳に受けた橋の枠の最大は 枠 1236
 
 ## ② 待っている枠と各々の段
 
@@ -32,16 +32,15 @@
 - 枠 1233：枠 1233：見終わった案を、自動で「控え」へ移す／台帳：未了：受領
 - 枠 1234：枠 1234：「見張りの重さ」の釦に、1台目の数を載せる／台帳：未了：受領
 - 枠 1235：枠 1235：取り込みと押しの git を途中で切らない形にする／台帳：未了：受領
+- 枠 1236：枠 1236：掘り出しの続きに新しい言葉を足し、残り18本にする／台帳：未了：受領
 
-今の仕事：枠 1235：取り込みと押しの git を途中で切らない形にする（段 0/6）
-  [ ] w1909-tomari/README.md の「5」と元の sha1 を読む
-  [ ] 手元の git-heavy.sh・git-push.ps1 の sha1 を比べる
-  [ ] 写しを取って差分を当てる（git 0本の時）
-  [ ] 構文検査
-  [ ] 取り込みと押しが1回ずつ通るのを見る
+今の仕事：枠 1236：掘り出しの続きに新しい言葉を足し、残り18本にする（段 0/4）
+  [ ] ambiguity の走り（52720262764）の結果を見る
+  [ ] 新しい4本を言葉の列に足す（残り18）
+  [ ] 次の1本を起こす（重ねない）
   [ ] 札
 
-全部の枠：11 本・残りの段 27（決 3・雲 4）
+全部の枠：12 本・残りの段 29（決 3・雲 4）
 - 2026-12-29 12:16:17 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多く（窓・並び・残り 0／決 1／雲 0／全 1）
 - 2026-12-29 15:07:28 枠 1179：今：1137 甲・声 606 本・乙の順で出す（声の無い 5 本も）（窓・並び・残り 0／決 2／雲 0／全 4）
 - 2026-12-29 18:50:34 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（窓・取りかかり・残り 1／決 0／雲 1／全 5）
@@ -51,10 +50,10 @@
 - 2026-12-30 04:44:04 枠 1228：掘り出しの続きに新しい言葉を足し、残り15本にする（窓・並び・残り 3／決 0／雲 0／全 3）
 - 2026-12-30 16:13:49 枠 1233：見終わった案を、自動で「控え」へ移す（窓・並び・残り 1／決 0／雲 1／全 5）
 - 2026-12-30 18:01:29 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる（窓・並び・残り 4／決 0／雲 0／全 6）
-- 2026-12-30 19:32:20 枠 1235：取り込みと押しの git を途中で切らない形にする（窓・並び・残り 6／決 0／雲 0／全 6）
+- 2026-12-30 19:32:20 枠 1235：取り込みと押しの git を途中で切らない形にする（窓・並び・残り 4／決 0／雲 0／全 6）
+- 2026-12-30 20:01:36 枠 1236：掘り出しの続きに新しい言葉を足し、残り18本にする（窓・並び・残り 4／決 0／雲 0／全 4）
 
-預けた仕事 15 件：
-- 枠 1223・1224：今：3本目が動いたのを記録で見る（残りの段 5）
+預けた仕事 16 件：
 - 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（残りの段 2）
 - 枠 1233：見終わった案を、自動で「控え」へ移す（残りの段 2）
 - 枠 1229：今：札（残りの段 1）
@@ -66,6 +65,7 @@
 - 枠 1216：今：控えを打ち直して commit と押しを見る（残りの段 2）
 - 枠 1231 の足し1：一代目の koushu-handan に残った取り込みの跡をよけて、押せる形に戻す（残りの段 4）
 - 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる（残りの段 4）
+- 枠 1235：取り込みと押しの git を途中で切らない形にする（残りの段 4）
 
 ## ③ 今の公開の版
 
@@ -73,7 +73,7 @@
 
 ## ④ senko 枝のファイルの今の sha（git の blob）
 
-- senko/bell.txt：a0eb921a0ed1
+- senko/bell.txt：71e2ab7a231e
 - senko/snap-ask.txt：567a7b0da938
 - senko/shelf-in.md：8c7e0ec59fe6
 
@@ -87,8 +87,8 @@
 - #345 棚：掘り出しの案：matantsach/heartbeat：Watchdog plugin for AI coding ［棚-案］
 - #346 棚：掘り出しの案：assafkip/finish-the-day：End a Claude Code session b［棚-案］
 - #347 棚：掘り出しの案：eprouveze/heartbeat：An autonomous heartbeat loop fo［棚-案］
-- #348 棚：掘り出しの案：guymcmaster/agent-tripwire：Hard caps, loop killer, ［棚-案］
-- #349 棚：掘り出しの案：tnn1t1s/run-supervised：Deterministic watchdog for a［棚-案］
+- #348 棚：掘り出しの案：guymcmaster/agent-tripwire：Hard caps, loop killer, ［棚-案・棚-控え］
+- #349 棚：掘り出しの案：tnn1t1s/run-supervised：Deterministic watchdog for a［棚-案・棚-控え］
 - #350 棚：掘り出しの案：ruslanlap/loopguard：Stop AI agent loops before they［棚-案］
 - #351 棚：掘り出しの案：devonmvfisher/session-counter：Recount failed reques［棚-案］
 - #352 棚：掘り出しの案：BaiYao-studio/rottie：Rottie — The local watchdog fo［棚-案］
@@ -96,25 +96,25 @@
 - #354 棚：掘り出しの案：Luis-avalos1/lore：Claude Code Plugin: watchdog plug［棚-案］
 - #355 棚：掘り出しの案：ArtyaEXE/claude-mods：Windows-focused Claude Code mo［棚-案］
 - #356 棚：掘り出しの案：umerdarazkha-debug/run-watchdog：Claude Code skill: ［棚-案］
-- #357 棚：掘り出しの案：nathaliespb7-creator/memsentry：Catch agent memory o［棚-案］
-- #358 棚：掘り出しの案：kobie3717/autoclaw：Self-healing infrastructure watc［棚-案］
-- #359 棚：掘り出しの案：Lethe044/hermes-incident-commander：Observe-first in［棚-案］
-- #360 棚：掘り出しの案：bhusingh/ai-watchdog：Stop your AI coding assistant ［棚-案］
-- #361 棚：掘り出しの案：Temikus/claude-watchdog：Claude Code plugin that aut［棚-案］
+- #357 棚：掘り出しの案：nathaliespb7-creator/memsentry：Catch agent memory o［棚-案・棚-控え］
+- #358 棚：掘り出しの案：kobie3717/autoclaw：Self-healing infrastructure watc［棚-案・棚-控え］
+- #359 棚：掘り出しの案：Lethe044/hermes-incident-commander：Observe-first in［棚-案・棚-控え］
+- #360 棚：掘り出しの案：bhusingh/ai-watchdog：Stop your AI coding assistant ［棚-案・棚-控え］
+- #361 棚：掘り出しの案：Temikus/claude-watchdog：Claude Code plugin that aut［棚-案・棚-控え］
 - #362 棚：掘り出しの案：My Coding Agent Waited 2 Hours on a 20-Minute Job.［棚-案］
 - #363 棚：掘り出しの案：waitdeadai/honest-eta：Claude Code Stop hook that bl［棚-案］
 - #364 棚：掘り出しの案：iamkorun/hydra：Autonomous CTF batch solver with 3-l［棚-案］
 - #365 棚：掘り出しの案：agent-token-sentinel：Local-first watchdog and conte［棚-案］
 - #366 棚：掘り出しの案：richardchoism/duo-consensus-harness：A portable shel［棚-案］
-- #367 棚：掘り出しの案：oscarangulo/claude-status：Real-time spending alerts［棚-案］
+- #367 棚：掘り出しの案：oscarangulo/claude-status：Real-time spending alerts［棚-案・棚-控え］
 - #368 棚：掘り出しの案：ElliotJLT/dog-years：Fixes Claude's time-estimation ［棚-案］
-- #369 棚：掘り出しの案：admpluscontactbe-crypto/Entreprise-Martinni：Équipe ［棚-案］
-- #370 棚：掘り出しの案：MrBogomips/claude-code：Claude Code plugins for proj［棚-案］
+- #369 棚：掘り出しの案：admpluscontactbe-crypto/Entreprise-Martinni：Équipe ［棚-案・棚-控え］
+- #370 棚：掘り出しの案：MrBogomips/claude-code：Claude Code plugins for proj［棚-案・棚-控え］
 - #371 棚：掘り出しの案：NikOneZ1/agentic-estimates：Claude Code skill: reali［棚-案］
-- #372 棚：掘り出しの案：gxxxr-111/skill-recall：Which of your agent skills s［棚-案］
-- #373 棚：掘り出しの案：Jacksonx01/context-budget：Estimate how much context［棚-案］
+- #372 棚：掘り出しの案：gxxxr-111/skill-recall：Which of your agent skills s［棚-案・棚-控え］
+- #373 棚：掘り出しの案：Jacksonx01/context-budget：Estimate how much context［棚-案・棚-控え］
 - #374 棚：掘り出しの案：lnmunhoz/agent-instructions-map：See what Claude Cod［棚-案］
-- #375 棚：掘り出しの案：isquividet/claude-code-session-report：Turn your loc［棚-案］
+- #375 棚：掘り出しの案：isquividet/claude-code-session-report：Turn your loc［棚-案・棚-控え］
 - #376 棚：掘り出しの案：huiming23344/Runlens：Local-first replay and analyti［棚-案］
 - #377 棚：掘り出しの案：Habibeyilmazz/tracelens：Local viewer and analytics ［棚-案］
 - #378 棚：掘り出しの案：clankercode/claude-inject-idle-time：Claude Code plu［棚-案］
