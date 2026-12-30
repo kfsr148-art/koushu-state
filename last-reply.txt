@@ -1,11 +1,14 @@
-刻: 2026-12-31 05:32:34
+刻: 2026-12-31 05:34:44
 件名: 枠 1236：今：札
 
-Two read-only sheets came back from 二代目. Neither found anything lost:
+The checker failed 1236's card, so its card waits for one more dig. The frame's done condition needs the ambiguity dig to bring in new items. Until now ambiguity had only been dug in one-shot mode, before the frame began, and found nothing.
 
-- **Voice workflow failures (1971):** the 6 failures in a row are all second attempts of runs whose first attempt had already pushed the voices. On the rerun, `git commit` finds nothing new and exits with an error (`voice-m4a.yml` line 169). So it's noise, not missing voices.
-- **Cancelled koushu-state runs (1972):** all 128 were deploys bumped by a newer push (`concurrency: pages`). Each was followed by a successful deploy, so nothing went undelivered.
+- **ambiguity:** now digging in dig-until-done mode, the mode that found 5 and 341 items earlier (run 52834615831, due around 06:25). The cloud wait is registered.
+- **1236's step list:** I marked its last step [雲] with the new `step-kumo`, so the overrun alarm won't fire while it waits.
+- **stuck:** its single new item gets no reading sheet. It looks like spam: a repo named like a billing-address guide that borrows Claude model names and has nothing about following rules. I put that reason and its source (`reports/horidashi/20261230-1139.md` line 7) on the waiting list for you to judge.
 
-I added sheet 1975 to find what keeps rerunning the voice runs: you, or a script in the workflows or in `~/.claude`. That gives 二代目 two waiting sheets, counting the one already queued (1974). The inbox is empty.
+The waiting list (line 18) also now records two other facts:
+- race was dug twice (52753700849 and 52796958754).
+- One-shot runs haven't produced useful digs, per sheets 1956 and 1965.
 
-The checker on 枠 1236's card is still running. After that card come the cards for 1194 and 1192.
+When ambiguity finishes, I'll read what it found, send out a sheet if there's anything, and resubmit 1236 to the checker. The inbox is empty.
