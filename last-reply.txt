@@ -1,9 +1,8 @@
-刻: 2026-12-31 02:58:46
+刻: 2026-12-31 03:04:47
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-The watcher asked a fourth time for a helper to survey which files 枠 1236 touches, so I've logged it as a stuck item. A helper already did that survey at 02:40. I logged the reason with `sub-queue.js handled` three times, and the request still comes back every 5 minutes. So the watcher seems not to count finished helpers.
+I started the helper the watcher kept asking for. It's a cheap, read-only one with a real job: lay out 枠 1236's done condition and the 13 digs started since 01:58 (with how many new items each found), so the card is ready. That inbox line is closed and the inbox is empty.
 
-- **What I did:** recorded it as a 作りの穴 (design gap) stuck item in `tomari.js`, with the times and the inbox lines it came from, and closed the inbox line.
-- **The fix, not yet started:** have the watcher count finished helpers. That needs its own frame, so I haven't changed the watcher.
-
-The 取り違え dig (run 52807479550, dig-until-done mode) is still running, due around 03:45. The inbox is empty.
+Still waiting on two things:
+- **The 取り違え dig:** run 52807479550, in the dig-until-done mode, due around 03:45.
+- **The helper's result:** I'll read it when it comes back.
