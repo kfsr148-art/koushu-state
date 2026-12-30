@@ -1,24 +1,36 @@
-刻: 2026-12-30 19:02:51
+刻: 2026-12-30 19:06:48
 件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-Status: working (VAIO clock about 19:04). Frame 1231's third switch attempt is running detached, with its wait registered (expected by 19:15).
+Status: working (VAIO clock about 19:08). Frame 1231's main problem is fixed, and frame 1234's panel-check is running detached (expected by 19:20).
 
-**Why the second attempt stopped:** between the save commit and the switch, the wrapper spent several seconds checking file handles. During that gap the watcher rewrote `state.json` (it writes every few seconds), so git refused again. Nothing was lost: the second save branch `w1231-wip2` (285f5f2b4b) holds that write. Main is 5 commits ahead (the original 3 plus the 2 save commits) and 52 behind.
+**Frame 1231 extra 1:**
+- The third attempt worked: local main now matches origin/main exactly (0 ahead, 0 behind, at f98ec9030c, v1665).
+- Every change from before the switch is saved on a branch:
+  - `w1231-tematoko`: the 3 old local-only commits.
+  - `w1231-autostash`: the cut rebase's saved state.
+  - `w1231-wip`, `w1231-wip2`, `w1231-wip3`: the save commits, made just before each switch attempt.
+- I didn't use reset --hard, checkout -f, clean or force, and nothing was deleted.
+- One part of the frame's done condition is still open: seeing a push go through. Frame 1234's push will be that push.
 
-**What the third attempt does differently:**
-- It runs the file-handle check first (`--check-only`).
-- Only after that does it make the last save commit (branch `w1231-wip3` if there are new changes) and the switch, back to back.
-- I'd written the save commit with `--no-verify` to skip the slow pre-commit check. I removed it before running, so the hook runs normally.
-- If it still stops on `state.json`, I'll record it in tomari and look for a way to pause the watcher's writes for just the switch.
+**Frame 1234:**
+- The `panel-view.js` patch reapplies cleanly on the new main, and `node --check` passes.
+- No panel version bump is needed. This file is the watcher-side script that builds `panelView` into `state.json`, and the panel already shows the omosa box from v416.
+- `panel-check --static` is running detached, with its wait registered.
+- If it passes, I'll commit only `panel-view.js`, push with `push-mine.ps1`, and then check `panelView.omosa.ichi` in `state.json`.
 
-**Running:** a helper is drafting two read-only sheets for nidaime. The "ambiguity" dig for frame 1232 is in the cloud (it was due around 18:50).
+**Nidaime:** the two read-only sheets (20 minutes or less, no links, keys or names) are on the nidaime branch:
+- Sheet 1911: why the "clarify" dig shows 224 items when it recorded 219 new plus 5 dropped.
+- Sheet 1912: why sheets 36 and 37 from the "estimate duration" dig are missing.
 
-残り8件
-1. Frame 1231 extra 1: read the switch result, confirm main matches origin and a push goes through, card.
-2. Frame 1234: reapply the `panel-view.js` patch on main, bump the panel version in five places, run panel-check in the cloud, push, confirm on the public page, card (with the usage).
+So nidaime now has 1908, 1911 and 1912 waiting, plus sheet 38.
+
+**Running:** the "ambiguity" dig for frame 1232 in the cloud (it was due around 18:50).
+
+残り7件
+1. Frame 1234: read the panel-check result, commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
+2. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
 3. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
-4. Nidaime: push the two read-only sheets once the helper returns them.
-5. Frame 1194: re-place the missing sheets 36 and 37 on nidaime.
-6. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
-7. Frame 1199: check whether it's already done and fix its ledger.
-8. Frame 1229: write its card (stuck at its card step for over 8 hours).
+4. Frame 1194: re-place sheets 36 and 37, using sheet 1912's answer.
+5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
+6. Frame 1199: check whether it's already done and fix its ledger.
+7. Frame 1229: write its card (stuck at its card step for over 8 hours).
