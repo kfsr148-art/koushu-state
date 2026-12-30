@@ -1,13 +1,19 @@
-刻: 2026-12-30 19:37:39
+刻: 2026-12-30 19:39:05
 件名: 枠 1235：取り込みと押しの git を途中で切らない形にする
 
-Status: blocked by the bridge gate (VAIO clock about 19:38). Frame 1234's `panel-check --static` has **passed**: its done-mark reads `OK`.
+Status: blocked by the bridge gate (VAIO clock about 19:39).
 
-The next steps for frame 1234 are to commit only `panel-view.js`, push it with `push-mine.ps1`, and check `panelView.omosa.ichi` in `state.json`. That push also closes frame 1231's last condition, seeing a push go through. All of it needs the shell, which the gate is still blocking.
+The 19:37 reminder pins down the problem. The bell's **ledger line** is still the placeholder "頭：橋（合図", even though the receipt is already directly under frame 1235's heading. The gate's own fix is `bridge-ledger.js`, which needs the shell, and the gate blocks the shell. So nothing I'm allowed to do can clear it. Last time it released by itself about 14 minutes after the bell, so I'm not spending its 3 remaining attempts.
 
-The gate has 3 attempts left and released by itself about 14 minutes after the bell last time (around 19:47 this time), so I'm not spending attempts. Once it releases, I'll push straight away and then start frame 1235.
+The 19:38 "start the next helper" line lists frames 1194, 1223, 1224, 1228, 1234 and 1235. Starting a helper is also gated. Even after the gate clears, I won't start any:
+- Frames 1194, 1223, 1224 and 1228 have nothing new until the next dig finishes.
+- Frames 1234 and 1235 are git work, which must stay in the window.
 
-The fix from before still applies if the gate stays stuck. It still reports the 19:33:15 bell unreceived, though the receipt is directly under frame 1235's heading. Running `! node ~/.claude/bridge-ledger.js "2026-12-30 19:33:15" "枠 1235：取り込みと押しの git を途中で切らない形にする"` in this session would close that bell's ledger line.
+Running `! node ~/.claude/bridge-ledger.js "2026-12-30 19:33:15" "枠 1235：取り込みと押しの git を途中で切らない形にする"` in this session would close the bell's ledger line and unblock me now.
+
+Once the shell is back, I'll:
+1. Commit and push `panel-view.js` for frame 1234. Its panel-check already passed, and this push also closes frame 1231's last condition.
+2. Start frame 1235.
 
 残り8件
 1. Frame 1234: commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage). panel-check passed; waiting on the gate.
