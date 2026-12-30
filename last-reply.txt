@@ -1,6 +1,12 @@
-刻: 2026-12-31 03:09:28
+刻: 2026-12-31 03:12:17
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-I marked 枠 1236 as handed to the cloud with `job-sync.js hand-off`, so it's out of the queue for idle work and the two hooks that kept nudging should stop. Nothing is waiting on you.
+The panel flagged 枠 1236 as stalled, but it isn't: its last step is waiting on the 取り違え dig in the cloud.
 
-Its last word, 取り違え misunderstand, is still queued in the dig-until-done mode (run 52807479550, due around 03:45). The cloud wait is registered, so I'll be woken when it finishes, then read the result and write 1236's card.
+That run (52807479550) only looked stuck because it shows as queued. It's a 12-job run (`dig-deep`): 2 jobs are done, 1 is running and 9 are waiting their turn. I've kept its estimate of about 03:45.
+
+二代目 had no sheets waiting, so I added two read-only ones:
+- **1960** times each job in these 12-job runs, to give a real finish estimate.
+- **1961** reads the watcher's code to find why its "start a helper" nudge kept repeating after the helper had finished. That's the loop I logged as a stuck item earlier.
+
+Both inbox lines are closed and the inbox is empty. When the dig ends I'll read what it found and write 1236's card.
