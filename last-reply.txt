@@ -1,12 +1,16 @@
-刻: 2026-12-31 05:40:42
-件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
+刻: 2026-12-31 05:48:46
+件名: 枠 1236：今：札
 
-The watcher brought back 枠 1192 and 1216 to try once. 1192 can finish, 1216 can't yet, and along the way I found a stuck rebase in koushu-state.
+The checker failed 枠 1192's card, so 1192 isn't done. There was a draft card in `shigoto/w1192-card.md` that said "pass, 0 left", and that would have been untrue. Nothing has gone out to you.
 
-- **枠 1192:** all three of its words were dug in dig-until-done mode on 12-29, and its other steps were already ticked. Its card is now with the checker.
-- **枠 1216:** the backup commit it's waiting for hasn't come. The log shows `home-backup.ps1` failing at 03:40, exit 128 during `git reset`. I set 1216 aside again until the next backup run.
-- **koushu-state stuck mid-rebase:** git says all conflicts are fixed and it's waiting for `git rebase --continue`. The resident's pushes to koushu-state failed at 04:41–04:44. The `git add` failures at 05:08 and 05:37 were an index lock that has since cleared.
+What's missing:
+- **守らない (didn't follow the rules):** its dig-until-done run on 12-29 (11:59Z) was cancelled after only 1 of its 12 parts, so this word has never been fully dug.
+- **affected:** sheet 28 hasn't been answered, so those items haven't been read or picked.
+- **Results not cross-checked:** 26 sheets came back and 214 items were picked into 案 (#135–#341). Nobody has compared those results with the picked list.
+- **Counts disagree between sources:** for example, 468 vs 824 for 嘘 hallucination. The card will have to say which count each number is.
 
-I didn't start that rebase, and finishing or aborting it is a heavy git operation, so I've left it untouched and logged it in the stuck log. Tell me if you want me to finish or abort it.
+I ran `card-out` with the failing verdict, so `job-sync` added fix and re-check steps instead of closing the frame. 1192 is set aside.
 
-The ambiguity dig for 1236 is still running, due about 06:25. The inbox is empty.
+The 守らない re-dig is next on the waiting list (line 18), after the ambiguity dig that's running now (run 52834615831, due about 06:25). Digs run one at a time.
+
+The inbox is empty.
