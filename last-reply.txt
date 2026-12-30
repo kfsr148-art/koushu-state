@@ -1,19 +1,4 @@
-刻: 2026-12-30 22:56:18
+刻: 2026-12-30 23:01:08
 件名: 枠 1231 の足し1：一代目の koushu-handan に残った取り込みの跡をよけて、押せる形に戻す
 
-Ticked the three lines. I'll write the 1231 addendum card once its check comes back; then 1194 足し2 is next.
-
-**State: in progress (VAIO about 22:58)**
-
-1. Frame 1242: card is out. The three first-machine scripts are on main in `w1242-ichi/`. Their fingerprints match the originals.
-2. Frame 1199: card is out. Machine 3's panel slot now shows mita1 and mita2 at 22:10:09. Set 9 was signed by you at 15:32 and sent at 15:4x. Not fixed: the header comment in `sandaime-iki.js` doesn't describe mita.
-3. Frame 1192: parked again. Items ③–⑤ of the 05:2x failed check were already fixed at 05:51, and ② has its sheet. Only ① is left: re-dig 守らない once the dig chain reaches it. Digs aren't started by this window.
-4. Frame 1231 addendum: nothing to push.
-   - The 3 local-only commits aren't needed on main. v1664 was already fixed another way, and the public `ver.txt` shows 1665. The two `docs/buhin` sheets on main are newer (16:59 vs 16:19). Both lines files match the game.
-   - The earlier check failed because of the 19:03 "Reset to origin/main". That has already happened and can't be undone. No commit was lost; the card will say so.
-   - The check is running.
-
-残り3件
-1. Frame 1231 addendum: wait for its check, then the card.
-2. Frame 1194 addendum 2 (put out reading sheets automatically after each dig): next from the parked list.
-3. Frame 1237: finish 1231 addendum (step 1), then steps 2–5.
+Frame 1231 addendum: its check is still running, and the card waits for the result. Everything else stands as in my last update.
