@@ -9,6 +9,6 @@ rl: s % sr  w 49%
 fable: 0% リセット 1/4 20:00（API 21:08）
 card: 12/30 21:04:22 ✅ 終わりました（控えから起こした札） / この間にまとまった知らせ 9本
 ura: 下請け3本動作中（裏取り3回目：枠 1238・枠 1231足し1：足りない…・二代目の読むだけの紙2枚（五…）／直近 21:08 裏取り：枠 1235・1… 終、21:05 枠 1238：済みの記録… 終、21:00 裏取り2回目：枠 123… 終／雲 走り0・直近 20:57 掘り出し 成功、20:58 通しの確かめ…
-reply: 2026-12-30 21:06:14 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
-replyBody: I've fixed the frame 1238 problem the second check found, and a third check is now running on it. VAIO clock about 21:08. **The fix:** `stall-auto.js` now closes a frame only on that frame's own recor
+reply: 2026-12-30 21:11:32 枠 1235：取り込みと押しの git を途中で切らない形にする
+replyBody: Frame 1235 now has its card, and the inbox is empty. **Frame 1235 (git pull/push not cut halfway):** carded after the check passed. I didn't apply the README's patches: both files on this machine diff
 wait: 0
