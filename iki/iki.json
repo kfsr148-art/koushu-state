@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T00:46:01+09:00",
-    "free_mb":  6563,
+    "t":  "2026-12-31T00:56:21+09:00",
+    "free_mb":  6184,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 00:45:41 gh tree nidaime (for shigoto) begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 00:56:06 gh tree nidaime (for shigoto) begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 00:44:36 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 00:44:56 gh list kekka done (exit 0)",
-                     "2026-12-31 00:45:11 pool: listed again, 0 waiting",
-                     "2026-12-31 00:45:39 pool: kakari nobasu (alive stamp, 4 running) iki 1798645532",
-                     "2026-12-31 00:45:41 gh tree nidaime (for shigoto) begin (cut after 240 s)"
+                     "2026-12-31 00:54:55 gh list kekka begin (cut after 240 s)",
+                     "2026-12-31 00:55:08 gh list kekka done (exit 0)",
+                     "2026-12-31 00:55:23 pool: listed again, 0 waiting",
+                     "2026-12-31 00:56:02 pool: kakari nobasu (alive stamp, 4 running) iki 1798646155",
+                     "2026-12-31 00:56:06 gh tree nidaime (for shigoto) begin (cut after 240 s)"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  15791,
-    "lap":  "mem=1790 loop=1927 tail=2610 lock=2689 log=2820 rc=15791",
+    "ms":  10624,
+    "lap":  "mem=1514 loop=1622 tail=2122 lock=2189 log=2323 rc=10624",
     "win_busy":  true,
-    "win_at":  1798645545,
+    "win_at":  1798646175,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 4 worker(s) running)",
-                     "floor":  "last heiretsu row is 3024 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 3644 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798645510,
-                 "san":  1798644009
+                 "ichi":  1798646118,
+                 "san":  1798645810
              }
 }
