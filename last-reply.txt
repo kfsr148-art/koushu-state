@@ -1,12 +1,10 @@
-刻: 2026-12-31 04:50:01
+刻: 2026-12-31 04:54:01
 件名: おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分）
 
-The watcher raised an urgent anomaly: 枠 1236 had run 30 minutes past its 12-minute estimate. I've found the cause and fixed it, and the checker is verifying the fix now.
+The 空振り false positive dig-until-done run found **341 new items**, and with it every word in 枠 1236's chain has now been dug.
 
-- **Cause:** the watcher skips any frame whose current step is marked [雲] while a cloud wait is registered (`tsumari-ban.js` line 325). 1236's waiting step was still a plain [ ], because `job-sync` only gives the [雲] mark when the step list is first created. So the registered 空振り wait didn't count, and the watcher measured 1236 against the 12-minute estimate from its 03:55 resume.
-- **Fix:** I changed that step to [雲] in 1236's step file, `job-steps/20261230-200136-1236.txt` line 10, with a backup beside it. The Stop hook asks for exactly this. When 1236 comes back to the front, the watcher will leave it alone while the 空振り wait is registered.
-- **Doubt:** CLAUDE.md says steps are written only through `job-sync`, while the Stop hook says to rewrite the mark in the file directly. I've asked the checker to weigh in on that too.
+- **Reading the 341:** sheet w9194-yomu-41 is on nidaime. 二代目 will screen them by title and description, keep at most 40 to open, and file at most 15 as 案 issues. The first upload timed out, so I sent it again with more time and it landed.
+- **The waiting list:** line 18 now records the chain as finished.
+- **Chain result:** across one-shot and dig-until-done runs, only the two dig-until-done runs (取り違え and 空振り) found new items in any number. 二代目 judged the 5 from 取り違え not usable.
 
-I took the anomaly on the ledger as an urgent frame, with 2 of its 3 steps done. The last step is the card, written after the checker's pass.
-
-The 空振り re-dig (run 52816091855) should finish around 05:00. The inbox is empty.
+The fix for the overrun alarm is waiting on the checker. Once it passes, I'll write that card, then 1236's, then pick up 枠 1194 and 1192, which depended on these two words.
