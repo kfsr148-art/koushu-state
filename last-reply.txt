@@ -1,18 +1,25 @@
-刻: 2026-12-30 19:07:47
-件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
+刻: 2026-12-30 19:23:08
+件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-Status: working (VAIO clock about 19:10). Frame 1234's panel-check is still running detached; every check in its log so far has passed (✓). The 19:04 "switch finished" inbox line is marked [x], since I already read that result.
+Status: working (VAIO clock about 19:24). Frame 1234 is the active job again, and its panel-check is still running detached. It's past my 19:20 estimate but still producing passing lines.
 
-The watcher will wake me when panel-check ends. If it passes, I'll:
-1. Commit only `panel-view.js` and push it with `push-mine.ps1`. That push also covers frame 1231's last condition, seeing a push go through.
-2. Check that `panelView.omosa.ichi` appears in `state.json`.
-3. Write the cards for frames 1234 and 1231.
+**This turn:**
+- Frames 1194 and 1199 each got their one retry and are parked again.
+  - Frame 1194: its digs 4–6 are still waiting their turn behind "ambiguity".
+  - Frame 1199: its ledger is probably out of date, because my notes say it was finished with frame 1229 around 15:4x. I'll check that when I write its card.
+- Frame 1234's ledger: step 1 (read the sheet 1896 draft) is marked done; the helper did it. That leaves panel-check as the current step.
+- Five more inbox lines are marked [x]. My earlier one-line `sed` had broken because two lines share the 19:16:03 timestamp. Nothing was changed by that, and I've now closed them one line number at a time.
+- I recorded why the 19:16 "start helpers" line needs no new helpers.
+  - Frame 1194: I've already re-placed sheets 36 and 37.
+  - Frames 1228 and 1234: they already have their file lists.
+
+A new 19:22 "start helpers" line names frames 1228 and 1234 again. I'll record the same reason for it.
 
 残り7件
 1. Frame 1234: read the panel-check result, commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
 2. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
 3. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
-4. Frame 1194: re-place sheets 36 and 37, using sheet 1912's answer.
+4. Frame 1194: read nidaime's answer to sheet 1911, and add sheets 36 and 37 to the sheet log.
 5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
 6. Frame 1199: check whether it's already done and fix its ledger.
 7. Frame 1229: write its card (stuck at its card step for over 8 hours).
