@@ -1,19 +1,16 @@
-刻: 2026-12-30 20:30:24
+刻: 2026-12-30 20:33:01
 件名: 枠 1238：鳴らし直すの一覧は、自動で鳴らしても残った物だけを並べる
 
-Status: working (VAIO clock about 20:42).
+Status: working (VAIO clock about 20:45).
 
-**Frames 1234 and 1238:** both fixes are in the real files, and both files pass the syntax check.
+**Running:**
+- `panel-check --static` for frames 1234 and 1238, detached. Its wait is registered until about 21:20.
+- The "leftover" dig for frame 1236, in the cloud. Its wait is registered until about 21:45.
+- A helper drafting two read-only sheets for nidaime, answering the 20:08 request.
+  - **Sheet A** asks whether the dig's design can find anything new at all. Today's three digs (ambiguity, misunderstood, stale) each searched the same 10 places and found 0 new items, and the sheet checks whether changing the word actually changes what is searched.
+  - **Sheet B** traces where each row of the "ring again" list gets its text, which helps check frame 1238.
 
-- **Frame 1234's fix:**
-  - When the counter's "cut short" flag is set, the box now shows a "counted only partway" row at the top, so a partial count can't pass for a full one.
-  - Five tests are added to `panel-check.js`: no counter file, wrong shape, machine 2 only, both machines, and the cut-short flag.
-  - The worker ran those tests against the old code too. They catch the three original failures there and pass on the new code.
-  - Only `panel-view.js` changed, so no panel version bump was needed.
-- **Line endings:** both fixes went in as file copies, not patches, because every file here is CRLF and the diffs weren't. Each line keeps its ending, and only the intended lines changed. Backups are in `~/.claude/local-only/`.
-- **Running:** one `panel-check --static` for both frames, detached, with its wait registered until about 21:20. If it passes, I'll commit and catch up through `git-heavy.sh`, detached and without `switch -C`, then push once and rerun the verifier.
-
-**Frame 1236 (dig chain):** "stale" also found 0 new items, so the count went from 16 to 15. "leftover" is now running, with its wait registered until about 21:45. So far ambiguity, misunderstood and stale have all come back empty.
+Next, when panel-check finishes: if it passes, commit both frames' files and catch up through `git-heavy.sh`, detached and without `switch -C`. Then push once and rerun the verifier.
 
 残り9件
 1. Frames 1234 and 1238: read the panel-check result, commit, catch up and push once, check `omosa.ichi`'s cut-short row and the real "ring again" list, rerun the verifier, cards (usage 1.6%, week 46→47.6).
@@ -21,7 +18,7 @@ Status: working (VAIO clock about 20:42).
 3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
 4. Frame 1236: when "leftover" returns, the reading sheet if it found anything, count 15→14, then "stuck" (one at a time).
 5. Frame 1237: check frames 1192, 1194 and 1229 against their records, take the clarify failure off the alerts, check the alert count drops, card.
-6. Nidaime: add 2–3 new read-only sheets (the 20:08 line, still open).
+6. Nidaime: read and push the two new sheets when the helper returns them.
 7. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
 8. Frame 1199: check whether it's already done, fix its ledger, card.
 9. Frame 1228: check once its worker is up.
