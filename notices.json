@@ -1,6 +1,13 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1798609044,
+        "message":  "今：控えを打ち直して commit と押しを見る 走らせた手：書き替え＝Opus（下請け 1 本・何も書かずに見た）／確かめ＝窓＝Opus 割らない：1 つの台本なので割れない 状態：終わり（残り1件）\n1 .gitignore に orders-open.tsv.bak-* を足した（前の回で [x]）。\n2 押していない控えの commit を戻し、写しを拾いから外した。ファイルは消していない（前の回で [x]）。\n3 控えの打ち直しと押し：もう済んでいた。git-push.log 1597 行に 2026-12-30 02:32:00「押した：控え: 2026-12-30（4109件の変更）」。home-backup-last.txt は 2026-12-30。遠くの master と手元の master は同じ commit 99f3b780（下請けが見た）。03:30 の ClaudeHomeBackup は一日一回の関門で結果 0、04:45 の ClaudeHomeBackupCheck も結果 0。home-backup.ps1・home-backup-check.ps1 は構文検査を通った（誤り 0・どちらも BOM 付き）。.git/index.lock は無い。\n数の食い違い：無し（数を比べた札ではない）\n条件：控えの打ち直しが commit されて押せた｜合格｜git-push.log 1597 行 02:32:00・home-backup-last.txt=2026-12-30（窓が開いて読んだ）\n条件：足し2・足し3（秘密の字の門と上限を予定表から渡す形）が本物の回で通る｜未実行｜今日の分は押し終わっていて日付の関門で返るため、次の 05:00 の回で初めて通る\n残り 1 足し2・足し3 が 12-31 05:00 の回で通ったのを記録で見る\n見た：git-push.log 1597 行・home-backup-last.txt・段の台帳 20261230-011247-1216.txt・下請けの返し\n見ていない：遠くの master の commit（下請けの返しだけ）・足し2・足し3 の本物の回\n自分で足した：無し",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1798606420,
         "message":  "司令塔：呼んだ（機械）\n割らない：記録を見るだけの一続きで割れない\n13:33 の札の続き：落ちる 3 本の元の見極め（読むだけ・作りには触っていない） 走らせた手：見極め＝Opus（下請け 1 本）／確かめ＝窓＝Opus 状態：途中（残り1件）\n1 見立て（本命・記録で裏付けあり）：3 本（ll4dj3TK2XE・z61ShY7PuMk・pEYuzUSylcA）は動画のせいでなく、行列の場所のせい。起こせなかった物は行列の頭へ戻され（yt-shinchaku.js 334 行 st.queue = back.concat(st.queue)）、同時に 3 本ずつ起こす（38 行 PAR = 3）最初の組に毎回入る。回の始めが一番遅く、yt-fetch.js 25 行の 150 秒で殺されて「切り時」になる。13:08 の回は頭の 3 本が始めて約 150 秒で同じ秒に落ち、次の組は 155 秒前後でぎりぎり通り、その後は 30〜50 秒に縮んだ（yt-fetch.log 10887〜10925）。12-29 も朝 6 本落ちて 15:32 の回で通った同じ形。窓が 38・289・291・317・333・334 行と yt-fetch.js 25 行を開いて確かめた。\n2 見立て（裏付け半分）：240 秒で殺す所（yt-shinchaku.js 170 行）は node だけを殺し、下の yt-dlp が残って次の組を重くしているかもしれない。残ったプロセスの記録は無いので確かめたに数えない。\n3 推し（作っていない）：落ちた物を頭でなく後ろへ回す（334 行）。枠の守「拾う一覧と上限と作りに触らない」があるので作らない側を取った。作りを許す枠が来たら入れる。次点は 3 本をずらして起こし、240 秒の殺しを子と孫まで（taskkill /T）にする案。\n数の食い違い：無し（元を見極めた札で、数を比べていない）\n条件：起こし直した 6 本の要約が最後まで動いた刻｜不合格｜3 本は今も最初の組で 150 秒の切り時（元は上の 1）\n残り 1 落ちる 3 本：作りを許す枠が来るまで起こし直さない（tomari w1217-kick に見立てと案を控えた）\n見た：yt-shinchaku.js 38・289・291・317・333・334 行、yt-fetch.js 25 行、下請けの返し（yt-fetch.log・yt-shinchaku-days.jsonl・state の queue を読んだ）\n見ていない：回の最中に残る python・node のプロセス（記録が無い）\n自分で足した：無し",
         "eid":  "",
@@ -273,13 +280,6 @@
         "pushedAt":  0
     },
     {
-        "title":  "🪟 異常です（手が要ります）",
-        "time":  1798544085,
-        "message":  "--steps\n起こした働き手が落ちました。\n中身：claude.exe : Warning: this sign-in ends between 2026-12-30 and 2027-01-02 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-toke…\nこちらがすること：端末で受信箱の未処理を確かめてください。指示が拾われずに残っています。",
-        "eid":  "e1798544082",
-        "pushedAt":  0
-    },
-    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798543474,
         "message":  "枠 1200（足し1 込み）：受け口に yasumi2・nidaimeView に yasumi と iki.mita\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 48分）。刻：着手 19:23／最初の書き込み 19:27（考え 4分）／commit 19:25〜20:05（書き込み 38分）／札 20:07。袋：0件読んだ。割った形：割らない：段の中身は git の取り込みの詰まり（壊れた rebase の残り）で、窓が一本でする所（割り直し 19:38・前は 割らない：panel-view.js と yoshi-btn-recv.js と）。裏取り：通していない（窓が作り値の皿と公開の state.json を開いて確かめた）。状態：一代目の分は済み（二代目の台本＝紙 1794・画面＝別の紙）。① 受け口 yoshi-btn-recv.js に『yasumi2 on|off \u003c秒\u003e』：押した刻が今から 15 分より遠い物は捨てる（yasumi と同じ）。受けたら枝 nidaime の iki/yasumi-ni.json に {on,at,via} を gh api の contents で1つの commit で書く。作り値（YB_NI_DIR）で on・off が書け、一時間前の刻は断られたのを見た。本物の枝への押しは、釦が押されるまで試していない。② panel-view.js の nidaimeView に yasumi（枝の iki/yasumi-ni.json・無ければ載せない）と iki.mita（印の mita { ichi, san }・秒か ISO・欄が無ければ載せない）を足した（29320aac70）。作り値の枝（KS_HOME）で yasumi {on:false}・mita {ichi, san}（ISO を秒に直す）が出たのを見た。③ 公開の state.json（20:06:38 の書き出し）に iki.mita {ichi 20:01:09・san 19:30:07} が出た（二代目が印に mita を書き始めている）。yasumi は枝にまだ印が無いので載っていない（決めどおり）。④ 一代目には「二代目が止まった」を鳴らす口が今は無い（探した：inbox-watch.ps1・naoshi-suru.ps1・shirushi-naoshi.ps1・notify-record.ps1・tsumari-ban.js・panel-view.js の異変）。だから一代目で止める物は無い。三代目の分は枠 1199 の組 9。⑤ 押す途中で、壊れた rebase の残り（.git/rebase-merge に autostash だけ）が出た。autostash（ee2ad1d6ce）は stash の一覧に入れて残し、置き場は .git/rebase-merge.broken-w1200 へ移した（消していない）。\nファイル: panel-view.js,yoshi-btn-recv.js",
@@ -395,13 +395,6 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798520975,
         "message":  "走らせた手：全部 窓＝Opus（下請け無し）\n状態：済み。二代目が直して押し、一代目の窓が公開を確かめた。\n\n済んでいる物\n- 二代目の commit 9d6080caf「panel v391 本人の手待ちの一覧はくわしくを開いた時だけ出す（枠 1170）」。名指しの 7 ファイル（kekka/w1170-panel-temachi.md）。\n- 雲の check.yml run 52439590890 は success（ログに ✗ 0・hataraki-1 が見た）。\n- 公開の panel-ver.txt は 391（一代目の窓が 14:01 に ?_=乱数 付きで読んだ）。\n\n済みの条件\n条件：くわしくが閉じている時は手待ちの箱ごと出さない｜合格｜二代目の kekka の「変えた所」（paintOita・stepsOpen）と run 52439590890 の success\n条件：くわしくを開いた時だけ出し、とじるで消える｜合格｜同じ kekka（paintStateLine から paintOita を呼ぶ）と panel-check の枠 1150 の検査の直し\n条件：公開の panel-ver.txt が 391｜合格｜14:01 に読んで 391\n条件：実機で見る｜未実行｜本人の手（任意）：返事パネルでくわしくを押した時だけ手待ちの一覧が出るか\n\n残り\n残り1件：\n1. 本人の手（任意）：返事パネルの週と Fable の棒の下に手待ちの一覧が出ておらず、くわしくを押した時だけ出るのを見る。\n\n受け取り\n見た：二代目の kekka w1170-panel-temachi.md の頭 25 行、紙 shigoto/w1170-panel-temachi.md の頭 30 行、公開の panel-ver.txt、hataraki-1 の返しの run の結論\n見ていない：9d6080caf の差分そのもの、run 52439590890 のログ、実機の画面\n自分で足した：条件の立て方（紙の「形」の四行から）",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798520830,
-        "message":  "走らせた手：書き替え＝Opus（1118 v383 panel draft）／書き替え＝Opus（枠1118 続き（写しで））／ほかは窓＝Opus\n枠 1118 の札（下書き・2026-12-29 の確かめ）\n\n① 済んでいる物\n- panel v383：commit efa2a92136（12-27 09:22）。三行の右の四角・二台目三台目の様子・監視の図とます目・異変 N件を一段目へ（11 本・+318/-168）。\n- 雲の check.yml：run 52031035910 success。\n- 今の main と公開に残る：panel.html:796-799（#daiRows・#daiBox1〜3）・:946（#ihenList）・:952（#kanshiBox）。#rcLink・#nidaiLink は注だけ（:869・:927）。panel-core.js:495（daiView）。公開の panel.html（v391）にも同じ。\n- 雲の検査（run 52439590890・v391）：「✓ 枠 1118（v383）：三台の行（手元・雲・待ち・空きの表・「?」なし・白黄赤灰）と右の四角・下の段の遠隔の釦なし・監視の図は同じ字と色・ます目」「✓ 八つ：上の段 終わりました→くわしく→異変 N件→空き（枠 1118）」。\n- 生きた値：koushu-state/state.json（12-29 13:40）の panelView.nidaime.iki と panelView.sandaime に値が入っている（ireru.md の手順 8）。\n- 写し（作り値・v383）：~\\.claude\\local-only\\w1118-tsuzuki\\shots\\real-390.png ほか 7 枚。\n\n② 条件（枠の本文は手元で見つからない。下は commit の題と w1118-tsuzuki/ireru.md の手順から立てた物で、橋の本文との突き合わせは未了）\n条件：v383 を main へ入れる｜合格｜efa2a92136\n条件：雲の検査が通る｜合格｜run 52031035910 success\n条件：公開の版が 383 以上｜合格｜公開の panel-ver.txt = 391\n条件：三行の右の四角・下の段の遠隔の釦なし｜合格｜公開の panel.html の #daiBox1〜3・run 52439590890 の ✓\n条件：監視の図とます目・異変 N件が一段目｜合格｜同 run の ✓（枠 1118・八つの並び）\n条件：写しを一枚付ける（ireru.md の「済みの条件 3」）｜合格｜shots/real-390.png を開いた（三行・右の四角・異変 0件が一段目。作り値・panel v383）\n条件：追いついた後の state.json に二台目・三台目の値｜合格｜koushu-state/state.json。上の行に「?」が出ないかの画面は見ていない\n条件：iPhone で四角を押して先が開く｜未実行｜本人の手（任意）\n\n③ 残り\n残り1件（作りと公開は済み）：\n1. 本人の手（任意）：iPhone で 1台目・2台目の四角を押して開くのを見る。\nireru.md の残した点：ます目の 3台目→1台目は、三台目の印に「一台目を読んだ刻」が無く灰の「まだ」の作り。その後に足されたかは今回見ていない。\n別件の知らせ（この枠の外）：公開は 391 のまま（v392 の check.yml が「枠 912 の並び」の ✗ で failure）。\n\n④ 受け取り\n見た：commit の stat／今の main と公開の panel.html の grep／公開の panel-ver.txt と panel-core.js の VER／check.yml の結論と v391 のログの該当行／progress.md・ireru.md／写し real-390.png 1 枚／koushu-state/state.json の値\n見ていない：橋の枠 1118 の本文と足し 1〜13／写しのほか 7 枚／run 52031035910 のログの中身／実機の画面\n自分で足した：②の条件の立て方（橋の本文からではない）",
         "eid":  "",
         "pushedAt":  0
     }
