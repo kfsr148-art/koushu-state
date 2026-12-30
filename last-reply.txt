@@ -1,12 +1,8 @@
-刻: 2026-12-31 04:59:16
+刻: 2026-12-31 05:00:14
 件名: おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分）
 
-The checker failed my first fix for the overrun alarm, so I fixed the cause properly. Its second check is running now.
+I've recorded the first checker's report as handled: it failed, which led to the `step-kumo` fix. Its "helper finished" inbox line is closed too.
 
-The problem: the watcher only skips frames whose waiting step is marked [雲], and `job-sync` had no way to set that mark partway through a job. I had worked around that by editing the step file directly, which breaks 作法25 (ledgers are written only through `job-sync`).
+The watcher also suggested handing an open 棚 issue to a helper, since none were running. I closed that line without starting one: it was sent before the second checker started, and the fix frame's card is waiting on that checker, which is running now. 1236's card comes after that.
 
-- **New `job-sync` event:** `step-kumo <N|next>`, with `--undo` to reverse it. I tested it on a throwaway copy: it marks a waiting step [雲], refuses a step that's already done, and reverses cleanly.
-- **Stop-hook message:** `stop-steps.js` line 66 used to tell me to edit the file by hand. It now points to `step-done` and `step-kumo`.
-- **1236's step file:** I restored it from backup and redid the mark with `step-kumo`. Both scripts have backups beside them.
-
-The chain itself is finished, so I've ticked 1236's chain step and cleared the cloud wait. 1236 now has only its card left. The fix frame is back in front; its card follows if the checker passes it, then 1236's.
+The inbox is empty.
