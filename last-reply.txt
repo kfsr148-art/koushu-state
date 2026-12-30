@@ -1,10 +1,16 @@
-刻: 2026-12-31 08:10:27
+刻: 2026-12-31 08:14:43
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-The watcher asked me to bring 枠 1194 back. Its last step, writing the card, is already marked as handed to its checker, so there's nothing to resume yet. I closed the line.
+The watcher said too few helpers are running: 2 against a floor of 8. Nothing else can start right now, so I closed the line without starting more.
 
-Two checks are running:
-- **1194:** its first check.
-- **1192:** its third and final check. If it fails, the job stops rather than taking a fourth fix.
+- **枠 1244:** the item it counts as startable is its "start once" step. That step can't run yet, because the cleanup workflow isn't on koushu-state. Placing it needs the `workflow` scope on the GitHub token.
+- **枠 1216:** waits on your answer about the two lock files.
+- **枠 1192 and 1194:** each is with a checker, and those are the 2 running helpers.
 
-The inbox is empty.
+The inbox is empty. Three things only you can do would let work continue:
+
+- **枠 1244:** type `! gh auth refresh -h github.com -s workflow` in this window.
+- **枠 1236:** say whether the stuck dig's spam item needs a reading sheet: 「しないでよい」 or 「読ませて」.
+- **枠 1216:** answer the question below.
+
+Can I delete `index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`, so the daily backup can run again?
