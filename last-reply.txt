@@ -1,6 +1,12 @@
-刻: 2026-12-31 02:36:52
-件名: 枠 1243：一代目に、秒を足す見張りと、途中で切らない git を入れる
+刻: 2026-12-31 02:43:39
+件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-I've closed the inbox line for the second 枠 1243 check; the card for it had already gone out, so there was nothing more to do. The inbox is empty.
+I fixed 枠 1236's step list, since the survey found it out of date: it still said the job was "check the ambiguity result". 1236 is now the current job, with 2 of its 4 steps ticked.
 
-Still waiting on the worktree dig for 枠 1236 (run 52803092415). When it finishes, I'll start the next word, timeout.
+- **Ticked:** checking the ambiguity result, and adding the 4 new words (worktree, timeout, handoff, rollback).
+- **Next:** start the next dig, one at a time. That step stays open while the chain goes on.
+- **Last:** the card.
+
+The survey found no clash with other work. 1236 touches the waiting list (line 18), its step list, and what the cloud dig writes to `reports/horidashi/`.
+
+The timeout dig (run 52804384692) is still running. After it come handoff, rollback, 空振り and 取り違え, one at a time.
