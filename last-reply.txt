@@ -1,20 +1,10 @@
-刻: 2026-12-31 00:10:31
+刻: 2026-12-31 00:13:04
 件名: 枠 1226：今：札
 
-**State: in progress (VAIO about 00:10)**
+I added two read-only sheets, 1941 and 1942, to machine 2's branch, and they match what I wrote. Both are about the two cloud failures still showing as warnings.
 
-1. **Frame 1226: card is out.** The third check passed.
-   - **Done:** sheets are split 300 items at a time, and the tool that splits steps into sheets is built. Machine 2 took two sheets of one job at the same time.
-   - **Fixed:** the queue tool now accepts the new `y` sheet names. Its test passes 27 of 27.
-   - **Still open:**
-     - Machine 2 picks up `y` sheets without going through the queue, so their queue entries have to be closed by hand when the frame closes.
-     - 4 out-of-date comments, which I haven't changed.
-2. **Frame 1237: card is out.**
-   - **Done:** the old warnings this frame was about are gone.
-   - **Not shown:** that the count went down. When the frame arrived it was 2 or 3, depending on which record you read; it's 3 now.
-3. **Frame 1229 (the signal that tells machine 3 to rest):** the first check failed for lack of test output; the second is running.
-   - **Tested:** I ran the receiver against a scratch folder. The on and off signals worked, and a stale timestamp was rejected. The real state file was not touched.
-   - **Not tested:** set 9, the part that stops machine 3's alerts during a rest. It has only been checked by reading the code. A simulated run takes about 14 minutes in the test house. The card will say so.
+- **Sheet 1941:** reads the step that failed in the 23:26 voice run ("move the finished voices, match them against the ledger, push back"). It lists every condition in that step that can fail the run.
+- **Sheet 1942:** reads the "turn the run red if anything failed" step behind the 23:25 failure. It works out what that step is looking at, to show whether a real earlier failure set it off or the step can fail on its own.
 
 残り3件
 1. Frame 1229: second check, then the card.
