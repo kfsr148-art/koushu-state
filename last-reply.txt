@@ -1,15 +1,18 @@
-刻: 2026-12-30 17:21:50
+刻: 2026-12-30 17:32:42
 件名: 一枚を作る：ADV_W477 と paintNarashi の部品の一枚
 
-I handled all four of the watcher's lines and marked each one done in the inbox.
+Nidaime has three new sheets. They cover the first 900 of the 1,491 items from the "estimate duration" dig (sheets 33, 34 and 35, 300 items each). All three are on the nidaime branch and in the queue. The inbox is at 0.
 
-- **Nidaime sheets**: sheet 32 (read dig 32, 233 items, and pick ideas for the panel) was written but stuck behind the old `index.lock`. I added it straight to the nidaime branch through the GitHub API, which doesn't touch the lock (fc4d00a97c). Nidaime now has 2 sheets waiting.
-- **Repeated "launch a helper for frame 1233"**: I didn't launch one. That survey already came back at 16:58 with nothing more to fix, and moving the ideas to hikae is going on its own (69 of 213 so far). I marked the step as a cloud wait (`[雲]`) in the 1233 ledger.
-- **"Not enough helpers running"**: I'm not starting more. Frames 1223, 1224 and 1228 use the same dig queue as frame 1232, which is limited to one dig at a time. Frame 1194 is waiting on you.
-- **Frame 1232 addendum 1**: dig 2, "聞き返 clarify", is still running, due about 17:45. The next dig starts when it finishes.
+- **How I added them**: the sheet generator writes the files and then commits from the w1168-ni-wt worktree. The commit failed on that old lock, as expected, so I added the three files through the GitHub API instead. Sheet 34 failed to queue once and went in on the retry.
+- **Sheets 36 and 37** (items 901 to 1,491) are written in that worktree but not on nidaime yet. Nidaime already has 3 waiting, which is the most the watcher wants. I'll add them when the count drops, and that needs nothing from you.
+- **The repeated "start a helper" requests** for frames 1223, 1224, 1228 and 1194 are closed again. The first three share the one-dig-at-a-time queue with frame 1232, and 1194 is waiting on returns.
 
-Your hand is still needed for these. Some are only cleanup, but the first one blocks the next rebase:
+Still running on their own:
+- **Frame 1232 addendum 1**: dig 2, "聞き返 clarify", is due about 17:45.
+- **Frame 1233**: moving the leftover ideas to hikae (set aside), 69 of 213 done at last check.
+
+These need deleting by you; the first one blocks the next rebase:
 1. In the koushu-handan repo, delete `.git/rebase-merge` and `.git/next-index-8452.lock`.
 2. Delete the temp files `~\.claude\sedPRm0sD` and `~\.claude\sedp4fSJu`.
 3. Remove the half-made worktree `~\.claude\local-only\w934-push`.
-4. Delete the old `index.lock` in the w1168-ni-wt worktree. Sheet 32 no longer needs it; this is just cleanup now.
+4. Delete the old `index.lock` in the w1168-ni-wt worktree.
