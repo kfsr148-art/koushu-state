@@ -1,8 +1,10 @@
-刻: 2026-12-31 05:00:14
+刻: 2026-12-31 05:05:31
 件名: おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分）
 
-I've recorded the first checker's report as handled: it failed, which led to the `step-kumo` fix. Its "helper finished" inbox line is closed too.
+The second check on the overrun-alarm fix failed on one point, which I've fixed. A third check is running, and if it fails too, this job stops under the three-fail rule.
 
-The watcher also suggested handing an open 棚 issue to a helper, since none were running. I closed that line without starting one: it was sent before the second checker started, and the fix frame's card is waiting on that checker, which is running now. 1236's card comes after that.
+- **The failed point:** I had rewritten the Stop-hook message to say "your decision" waits get the [決] mark. `job-sync` has no event for setting [決] either, so following that message would mean editing the file by hand again.
+- **The fix:** the message now says steps needing your hand or answer stay unchanged in the step list. Instead they get a line in `oita-ichiran.md` and a 「（人手待ち）」 note under 未検収, the route CLAUDE.md's first rule sets.
+- **Two small additions:** `step-kumo` is now in `job-sync`'s usage notes and in its unknown-event list.
 
-The inbox is empty.
+Both scripts pass the syntax check. The checker passed everything else in the second round, including the `step-kumo` event itself.
