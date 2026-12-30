@@ -1,16 +1,12 @@
-刻: 2026-12-31 05:48:46
+刻: 2026-12-31 05:57:43
 件名: 枠 1236：今：札
 
-The checker failed 枠 1192's card, so 1192 isn't done. There was a draft card in `shigoto/w1192-card.md` that said "pass, 0 left", and that would have been untrue. Nothing has gone out to you.
+枠 1194 had stalled partway, and it's now moving again. Its three words (空振り, 見込み, 取り違え) were dug in dig-until-done mode on 12-29 and 12-30, each split into two shorter words. The names were picked up, but the three reading sheets drafted for 二代目 were never sent.
 
-What's missing:
-- **守らない (didn't follow the rules):** its dig-until-done run on 12-29 (11:59Z) was cancelled after only 1 of its 12 parts, so this word has never been fully dug.
-- **affected:** sheet 28 hasn't been answered, so those items haven't been read or picked.
-- **Results not cross-checked:** 26 sheets came back and 214 items were picked into 案 (#135–#341). Nobody has compared those results with the picked list.
-- **Counts disagree between sources:** for example, 468 vs 824 for 嘘 hallucination. The card will have to say which count each number is.
+- **Sent now:** I read two of the drafts in full and put them on nidaime.
+  - kami-1 reads the 224 clarify items and picks up to 10.
+  - kami-3 checks the 96 items the first filter dropped, in case good ones were dropped by mistake.
+- **Not sent:** kami-2 asked why the one-shot digs found nothing, and sheet 1956 has already answered that.
+- **Step list:** I ticked the pick-up and sheets steps and set 1194 aside until 二代目 answers. Its first step, the dig, is still marked as a cloud wait. I'll tick it when I bring 1194 back.
 
-I ran `card-out` with the failing verdict, so `job-sync` added fix and re-check steps instead of closing the frame. 1192 is set aside.
-
-The 守らない re-dig is next on the waiting list (line 18), after the ambiguity dig that's running now (run 52834615831, due about 06:25). Digs run one at a time.
-
-The inbox is empty.
+The ambiguity dig for 1236 is still due around 06:25. The 守らない re-dig for 1192 follows it. The inbox is empty.
