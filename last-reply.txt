@@ -1,16 +1,11 @@
-刻: 2026-12-31 00:17:40
+刻: 2026-12-31 00:18:05
 件名: 枠 1229：今：札
 
-Frame 1229's card is out. The machine-3 rest signal from the panel is built.
+I ticked the last inbox line, so the inbox is empty. That line asked me to bring frame 1216 back. I'm leaving it parked: the only thing left is the real run at 05:00 on 12-31, and nothing can be seen before then.
 
-- **Receiver:** it throws away any press older than 15 minutes. It saves the rest marker only after the write to machine 3's branch succeeds.
-- **Set 9:** machine 3 sends nothing but a quiet heartbeat while resting.
-- **Panel:** it shows the rest state only when the marker exists.
-- **Tested:** the receiver passed with simulated on, off and stale presses. The panel's simulated tests pass.
-- **Not tested:** set 9's silence while resting has only been checked by reading the code.
+The guard also keeps asking for a helper on frame 1228. I didn't start one. 1228 only needs its next dig, digs belong to frame 1236's chain, and this window doesn't start them. No other step can be handed off.
 
-The button hasn't been pressed for real yet, so the panel doesn't show a rest state.
-
-残り2件
+残り3件
 1. Frame 1228: one dig in frame 1236's chain, then the card.
 2. Frame 1194: two words to dig in frame 1236's chain, then the reading sheets.
+3. Frame 1216: confirm addenda 2 and 3 in the real 12-31 05:00 run.
