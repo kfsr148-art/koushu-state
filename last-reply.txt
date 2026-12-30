@@ -1,35 +1,26 @@
-刻: 2026-12-30 21:46:01
-件名: 枠 1239：秒を書き忘れた命令に、見張りが30秒を足して通す
+刻: 2026-12-30 21:57:28
+件名: 枠 1241：一代目の手元の本体を、公開の方に合わせる
 
-Two new bridge frames came in, 1239 and 1240. Both are received, and frame 1240's first ask is done. VAIO clock 21:45.
+I wrote frame 1241's card, so that frame is done. VAIO clock about 21:57.
 
-**Frame 1239 (watcher adds 30 seconds to commands missing a timeout) — not applied.** You flagged it as urgent. The README's section 6 says to apply only when the hook file's fingerprint matches, and here it doesn't:
-- `~/.claude/block-wait.js`: `6d68c1fa7398`. The README allows only `45ea54bea637` or `215c4ea5e5e9`.
-- `mae-timeout.js`: `014411334d2d`, which matches.
+**Frame 1241 (bring local `main` level with the public copy): done and carded.** The verifier passed it.
+- Local `main` was 0 commits ahead and 8 behind, so there were no local-only commits to save on a backup branch.
+- A detached rebase through `git-heavy.sh` with `--autostash` brought it level, 0 ahead and 0 behind. The uncommitted files were stashed and restored without conflicts.
+- No reset `--hard` and no force.
+- The push exited 0 between 21:50:01 and 21:50:38, with nothing to send ("Everything up-to-date").
+- Right after, someone else added 1 commit to origin, so local is 1 behind again. The records don't show whether that came from the cloud.
 
-The local `block-wait.js` was changed on 12-29 at 07:54, after the version the patch was built against. So I didn't touch it, and the difference is in the stop log. The fix would be for nidaime to rebuild the patch against the current file.
+**Still running:**
+- Frame 1240's real queue run, checking that the videos behind the 3 failing ones now start (about 22:15).
+- The "race" search word in the cloud.
 
-The first check failed only because it couldn't open the README: the local checkout is behind `origin/main`. I gave it a copy, and the second check is running now. I'll write the card when it returns.
+**Decision needed:** may frames 1231 extra 1 and 1237 close with the rule breach written on their cards? If yes, a bridge frame saying "1231足し1・1237 は破りを書いて閉じてよい" will do.
 
-**Frame 1240 (sign-in end date, and the YouTube queue jam):**
-- Sign-in ends between **2027-01-25 and 2027-01-28**. I wrote only that line to the bridge under the receipt, with no key or email text.
-- A worker is fixing `yt-shinchaku.js` on a copy so the 3 videos that keep failing go to the back of the queue and stop blocking the rest. It's testing with a fake queue and won't touch the network.
-
-**Other:**
-- I made a slip and fixed it: a `park` meant for frame 1199 parked urgent frame 1239 instead. Frame 1239 is back as the active job.
-- Helpers checked frames 1223 and 1224:
-  - Frame 1223's third word, "evidence unverified", finished in commit `fcd4dda21f`, so its "saw the third one run" step can be marked done.
-  - For frame 1224, "clarify" is the only one of its 11 words without a done record.
-- Frame 1194's worker drafted 3 sheets and added 1,715 names. I haven't pushed them to nidaime yet.
-
-**Decision needed:** may frames 1231 extra 1 and 1237 close with the rule breach written on their cards? A bridge frame saying "1231足し1・1237 は破りを書いて閉じてよい" would do.
-
-残り8件
-1. Frame 1239: card when the second check returns.
-2. Frame 1240: when the worker returns, apply the queue fix, see the remaining videos get picked up in the records, then card.
-3. Frames 1231 extra 1 and 1237: waiting on your word above.
-4. Frame 1236: read the "idle" search result, lower the count from 9 to 8, then start the next word. Card at the end.
-5. Frame 1194: read the 3 sheets and push them to nidaime.
-6. Frames 1223 and 1224: tick 1223's step from the `fcd4dda21f` record, then cards. For frame 1224, sort out "clarify".
-7. Nidaime: read its answers to sheets 1913–1922.
-8. Frames 1199 and 1228, and the bridge ledger lines: check whether they're done, then fix their ledgers and write their cards.
+残り7件
+1. Frame 1240: read the queue run's log and check in the records that the other videos started. Then verify and card.
+2. Frames 1231 extra 1 and 1237: waiting on your word above.
+3. Frame 1236 (search words): when "race" returns, lower the count to 7 and start "premature". Card at the end.
+4. Frame 1194: read the 3 sheets and push them to nidaime.
+5. Frames 1223 and 1224: tick 1223's step from the `fcd4dda21f` record, then cards. For frame 1224, sort out "clarify".
+6. Nidaime: read its answers to sheets 1913–1922.
+7. Frames 1199 and 1228, and the bridge ledger lines: check whether they're done, then fix their ledgers and write their cards.
