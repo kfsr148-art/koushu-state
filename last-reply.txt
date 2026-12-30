@@ -1,18 +1,15 @@
-刻: 2026-12-30 17:32:42
-件名: 一枚を作る：ADV_W477 と paintNarashi の部品の一枚
+刻: 2026-12-30 17:41:07
+件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-Nidaime has three new sheets. They cover the first 900 of the 1,491 items from the "estimate duration" dig (sheets 33, 34 and 35, 300 items each). All three are on the nidaime branch and in the queue. The inbox is at 0.
+Status: waiting on the cloud. Nothing moved forward this turn: every parked frame I opened is stuck behind the same dig run, which has been queued for 45 minutes.
 
-- **How I added them**: the sheet generator writes the files and then commits from the w1168-ni-wt worktree. The commit failed on that old lock, as expected, so I added the three files through the GitHub API instead. Sheet 34 failed to queue once and went in on the retry.
-- **Sheets 36 and 37** (items 901 to 1,491) are written in that worktree but not on nidaime yet. Nidaime already has 3 waiting, which is the most the watcher wants. I'll add them when the count drops, and that needs nothing from you.
-- **The repeated "start a helper" requests** for frames 1223, 1224, 1228 and 1194 are closed again. The first three share the one-dig-at-a-time queue with frame 1232, and 1194 is waiting on returns.
+- **Frames 1192 and 1194:** I parked both again. Their next step (picking up new names, making sheets, the second-gen picking) can only start once the dig run brings in new results. It runs one search at a time under frame 1232, and the current one ("clarify", started 16:52) is still queued.
+- **Frame 1199:** I parked it too. Your waiting list says the signing and sending were done at 15:4x, and the record merges it into frame 1229, so its remaining cloud check goes on 1229's card. Its own step list still shows nothing ticked, so it isn't closed on its own.
+- **Inbox:** the sweep wouldn't close the 17:36 "conversation cut" line because the ledger has no matching row, so I marked it [x] by hand.
 
-Still running on their own:
-- **Frame 1232 addendum 1**: dig 2, "聞き返 clarify", is due about 17:45.
-- **Frame 1233**: moving the leftover ideas to hikae (set aside), 69 of 213 done at last check.
+The active frame is now "frame 1194 extra 2" at step 1 of 3, which is also waiting on the cloud.
 
-These need deleting by you; the first one blocks the next rebase:
-1. In the koushu-handan repo, delete `.git/rebase-merge` and `.git/next-index-8452.lock`.
-2. Delete the temp files `~\.claude\sedPRm0sD` and `~\.claude\sedp4fSJu`.
-3. Remove the half-made worktree `~\.claude\local-only\w934-push`.
-4. Delete the old `index.lock` in the w1168-ni-wt worktree.
+残り3件
+1. Frame 1229 has been stopped at the card step for 488 minutes; its next step, the verification check, hasn't started.
+2. Frames 1192, 1194 and 1194 extra 2 continue once the dig brings in new results.
+3. The other 11 parked frames are still on the waiting list; I haven't checked them this turn.
