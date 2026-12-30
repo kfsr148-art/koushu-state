@@ -1,15 +1,15 @@
 [
     {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798617982,
-        "message":  "司令塔：呼んだ（機械）\n残り16本の掘りの1本目「estimate duration」が起きて済み、新しい物が1,410件入った。2本目「聞き返 clarify」を起こした\n走らせた手：窓＝Opus（掘りは雲の horidashi.yml・下請け無し）\n割らない：一本ずつ起こす決め（重ねて起こさない）なので割れない\n状態：終わり（残り1件＝15本の掘りは一本ずつ続く）\n\n1 起こした：16:00 頃に horidashi.yml を word「estimate duration」・tsukusu=1 で一本だけ起こした（一代目の道・koushu-handan の main）。\n2 済んだ：run 52699161442 が 16:47（07:47Z）に success。脚5本で尽きた。reports/horidashi/hori/state.json は word「estimate duration」・done true・newThisRun 1,410・droppedThisRun 81・total 48,253。\n3 続き：2本目「聞き返 clarify」を同じ形で起こした（run 52706687375）。雲待ちに「done なら newThisRun を見て次の ambiguity を一本だけ」と載せたので、済むたびに一本ずつ続く。重ねて起こしていない。\n4 作法61：字は変えていない。枠の言1〜4が本人の名指しなので、この16本だけを起こした。\n\n数の食い違い：無し（16本のうち1本済み・1本走り中・14本待ち）\n条件：「estimate duration」の掘りが起き、新しい物が1件以上入って動いたのを記録で見た刻｜合格｜16:48 に state.json の newThisRun 1,410 を見た\n残り\n1 掘りの残り15本（clarify が走り中・ambiguity から retry・secret leak まで14本が一本ずつ）\n見た：gh run view 52699161442・origin の reports/horidashi/hori/state.json の頭・origin の最近12 commit（脚1〜5）\n見ていない：新しく入った1,410件の中身\n自分で足した：無し",
+        "title":  "🪟 止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）",
+        "time":  1798618212,
+        "message":  "止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
         "eid":  "",
         "pushedAt":  0
     },
     {
-        "title":  "🪟 止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）",
-        "time":  1798617907,
-        "message":  "止まっとるかも：公開が止まっています（git の rebase が途中のまま。パネルは接続不良になります）\n窓が動き止めば自分で消えます（それまでパネルの赤い行に残ります）。",
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1798617982,
+        "message":  "司令塔：呼んだ（機械）\n残り16本の掘りの1本目「estimate duration」が起きて済み、新しい物が1,410件入った。2本目「聞き返 clarify」を起こした\n走らせた手：窓＝Opus（掘りは雲の horidashi.yml・下請け無し）\n割らない：一本ずつ起こす決め（重ねて起こさない）なので割れない\n状態：終わり（残り1件＝15本の掘りは一本ずつ続く）\n\n1 起こした：16:00 頃に horidashi.yml を word「estimate duration」・tsukusu=1 で一本だけ起こした（一代目の道・koushu-handan の main）。\n2 済んだ：run 52699161442 が 16:47（07:47Z）に success。脚5本で尽きた。reports/horidashi/hori/state.json は word「estimate duration」・done true・newThisRun 1,410・droppedThisRun 81・total 48,253。\n3 続き：2本目「聞き返 clarify」を同じ形で起こした（run 52706687375）。雲待ちに「done なら newThisRun を見て次の ambiguity を一本だけ」と載せたので、済むたびに一本ずつ続く。重ねて起こしていない。\n4 作法61：字は変えていない。枠の言1〜4が本人の名指しなので、この16本だけを起こした。\n\n数の食い違い：無し（16本のうち1本済み・1本走り中・14本待ち）\n条件：「estimate duration」の掘りが起き、新しい物が1件以上入って動いたのを記録で見た刻｜合格｜16:48 に state.json の newThisRun 1,410 を見た\n残り\n1 掘りの残り15本（clarify が走り中・ambiguity から retry・secret leak まで14本が一本ずつ）\n見た：gh run view 52699161442・origin の reports/horidashi/hori/state.json の頭・origin の最近12 commit（脚1〜5）\n見ていない：新しく入った1,410件の中身\n自分で足した：無し",
         "eid":  "",
         "pushedAt":  0
     },
