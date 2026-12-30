@@ -1,10 +1,11 @@
-刻: 2026-12-31 04:54:01
+刻: 2026-12-31 04:55:41
 件名: おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分）
 
-The 空振り false positive dig-until-done run found **341 new items**, and with it every word in 枠 1236's chain has now been dug.
+Both inbox lines are closed, and the inbox is empty.
 
-- **Reading the 341:** sheet w9194-yomu-41 is on nidaime. 二代目 will screen them by title and description, keep at most 40 to open, and file at most 15 as 案 issues. The first upload timed out, so I sent it again with more time and it landed.
-- **The waiting list:** line 18 now records the chain as finished.
-- **Chain result:** across one-shot and dig-until-done runs, only the two dig-until-done runs (取り違え and 空振り) found new items in any number. 二代目 judged the 5 from 取り違え not usable.
+- **空振り dig finished:** I'd already read its 341 new items and put out sheet yomu-41, so I closed that line.
+- **Sheet refill:** the watcher counted no waiting sheets, but yomu-41 is waiting. It probably doesn't show up because the shigoto listing stops at 1,000 entries. I added sheet 1970 so there are two: it counts which cloud runs failed since 12-30, by workflow.
 
-The fix for the overrun alarm is waiting on the checker. Once it passes, I'll write that card, then 1236's, then pick up 枠 1194 and 1192, which depended on these two words.
+Sheet 1968 answered where the 棚-着手 labels came from. All 10 案 issues got that label from `shelf-tag.js` in a single bulk run on 12-23. When 棚-控え was added on top on 12-30, 棚-着手 wasn't removed, which is why both are there. You didn't add either label.
+
+The checker hasn't returned on the fix for the overrun alarm yet. Once it passes, I'll write that card, then 1236's.
