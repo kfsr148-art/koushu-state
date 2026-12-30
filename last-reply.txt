@@ -1,22 +1,19 @@
-刻: 2026-12-30 09:22:40
+刻: 2026-12-30 09:25:28
 件名: 枠 1229：今：札
 
-Panel v412 didn't reach GitHub, and the push left koushu-handan stuck halfway through a rebase. Nothing is lost: `main` still points at my commit 18c18791a5, and the working-tree changes are saved in git's stash.
+The koushu-handan checkout is still half-rebased. The abort finally started at 09:22, once the resident monitor's slow `git pull` in koushu-state let go of the lock it held from 08:39, and it's still running. Nothing is lost: `main` still points at my commit 18c18791a5, and the working-tree changes are in the stash.
 
-**What happened:**
-- Another process had already pushed its own "panel v412 紙 1852" to main. It changes the same 3台目 rest line in the panel.
-- My push script's rebase then stopped with "cannot rebase: You have unstaged changes". That left HEAD detached at origin/main's commit, with the rebase's work folder still there.
-- I tried to abort it twice. Both times the heavy-git wrapper sat waiting for its lock, held by the resident monitor's slow `git pull` in koushu-state. That process isn't mine, so I didn't stop it.
+**The third check on 枠 1229** failed, but only because it read the tree mid-rebase. It did confirm one thing: the ledger-counting test's saved record is good evidence now. It also confirmed I have to renumber. 紙 1852 already published v412, so a device holding that v412 would never reload to pick up my fix, so mine has to go out as v413.
 
-**What's running now:** the abort, detached, waiting for that lock to free up. I've registered it and logged why the push stopped.
+**While the abort runs:** I'm not touching git in koushu-handan. That holds back the 見積 estimation reading sheet as well. The dig finished on GitHub, but writing the sheet reads and fetches from this same repository.
 
-**After the abort:** I'll check that the branch, HEAD and the stash are back. Then I'll fold my change on top of 紙 1852's v412 as v413, line up the shared lines by hand (the version part, the panel script, the test), rerun the static check, and push. The third check on 1229 is still running, but it read v412 before the merge, so it will need re-running once v413 is in.
+**The resident monitor:** its notifier (`watch-notify`) was stuck for 8 minutes at 08:56, and it restarted it on its own.
 
-Until the abort finishes, the koushu-handan checkout is in a half-rebased state. If the resident monitor's own commit-and-push runs on this repo before then, it may hit that state.
+I marked the seven inbox lines this covers as done.
 
 残り:
-1. 枠 1229: the abort result, then fold onto 紙 1852's v412 as v413, static check, push, confirm the published version, a check, the card
-2. 枠 1226: after your paste goes in, build the next bundle from the `w`/`y` draft, re-check, write the card
-3. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
-4. 枠 1194, 1223, 1224 and 1228: 見積 estimation is running, then 12 more words after it, one at a time
+1. 枠 1229: the abort result, then fold onto 紙 1852's v412 as v413, static check, push, confirm the published version reads 413, a fourth check, the card
+2. 枠 1194, 1223, 1224 and 1228: after the abort, write and push the 見積 estimation sheets, lower the count to 12, start estimate duration
+3. 枠 1226: after your paste goes in, build the next bundle from the `w`/`y` draft, re-check, write the card
+4. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
 5. 枠 1216: retry the backup commit and see whether its push goes through, then write the card
