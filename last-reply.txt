@@ -1,10 +1,15 @@
-刻: 2026-12-31 07:47:37
+刻: 2026-12-31 08:00:53
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-I marked 枠 1192's last step, writing its card, as waiting on the checker that's re-checking 1192 now. The card can only be written after that verdict, so the stop gate's warning was expected. If the check passes, I write the card next. If it fails, I make one more fix before the three-fail limit stops the job.
+I've made three of the four fixes the checker asked for on 枠 1192. The fourth, filing sheet 06's 10 picks, is still being drafted by a helper.
 
-Two answers from you would unblock the rest:
-- **枠 1216:** the daily backup of `~/.claude` has been stuck since 03:40 behind two stale lock files.
-- **枠 1236:** one item from the stuck dig looks like spam and has no reading sheet. 「しないでよい」 skips it, 「読ませて」 sends it to 二代目.
+- **Frame wording:** 1192's own text is on the bridge under its heading (`.1863411`), with its list at `.1863467`. Its done condition: "the three picked lists came out", with the actual install left for later.
+- **Picked list:** `w1192-erabi.md` now shows 28 of 28 sheets back, including sheets 28 and 43. It also gives both totals: 214 in the old list and 210 from the cross-check (213 issues less 3 duplicates). Nothing written records why the old list said 214, and the card will say so.
+- **Stale drafts:** I marked `w1192-card.md` as not to be used, since it says "pass, 0 left". I also corrected `w1194-yomu-02.md`'s claim that only leg 1 reached main.
+- **Sheet 06:** 二代目 picked 10 items, but a hook blocked them before any issue was filed. A helper is drafting them as 案 issues: shortening the titles and checking each against existing issues for duplicates. I'll file them myself.
 
-Can I delete `index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`?
+After that come the card, with its five gaps, and the third check. If the third check fails, the job stops.
+
+枠 1244, the twice-monthly cleanup, is half done. The template is on nidaime (b64ca506), but the cleanup workflow can't go onto koushu-state main. The `gh` token's scopes are only `gist`, `read:org` and `repo`, so writing a workflow file returns 404. Adding the `workflow` scope takes a browser sign-in that only you can do: type `! gh auth refresh -h github.com -s workflow` in this window. Then I'll place the workflow and start it once.
+
+Still waiting on you: whether I can delete the two stale lock files blocking the `~/.claude` backup (1216), and whether the stuck dig's spam item needs a reading sheet (1236).
