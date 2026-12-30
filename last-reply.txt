@@ -1,11 +1,8 @@
-刻: 2026-12-31 02:20:31
+刻: 2026-12-31 02:21:52
 件名: 枠 1243：一代目に、秒を足す見張りと、途中で切らない git を入れる
 
-The premature dig found nothing new, and the next word (retry) is now digging (run 52801073084). The cloud wait for it is registered, due around 02:32. The waiting list now shows 8 words left, and `hori-nokori.js` agrees.
+I didn't start a new helper. The one job the watcher counted as startable is 枠 1236, and its retry dig is already running in the cloud, so a helper would have nothing to do. I closed that inbox line, and the inbox is empty again.
 
-The card for 枠 1243 (applying the new watcher and git wrappers on this PC) is still waiting on its 裏取り. The inbox is empty.
-
-残り3件：
-1. 枠 1243：waiting on the 裏取り, then the card.
-2. 枠 1236：retry is digging. Then secret leak, worktree, timeout, handoff, rollback, 空振り and 取り違え, one at a time.
-3. 枠 1192, 1194 and 1216：set aside. 1216 waits for the 05:00 run.
+Still waiting on two things:
+- **枠 1243:** the 裏取り for the watcher and git wrappers I applied on this PC. The card goes out when it returns.
+- **枠 1236:** the retry dig, due about 02:32.
