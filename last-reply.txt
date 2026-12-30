@@ -1,29 +1,22 @@
-刻: 2026-12-31 06:34:21
+刻: 2026-12-31 07:01:39
 件名: 枠 1236：今：札
 
-The card for 枠 1236 is now on the bridge, at the top of the cards section. The frame is finished except for one question for you.
+The watcher flagged 枠 1216 as finished but still showing a warning. It isn't finished: 1216 is the `~/.claude` daily backup job, and the backup hasn't gone through since 12-31 03:40. Its ledger row was closed automatically on 12-29, which is why the watcher thinks it's done.
 
-**Your question:** should one item from the stuck dig skip a reading sheet? It looks like spam: a repo named like a billing-address guide that borrows Claude model names (`reports/horidashi/20261230-1139.md` line 7). Reply 「しないでよい」 to skip it or 「読ませて」 to have 二代目 read it.
+The backup fails because two empty lock files were left behind in `~/.claude/.git`:
+- `index-hb-7.lock` (12-31 03:34)
+- `index-hb-6.lock` (12-31 04:16)
 
-What the card says:
-- **Digs:** every word in the chain was dug one at a time, never overlapping.
-  - ambiguity, re-dug in dig-until-done mode, found 44 new items (sheet yomu-42, sent to 二代目).
-  - 取り違え found 5 and 空振り found 341. 二代目 judged 4 of them usable and filed them as koushu-ops #400–#403.
-  - The one-shot digs found almost nothing, because each one starts from the same 259 items.
-- **Fixes to the tooling:** `job-sync.js` gained a `step-kumo` event for marking a step as a cloud wait, and the stop gate's message was corrected (commit a3666945).
-- **Not reached:**
-  - yomu-42 hasn't been answered.
-  - #400–#403 are known only from 二代目's report; I haven't opened them.
-  - yomu-41 picked up 346 items against 341 counted new, and nothing explains the gap.
-  - race was dug twice.
-- **Time:** estimated 31 minutes, actual 632, of which 406 were spent on other frames.
+The backup's `git reset` stops on "File exists" (exit 128, line 734 of `git-push-full.log`). No git process is running, so both locks are stale. The last backup commit is still 12-30 02:31.
 
-**Problem with the card tool:** `bridge-card.js` hung for 15 seconds on its relay-registration step. In dry mode it ran instantly, so I posted the card from the dry output. The card isn't registered with the relay, and I've logged the hang in `tomari`.
+I don't delete files, so I've added this to your waiting list. Until you answer, the watcher's warning on 1216 stays, since the cause isn't fixed.
 
-I haven't yet moved older bridge cards past the newest five into 済んだ札, archived the frame, or committed the reports copy. I'll do those next.
+Can I delete those two lock files (`index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`) so the next backup can run?
+
+Once they're gone, I'll check that the next backup commits and pushes, then write 1216's card.
 
 残り4件：
-1. 枠 1236: your answer on the stuck item.
-2. 枠 1192: the 守らない re-dig is running (run 52842146077). After it come the affected sheet and the cross-check.
-3. 枠 1194: waiting on 二代目's answers to kami-1 and kami-3.
-4. 枠 1216: waiting for the next backup run after the 03:40 failure.
+1. 枠 1216: your answer on the two lock files.
+2. 枠 1236: your answer on the stuck item, plus moving older bridge cards and archiving the frame.
+3. 枠 1192: the 守らない re-dig is running (run 52842146077).
+4. 枠 1194: waiting on 二代目's answers to kami-1 and kami-3.
