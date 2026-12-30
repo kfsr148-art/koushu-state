@@ -1,28 +1,37 @@
-刻: 2026-12-30 18:16:57
+刻: 2026-12-30 18:30:02
 件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-Status: working (VAIO clock about 18:12). The parked frames got their one retry and are parked again; frame 1234 is the active job, with its helper still running.
+Status: working (VAIO clock about 18:31). Frame 1231's main switch is running detached, with its wait registered (expected around 18:45). The watcher will wake me when it finishes.
 
-**Retried and parked again:**
-- **Frame 1194:** the next digs (4–6) haven't been started, and only you can start them (作法61).
-- **Frame 1194 extra 2:** the second reading sheet waits on a dig run.
-- **Frame 1223・1224:** this came up as the active job when I parked frame 1194 extra 2. Its next step waits on the third dig run, so I set it aside and brought frame 1234 back.
-- **Frame 1199:** my park reason may be wrong. I parked it as waiting on frame 1232's dig chain, but its next step is actually a helper drafting group 9 (`tomari.ps1`, sandaime), not a cloud wait. Frames 1199 and 1229 were finished around 15:4x, so the ledger is probably out of date. I'll fix the reason when I next pick it up.
+**Frame 1231 extra 1 (the leftover rebase):**
+- **Step 2 done:** the leftovers are in `~/.claude/local-only/w1231/` (`.git/rebase-merge` from the rebase cut at 16:29, and the 12-27 lock file). Nothing was deleted.
+  - The git processes that kept the count above 0 come from `timeout.exe`, meaning short probes such as the watcher's `ls-remote`. They never touch the rebase leftovers, so I moved them at a moment when the count was 0, checked in the same command.
+- **Step 3 done:** origin already has all three local-only commits' content:
+  - the two docs files;
+  - the `serifuShortOn` fix, replaced by sheet 1857 and published as v1664;
+  - the line re-extract, redone at v1665.
+- **Step 4 running:** I kept the 3 local commits on the backup branch `w1231-tematoko` (aba3611940), then started `switch -C main origin/main` as a detached run.
+  - The frame bans reset --hard, checkout -f, clean and force, and I'm not using any of them. `switch -C` stops instead of overwriting if it would collide with uncommitted files.
+  - Local main is currently 3 commits ahead of origin and 52 behind.
 
-**Inbox:** the 4 lines for these retries are marked [x].
+**Frame 1234 (machine 1's counts on the watcher-load button):**
+- The helper finished. The `panel-view.js` edit is at lines 808–841 and 855, and the new counting script `~/.claude/omosa-kazoe.js` runs at most once every 10 minutes without Claude.
+- Its `node --check` and its own small tests passed.
+- `panel-check --static` was refused as too long to run locally, so it has to go to the cloud.
+- The panel version (five places) isn't bumped yet, and nothing is pushed.
 
-**Still running:** the frame 1234 helper (editing `panel-view.js`) and the frame 1228 read-only helper.
+**Frame 1194:** the reading sheet for the "clarify" dig didn't exist, so a helper drafted it as sheet 38. It isn't on nidaime yet.
+- It covers 224 items; the dig's record says 219 new. I haven't confirmed why they differ by 5 (the record also lists 5 dropped).
+- Separately, sheets 36 and 37 are listed in the sheet log but aren't on nidaime.
 
-**Waiting on you:** frame 1231 allows moving the leftover rebase files only when no git is running. Every check shows 3 git processes, each started seconds earlier with a new id, and I can't read their command lines. The leftovers are untouched, and the stall is recorded in tomari (`w1231-git0`).
-
-Should short-lived git processes like these count as "git running" for frame 1231? If not, I'll move the leftovers to `~/.claude/local-only/w1231/` and continue.
+**Frame 1232 extra 1:** the "ambiguity" dig is running in the cloud (expected around 18:50).
 
 残り8件
-1. Frame 1231 extra 1: steps 2–5 (move the leftovers, compare the 3 local commits with origin, add what's missing and push, card). Stopped at step 2.
-2. Frame 1234: wait for the helper, then run panel-check, push, confirm on the public page, card.
-3. Frame 1228: wait for the read-only helper.
-4. Frame 1232 extra 1: the cloud run for "clarify" failed. Confirm it, then start the next search ("ambiguity").
-5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals with bridge-ledger.js.
+1. Frame 1231 extra 1: read the switch result, confirm main matches origin and a push goes through, card.
+2. Frame 1234: bump the panel version in five places, run panel-check in the cloud, push, confirm on the public page, card.
+3. Frame 1194: push sheet 38 to nidaime, add its line to the sheet log, re-place the missing sheets 36 and 37.
+4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
+5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
 6. Add 1–2 read-only sheets to the nidaime branch.
 7. Frame 1199: check whether it's already done and fix its ledger.
 8. The third machine's "not enough helpers" notice.
