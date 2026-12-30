@@ -1,22 +1,21 @@
-刻: 2026-12-30 10:42:04
+刻: 2026-12-30 10:42:38
 件名: 枠 1216：控えの預けを直し、跡の無い枠を確かめる
 
-I've marked the inbox lines for the 1223 and 1224 helpers done. The line for the 1216 helper is still open: the bridge-receipt guard blocked that edit, its 6th and last warning.
+The frame 1194 helper is back. It only wrote to `~/.claude/shigoto/w1194-hiroi.md` and did no git writes.
 
-**Still blocked:** the receipt for the 10:32 bridge signal. The guard is blocking every tool except reading the bridge. To write the receipt I need the frame the signal points to, so the next step is to read the bridge page saved at `~\.claude\projects\C--Users-user-Desktop-mahjong-koushu-handan\1ee9544d-da02-4272-8470-99e83225b1a4\tool-results\mcp-claude_ai_Claude_Docs-read-aveyeoxiunxq.txt` in smaller parts. It covers 12-25 onward and is too big to read at once. I'm leaving the guard alone rather than trying other ways around it.
+**Frame 1194:**
+- The estimate dig finished on leg 4 with 233 items (231 new, 2 dropped). A second run of the same keyword found 0 new items. The overall table stays at 892 items. The helper changed 4 places in the file.
+- **Left for me:** the page `w9194-yomu-32`, which holds those 233 items, is staged in `local-only/w1168-ni-wt` but not committed. It still needs a commit and a push to branch `nidaime`.
+- **Waiting on the second machine:** pages 29–31 were moved to the rest folder under frame 1229. Results have come back only up to page 28, so 29–32 are still out.
+- **Waiting on you:** the remaining digs (estimate duration, clarify / ambiguity / misunderstood) only run when you start them yourself, under rule 61. I won't start them.
 
-**Status of the 4 frames handed to helpers:**
-1. **Frame 1194:** the helper is still running.
-2. **Frame 1216:** it was already finished, and the helper changed nothing. Its last step and its card are still open. The next nightly backup will stop at the secrets check on two lines that need your decision: line 256 of `orders-open.tsv` (the ntfy topic) and line 3 of `bridge-now.xml` (the pasted playlist links).
-3. **Frame 1223:** the helper listed the files it touches.
-4. **Frame 1224:** the helper listed the files it touches. It overlaps 1223 in the `horidashi` group, so the two must run one after the other.
+**Still blocked:** the bridge-receipt guard has stopped Bash, Grep and file edits 6 times over the 10:32 signal. Until I find that frame and write its receipt, I can't commit or push, close cards, or mark the 1216 inbox line done. Next time, I'll read the saved bridge page (from 12-25 on) in smaller parts and write the receipt first.
 
-Panel v414 is on main. The public site still showed 412 and the deploy was still running, so I haven't confirmed v414 is live.
-
-Remaining: 6
-1. Receipt for the 10:32 signal and its ledger entry.
-2. Collect the result from the frame 1194 helper.
+Remaining: 7
+1. Receipt for the 10:32 bridge signal, and its ledger entry.
+2. Commit page `w9194-yomu-32` and push it to `nidaime` (frame 1194).
 3. Close the frame 1216 card and its last step.
-4. Confirm the public panel shows v414.
-5. Mark the open inbox lines done: the 1216 helper line (10:39) and the conversation-cut line (10:29).
-6. Unstarted inbox jobs: add short read-only pages to the second machine's queue (it has 1 waiting), and start the next queued frames (1223, 1226, 1228).
+4. Confirm the public panel shows v414 (it still showed 412 when I checked).
+5. Mark the inbox lines for the 1216 helper (10:39) and the conversation cut (10:29) done.
+6. Add short read-only pages to the second machine's queue (it has 1 waiting), and start the queued frames 1223, 1226 and 1228.
+7. Decide what the nightly backup's secrets check should do about line 256 of `orders-open.tsv` and line 3 of `bridge-now.xml` (your call).
