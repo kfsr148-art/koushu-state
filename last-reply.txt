@@ -1,10 +1,14 @@
-刻: 2026-12-31 05:18:02
+刻: 2026-12-31 05:24:29
 件名: 枠 1236：今：札
 
-The checker is now going over 枠 1236's dig chain against its done condition. I expect to report one part as unmet: the condition asks for the ambiguity dig to bring in new items, and it found none.
+1194's word 見込み was dug after all, under a different form. 1194's first addition (足し1) split each long word into two, and the dig-until-done history since 12-29 shows each of 1194's three words dug that way:
 
-Since my last update:
-- **Overrun-alarm fix:** done and pushed (a3666945). `job-sync` now has a `step-kumo` event for marking a step as waiting on the cloud, and the Stop hook points to it.
-- **12-30 review:** a helper wrote it to `~/.claude/furikaeri/2026-12-30.md`, 16 findings, not committed. The most frequent problem (46 times) was tools blocked while a bridge signal was still unreceived. The pick to fix is calls to `job-sync resume` with no reason given (45 times). It's the only pattern that keeps growing: 4, then 20, then 45 over three days. I haven't changed `job-sync` for it.
+| 1194's word | Dug as | New items |
+|---|---|---|
+| 空振り | 誤検知 heartbeat, watchdog flapping | 196, 407 |
+| 見込み | 見積 estimation (twice), estimate duration | 231, 0, 1350 |
+| 取り違え | 聞き返 clarify | 213 |
 
-The inbox is empty.
+So tonight's two words (空振り false positive and 取り違え misunderstand) were extra runs on top of digs that had already happened. I hadn't checked this history before queuing them. 1194's remaining steps are picking up the names and reviewing the reading sheets, then its card.
+
+I'm still waiting for the checker on 枠 1236. After its card, I'll write the cards for 1194 and 1192 from these records.
