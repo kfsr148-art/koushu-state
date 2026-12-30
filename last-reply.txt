@@ -1,8 +1,14 @@
-刻: 2026-12-30 23:20:21
+刻: 2026-12-30 23:23:17
 件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-Frame 1194 addendum 2's card is out, after the second check passed. `yomu-kami.js` puts out a reading sheet for each finished dig, and every sheet it put out has its result back. The script's header had claimed it also pushes and queues the sheets; it now says only the window does that. The code itself is unchanged.
+Frames 1223 and 1224 are on their second check now.
+
+- **Why the first check failed:** the run list I saved only went back 20 runs, so it didn't include the third dig.
+- **What the fuller list shows:** that dig (hallucination) started at 00:25 JST on 12-30 and finished successfully.
+- **Two wording fixes for the card:**
+  - The 824 new items came from the whole 嘘 / hallucination word set, not only "claude hallucination".
+  - Sheet 06 got a result back, but none of its items made it into the proposals.
 
 残り2件
-1. Frames 1223 and 1224: check running, then the card. This job went back to the parked list when 1194 addendum 2 came back, so I'll swap it in again for the card.
+1. Frames 1223 and 1224: second check, then the card.
 2. Frame 1237: steps 2–5.
