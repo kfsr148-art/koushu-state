@@ -1,12 +1,23 @@
-刻: 2026-12-31 06:27:56
+刻: 2026-12-31 06:30:18
 件名: 枠 1236：今：札
 
-The second check on 枠 1236 failed on one thing: the stuck item's line on the waiting list didn't say what you'd need to answer. I've fixed that, and a third check is running now. If it fails too, the job stops under the three-fail rule.
+枠 1236's card is out through `job-sync` (4 of 4 steps). The card also has to be written onto the bridge and archived (the `/hashi` steps), and I haven't done that yet.
 
-- **Waiting list:** 1236 now has its own line saying what's held up and what you'd answer. I also removed the contradiction where the old line still said "nothing needs you".
-- **Note:** `work-note.txt` now has a 未検収 (人手待ち) line pointing to it.
-- **Not through `job-sync`:** `job-sync` has no event for the 未検収 field, so I rewrote the note directly, keeping a backup. I asked the checker to rule on whether that breaks 作法25.
+What the card says:
+- **Done:** every word in the chain was dug one at a time, never overlapping. ambiguity, re-dug in dig-until-done mode, found 44 new items (sheet yomu-42).
+- **Other yields:** 取り違え found 5 and 空振り 341. 二代目 judged 4 of them usable and filed them as #400–#403.
+- **One-shot digs:** nearly all found nothing, because each one starts from the same 259 items.
+- **Not reached:**
+  - the stuck item, waiting on your word;
+  - yomu-42, not answered yet;
+  - #400–#403, known only from 二代目's report;
+  - yomu-41's mismatch, 346 picked up against 341 new;
+  - race dug twice.
 
-Your one question, for when you're back: should the single new item from the stuck dig skip a reading sheet? It looks like spam, a repo named like a billing-address guide that borrows Claude model names (`reports/horidashi/20261230-1139.md` line 7). Answer 「しないでよい」 to skip it or 「読ませて」 to have 二代目 read it.
+Your one question: should the stuck dig's single item, which looks like spam, skip a reading sheet? Answer 「しないでよい」 to skip it or 「読ませて」 to have 二代目 read it.
 
-The 守らない re-dig for 1192 (run 52842146077) is still running. The inbox is empty.
+残り4件：
+1. 枠 1236: write the card onto the bridge and archive it.
+2. 枠 1192: the 守らない re-dig is running (run 52842146077). After it come the affected sheet and the cross-check, then the card.
+3. 枠 1194: waiting on 二代目's answers to kami-1 and kami-3.
+4. 枠 1216: waiting for the next backup run, after the 03:40 failure.
