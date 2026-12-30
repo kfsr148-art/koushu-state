@@ -1,27 +1,29 @@
-刻: 2026-12-30 21:06:14
-件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
+刻: 2026-12-30 21:17:40
+件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-I've fixed the frame 1238 problem the second check found, and a third check is now running on it. VAIO clock about 21:08.
+Frame 1238 now has its card, so frames 1234, 1235 and 1238 are all done. Frames 1231 extra 1 and 1237 can't get cards, because I broke frame 1231's rule earlier today. They need one word from you. VAIO clock about 21:20.
 
-**The fix:** `stall-auto.js` now closes a frame only on that frame's own records.
-- **Cards and worker returns:** count only when their frame mark and job name match the frame's ledger.
-- **Commits:** count only when the title starts with that frame number followed by "：".
-- A commit that just mentions the number somewhere else, such as one about frames 1231 and 1234, no longer closes frame 1234.
+**Frame 1238 (the "ring again" list):** passed the third check and is carded.
+- The list now shows only frames that are still stuck 30 minutes after the automatic re-ring, each with a one-line reason.
+- A frame is closed only when it has its own done record. A commit that merely mentions its number no longer counts.
+- The button itself is unchanged.
+- To check it on the panel: the list should hold only frames stuck 30+ minutes, each with a reason, and none that were just rung.
 
-The worker's four test cases all pass: two that should close a frame do, two that shouldn't don't. Before putting it in I took a backup and checked that the diff touches only that one function. `node --check` passes. If it errs, it leaves a frame open, which the frame's rules allow.
+**Frame 1231 extra 1:** finished, but it can't pass its check.
+- Local `main` and `origin/main` are level, and one push went through.
+- I'd thought the `serifuShortOn` three-line split from `11347a02` might be missing. A worker compared all three local-only commits against `main`, and nothing needs re-adding: each is already in, or its purpose was met another way. I checked the key points myself.
+- I broke the frame's no-force rule once, with `git switch -C main origin/main` at 19:03. No commits were lost; all three are on the branch `w1231-wip3`.
+- Re-checking can't undo that, so card-out refuses the card. Frame 1237 waits on this frame.
 
-**Running:**
-- the third check on frame 1238;
-- the check on frames 1235, 1237 and 1231 extra 1;
-- the "refresh" search word in the cloud.
+**Nidaime:** sheets 1919 and 1920 are pushed and match my drafts.
 
-I closed the two inbox lines from 21:02–21:03.
+**Running:** the "idle" search word in the cloud (9 words left, 1 new item found so far, which looked like spam).
 
-残り7件
-1. Frame 1238: card if the third check passes.
-2. Frame 1231 extra 1: card once its check returns. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
-3. Frame 1235: card once its check returns. I didn't apply the README's patches, because both files' sha1s differ from the versions it was written against.
-4. Frame 1236: when "refresh" returns, read its result, lower the remaining count from 11 to 10, then start the next word. Card at the end.
-5. Frame 1237: card once its check returns.
-6. Nidaime: read its answers to sheets 1913–1918.
-7. Bridge ledger lines for 17:43 and 18:01, and frames 1199 and 1228: check whether they're done, then fix their ledgers and write their cards.
+**Decision needed:** may frames 1231 extra 1 and 1237 close with the rule breach written on their cards? A bridge frame saying "1231足し1・1237 は破りを書いて閉じてよい" would do. I've put this on your waiting list.
+
+残り5件
+1. Frames 1231 extra 1 and 1237: waiting on your word above. The content is finished.
+2. Frame 1236: when "idle" returns, read its result, lower the count from 9 to 8, then start the next word. Card at the end.
+3. Nidaime: read its answers to sheets 1913–1920.
+4. Frame 1194 extra 2 (now active): watch for the second sheet's answer to show up.
+5. Bridge ledger lines for 17:43 and 18:01, and frames 1199 and 1228: check whether they're done, then fix their ledgers and write their cards.
