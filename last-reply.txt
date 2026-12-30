@@ -1,20 +1,12 @@
-刻: 2026-12-30 23:16:32
+刻: 2026-12-30 23:18:41
 件名: 枠 1223・1224：今：札
 
-**State: in progress (VAIO about 23:17)**
+I added two read-only sheets to machine 2's branch, so it now has 3 waiting. The copies on the branch are byte-for-byte the same as what I wrote.
 
-1. **Frame 1194 addendum 2: first check failed for real; fixed, second check running.**
-   - **The fault:** the header of `yomu-kami.js` said the script queues and pushes each sheet itself. In fact it only adds and commits the sheet, then prints the push and queue steps for the window to do.
-   - **The fix:** I rewrote the header to say exactly that, and added that nothing calls the script automatically when a dig finishes. Only comments changed. It passes `node --check`, and the old copy is backed up.
-   - **Sheets on machine 2's branch:** results are back for sheets 30–38, including 28.
-2. **Frames 1223 and 1224: check running.**
-   - The third dig (hallucination) ran at 00:25 and succeeded.
-   - It added 824 items, which went out as sheets 04–06, and all three have results back.
-   - Correction: I first said that dig added 0 items. My search looked at the wrong item files, and the 824 were found when I searched them all.
-
-**Your actions:** a stuck lock file in machine 2's working tree is already on your waiting list (lines 26–27): `~/Desktop/mahjong/koushu-state/.git/worktrees/w1168-ni-wt/index.lock`, left over since 09:33. Sheets still reach machine 2 another way, but local commits in that tree stop until it's deleted.
+- **Sheet 1934:** compares the three first-machine scripts now on main in `w1242-ichi/` with older copies of the same files already on main. The aim is to see which copy a fix should be applied to.
+- **Sheet 1935:** lists which `docs/buhin` sheets have CR line endings, and the commit that introduced them.
 
 残り3件
-1. Frame 1194 addendum 2: second check, then the card.
-2. Frames 1223 and 1224: check, then the card.
+1. Frame 1194 addendum 2: second check running, then the card.
+2. Frames 1223 and 1224: check running, then the card.
 3. Frame 1237: steps 2–5.
