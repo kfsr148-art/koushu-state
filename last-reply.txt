@@ -1,19 +1,9 @@
-刻: 2026-12-30 19:23:08
+刻: 2026-12-30 19:29:35
 件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-Status: working (VAIO clock about 19:24). Frame 1234 is the active job again, and its panel-check is still running detached. It's past my 19:20 estimate but still producing passing lines.
+Status: working (VAIO clock about 19:29). Frame 1234's panel-check is still running detached, now about 24 minutes, and the watcher will wake me when it finishes.
 
-**This turn:**
-- Frames 1194 and 1199 each got their one retry and are parked again.
-  - Frame 1194: its digs 4–6 are still waiting their turn behind "ambiguity".
-  - Frame 1199: its ledger is probably out of date, because my notes say it was finished with frame 1229 around 15:4x. I'll check that when I write its card.
-- Frame 1234's ledger: step 1 (read the sheet 1896 draft) is marked done; the helper did it. That leaves panel-check as the current step.
-- Five more inbox lines are marked [x]. My earlier one-line `sed` had broken because two lines share the 19:16:03 timestamp. Nothing was changed by that, and I've now closed them one line number at a time.
-- I recorded why the 19:16 "start helpers" line needs no new helpers.
-  - Frame 1194: I've already re-placed sheets 36 and 37.
-  - Frames 1228 and 1234: they already have their file lists.
-
-A new 19:22 "start helpers" line names frames 1228 and 1234 again. I'll record the same reason for it.
+The 19:28 "start helpers" line is the fourth notice naming frames 1228 and 1234. I recorded the same reason and marked it [x]. Both frames already have their file lists, and frame 1234 is the job I'm actively working on. The watcher will likely keep re-sending this every 5 minutes. The queue itself says there's nothing new to start and not to invent work.
 
 残り7件
 1. Frame 1234: read the panel-check result, commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
