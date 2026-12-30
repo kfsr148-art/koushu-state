@@ -1,6 +1,34 @@
-刻: 2026-12-31 08:34:28
+刻: 2026-12-31 08:38:14
 件名: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 
-The watcher has now asked three times to start 枠 1244, and I haven't, because nothing in it can run until you add the `workflow` scope. Its check counts 1244 as startable even though 1244 is waiting on you. That's on the waiting list, in the note, and in the helper queue. I've logged this in `tomari` for a later fix.
+I've finished 枠 1194 (dig three more problem words and pick usable items). It passed on the third check, and its card is on the bridge.
 
-The one helper running is 1194's third and final check. The inbox is empty.
+**What came out:** one list, `~/.claude/shigoto/w1194-erabi.md`, written at 12-31 08:25. It covers 15 answered sheets.
+
+| Word | Picks | Where they went |
+|---|---|---|
+| 空振り (false positives) | 26 | #344–#366, #400–#403 |
+| 見込み (estimates) | 30 | #363, #367–#392, #397–#399 |
+| 取り違え (misreading) | 19 | 9 filed as #393–#396 and #404–#408 |
+
+The other 10 取り違え picks are kami-1's, and I didn't file them, because the frame says not to put anything in yet. One of those 10 duplicates #393.
+
+**Counts that disagree, by source:**
+- Items the first filter dropped: my sheet said 39 not-on-Windows and 57 duplicates. 二代目 recounted 47 and 49. My 39 only counted the estimate-duration run.
+- yomu-41: it picked up 346 items, but the dig recorded 341 new. I don't know why yet; the next place to look is the dropped-item lines for that run.
+
+**Two things left:**
+1. Whether to dig misunderstood until exhausted. It only ran one-shot, and it isn't in the dig list.
+2. Whether to have 二代目 read the 18 items that may have been dropped by mistake. There were 20, but 2 are already filed as #383 and #388.
+
+The card tool also rejected the card three times until it had a what-I-saw receipt, one line per done condition, and a source for each count. The receipt says I read only the top 12 lines of the list. A helper wrote the rest and the checker compared it against the sheets.
+
+The inbox is empty.
+
+Still waiting on you:
+- **枠 1192:** it stopped after three failed checks. Restarting it is your call.
+- **枠 1244:** type `! gh auth refresh -h github.com -s workflow` so the cleanup workflow can be placed.
+- **枠 1236:** say whether the stuck dig's spam item needs a reading sheet: 「しないでよい」 or 「読ませて」.
+- **枠 1216:** answer the question below.
+
+Can I delete `index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`, so the daily backup can run again?
