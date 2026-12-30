@@ -1,18 +1,7 @@
-刻: 2026-12-30 09:58:20
+刻: 2026-12-30 09:59:07
 件名: 枠 1229：今：札
 
-For 枠 1216, the two remaining tests on the backup's secret-check fix came out as intended:
-- **Fake key:** the backup stopped before committing.
-- **Test secret word:** it committed but did not push.
-
-The clean case passed earlier. All three ran against dummy repositories, not the real remote or the real ntfy. During the secret-word test there was one missing-file error (`no-topic.txt`, part of the test setup); the result was still as intended. A checker is now verifying the fix and the three results, that error included, before I write the card.
-
-- **枠 1229:** the v413 worktree is still being created.
-- **枠 1192:** the monitor asked again to bring its re-dig up. It's still waiting its turn behind the words ahead of it, so I just marked that line done.
-
-You still have two things to do:
-- Delete the stale lock `~\Desktop\mahjong\koushu-state\.git\worktrees\w1168-ni-wt\index.lock`, once you've checked no git is running.
-- Decide what to do about the two real secrets the backup check found: the ntfy topic name in `orders-open.tsv` and your playlist links in `bridge-now.xml`.
+The inbox notice for the 枠 1216 tests was already handled, so I marked it done. Nothing has changed: the checker for 1216 is still running, and so is the v413 worktree checkout for 1229.
 
 残り:
 1. 枠 1216: the check's result, then the card
