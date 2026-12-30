@@ -1,25 +1,25 @@
-刻: 2026-12-30 19:51:09
+刻: 2026-12-30 19:54:58
 件名: 枠 1235：取り込みと押しの git を途中で切らない形にする
 
-Status: working (VAIO clock about 19:54). The gate has cleared, and frame 1234's commit is in progress.
+Both local files predate the README. git-heavy.sh last changed 12-15 01:00 and git-push.ps1 12-25 16:10, while the README was written 12-30. So the README's "original" sha1s weren't taken from this machine. The README itself says it couldn't open the first machine's files and read only from the machine it ran on. That means its diffs were built against different copies of these two files.
 
-**Commit (`panel-view.js` only):**
-- The pre-commit checks have started. Both "assembled parts match" checks pass for `koushu-handan.html` and `panel.html`.
-- The hook noted that I changed the panel without changing `panel-check.js`. No new check is needed. The new button and box were already on the panel and covered by checks since v416. This change only fills in the number on the watcher side.
-- The commit went past the 40-second tool limit and is still running. I won't start a second copy. I'll be told when it finishes.
+Following frame 1235's rule, **I won't apply the diffs**. The card will say:
+- both sha1s differ from the README's originals;
+- the local files are older than the README;
+- so the diffs' base is that other machine's copies, not these.
 
-**Next, in order:**
-1. Confirm the commit.
-2. Push with `push-mine.ps1`. This push also closes frame 1231.
-3. Check `panelView.omosa.ichi` in `state.json`.
-4. Start frame 1235's helper and read its README.
+The search through the backup copies for a match is still running in the background. I'll add its result to the card.
+
+**Running:**
+- Frame 1234's push, detached, with its wait registered.
+- That backup-copy search.
 
 残り8件
-1. Frame 1234: confirm the commit, push, check `omosa.ichi`, card (with the usage).
+1. Frame 1234: push in progress (commit `7e9aea1c58`). The remote has moved ahead, so this push will likely be refused. If so, I'll bring `main` up to date through `git-heavy.sh` and push again. Then check `omosa.ichi` and write the card (with the usage).
 2. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
-3. Frame 1235 (priority): read section 5 of `w1909-tomari/README.md` and the original sha1s, compare both files' sha1, back up, apply the diff when no git is running, syntax check, watch one pull and one push go through, card.
+3. Frame 1235: README read and sha1s compared, and they differ, so no diffs applied. Remaining: record the backup-copy search result, then card.
 4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
-5. Nidaime: push sheets 1913 and 1914, and record the helper as handled.
+5. Nidaime: push sheets 1913 and 1914 (it's empty again, per the 19:50 line), and record the helper as handled.
 6. Frames 1194 and 1192: retry, read nidaime's answer to sheet 1911, and add sheets 36 and 37 to the sheet log.
 7. Close the bridge ledger for the 17:43, 17:44, 18:01, 19:32 and 19:33 signals (needs a full bridge read).
 8. Frames 1199 and 1229: check whether they're already done, fix the ledger, and write their cards.
