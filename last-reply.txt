@@ -1,10 +1,10 @@
-刻: 2026-12-31 03:15:06
+刻: 2026-12-31 03:22:49
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-The watcher asked again for a helper to survey which files 枠 1236 touches. I didn't start one, because that survey has already been done twice (02:40 and 03:04). I logged the reason in the helper queue and closed the line. If it keeps coming back every 5 minutes, that's the loop sheet 1961 is investigating.
+I found why the watcher kept asking for a helper to survey 枠 1236's files. Sheet 1961 and `idle-wake.js` lines 357–371 show it skips a frame only if the frame number can be read from a `handled` mark. Only two places are checked: the helper's record or the start of the memo. My memos began with words instead of the number, so they never counted.
 
-Still waiting on two things:
-- **The 取り違え dig:** run 52807479550, due around 03:45.
-- **Sheets 1960 and 1961:** 二代目 is working on them.
+I recorded a mark whose memo starts with `1236`. That should keep 1236 out of the nudges for 3 hours. I'll know it worked if no nudge comes at 03:25. The watcher itself is unchanged.
+
+Sheet 1960 timed the dig-until-done runs. Their 12 jobs run one at a time (`max-parallel: 1`, `horidashi.yml` line 69), and a full run takes about 46 minutes (median of 13 runs). So the 取り違え dig should finish around 03:45.
 
 The inbox is empty.
