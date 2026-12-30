@@ -1,6 +1,10 @@
-刻: 2026-12-31 05:12:48
-件名: おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分）
+刻: 2026-12-31 05:18:02
+件名: 枠 1236：今：札
 
-I closed the watcher's line suggesting I hand an open 棚 issue to a helper. I'm holding off because my commit to `~/.claude` is still running in the background (task bybh6ncnt), and it's the step before the alarm fix's card.
+The checker is now going over 枠 1236's dig chain against its done condition. I expect to report one part as unmet: the condition asks for the ambiguity dig to bring in new items, and it found none.
 
-When the commit finishes, I'll push it and write the fix's card, then 1236's. The inbox is empty.
+Since my last update:
+- **Overrun-alarm fix:** done and pushed (a3666945). `job-sync` now has a `step-kumo` event for marking a step as waiting on the cloud, and the Stop hook points to it.
+- **12-30 review:** a helper wrote it to `~/.claude/furikaeri/2026-12-30.md`, 16 findings, not committed. The most frequent problem (46 times) was tools blocked while a bridge signal was still unreceived. The pick to fix is calls to `job-sync resume` with no reason given (45 times). It's the only pattern that keeps growing: 4, then 20, then 45 over three days. I haven't changed `job-sync` for it.
+
+The inbox is empty.
