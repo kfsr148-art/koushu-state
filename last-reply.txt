@@ -1,25 +1,12 @@
-刻: 2026-12-30 10:14:44
+刻: 2026-12-30 10:15:44
 件名: 枠 1216：控えの預けを直し、跡の無い枠を確かめる
 
-I've written the card for 枠 1216. The checker passed three of the four conditions; the fourth is yours to decide. The BOM record it asked for is now in `local-only/w1216/bom.txt`.
+I didn't start any of the four helpers the monitor named at 10:11, and I've recorded why in the helper queue. None of them has new work:
 
-- **Fix and tests:** recapped at the top of the last message; the card carries them.
-- **Left for you:** the two real secrets the check found are listed in `oita-ichiran.md`. They are the ntfy topic name in line 256 of `orders-open.tsv`, and your playlist links in line 3 of `bridge-now.xml`. Until you decide what to do with them, any nightly backup containing those two files stops at the check. My suggestion: keep both files out of the backup, rather than loosening the check.
+- **枠 1194:** already recounted this morning (892 new items so far). Its next step waits on the 見積 dig.
+- **枠 1223, 1224 and 1228:** each was already scoped earlier this session. They're waiting on the 見積 rerun on GitHub and on the stale lock you need to delete.
 
-**枠 1229:** origin/main had moved further. Besides 紙 1852's v412, another worker's v413 (紙 1854, the 2台目 box) had landed too, so my fix is now v414.
-- **Merge:** instead of a separate worktree, I merged origin/main into the main checkout. That was safe: none of the 10 uncommitted files there are touched by the merge. It isn't committed yet, so the checkout is mid-merge.
-- **Conflicts:**
-  - The five version spots now read 414.
-  - The comment keeps 紙 1852's and 1854's notes.
-  - The test now expects 紙 1852's new 3台目 text, 契約切り替えボタン.
-  - `panel.html` was rebuilt, and the syntax checks pass.
-- **Now running:** the static check, in the background.
-- **When pushing:** my usual push script rebases, which would flatten this merge and bring the conflicts back. I'll push it as a merge instead.
-- **Left behind:** the half-made worktree at `~\AppData\Local\Temp\claude\s\997261131877\scratchpad\w1229-wt` is still registered with git as initializing. I haven't removed it.
-
-Two things need your hands:
-- Delete the stale lock `~\Desktop\mahjong\koushu-state\.git\worktrees\w1168-ni-wt\index.lock`, once you've checked no git is running.
-- Decide what to do about the two secrets above.
+Separately, the static check for panel v414 (枠 1229) is still running.
 
 残り:
 1. 枠 1229: the static check result, then commit the merge, push it without a rebase, confirm the published version reads 414, a fourth check, the card
