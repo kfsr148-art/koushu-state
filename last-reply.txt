@@ -1,6 +1,17 @@
-刻: 2026-12-31 01:39:02
+刻: 2026-12-31 01:44:49
 件名: 枠 1233：見終わった案を、自動で「控え」へ移す
 
-The ambiguity dig (run 52720262764) finished at 12-30 09:23 UTC (18:23 here). It searched 10 sources and found 0 new items. Once the card for 1233 is out, I'll bring 枠 1236 back with that result and move it to its next step.
+I'm still on 枠 1233. Its first 裏取り failed, I've fixed `shelf-tag.js`, and the second 裏取り is running now.
 
-Waiting on the 裏取り result for 1233.
+- **First 裏取り failed:** two `--mita` runs could go at once and label the same ideas twice. A failed label left no count and no reason. The done file was overwritten, so its counts didn't match the log.
+- **Fix:** `~/.claude/shelf-tag.js` now takes a lock before it reads the list, logs each failed label with its reason, and re-reads the done file before writing. I backed it up first as `shelf-tag.js.bak-20261231-w1233u`.
+- **Tested:** against a fake `gh` in the scratchpad, two runs started together: one ran and the other stopped. The failure was logged and the lock was cleared. The real dry run says nothing is left to label (281 open ideas, 11 kept numbers).
+- **Not committed yet:** this fix isn't committed or pushed. That comes after the second 裏取り passes.
+- **Earlier counts stay wrong:** I didn't correct the old log and done-file numbers. Counts should match from the next run on.
+- **二代目 sheets:** sheets 1949 and 1950 (both read only) are now on the nidaime branch, so 3 are waiting again with 1945.
+- **枠 1216:** set aside until the 05:00 run.
+
+残り3件：
+1. 枠 1233：second 裏取り is running. If it passes: commit, push, then the card.
+2. 枠 1236：bring it back after 1233's card. The ambiguity run finished but found 0 new items.
+3. 枠 1192 and 枠 1216：set aside, waiting on the dig chain and the 05:00 run.
