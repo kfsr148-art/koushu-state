@@ -1,13 +1,4 @@
-刻: 2026-12-31 01:57:41
+刻: 2026-12-31 02:00:08
 件名: 枠 1233：見終わった案を、自動で「控え」へ移す
 
-I've restarted 枠 1236's dig chain. The race dig is running on GitHub Actions (run 52796958754), and the cloud wait is registered as `w1236-race`, due in about 12 minutes. I kept the same form as the recent runs: one shot, no dig-until-done. When it finishes, I'll write the result into line 18 of the waiting list and start the next word, premature.
-
-I'm still waiting on 枠 1233's third and last 裏取り. If it passes, I'll commit and push `shelf-tag.js` and write the card. If it fails, the job stops and I'll write a 「止めた」 card instead.
-
-The inbox is empty.
-
-残り3件：
-1. 枠 1233：third 裏取り running, then commit, push and the card.
-2. 枠 1236：race dig running. Then premature, retry, secret leak, worktree, timeout, handoff and rollback, one at a time. After that, 空振り and 取り違え for 枠 1194.
-3. 枠 1192 and 枠 1216：set aside. 1216 waits for the 05:00 run.
+The commit is still going. I'm waiting for it to finish before pushing and writing the card.
