@@ -1,8 +1,16 @@
-刻: 2026-12-31 02:49:30
+刻: 2026-12-31 02:54:59
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-The handoff dig found nothing new. The rollback dig is running now (run 52806247838, due about 03:00), with its cloud wait registered.
+The digs for words that aren't in the fixed results won't find anything in one-shot mode. Sheet 1956 found that each one-shot run asks its 10 sources the same thing every time and gets back the same 259 items, then keeps only those containing the word. So a word that isn't already in that fixed set always comes back empty.
 
-The waiting list (line 18) now counts 3 words left, and `hori-nokori.js` agrees: rollback, then 空振り and 取り違え for 枠 1194. The inbox is empty.
+- **Cost so far:** 14 of the last 16 one-shot runs found nothing, about 24 minutes in all. Only worktree and stuck found one item each.
+- **The worktree item:** 二代目 opened it (yomu-39) and judged it not useful, so nothing went into 案.
+- **Rollback:** finished with 0 new items.
+- **空振り false positive:** the dig for 枠 1194's first word is running now (run 52807017202). I added the English beside the Japanese, because sheet 1950 found a bare Japanese word never reaches the English sources. It started before I read 1956, so it's a one-shot run and will likely find nothing.
+- **Next, 取り違え:** I'll start it with `tsukusu=1`, the dig-until-done mode, because 1194 asked for each word to be dug until done. If that works, I'll redo 空振り the same way.
 
-So far in this chain, only worktree has turned up anything: 1 item, which is waiting for 二代目 on sheet w9194-yomu-39.
+二代目 had run out of sheets. I added 1958, which checks whether the dig-until-done mode actually puts the word into each source's query, and 1959, which counts the last two days of the game's cloud checks. The inbox is empty.
+
+残り2件：
+1. 枠 1236：空振り is digging, then 取り違え with `tsukusu=1`. Then the card.
+2. 枠 1192, 1194 and 1216：set aside. 1216 waits for the 05:00 run.
