@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-31 05:15:48（札や枠が動くたびに作り直す）
+書いた刻：2026-12-31 06:30:03（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -22,17 +22,14 @@
 - 枠 964：枠 964（12-22 12:5x センコ）：掘り出しの物を置き場から外し、棚の案に入れる／台帳：棚へ：koushu-ops#131（枠 976 の 04:00 の棚戻し：04:
 - 枠 965：枠 965（12-22 12:5x センコ）：棚は採用だけを見せ、空になる「置き場」の釦を案を開く釦に作り替える／台帳：棚へ：koushu-ops#132（枠 976 の 04:00 の棚戻し：04:
 - 枠 967：枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す【急ぎ】／台帳：棚へ：koushu-ops#125（本人の言葉 12-23 00:3x：967 
-- 枠 1236：枠 1236：掘り出しの続きに新しい言葉を足し、残り18本にする／台帳：未了：手を付けた（雲 03:09）
 
-今の仕事：おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分）（段 3/3）
+今の仕事：枠 1236：今：札（段 4/4）
 
-全部の枠：2 本・残りの段 1（決 0・雲 0）
-- 2026-12-30 20:01:36 枠 1236：今：札（窓・並び・残り 1／決 0／雲 0／全 4）
+全部の枠：1 本・残りの段 0（決 0・雲 0）
 
-預けた仕事 7 件：
-- 枠 1236：今：札（残りの段 1）
-- 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）（残りの段 5）
-- 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（残りの段 2）
+預けた仕事 6 件：
+- 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）（残りの段 3）
+- 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（残りの段 3）
 - 枠 1216：今：控えを打ち直して commit と押しを見る（残りの段 2）
 - 枠 1057（12-25 14:1x センコ）：訳が何であっても、窓が消えた所から戻れるかを、本当に落として確かめる（残りの段 2）
 - 枠 1179：今：1137 甲・声 606 本・乙の順で出す（声の無い 5 本も）（残りの段 2）
@@ -50,11 +47,6 @@
 
 ## ⑤ 棚の開いている課題と「案」（題だけ）
 
-- #344 棚：掘り出しの案：無害な grep が安全フックに止められる——誤検知を対照8件で測る［棚-案］
-- #345 棚：掘り出しの案：matantsach/heartbeat：Watchdog plugin for AI coding ［棚-案・棚-控え］
-- #346 棚：掘り出しの案：assafkip/finish-the-day：End a Claude Code session b［棚-案・棚-控え］
-- #347 棚：掘り出しの案：eprouveze/heartbeat：An autonomous heartbeat loop fo［棚-案・棚-控え］
-- #348 棚：掘り出しの案：guymcmaster/agent-tripwire：Hard caps, loop killer, ［棚-案・棚-控え］
 - #349 棚：掘り出しの案：tnn1t1s/run-supervised：Deterministic watchdog for a［棚-案・棚-控え］
 - #350 棚：掘り出しの案：ruslanlap/loopguard：Stop AI agent loops before they［棚-案・棚-控え］
 - #351 棚：掘り出しの案：devonmvfisher/session-counter：Recount failed reques［棚-案・棚-控え］
@@ -110,6 +102,11 @@
 - #401 棚：掘り出しの案：nordsym/skillsync：Keep AI agent skill files in sync［棚-案］
 - #402 棚：掘り出しの案：AgusRdz/keel：Claude Code plugin to calibrate code r［棚-案］
 - #403 棚：掘り出しの案：LZBiala/skill-tripwire：A fail-closed scanner for po［棚-案］
+- #404 棚：掘り出しの案：PSthelyBlog/intent_contract：Claude Code plugin: int［棚-案］
+- #405 棚：掘り出しの案：cognitive-fab/star-mem-plugin：A Claude Code plugin ［棚-案］
+- #406 棚：掘り出しの案：Human-Frontier-Labs-Inc/HFL-4d：HFL-4d: classify-agg［棚-案］
+- #407 棚：掘り出しの案：commt/think2spec：Turn plain prompts into structured［棚-案］
+- #408 棚：掘り出しの案：Feyerabend/precize：An audit record where agents sto［棚-案］
 
 ## ⑥ decisions.md（センコが書く・そのまま写す）
 
