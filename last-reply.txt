@@ -1,21 +1,24 @@
-刻: 2026-12-30 20:40:43
-件名: 枠 1238：鳴らし直すの一覧は、自動で鳴らしても残った物だけを並べる
+刻: 2026-12-30 20:42:16
+件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-Status: working (VAIO clock about 20:43). I've answered both stop-hook items.
+Status: working (VAIO clock about 20:45). I retried frame 1192 once as the inbox asked, and parked it again.
 
-**panel-check step:** the ledger now marks it as waiting on the detached `panel-check --static` run, due around 21:20. Frame 1238's next step is the push, which happens only after that run passes.
+Frame 1192's ledger shows 3 of 5 steps done. Its only open step, apart from the dig wait, is the card. That supports closing it under frame 1237 once the verifier confirms. Its digs run in the chain I'm starting one at a time ("stuck" is running now, 14 words left), so there's nothing new to do on frame 1192 yet.
 
-**Frame 1194 helper:** I recorded why it gets no new helper. The verifier that's already running is checking whether frame 1194 is done from its records. Frame 1194's digs also belong to the chain I start one at a time myself, so a second helper would only repeat that work.
+The ledger's active job switched to frame 1194 extra 2 when 1192 was parked. Its next step is to see nidaime's answer to the second reading sheet show up in `kekka`.
 
-Nothing else needs me until panel-check, the "stuck" dig or the frame 1237 verifier finishes.
+Still running:
+- panel-check for frames 1234 and 1238 (about 21:20);
+- the "stuck" dig;
+- the frame 1237 verifier.
 
 残り9件
 1. Frames 1234 and 1238: read the panel-check result, commit, catch up and push once, check `omosa.ichi`'s cut-short row and the real "ring again" list, rerun the verifier, cards (usage 1.6%, week 46→47.6).
 2. Frame 1231 extra 1: card. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
 3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
 4. Frame 1236: when "stuck" returns, the reading sheet if it found anything, count 14→13, then "deadlock" (one at a time). The card notes that the word doesn't change what is searched.
-5. Frame 1237: once the verifier returns, close the frames among 1192, 1194 and 1229 that are done, take the clarify failure off the alerts, check the alert count drops, card.
-6. Nidaime: read the answers to sheets 1913–1916 when they come back.
+5. Frame 1237: once the verifier returns, close the frames among 1192, 1194 and 1229 that are done (1192's only open step is its card), take the clarify failure off the alerts, check the alert count drops, card.
+6. Nidaime: read the answers to sheets 1913–1916 when they come back. That includes frame 1194 extra 2's wait for the second sheet's answer.
 7. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
 8. Frame 1199: check whether it's already done, fix its ledger, card.
 9. Frame 1228: check once its worker is up.
