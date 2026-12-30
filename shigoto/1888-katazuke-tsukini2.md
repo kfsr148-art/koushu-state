@@ -18,6 +18,6 @@
 
 ## 守る事
 - 外さない物：secret-gate・rules・uradori・deepdive・kiji-wake・yume・取り戻し用の写し。一代目と同じ置き場の物は消さない・移さない。
-- settings.json の登録を変えないと外れない物は変えずに、本人が貼る一行の下書きにする。
+- settings.json の登録を変えないと外れない物は変えずに、名と訳だけを返りに並べる。
 - 公開の置き場に、会話の中身・鍵・会話の番号を書かない。ファイルは消さない。`reset --hard`・`checkout -f`・`clean`・force・`--no-verify` は使わない。断られたら別の道で通さず、出た字を書いて `MARK: TOCHUU`。
 - 4 が頭から終わりまで通ったのを見た時だけ `MARK: OWARI`。返りに、次に回る日と、初めて外せるようになる日を書く。
