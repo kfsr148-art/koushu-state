@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1236：今：次の1本を起こす（重ねない）
 sNow: 次の1本を起こす（重ねない） (2/4)
 mikomi: 29分 開始 12/30 20:01 書いた 02:43 終わり 03:02
@@ -9,6 +9,6 @@ rl: s % sr  w 54%
 fable: 0% リセット 1/4 20:00（API 03:06）
 card: 12/31 02:12:21 ✅ 終わりました（返事不要） / 枠 1233：見終わった案を、自動で「控え」へ移す
 ura: 下請け動作0／直近 03:07 枠1236 書き物と済み… 終、02:43 枠1236 書き物の見立… 終、02:33 枠1243 裏取り2回目 終／雲 掘り出し 順番待ち（02:56〜）・直近 02:54 掘り出し 成功、02:50 掘り出し 成功、02:47 掘り出し 成功
-reply: 2026-12-31 03:09:28 枠 1236：今：次の1本を起こす（重ねない）
-replyBody: I marked 枠 1236 as handed to the cloud with `job-sync.js hand-off`, so it's out of the queue for idle work and the two hooks that kept nudging should stop. Nothing is waiting on you. Its last word, 取り
+reply: 2026-12-31 03:12:17 枠 1236：今：次の1本を起こす（重ねない）
+replyBody: The panel flagged 枠 1236 as stalled, but it isn't: its last step is waiting on the 取り違え dig in the cloud. That run (52807479550) only looked stuck because it shows as queued. It's a 12-job run (`dig-d
 wait: 0
