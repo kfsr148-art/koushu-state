@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 裏方作業中、、、。
 subj: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 sNow:  (10/10)
 mikomi: 23分 開始 12/29 19:01 書いた 08:32 終わり 08:55
@@ -9,6 +9,6 @@ rl: s % sr  w 56%
 fable: 0% リセット 1/4 20:00（API 08:40）
 card: 12/31 08:46:40 ✅ 終わりました（返事不要） / 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 ura: 下請け動作0／直近 08:43 枠1244 書き物の見立… 終、08:35 裏取り3：枠1194 三… 終、08:31 裏取り2：枠1194 三… 終／雲 較正の対局 走行中（07:34〜）・直近 07:39 通しの確かめ（枠 1074） 成功、07:33 公開の後の試し 成功、07:31 自動検査と配信 成功
-reply: 2026-12-31 08:45:38 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
-replyBody: The watcher again asked me to start a helper for 枠 1244, so I closed the line without starting one. Its only "startable" item is 1244, which needs the `workflow` scope on the GitHub token before anyth
+reply: 2026-12-31 08:49:08 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
+replyBody: The watcher asked again to start 1244. I closed that line without starting anything, for the same reason as before: 1244 can't move until you add the `workflow` scope. No helpers are running and the i
 wait: 0
