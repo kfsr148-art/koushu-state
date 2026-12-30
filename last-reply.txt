@@ -1,6 +1,8 @@
-刻: 2026-12-31 02:46:50
+刻: 2026-12-31 02:49:30
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-I didn't start the helper the watcher asked for at 02:45. It was the same 枠 1236 file survey that a helper finished at 02:40, and I'd already used that result to fix 1236's step list. I logged that reason in the helper queue, so the watcher has its record.
+The handoff dig found nothing new. The rollback dig is running now (run 52806247838, due about 03:00), with its cloud wait registered.
 
-Still waiting on the handoff dig (run 52805682722, due about 02:57). After it, three words are left: rollback, 空振り and 取り違え.
+The waiting list (line 18) now counts 3 words left, and `hori-nokori.js` agrees: rollback, then 空振り and 取り違え for 枠 1194. The inbox is empty.
+
+So far in this chain, only worktree has turned up anything: 1 item, which is waiting for 二代目 on sheet w9194-yomu-39.
