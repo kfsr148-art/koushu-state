@@ -1,22 +1,23 @@
-刻: 2026-12-30 19:47:45
+刻: 2026-12-30 19:51:09
 件名: 枠 1235：取り込みと押しの git を途中で切らない形にする
 
-Status: blocked by the bridge gate (VAIO clock about 19:50). I haven't started the three helpers from the 19:46 line:
-- **Frames 1228 and 1234:** their file lists already came back earlier today, so starting them again would repeat the same work.
-- **Frame 1235:** this one is new, but a helper would have to run the git reads that the gate is stopping me from running. Handing it off would just be going around the gate, so I'm holding it until the gate lifts.
+Status: working (VAIO clock about 19:54). The gate has cleared, and frame 1234's commit is in progress.
 
-I can't record this with `sub-queue.js handled` because that needs the shell, so I'm giving the reason here.
+**Commit (`panel-view.js` only):**
+- The pre-commit checks have started. Both "assembled parts match" checks pass for `koushu-handan.html` and `panel.html`.
+- The hook noted that I changed the panel without changing `panel-check.js`. No new check is needed. The new button and box were already on the panel and covered by checks since v416. This change only fills in the number on the watcher side.
+- The commit went past the 40-second tool limit and is still running. I won't start a second copy. I'll be told when it finishes.
 
-Send `next` once the gate clears. Then, in order:
-1. Push frame 1234; this push also closes frame 1231.
-2. Start frame 1235's helper and read its README.
-3. Push the two nidaime sheets.
-4. Record the helper as handled.
+**Next, in order:**
+1. Confirm the commit.
+2. Push with `push-mine.ps1`. This push also closes frame 1231.
+3. Check `panelView.omosa.ichi` in `state.json`.
+4. Start frame 1235's helper and read its README.
 
 残り8件
-1. Frame 1234: commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
+1. Frame 1234: confirm the commit, push, check `omosa.ichi`, card (with the usage).
 2. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
-3. Frame 1235 (priority): start the helper that lists its files, read section 5 of `w1909-tomari/README.md`, compare both files' sha1, back up, apply the diff when no git is running, syntax check, watch one pull and one push go through, card.
+3. Frame 1235 (priority): read section 5 of `w1909-tomari/README.md` and the original sha1s, compare both files' sha1, back up, apply the diff when no git is running, syntax check, watch one pull and one push go through, card.
 4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
 5. Nidaime: push sheets 1913 and 1914, and record the helper as handled.
 6. Frames 1194 and 1192: retry, read nidaime's answer to sheet 1911, and add sheets 36 and 37 to the sheet log.
