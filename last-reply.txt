@@ -1,6 +1,6 @@
-刻: 2026-12-31 08:29:49
+刻: 2026-12-31 08:30:54
 件名: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 
-The inbox line was the watcher's late notice that the helper building 1194's list had finished. I'd already used that list and sent 1194 to the checker for its second try, so I closed the line.
+枠 1244 is still blocked, so I've set it aside again; its next retry comes after double the wait. Its cleanup workflow can't go onto koushu-state main because the GitHub token has no `workflow` scope. To add it, type `! gh auth refresh -h github.com -s workflow`.
 
-The second check on 1194 is still running. 1244 is still waiting for you to add the `workflow` scope: `! gh auth refresh -h github.com -s workflow`.
+1194 is back in front, waiting on its second check. The inbox is empty.
