@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T08:08:34+09:00",
-    "free_mb":  7498,
+    "t":  "2026-12-31T08:11:34+09:00",
+    "free_mb":  6794,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 08:08:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 08:11:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 08:08:29 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 08:08:30 gh list kekka done (exit 0)",
-                     "2026-12-31 08:08:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2026-12-31 08:08:31 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2026-12-31 08:08:31 gh read iki/yasumi-ni.json fell: exit 1, free 7498MB, err: gh: Not Found (HTTP 404)"
+                     "2026-12-31 08:11:30 gh list kekka begin (cut after 240 s)",
+                     "2026-12-31 08:11:31 gh list kekka done (exit 0)",
+                     "2026-12-31 08:11:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2026-12-31 08:11:32 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2026-12-31 08:11:32 gh read iki/yasumi-ni.json fell: exit 1, free 6796MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -22,10 +22,10 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  8,
+                  "gap_s":  9,
                   "late_s":  null,
-                  "last_run_wall_s":  16,
-                  "last_run_sw_s":  16
+                  "last_run_wall_s":  17,
+                  "last_run_sw_s":  17
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,14 +35,14 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2194,
-    "lap":  "mem=264 loop=280 tail=398 lock=399 log=417 rc=2194",
+    "ms":  2093,
+    "lap":  "mem=324 loop=347 tail=507 lock=509 log=537 rc=2093",
     "win_busy":  false,
     "win_at":  1798669470,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "floor":  "last heiretsu row is 2104 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 2285 s old (over 1800 s)"
                  },
     "mita":  {
                  "ichi":  1798671925,
