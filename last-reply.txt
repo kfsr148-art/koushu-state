@@ -1,6 +1,15 @@
-刻: 2026-12-31 04:14:59
+刻: 2026-12-31 04:18:56
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-I closed the watcher's line asking for a frame to hand to a helper. The only frame it offers is still 枠 1236, which is waiting on the cloud. The inbox is empty.
+The last two sheets show the one-shot digs aren't worth running:
 
-The 空振り re-dig (run 52816091855) shows as `queued`. That may just mean its later jobs are waiting their turn: these runs do their 12 jobs one at a time. I haven't looked at the individual jobs. It's still expected around 04:30, and its cloud wait is registered.
+- **Yield by mode (1965):** since 12-29, 20 one-shot runs found 2 items in all, and none became 案. Dig-until-done runs found 15,573 new items in that time, and 262 became 案.
+- **Sources that never finish (1964):** npm always hits its rate limit (HTTP 429), and Reddit always refuses (HTTP 403). This happens on every dig-until-done run, whatever the word.
+
+I didn't change the dig tool or the chain. Those would need their own frame.
+
+I added two read-only sheets so 二代目 has work again:
+- **1966:** what happened to the 262 案 issues: still waiting, moved on by you to 棚, set aside, or closed.
+- **1967:** December's finished frames and cards, counted by day.
+
+The 空振り re-dig (run 52816091855) is still due around 04:30. The inbox is empty.
