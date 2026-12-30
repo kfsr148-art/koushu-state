@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1223・1224：今：札
-sNow: 掘り出し 2〜13 を1本ずつ・済むたびに紙を置く (2/3)
-mikomi: 22分 開始 12/29 23:32 書いた 23:11 終わり 23:28
-omoteEnd: 23:28 (今の仕事 残り1段（始まり 23:32・見込み 22分（23:11 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 15分＝直近24時間の13枠の中央値）・見込みと実測の比 0.03（直近24時間 1組・参考…)
+subj: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
+sNow:  (3/3)
+mikomi: 15分 開始 12/29 20:32 書いた 23:20 終わり 23:35
+omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 15分＝直近24時間の13枠の中央値）・見込みと実測の比 0.03（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
 uraEnd: 23:30 (下請け 1本（1本 15分＝直近24時間 310本の中央値）・雲 2本（流れごと：通しの確かめ（枠 1074） 2.9分＝直近24時間 5本の中央値、声をm4aで作る 11.9分＝直近24時間 5本の中央値）)
 rl: s % sr  w 51%
 fable: 0% リセット 1/4 20:00（API 23:10）
 card: 12/30 22:20:51 ✅ 終わりました（返事不要） / この間にまとまった知らせ 2本
 ura: 下請け1本動作中（裏取り：枠 1223・122…）／直近 23:19 裏取り：枠 1194 の… 終、23:14 裏取り：枠 1194 の… 終、23:06 裏取り：枠 1231 の… 終／雲 通しの確かめ（枠 1074） 走行中（23:16〜）・声をm4aで作る 走行中（23:14〜）・直近 23:16 公開の後の試…
-reply: 2026-12-30 23:18:41 枠 1223・1224：今：札
-replyBody: I added two read-only sheets to machine 2's branch, so it now has 3 waiting. The copies on the branch are byte-for-byte the same as what I wrote. - **Sheet 1934:** compares the three first-machine scr
+reply: 2026-12-30 23:20:21 枠 1194 の足し2：掘るたびに読む紙を自動で置く
+replyBody: Frame 1194 addendum 2's card is out, after the second check passed. `yomu-kami.js` puts out a reading sheet for each finished dig, and every sheet it put out has its result back. The script's header h
 wait: 0
