@@ -1,25 +1,25 @@
 {
-    "t":  "2026-12-30T21:37:57+09:00",
-    "free_mb":  7169,
+    "t":  "2026-12-30T21:43:00+09:00",
+    "free_mb":  6913,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-30 21:37:18 [s3] claude wait: cut after 2846 s (2 x usual 1423 s) only if the output stops, run end at 3614 s",
+    "last_skip":  "2026-12-30 21:42:41 [s5] claude wait: cut after 295 s (2 x usual 148 s) only if the output stops, run end at 3288 s",
     "log_tail":  [
-                     "2026-12-30 21:37:18 [s3] gh read shigoto/1924-mimi2-koe.md done (exit 0)",
-                     "2026-12-30 21:37:18 [s3] guard words seen, not refused (Onaji, w1166) 1924-mimi2-koe.md hit=\\bgit\\b",
-                     "2026-12-30 21:37:18 [s3] claude tools: mcp off, claude.ai skills off",
-                     "2026-12-30 21:37:18 [s3] claude wait: cut after 2846 s (2 x usual 1423 s) only if the output stops, run end at 3614 s",
-                     "2026-12-30 21:37:50 pool: kakari nobasu (alive stamp, 3 running) iki 1798634233"
+                     "2026-12-30 21:42:39 [s5] gh read shigoto/1922-stallview-deru-denai-kimari.md done (exit 0)",
+                     "2026-12-30 21:42:39 [s5] guard words seen, not refused (Onaji, w1166) 1922-stallview-deru-denai-kimari.md hit=\\bcommit \\bpush",
+                     "2026-12-30 21:42:40 [s5] claude tools: mcp off, claude.ai skills off",
+                     "2026-12-30 21:42:41 [s5] claude wait: cut after 295 s (2 x usual 148 s) only if the output stops, run end at 3288 s",
+                     "2026-12-30 21:42:52 pool: kakari nobasu (alive stamp, 5 running) iki 1798634554"
                  ],
     "rc":  {
                "name":  "taba-f2",
                "pid":  7488,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  5,
-    "matsu":  3,
+    "claude_n":  9,
+    "matsu":  6,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
@@ -35,21 +35,21 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4065,
-    "lap":  "mem=1043 loop=1139 tail=1369 lock=1396 log=1497 rc=4065",
+    "ms":  3966,
+    "lap":  "mem=1014 loop=1106 tail=1365 lock=1402 log=1502 rc=3966",
     "win_busy":  true,
-    "win_at":  1798634274,
+    "win_at":  1798634579,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 3 worker(s) running)"
+                     "paper":  "lock is the pool (mid-round sheet, 5 worker(s) running)"
                  },
     "floor":  {
                   "floor":  2,
                   "run":  2,
-                  "m":  3
+                  "m":  6
               },
     "mita":  {
-                 "ichi":  1798634219,
+                 "ichi":  1798634545,
                  "san":  1798632909
              }
 }
