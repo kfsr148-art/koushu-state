@@ -1,16 +1,10 @@
-刻: 2026-12-31 08:44:03
+刻: 2026-12-31 08:45:38
 件名: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 
-The helper listed the files 枠 1244's remaining steps would touch. Nothing was written.
+The watcher again asked me to start a helper for 枠 1244, so I closed the line without starting one. Its only "startable" item is 1244, which needs the `workflow` scope on the GitHub token before anything can run. This repeat is the watcher gap already logged in `tomari`: it counts a frame that's waiting on you as startable.
 
-1. **Place the cleanup workflow:** `.github/workflows/katazuke-oki.yml` on koushu-state main. This one waits on you.
-2. **Start it once:** the workflow writes `shigoto/katazuke-2026-12-31.md` on nidaime.
-3. **二代目's answer:** it goes to `kekka/katazuke-2026-12-31.md` and adds a row to `w1888-katazuke/teiki/hataraki.tsv`. Usage records only go back to 12-23, short of the 30 days needed, so this first run probably won't remove anything.
-
-The helper also pointed out a step-list error of mine. The step "place the files as the README says" is ticked, but only the template is placed; the workflow isn't. The note I wrote when setting 1244 aside says so, but the tick itself is wrong.
-
-The inbox is empty, and no helpers are running. Everything open now waits on you:
-- **枠 1244:** add the `workflow` scope by typing `! gh auth refresh -h github.com -s workflow`.
+No helpers are running, and the inbox is empty. Every open frame now waits on you:
+- **枠 1244:** add the scope by typing `! gh auth refresh -h github.com -s workflow`.
 - **枠 1192:** it stopped after three failed checks; restarting it is your call.
 - **枠 1236:** say whether the stuck dig's spam item needs a reading sheet: 「しないでよい」 or 「読ませて」.
 - **枠 1216:** answer the question below.
