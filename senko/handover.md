@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-31 07:56:22（札や枠が動くたびに作り直す）
+書いた刻：2026-12-31 08:22:23（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -24,23 +24,18 @@
 - 枠 967：枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す【急ぎ】／台帳：棚へ：koushu-ops#125（本人の言葉 12-23 00:3x：967 
 - 枠 1244：枠 1244（12-31 07:54 センコ）：片付けを月2回、自分で回る形で置く／台帳：未了：受領
 
-今の仕事：枠 1244：片付けを月2回、自分で回る形で置く（段 0/5）
-  [ ] README の入れ方を読む
-  [ ] 入れ方の通りに置く（一字も変えず）
-  [ ] 1回起こす
-  [雲] 片付けの紙の返りに数が出たのを見る
-  [ ] 札
+今の仕事：枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（段 10/10）
 
-全部の枠：2 本・残りの段 4（決 0・雲 1）
-- 2026-12-31 07:52:49 枠 1244：片付けを月2回、自分で回る形で置く（窓・並び・残り 4／決 0／雲 1／全 5）
+全部の枠：2 本・残りの段 2（決 0・雲 1）
+- 2026-12-31 07:52:49 枠 1244：片付けを月2回、自分で回る形で置く（窓・並び・残り 2／決 0／雲 1／全 5）
 
 預けた仕事 6 件：
-- 枠 1216：今：控えを打ち直して commit と押しを見る（残りの段 2）
 - 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）（残りの段 3）
+- 枠 1244：片付けを月2回、自分で回る形で置く（残りの段 3）
+- 枠 1216：今：控えを打ち直して commit と押しを見る（残りの段 2）
 - 枠 1057（12-25 14:1x センコ）：訳が何であっても、窓が消えた所から戻れるかを、本当に落として確かめる（残りの段 2）
 - 枠 1179：今：1137 甲・声 606 本・乙の順で出す（声の無い 5 本も）（残りの段 2）
 - 枠 1171（12-29 12:18 センコ）：列から取る仕組みに一台の持ち数の上限（半分まで・多くて10件）を付ける（残りの段 1）
-- 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ（残りの段 5）
 
 ## ③ 今の公開の版
 
@@ -54,16 +49,6 @@
 
 ## ⑤ 棚の開いている課題と「案」（題だけ）
 
-- #353 棚：掘り出しの案：mixocreative/cia：Code Integrity Auditor AI skill — ［棚-案・棚-控え］
-- #354 棚：掘り出しの案：Luis-avalos1/lore：Claude Code Plugin: watchdog plug［棚-案・棚-控え］
-- #355 棚：掘り出しの案：ArtyaEXE/claude-mods：Windows-focused Claude Code mo［棚-案・棚-控え］
-- #356 棚：掘り出しの案：umerdarazkha-debug/run-watchdog：Claude Code skill: ［棚-案・棚-控え］
-- #357 棚：掘り出しの案：nathaliespb7-creator/memsentry：Catch agent memory o［棚-案・棚-控え］
-- #358 棚：掘り出しの案：kobie3717/autoclaw：Self-healing infrastructure watc［棚-案・棚-控え］
-- #359 棚：掘り出しの案：Lethe044/hermes-incident-commander：Observe-first in［棚-案・棚-控え］
-- #360 棚：掘り出しの案：bhusingh/ai-watchdog：Stop your AI coding assistant ［棚-案・棚-控え］
-- #361 棚：掘り出しの案：Temikus/claude-watchdog：Claude Code plugin that aut［棚-案・棚-控え］
-- #362 棚：掘り出しの案：My Coding Agent Waited 2 Hours on a 20-Minute Job.［棚-案］
 - #363 棚：掘り出しの案：waitdeadai/honest-eta：Claude Code Stop hook that bl［棚-案・棚-控え］
 - #364 棚：掘り出しの案：iamkorun/hydra：Autonomous CTF batch solver with 3-l［棚-案・棚-控え］
 - #365 棚：掘り出しの案：agent-token-sentinel：Local-first watchdog and conte［棚-案・棚-控え］
@@ -114,6 +99,16 @@
 - #410 棚：掘り出しの案：Teddy-Bear-code/AI_Rule：Reusable, tested AI coding ［棚-案］
 - #411 棚：掘り出しの案：ShalafiCoren/claude-code-guardrails：Hooks for Claud［棚-案］
 - #412 棚：掘り出しの案：CodeMonkey-Mike/monkeystack：Guardrails and a small ［棚-案］
+- #413 棚：掘り出しの案：kopp0510/claude-dd：Portable Claude Code profile — 8［棚-案］
+- #414 棚：掘り出しの案：mattyopon/claude-fake-work-guard：Measure and preven［棚-案］
+- #415 棚：掘り出しの案：AlethiaQuizForge/no-hallucination：Stop your AI from［棚-案］
+- #416 棚：掘り出しの案：jmm2020/hallucination-detector：Claude Code hooks th［棚-案］
+- #417 棚：掘り出しの案：@agentreceipts/recy：Your AI coding agent says "All ［棚-案］
+- #418 棚：掘り出しの案：xiaogeli/claude-prove-done："Done" ≠ done. A Claude ［棚-案］
+- #419 棚：掘り出しの案：mengazaa/anti-hallucination-rules：7 system-level ru［棚-案］
+- #420 棚：掘り出しの案：7alexhale5-rgb/devils-advocate：Claude Code skill fo［棚-案］
+- #421 棚：掘り出しの案：a-ariff/ariff-claude-plugins：62 plugins that turn C［棚-案］
+- #422 棚：掘り出しの案：cryptonerdcn/UI-Visual-Validator-Agent：A specialize［棚-案］
 
 ## ⑥ decisions.md（センコが書く・そのまま写す）
 
