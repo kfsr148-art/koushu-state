@@ -1,5 +1,5 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 検査中
+head: 検査中、、、。
 subj: 枠 1236：今：札
 sNow:  (4/4)
 mikomi: 6分 開始 12/30 20:01 書いた 05:48 終わり 05:54
@@ -9,6 +9,6 @@ rl: s % sr  w 56%
 fable: 0% リセット 1/4 20:00（API 06:20）
 card: 12/31 06:14:39 🪟 止まっとるかも：雲の走りが 41 分たって… / 件名: 枠 1236：掘り出し ambiguity（尽きるまで・裏取りの落ちで起こし直し）
 ura: 下請け動作0／直近 06:29 裏取り3：枠1236 人… 終、06:24 裏取り2：枠1236 掘… 終、05:47 裏取り：枠1192 三つ… 終／雲 掘り出し 順番待ち（06:19〜）・直近 06:27 通しの確かめ（枠 1074） 成功、06:22 公開の後の試し 成功、06:24 声をm4aで作る 成功
-reply: 2026-12-31 06:27:56 枠 1236：今：札
-replyBody: The second check on 枠 1236 failed on one thing: the stuck item's line on the waiting list didn't say what you'd need to answer. I've fixed that, and a third check is running now. If it fails too, the 
+reply: 2026-12-31 06:30:18 枠 1236：今：札
+replyBody: 枠 1236's card is out through `job-sync` (4 of 4 steps). The card also has to be written onto the bridge and archived (the `/hashi` steps), and I haven't done that yet. What the card says: - **Done:** 
 wait: 0
