@@ -1,6 +1,8 @@
-刻: 2026-12-31 02:44:49
+刻: 2026-12-31 02:46:30
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-Nothing has changed since my last message. I'm waiting on the cloud dig for the word "timeout" (枠 1236, run 52804384692). Its wait is registered, so the resident watcher will wake me when it finishes.
+The timeout dig found nothing new. The handoff dig is running now (run 52805682722, due about 02:57), and its cloud wait is registered.
 
-The open step, "start the next dig", is waiting on that dig. Its mark stays [ ] because `job-sync` only takes the cloud-wait mark [雲] when a step is first created. The helper queue is empty. After the timeout dig come handoff, rollback, 空振り and 取り違え, one at a time.
+The waiting list (line 18) shows 4 words left: handoff, rollback, 空振り and 取り違え. `hori-nokori.js` counts the same.
+
+The watcher asked again for a helper to survey which files 枠 1236 touches. I didn't start one: a helper finished that survey at 02:40, and I've already used it to fix 1236's step list. The inbox is empty.
