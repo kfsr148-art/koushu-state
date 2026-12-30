@@ -9,6 +9,6 @@ rl: s % sr  w 55%
 fable: 0% リセット 1/4 20:00（API 05:02）
 card: 12/31 04:48:14 🪟 窓を起こす待ち手が居ません（窓は手待ち・受… / 窓を起こす待ち手が居ません（窓は手待ち・受信箱の未処理 1件・雲待ち waiting）
 ura: 下請け動作0／直近 05:09 裏取り3：step-ku… 終、05:04 裏取り2：step-ku… 終、04:56 裏取り：1236 見込み… 終／雲 走り0・直近 04:19 通しの確かめ（枠 1074） 成功、04:15 公開の後の試し 成功、04:14 自動検査と配信 成功
-reply: 2026-12-31 05:06:38 おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分…
-replyBody: I closed two watcher lines: - **"Second check finished":** I'd already handled that report. - **"Hand a 棚 issue to a helper":** it was sent before the third check started, so I didn't han
+reply: 2026-12-31 05:12:21 おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分…
+replyBody: The commit ran past 60 seconds and moved to the background (task bybh6ncnt), and it's still running. I won't start another git command in `~/.claude` until it finishes. Where the alarm fix 
 wait: 0
