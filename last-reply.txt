@@ -1,8 +1,12 @@
-刻: 2026-12-31 08:28:33
+刻: 2026-12-31 08:29:04
 件名: 枠 1194：掘り出しに三つの言葉（1192 の六本の 4〜6・一本ずつ）
 
-The watcher asked a second time to start 枠 1244. Nothing in it can run until the GitHub token has the `workflow` scope, which only you can add. I've already recorded that, so I'm not starting a helper for it.
+枠 1244 can't go further yet. The GitHub token still has only `gist`, `read:org` and `repo`, so the cleanup workflow can't be written to koushu-state main.
 
-The one helper running is the second check on 1194. The inbox is empty.
+It has two steps left: put the workflow there, then start it once and check 二代目's answer. Its template is already on nidaime.
 
-To unblock 1244, type `! gh auth refresh -h github.com -s workflow`.
+To add the scope, type this in this window:
+
+`! gh auth refresh -h github.com -s workflow`
+
+It opens a browser confirmation. After that I'll place the workflow and start it. The inbox is empty, and 1194's second check is still running.
