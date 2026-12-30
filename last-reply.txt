@@ -1,15 +1,12 @@
-刻: 2026-12-31 04:37:05
-件名: 枠 1236：今：次の1本を起こす（重ねない）
+刻: 2026-12-31 04:50:01
+件名: おかしい動き：枠 1236 が終わりの見込みを 30分過ぎている（見込み 12分）
 
-The 空振り re-dig (run 52816091855) is slower than I estimated. 7 of its 13 jobs are done, 1 is running and 5 are queued, so it should finish around 05:00 rather than 04:30.
+The watcher raised an urgent anomaly: 枠 1236 had run 30 minutes past its 12-minute estimate. I've found the cause and fixed it, and the checker is verifying the fix now.
 
-Two sheets came back from 二代目:
+- **Cause:** the watcher skips any frame whose current step is marked [雲] while a cloud wait is registered (`tsumari-ban.js` line 325). 1236's waiting step was still a plain [ ], because `job-sync` only gives the [雲] mark when the step list is first created. So the registered 空振り wait didn't count, and the watcher measured 1236 against the 12-minute estimate from its 03:55 resume.
+- **Fix:** I changed that step to [雲] in 1236's step file, `job-steps/20261230-200136-1236.txt` line 10, with a backup beside it. The Stop hook asks for exactly this. When 1236 comes back to the front, the watcher will leave it alone while the 空振り wait is registered.
+- **Doubt:** CLAUDE.md says steps are written only through `job-sync`, while the Stop hook says to rewrite the mark in the file directly. I've asked the checker to weigh in on that too.
 
-- **案 issues (1966):** 275 have come from the digs, and none has moved on to 棚. 257 carry 棚-控え (set aside), probably applied automatically by the 枠 1233 sweep. 10 of those also carry 棚-着手 (started).
-- **December archive (1967):** 430 frames and 460 cards so far. The busiest day was 12-17, with 67 frames.
+I took the anomaly on the ledger as an urgent frame, with 2 of its 3 steps done. The last step is the card, written after the checker's pass.
 
-I added two read-only sheets:
-- **1968:** whether you or the machine added 棚-着手 to those 10 issues.
-- **1969:** a summary of how the `~/.claude` scripts changed over the last three days.
-
-The inbox is empty.
+The 空振り re-dig (run 52816091855) should finish around 05:00. The inbox is empty.
