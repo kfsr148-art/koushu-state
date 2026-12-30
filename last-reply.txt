@@ -1,12 +1,6 @@
-刻: 2026-12-31 02:43:39
+刻: 2026-12-31 02:44:49
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-I fixed 枠 1236's step list, since the survey found it out of date: it still said the job was "check the ambiguity result". 1236 is now the current job, with 2 of its 4 steps ticked.
+Nothing has changed since my last message. I'm waiting on the cloud dig for the word "timeout" (枠 1236, run 52804384692). Its wait is registered, so the resident watcher will wake me when it finishes.
 
-- **Ticked:** checking the ambiguity result, and adding the 4 new words (worktree, timeout, handoff, rollback).
-- **Next:** start the next dig, one at a time. That step stays open while the chain goes on.
-- **Last:** the card.
-
-The survey found no clash with other work. 1236 touches the waiting list (line 18), its step list, and what the cloud dig writes to `reports/horidashi/`.
-
-The timeout dig (run 52804384692) is still running. After it come handoff, rollback, 空振り and 取り違え, one at a time.
+The open step, "start the next dig", is waiting on that dig. Its mark stays [ ] because `job-sync` only takes the cloud-wait mark [雲] when a step is first created. The helper queue is empty. After the timeout dig come handoff, rollback, 空振り and 取り違え, one at a time.
