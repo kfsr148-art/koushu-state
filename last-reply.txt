@@ -1,17 +1,27 @@
-刻: 2026-12-30 09:40:12
+刻: 2026-12-30 09:54:20
 件名: 枠 1229：今：札
 
-I've marked this helper-count notice done. Nothing new can go to a helper right now:
-- 枠 1194 was just recounted, and its next step waits on the 見積 dig.
-- 1223, 1224 and 1228 wait on the same dig and on the lock you need to delete.
-- 1226 waits on your paste.
-- One helper is still on 枠 1216.
+Most of this turn is still in flight:
 
-The v413 worktree checkout is still running.
+- **枠 1229, v413:** the separate worktree for v413 is still being created. It's been running about 20 minutes, slow because the repository is large. Once it's ready, my v412 commit gets applied on top of 紙 1852's v412.
+- **枠 1216:**
+  - **Cause:** the 180-second timeout in the earlier backup run came from the key check, not the secret check. That was fixed before, and the 02:32 backup push went through.
+  - **New fix:** the helper found a different weakness. On a big night, the secret check's 60-second limit runs out, and the backup is then pushed unchecked. It changed `home-backup.ps1` so the check gets whatever is left of the job's 600 seconds, between 60 and 300. A copy is saved as `home-backup.ps1.bak-20261230-w1216c`.
+  - **Tests:** a test on dummy data passed for a clean backup. The other two, a fake key and a test secret word, are running now.
+- **Secret-check hits:** the two things the check flagged are real, not false alarms.
+  - Line 256 of `orders-open.tsv` holds the current ntfy topic name.
+  - Line 3 of `bridge-now.xml` holds two playlist links you pasted.
+
+  Until you decide what to do with them, any nightly backup that includes those two files will be stopped by the check.
+- **Inbox:** I marked the 18 lines from 06:09 to 08:57 done. Their work was handled before this point in the session. The two lines asking to bring 枠 1192 back up just wait their turn: its re-dig is last in the queue of words to mine.
+
+Two things need your hands:
+- Delete the stale lock `~\Desktop\mahjong\koushu-state\.git\worktrees\w1168-ni-wt\index.lock`, once you've checked no git is running.
+- Decide what to do about the two hits above.
 
 残り:
 1. 枠 1229: the worktree result, then v413, static check, push, confirm the published version reads 413, a fourth check, the card
-2. 枠 1223, 1224 and 1228: after the 見積 rerun and the lock removal, write and push its sheets, lower the count to 12, start estimate duration
-3. 枠 1216: take in the helper's result
+2. 枠 1216: the results of the two remaining tests, then a check and the card. What to do about the two real hits is your call.
+3. 枠 1223, 1224 and 1228: after the 見積 rerun and the lock removal, write and push its sheets, lower the count to 12, start estimate duration
 4. 枠 1226: after your paste goes in, build the next bundle from the `w`/`y` draft, re-check, write the card
 5. 枠 1225: after your paste, confirm in the records that 9194 or 1178 moved, then write the card
