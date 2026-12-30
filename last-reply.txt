@@ -1,22 +1,30 @@
-刻: 2026-12-30 18:36:43
+刻: 2026-12-30 18:43:11
 件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-Status: working (VAIO clock about 18:38). I didn't start the two helpers named in the 18:35 notice, because the work they'd do is already done. I recorded why, and the line is marked [x].
-- **Frame 1228:** its read-only helper already returned a file list at about 18:30.
-- **Frame 1234:** a rewrite helper already did the edit, and its file list is known: `panel-view.js` (lines 808–841 and 855) and the new `~/.claude/omosa-kazoe.js`.
-- **Queue:** it reports 8 helpers short and 5 frames startable. It also says not to invent work to fill the gap.
+Status: working (VAIO clock about 18:43). Frame 1231's switch did not happen: git refused it and changed nothing. I stopped the run after it hung, and frame 1231 is paused until I've sorted out some uncommitted edits.
 
-**Running:**
-- Frame 1231: switching local main to origin/main, detached, expected around 18:45. The 3 local-only commits are kept on the backup branch `w1231-tematoko`.
-- Frame 1232: the "ambiguity" dig in the cloud, expected around 18:50.
+**What happened with the switch:**
+- `handle64` hung from 18:29. It's the wrapper's check for open file handles in the voice folder.
+- I stopped the run I'd started (pid 3636) and that `handle64` (pid 10828).
+- Stopping `handle64` let the wrapper continue to the switch anyway, and git refused it ("Aborting"). It would have overwritten 26 files with uncommitted edits, plus 3 untracked dig files (`items-0095`–`0097`). Main is unchanged at 3 ahead, 52 behind.
 
-**Next:** when the switch finishes, I'll read its result. Then I'll continue frame 1234 (panel version bump, cloud panel-check, push) in the same folder.
+**What's protected now:**
+- The 3 local-only commits are on the backup branch `w1231-tematoko`.
+- The cut rebase's saved dirty state (autostash 1b32754) is on the branch `w1231-autostash`, so it can't be lost.
+- The leftover rebase files are in `~/.claude/local-only/w1231/`.
+- The stall is recorded in tomari (`w1231-switch-dirty`).
+
+**Why I stopped:** the uncommitted edits are in `CLAUDE.md`, `koushu-handan.html`, the panel files, rules and skills. They match neither HEAD nor the older origin base, so they look like real unfinished work, perhaps from another window or frame 1229's panel v414. The frame says unfinished edits must not be lost. Next I'll work out whose they are from the diffs and timestamps, save them as a commit on a separate branch, then switch.
+
+**Frame 1234 also affected:** its version bump touches `panel-ver.txt` and `panel.html`, which are among those uncommitted files. So it can't go ahead until they're sorted.
+
+**Running:** frame 1232's "ambiguity" dig in the cloud, expected around 18:50.
 
 残り8件
-1. Frame 1231 extra 1: read the switch result, confirm main matches origin and a push goes through, card.
-2. Frame 1234: once the switch finishes, bump the panel version in five places, run panel-check in the cloud, push, confirm on the public page, card (with the usage).
-3. Frame 1194: re-place the missing sheets 36 and 37 on nidaime.
-4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
+1. Frame 1231 extra 1: identify the uncommitted edits, save them to a branch, switch main to origin/main, confirm a push goes through, card.
+2. Frame 1234: after step 1, bump the panel version in five places, run panel-check in the cloud, push, confirm on the public page, card (with the usage).
+3. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
+4. Frame 1194: re-place the missing sheets 36 and 37 on nidaime.
 5. Close the bridge ledger for the 17:43, 17:44 and 18:01 signals.
 6. Add 1–2 read-only sheets (20 minutes or less) to nidaime.
 7. Frame 1199: check whether it's already done and fix its ledger.
