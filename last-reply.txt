@@ -1,10 +1,7 @@
-刻: 2026-12-31 00:13:04
+刻: 2026-12-31 00:13:33
 件名: 枠 1226：今：札
 
-I added two read-only sheets, 1941 and 1942, to machine 2's branch, and they match what I wrote. Both are about the two cloud failures still showing as warnings.
-
-- **Sheet 1941:** reads the step that failed in the 23:26 voice run ("move the finished voices, match them against the ledger, push back"). It lists every condition in that step that can fail the run.
-- **Sheet 1942:** reads the "turn the run red if anything failed" step behind the 23:25 failure. It works out what that step is looking at, to show whether a real earlier failure set it off or the step can fail on its own.
+I didn't start a helper. The only frames that could be started, 1228 and 1236, are both waiting on the dig chain, and this window doesn't start digs. That leaves nothing to hand off. Frame 1229's second check is still running.
 
 残り3件
 1. Frame 1229: second check, then the card.
