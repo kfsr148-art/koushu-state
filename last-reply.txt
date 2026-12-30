@@ -1,16 +1,28 @@
-刻: 2026-12-31 08:14:43
+刻: 2026-12-31 08:23:49
 件名: 枠 1192：掘り出しを三つの一言で尽きるまで（雲）・二代目が読んで選ぶ
 
-The watcher said too few helpers are running: 2 against a floor of 8. Nothing else can start right now, so I closed the line without starting more.
+枠 1192 failed its third check, so it has stopped. Under the three-fail rule it gets a "stopped" card and is not marked done, and I won't try a fourth fix.
 
-- **枠 1244:** the item it counts as startable is its "start once" step. That step can't run yet, because the cleanup workflow isn't on koushu-state. Placing it needs the `workflow` scope on the GitHub token.
-- **枠 1216:** waits on your answer about the two lock files.
-- **枠 1192 and 1194:** each is with a checker, and those are the 2 running helpers.
+The checker's reasons:
+- **Its own tools fell short:** it couldn't open the bridge, so it couldn't read 1192's wording itself. It also had no `gh`, so it couldn't confirm #413–#422. I've checked #413 and #422 myself: both are open and labelled `棚` and `棚-案` only. The helper's draft had listed `棚-控え` too, but I didn't use that label.
+- **Missing time:** the card text had no timestamp for when the lists came out, which is what "done" means for this frame.
+- **Picked list half-updated:** `w1192-erabi.md` still has old lines saying 26 sheets and 214 items. It has no sections for sheets 28 and 43, and sheet 06's line isn't tied to #413–#422.
+- **I was wrong about 214 vs 210:** the gap can be worked out. 214 − 10 (sheet 06, not filed until today) + 2 (sheet 28) + 4 (sheet 43) = 210. The card also left the remaining-item count blank.
 
-The inbox is empty. Three things only you can do would let work continue:
+What did get done in 1192:
+- **Digs:** all three problems were dug until exhausted.
+- **Picks:** 二代目 read 28 sheets and made 220 picks.
+- **Issues:** 213 issues were filed from those picks, plus #413–#422 for sheet 06.
 
-- **枠 1244:** type `! gh auth refresh -h github.com -s workflow` in this window.
-- **枠 1236:** say whether the stuck dig's spam item needs a reading sheet: 「しないでよい」 or 「読ませて」.
-- **枠 1216:** answer the question below.
+Restarting 1192 is your call. A fourth try would need the checker's tool limits sorted first.
 
-Can I delete `index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`, so the daily backup can run again?
+枠 1194 failed its first check. A helper is now writing its per-problem list, `w1194-erabi.md`. I cleared the stale line asking you to delete an `index.lock` for 1194: that sheet reached nidaime another way, so it never needed you.
+
+The inbox is empty.
+
+残り5件：
+1. 枠 1194: the helper is writing the list; then the card and a second check.
+2. 枠 1192: stopped after three fails; restarting is your call.
+3. 枠 1244: needs the `workflow` scope, via `! gh auth refresh -h github.com -s workflow`.
+4. 枠 1216: waiting on your permission to delete the two stale lock files.
+5. 枠 1236: waiting on your word about the stuck dig's spam item: 「しないでよい」 or 「読ませて」.
