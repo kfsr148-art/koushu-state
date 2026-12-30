@@ -1,30 +1,12 @@
-刻: 2026-12-30 19:06:48
+刻: 2026-12-30 19:07:47
 件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
 
-Status: working (VAIO clock about 19:08). Frame 1231's main problem is fixed, and frame 1234's panel-check is running detached (expected by 19:20).
+Status: working (VAIO clock about 19:10). Frame 1234's panel-check is still running detached; every check in its log so far has passed (✓). The 19:04 "switch finished" inbox line is marked [x], since I already read that result.
 
-**Frame 1231 extra 1:**
-- The third attempt worked: local main now matches origin/main exactly (0 ahead, 0 behind, at f98ec9030c, v1665).
-- Every change from before the switch is saved on a branch:
-  - `w1231-tematoko`: the 3 old local-only commits.
-  - `w1231-autostash`: the cut rebase's saved state.
-  - `w1231-wip`, `w1231-wip2`, `w1231-wip3`: the save commits, made just before each switch attempt.
-- I didn't use reset --hard, checkout -f, clean or force, and nothing was deleted.
-- One part of the frame's done condition is still open: seeing a push go through. Frame 1234's push will be that push.
-
-**Frame 1234:**
-- The `panel-view.js` patch reapplies cleanly on the new main, and `node --check` passes.
-- No panel version bump is needed. This file is the watcher-side script that builds `panelView` into `state.json`, and the panel already shows the omosa box from v416.
-- `panel-check --static` is running detached, with its wait registered.
-- If it passes, I'll commit only `panel-view.js`, push with `push-mine.ps1`, and then check `panelView.omosa.ichi` in `state.json`.
-
-**Nidaime:** the two read-only sheets (20 minutes or less, no links, keys or names) are on the nidaime branch:
-- Sheet 1911: why the "clarify" dig shows 224 items when it recorded 219 new plus 5 dropped.
-- Sheet 1912: why sheets 36 and 37 from the "estimate duration" dig are missing.
-
-So nidaime now has 1908, 1911 and 1912 waiting, plus sheet 38.
-
-**Running:** the "ambiguity" dig for frame 1232 in the cloud (it was due around 18:50).
+The watcher will wake me when panel-check ends. If it passes, I'll:
+1. Commit only `panel-view.js` and push it with `push-mine.ps1`. That push also covers frame 1231's last condition, seeing a push go through.
+2. Check that `panelView.omosa.ichi` appears in `state.json`.
+3. Write the cards for frames 1234 and 1231.
 
 残り7件
 1. Frame 1234: read the panel-check result, commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
