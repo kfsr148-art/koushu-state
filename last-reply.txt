@@ -1,24 +1,34 @@
-刻: 2026-12-30 20:35:24
+刻: 2026-12-30 20:39:44
 件名: 枠 1238：鳴らし直すの一覧は、自動で鳴らしても残った物だけを並べる
 
-Status: working (VAIO clock about 20:47). I've started a helper for frame 1237 and closed the 20:34 inbox line. Four jobs are running, none of them touching the same files.
+Status: working (VAIO clock about 20:42). The machine clock read 20:36 a few minutes ago, so my 20:45 and 20:47 status lines earlier were ahead of the real time.
 
-**Frame 1237's check:** the verifier is reading the ledgers, the full frame text, commits and card records for frames 1192, 1194 and 1229.
-- For each frame it reports the done condition, whether a matching record exists, and a verdict: done and safe to close, not done with what's left, or not enough record to say.
-- It only reads. I'll close a frame only if its record shows it's done, as frame 1237 requires.
+**Nidaime:** pushed the two new read-only sheets (commit `4592b9d863`). Both match my local drafts byte for byte.
+- Sheet 1915 asks why the dig finds nothing new.
+- Sheet 1916 traces where each row of the "ring again" list gets its text.
 
-**Also running:**
-- `panel-check --static` for frames 1234 and 1238 (about 21:20).
-- The "leftover" dig for frame 1236 (about 21:45).
-- A helper drafting two read-only sheets for nidaime.
+**Frame 1236 (dig chain):** "leftover" also found 0 new items, the fourth empty dig in a row. The count is now 14, and "stuck" is running (run 52742046483) with its wait registered.
+
+Every word dig is likely to come back empty. The helper's reading of the code, which sheet 1915 has nidaime confirm, is:
+- the dig fetches from fixed URLs;
+- the word only filters what was fetched;
+- so changing the word never changes what is searched.
+
+Frame 1236 asks for one dig at a time, so I'm continuing and will put this on its card.
+
+**Inbox:** closed the 9 lines from 20:03–20:31 that are already handled.
+
+**Still running:**
+- `panel-check --static` for frames 1234 and 1238, detached, with its wait registered until about 21:20.
+- The frame 1237 verifier, checking frames 1192, 1194 and 1229.
 
 残り9件
 1. Frames 1234 and 1238: read the panel-check result, commit, catch up and push once, check `omosa.ichi`'s cut-short row and the real "ring again" list, rerun the verifier, cards (usage 1.6%, week 46→47.6).
 2. Frame 1231 extra 1: card. The forced branch move is recorded as a failure, and the missing `serifuShortOn` change needs your decision.
 3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
-4. Frame 1236: when "leftover" returns, the reading sheet if it found anything, count 15→14, then "stuck" (one at a time).
+4. Frame 1236: when "stuck" returns, the reading sheet if it found anything, count 14→13, then "deadlock" (one at a time). The card notes that the word doesn't change what is searched.
 5. Frame 1237: once the verifier returns, close the frames among 1192, 1194 and 1229 that are done, take the clarify failure off the alerts, check the alert count drops, card.
-6. Nidaime: read and push the two new sheets when the helper returns them.
+6. Nidaime: read the answers to sheets 1913–1916 when they come back.
 7. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
 8. Frame 1199: check whether it's already done, fix its ledger, card.
 9. Frame 1228: check once its worker is up.
