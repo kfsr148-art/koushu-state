@@ -1,13 +1,13 @@
-刻: 2026-12-31 01:53:27
+刻: 2026-12-31 01:57:41
 件名: 枠 1233：見終わった案を、自動で「控え」へ移す
 
-The dig chain has stopped because no window carried it on, not because of an error. The user asked in 枠 1223 for the window to start the digs one at a time. Since 12-30 12:52 (UTC), nobody started the next one. 枠 1236's next word is race, and the chain is about halfway through: idle and the words before it are done. Its queue doesn't include the two words 枠 1194 still needs (空振り, 取り違え).
+I've restarted 枠 1236's dig chain. The race dig is running on GitHub Actions (run 52796958754), and the cloud wait is registered as `w1236-race`, due in about 12 minutes. I kept the same form as the recent runs: one shot, no dig-until-done. When it finishes, I'll write the result into line 18 of the waiting list and start the next word, premature.
 
-Where things stand:
-- **枠 1194:** put back aside with this finding. Its next step is to add 空振り and 取り違え after the end of 1236's queue.
-- **枠 1233:** on top again, waiting for its third and last 裏取り. If it passes: commit and push `shelf-tag.js`, then the card.
+I'm still waiting on 枠 1233's third and last 裏取り. If it passes, I'll commit and push `shelf-tag.js` and write the card. If it fails, the job stops and I'll write a 「止めた」 card instead.
+
+The inbox is empty.
 
 残り3件：
 1. 枠 1233：third 裏取り running, then commit, push and the card.
-2. 枠 1236：next, start the race dig after checking what's already running. Then go down its queue one at a time, then 空振り and 取り違え for 1194.
+2. 枠 1236：race dig running. Then premature, retry, secret leak, worktree, timeout, handoff and rollback, one at a time. After that, 空振り and 取り違え for 枠 1194.
 3. 枠 1192 and 枠 1216：set aside. 1216 waits for the 05:00 run.
