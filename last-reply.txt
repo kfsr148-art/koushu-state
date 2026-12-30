@@ -1,4 +1,16 @@
-刻: 2026-12-30 23:01:08
+刻: 2026-12-30 23:02:45
 件名: 枠 1231 の足し1：一代目の koushu-handan に残った取り込みの跡をよけて、押せる形に戻す
 
-Frame 1231 addendum: its check is still running, and the card waits for the result. Everything else stands as in my last update.
+Frame 1231 addendum failed its first check because the evidence for one condition wasn't shown. The second check is now running.
+
+- **Why it failed:** condition 2 (the 3 local-only commits don't need to go on main) had no evidence attached.
+- **Evidence now written:** `~\AppData\Local\Temp\claude\s\641125557315\scratchpad\w1231-ashi1-shouko.txt`
+  - The two `docs/buhin` sheets on main hold the same words as 56ebefbd. The only difference is that main's copies end each line with CR (57 and 56 lines).
+  - The public `ver.txt` reads 1665. The v1664 publish was fixed by 55780e114d (paper 1857).
+  - The lines check reports that both lines files match the game.
+- **Nothing to push:** main lacks nothing from the 3 commits.
+
+残り3件
+1. Frame 1231 addendum: second check running, then the card.
+2. Frame 1194 addendum 2: next from the parked list.
+3. Frame 1237: steps 2–5 once frame 1231's addendum is done.
