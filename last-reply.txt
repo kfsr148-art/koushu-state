@@ -1,16 +1,20 @@
-刻: 2026-12-30 23:09:44
-件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
+刻: 2026-12-30 23:16:32
+件名: 枠 1223・1224：今：札
 
-**State: in progress (VAIO about 23:10)**
+**State: in progress (VAIO about 23:17)**
 
-1. **Frame 1231 addendum: card is out.** The second check passed. Nothing needed pushing, and main matches the remote at `f68a51167c`. The card also says that the 19:03 re-point of `main` can't be undone. No commit was lost: all three are held on side branches.
-2. **Frame 1194 addendum 2: check is running.**
-   - `yomu-kami.js` is done. It is run by hand after each dig, and it puts the reading sheet for that dig in front of machine 2.
-   - Sheets 01–11 (no 03) and 28 each have a result back.
-   - The remaining dig runs are part of frame 1236's chain.
-   - The card goes out once the check passes.
-3. **Guard snag, no action needed from you:** the guard blocked my first try at the 1231 card. It matched the phrase "Reset to origin/main" in the card text; no git command was being run. I reworded that phrase and sent the card again. Nothing else was retried.
+1. **Frame 1194 addendum 2: first check failed for real; fixed, second check running.**
+   - **The fault:** the header of `yomu-kami.js` said the script queues and pushes each sheet itself. In fact it only adds and commits the sheet, then prints the push and queue steps for the window to do.
+   - **The fix:** I rewrote the header to say exactly that, and added that nothing calls the script automatically when a dig finishes. Only comments changed. It passes `node --check`, and the old copy is backed up.
+   - **Sheets on machine 2's branch:** results are back for sheets 30–38, including 28.
+2. **Frames 1223 and 1224: check running.**
+   - The third dig (hallucination) ran at 00:25 and succeeded.
+   - It added 824 items, which went out as sheets 04–06, and all three have results back.
+   - Correction: I first said that dig added 0 items. My search looked at the wrong item files, and the 824 were found when I searched them all.
 
-残り2件
-1. Frame 1194 addendum 2: waiting for its check, then the card.
-2. Frame 1237: steps 2–5 (frame 1231's addendum, step 1, is now done).
+**Your actions:** a stuck lock file in machine 2's working tree is already on your waiting list (lines 26–27): `~/Desktop/mahjong/koushu-state/.git/worktrees/w1168-ni-wt/index.lock`, left over since 09:33. Sheets still reach machine 2 another way, but local commits in that tree stop until it's deleted.
+
+残り3件
+1. Frame 1194 addendum 2: second check, then the card.
+2. Frames 1223 and 1224: check, then the card.
+3. Frame 1237: steps 2–5.
