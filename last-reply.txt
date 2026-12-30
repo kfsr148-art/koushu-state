@@ -1,36 +1,21 @@
-刻: 2026-12-30 19:45:37
+刻: 2026-12-30 19:47:24
 件名: 枠 1235：取り込みと押しの git を途中で切らない形にする
 
-Status: blocked by the bridge gate (VAIO clock about 19:47). I've stopped making calls.
+Status: blocked by the bridge gate (VAIO clock about 19:49). I've made no tool calls.
 
-**What happened this turn:**
-- The gate let one shell command through: the ledger close for the stuck 19:33:15 bell.
-- That close refused to run because there was no full bridge read through `bridge-pick.js` in the last 30 minutes. It's the same refusal frame 1231's ledger close hit earlier.
-- I then tried to start frame 1234's push. The gate refused it, its 6th and last allowed refusal, so I'm not trying anything else.
+The 19:46 line asks for three read-only helpers to list the files that frames 1228, 1234 and 1235 touch. Frames 1228 and 1234 already have their lists. Frame 1235's list is new and worth having, and I'll start that helper first once the gate clears. The gate has used all 6 of its allowed refusals on the stuck 19:33:15 bell, so I'm not making any calls until it lifts.
 
-**Why it's a deadlock:**
-- The gate lifts only once that ledger line is closed.
-- Closing it needs a full read of the bridge saved to a file and given to `bridge-pick.js`.
-- The gate blocks saving files and running other commands.
-- So I can't clear it from inside this session. The two earlier gates (17:44, and this one until 19:46) cleared on their own, so this one may as well.
-
-**Ways to clear it:**
-1. Wait for the gate to release by itself, then send `next` again.
-2. Close the ledger line by hand without the read check, if `bridge-ledger.js` has a way to skip it. I haven't checked whether it does.
-
-**Ready the moment the gate opens:**
-- Frame 1234: commit and push `panel-view.js`. panel-check passed. This push also closes frame 1231.
-- Frame 1235: start it.
-- Nidaime: push sheets 1913 and 1914. I've read both and they're clean.
-
-**Needs a fix:** when a frame gets two bells, the gate doesn't count the second bell as received, even though the receipt is under the heading. Changing the gate script isn't something I'm allowed to do on my own.
+Send `next` once the gate clears; the two earlier gates today cleared by themselves. Then, in order:
+1. Push frame 1234; this push also closes frame 1231.
+2. Start the helper that lists frame 1235's files, and read frame 1235's README.
+3. Push the two nidaime sheets.
 
 残り8件
 1. Frame 1234: commit `panel-view.js`, push, check `omosa.ichi`, card (with the usage).
 2. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
-3. Frame 1235 (priority): read section 5 of `w1909-tomari/README.md`, compare both files' sha1, back up, apply the diff when no git is running, syntax check, watch one pull and one push go through, card.
+3. Frame 1235 (priority): start the helper that lists its files, read section 5 of `w1909-tomari/README.md`, compare both files' sha1, back up, apply the diff when no git is running, syntax check, watch one pull and one push go through, card.
 4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
-5. Nidaime: push sheets 1913 and 1914.
+5. Nidaime: push sheets 1913 and 1914, and record the helper as handled.
 6. Frames 1194 and 1192: retry, read nidaime's answer to sheet 1911, and add sheets 36 and 37 to the sheet log.
 7. Close the bridge ledger for the 17:43, 17:44, 18:01, 19:32 and 19:33 signals (needs a full bridge read).
 8. Frames 1199 and 1229: check whether they're already done, fix the ledger, and write their cards.
