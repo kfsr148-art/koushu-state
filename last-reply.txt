@@ -1,37 +1,20 @@
-刻: 2026-12-30 19:59:31
-件名: 枠 1235：取り込みと押しの git を途中で切らない形にする
+刻: 2026-12-30 20:07:20
+件名: 枠 1236：今：ambiguity の走り（52720262764）の結果を見る
 
-Status: working (VAIO clock about 20:00). The gate has cleared and work is moving again.
+Status: working (VAIO clock about 20:07). I recorded why the 20:05 helpers aren't started and marked the line [x]:
+- **Frame 1228:** the watcher has already asked a worker to take it.
+- **Frames 1234 and 1235:** they have their file lists, and I'm working through both.
+- **Frame 1236:** the dig chain must run one dig at a time, so I'm keeping it here instead of handing it off.
 
-**Frame 1234** (`panel-view.js`, commit `7e9aea1c58`):
-- My first push was refused because the remote `main` had moved ahead.
-- A second run is now going, detached (pid 10308): bring `main` up to date, then push again.
-  - It runs through `git-heavy.sh` with `--autostash`, so the watcher's uncommitted files are kept.
-  - Being detached means no timeout can cut the rebase halfway.
-  - It won't push if a rebase is left half-done.
-- Its wait is registered with an estimate of 20:25. A successful push also closes frame 1231.
+Two things are still running: frame 1234's catch-up push (detached, waiting until about 20:25) and the background read of the ambiguity dig's log.
 
-**Frame 1235:** I've read the README and compared the sha1s. Neither file matches the README's originals, so I'm not applying the diffs.
-
-| File | README's original | Local | Local last changed |
-|---|---|---|---|
-| git-heavy.sh | `0c6b70c2` | `a05e0f09` | 12-15 |
-| git-push.ps1 | `671b04dc` | `bd15ad04` | 12-25 |
-
-- None of the 35 backup copies match either.
-- The README itself says it couldn't open the first machine's files. So its diffs were built against another machine's copies of these two files.
-- Next: the card.
-
-**Nidaime:** pushed sheets 1913 and 1914 (commit `ced1ee811b`), and checked them byte for byte against the drafts.
-
-**Helper starts:** the 19:52 and 19:58 lines are recorded. Frames 1228 and 1234 already have their file lists, and frame 1235 needs no helper.
-
-残り8件
+残り9件
 1. Frame 1234: wait for the catch-up push, then check `omosa.ichi` and write the card (with the usage).
 2. Frame 1231 extra 1: confirm frame 1234's push went through, then card.
 3. Frame 1235: card. Diffs not applied, because both files' sha1s differ from the README's originals.
-4. Frame 1232 extra 1: after "ambiguity" finishes, the reading sheet, the remaining count, and starting "misunderstood".
+4. Frame 1236 (with frame 1232 extra 1): confirm ambiguity's new-item count, add the four words (18 remaining), start "misunderstood" (one at a time), reading sheet, card.
 5. Frames 1194 and 1192: retry, read nidaime's answer to sheet 1911, and add sheets 36 and 37 to the sheet log.
-6. Close the bridge ledger for the 17:43, 17:44, 18:01, 19:32 and 19:33 signals (needs a full bridge read).
+6. Close the bridge ledger for 17:43 and 18:01 (needs a full bridge read).
 7. Frames 1199 and 1229: check whether they're already done, fix the ledger, and write their cards.
 8. Nidaime: read the answers to sheets 1913 and 1914 when they come back.
+9. Frame 1228: check once the worker is up.
