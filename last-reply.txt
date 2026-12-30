@@ -1,11 +1,7 @@
-刻: 2026-12-30 09:34:40
+刻: 2026-12-30 09:35:31
 件名: 枠 1229：今：札
 
-The abort worked: the koushu-handan checkout is out of the half-done rebase. `main` is back on my v412 commit (1 ahead, 6 behind origin/main), and the stash was put back.
-
-- **枠 1229:** 紙 1852's v412 overlaps mine only a little. It changed one line, 3台目's idle text, from 見張り to 契約切り替えボタン, plus the matching test expectations. Everything else clashes only on version strings. I'm redoing my change as v413 in a separate worktree based on origin/main. That keeps it away from the main checkout the resident monitor keeps writing to. The worktree is being created in the background and my commit applied there; then I'll line up the versions and the 3台目 text by hand, run the static check and push. After that, `main` drops my old v412 commit and simply follows origin/main.
-- **見積 estimation sheet:** writing it failed on a git lock in koushu-state's second-machine worktree (`w1168-ni-wt`). The lock is a minute old, so some other git process is using it; I didn't remove it. I'll retry once after the worktree build reports back.
-- **Helpers:** one is working on the 枠 1216 backup fix, finding why the secret check (the 秘密の門) runs past 180 seconds. One is updating the 枠 1194 item counts with the watchdog flapping and 見積 estimation results. I didn't redo the scoping for 1223 and 1224 that the monitor asked for, because both were already scoped earlier this session.
+That notice was the abort finishing; I'd already handled it last turn, so I've just marked it done. The v413 worktree is still being created in the background, with no output yet.
 
 残り:
 1. 枠 1229: the worktree result, then v413, static check, push, confirm the published version reads 413, a fourth check, the card
