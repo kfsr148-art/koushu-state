@@ -1,15 +1,16 @@
-刻: 2026-12-30 18:35:20
+刻: 2026-12-30 18:36:43
 件名: 枠 1234：「見張りの重さ」の釦に、1台目の数を載せる
 
-Status: working (VAIO clock about 18:36). Frame 1231's main switch is still running detached, and I'm keeping out of koushu-handan until it finishes.
-
-**Frame 1194:** sheet 38's entry is now in the sheet log `yomu-kami-last.json`. I backed up the log first to `~/.claude/local-only/yomu-kami-last.json.bak-w1194-38`, and the file still reads as valid JSON. I wrote it back with 1-space indentation, which may differ from the original layout; the contents are unchanged apart from the new entry. Sheets 36 and 37 are still missing from nidaime.
-
-**Frame 1234:** the budget notice says to keep going. It has used 1.6% so far (week 46% → 47.6%). Its next step, bumping the panel version, is in the same folder the switch is working on, so it waits until the switch finishes. The helper's `panel-view.js` edit is uncommitted. If origin changed that file, `switch -C` stops instead of overwriting it.
+Status: working (VAIO clock about 18:38). I didn't start the two helpers named in the 18:35 notice, because the work they'd do is already done. I recorded why, and the line is marked [x].
+- **Frame 1228:** its read-only helper already returned a file list at about 18:30.
+- **Frame 1234:** a rewrite helper already did the edit, and its file list is known: `panel-view.js` (lines 808–841 and 855) and the new `~/.claude/omosa-kazoe.js`.
+- **Queue:** it reports 8 helpers short and 5 frames startable. It also says not to invent work to fill the gap.
 
 **Running:**
-- Frame 1231: switching local main to origin/main, expected around 18:45. The watcher will wake me when it ends.
+- Frame 1231: switching local main to origin/main, detached, expected around 18:45. The 3 local-only commits are kept on the backup branch `w1231-tematoko`.
 - Frame 1232: the "ambiguity" dig in the cloud, expected around 18:50.
+
+**Next:** when the switch finishes, I'll read its result. Then I'll continue frame 1234 (panel version bump, cloud panel-check, push) in the same folder.
 
 残り8件
 1. Frame 1231 extra 1: read the switch result, confirm main matches origin and a push goes through, card.
