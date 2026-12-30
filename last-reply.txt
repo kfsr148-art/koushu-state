@@ -1,15 +1,21 @@
-刻: 2026-12-30 17:41:07
-件名: 枠 1194 の足し2：掘るたびに読む紙を自動で置く
+刻: 2026-12-30 17:53:43
+件名: 枠 1231 の足し1：一代目の koushu-handan に残った取り込みの跡をよけて、押せる形に戻す
 
-Status: waiting on the cloud. Nothing moved forward this turn: every parked frame I opened is stuck behind the same dig run, which has been queued for 45 minutes.
+Status: stopped (VAIO clock about 17:53). The bridge gate is still blocking every tool except reading the bridge, so none of the 6 new inbox items have been started.
 
-- **Frames 1192 and 1194:** I parked both again. Their next step (picking up new names, making sheets, the second-gen picking) can only start once the dig run brings in new results. It runs one search at a time under frame 1232, and the current one ("clarify", started 16:52) is still queued.
-- **Frame 1199:** I parked it too. Your waiting list says the signing and sending were done at 15:4x, and the record merges it into frame 1229, so its remaining cloud check goes on 1229's card. Its own step list still shows nothing ticked, so it isn't closed on its own.
-- **Inbox:** the sweep wouldn't close the 17:36 "conversation cut" line because the ledger has no matching row, so I marked it [x] by hand.
+**What I've done:**
+- The new frame is frame 1231 extra 1. Two receipt lines sit directly under its heading: "受領 2026-12-30 17:44:20" and "受領 2026-12-30 17:43:18".
+- I re-read that spot and both lines are in the bridge.
 
-The active frame is now "frame 1194 extra 2" at step 1 of 3, which is also waiting on the cloud.
+**What's blocking:** the gate still says the 17:44:20 bell has no receipt. Its message leaves the frame name blank ("鈴の枠 の見出しの下に…"), so it looks like it can't tell which frame that bell named. I've used 5 of its 6 allowed attempts, so I've stopped instead of retrying or going around it. I also couldn't log this in the stall record (tomari) or in a card, because both need the shell.
 
-残り3件
-1. Frame 1229 has been stopped at the card step for 488 minutes; its next step, the verification check, hasn't started.
-2. Frames 1192, 1194 and 1194 extra 2 continue once the dig brings in new results.
-3. The other 11 parked frames are still on the waiting list; I haven't checked them this turn.
+Can you tell me which frame number the 17:44 bell (senko/bell.txt) names? If it's frame 1231 extra 1, the receipt is already in place and the gate has a fault. If it's another frame, I'll write the receipt under that frame.
+
+残り7件
+1. Frame 1231 extra 1 (priority): fix the leftover rebase and catch local main up to origin/main. Not started; blocked by the gate.
+2. Close the bridge ledger for both bells. This needs the picker script, which needs the shell.
+3. Frame 1232 extra 1: the cloud dig run for "clarify" ended as failed. Confirm it, then start the next search ("ambiguity").
+4. Hand frames 1194, 1223, 1224 and 1228 to subagents, as the "start helpers" notice asks.
+5. The "not enough subagents" notice from the 3rd-gen machine: start subagents for waiting frames that don't touch the same files.
+6. Add 2–3 read-only sheets to the nidaime branch.
+7. Unpark frame 1194 extra 2 (the "pick up what's left" notice).
