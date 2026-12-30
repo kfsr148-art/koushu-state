@@ -1,31 +1,31 @@
 {
-    "t":  "2026-12-30T22:33:41+09:00",
-    "free_mb":  7106,
+    "t":  "2026-12-30T22:38:44+09:00",
+    "free_mb":  7456,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-30 22:32:54 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2026-12-30 22:35:18 [s1] gh put kekka/1931-nagai-kazoe.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-30 22:32:58 [s3] w1905: work place ~\\Desktop\\mahjong\\wt\\3 (looked past: 1: in use (14012|639342341746748304|2026-12-30T22:29:38) ; 2: in use (12344|639342341112060137|2026-12-30T22:28:35))",
-                     "2026-12-30 22:33:02 [s3] free-mem 7279MB (line here 540)",
-                     "2026-12-30 22:33:02 [s3] no time: 512 s left in this run (under 3078 s = max(480, 2 x usual 1419 s + 240 s)), 1932-mimi2-koe-2.md not taken",
-                     "2026-12-30 22:33:04 pool: worker 3 ended: no-time  (0.11 min, exit 0)",
-                     "2026-12-30 22:33:37 pool: kakari nobasu (alive stamp, 2 running) iki 1798637615"
+                     "2026-12-30 22:35:17 [s1] gh sha kekka/1931-nagai-kazoe.md fell: exit 1, free 7501MB, err: gh: Not Found (HTTP 404)",
+                     "2026-12-30 22:35:18 [s1] gh put kekka/1931-nagai-kazoe.md begin (cut after 240 s)",
+                     "2026-12-30 22:35:19 [s1] gh put kekka/1931-nagai-kazoe.md done (exit 0)",
+                     "2026-12-30 22:35:23 pool: worker 1 ended: sumi 1931-nagai-kazoe.md (5.74 min, exit 0)",
+                     "2026-12-30 22:38:39 pool: kakari nobasu (alive stamp, 1 running) iki 1798637917"
                  ],
     "rc":  {
                "name":  "taba-f2",
                "pid":  7488,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  5,
+    "claude_n":  4,
     "matsu":  3,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  7,
-                  "last_run_sw_s":  7
+                  "last_run_wall_s":  344,
+                  "last_run_sw_s":  344
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2739,
-    "lap":  "mem=585 loop=647 tail=802 lock=846 log=965 rc=2739",
+    "ms":  2590,
+    "lap":  "mem=480 loop=551 tail=723 lock=737 log=783 rc=2590",
     "win_busy":  true,
-    "win_at":  1798637616,
+    "win_at":  1798637915,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
-                     "floor":  "last heiretsu row is 4134 s old (over 1800 s)"
+                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
+                     "floor":  "last heiretsu row is 4437 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798637596,
+                 "ichi":  1798637833,
                  "san":  1798636510
              }
 }
