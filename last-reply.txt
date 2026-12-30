@@ -1,14 +1,11 @@
-刻: 2026-12-31 05:24:29
+刻: 2026-12-31 05:32:34
 件名: 枠 1236：今：札
 
-1194's word 見込み was dug after all, under a different form. 1194's first addition (足し1) split each long word into two, and the dig-until-done history since 12-29 shows each of 1194's three words dug that way:
+Two read-only sheets came back from 二代目. Neither found anything lost:
 
-| 1194's word | Dug as | New items |
-|---|---|---|
-| 空振り | 誤検知 heartbeat, watchdog flapping | 196, 407 |
-| 見込み | 見積 estimation (twice), estimate duration | 231, 0, 1350 |
-| 取り違え | 聞き返 clarify | 213 |
+- **Voice workflow failures (1971):** the 6 failures in a row are all second attempts of runs whose first attempt had already pushed the voices. On the rerun, `git commit` finds nothing new and exits with an error (`voice-m4a.yml` line 169). So it's noise, not missing voices.
+- **Cancelled koushu-state runs (1972):** all 128 were deploys bumped by a newer push (`concurrency: pages`). Each was followed by a successful deploy, so nothing went undelivered.
 
-So tonight's two words (空振り false positive and 取り違え misunderstand) were extra runs on top of digs that had already happened. I hadn't checked this history before queuing them. 1194's remaining steps are picking up the names and reviewing the reading sheets, then its card.
+I added sheet 1975 to find what keeps rerunning the voice runs: you, or a script in the workflows or in `~/.claude`. That gives 二代目 two waiting sheets, counting the one already queued (1974). The inbox is empty.
 
-I'm still waiting for the checker on 枠 1236. After its card, I'll write the cards for 1194 and 1192 from these records.
+The checker on 枠 1236's card is still running. After that card come the cards for 1194 and 1192.
