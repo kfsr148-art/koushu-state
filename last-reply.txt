@@ -1,8 +1,17 @@
-刻: 2026-12-31 01:45:27
+刻: 2026-12-31 01:50:46
 件名: 枠 1233：見終わった案を、自動で「控え」へ移す
 
-I sent the second 裏取り one more check: make sure the fix didn't break condition 4 (the step ledger), which passed before. It should also confirm the rest of `shelf-tag.js` still works: `--nums`, `--text-file`, `--remove` and the exported functions.
+I'm still on 枠 1233. Its third and last 裏取り is running, and if it passes I'll commit, push and write the card.
 
-I've marked both returned helper results as handled. The 枠 1236 survey found it uses the same dig runs and the same pending-work file as 枠 1192. So I'll run them one after the other, not in parallel.
+The second 裏取り passed the code fix and confirmed nothing else broke. It still failed on evidence, so I fixed that:
+- **Counts:** corrected in `shelf-mita-done.json` from the log, after taking a backup. The 18:54 sweep goes from 17 to 31 and the 19:59 sweep from 27 to 45; the log shows 50, but 5 of those were labelled twice.
+- **Saved counts:** written to `~/.claude/local-only/w1233-snap-20261231.txt`. There are 281 open 棚-案 and 272 棚-控え, and the dry run says 0 left to label.
 
-Still waiting on the second 裏取り for 枠 1233. If it passes: commit and push `shelf-tag.js`, then the card.
+The two sheets I put up at 01:30 (1949, 1950) were already answered by 01:34. I added two more (1951, 1952), both read only and using only what gh can see.
+
+Sheet 1950 reports that the dig chain stopped at the clarify run (12-30 08:40 UTC). The three words still to dig (守らない, 空振り, 取り違え) won't be reached unless something restarts it. That affects 枠 1192, 1194 and 1236. Once 1233's card is out, I'll bring 1194 and 1236 back with this.
+
+残り3件：
+1. 枠 1233：third 裏取り running. If it passes: commit, push, card.
+2. 枠 1236 and 枠 1194：back after 1233. The chain has stopped (sheet 1950).
+3. 枠 1192 and 枠 1216：set aside. 1216 waits for the 05:00 run.
