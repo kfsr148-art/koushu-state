@@ -1,4 +1,28 @@
-刻: 2026-12-31 02:00:50
-件名: 枠 1233：見終わった案を、自動で「控え」へ移す
+刻: 2026-12-31 02:17:27
+件名: 枠 1243：一代目に、秒を足す見張りと、途中で切らない git を入れる
 
-The queue was already empty, so nothing to pop. Still waiting for the background commit of `shelf-tag.js` to finish. After that comes the push, then the card for 枠 1233.
+I've applied 枠 1243 (the priority frame) to this PC, and the 裏取り is running now. I'll write the card once it returns.
+
+**What 枠 1243 changed:**
+- **Watcher:** `block-wait.js` now adds `timeout 30` itself to read-only commands written without one, instead of blocking them.
+- **New file:** `byou-tasu.js`, which the watcher uses for that.
+- **git wrappers:** `git-heavy.sh` and `git-push.ps1` now wait for git to finish instead of cutting it halfway.
+
+**How it went:**
+- **Before:** no git was running, and all five fingerprints matched the README.
+- **Apply:** the dry run on a copy passed all four checks, so I applied for real. The three changed files were backed up first as `*.backup-w1946-20261231021104`. The after-fingerprints and syntax checks all pass.
+- **Watcher, live:** a `git status` with no prefix went through with `timeout 30` added, and the watcher's log counts it once.
+- **Push:** notify-record pushed at 02:12:31, after the apply. It loads `git-push.ps1` fresh each run, so that push used the new file.
+
+**Not done:**
+- **inbox-watch:** the always-running `inbox-watch` loaded `git-push.ps1` at startup, so it keeps the old code until it next restarts. I didn't restart it, since the frame didn't ask for that.
+- **Leftover in koushu-state:** a `rebase-merge` folder is left over there, and I didn't make it. I haven't touched it.
+
+**Other progress:**
+- **Dig chain:** race found 0 new items. premature is running now (run 52800242972). I added 空振り and 取り違え to the end of the queue, and `hori-nokori.js` now counts 9 left.
+- **二代目 sheets:** 1951 and 1952 were answered quickly, so I added 1954 and 1955 (both read only from GitHub). With 1953, that makes 3 waiting.
+
+残り3件：
+1. 枠 1243：waiting on the 裏取り, then the card.
+2. 枠 1236：premature is running. Then retry, secret leak, worktree, timeout, handoff, rollback, 空振り and 取り違え, one at a time.
+3. 枠 1192, 1194 and 1216：set aside. 1216 waits for the 05:00 run.
