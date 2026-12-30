@@ -1,9 +1,16 @@
-刻: 2026-12-31 00:13:33
-件名: 枠 1226：今：札
+刻: 2026-12-31 00:17:40
+件名: 枠 1229：今：札
 
-I didn't start a helper. The only frames that could be started, 1228 and 1236, are both waiting on the dig chain, and this window doesn't start digs. That leaves nothing to hand off. Frame 1229's second check is still running.
+Frame 1229's card is out. The machine-3 rest signal from the panel is built.
 
-残り3件
-1. Frame 1229: second check, then the card.
-2. Frame 1228: one dig in frame 1236's chain, then the card.
-3. Frame 1194: two words to dig in frame 1236's chain, then the reading sheets.
+- **Receiver:** it throws away any press older than 15 minutes. It saves the rest marker only after the write to machine 3's branch succeeds.
+- **Set 9:** machine 3 sends nothing but a quiet heartbeat while resting.
+- **Panel:** it shows the rest state only when the marker exists.
+- **Tested:** the receiver passed with simulated on, off and stale presses. The panel's simulated tests pass.
+- **Not tested:** set 9's silence while resting has only been checked by reading the code.
+
+The button hasn't been pressed for real yet, so the panel doesn't show a rest state.
+
+残り2件
+1. Frame 1228: one dig in frame 1236's chain, then the card.
+2. Frame 1194: two words to dig in frame 1236's chain, then the reading sheets.
