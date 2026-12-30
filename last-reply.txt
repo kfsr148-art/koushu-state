@@ -1,11 +1,10 @@
-刻: 2026-12-30 16:44:00
+刻: 2026-12-30 16:46:49
 件名: 枠 1233：見終わった案を、自動で「控え」へ移す
 
-The machine is slow right now while the worktree checkout fills in the voice files. One inbox edit failed because the file was busy, and the background grep is still running. I'll pick up once the checkout finishes.
+I launched the survey for frame 1233, and the inbox is down to 0.
 
-Current state:
-- **Frame 1232 addendum 1**: the first dig ("estimate duration") is running in the cloud with tsukusu=1. The cloud wait is registered for about 16:45. The remaining 15 digs start one at a time after it.
-- **Parts sheets (frame 934 notice)**: two written, `docs/buhin/panel-narashi.md` and `docs/buhin/honntai-adv-w477.md`. They're committed locally but not pushed yet. I'm pushing just that commit from a separate worktree based on origin/main.
-- **Frame 1233**: shelf-tag.js now tags the ideas left over after the user finishes looking (`--mita`). The dry run shows 213 to tag. Tagging starts on the next shelf build. I'm waiting to see 218 set aside and 7 ideas in the record.
-- **Frame 1231's v1664 is held back**: origin already has a different v1664 (sheet 1857) that fixes the same delivery break. Layering both risks a double fix, so I didn't push mine.
-- **For the user**: an aborted rebase left two files in the koushu-handan repo, `.git/rebase-merge` and `.git/next-index-8452.lock`. Please delete both; until they're gone, the next rebase will fail. This is on the waiting list.
+Two things still running:
+- **Worktree push**: the parts-sheet commit is going up from a separate worktree based on origin/main. The checkout hasn't finished yet.
+- **Frame 1232 addendum 1**: the first dig ("estimate duration") is running in the cloud, due about 16:45. I write the card for this frame once it's done, then start the next dig, "聞き返 clarify".
+
+Left behind by the slow machine: the inbox edit that failed while the file was busy left two temp files, `~\.claude\sedPRm0sD` and `~\.claude\sedp4fSJu`. I don't delete files myself, so they're for you to remove, the same as the two leftover files in the koushu-handan repo.
