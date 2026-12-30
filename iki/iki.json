@@ -1,24 +1,24 @@
 {
-    "t":  "2026-12-31T00:30:22+09:00",
-    "free_mb":  6511,
+    "t":  "2026-12-31T00:35:28+09:00",
+    "free_mb":  6316,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 00:25:23 pool: iki naka CUT after 21.3 s (over 15 s): the branch keeps the sheet put before",
+    "last_skip":  "2026-12-31 00:35:11 [s6] gh put kekka/1948-tome-yomu.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 00:25:22 [naka] put iki/iki.json",
-                     "2026-12-31 00:25:22 [naka] iki naka: sheet 11170 ms, put 6812 ms (6 running, 6 waiting)",
-                     "2026-12-31 00:25:23 cut claude pid 8616 and 1 child(ren) started after 00:25:02",
-                     "2026-12-31 00:25:23 pool: iki naka CUT after 21.3 s (over 15 s): the branch keeps the sheet put before",
-                     "2026-12-31 00:30:11 pool: kakari nobasu (alive stamp, 6 running) iki 1798644606"
+                     "2026-12-31 00:35:11 [s6] gh sha kekka/1948-tome-yomu.md done (exit 1)",
+                     "2026-12-31 00:35:11 [s6] gh sha kekka/1948-tome-yomu.md fell: exit 1, free 6295MB, err: gh: Not Found (HTTP 404)",
+                     "2026-12-31 00:35:11 [s6] gh put kekka/1948-tome-yomu.md begin (cut after 240 s)",
+                     "2026-12-31 00:35:12 pool: kakari nobasu (alive stamp, 6 running) iki 1798644903",
+                     "2026-12-31 00:35:19 [s6] gh put kekka/1948-tome-yomu.md done (exit 0)"
                  ],
     "rc":  {
                "name":  "taba-f2",
                "pid":  7488,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  10,
+    "claude_n":  9,
     "matsu":  6,
     "omosa":  {
                   "stage":  "naka",
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  6727,
-    "lap":  "mem=1657 loop=1910 tail=2483 lock=2546 log=2704 rc=6726",
+    "ms":  9710,
+    "lap":  "mem=2667 loop=2804 tail=3352 lock=3374 log=3561 rc=9710",
     "win_busy":  true,
-    "win_at":  1798644591,
+    "win_at":  1798644928,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 6 worker(s) running)",
-                     "floor":  "last heiretsu row is 2086 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 2392 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798644589,
+                 "ichi":  1798644791,
                  "san":  1798644009
              }
 }
