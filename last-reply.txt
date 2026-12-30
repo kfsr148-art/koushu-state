@@ -1,8 +1,15 @@
-刻: 2026-12-31 03:04:47
+刻: 2026-12-31 03:08:01
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-I started the helper the watcher kept asking for. It's a cheap, read-only one with a real job: lay out 枠 1236's done condition and the 13 digs started since 01:58 (with how many new items each found), so the card is ready. That inbox line is closed and the inbox is empty.
+The helper finished laying out 枠 1236 for its card. It found that the frame's done condition won't be met as written:
 
-Still waiting on two things:
-- **The 取り違え dig:** run 52807479550, in the dig-until-done mode, due around 03:45.
-- **The helper's result:** I'll read it when it comes back.
+- **Done condition:** the ambiguity dig runs and brings in new items. Ambiguity found 0 at 18:23 on 12-30, so this part is unmet.
+- **End goal:** the user does nothing, the remaining 18 words are dug one at a time, and reading sheets come out. All but the last word have been dug, one at a time and never overlapping. Only worktree produced a sheet: w9194-yomu-39, which 二代目 judged not useful.
+
+So the card will say plainly that the frame's goal of new items wasn't reached. Sheet 1956 explains why: one-shot digs keep getting back the same 259 items, so most words find nothing.
+
+The last word, 取り違え misunderstand, is still queued in the dig-until-done mode (run 52807479550, due around 03:45). If it brings anything in, it will be the first new item from this chain other than worktree's.
+
+残り2件：
+1. 枠 1236：the 取り違え dig, then the card.
+2. 枠 1192, 1194 and 1216: set aside. 1216 waits for the 05:00 run.
