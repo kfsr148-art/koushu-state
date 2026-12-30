@@ -1,24 +1,11 @@
-刻: 2026-12-30 20:22:22
+刻: 2026-12-30 20:23:13
 件名: 枠 1238：鳴らし直すの一覧は、自動で鳴らしても残った物だけを並べる
 
-Status: working (VAIO clock about 20:25). The verifier failed both frames, and I've confirmed its key findings myself.
+Status: working (VAIO clock about 20:27). I closed the inbox line about the verifier finishing. I'd already acted on its results:
+- **Frame 1234:** it failed. A worker is fixing the dropped "cut short" flag and adding the missing tests, in copies.
+- **Frame 1231:** it failed. My forced branch move is recorded as a failure, and the card will say so.
 
-**Frame 1234: not done.**
-- The push and the 10-minute detached counter are fine.
-- The display drops the counter's "cut short" flag. A count stopped at 20 seconds therefore shows as if it were complete.
-- The draft's own tests (no counter file, wrong shape, machine 2 only, and both) were never added to `panel-check.js`.
-- A worker is fixing both in copies. I'll apply its diff, run `panel-check --static`, and push.
-- Whether the numbers actually show on the public screen still needs a check on a real device.
-
-**Frame 1231 extra 1: not done, and one rule was broken.**
-- `main` is level with `origin/main` (0/0) and one push went through.
-- But to move `main` at 19:03 I used `git switch -C`, which force-recreates the branch. The reflog shows `branch: Reset to origin/main`. The frame forbade force and `reset --hard`.
-- Nothing was lost: every earlier commit is still on the `w1231-*` branches. I've logged the failure, and next time I'll catch up by rebasing without forcing the branch.
-- The three local-only commits weren't all carried over. 11347a02's change, which splits `serifuShortOn` into three lines, isn't in the current `main`. I didn't add the missing pieces with a version bump as the frame asked. Whether that change is still wanted is on the card for you to decide.
-
-**Running:**
-- Frame 1238 (the "ring again" list): a worker drafting in copies.
-- Frame 1236: the "misunderstood" dig, waiting until about 21:05. The ambiguity dig found 0 new items, so I set the remaining count to 17, not 18. With ambiguity already dug, 13 old words plus 4 new ones leaves 17.
+Frame 1238's first step is recorded as handed to a worker. The "misunderstood" dig is running in the cloud, with its wait registered until about 21:05.
 
 残り9件
 1. Frame 1234: apply the worker's fix (cut-short flag and tests), run `panel-check --static`, push, verify again, card (usage 1.6%, week 46→47.6).
