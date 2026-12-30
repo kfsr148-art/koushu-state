@@ -1,16 +1,8 @@
-刻: 2026-12-31 02:54:59
+刻: 2026-12-31 02:56:39
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-The digs for words that aren't in the fixed results won't find anything in one-shot mode. Sheet 1956 found that each one-shot run asks its 10 sources the same thing every time and gets back the same 259 items, then keeps only those containing the word. So a word that isn't already in that fixed set always comes back empty.
+The 空振り dig found nothing, as sheet 1956 predicted for a one-shot run. That leaves one word in 枠 1236's chain, and it's running now.
 
-- **Cost so far:** 14 of the last 16 one-shot runs found nothing, about 24 minutes in all. Only worktree and stuck found one item each.
-- **The worktree item:** 二代目 opened it (yomu-39) and judged it not useful, so nothing went into 案.
-- **Rollback:** finished with 0 new items.
-- **空振り false positive:** the dig for 枠 1194's first word is running now (run 52807017202). I added the English beside the Japanese, because sheet 1950 found a bare Japanese word never reaches the English sources. It started before I read 1956, so it's a one-shot run and will likely find nothing.
-- **Next, 取り違え:** I'll start it with `tsukusu=1`, the dig-until-done mode, because 1194 asked for each word to be dug until done. If that works, I'll redo 空振り the same way.
-
-二代目 had run out of sheets. I added 1958, which checks whether the dig-until-done mode actually puts the word into each source's query, and 1959, which counts the last two days of the game's cloud checks. The inbox is empty.
-
-残り2件：
-1. 枠 1236：空振り is digging, then 取り違え with `tsukusu=1`. Then the card.
-2. 枠 1192, 1194 and 1216：set aside. 1216 waits for the 05:00 run.
+- **取り違え misunderstand** started in the dig-until-done mode (`tsukusu=1`), because 枠 1194 asked for each word to be dug until done. It's run 52807479550, due around 03:45. Earlier runs in this mode took about 45 minutes.
+- **The waiting list** (line 18) counts 1 left and now explains why the one-shot runs found nothing. The inbox is empty.
+- **When it finishes:** I'll check how many new items it brought in. If any, I'll write a reading sheet for 二代目 and re-dig 空振り in the same mode. Then 枠 1236's card.
