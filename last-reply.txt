@@ -1,10 +1,6 @@
-刻: 2026-12-31 03:22:49
+刻: 2026-12-31 03:23:36
 件名: 枠 1236：今：次の1本を起こす（重ねない）
 
-I found why the watcher kept asking for a helper to survey 枠 1236's files. Sheet 1961 and `idle-wake.js` lines 357–371 show it skips a frame only if the frame number can be read from a `handled` mark. Only two places are checked: the helper's record or the start of the memo. My memos began with words instead of the number, so they never counted.
+The watcher asked me to hand another frame to a helper. There isn't one: 枠 1236 is the only frame it could pick, and 1236 is already with the cloud with nothing left for a helper to do. I closed the line, and the inbox is empty.
 
-I recorded a mark whose memo starts with `1236`. That should keep 1236 out of the nudges for 3 hours. I'll know it worked if no nudge comes at 03:25. The watcher itself is unchanged.
-
-Sheet 1960 timed the dig-until-done runs. Their 12 jobs run one at a time (`max-parallel: 1`, `horidashi.yml` line 69), and a full run takes about 46 minutes (median of 13 runs). So the 取り違え dig should finish around 03:45.
-
-The inbox is empty.
+The 取り違え dig (run 52807479550) is still running, due about 03:45. When it ends I'll read what it found and write 1236's card.
