@@ -1,14 +1,14 @@
-stat: 待ち
-head: 休憩中、、、。
+stat: 作業中
+head: 作業中、、、。
 subj: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 sNow:  (4/4)
 mikomi: 170分 開始 09:06 書いた 14:32 終わり 17:22
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 18.5分＝直近24時間の18枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 295本の中央値）・雲 0本)
-rl: s % sr  w 60%
+uraEnd: 15:21 (下請け 1本（1本 15分＝直近24時間 295本の中央値）・雲 0本)
+rl: s % sr  w 61%
 fable: 0% リセット 1/4 20:00（API 15:02）
 card: 12/31 14:28:19 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
-ura: 下請け動作0／直近 14:50 裏取り2：枠1246 掘… 終、14:45 裏取り：枠1246 掘り… 終、14:30 裏取り2：枠1249 台… 終／雲 走り0・直近 15:03 通しの確かめ（枠 1074） 成功、14:59 公開の後の試し 成功、14:58 自動検査と配信 成功
-reply: 2026-12-31 15:02:24 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
-replyBody: The watcher asked me to start a helper to survey which files 1244 touches. I didn't start it. A Sonnet helper already did that survey earlier today, and 1244 is blocked on the token's workflow scope, 
+ura: 下請け1本動作中（書き物の見立て：枠1244）／直近 14:50 裏取り2：枠1246 掘… 終、14:45 裏取り：枠1246 掘り… 終、14:30 裏取り2：枠1249 台… 終／雲 走り0・直近 15:03 通しの確かめ（枠 1074） 成功、14:59 公開の後の試し 成功、14:58 自動検査と配信 成功
+reply: 2026-12-31 15:06:33 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
+replyBody: The watcher had asked for this survey twice, so I've started a read-only helper to list which files 1244 touches. That should stop the repeated reminders. It won't move 1244 forward, because 1244 stil
 wait: 0
