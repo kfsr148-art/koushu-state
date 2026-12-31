@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T15:25:06+09:00",
-    "free_mb":  6689,
+    "t":  "2026-12-31T15:30:08+09:00",
+    "free_mb":  6751,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 15:22:38 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 15:25:07 [naka] gh put iki/iki.json begin (cut after 15 s)",
     "log_tail":  [
-                     "2026-12-31 15:22:42 [s1] w1905: work place ~\\Desktop\\mahjong\\wt\\1",
-                     "2026-12-31 15:22:45 [s1] free-mem 6581MB (line here 540)",
-                     "2026-12-31 15:22:46 [s1] no time: 2747 s left in this run (under 3460 s = max(480, 2 x usual 1610 s + 240 s)), 2006-matome-tashikame.md not taken",
-                     "2026-12-31 15:22:49 pool: worker 1 ended: no-time  (0.11 min, exit 0)",
-                     "2026-12-31 15:25:01 pool: kakari nobasu (alive stamp, 1 running) iki 1798698300"
+                     "2026-12-31 15:25:08 [naka] gh put iki/iki.json done (exit 0)",
+                     "2026-12-31 15:25:08 [naka] put iki/iki.json",
+                     "2026-12-31 15:25:09 [naka] iki naka: sheet 3466 ms, put 2445 ms (1 running, 21 waiting)",
+                     "2026-12-31 15:25:11 pool: iki naka ended in 9 s (exit 0)",
+                     "2026-12-31 15:30:03 pool: kakari nobasu (alive stamp, 1 running) iki 1798698602"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -35,21 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3271,
-    "lap":  "mem=560 loop=613 tail=772 lock=779 log=828 rc=3271",
+    "ms":  3313,
+    "lap":  "mem=684 loop=735 tail=883 lock=890 log=935 rc=3313",
     "win_busy":  true,
-    "win_at":  1798698216,
+    "win_at":  1798698604,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
+                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
+                     "floor":  "last heiretsu row is 1935 s old (over 1800 s)"
                  },
-    "floor":  {
-                  "floor":  1,
-                  "run":  2,
-                  "m":  21
-              },
     "mita":  {
-                 "ichi":  1798698267,
+                 "ichi":  1798698536,
                  "san":  1798697110
              }
 }
