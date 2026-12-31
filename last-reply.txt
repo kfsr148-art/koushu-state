@@ -1,9 +1,11 @@
-刻: 2026-12-31 10:58:40
+刻: 2026-12-31 11:00:07
 件名: 枠 1248 足し1：掘りの雲待ちの間に、預けの三つへ手を付ける
 
-I've marked the fix step for 1248 足し1 as done and handed the re-check step to the second check, which is still running.
+The watcher asked me to retry 1248's push. I closed that line without retrying, because the same rebase-and-push has already failed twice in the same way.
 
-The card is on hold until that check passes. The handoff dig is still running on the cloud, and the inbox is empty.
+The 1248 足し1 card, now being checked a second time, records why: the watcher's live files keep the working copy dirty. It also records the recommended fix, which is to change `push-mine`'s rebase step.
+
+The handoff dig is still running on the cloud. The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
