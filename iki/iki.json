@@ -1,25 +1,25 @@
 {
-    "t":  "2026-12-31T22:22:17+09:00",
-    "free_mb":  7476,
+    "t":  "2026-12-31T22:27:14+09:00",
+    "free_mb":  7131,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6212,
     "paper":  null,
-    "last_skip":  "2026-12-31 22:22:13 gh tree nidaime (for shigoto) begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 22:25:58 [s4] claude wait: cut after 434 s (2 x usual 217 s) only if the output stops, run end at 3919 s",
     "log_tail":  [
-                     "2026-12-31 22:20:02 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 22:20:04 gh list kekka done (exit 0)",
-                     "2026-12-31 22:20:05 pool: listed again, 0 waiting",
-                     "2026-12-31 22:22:10 pool: kakari nobasu (alive stamp, 1 running) iki 1798723316",
-                     "2026-12-31 22:22:13 gh tree nidaime (for shigoto) begin (cut after 240 s)"
+                     "2026-12-31 22:25:55 [s4] w1905: 2028-ana-to-an.md works in ~\\Desktop\\mahjong\\wt\\4 on nidaime/w2028-ana-to-an at 20926aedab7d41288c7610290e5abfe5637920b1",
+                     "2026-12-31 22:25:57 [s4] guard words seen, not refused (Onaji, w1166) 2028-ana-to-an.md hit=\\bgit\\b \\bpush 枝",
+                     "2026-12-31 22:25:57 [s4] claude tools: mcp off, claude.ai skills off",
+                     "2026-12-31 22:25:58 [s4] claude wait: cut after 434 s (2 x usual 217 s) only if the output stops, run end at 3919 s",
+                     "2026-12-31 22:27:04 pool: kakari nobasu (alive stamp, 4 running) iki 1798723620"
                  ],
     "rc":  {
                "name":  "taba-a3",
                "pid":  6832,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  3,
-    "matsu":  1,
+    "claude_n":  6,
+    "matsu":  4,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4495,
-    "lap":  "mem=975 loop=1044 tail=1352 lock=1362 log=1438 rc=4495",
+    "ms":  5935,
+    "lap":  "mem=980 loop=1056 tail=1265 lock=1275 log=1342 rc=5935",
     "win_busy":  true,
-    "win_at":  1798723313,
+    "win_at":  1798723633,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
-                     "floor":  "last heiretsu row is 4663 s old (over 1800 s)"
+                     "paper":  "lock is the pool (mid-round sheet, 4 worker(s) running)",
+                     "floor":  "last heiretsu row is 4959 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798723212,
+                 "ichi":  1798723601,
                  "san":  1798722313
              },
     "kami_matsu":  {
@@ -60,8 +60,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2026-12-31T22:11:34",
-                    "ms":  8561,
+                    "at":  "2026-12-31T22:22:36",
+                    "ms":  18056,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
