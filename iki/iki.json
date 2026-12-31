@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T12:55:45+09:00",
-    "free_mb":  6151,
+    "t":  "2026-12-31T13:00:41+09:00",
+    "free_mb":  6636,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 12:55:34 gh tree nidaime (for shigoto) begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 12:59:58 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 12:53:37 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 12:53:40 gh list kekka done (exit 0)",
-                     "2026-12-31 12:53:42 pool: listed again, 0 waiting",
-                     "2026-12-31 12:55:32 pool: kakari nobasu (alive stamp, 1 running) iki 1798689330",
-                     "2026-12-31 12:55:34 gh tree nidaime (for shigoto) begin (cut after 240 s)"
+                     "2026-12-31 12:59:57 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-31 12:59:58 gh list kekka begin (cut after 240 s)",
+                     "2026-12-31 13:00:01 gh list kekka done (exit 0)",
+                     "2026-12-31 13:00:05 pool: listed again, 0 waiting",
+                     "2026-12-31 13:00:33 pool: kakari nobasu (alive stamp, 1 running) iki 1798689630"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  8541,
-    "lap":  "mem=996 loop=1073 tail=1438 lock=1463 log=1562 rc=8541",
+    "ms":  5645,
+    "lap":  "mem=863 loop=943 tail=1303 lock=1325 log=1478 rc=5645",
     "win_busy":  true,
-    "win_at":  1798689341,
+    "win_at":  1798689630,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
@@ -49,7 +49,7 @@
                   "m":  1
               },
     "mita":  {
-                 "ichi":  1798689318,
+                 "ichi":  1798689549,
                  "san":  1798688110
              }
 }
