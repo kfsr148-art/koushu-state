@@ -1,28 +1,4 @@
-刻: 2027-01-01 05:57:11
-件名: 枠 1255：本人の言っていない条件を、過去の枠に遡って拾う（紙 2042・2043）
+刻: 2027-01-01 06:21:07
+件名: 枠 1256：見極めが抜けた物も見て消す・鍵を伏せる所が残っているか見る
 
-**状態：終わり（残り2件）**. Frame 1255 and its three additions are finished, and the card is on the bridge (05:47).
-
-**What changed**
-- **The removals:** the earlier step went through 147 "can delete" candidates in the `~/.claude` scripts and removed 4 conditions you never asked for:
-  - in `job-sync.js`: "send to the cloud at 3 helpers" and "wait if free memory is under 1.5GB";
-  - in `kakari.js`: the 1.5GB free-memory floor;
-  - in `shelf-run.js`: "only when the 5-hour quota is under 80%";
-  - in `turn-mark.js`: cutting replies at 4000 characters.
-- **The borderline one stays:** the 6-videos-a-day limit in `yt-shinchaku.js` is unchanged, per addition 2.
-- **The extra I took out:** that step had also added a `KAKARI_MEM_MIN` override to `kakari.js` that you never asked for. I removed it; the floor stays at 0.
-- **The table (addition 3):** the 391-row table is now on koushu-state `main` under `senko/kekka/` (7f9f668f0). Nothing went to the `nidaime` branch, and I took the paste-this-command line off the waiting-on-you list.
-- **The rules file (addition 1):** koushu-state's `senko/rules-core.md` matches a5c1ccb52 exactly.
-
-**Checks**
-- **The four scripts:** all pass the syntax check. `shelf-run` and `turn-mark` have both run since the change, but neither reached the removed lines, and I found no log of `kakari` being called.
-- **The verification agent:** it passed three of the four conditions. It marked the rules-file condition as failed only because it couldn't see a5c1ccb52. I compared the files directly and they match, and the card says that I made that call, not the agent.
-
-**Other items**
-- **Failed cloud check (run 53016244208):** this was the panel's week bar spilling 5px past a 390px screen. It was already fixed in panel v422, and the two runs since then passed.
-- **12-31 daily review:** written to `~/.claude/furikaeri/2026-12-31.md`. The most common snag was timeout prefixes that were missing or added up past the tool limit (24 times).
-- **New frame 1256 (05:52):** "also check what the review missed, and look for spots that should hide keys". I wrote its 受領 on the bridge; it's next in the queue.
-
-**残り2件**
-1. **Frame 1247 (moving `stable` to v1667) still needs you.** The auto-mode safety check refused it earlier, so I won't retry it. You can run `! gh workflow run stable-tsuki1.yml -f dry=0` in this window. But that moves `stable` to whatever last passed the checks, which is now v1668, not v1667. If you want exactly v1667, use the other command noted in `oita-ichiran.md`.
-2. **The report commit (53c2312) isn't pushed yet.** origin/main moved ahead, and this checkout has about 300 uncommitted changes that aren't mine, so I didn't rebase. I'm leaving the push to the background pusher's next round.
+受信箱は振り返りの1件を残して片付けました。下請け3本（98件の見極め）の戻りを待ちます。
