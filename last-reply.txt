@@ -1,9 +1,20 @@
-刻: 2026-12-31 10:54:26
+刻: 2026-12-31 10:57:40
 件名: 枠 1248 足し1：掘りの雲待ちの間に、預けの三つへ手を付ける
 
-The watcher asked me to retry 1247. `stable` still points at c53acc71e, so nothing has changed: it still needs your one command.
+The card for 1248 足し1 failed its first check, and the checker was right. I've fixed it, logged the second push failure, and sent it for a second check.
 
-I closed that line without swapping jobs, so the follow-up card that's being checked isn't interrupted.
+**What I corrected:**
+- One exit code was wrong: `git-heavy.sh` returned 1, and the 12 came from my wrapper script.
+- I had stated a guess as fact. The card now gives two possible causes, neither confirmed:
+  - the watcher wrote one of its files during the rebase;
+  - Windows line-ending conversion makes three of those files look modified even right after they're restored.
+- Two lines contradicted each other about whether the work had stopped. It has.
+- I hadn't compared ways to get the push through. The card now compares three:
+  1. **Fix `push-mine`'s rebase** so the watcher's files and line endings don't trip it. This is my recommendation, because it would work even while the watcher keeps writing. It's outside this frame, so I haven't built it.
+  2. **Push from a separate worktree:** `push-mine` does a bare `git push` there, and a branch with a different name can't push to main without changing the repo's settings.
+  3. **Push from a fresh clone:** the pre-push check wouldn't run without setting `core.hooksPath`, which the guard blocks.
+
+1247 and 1244 still each need your one command below. The handoff dig is still running on the cloud, and the inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
