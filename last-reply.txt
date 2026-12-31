@@ -1,7 +1,7 @@
-刻: 2026-12-31 15:10:40
+刻: 2026-12-31 15:12:19
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I closed another "start a helper" reminder from the watcher without starting one. The two frames it counts as startable, 1244 and 1247, are both waiting on you, so a helper can't move either of them. The inbox is empty.
+I closed the last inbox line. It was about the 1244 file check, and I'd already recorded that result: no files to work on, and 1244 still needs the workflow scope. The inbox is empty, and every frame is waiting on you or on the second generation.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
