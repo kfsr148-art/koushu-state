@@ -1,9 +1,13 @@
-刻: 2026-12-31 11:11:50
+刻: 2026-12-31 11:15:25
 件名: 枠 1248 足し1：掘りの雲待ちの間に、預けの三つへ手を付ける
 
-The watcher asked me to start a helper to list which files 1248 touches. I didn't start one, because that list is already settled. 1248 touches only the six files in `w1988-ichi/moto/`, and those are already copied and committed. The only step left is the push, and the merge-and-push is still running detached. I've recorded that reason in the helper queue.
+1248's five files are now on GitHub's main. Pushing straight from the working copy failed twice, so I merged origin/main and then pushed with `push-mine`. Main moved from aca72a345b to 0b548689a2.
 
-The handoff dig is still running on the cloud. The inbox is empty.
+All five files on main match the fingerprints in `shimon.tsv`. The secret check found nothing, and the 1192 report went out in the same push.
+
+I've rewritten the 1248 足し1 card as finished with two items left. Its third and final check is running, and the card goes to the bridge if it passes.
+
+`stable` hasn't moved yet: it still points at c53acc71e until you run the command below. The handoff dig is still running on the cloud, and the inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
