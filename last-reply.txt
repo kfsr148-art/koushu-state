@@ -1,7 +1,11 @@
-刻: 2026-12-31 14:48:53
+刻: 2026-12-31 14:52:43
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I closed an inbox line about the first 1246 check. I'd already handled that one: the card is fixed, and a second check is running. The 1246 card goes up once that check comes back. The inbox is empty.
+枠 1246 is closed and its card is on the bridge. All six words were dug to the end, one at a time, and the 20 reading sheets are on `nidaime`.
+
+The one remaining item is waiting for the second generation to read those sheets and send back its results. I'll pick those up when they come in. Nothing has been read yet.
+
+The 1249 card is also on the bridge; that job is still waiting on you to install the four scripts. Every other frame is waiting on you as well, and the inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
