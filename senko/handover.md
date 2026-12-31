@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-31 09:18:21（札や枠が動くたびに作り直す）
+書いた刻：2026-12-31 09:21:03（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -97,22 +97,22 @@
 - #399 棚：掘り出しの案：deepaksinghcs14/deadeye-cc：Claude Code plugin that ［棚-案・棚-控え］
 - #400 棚：掘り出しの案：Claude Code PreToolUse Hook: 80 of 91 Secret Blocks［棚-案］
 - #401 棚：掘り出しの案：nordsym/skillsync：Keep AI agent skill files in sync［棚-案・棚-控え］
-- #402 棚：掘り出しの案：AgusRdz/keel：Claude Code plugin to calibrate code r［棚-案］
-- #403 棚：掘り出しの案：LZBiala/skill-tripwire：A fail-closed scanner for po［棚-案］
+- #402 棚：掘り出しの案：AgusRdz/keel：Claude Code plugin to calibrate code r［棚-案・棚-控え］
+- #403 棚：掘り出しの案：LZBiala/skill-tripwire：A fail-closed scanner for po［棚-案・棚-控え］
 - #404 棚：掘り出しの案：PSthelyBlog/intent_contract：Claude Code plugin: int［棚-案・棚-控え］
 - #405 棚：掘り出しの案：cognitive-fab/star-mem-plugin：A Claude Code plugin ［棚-案・棚-控え］
-- #406 棚：掘り出しの案：Human-Frontier-Labs-Inc/HFL-4d：HFL-4d: classify-agg［棚-案］
+- #406 棚：掘り出しの案：Human-Frontier-Labs-Inc/HFL-4d：HFL-4d: classify-agg［棚-案・棚-控え］
 - #407 棚：掘り出しの案：commt/think2spec：Turn plain prompts into structured［棚-案・棚-控え］
 - #408 棚：掘り出しの案：Feyerabend/precize：An audit record where agents sto［棚-案・棚-控え］
 - #409 棚：掘り出しの案：Claude Code Guardrails: What CLAUDE.md Can't Enforc［棚-案］
 - #410 棚：掘り出しの案：Teddy-Bear-code/AI_Rule：Reusable, tested AI coding ［棚-案・棚-控え］
 - #411 棚：掘り出しの案：ShalafiCoren/claude-code-guardrails：Hooks for Claud［棚-案・棚-控え］
 - #412 棚：掘り出しの案：CodeMonkey-Mike/monkeystack：Guardrails and a small ［棚-案・棚-控え］
-- #413 棚：掘り出しの案：kopp0510/claude-dd：Portable Claude Code profile — 8［棚-案］
+- #413 棚：掘り出しの案：kopp0510/claude-dd：Portable Claude Code profile — 8［棚-案・棚-控え］
 - #414 棚：掘り出しの案：mattyopon/claude-fake-work-guard：Measure and preven［棚-案・棚-控え］
 - #415 棚：掘り出しの案：AlethiaQuizForge/no-hallucination：Stop your AI from［棚-案］
-- #416 棚：掘り出しの案：jmm2020/hallucination-detector：Claude Code hooks th［棚-案］
-- #417 棚：掘り出しの案：@agentreceipts/recy：Your AI coding agent says "All ［棚-案］
+- #416 棚：掘り出しの案：jmm2020/hallucination-detector：Claude Code hooks th［棚-案・棚-控え］
+- #417 棚：掘り出しの案：@agentreceipts/recy：Your AI coding agent says "All ［棚-案・棚-控え］
 - #418 棚：掘り出しの案：xiaogeli/claude-prove-done："Done" ≠ done. A Claude ［棚-案・棚-控え］
 - #419 棚：掘り出しの案：mengazaa/anti-hallucination-rules：7 system-level ru［棚-案・棚-控え］
 - #420 棚：掘り出しの案：7alexhale5-rgb/devils-advocate：Claude Code skill fo［棚-案・棚-控え］
