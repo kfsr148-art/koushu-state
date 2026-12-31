@@ -1,9 +1,9 @@
-刻: 2026-12-31 10:32:49
+刻: 2026-12-31 10:34:10
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I've set 枠 1216 aside again. Its next step is to watch the backup commit and push. That can't happen until you say whether I may delete the two stale lock files below.
+The watcher asked me to start 1246's card step, but the card can't be written yet. It comes after all six digs and their reading sheets, and only worktree is done.
 
-The current job is back to 1246, where the handoff dig is still running on the cloud. The inbox is empty.
+handoff is still running: its overall status shows "queued" while it works through its legs. idle, deadlock, stale and overconfident follow it one at a time. The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
