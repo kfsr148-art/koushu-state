@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T20:24:16+09:00",
-    "free_mb":  7806,
+    "t":  "2026-12-31T20:29:30+09:00",
+    "free_mb":  7549,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6212,
     "paper":  null,
-    "last_skip":  "2026-12-31 20:23:44 [s2] claude wait: cut after 374 s (2 x usual 187 s) only if the output stops, run end at 3941 s",
+    "last_skip":  "2026-12-31 20:28:45 [s2] claude wait: cut after 383 s (2 x usual 191 s) only if the output stops, run end at 3932 s",
     "log_tail":  [
-                     "2026-12-31 20:23:43 [s2] w1905: 2023-doko-yomu.md works in ~\\Desktop\\mahjong\\wt\\2 on nidaime/w2023-doko-yomu at bbdcc13353c95d108676b20c6533851c20c3917d",
-                     "2026-12-31 20:23:43 [s2] guard words seen, not refused (Onaji, w1166) 2023-doko-yomu.md hit=\\bcommit \\bpush",
-                     "2026-12-31 20:23:43 [s2] claude tools: mcp off, claude.ai skills off",
-                     "2026-12-31 20:23:44 [s2] claude wait: cut after 374 s (2 x usual 187 s) only if the output stops, run end at 3941 s",
-                     "2026-12-31 20:24:10 pool: kakari nobasu (alive stamp, 2 running) iki 1798716215"
+                     "2026-12-31 20:28:44 [s2] w1905: 2024-haitta-yomu.md works in ~\\Desktop\\mahjong\\wt\\2 on nidaime/w2024-haitta-yomu at bbdcc13353c95d108676b20c6533851c20c3917d",
+                     "2026-12-31 20:28:44 [s2] guard words seen, not refused (Onaji, w1166) 2024-haitta-yomu.md hit=\\bcommit \\bpush",
+                     "2026-12-31 20:28:44 [s2] claude tools: mcp off, claude.ai skills off",
+                     "2026-12-31 20:28:45 [s2] claude wait: cut after 383 s (2 x usual 191 s) only if the output stops, run end at 3932 s",
+                     "2026-12-31 20:29:17 pool: kakari nobasu (alive stamp, 2 running) iki 1798716514"
                  ],
     "rc":  {
                "name":  "taba-a3",
@@ -24,8 +24,8 @@
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  47,
-                  "last_run_sw_s":  47
+                  "last_run_wall_s":  222,
+                  "last_run_sw_s":  222
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4425,
-    "lap":  "mem=619 loop=685 tail=839 lock=846 log=888 rc=4425",
+    "ms":  8312,
+    "lap":  "mem=1144 loop=1229 tail=1436 lock=1449 log=1527 rc=8312",
     "win_busy":  true,
-    "win_at":  1798716243,
+    "win_at":  1798716561,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)"
@@ -49,7 +49,7 @@
                   "m":  2
               },
     "mita":  {
-                 "ichi":  1798716176,
+                 "ichi":  1798716472,
                  "san":  1798715110
              },
     "kami_matsu":  {
