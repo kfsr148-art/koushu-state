@@ -1,9 +1,11 @@
-刻: 2026-12-31 13:41:16
+刻: 2026-12-31 13:44:00
 件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-I closed another watcher nudge to start helpers. The only frames it lists, 1244 and 1247, are both still waiting on you.
+Five of 1246's six digs are done. Stale finished at 13:42 with 538 new items and 5 dropped. I started overconfident, the last one, and registered its wait before reading stale's results, so the watcher saw no gap.
 
-The stale dig for 1246 is still running on the cloud, expected around 13:50. The inbox is empty.
+Overconfident is running on the cloud, expected around 14:45. After it, I'll write the reading sheets for all six and the 1246 card.
+
+The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
