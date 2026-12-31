@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-01T01:41:36+09:00",
-    "free_mb":  7951,
+    "t":  "2027-01-01T01:44:34+09:00",
+    "free_mb":  8103,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6212,
     "paper":  null,
-    "last_skip":  "2027-01-01 01:41:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-01 01:44:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 01:41:30 gh list kekka begin (cut after 240 s)",
-                     "2027-01-01 01:41:32 gh list kekka done (exit 0)",
-                     "2027-01-01 01:41:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-01 01:41:33 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-01 01:41:33 gh read iki/yasumi-ni.json fell: exit 1, free 7963MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-01 01:44:29 gh list kekka begin (cut after 240 s)",
+                     "2027-01-01 01:44:31 gh list kekka done (exit 0)",
+                     "2027-01-01 01:44:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-01 01:44:32 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-01 01:44:32 gh read iki/yasumi-ni.json fell: exit 1, free 8103MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-a3",
@@ -22,7 +22,7 @@
     "matsu":  0,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  10,
+                  "gap_s":  9,
                   "late_s":  null,
                   "last_run_wall_s":  24,
                   "last_run_sw_s":  24
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3143,
-    "lap":  "mem=358 loop=381 tail=546 lock=547 log=579 rc=3143",
+    "ms":  2272,
+    "lap":  "mem=275 loop=290 tail=398 lock=399 log=436 rc=2272",
     "win_busy":  false,
     "win_at":  1798732046,
     "yasumi":  false,
@@ -49,7 +49,7 @@
                   "m":  0
               },
     "mita":  {
-                 "ichi":  1798735232,
+                 "ichi":  1798735380,
                  "san":  1798733410
              },
     "kami_matsu":  {
@@ -64,19 +64,20 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-01T01:31:08",
-                    "ms":  11850,
+                    "at":  "2027-01-01T01:42:00",
+                    "ms":  34667,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
-                                 "saikaku":  1,
+                                 "saikaku":  2,
                                  "akashi":  0,
                                  "kimari":  0,
                                  "nokori":  1
                              },
                     "shirase":  [
                                     "12-31 17:50 saikaku 崩れ：2003-ichi-hitotsu.md（2026-12-31 15:00 済み）の確かめ「git grep -c a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be2",
-                                    "12-31 19:58 nokori 作業場の残り 278 件（前 274 件・新しく 4 件：途中の紙 2・窓 2）"
+                                    "12-31 19:58 nokori 作業場の残り 278 件（前 274 件・新しく 4 件：途中の紙 2・窓 2）",
+                                    "01-01 01:41 saikaku 崩れ：2035-saiki-shinakatta.md（2027-01-01 01:09 済み）の確かめ「git grep -n StillMin HEAD -- w2025-saiki/nidaime-jibun-saiki.ps1」が "
                                 ]
                 }
 }
