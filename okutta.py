@@ -409,12 +409,12 @@ def te_kami(t):   # 錠「要らない手」（12-31 22:37 本人・優先）：
     if not m: return ['本人に貼らせる物なのに「見張り：」の行が無い。替える見張りの名を書く。見張りに触らないなら、本人に貼らせず台が自分で入れる形に書き直す']
     if not re.search(MIHARI, m[1]): return ['「見張り：」に書いた物が見張りの字でない。台が自分で入れる形に書き直す：' + m[1].strip()[:60]]
     return []
-def te_haru(f, t, dai):   # 同じ錠の、貼る一行を出す所：台本が見張りの字を本当に触っているか、その日の一回目か
+def te_haru(f, t, dai):   # 同じ錠の、貼る一行を出す所：台本が見張りの字を本当に触っているか
     al = t + '\n' + '\n'.join('\n'.join(l for l in open(x, encoding='utf-8', errors='replace').read().split('\n') if not re.match(r'\s*(#|//)', l)) for x in dai)
     hit = sorted({m.group(0) for m in re.finditer(MIHARI, al)})
     if not hit: return ['見張りの字を触っていない。本人に貼らせず、台が自分で入れる紙にする'], ''
     kyo = ima_s()[:10]; mae = [x for x in yomu(TE) if len(x) > 2 and x[0].startswith(kyo) and x[1] == '貼' and x[2] != yubi(f)]
-    if mae: return [f'今日はもう一回貼ってもらっている（{mae[0][0]}）。明日の一回に束ねる'], ''
+    if mae: print(f'（今日はもう {len(mae)} 回貼ってもらっている。束ねられる物は束ねる。どうしても要る物は出してよい）')   # 一日一回で止める条件は、本人の言葉に無いので外した（12-31 22:4x）
     return [], '・'.join(hit)
 HIKAE = os.environ.get('OKUTTA_TAMESHI') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tameshi.tsv')
 def yubi(f): return hashlib.sha256(open(f, 'rb').read().rstrip(b'\n')).hexdigest()
