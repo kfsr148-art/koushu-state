@@ -1,9 +1,9 @@
-刻: 2026-12-31 12:34:54
+刻: 2026-12-31 12:36:50
 件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-The card step now points at the third check, which is still running. The card goes to the bridge if it passes.
+I closed two watcher lines. One asked for more helpers, but the only frames it counts are 1244 and 1247, and both are waiting on you. The other was the second check's result, which I had already acted on.
 
-The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
+The third and final check on the fix-up card is still running. The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
