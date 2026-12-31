@@ -1,5 +1,12 @@
 [
     {
+        "title":  "⏳ 命令が長く回っています（35分）",
+        "time":  1798734512,
+        "message":  "命令：Bash「ls ~/.claude | grep -i hayaku; grep -rl \u0027hayaku-ban\u0027 ~/.clau…」\n始まり 00:52:32／経過 35分（上限 10分＝直近50回の Bash の中央値 5秒の3倍、下限10分）\n\n命令は切っていません。止まっているようなら窓を見てください。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 入力欄の止まりを送り直した",
         "time":  1798732115,
         "message":  "入力欄の止まりを送り直した\n窓は手番が閉じたまま（合図 idle_prompt）、入力欄に同じ字が30秒以上残っていたので、Enter を一打送った（Esc は打っていない）。\n入力欄の字：\u000f1667 で進めて\n送りの答え：sent 2 pid=6204",
@@ -269,13 +276,6 @@
         "title":  "🪟 異常です（控えの預けが落ちました）",
         "time":  1798660089,
         "message":  "控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。\n最後に押せた日：2026-12-30\n記録の末尾：\n2026-12-31 04:16:41\thome-backup\t時間切れの git の木を止めた（git reset・PID 9096,12280,4216）\n2026-12-31 04:16:41\thome-backup\t時間切れで切った（20秒）: git -C ~\\.claude reset -q\n2026-12-31 04:16:42\thome-backup\t打ち直しの回も落ちた（拾い -1）。もう立てない。次は明日の 05:00\n全文は ~/.claude/git-push-full.log",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 異常です：再起動の後の点検",
-        "time":  1798659672,
-        "message":  "再起動の10分後の通し点検（12-31 04:40）\n⓪ 定時の再起動 … 立ち上がってから 3135分・記録の最後「2026-12-28 06:00:15  この枠（2026-12-28 05）は落とし済み（2026-12-28 04:32:38）。何もしない」\n① 予定表 Claude* … 26件（無効 ClaudeDailyReboot／ClaudeSweepChecks）・悪い結果 ClaudeDailyReboot=無効／ClaudeHomeBackup=267014／ClaudeOskAtLogon-w963=267014／ClaudeYtShinchaku-w958=267014\n② 見張りの生存 … 1分前\n③ ntfy.sh の応答 … HTTP 200\n④ 公開側 … パネルが読む札（koushu-state の notices.json）のいちばん新しい札 12-31 04:27:40（13分前）／panel-ver.txt 417\n欠け 1件：予定の最終結果が悪い：ClaudeDailyReboot=無効／ClaudeHomeBackup=267014／ClaudeOskAtLogon-w963=267014／ClaudeYtShinchaku-w958=267014",
         "eid":  "",
         "pushedAt":  0
     },
