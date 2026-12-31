@@ -232,7 +232,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -304,11 +304,55 @@ def han(t):   # 錠「版」（12-29 20:20 本人・優先）：公開に出す�
     if re.search(r'版(の番号)?[はを][^。\n]{0,12}(のまま|上げない|上げなくて|変えない)', t): ng.append('版を上げないと書いている。panel.html・koushu-handan.html を入れる commit は、小さい直しでも版を上げないと門（.githooks/pre-commit）で止まる')
     if not re.search(r'版(の番号)?[をはの][^。\n]{0,16}(上げ(?!な)|揃え|\d{3,4})', t): ng.append('版の番号を上げると書いていない（門 .githooks/pre-commit を読んでから書く）')
     return ng
+def douji(t):   # 錠「同時」（12-30 21:54 本人・優先）：何人も動く台の仕組みを作る・直す紙は、本物の人数で同時に動かす試しと、無駄の数え方を先に書く
+    #   人数は ninzu.txt（二代目が今同時に働く数。増やしたら書き替える）。当たるかは題だけで見る
+    if not re.search(r'二代目|一代目|二台|見張り|台本|作業場|働き手|台帳|錠|hook|仕組み|列|ぶつか|止まり', t.split('\n')[0]): return []
+    n = int(open(os.path.join(KOKO, 'ninzu.txt')).read()); ng = []
+    m = re.search(r'^[-・ ]*同[：:](.*)$', t, re.M)
+    if not m: return [f'同時に動かす試しが書いていない。「同：{n}人同時で二回」の形の一行を足す（同時に動かない物は「同：無し（訳）」）']
+    if re.match(r' *無し（.{4,}）', m[1]): pass
+    else:
+        k = re.search(r'(\d+) ?人同時', m[1])
+        if not k or int(k[1]) < n: ng.append(f'「同：」の人数が、今働く {n} 人に足りない')
+    if not re.search(r'^[-・ ]*無駄[：:].*(数|回|分|秒)', t, re.M): ng.append('無駄の数え方が書いていない。「無駄：入れた後に、何（止まり・待ち・打ち直し・やり直し）をいつ数えるか」の一行を足す')
+    return ng
+NOKORI = os.path.join(KOKO, 'nokori.tsv')
+NOKO_JI = r'使えない|塞が|書きかけ|気になる所|^#+ *残り|MARK: TOCHUU|取られ|待ち続け'
+def kaeri():
+    ls = [f for f in git('ls-tree', '--full-tree', '-r', '--name-only', 'origin/nidaime', 'kekka/').split('\n') if f.endswith('.md')]
+    kizami = set(git('log', '--since=3 hours ago', '--format=', '--name-only', 'origin/nidaime', '--', ':/kekka').split('\n'))
+    return [f for f in ls if f in kizami and '読むだけ' not in f and not os.path.basename(f).startswith('w1246')]
+def nokori(muke=True):   # 錠「残り」（12-31 20:06 本人・優先）：直近3時間の返りに出ている残り・塞がりを、今の話に当てて一件ずつ判じるまで、紙も枠も貼る物も出さない
+    zumi = {x[1] for x in yomu(NOKORI) if len(x) > 2 and len(x[2]) >= 6}; r = []
+    for f in kaeri():
+        b = os.path.basename(f)
+        if b in zumi: continue
+        h = [l.strip()[:200] for l in git('show', 'origin/nidaime:' + f).splitlines() if re.search(NOKO_JI, l)]
+        if h:
+            r.append(f'返り {b} の残りをまだ判じていない')
+            if muke: print('==', b); print('\n'.join('   ' + x for x in h[:8]))
+    return r
+def hanjiru(b, wake):
+    if len(wake) < 6: print('今の話に効くか・効かないかと、その訳を書く'); return 1
+    if not git('ls-tree', '--full-tree', 'origin/nidaime', 'kekka/' + b).strip(): print('その返りが無い'); return 1
+    open(NOKORI, 'a', encoding='utf-8').write(f'{ima_s()}\t{b}\t{wake}\n'); print('書いた'); return 0
+def tsuzuki(t):   # 錠「続」（12-31・同じ頼み）：「続：N」は N が OWARI になるまで取られない。途中で返った紙や無い番号を待つと、30分で台が再起動する
+    ng = []
+    for n in re.findall(r'^[-・ ]*続[：:] *(\d+)', t, re.M):
+        ls = [os.path.basename(f) for f in git('ls-tree', '--full-tree', '-r', '--name-only', 'origin/nidaime', 'kekka/', 'shigoto/').split('\n') if os.path.basename(f).startswith(n + '-')]
+        if not ls: ng.append(f'続：{n} の紙が無い'); continue
+        for b in sorted(set(ls)):
+            k = git('show', 'origin/nidaime:kekka/' + b) if git('ls-tree', '--full-tree', 'origin/nidaime', 'kekka/' + b).strip() else ''
+            if k and 'MARK: TOCHUU' in k.strip().splitlines()[-1] and not any(x.startswith(b[:-3] + '-tsuzuki-') for x in ls): ng.append(f'{b} は途中で返っている。続：を書くと誰も取らない。紙の名を {b[:-3]}-tsuzuki-1.md にする')
+    return ng
 def kami(f):
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
     if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
     else:
-        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); ng += tk + hn + kn
+        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); dj = douji(t); tz = tsuzuki(t); nk = nokori(); ng += tk + hn + kn + dj + tz + nk
+        if tz: tome('続')
+        if nk: tome('残り')
+        if dj: tome('同時')
         if kn: tome('検')
         if hn: tome('版')
         if tk: tome('手の刻')
@@ -331,6 +375,8 @@ def haru(f, dai=()):
     for x in dai:
         if os.path.basename(x) not in t: ng.append('枠がその台本を呼んでいない ' + x)
     if not any('kekka/' in z for z in [t] + [open(x, encoding='utf-8', errors='replace').read() for x in dai]): ng.append('走った結果を kekka/ へ自分で上げる一段が無い')
+    git('fetch', '-q', 'origin'); nk = nokori(); ng += nk
+    if nk: tome('残り')
     if ng: print('\n'.join(ng)); print('出さない'); return 1
     print('```\n' + t + '\n```'); return 0
 def terasu(f, h, dai=()):
@@ -442,6 +488,7 @@ def mae(waku, koto):
         kai = sum(1 for x in tn.splitlines() if x[:10] == l[:10] and x.split('\t')[1:2] == [p[1]] and x.split('\t')[2] != '0')
         if kai > 3: ng('重ね', f'枠{p[1]} の足しが今日 {kai} 回')
     if not SHIKEN:
+        for l in nokori(): ng('残り', l)
         if shi == '最優先':
             for l in open(waku, encoding='utf-8').read().splitlines():
                 if not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and SEKASU.search(l): ng('急かしている', l)
@@ -490,5 +537,7 @@ if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == 'tanomu': sys.exit(tanomu(sys.argv[2], sys.argv[3:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'mikomi': sys.exit(mikomi(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'terasu': sys.exit(terasu(sys.argv[2], sys.argv[3], sys.argv[4:]))
+    if len(sys.argv) == 2 and sys.argv[1] == 'nokori': git('fetch', '-q', 'origin'); sys.exit(1 if nokori() else 0)
+    if len(sys.argv) == 4 and sys.argv[1] == 'hanjiru': sys.exit(hanjiru(*sys.argv[2:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'ato': sys.exit(ato(sys.argv[2]))
     sys.exit(__doc__)
