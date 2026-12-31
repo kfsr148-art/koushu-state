@@ -232,7 +232,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -345,11 +345,21 @@ def tsuzuki(t):   # 錠「続」（12-31・同じ頼み）：「続：N」は N 
             k = git('show', 'origin/nidaime:kekka/' + b) if git('ls-tree', '--full-tree', 'origin/nidaime', 'kekka/' + b).strip() else ''
             if k and 'MARK: TOCHUU' in k.strip().splitlines()[-1] and not any(x.startswith(b[:-3] + '-tsuzuki-') for x in ls): ng.append(f'{b} は途中で返っている。続：を書くと誰も取らない。紙の名を {b[:-3]}-tsuzuki-1.md にする')
     return ng
+TASHI_JI = r'除く|除き|除外|数えない|見なさない|ただし|(の|た|る|い)(時|場合)(は|だけ)|一回(のまま|だけ|まで)|以外|例外|見送'
+def jouken(t):   # 錠「足した条件」（12-31 22:03 本人・優先）：仕組みを作る・直す枠と紙は、本人の言葉に無い条件を足していないと書く。足すなら、本人に聞いた刻を書く
+    if not re.search(r'二代目|一代目|三代目|二台|再起動|見張り|台本|作業場|働き手|台帳|錠|hook|仕組み|列|ぶつか|止ま', t.split('\n')[0]): return []
+    m = re.search(r'^[-・ ]*条件[：:](.*)$', t, re.M)
+    if not m: return ['「条件：」の行が無い。本人の言葉のままなら「条件：本人の言葉のまま・足した物は無し」、足すなら「条件：…（本人に聞いた HH:MM）」と書く']
+    kiita = re.search(r'本人に聞いた ?\d\d?:\d\d', m[1]); nashi = re.search(r'足した物は無し', m[1]); ng = []
+    if not kiita and not nashi: ng.append('「条件：」が、足した物は無しでも、本人に聞いた刻でもない')
+    if not kiita: ng += ['本人の言葉に無い条件らしい字：' + l.strip()[:90] for l in t.split('\n')[1:] if not re.match(r'[-・ ]*(言\d+|見|条件|台|前の返り|本人の頼み)[：:（]', l) and re.search(TASHI_JI, l)]
+    return ng
 def kami(f):
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
     if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
     else:
-        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); dj = douji(t); tz = tsuzuki(t); nk = nokori(); ng += tk + hn + kn + dj + tz + nk
+        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); dj = douji(t); tz = tsuzuki(t); nk = nokori(); jk = jouken(t); ng += tk + hn + kn + dj + tz + nk + jk
+        if jk: tome('足した条件')
         if tz: tome('続')
         if nk: tome('残り')
         if dj: tome('同時')
@@ -489,6 +499,7 @@ def mae(waku, koto):
         if kai > 3: ng('重ね', f'枠{p[1]} の足しが今日 {kai} 回')
     if not SHIKEN:
         for l in nokori(): ng('残り', l)
+        for l in jouken(open(waku, encoding='utf-8').read()): ng('足した条件', l)
         if shi == '最優先':
             for l in open(waku, encoding='utf-8').read().splitlines():
                 if not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and SEKASU.search(l): ng('急かしている', l)
