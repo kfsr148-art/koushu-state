@@ -1,31 +1,31 @@
 {
-    "t":  "2026-12-31T10:53:35+09:00",
-    "free_mb":  7072,
+    "t":  "2026-12-31T11:03:58+09:00",
+    "free_mb":  6763,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 10:53:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 11:03:55 gh list shigoto begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 10:53:30 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 10:53:31 gh list kekka done (exit 0)",
-                     "2026-12-31 10:53:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2026-12-31 10:53:32 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2026-12-31 10:53:32 gh read iki/yasumi-ni.json fell: exit 1, free 7074MB, err: gh: Not Found (HTTP 404)"
+                     "2026-12-31 11:02:14 pool: worker 2 found no paper: no new worker until the lists are read again",
+                     "2026-12-31 11:03:53 pool: kakari nobasu (alive stamp, 1 running) iki 1798682631",
+                     "2026-12-31 11:03:54 gh tree nidaime (for shigoto) begin (cut after 240 s)",
+                     "2026-12-31 11:03:54 gh tree nidaime (for shigoto) done (exit 0)",
+                     "2026-12-31 11:03:55 gh list shigoto begin (cut after 240 s)"
                  ],
     "rc":  {
                "name":  "taba-f2",
                "pid":  7488,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  2,
+    "claude_n":  3,
     "matsu":  2,
     "omosa":  {
-                  "stage":  "list",
-                  "gap_s":  8,
+                  "stage":  "naka",
+                  "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  32,
-                  "last_run_sw_s":  32
+                  "last_run_wall_s":  12,
+                  "last_run_sw_s":  12
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,13 +35,13 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2802,
-    "lap":  "mem=305 loop=324 tail=432 lock=433 log=452 rc=2802",
-    "win_busy":  false,
-    "win_at":  1798680270,
+    "ms":  3477,
+    "lap":  "mem=684 loop=735 tail=875 lock=882 log=922 rc=3477",
+    "win_busy":  true,
+    "win_at":  1798682630,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is this run (called at the head, nothing taken yet)"
+                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
                  },
     "floor":  {
                   "floor":  5,
@@ -49,7 +49,7 @@
                   "m":  2
               },
     "mita":  {
-                 "ichi":  1798681875,
+                 "ichi":  1798682590,
                  "san":  1798680910
              }
 }
