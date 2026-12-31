@@ -1,9 +1,10 @@
-刻: 2026-12-31 09:15:39
+刻: 2026-12-31 09:21:57
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-As the watcher asked, I've started a helper (sonnet) to list which files 枠 1246's remaining steps will touch. It only reads and writes nothing.
+I've set 枠 1247 aside as waiting on you, and the current job is back to 枠 1246. Its worktree dig is still running on the cloud, and the cloud wait is registered, so I'll be woken when it finishes.
 
-The worktree dig (run 52867919544) is still running on the cloud. The other five words wait on the dig-chain line and start one at a time after it. The inbox is empty.
+To move `stable` to v1667, paste:
+`! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
 
 Still waiting on you:
 - **枠 1244:** type `! gh auth refresh -h github.com -s workflow`.
