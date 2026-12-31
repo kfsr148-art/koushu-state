@@ -1,7 +1,12 @@
-刻: 2026-12-31 09:21:57
+刻: 2026-12-31 09:25:29
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I've set 枠 1247 aside as waiting on you, and the current job is back to 枠 1246. Its worktree dig is still running on the cloud, and the cloud wait is registered, so I'll be woken when it finishes.
+The watcher asked me to start helpers to list which files 1246 and 1247 touch. I didn't start either:
+
+- **1246:** a helper already made that list at 09:18.
+- **1247:** I already know what it touches: the `stable` tag, plus the "v1516" text in CLAUDE.md and the hashi skill. It can't move until you paste the `stable` command.
+
+The inbox is empty, and the worktree dig is still running on the cloud.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
