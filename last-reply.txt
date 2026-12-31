@@ -1,13 +1,23 @@
-刻: 2026-12-31 12:22:41
+刻: 2026-12-31 12:28:30
 件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-I fixed the cause of the "1246 is late" warning. `job-sync` can now correct an estimate on a step that's waiting on the cloud. 1246's estimate now reads 170 minutes instead of 14.
+My fix for the "1246 is late" warning didn't hold up to its check. I've corrected the explanation and the fix, and the second check is running now.
 
-- **What changed:** `step-kumo` now takes `--mikomi N`. On a step already marked cloud, it rewrites only the estimate and leaves the step as it was.
-- **Safety:** I backed up the script first and it passes the syntax check. I tested it on 1246 directly and saw the new estimate written.
-- **Where 170 comes from:** my rough sum of the three remaining digs at about 50 minutes each, plus the reading sheets and the card.
+What actually happened:
+- **Where the 14 came from:** 1246 started with a 35-minute estimate. An 11:26 resume recalculated it to 14 with a formula that doesn't count the cloud digs.
+- **Why the alarm fired:** the watcher stays quiet while a cloud wait is registered. The alarm landed in a 27-second gap between closing the idle dig's wait (12:15:04) and registering deadlock's (12:15:31).
 
-The fix-up frame's card is drafted, and a check is running on it before it goes out. The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
+I reproduced the problem: a plain resume of 1246 puts the estimate back to 14.
+
+The fix has two parts:
+- **`step-kumo --mikomi`:** this new option can now correct the estimate while the step stays on the cloud.
+- **`--mikomi-why` on resume:** resuming with it keeps the estimate. I tested it, and 1246's 170 minutes stayed.
+
+The 170 is my rough guess at about 50 minutes per dig, not a measurement.
+
+The gap problem is only partly fixed. Any resume without `--mikomi-why` will still put the estimate back to 14. That includes the watcher's own retry nudges, which don't pass it.
+
+The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
