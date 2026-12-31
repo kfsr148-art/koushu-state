@@ -1,7 +1,9 @@
-刻: 2026-12-31 15:12:19
+刻: 2026-12-31 15:14:48
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I closed the last inbox line. It was about the 1244 file check, and I'd already recorded that result: no files to work on, and 1244 still needs the workflow scope. The inbox is empty, and every frame is waiting on you or on the second generation.
+I closed another of the watcher's "start a helper" reminders without starting one.
+
+The watcher still counts 1244 and 1247 as frames a helper could pick up, but both are waiting on you, so it'll probably keep sending these every few minutes. Fixing that would mean changing the watcher, which this work doesn't cover, so I've left it alone. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
