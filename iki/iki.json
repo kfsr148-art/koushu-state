@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T12:16:21+09:00",
-    "free_mb":  5802,
+    "t":  "2026-12-31T12:21:03+09:00",
+    "free_mb":  6439,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 12:14:51 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 12:20:39 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 12:14:51 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-31 12:14:51 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 12:14:59 gh list kekka done (exit 0)",
-                     "2026-12-31 12:15:09 pool: listed again, 0 waiting",
-                     "2026-12-31 12:16:01 pool: kakari nobasu (alive stamp, 2 running) iki 1798686955"
+                     "2026-12-31 12:20:39 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-31 12:20:39 gh list kekka begin (cut after 240 s)",
+                     "2026-12-31 12:20:48 gh list kekka done (exit 0)",
+                     "2026-12-31 12:20:50 pool: listed again, 0 waiting",
+                     "2026-12-31 12:20:57 pool: kakari nobasu (alive stamp, 2 running) iki 1798687255"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  12346,
-    "lap":  "mem=1499 loop=1695 tail=2060 lock=2070 log=2222 rc=12346",
+    "ms":  4012,
+    "lap":  "mem=799 loop=873 tail=1073 lock=1080 log=1132 rc=4012",
     "win_busy":  true,
-    "win_at":  1798686980,
+    "win_at":  1798687260,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
-                     "floor":  "last heiretsu row is 3151 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 3433 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798686904,
+                 "ichi":  1798687171,
                  "san":  1798686310
              }
 }
