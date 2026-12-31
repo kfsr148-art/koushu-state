@@ -1,7 +1,9 @@
-刻: 2026-12-31 11:22:43
-件名: 枠 1248：一代目の今の台本を、四人の形を作る元として倉へ写す
+刻: 2026-12-31 11:26:49
+件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-That inbox line was the third check's result, which I had already used for the 1248 card, so I closed it. The only cloud work still running is the handoff dig for 1246. The inbox is empty.
+The handoff dig for 1246 finished successfully, so I started the next one, idle, on the cloud. Its wait is registered with an expected finish around 12:15. Three digs remain after it: deadlock, stale and overconfident. I'm still running them one at a time.
+
+1248 is closed and the inbox is empty.
 
 `stable` still points at c53acc71e. To move it to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
