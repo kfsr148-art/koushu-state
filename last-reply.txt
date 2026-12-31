@@ -1,21 +1,18 @@
-刻: 2026-12-31 14:23:24
+刻: 2026-12-31 14:27:39
 件名: 枠 1249：四人で働く形の、一代目の台本四つを入れる
 
-I couldn't install the four scripts for 1249: the safety check blocked me from running the installer. I won't retry it, and I've recorded the block.
+The first check on the 1249 card failed, and it was right. I had written the command you'd paste three different ways, and the waiting-list version was PowerShell syntax, which won't run from this window's `!` prompt.
 
-The installer is `ireru28.ps1`, and it replaces four files in `~/.claude`. One of them is `block-wait.js`, the guard that checks commands, and that's why it was blocked.
+What I fixed:
+- **One command everywhere:** the card, the waiting list and the stop log now all show the same bash-friendly command. It downloads the installer from GitHub at commit 00e571d5c and runs it.
+- **Same file:** GitHub's copy hashes to f1bc11fc, the same as the copy I read in full.
+- **The exact refusal:** the card now quotes the blocked command and the refusal message word for word.
+- **A third remaining item:** first-generation workers won't actually run until the five worker scripts arrive on a separate sheet.
 
-Here's what I could do:
-- **Read the plan:** I read the README's section 4 and the whole installer, 393 lines.
-- **Checked the preconditions:** all four current files, plus `git-push.ps1` and `git-heavy.sh`, match the "before" fingerprints the installer expects. So if you run it, it should get past its own checks. I haven't run it to confirm.
-- **Checked for worker scripts:** none of the five (`hataraki-dai.ps1`, `kami-in.js`, `nidaime-shigoto.ps1`, `nidaime-iki.ps1`, `sagyouba.ps1`) exist in `~/.claude`, and neither does `hataraki-dai.json`.
+The second check is running now. The last 1246 dig, overconfident, is running on the cloud, expected around 14:45. The inbox is empty.
 
-So even after the install, nothing reads the worker count yet, and the first generation keeps running from this window alone. Actually running four workers needs another sheet that brings those five scripts over.
-
-The 1249 card is drafted and its check is running. The last 1246 dig, overconfident, is running on the cloud, expected around 14:45. The inbox is empty.
-
-To install the four scripts for 1249, paste this. It's the copy of the installer I read, at commit 00e571d5c:
-`! powershell -NoProfile -ExecutionPolicy Bypass -File "~/AppData/Local/Temp/claude/s/378715750362/scratchpad/w1249-ireru28.ps1" -Commit 00e571d5c`
+To install the four 1249 scripts, paste:
+`! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
