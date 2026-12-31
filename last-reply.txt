@@ -1,17 +1,9 @@
-刻: 2026-12-31 14:47:19
+刻: 2026-12-31 14:48:01
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The 1246 card is still unposted: its first check failed, and the second check is running now.
+I closed the watcher's latest "start the next queued frame" reminder without starting anything. The only frames waiting are 1244 and 1247, and both need you, so there's nothing a helper can take on.
 
-The failure was a fair catch. The card said all six digs were dug to the end, but I had only checked that for the last word, overconfident.
-
-I've now checked today's dig records for every word. Each one was marked finished, and each next word started only after the previous one finished, so none of the digs overlapped.
-
-There's also a count I can't explain, which the card now states:
-- For five of the words, the items saved minus the new items the dig reported equals the number the first filter dropped.
-- For worktree it doesn't: 3,561 saved and 3,509 new is a gap of 52, but 133 were dropped.
-
-The inbox is empty, and 1244 and 1247 are both waiting on you.
+The second check on the 1246 card is still running, and I'll post the card when it comes back. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
