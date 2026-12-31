@@ -1,4 +1,4 @@
-刻: 2027-01-01 05:40:55
+刻: 2027-01-01 05:44:00
 件名: 枠 1255：本人の言っていない条件を、過去の枠に遡って拾う（紙 2042・2043）
 
-I've written the 12-31 review: the most common snag was timeout prefixes that were missing or added up past the tool limit, 24 times. Frame 1255's card and close-out (the overdue alarms are about this frame) are waiting on the verification agent's result.
+I'm not handing anything to a helper. The only waiting item is frame 1247 (moving `stable` to v1667). The auto-mode check refused it earlier, so it stays parked for you to run, and I won't retry it or pass it to a helper. The verification agent for frame 1255 is still running.
