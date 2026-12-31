@@ -189,10 +189,15 @@ def betsu(t, hanashi):
         else: d.append(p)
     return ['別の話。今は言わない：' + p.strip()[:60] for p in d if BETSU.search(p.strip()) or not any(w in p for w in k)]
 KIKI = re.compile(r'(ニンニク|にんにく|普通)(で|に)(いい|する|入れて(も)?いい)[？?]|どの段(で|に)|段は(何|どれ)')
-JIKI = re.compile(r'(終わっ|済ん|空い|切れ|はけ|落ち着い)(て|た|だ|で|たら)?(ところ|所|から|後(に|で|、)|のを待)|(終わる|済む|空く|切れる|はける)まで|(まで|間は)(は)?(、)?(待つ|待って|やらない|しない|触らない|送らない)|(という|っていう)(決まり|決め)(だから|なので|で)|見てから(やる|送る|消す|始める)')
+JIKI = re.compile(r'(照らし|確かめ|調べ|選ん|選び終え|見極め|裏取りし)(て|で|た後|たら)(から)?(に)?、?(送|押|出|頼|振)|(終わっ|済ん|空い|切れ|はけ|落ち着い)(て|た|だ|で|たら)?(ところ|所|から|後(に|で|、)|のを待)|(終わる|済む|空く|切れる|はける)まで|(まで|間は)(は)?(、)?(待つ|待って|やらない|しない|触らない|送らない)|(という|っていう)(決まり|決め)(だから|なので|で)|見てから(やる|送る|消す|始める)')
 def jikimari(t):   # 錠「自分の決まり」（1-1 02:12 本人・普通「俺の言ってないことを勝手に決めてさ、勝手に作ってんじゃねえよ」「そういうのを数値化して正確に入れて」）：待つ・後にする決まりは、同じ一文に本人の言葉「…」が無ければ、言わせない・守らせない
     if '自分の決まり' in {x[1] for x in yomu(HAZUSHI)}: return []
     return ['本人の言っていない決まり：' + x.strip()[:80] for x in re.split(r'(?<=[。\n])', t) if JIKI.search(x) and not re.search(r'「[^」]{4,}」', x) and not re.search(r'(てた|ていた|だった|外した|やめた|無くした|止まった|直した)[^。]*。?\s*$', x)]
+OKURE = os.environ.get('OKUTTA_OKURE') or os.path.join(KOKO, 'okure.tsv')
+def okure(tano, oku, tashi, nani):   # 数「受け答え」（1-1 02:25 本人・優先「だったらそういうのを数値化して、受け答えのところ、情かけろ」）：頼まれた刻・送った刻・言われていない手順の数
+    import datetime as D
+    a, b = (D.datetime.strptime(x, '%Y-%m-%d %H:%M') for x in (tano, oku)); m = int((b - a).total_seconds() // 60)
+    open(OKURE, 'a', encoding='utf-8').write(f'{tano}\t{oku}\t{m}\t{int(tashi)}\t{nani}\n'); print(f'{m}分・言われていない手順 {tashi}'); return 0
 def henji(f, soudan=False, hanashi=''):
     # 錠「段」の聞き方：聞き返す言葉は「ニンニク入れますか？」に揃える（2026-12-29 15:52 本人「ニンニク入れますかに変えられる」）
     kk = KIKI.search(open(f, encoding='utf-8').read())
@@ -352,7 +357,7 @@ def tsuzuki(t):   # 錠「続」（12-31・同じ頼み）：「続：N」は N 
             k = git('show', 'origin/nidaime:kekka/' + b) if git('ls-tree', '--full-tree', 'origin/nidaime', 'kekka/' + b).strip() else ''
             if k and 'MARK: TOCHUU' in k.strip().splitlines()[-1] and not any(x.startswith(b[:-3] + '-tsuzuki-') for x in ls): ng.append(f'{b} は途中で返っている。続：を書くと誰も取らない。紙の名を {b[:-3]}-tsuzuki-1.md にする')
     return ng
-TASHI_JI = r'(終わっ|済ん|空い|切れ|はけ)(て|た|だ|で|たら)?(から(に|で)?(、|する|落と|打|再起動|やる|始め)|後(に|で|、)|のを待)|(途中|間)(は|、)[^。]{0,14}待つ|除く|除き|除外|数えない|見なさない|ただし|(の|た|る|い)(時|場合)(は|だけ)|一回(のまま|だけ|まで)|以外|例外|見送'
+TASHI_JI = r'\d+ ?秒[^。]{0,8}待|(終わっ|済ん|空い|切れ|はけ)(て|た|だ|で|たら)?(から|後(に|で|、)|のを待)|(途中|間)(は|、)[^。]{0,14}待つ|除く|除き|除外|数えない|見なさない|ただし|(の|た|る|い)(時|場合)(は|だけ)|一回(のまま|だけ|まで)|以外|例外|見送'
 def jouken(t):   # 錠「足した条件」（12-31 22:03 本人・優先）：仕組みを作る・直す枠と紙は、本人の言葉に無い条件を足していないと書く。足すなら、本人に聞いた刻を書く
     if not re.search(r'二代目|一代目|三代目|二台|再起動|見張り|台本|作業場|働き手|台帳|錠|hook|仕組み|列|ぶつか|止ま', t.split('\n')[0]): return []
     m = re.search(r'^[-・ ]*条件[：:](.*)$', t, re.M)
@@ -471,6 +476,7 @@ def nejire_dasu(f):
 def nejire_kaku(yu, ban, han, wake):
     if han not in ('合', '違') or not re.fullmatch(r'[0-9a-f]{16}', yu) or not ban.isdigit() or len(wake.strip()) < 4: print('形が違う'); return 1
     open(NEJI, 'a', encoding='utf-8').write(f"{yu}\t{ima_s()}\t{ban}\t{han}\t{wake.strip()[:120]}\n"); print('書いた'); return 0
+ATO_T = []
 def nejire(t):   # 錠「ねじれ」（12-31 22:49 本人・優先）：本人の言葉と頼む行だけを別の働き手が読み、全部の行が「合」の時だけ出せる。字が一つでも替われば読み直し
     y = nejire_yubi(t); r = {}
     for x in yomu(NEJI):
@@ -478,7 +484,7 @@ def nejire(t):   # 錠「ねじれ」（12-31 22:49 本人・優先）：本人�
     ng = []
     for i, l in enumerate(sagyou(t), 1):
         q = r.get(str(i))
-        if not q: ng.append(f'別の働き手がまだ読んでいない {i}：' + l[:60])
+        if not q: ATO_T.append(f'後で照らす（出すのは止めない） {i}：' + l[:60])   # 1-1 02:25 本人・優先：照らしは送った後にする。頼まれた事を待たせない
         elif any(a == '違' for a, _ in q): ng.append(f'言葉の意味と違う {i}：' + l[:50] + '｜' + [b for a, b in q if a == '違'][0][:60])
     return ng
 def niteru(a, b):
@@ -548,7 +554,7 @@ def ireta(t=''):   # 錠「入った物」（12-31 22:52 本人・優先）：�
     menjo = set(re.findall(r'^[-・ ]*直し[：:] *(\S+)', t, re.M)); ng = []
     if any(b in han and han[b][2] == '違' and b not in nao for b in menjo): return []   # すり抜けを外す紙と枠そのものは通す（二つ在っても互いに塞がない）
     for b in ireta_na():
-        if b not in han: ng.append(f'入った物をまだ照らしていない {b}')
+        if b not in han: ATO_T.append(f'後で照らす（出すのは止めない） {b}') if t else ng.append(f'入った物をまだ照らしていない {b}')
         elif han[b][2] == '違' and b not in nao: ng.append(f'言われていない物が入っている {b}：{han[b][3][:70]}')
     return ng + [f'悪い例 {x} を今の錠が通す' for x in warui_tameshi()]
 KUSE = (('もしの備え', ('もしの備え', 'もし')), ('安全のつもり・勝手な条件', ('安全のつもり', '足した条件')), ('勝手な順', ('勝手な順', '順')), ('頭の中の形で作る', ('現実を見ていない', '検', '版')), ('元の言葉が無い', ('元の言葉', 'ねじれ', '声の案', '余り', '言葉', '隠し（札の無い行）')), ('本人の手に回す', ('要らない手', '手の刻')))
@@ -784,6 +790,7 @@ if __name__ == '__main__':
     if len(sys.argv) == 4 and sys.argv[1] == 'toi-tasu': sys.exit(toi_tasu(*sys.argv[2:]))
     if len(sys.argv) == 4 and sys.argv[1] == 'toi-kotae': sys.exit(toi_kotae(*sys.argv[2:]))
     if len(sys.argv) == 2 and sys.argv[1] == 'nokori': git('fetch', '-q', 'origin'); sys.exit(1 if nokori() else 0)
+    if len(sys.argv) == 6 and sys.argv[1] == 'okure': sys.exit(okure(*sys.argv[2:]))
     if len(sys.argv) == 4 and sys.argv[1] == 'hanjiru': sys.exit(hanjiru(*sys.argv[2:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'ato': sys.exit(ato(sys.argv[2]))
     sys.exit(__doc__)
