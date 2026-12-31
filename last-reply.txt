@@ -1,11 +1,9 @@
-刻: 2026-12-31 16:35:59
-件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
+刻: 2026-12-31 16:44:08
+件名: 一枚を作る：直しが三度目の部品 const m と const TONE_WORDS を docs/buhin/ に
 
-The watcher asked for two helpers, to survey which files 1247 and 1244 touch. I didn't start them, and logged the reason in the stop log:
-- **1247:** it's waiting on you to move `stable`, which still points at c53acc71e.
-- **1244:** it's waiting on the token's workflow scope, and its survey already ran at 15:09 and found no files.
+Nothing new is done for 1250: the long test run's results were lost, so the fix isn't confirmed and nothing is on main. All eight rounds ran, from 16:10 to 16:38. But every round failed when writing its results: the path to the results file was over Windows' 260-character limit. I've sent the error back to the worker who wrote the tests. It's fixing the path, proving one short round can write results, and checking whether the lost numbers can be recovered from the test folders. I'll then rerun the long tests detached.
 
-A new survey wouldn't move either of them, and the machine is busy with the 1250 tests. Those tests should finish around 16:45, and I'll go on with 1250 from there.
+Meanwhile I've started the watcher's other task: short explainer sheets in `docs/buhin/` for two parts of `koushu-handan.html` that have now been fixed three times, `const m` and `const TONE_WORDS`. Two Sonnet helpers are collecting each part's change history, and I'll check the key points and write the sheets once they report. The machine is slow while the tests and helpers run, so the last ledger update was still finishing when this turn ended.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
