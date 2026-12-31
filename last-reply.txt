@@ -1,7 +1,7 @@
-刻: 2026-12-31 16:08:17
+刻: 2026-12-31 16:09:15
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-The ledger says the next step is the 12-worker test. The Opus worker is still writing that, along with the README and the two add-ons, and it hasn't reported back yet. I'll pick the step up when its report arrives. The inbox is empty.
+Another watcher reminder to start a helper for 1244 or 1247. I closed it, because both frames are waiting on you. The Opus worker is still finishing the 1250 fix and hasn't reported back yet. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
