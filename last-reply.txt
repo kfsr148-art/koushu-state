@@ -1,17 +1,20 @@
-刻: 2026-12-31 09:58:10
-件名: 枠 1216：今：控えを打ち直して commit と押しを見る
+刻: 2026-12-31 10:26:30
+件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-1248's five script copies still aren't on main: the second push also failed, but its retry is running now.
+I started the handoff dig for 枠 1246, but its cloud wait isn't registered, so I won't be woken automatically when it finishes. 1248's five scripts still aren't on main: the push ran into the rebase trouble below.
 
-**Why it failed:** `push-mine` has to rebase onto main before pushing, and it can't while tracked files have uncommitted changes. Here those are the watcher's live state files (`state.json`, `board.json` and 8 others), which it rewrites all the time. So it aborted the rebase and pushed nothing. I didn't discard or stash those changes.
+**What went wrong with the push:**
+- My second push used `git-heavy.sh` to rebase with autostash. The watcher rewrote its files in the moment between the autostash and the rebase starting, so the rebase stopped with HEAD detached.
+- I aborted it through `git-heavy.sh`. Git sat on `index.lock` for 10 minutes before finishing, but the abort succeeded.
+- The repo is back on main at c741c7cf2f, and the watcher's changes were put back. The shared stash is unchanged; the newest entry is still the 12-29 one.
+- Both commits are safe locally: c741c7cf2f with the five copies, and b2031fa91a with the 1192 report. Neither is on main. I won't repeat the autostash route, since the watcher keeps writing those files; both failures are logged in `tomari`.
 
-**Retry:** running detached now:
-- `git-heavy.sh -- rebase -q --autostash origin/main`, the sanctioned route, which sets the watcher's changes aside and puts them back afterwards;
-- then `push-mine`.
+**枠 1246:**
+- The worktree dig finished with 3509 new items, which meets the frame's done-test.
+- handoff is running as run 52876959957. idle, deadlock, stale and overconfident follow one at a time; the remaining-digs counter reads 4.
+- `kumo-set.ps1` now hangs every time: three times in a row since about 10:25, after working fine earlier. I've logged that in `tomari`. The watcher's regular nudges will still bring me back to check the dig.
 
-The wait is registered for about 10:15. Once it finishes, I'll check the five on GitHub and write the card. The push also carries b2031fa91a, the 1192 report. The failure is logged in `tomari`.
-
-**枠 1246:** the worktree dig is still going leg by leg on the cloud. The inbox is empty.
+The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
