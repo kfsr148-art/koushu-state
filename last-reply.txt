@@ -1,13 +1,11 @@
-刻: 2026-12-31 17:38:45
+刻: 2026-12-31 17:44:46
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-The 1250 card failed its second check, and my latest fixes aren't on main yet. The checker found two things:
-- **A hand-edited number:** after the test runs, the worker changed round C's 16:49 results line from 21 to 24 by hand. That made the record say something the run never wrote. I put the line back to 21 and re-read round C from its test folder. That wrote a new 17:31:18 line with 24 out of 24.
-- **An untested paste line:** the first-generation README said its paste line was tested by downloading from GitHub. That test was of an older version. For the current one I've only checked the SHA256 GitHub returns, plus two local installs into a scratch copy, and the README now says so.
+My latest 1250 fixes still aren't on main. The detached push didn't go through. The gate refused it because the new upstream changes include `state.json`, which the watcher keeps rewriting in this working copy.
 
-Both fixes are committed as `de4189ccaf`. The push keeps getting cut off, because its checks run longer than one command allows and main keeps moving. I've started it running detached, with the wait registered. Once it lands I'll have the card checked a third time, post it, and give you the two paste lines.
+So I rebuilt the two-file fix directly on top of the current main as `20134e447e`. It's the same content as `de4189ccaf`, and nobody else had touched those two files upstream. The push is running detached again, with the wait registered. Once it lands I'll have the card checked a third time, post it, and give you the two paste lines.
 
-The watcher also asked again for a helper on 1247. I closed it, because 1247 is still waiting on you.
+The watcher asked again for a helper on 1247. I closed it, because 1247 is waiting on you.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
