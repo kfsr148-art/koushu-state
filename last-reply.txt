@@ -1,17 +1,9 @@
-刻: 2026-12-31 09:04:05
+刻: 2026-12-31 09:05:31
 件名: 枠 1245：一代目に、四人で働く形を入れる
 
-I stopped 枠 1245 (put the four-worker setup on 一代目) without installing anything, and its card is on the bridge. The check passed on the second try.
+That inbox line was the notice that 枠 1245's second check had finished. I had already used that result and posted its card to the bridge, so I just marked the line done. The inbox is empty and no helpers are running.
 
-**Why it stopped:** the README's pre-check expects this machine's `push-mine.ps1` to have fingerprint `d783397e…`, but it is `7979bf37…`. The frame says "if even one fingerprint differs, don't install," so I didn't copy, place, run or schedule anything.
-
-**What differs:** the README's table was written from 二代目's machine. This machine's `push-mine.ps1` has a 12-31 fix that the expected version lacks. The expected version has a fetch retry and a push-from-work-area path that this machine doesn't have. `omosa-kazoe.js` and `kumo-set.ps1` don't match any version the README allows for either.
-
-**What's needed:** a new install sheet written against this machine's current files, which is a request for センコ. 1245 needs nothing from you.
-
-The inbox is empty and no helpers are running.
-
-Still waiting on you:
+Everything left waits on you:
 - **枠 1244:** type `! gh auth refresh -h github.com -s workflow`.
 - **枠 1192:** it stopped after three failed checks; restarting it is your call.
 - **枠 1236:** say whether the stuck dig's spam item needs a reading sheet: 「しないでよい」 or 「読ませて」.
