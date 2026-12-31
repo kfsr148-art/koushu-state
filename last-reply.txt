@@ -1,14 +1,15 @@
-刻: 2026-12-31 15:47:48
+刻: 2026-12-31 15:50:44
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-I took frame 1250 足し1 from the bridge and folded it into the 1250 job, because it changes the same installer. Here's what it asks for:
-- Thirty minutes after install, record the number of waiting sheets, running workers and free memory.
-- If sheets are waiting and there's enough free memory, but fewer workers are running than the limit, raise one alert.
-- Only count; never stop a worker or a sheet.
+I took frame 1250 足し2 from the bridge and folded it into the 1250 job. It asks for a fixed copy for the first generation too, so you can install it here with one pasted line.
 
-I've passed it to the Opus worker that's building the 1250 fix. It also needs a new test: the alert fires once when the pool is cut to one worker, and stays silent with 12 running. The 30-minute delay will be shortened for the test.
+`w2002-ichi` is now on main, with ireru29, ireru30 and its own `ato/nidaime-shigoto.ps1`. That copy is the second generation's script plus 29 lines that adapt it for the first generation. I've told the Opus worker to:
+- apply the same fix to that copy and keep the 29 extra lines;
+- update the "after" fingerprints in ireru29 and ireru30 to match;
+- add the 30-minute worker count, using the first generation's settings: 4 workers and its 600-second hand-off time;
+- test it in a scratch copy of the first generation's home, checking that four workers keep starting.
 
-When the worker reports back, I'll check its work, push it to main, and give you the one line to paste on the second generation. 1250 and the add-on both go in with that same line. The inbox is empty.
+It's still building the main fix and its 12-worker test. When it reports back I'll check everything, push to main, and give you two lines to paste, one for each generation. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
