@@ -232,7 +232,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -354,11 +354,20 @@ def jouken(t):   # 錠「足した条件」（12-31 22:03 本人・優先）：�
     if not kiita and not nashi: ng.append('「条件：」が、足した物は無しでも、本人に聞いた刻でもない')
     if not kiita: ng += ['本人の言葉に無い条件らしい字：' + l.strip()[:90] for l in t.split('\n')[1:] if not re.match(r'[-・ ]*(言\d+|見|条件|台|前の返り|本人の頼み)[：:（]', l) and re.search(TASHI_JI, l)]
     return ng
+def sonoato(t, kami_ka):   # 錠「その後」（12-31 22:09 本人・優先）：ひとりでに動く決めは、一回動いた後に同じ様子が続いたらどうなるかを、30分・1時間・2時間で書く
+    b = '\n'.join(l for l in t.split('\n') if not re.match(r'[-・ ]*(言\d+|見|前の返り|本人の(頼み|言葉).*)[：:]', l))
+    if not re.search(r'(止まっ|空い|落ち|切れ|無かっ|過ぎ|超え|越え)[^\n]{0,12}(たら|時も?|ら)[^\n]{0,24}(再起動|鳴ら|起こす|起こし|送る|走らせ)|\d+ ?(分|時間|日)(おき|ごと)に|毎(分|時|日|朝|晩|週|月)[^\n]{0,16}(動かす|走らせ|起こす|鳴らす|送る)|自動で[^\n]{0,16}(再起動|起こす|鳴らす|送る|消す)', b): return []
+    m = re.search(r'^[-・ ]*後[：:](.*)$', t, re.M)
+    if not m: return ['ひとりでに動く決めなのに「後：」の行が無い。一回動いた後に同じ様子が続いたら、30分・1時間・2時間でそれぞれどうなるかを書く']
+    ng = [f'「後：」に {w} 続いた時が書いていない' for w in ('30分', '1時間', '2時間') if w not in m[1]]
+    if kami_ka and not re.search(r'早回し', t): ng.append('写しで時間を早回しして、動いた回数を数える試し（早回し）が書いていない')
+    return ng
 def kami(f):
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
     if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
     else:
-        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); dj = douji(t); tz = tsuzuki(t); nk = nokori(); jk = jouken(t); ng += tk + hn + kn + dj + tz + nk + jk
+        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); dj = douji(t); tz = tsuzuki(t); nk = nokori(); jk = jouken(t); sa = sonoato(t, True); ng += tk + hn + kn + dj + tz + nk + jk + sa
+        if sa: tome('その後')
         if jk: tome('足した条件')
         if tz: tome('続')
         if nk: tome('残り')
@@ -425,7 +434,7 @@ def mae(waku, koto):
         if not l.strip() or l.startswith('#'):
             if JUN.search(l) and not juno: ng('順', l)
             continue
-        if re.match(r'[-・ ]*条件[：:]', l): continue   # 錠「足した条件」が見る行
+        if re.match(r'[-・ ]*(条件|後)[：:]', l): continue   # 錠「足した条件」「その後」が見る行
         m = re.match(r'[-・ ]*(言(\d+)|事|無|済|守|終|見|台|別)[：: ](.*)', l)
         if not m: ng('隠し（札の無い行）', l); continue
         tag, n, s = m[1], m[2], m[3]; ji += len(s)
@@ -501,6 +510,7 @@ def mae(waku, koto):
     if not SHIKEN:
         for l in nokori(): ng('残り', l)
         for l in jouken(open(waku, encoding='utf-8').read()): ng('足した条件', l)
+        for l in sonoato(open(waku, encoding='utf-8').read(), False): ng('その後', l)
         if shi == '最優先':
             for l in open(waku, encoding='utf-8').read().splitlines():
                 if not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and SEKASU.search(l): ng('急かしている', l)
