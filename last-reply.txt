@@ -1,7 +1,9 @@
-刻: 2026-12-31 14:55:30
+刻: 2026-12-31 15:01:16
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I couldn't move 1247 forward: `stable` still points at c53acc71e7e2 (v1516), so it's still waiting on you to move the tag. I closed the watcher's retry line, and the inbox is empty.
+The watcher asked for another survey of which files 1244 touches. I closed that without running it, because a helper already did that survey earlier today. 1244 is still blocked on the token's workflow scope.
+
+Every frame is now waiting on you or on the second generation. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
