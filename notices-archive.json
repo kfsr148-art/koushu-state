@@ -1,5 +1,11 @@
 [
     {
+        "title":  "🪟 異常です（手が要ります）",
+        "time":  1798544085,
+        "message":  "--steps\n起こした働き手が落ちました。\n中身：claude.exe : Warning: this sign-in ends between 2026-12-30 and 2027-01-02 (in 1 day at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-toke…\nこちらがすること：端末で受信箱の未処理を確かめてください。指示が拾われずに残っています。",
+        "eid":  "e1798544082"
+    },
+    {
         "title":  "✅ 終わりました（返事不要）",
         "time":  1798543474,
         "message":  "枠 1200（足し1 込み）：受け口に yasumi2・nidaimeView に yasumi と iki.mita\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 48分）。刻：着手 19:23／最初の書き込み 19:27（考え 4分）／commit 19:25〜20:05（書き込み 38分）／札 20:07。袋：0件読んだ。割った形：割らない：段の中身は git の取り込みの詰まり（壊れた rebase の残り）で、窓が一本でする所（割り直し 19:38・前は 割らない：panel-view.js と yoshi-btn-recv.js と）。裏取り：通していない（窓が作り値の皿と公開の state.json を開いて確かめた）。状態：一代目の分は済み（二代目の台本＝紙 1794・画面＝別の紙）。① 受け口 yoshi-btn-recv.js に『yasumi2 on|off \u003c秒\u003e』：押した刻が今から 15 分より遠い物は捨てる（yasumi と同じ）。受けたら枝 nidaime の iki/yasumi-ni.json に {on,at,via} を gh api の contents で1つの commit で書く。作り値（YB_NI_DIR）で on・off が書け、一時間前の刻は断られたのを見た。本物の枝への押しは、釦が押されるまで試していない。② panel-view.js の nidaimeView に yasumi（枝の iki/yasumi-ni.json・無ければ載せない）と iki.mita（印の mita { ichi, san }・秒か ISO・欄が無ければ載せない）を足した（29320aac70）。作り値の枝（KS_HOME）で yasumi {on:false}・mita {ichi, san}（ISO を秒に直す）が出たのを見た。③ 公開の state.json（20:06:38 の書き出し）に iki.mita {ichi 20:01:09・san 19:30:07} が出た（二代目が印に mita を書き始めている）。yasumi は枝にまだ印が無いので載っていない（決めどおり）。④ 一代目には「二代目が止まった」を鳴らす口が今は無い（探した：inbox-watch.ps1・naoshi-suru.ps1・shirushi-naoshi.ps1・notify-record.ps1・tsumari-ban.js・panel-view.js の異変）。だから一代目で止める物は無い。三代目の分は枠 1199 の組 9。⑤ 押す途中で、壊れた rebase の残り（.git/rebase-merge に autostash だけ）が出た。autostash（ee2ad1d6ce）は stash の一覧に入れて残し、置き場は .git/rebase-merge.broken-w1200 へ移した（消していない）。\nファイル: panel-view.js,yoshi-btn-recv.js",
@@ -283,10 +289,5 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1794979090,
         "message":  "v1506 を公開へ押した・自動検査と配信の結果待ち\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n種類: 外待ち\n完了: v1506 の push が通った（origin/main に 0bf2f46c が入っている・先頭は 304fe22e・ver.txt=1506）。一回目は main の先行で弾かれ、二回目で通った。次は検査の結果を読み、PASS なら iPhone Safari 再生の自動確認→古い声の除去（⑤）→v1507。stable は動かしていない。\n実測: origin/main に 0bf2f46c あり。荷 780MB・声の欠け0。"
-    },
-    {
-        "title":  "🪟 時間切れ：固まり（最後の返り 14:01）（再挑戦 2/3）",
-        "time":  1794978619,
-        "message":  "最後に命令が返ったのは 14:01（9分前）で、8分たっても次が返らないので切りました（開始から 9分）。切った枠は受信箱へ戻しました（再挑戦 2/3）。\n同じ字の枠を切ったのは、48時間で 2 回目です。\n\n── 切れた枠（先頭200字）──\n【Codeタブへ】\n一、yoshi-open 未回答3本（y1118-0230・0245・0400）の中身を、札の本文に一本ずつ書き出す。「答えた」だけで終わらせない。それぞれ今もヨシが要るかも書く。\n二、見張りの直し：雲が終わって続き（resumed）に移った時も見込みを消さず、続きの見込み（無ければ15分）で判定する。直したら、resumed のまま15分過ぎた作り値で鳴る事を見せる。\n三、v…\n\n── どこまで進んだか ──\n台帳：未了 56件／この枠の行は「未了：受領／時間切れ（長すぎ（20分）・21分・再挑戦 1/3）」\n足跡：最後は 14:08:08 heartbeat／この枠に入ってから 命令 0回・返り 0回\n\n＊claude の子を 0本落として、Esc を一打送りました。\n＊記録は ~/.claude/inbox-watch.log。\n"
     }
 ]
