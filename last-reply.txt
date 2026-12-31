@@ -1,11 +1,7 @@
-刻: 2026-12-31 15:35:31
+刻: 2026-12-31 15:36:31
 件名: 枠 1250：二代目の働き手が12人まで続けて起きるように直す
 
-I couldn't retry either frame:
-- **1216:** both lock files are still in `~/.claude/.git`.
-- **1244:** the GitHub token still has no workflow scope.
-
-I've closed both retry lines, and the inbox is empty. The Opus worker is still writing the 1250 fix.
+The watcher flagged that only 1 helper is running, below its floor of 8. I closed that line without starting more. The two frames it counts as startable are waiting on you: 1216 on the lock files and 1244 on the token scope. The one helper running is the Opus worker building the 1250 fix. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
