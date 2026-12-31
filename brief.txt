@@ -6,9 +6,9 @@ mikomi: 90分 開始 15:27 書いた 15:31 終わり 16:03
 omoteEnd: 16:03 (今の仕事 残り5段（始まり 15:27・見込みを 15:31 に 90分へ書き替え）・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 21分＝直近24時間の17枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
 uraEnd: 15:46 (下請け 1本（1本 15分＝直近24時間 294本の中央値）・雲 0本)
 rl: s % sr  w 61%
-fable: 0% リセット 1/4 20:00（API 15:24）
+fable: 0% リセット 1/4 20:00（API 15:36）
 card: 12/31 15:12:14 ✅ 終わりました（返事不要） / 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 ura: 下請け1本動作中（枠1250 十二人の直しを作…）／直近 15:09 書き物の見立て：枠124… 終、14:50 裏取り2：枠1246 掘… 終、14:45 裏取り：枠1246 掘り… 終／雲 走り0・直近 15:29 通しの確かめ（枠 1074） 成功、15:26 公開の後の試し 成功、15:26 通しの確かめ（枠 …
-reply: 2026-12-31 15:35:31 枠 1250：二代目の働き手が12人まで続けて起きるように直す
-replyBody: I couldn't retry either frame: - **1216:** both lock files are still in `~/.claude/.git`. - **1244:** the GitHub token still has no workflow scope. I've closed both retry lines, and the inbox is empty
+reply: 2026-12-31 15:36:31 枠 1250：二代目の働き手が12人まで続けて起きるように直す
+replyBody: The watcher flagged that only 1 helper is running, below its floor of 8. I closed that line without starting more. The two frames it counts as startable are waiting on you: 1216 on the lock files and 
 wait: 0
