@@ -1,13 +1,7 @@
-刻: 2026-12-31 12:42:13
+刻: 2026-12-31 12:44:15
 件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-The "1246 is late" warning is closed out: the card passed its third check and is on the bridge.
-
-- **Why it fired:** an 11:26 resume had recalculated 1246's estimate to 14 minutes, using a formula that ignores the cloud digs. Then the watcher checked during a 42-second gap between one dig's wait closing and the next being registered.
-- **The fix:** `step-kumo` now takes `--mikomi`, and 1246 is set to 170 minutes. 170 is my estimate from the last five dig runs, which had a median of 46 minutes.
-- **What still isn't fixed:** the watcher's own retry nudges don't pass `--mikomi-why`. A resume done that way puts the 14 back, so I add the flag myself when I resume 1246.
-
-The deadlock dig for 1246 is still running on the cloud. Stale and overconfident come after it, one at a time. The inbox is empty.
+That inbox line was the third check's result, which I had already used to post the fix-up card, so I closed it. The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
