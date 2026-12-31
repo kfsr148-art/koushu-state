@@ -1,17 +1,15 @@
-刻: 2026-12-31 17:14:28
+刻: 2026-12-31 17:23:12
 件名: 一枚を作る：直しが三度目の部品 const m と const TONE_WORDS を docs/buhin/ に
 
-I've committed the 1250 work as `80931bebda`, and the push is still running in the background. Once it lands I'll put the commit into both paste lines, push again, have the card checked and post it. The card for the two parts sheets is with its checker, and the sheets themselves are on main.
+Both cards are ready but neither is posted. Each is waiting on its checker:
+- **Sheets card:** the second check passed everything except one line count. I fixed that and it's on its third check, which only covers that one line.
+- **1250 card:** its first check is still running. It's checking the test numbers, the fix and the paste lines against the spec.
 
-The 1250 fix has passed every test round:
-- **Second generation, 12 workers at once:** both runs finished all 24 sheets, with nothing taken twice and nothing lost. All 12 were running within 44 and 21 seconds.
-- **Second generation, little time left:** the fixed version finished 24 out of 24. The old version stopped at 12 out of 24.
-- **Second generation, 3 workers dropped:** the rerun with the corrected test settings finished 24 out of 24. During the round the count dropped to 9 at its lowest and came back up.
-- **First generation:** both runs finished 12 out of 12, with four running at once.
+The 1250 fix is on main as `80931bebda`, and the paste lines with that commit filled in are in `017eab5d90`. GitHub serves both installers with the expected SHA256 values. The card isn't checked yet, so I'm not giving you the 1250 paste lines in this message.
 
-I left two things as they are:
-- **Next-round count after drops:** after the three-drop test, the next round would start at 11 rather than 12. It should climb back by one with each finished sheet.
-- **The worker-start stop:** when a crashed worker leaves its lock behind, a check on the next worker's start time can still halt the pool. The real limit is 60 seconds, and I haven't changed that rule.
+The two explainer sheets in `docs/buhin/` are on main, fixed after the first check:
+- **`const m`:** the hotspot count only files the `ADV_TEXT` table under `const m`. The two tables below it are counted under their own neighbours' names, so I narrowed the sheet and linked the existing `ADV_W477` sheet.
+- **`TONE_WORDS`:** it now names the six scenes correctly.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
