@@ -1,27 +1,11 @@
-刻: 2026-12-31 16:33:11
+刻: 2026-12-31 16:33:45
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-The 1250 fix is written, and the long tests are running now; they're expected to finish around 16:45.
+I'm not doing either thing the watcher asked for yet:
+- **Pushing the 1250 fix:** that waits for the long tests, which are still running, and for a check of their results. Pushing now would put untested code on main.
+- **A helper for 1244:** it's still waiting on your token scope, so a helper can't move it.
 
-The worker found why the second generation gets stuck at about three workers:
-- **Time limit:** each worker's time limit was whatever remained of the pool's 70-minute round, so late in a round there wasn't enough left to take a sheet.
-- **Running out of time stopped the pool:** when a worker ended for lack of time, the pool stopped starting new ones.
-- **The count only changed at the end:** the worker count was adjusted only when a round finished.
-
-The fix gives each worker its own 70 minutes, stops running-out-of-time from halting the pool, and lowers or raises the count one at a time while a round is running. The same fix is in the first-generation copy, with ireru29 and ireru30 re-fingerprinted.
-
-The 30-minute count is in both installers, and so is the single alert when fewer workers are running than the limit. The second generation has no existing alert mechanism, so for now that alert is written as a results file. Moving it into the alert log would mean changing the watcher, which I haven't touched.
-
-Test results so far:
-- **Installer:** the `ireru31.ps1` test passed 11 out of 11.
-- **12-worker run:** with the 70-minute rounds cut to 120 seconds for testing, it reached 12 workers in 54 seconds, with nothing taken twice and nothing lost. Workers kept starting even when some ran out of time.
-- **Alert:** in the second generation it fired once with one worker and stayed silent with 12.
-- **First-generation install:** installing and re-installing into a scratch copy of its home both worked.
-- **First-generation alert, not settled:** with four workers its count logged no alert, but the test still marked it failed. The worker traced that to a leftover results file from an earlier test run. I'll confirm whether that holds up when the long tests finish.
-
-The long tests repeat the 12-worker run twice, time it against the unfixed script, drop three workers and check they recover, and run the first generation's four. When they finish I'll have the results checked. If they pass, I'll commit, push, and post the two lines for you to paste, one per generation. The second-generation line is meant to go in during the 17:00–18:00 window.
-
-Nothing for 1250 is on main yet. The inbox is empty.
+The wait for the test run is registered, so I'll pick 1250 up again as soon as the tests finish, expected around 16:45. Nothing for 1250 is on main yet.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
