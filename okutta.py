@@ -232,7 +232,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('問い', 'その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -362,11 +362,29 @@ def sonoato(t, kami_ka):   # 錠「その後」（12-31 22:09 本人・優先）
     ng = [f'「後：」に {w} 続いた時が書いていない' for w in ('30分', '1時間', '2時間') if w not in m[1]]
     if kami_ka and not re.search(r'早回し', t): ng.append('写しで時間を早回しして、動いた回数を数える試し（早回し）が書いていない')
     return ng
+TOI = os.path.join(KOKO, 'toi.tsv')
+def toi_more():   # 錠「問い」（12-31 22:12 本人・優先）：一代目が本人の答えを待っている物で、一覧 toi.tsv に載っていない物を出す
+    t = git('show', 'origin/main:last-reply.txt'); m = re.search(r'^残り ?\d+ ?件[^\n]*\n(.*?)(\n\n|\Z)', t, re.M | re.S)
+    if not m: return []
+    nori = ' '.join(x[2] for x in yomu(TOI) if len(x) > 4)
+    return ['一代目の問いが一覧に載っていない：' + l.strip()[:120] for l in m[1].split('\n') if re.match(r'\d+\. ', l) and not any(n in nori for n in re.findall(r'枠 ?(\d+)', l) or ['-'])]
+def toi():
+    git('fetch', '-q', 'origin'); r = toi_more(); a = [x for x in yomu(TOI) if len(x) > 4 and x[4] == '待ち']
+    print(f'答え待ち {len(a)}件'); print('\n'.join('  ' + '｜'.join((x[0], x[1], x[2], x[3])) for x in a)); print('\n'.join(r)); return 1 if r else 0
+def toi_tasu(moto, bun):
+    x = yomu(TOI); n = max([int(y[0]) for y in x] or [0]) + 1
+    open(TOI, 'a', encoding='utf-8').write(f'{n}\t{ima_s()}\t{moto}\t{bun}\t待ち\t\n'); print('載せた', n); return 0
+def toi_kotae(n, kotoba):   # 消すのは本人の答えの言葉が在る時だけ。行は残し、済みにする
+    x = yomu(TOI); h = [y for y in x if y[0] == n]
+    if not h or len(kotoba.strip()) < 2: print('番号が無いか、本人の言葉が無い'); return 1
+    h[0][4] = '済み'; h[0][5:] = [f'{ima_s()} 本人「{kotoba.strip()}」']
+    open(TOI, 'w', encoding='utf-8').write(''.join('\t'.join(y) + '\n' for y in x)); print('済みにした', n); return 0
 def kami(f):
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
     if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
     else:
-        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); dj = douji(t); tz = tsuzuki(t); nk = nokori(); jk = jouken(t); sa = sonoato(t, True); ng += tk + hn + kn + dj + tz + nk + jk + sa
+        ng = mita(t); tk = te_no_koku(t); hn = han(t); kn = ken(t); dj = douji(t); tz = tsuzuki(t); nk = nokori(); jk = jouken(t); sa = sonoato(t, True); tm = toi_more(); ng += tk + hn + kn + dj + tz + nk + jk + sa + tm
+        if tm: tome('問い')
         if sa: tome('その後')
         if jk: tome('足した条件')
         if tz: tome('続')
@@ -510,6 +528,7 @@ def mae(waku, koto):
     if not SHIKEN:
         for l in nokori(): ng('残り', l)
         for l in jouken(open(waku, encoding='utf-8').read()): ng('足した条件', l)
+        for l in toi_more(): ng('問い', l)
         for l in sonoato(open(waku, encoding='utf-8').read(), False): ng('その後', l)
         if shi == '最優先':
             for l in open(waku, encoding='utf-8').read().splitlines():
@@ -559,6 +578,9 @@ if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == 'tanomu': sys.exit(tanomu(sys.argv[2], sys.argv[3:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'mikomi': sys.exit(mikomi(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'terasu': sys.exit(terasu(sys.argv[2], sys.argv[3], sys.argv[4:]))
+    if len(sys.argv) == 2 and sys.argv[1] == 'toi': sys.exit(toi())
+    if len(sys.argv) == 4 and sys.argv[1] == 'toi-tasu': sys.exit(toi_tasu(*sys.argv[2:]))
+    if len(sys.argv) == 4 and sys.argv[1] == 'toi-kotae': sys.exit(toi_kotae(*sys.argv[2:]))
     if len(sys.argv) == 2 and sys.argv[1] == 'nokori': git('fetch', '-q', 'origin'); sys.exit(1 if nokori() else 0)
     if len(sys.argv) == 4 and sys.argv[1] == 'hanjiru': sys.exit(hanjiru(*sys.argv[2:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'ato': sys.exit(ato(sys.argv[2]))
