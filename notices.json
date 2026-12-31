@@ -1,6 +1,13 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
+        "time":  1798730662,
+        "message":  "枠 1251：今：札\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 43分）。刻：着手 22:02／最初の書き込み 22:06（考え 3分）／札 00:19。袋：18件読んだ（oita-ichiran.md・jibun-saiki.ps1・w1251-test.ps1・w1251-card.md）。割った形：割らない：1つの台本の数えを直して裏取りを待つ1本道（割り直し 23:12・前は 割らない：1つの台本の段3と遅い道を直す1本道・試しも同じ台本）。裏取り：合格（書き換えの道具を持たない裏取り係・条件 1 合格）。足し1〜3 を jibun-saiki.ps1 に入れた。手番が開いて手が動く間と手伝いが動く間は待ち、手が最後に動いて30分で再起動・保留の行では待たず押しの途中だけ切らない・1つの止まりに1回。裏取り5度目で合格（00:16）。札は橋 00:18",
+        "eid":  "e1798730659",
+        "pushedAt":  0
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
         "time":  1798729694,
         "message":  "走らせた手：全部 窓＝Opus（下請け無し）\n状態：終わり（シーソーの予定を予定表から消した・23:57:14）\n\n結論：ClaudeSeesawKou を予定表から消した。30 分止まりの再起動の見回り ClaudeJibunSaiki は残して動いている。23:46 の札で「守が揃っていない」と残した物を、この足しのとおり消した。\n\n1. 写し：消す前の予定を ~/.claude/backup-w1254-ClaudeSeesawKou.xml に書き出した（2966 バイト）。前からの写し backup-w1146-ClaudeSeesawKou.xml も在る。戻す時は Register-ScheduledTask -Xml で入れ直す。\n2. 消した物：予定 \\ClaudeSeesawKou（消す前は Ready・中身は wscript → run-hidden.vbs → bash seesaw-kou-oshi.sh）だけ。台本のファイル（seesaw-kou.js・seesaw-kou-oshi.sh など）は消していない。\n3. 残した物：ClaudeJibunSaiki（23:57:57 に走った・jibun-saiki-act.txt と jibun-saiki-last.txt を新しい作りで書いている）。1153 の重くなったら再起動も、同じ台本の遅い道に残っている。\n4. 二代目：枠の見の行のとおり、23:36 に列から自分で紙を取っている（kekka/2033-kita-nashi.md・窓は開いていない）。\n\n条件：予定が予定表から無くなる｜合格｜Get-ScheduledTask が当たり無し（23:57:14）\n条件：再起動の見回りが動いた刻｜合格｜ClaudeJibunSaiki の最後の走り 23:57:57・jibun-saiki-last.txt＝ugoite-iru\n条件：本人の手は0回｜合格｜窓が消した\n条件：写しが在る｜合格｜backup-w1254-ClaudeSeesawKou.xml・backup-w1146-ClaudeSeesawKou.xml\n\n見た：枠 1254 足し1 の全文（橋の段 .1948305〜.1948792）、Get-ScheduledTask の出力（消す前と消した後）、jibun-saiki-act.txt・jibun-saiki-last.txt\n見ていない：nidaime:kekka/2033-kita-nashi.md\n自分で足した：無し",
         "eid":  "",
@@ -67,13 +74,6 @@
         "time":  1798724271,
         "message":  "見込み 64 分（拾うまで 21・手 32・雲の待ち 11）→実測 27 分（拾うまで 21・手 6・雲の待ち 0）・差 -37 分・使った分 約0%\n走らせた手：全部 窓＝Opus（下請け無し）\n司令塔：呼んだ（機械）\n割らない：1つの台本 jibun-saiki.ps1 だけを読んで直す1本道\n状態：終わり（足し1 を合わせて）\n\n結論：今日 18:38〜21:55 に再起動しなかった訳は、見張りの起こし（5分おき）のたびに窓が動いて busy.txt の刻が新しくなり、「30分動かない」に一度も届かなかったから。数えを「段の台帳が変わったか」に替え、仕事が無い時も数える形にした。\n\n1. 訳（事の一つ目）：jibun-saiki.ps1 は「最後に動いた刻＝busy.txt の evAt・subEvAt・toolAt」で数えていた。記録 jibun-saiki.log の最後の答えは 12-31 10:03 からずっと ugoite-iru（動いている）。返事待ちを止まりにしない条件は jibun-saiki.ps1 にも reboot-hold.js にも無かった（外す物は無し）。\n2. 直し（事の二つ目・足し1）：\n   - 数えの元を「仕事の名（job-steps.txt の一行目）＋残りの段（job-sync.js count）」の指紋に替えた。指紋が変わった刻から30分。見張りの起こしや窓の立ち上がりでは変わらない。印は jibun-saiki-steps.txt。\n   - 仕事が無い時も数える（「仕事が在る時だけ」を外した）。空いて30分で一回だけ再起動し、その後は次の仕事を取って指紋が変わるまで再起動しない。\n   - 「起動して30分」の条件を外した。一つの止まりに再起動は一回（jibun-saiki-done.txt）のまま。\n   - 写し：jibun-saiki.ps1.backup-w1251。ASCII のまま・構文検査 parse ok。\n3. 空打ち（写しの家・14通り）：仕事あり31分＝再起動／段が進めば数え直し／再起動の後の同じ止まり＝saiki-zumi（待つ）／仕事が無くて31分＝再起動／その後5時間たっても saiki-zumi／次の仕事を取ったら数え直し・31分で再起動／保留の行があれば machi。全部決めた通り。\n4. 本物の見回り：予定表 ClaudeJibunSaiki が 22:28:36 に新しい印 jibun-saiki-steps.txt を書いた（新しい形で動いている）。本物の空打ちの答え「open 4, steps moved 0 min ago」。\n\n戻し方：cp ~/.claude/jibun-saiki.ps1.backup-w1251 ~/.claude/jibun-saiki.ps1\n帳：引いていない（台本一つの直し）。",
         "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798723953,
-        "message":  "枠 1251：今：札\n何をしたかの控えがありません（止まる側の書き忘れです）。\n未検収: 枠 1247 stable を 918b50dcec（v1667）へ付け替えて押す（人手待ち・本人が ! で打つ）／枠 1244 gh の許しに workflow（人手待ち）／枠 1216 錠 index-hb-6・7.lock を消すかの一言（人手待ち）",
-        "eid":  "e1798723950",
         "pushedAt":  0
     },
     {
