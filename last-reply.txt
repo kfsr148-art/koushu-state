@@ -1,9 +1,7 @@
-刻: 2026-12-31 16:44:08
+刻: 2026-12-31 16:46:25
 件名: 一枚を作る：直しが三度目の部品 const m と const TONE_WORDS を docs/buhin/ に
 
-Nothing new is done for 1250: the long test run's results were lost, so the fix isn't confirmed and nothing is on main. All eight rounds ran, from 16:10 to 16:38. But every round failed when writing its results: the path to the results file was over Windows' 260-character limit. I've sent the error back to the worker who wrote the tests. It's fixing the path, proving one short round can write results, and checking whether the lost numbers can be recovered from the test folders. I'll then rerun the long tests detached.
-
-Meanwhile I've started the watcher's other task: short explainer sheets in `docs/buhin/` for two parts of `koushu-handan.html` that have now been fixed three times, `const m` and `const TONE_WORDS`. Two Sonnet helpers are collecting each part's change history, and I'll check the key points and write the sheets once they report. The machine is slow while the tests and helpers run, so the last ledger update was still finishing when this turn ended.
+The watcher says the next step for the component sheets is the card. I can't write it yet: the two sheets it would report on depend on the Sonnet helpers, which are still collecting. The 1250 test fix is also still with its worker. I'll pick both up when they report.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
