@@ -1,31 +1,31 @@
 {
-    "t":  "2026-12-31T19:58:16+09:00",
-    "free_mb":  7629,
+    "t":  "2026-12-31T20:06:03+09:00",
+    "free_mb":  8184,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6212,
     "paper":  null,
-    "last_skip":  "2026-12-31 19:58:05 gh tree nidaime (for shigoto) begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 20:05:58 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 19:56:13 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 19:56:22 gh list kekka done (exit 0)",
-                     "2026-12-31 19:56:23 pool: listed again, 0 waiting",
-                     "2026-12-31 19:58:01 pool: kakari nobasu (alive stamp, 1 running) iki 1798714679",
-                     "2026-12-31 19:58:05 gh tree nidaime (for shigoto) begin (cut after 240 s)"
+                     "2026-12-31 20:05:56 gh list kekka begin (cut after 240 s)",
+                     "2026-12-31 20:05:58 gh list kekka done (exit 0)",
+                     "2026-12-31 20:05:58 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2026-12-31 20:05:59 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2026-12-31 20:05:59 gh read iki/yasumi-ni.json fell: exit 1, free 8184MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-a3",
                "pid":  6832,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  3,
-    "matsu":  1,
+    "claude_n":  2,
+    "matsu":  0,
     "omosa":  {
-                  "stage":  "naka",
-                  "gap_s":  null,
+                  "stage":  "list",
+                  "gap_s":  36,
                   "late_s":  null,
-                  "last_run_wall_s":  40,
-                  "last_run_sw_s":  40
+                  "last_run_wall_s":  1295,
+                  "last_run_sw_s":  1295
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,17 +35,21 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  7886,
-    "lap":  "mem=1135 loop=1258 tail=1524 lock=1545 log=1660 rc=7886",
-    "win_busy":  true,
-    "win_at":  1798714679,
+    "ms":  3730,
+    "lap":  "mem=435 loop=461 tail=564 lock=565 log=579 rc=3730",
+    "win_busy":  false,
+    "win_at":  1798714113,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
-                     "floor":  "last heiretsu row is 2165 s old (over 1800 s)"
+                     "paper":  "lock is this run (called at the head, nothing taken yet)"
                  },
+    "floor":  {
+                  "floor":  1,
+                  "run":  1,
+                  "m":  0
+              },
     "mita":  {
-                 "ichi":  1798714623,
+                 "ichi":  1798715083,
                  "san":  1798713310
              },
     "kami_matsu":  {
@@ -60,18 +64,19 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2026-12-31T19:49:03",
-                    "ms":  426513,
+                    "at":  "2026-12-31T19:58:30",
+                    "ms":  13451,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
                                  "saikaku":  1,
                                  "akashi":  0,
                                  "kimari":  0,
-                                 "nokori":  0
+                                 "nokori":  1
                              },
                     "shirase":  [
-                                    "12-31 17:50 saikaku 崩れ：2003-ichi-hitotsu.md（2026-12-31 15:00 済み）の確かめ「git grep -c a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be2"
+                                    "12-31 17:50 saikaku 崩れ：2003-ichi-hitotsu.md（2026-12-31 15:00 済み）の確かめ「git grep -c a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be2",
+                                    "12-31 19:58 nokori 作業場の残り 278 件（前 274 件・新しく 4 件：途中の紙 2・窓 2）"
                                 ]
                 }
 }
