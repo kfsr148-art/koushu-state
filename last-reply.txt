@@ -1,7 +1,9 @@
-刻: 2026-12-31 11:51:29
+刻: 2026-12-31 11:54:19
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The watcher asked for a helper to list which files 1244 touches, and its rule is to start one without second-guessing. It's read-only, so I started it. 1244 is still blocked on the token's missing `workflow` scope, though.
+The 1244 survey confirms the blocker: the cleanup workflow file can't be added to koushu-state's main until the token has the `workflow` scope.
+
+The second-generation setup (二代目) also stopped partway on 1244's sheet 2000 at 11:41. It has the scope, but its own rules don't let it push to koushu-state's main. Its report suggests rerunning the sheet with that permission granted. That would be adding a permission, which only you can do, so I haven't taken that route.
 
 The idle dig for 1246 is still running on the cloud. The inbox is empty.
 
