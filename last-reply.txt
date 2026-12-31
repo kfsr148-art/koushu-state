@@ -1,7 +1,7 @@
-刻: 2026-12-31 11:07:48
+刻: 2026-12-31 11:11:50
 件名: 枠 1248 足し1：掘りの雲待ちの間に、預けの三つへ手を付ける
 
-That inbox line was the second check's result, which I had already used, so I closed it. The merge for 1248 is running detached, and the push hasn't started yet. Its wait is registered, so I'll pick up the result when it finishes.
+The watcher asked me to start a helper to list which files 1248 touches. I didn't start one, because that list is already settled. 1248 touches only the six files in `w1988-ichi/moto/`, and those are already copied and committed. The only step left is the push, and the merge-and-push is still running detached. I've recorded that reason in the helper queue.
 
 The handoff dig is still running on the cloud. The inbox is empty.
 
