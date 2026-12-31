@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T23:08:06+09:00",
-    "free_mb":  7540,
+    "t":  "2026-12-31T23:13:04+09:00",
+    "free_mb":  7740,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6212,
     "paper":  null,
-    "last_skip":  "2026-12-31 23:06:57 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 23:12:59 gh list shigoto begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 23:06:57 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-31 23:06:57 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 23:06:58 gh list kekka done (exit 0)",
-                     "2026-12-31 23:07:00 pool: listed again, 0 waiting",
-                     "2026-12-31 23:07:58 pool: kakari nobasu (alive stamp, 1 running) iki 1798726073"
+                     "2026-12-31 23:11:05 pool: listed again, 0 waiting",
+                     "2026-12-31 23:12:57 pool: kakari nobasu (alive stamp, 1 running) iki 1798726375",
+                     "2026-12-31 23:12:58 gh tree nidaime (for shigoto) begin (cut after 240 s)",
+                     "2026-12-31 23:12:59 gh tree nidaime (for shigoto) done (exit 0)",
+                     "2026-12-31 23:12:59 gh list shigoto begin (cut after 240 s)"
                  ],
     "rc":  {
                "name":  "taba-a3",
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  5518,
-    "lap":  "mem=943 loop=1006 tail=1206 lock=1217 log=1308 rc=5518",
+    "ms":  5594,
+    "lap":  "mem=756 loop=822 tail=1058 lock=1067 log=1164 rc=5594",
     "win_busy":  true,
-    "win_at":  1798726077,
+    "win_at":  1798726366,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
@@ -49,7 +49,7 @@
                   "m":  1
               },
     "mita":  {
-                 "ichi":  1798725992,
+                 "ichi":  1798726309,
                  "san":  1798724114
              },
     "kami_matsu":  {
