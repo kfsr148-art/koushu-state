@@ -364,7 +364,7 @@ def sonoato(t, kami_ka):   # 錠「その後」（12-31 22:09 本人・優先）
     if kami_ka and not re.search(r'早回し', t): ng.append('写しで時間を早回しして、動いた回数を数える試し（早回し）が書いていない')
     return ng
 TOI = os.path.join(KOKO, 'toi.tsv')
-JIBUN = lambda l: re.search(r'(着手します|待っています|見ます|閉じます|取ります|書きます|続けます|外します|出します)。?\s*$', l) and not re.search(r'あなた|本人|手待ち|よい|いいか|ですか|？|\?|貼|打つ|打って|足すこと|許し', l)   # 一代目が自分で続ける物は問いではない
+JIBUN = lambda l: re.search(r'(着手します|待っています|見ます|閉じます|取ります|書きます|続けます|外します|出します|押します)。?\s*$', l) and not re.search(r'あなた|本人|手待ち|よい|いいか|ですか|？|\?|貼|打つ|打って|足すこと|許し', l)   # 一代目が自分で続ける物は問いではない
 def toi_more():   # 錠「問い」（12-31 22:12 本人・優先）：一代目が本人の答えを待っている物で、一覧 toi.tsv に載っていない物を出す
     t = git('show', 'origin/main:last-reply.txt'); m = re.search(r'^残り ?\d+ ?件[^\n]*\n(.*?)(\n\n|\Z)', t, re.M | re.S)
     if not m: return []
@@ -407,7 +407,7 @@ def kami(f):
     if ng: print('置かない'); return 1
     if len(open(f, encoding='utf-8').read()) < 2000: print('OK：2000字未満。sha256 では送れない。本文を直に書いて置き、置けたのを git で見る'); return 0
     print(f'sha256:{hashlib.sha256(open(f, "rb").read()).hexdigest()}:{os.path.abspath(f)}'); return 0
-TE = os.environ.get('OKUTTA_TE') or os.path.join(KOKO, 'te.tsv')   # 刻 台 指紋 見張りの字
+TE_LOG = os.environ.get('OKUTTA_TE') or os.path.join(KOKO, 'te.tsv')   # 刻 台 指紋 見張りの字
 MIHARI = r'settings(\.local)?\.json|hooks?[-\\/]|\.githooks|permissions|autoMode|block-wait|push-mine\.ps1|tome-issho|tome-kiroku|sumi-gate|secret-gate|pre-push|pre-commit|shomei|署名|gh auth'
 def te_kami(t):   # 錠「要らない手」（12-31 22:37 本人・優先）：本人に貼らせる紙と枠は、替える見張りの名が書いてある時だけ出せる。見張りに触らない直しは台が自分で入れる
     b = '\n'.join(l for l in t.split('\n') if not re.match(r'[-・ ]*(言\d+|見|条件|前の返り|本人の(頼み|言葉).*)[：:（]', l))
@@ -421,7 +421,7 @@ def te_haru(f, t, dai):   # 同じ錠の、貼る一行を出す所：台本が�
     al = t + '\n' + '\n'.join('\n'.join(l for l in open(x, encoding='utf-8', errors='replace').read().split('\n') if not re.match(r'\s*(#|//)', l)) for x in dai)
     hit = sorted({m.group(0) for m in re.finditer(MIHARI, al)})
     if not hit: return ['見張りの字を触っていない。本人に貼らせず、台が自分で入れる紙にする'], ''
-    kyo = ima_s()[:10]; mae = [x for x in yomu(TE) if len(x) > 2 and x[0].startswith(kyo) and x[1] == '貼' and x[2] != yubi(f)]
+    kyo = ima_s()[:10]; mae = [x for x in yomu(TE_LOG) if len(x) > 2 and x[0].startswith(kyo) and x[1] == '貼' and x[2] != yubi(f)]
     if mae: print(f'（今日はもう {len(mae)} 回貼ってもらっている。束ねられる物は束ねる。どうしても要る物は出してよい）')   # 一日一回で止める条件は、本人の言葉に無いので外した（12-31 22:4x）
     return [], '・'.join(hit)
 KIME = os.environ.get('OKUTTA_KIME') or os.path.join(KOKO, 'kime-kotoba.txt')   # 前から生きている本人の言葉（手元だけ。公開の枝へ押さない）
@@ -551,14 +551,14 @@ def kuse(hi):   # 余計な足しの元になる癖を、一日ごとに数え�
     return 0
 KATALOG = os.environ.get('OKUTTA_KATAKOTO') or os.path.join(KOKO, 'katakoto.tsv')   # 刻 する事 本人の言葉 何を 通・止
 YAMERU = r'やめ(ろ|て|る|と|な)|止め(ろ|て|と)|とめろ|とめて|書くな|動くな|送るな|出すな|取り(消|やめ)|いらない|要らない|なくて(も)?いい|ストップ|中止'
-KATA = {'止める': YAMERU, '戻す': r'戻(せ|し|す)|消(せ|し|す)|取り消', '始める': r'(書|行|聞|置)(け|い)|送(れ|っ)|入れ(ろ|て)|作(れ|っ)|直(せ|し)|や(れ|っ)|調べ(ろ|て)|見(ろ|て)|出(せ|し)|変え(ろ|て)|足(せ|し)'}
+KATA_KOTO = {'止める': YAMERU, '戻す': r'戻(せ|し|す)|消(せ|し|す)|取り消', '始める': r'(書|行|聞|置)(け|い)|送(れ|っ)|入れ(ろ|て)|作(れ|っ)|直(せ|し)|や(れ|っ)|調べ(ろ|て)|見(ろ|て)|出(せ|し)|変え(ろ|て)|足(せ|し)'}
 def nani_aru(nani, k): return bool({c for c in re.findall(r'[一-龥]', nani)} - set('止戻始事物件今全部中') & set(k) or any(w in k for w in re.findall(r'[ァ-ヶー]{2,}|[A-Za-z0-9]{2,}', nani)))
 def katakoto(suru, k, nani):   # 錠「片言」（12-31 23:29 本人・優先）：あやふやな一言では、止めない・戻さない・始めない。何をするかが本人の言葉に入っている時だけ通す
     if suru == '止める' and nani == '全部' and TOMERU.search(k): return True   # 「やめろ」「止めろ」は全部の意味（決めの6番・12-28）
     if suru == '始める' and (SAI.search(k) or YUU.search(k) or ATO.search(k) or SONOTA.search(k)): return True   # 案への段の返事
-    return bool(re.search(KATA[suru], k)) and nani_aru(nani, k)
+    return bool(re.search(KATA_KOTO[suru], k)) and nani_aru(nani, k)
 def ugokasu(suru, k, nani):
-    if suru not in KATA or not nani.strip(): print('する事は 止める・戻す・始める。何をを書く'); return 1
+    if suru not in KATA_KOTO or not nani.strip(): print('する事は 止める・戻す・始める。何をを書く'); return 1
     ok = katakoto(suru, k, nani)
     open(KATALOG, 'a', encoding='utf-8').write('\t'.join((ima_s(), suru, k.replace('\t', ' '), nani, '通' if ok else '止')) + '\n')
     if ok: print(f'通った：{nani}を{suru}'); return 0
@@ -593,7 +593,7 @@ def haru(f, dai=()):
     tn, hit = te_haru(f, t, dai); ng += tn
     if tn: tome('要らない手')
     if ng: print('\n'.join(ng)); print('出さない'); return 1
-    if not any(len(x) > 2 and x[2] == yubi(f) for x in yomu(TE)): open(TE, 'a', encoding='utf-8').write(f'{ima_s()}\t貼\t{yubi(f)}\t{hit}\n')
+    if not any(len(x) > 2 and x[2] == yubi(f) for x in yomu(TE_LOG)): open(TE_LOG, 'a', encoding='utf-8').write(f'{ima_s()}\t貼\t{yubi(f)}\t{hit}\n')
     print('```\n' + t + '\n```'); return 0
 def terasu(f, h, dai=()):
     if haru(f, dai): return 1
