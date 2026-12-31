@@ -1,11 +1,9 @@
-刻: 2026-12-31 17:44:46
+刻: 2026-12-31 17:45:12
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-My latest 1250 fixes still aren't on main. The detached push didn't go through. The gate refused it because the new upstream changes include `state.json`, which the watcher keeps rewriting in this working copy.
+I didn't start the 1247 helper the watcher asked for at 17:42. 1247 is waiting on you to move `stable`, which still points at `c53acc71e`. Its file survey already ran at 15:09, so another one wouldn't move it. I've logged that as the reason.
 
-So I rebuilt the two-file fix directly on top of the current main as `20134e447e`. It's the same content as `de4189ccaf`, and nobody else had touched those two files upstream. The push is running detached again, with the wait registered. Once it lands I'll have the card checked a third time, post it, and give you the two paste lines.
-
-The watcher asked again for a helper on 1247. I closed it, because 1247 is waiting on you.
+The 1250 push is still running detached, and I'm waiting on it before the card's third check.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
