@@ -1,22 +1,4 @@
-刻: 2027-01-01 03:54:42
+刻: 2027-01-01 05:34:55
 件名: 枠 1255：本人の言っていない条件を、過去の枠に遡って拾う（紙 2042・2043）
 
-**作業中（VAIO 03:58）**：枠 1255 は、消すところまで済みました。
-
-- **見極め**：~/.claude の台本に残っていた「消せる」147 件を、一件ずつ元の枠と台本を開いて判じました。消す 6／残す（本人の言葉に在る）58／残す（外すと壊れる）68／もう無い 15 です。
-- **消した 4 か所**（写しは各ファイルの `.bak-w1255`・4 本とも構文検査が通りました）：
-  - job-sync.js の働き手の止め 2 つ（3 本で雲へ・空き 1.5GB 未満で待つ）
-  - kakari.js の空き 1.5GB の床
-  - shelf-run.js の「5 時間枠 80% 未満の時だけ」
-  - turn-mark.js の 4000 字で切る所
-- **残した物**：yt-shinchaku.js の一日 6 本は、際どいので足し2 のとおり残しました。
-- **足し1**：koushu-state の `senko/rules-core.md` を、koushu-handan a5c1ccb52 の rules-core.md と一字も違わない字にしました。押してあります（18fc372ae）。
-- **止まった所**：表（391 件）は kekka/2042・2043 の commit 484be702f に作ってあります。ですが、枝 nidaime への押しが錠オに止められました。やり直してはいません。押すには、このコードタブに次の一行を貼ってください。
-  `! git -C ~/Desktop/mahjong/koushu-state push origin 484be702fc4b2db4243cf7b949e99b608f54e45b:refs/heads/nidaime`
-
-残り 5 件
-1. 枠 1255：直した台本が動いたのを記録で見る（turn-mark は次の止まりで last-reply.txt が書かれるか・kakari は常駐の呼び）→札を出す
-2. 枠 1255：上の一行を本人に貼ってもらって、表を nidaime へ上げる（人手待ち一覧に載せてあります）
-3. 雲の検査が落ちたまま：パネルの span#weekJob が 390px の幅で 5px はみ出す。前へ直す
-4. ~/.claude の commit：ほかの手が積んだ job-sync.js の変更が片付いてから、私の直し 4 本を commit する
-5. 枠 1247：本人が `!` で stable を動かすか、許しを足すのを待つ
+I'll wait for the verification agent's notification before posting the card to the bridge.
