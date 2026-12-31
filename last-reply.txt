@@ -1,11 +1,9 @@
-刻: 2026-12-31 11:58:47
+刻: 2026-12-31 12:08:54
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The watcher nudged again to start helpers for 1244 and 1247. I closed it: both are waiting on you, and no helper can do either one.
+I closed the watcher's latest nudge for the same reason as before: 1244 and 1247 are both waiting on you.
 
-The watcher still lists both as frames I could start myself, which is why the nudges keep coming. There's already a stop record for that miscount on 1244.
-
-The idle dig for 1246 is still running on the cloud. The inbox is empty.
+The idle dig for 1246 is still running on the cloud, with an expected finish around 12:15. The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
