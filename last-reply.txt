@@ -1,11 +1,9 @@
-刻: 2026-12-31 10:29:39
-件名: 枠 1216：今：控えを打ち直して commit と押しを見る
+刻: 2026-12-31 10:32:49
+件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I've set 枠 1248 aside again because its push can't succeed for now. The watcher's ten live state files keep the working copy dirty, so `push-mine` can't rebase onto main. Autostash doesn't help either, because the watcher writes mid-rebase.
+I've set 枠 1216 aside again. Its next step is to watch the backup commit and push. That can't happen until you say whether I may delete the two stale lock files below.
 
-Both local commits are safe: c741c7cf2f with the five copies, and b2031fa91a with the 1192 report. They will push once the watcher's files can be dealt with. Fixing that is the watcher's side, so I'll leave it rather than force anything.
-
-The handoff dig for 1246 is still running on the cloud. The inbox is empty.
+The current job is back to 1246, where the handoff dig is still running on the cloud. The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
