@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T22:32:11+09:00",
-    "free_mb":  7466,
+    "t":  "2026-12-31T22:37:08+09:00",
+    "free_mb":  7517,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6212,
     "paper":  null,
-    "last_skip":  "2026-12-31 22:31:52 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 22:35:54 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 22:31:51 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-31 22:31:52 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 22:31:53 gh list kekka done (exit 0)",
-                     "2026-12-31 22:31:55 pool: listed again, 0 waiting",
-                     "2026-12-31 22:32:05 pool: kakari nobasu (alive stamp, 2 running) iki 1798723922"
+                     "2026-12-31 22:35:54 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-31 22:35:54 gh list kekka begin (cut after 240 s)",
+                     "2026-12-31 22:35:56 gh list kekka done (exit 0)",
+                     "2026-12-31 22:35:57 pool: listed again, 0 waiting",
+                     "2026-12-31 22:37:02 pool: kakari nobasu (alive stamp, 2 running) iki 1798724220"
                  ],
     "rc":  {
                "name":  "taba-a3",
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2919,
-    "lap":  "mem=718 loop=805 tail=1080 lock=1087 log=1136 rc=2919",
+    "ms":  4226,
+    "lap":  "mem=594 loop=653 tail=867 lock=880 log=987 rc=4226",
     "win_busy":  true,
-    "win_at":  1798723929,
+    "win_at":  1798724184,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
-                     "floor":  "last heiretsu row is 5257 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 5553 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798723878,
+                 "ichi":  1798724191,
                  "san":  1798722313
              },
     "kami_matsu":  {
@@ -60,8 +60,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2026-12-31T22:22:36",
-                    "ms":  18056,
+                    "at":  "2026-12-31T22:32:51",
+                    "ms":  39511,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
