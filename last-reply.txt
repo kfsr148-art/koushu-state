@@ -1,40 +1,17 @@
-刻: 2026-12-31 17:55:49
-件名: 枠 1250：今：一代目の写しの家で GitHub の一行から入れて4人が続けて起きるのを見る
+刻: 2026-12-31 18:01:06
+件名: 枠 1247：安定版の印 stable を v1667 に進める
 
-1250 is done on my side: the fix for the second generation getting stuck at about three workers is on main, and the card is posted on the bridge and the panel. It passed its fourth check. What's left is for you to paste the install line on each machine, so the card is marked stopped, waiting on you.
+状態：手待ち（VAIO 12-31 18:0x）
 
-**What was wrong:** each worker only got whatever was left of the pool's 70-minute round. So a few minutes in, no new worker had enough time left to take a sheet. And once one worker quit for lack of time, the pool stopped starting new ones. Now each worker gets its own 70 minutes, and running out of time no longer stops the pool. The worker count drops by one when a worker fails and rises by one each time a sheet finishes. The same fix is in the first-generation install too.
+預けてあった 3 つの枠はどれも、まだあなたの手が要る所で止まっています。今は窓だけで先へ進められる物はありません。
 
-**How it was tested:** in a scratch copy, not on your machines:
-- **12 at once, twice:** both runs finished 24 out of 24 sheets, with none taken twice and nothing lost.
-- **Little time left:** the old version stopped at 12 out of 24; the fixed one finished all 24.
-- **3 workers dropped:** it finished 24 out of 24.
-- **First generation:** both runs finished 12 out of 12, with four running at once.
+1. **枠 1216**：`~/.claude/.git` の錠ファイル `index-hb-6.lock` と `index-hb-7.lock` が残っていて、毎日の控えが 12-31 03:40 から入っていません。窓はファイルを消さない決めなので、消してよいかの一言をください。消せたら、次の控えの回で入るかを窓が見ます。脇へ戻した刻は 19:59 です。
+2. **枠 1244**：gh の許しにまだ `workflow` が足されていません（今あるのは gist・read:org・repo）。戻す刻は 20:00 です。
+3. **枠 1247**：`stable` はまだ `c53acc71e` を指しています（手元も GitHub 側も見ました）。v1667 へは、あなたが `!` で打つのを待っています。
+   - この枠だけは脇へ置き直す操作が「戻せる預けが無い」で弾かれ、今の仕事に残ったままです。
 
-I checked the SHA256 values GitHub serves for both installers. I haven't run a full install by downloading from GitHub with the current versions.
+見張りからは、この枠たちの触る書き物を下請けで見立てろと 5 回目の催促が来ていました。ただ、残っている段はどれもあなたの手が要る所で、見立てても先へ進まないので下請けは出していません。受信箱の 4 行はこれで処理済みにしました。3 つとも待ちの一覧 `~/.claude/oita-ichiran.md` に載っています。
 
-To install on the second generation, paste this into its PowerShell window:
-```
-$c='80931bebdaf593a74ad12fb0c6401d6816ff82d2';$f="$env:TEMP\ireru31-ninzu.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w2008-ninzu/ireru31.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'cf39ffb1d81da3f596f3bb52880d7ec417549c61bc17a8c4bda2e36d8bc2a146'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
-```
+残り3件（上の 1〜3）
 
-To install on the first generation, paste this into its PowerShell window:
-```
-[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '80931bebdaf593a74ad12fb0c6401d6816ff82d2'; $h = '9e46658cc457178c9d55fa82ddb794e7f42f4d4920ebbab9b05c46e417673934'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
-```
-
-Thirty minutes after the install, the second generation writes a count to its results folder. If fewer workers are running than the limit while sheets are waiting, it writes an alert file there too. The card lists five remaining items: the two pastes, plus three things I can only build after the install from the second generation's own logs. Those are its per-round table, the list of stale workspace locks to ask you about, and a count each round.
-
-To install the four 1249 scripts, paste:
-`! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
-
-To move `stable` to v1667, paste:
-`! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
-
-Still waiting on you:
-- **枠 1244:** type `! gh auth refresh -h github.com -s workflow`.
-- **枠 1192:** it stopped after three failed checks; restarting it is your call.
-- **枠 1236:** say whether the stuck dig's spam item needs a reading sheet: 「しないでよい」 or 「読ませて」.
-- **枠 1216:** answer the question below.
-
-Can I delete `index-hb-6.lock` and `index-hb-7.lock` in `~/.claude/.git`, so the daily backup can run again?
+錠ファイル `index-hb-6.lock` と `index-hb-7.lock` を `~/.claude/.git` から消してもよいですか？
