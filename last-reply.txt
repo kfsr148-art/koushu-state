@@ -1,7 +1,29 @@
-刻: 2026-12-31 17:52:41
-件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
+刻: 2026-12-31 17:55:49
+件名: 枠 1250：今：一代目の写しの家で GitHub の一行から入れて4人が続けて起きるのを見る
 
-The 1250 card still isn't posted. The third set of fixes is on main as `0b90c11342`, and the card is on its fourth check. If it passes, I'll post the card and give you the two 1250 paste lines.
+1250 is done on my side: the fix for the second generation getting stuck at about three workers is on main, and the card is posted on the bridge and the panel. It passed its fourth check. What's left is for you to paste the install line on each machine, so the card is marked stopped, waiting on you.
+
+**What was wrong:** each worker only got whatever was left of the pool's 70-minute round. So a few minutes in, no new worker had enough time left to take a sheet. And once one worker quit for lack of time, the pool stopped starting new ones. Now each worker gets its own 70 minutes, and running out of time no longer stops the pool. The worker count drops by one when a worker fails and rises by one each time a sheet finishes. The same fix is in the first-generation install too.
+
+**How it was tested:** in a scratch copy, not on your machines:
+- **12 at once, twice:** both runs finished 24 out of 24 sheets, with none taken twice and nothing lost.
+- **Little time left:** the old version stopped at 12 out of 24; the fixed one finished all 24.
+- **3 workers dropped:** it finished 24 out of 24.
+- **First generation:** both runs finished 12 out of 12, with four running at once.
+
+I checked the SHA256 values GitHub serves for both installers. I haven't run a full install by downloading from GitHub with the current versions.
+
+To install on the second generation, paste this into its PowerShell window:
+```
+$c='80931bebdaf593a74ad12fb0c6401d6816ff82d2';$f="$env:TEMP\ireru31-ninzu.ps1";iwr -UseB "https://raw.githubusercontent.com/kfsr148-art/koushu-handan/$c/w2008-ninzu/ireru31.ps1" -OutF $f;if((Get-FileHash $f).Hash-eq'cf39ffb1d81da3f596f3bb52880d7ec417549c61bc17a8c4bda2e36d8bc2a146'){powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c}else{'SHA違い・走らせていない'}
+```
+
+To install on the first generation, paste this into its PowerShell window:
+```
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; $c = '80931bebdaf593a74ad12fb0c6401d6816ff82d2'; $h = '9e46658cc457178c9d55fa82ddb794e7f42f4d4920ebbab9b05c46e417673934'; $f = Join-Path $env:TEMP 'ireru30.ps1'; Invoke-WebRequest -UseBasicParsing -Uri ('https://raw.githubusercontent.com/kfsr148-art/koushu-handan/' + $c + '/w2002-ichi/ireru30.ps1') -OutFile $f; if ((Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash -eq $h) { powershell -NoProfile -ExecutionPolicy Bypass -File $f -Commit $c } else { Write-Host 'ireru30: SHA256 mismatch - not run' }
+```
+
+Thirty minutes after the install, the second generation writes a count to its results folder. If fewer workers are running than the limit while sheets are waiting, it writes an alert file there too. The card lists five remaining items: the two pastes, plus three things I can only build after the install from the second generation's own logs. Those are its per-round table, the list of stale workspace locks to ask you about, and a count each round.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
