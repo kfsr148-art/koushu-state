@@ -364,7 +364,7 @@ def sonoato(t, kami_ka):   # 錠「その後」（12-31 22:09 本人・優先）
     if kami_ka and not re.search(r'早回し', t): ng.append('写しで時間を早回しして、動いた回数を数える試し（早回し）が書いていない')
     return ng
 TOI = os.path.join(KOKO, 'toi.tsv')
-JIBUN = lambda l: re.search(r'(着手します|待っています|見ます|閉じます|取ります|書きます|続けます|外します|出します|押します)。?\s*$', l) and not re.search(r'あなた|本人|手待ち|よい|いいか|ですか|？|\?|貼|打つ|打って|足すこと|許し', l)   # 一代目が自分で続ける物は問いではない
+JIBUN = lambda l: re.search(r'(着手します|待っています|見ます|閉じます|取ります|書きます|続けます|外します|出します|押します)。?\s*$|→[^→]*札\s*$|控えへ移す（作法\d+）\s*$', l) and not re.search(r'あなた|本人|手待ち|よい|いいか|ですか|？|\?|貼|打つ|打って|足すこと|許し', l)   # 一代目が自分で続ける物は問いではない
 def toi_more():   # 錠「問い」（12-31 22:12 本人・優先）：一代目が本人の答えを待っている物で、一覧 toi.tsv に載っていない物を出す
     t = git('show', 'origin/main:last-reply.txt'); m = re.search(r'^残り ?\d+ ?件[^\n]*\n(.*?)(\n\n|\Z)', t, re.M | re.S)
     if not m: return []
