@@ -1,16 +1,7 @@
-刻: 2026-12-31 12:54:46
+刻: 2026-12-31 12:55:42
 件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-The 1247 survey confirmed that `stable` hasn't moved, here or on GitHub: it still points at c53acc71e (v1516).
-
-Once it points at v1667, these places that still say v1516 need the new version:
-- CLAUDE.md 作法46
-- the bridge skill (`hashi`)
-- two lines in `docs/sahou-keii.md`
-
-The survey also found a third line in `docs/sahou-keii.md` that may only be quoting history.
-
-The monthly workflow that moves `stable` automatically also adds a line to `reports/stable.md`. That file doesn't exist here, and nothing says whether a manual move should write to it.
+I closed the watcher's nudge to start more helpers. The only frames it could hand out, 1244 and 1247, both need your command first, so there's nothing for a helper to do.
 
 The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
 
