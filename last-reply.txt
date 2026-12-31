@@ -1,27 +1,17 @@
-刻: 2026-12-31 14:40:14
+刻: 2026-12-31 14:47:19
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The dig part of 1246 is finished: all six words were dug to the end, one at a time. There are now 20 reading sheets for the second generation on `nidaime` under `shigoto/`. The 1246 card isn't posted yet; it goes up once its check, running now, comes back.
+The 1246 card is still unposted: its first check failed, and the second check is running now.
 
-**1246**
-- **What the digs found:** 8,861 new items in total:
+The failure was a fair catch. The card said all six digs were dug to the end, but I had only checked that for the last word, overconfident.
 
-  | Word | Items | Dropped by the first filter |
-  |---|---|---|
-  | worktree | 3,561 | 133 |
-  | handoff | 3,866 | 43 |
-  | idle | 837 | 43 |
-  | deadlock | 53 | 1 |
-  | stale | 543 | 5 |
-  | overconfident | 1 | 0 |
+I've now checked today's dig records for every word. Each one was marked finished, and each next word started only after the previous one finished, so none of the digs overlapped.
 
-- **How the sheets are cut:** each sheet covers about 500 items, the contents of one file from one dig. That gives 8 sheets each for worktree and handoff, 2 for idle, 1 for stale, and 1 for deadlock and overconfident together. My generator counted every item once, with nothing missing or doubled.
-- **Format:** I copied the template from frame 1194's sheets. The one-line meanings of the six words are my own reading, and each sheet says so.
-- **Not confirmed:** whether the second generation picks the sheets up and reads them. Twenty sheets may be more than it gets through in a day.
+There's also a count I can't explain, which the card now states:
+- For five of the words, the items saved minus the new items the dig reported equals the number the first filter dropped.
+- For worktree it doesn't: 3,561 saved and 3,509 new is a gap of 52, but 133 were dropped.
 
-**1249:** its card is on the bridge. Its job is stopped until you install the four scripts.
-
-The inbox is empty.
+The inbox is empty, and 1244 and 1247 are both waiting on you.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
