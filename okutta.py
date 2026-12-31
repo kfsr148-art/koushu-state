@@ -193,11 +193,10 @@ JIKI = re.compile(r'(照らし|確かめ|調べ|選ん|選び終え|見極め|�
 def jikimari(t):   # 錠「自分の決まり」（1-1 02:12 本人・普通「俺の言ってないことを勝手に決めてさ、勝手に作ってんじゃねえよ」「そういうのを数値化して正確に入れて」）：待つ・後にする決まりは、同じ一文に本人の言葉「…」が無ければ、言わせない・守らせない
     if '自分の決まり' in {x[1] for x in yomu(HAZUSHI)}: return []
     return ['本人の言っていない決まり：' + x.strip()[:80] for x in re.split(r'(?<=[。\n])', t) if JIKI.search(x) and not re.search(r'「[^」]{4,}」', x) and not re.search(r'(てた|ていた|だった|外した|やめた|無くした|止まった|直した)[^。]*。?\s*$', x)]
-OKURE = os.environ.get('OKUTTA_OKURE') or os.path.join(KOKO, 'okure.tsv')
 def okure(tano, oku, tashi, nani):   # 数「受け答え」（1-1 02:25 本人・優先「だったらそういうのを数値化して、受け答えのところ、情かけろ」）：頼まれた刻・送った刻・言われていない手順の数
     import datetime as D
     a, b = (D.datetime.strptime(x, '%Y-%m-%d %H:%M') for x in (tano, oku)); m = int((b - a).total_seconds() // 60)
-    open(OKURE, 'a', encoding='utf-8').write(f'{tano}\t{oku}\t{m}\t{int(tashi)}\t{nani}\n'); print(f'{m}分・言われていない手順 {tashi}'); return 0
+    open(os.environ.get('OKUTTA_OKURE') or os.path.join(KOKO, 'okure.tsv'), 'a', encoding='utf-8').write(f'{tano}\t{oku}\t{m}\t{int(tashi)}\t{nani}\n'); print(f'{m}分・言われていない手順 {tashi}'); return 0
 def henji(f, soudan=False, hanashi=''):
     # 錠「段」の聞き方：聞き返す言葉は「ニンニク入れますか？」に揃える（2026-12-29 15:52 本人「ニンニク入れますかに変えられる」）
     kk = KIKI.search(open(f, encoding='utf-8').read())
@@ -415,6 +414,7 @@ def kami(f):
         if hn: tome('版')
         if tk: tome('手の刻')
     for x in ng: print('   ', x)
+    if ATO_T: print('\n'.join(ATO_T))
     if ng: print('置かない'); return 1
     if len(open(f, encoding='utf-8').read()) < 2000: print('OK：2000字未満。sha256 では送れない。本文を直に書いて置き、置けたのを git で見る'); return 0
     print(f'sha256:{hashlib.sha256(open(f, "rb").read()).hexdigest()}:{os.path.abspath(f)}'); return 0
