@@ -1,9 +1,7 @@
-刻: 2026-12-31 15:09:59
+刻: 2026-12-31 15:10:40
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The watcher is asking again to start a helper for 1244. I've checked it twice in the last 15 minutes: the token still has no workflow scope, and the helper found no files to work on. A third helper would come back with the same result, so I'm not starting one.
-
-1244 and 1247 are both on the human-wait list and will move as soon as you've done your part. The inbox is empty.
+I closed another "start a helper" reminder from the watcher without starting one. The two frames it counts as startable, 1244 and 1247, are both waiting on you, so a helper can't move either of them. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
