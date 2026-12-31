@@ -1,11 +1,7 @@
-刻: 2026-12-31 17:51:40
+刻: 2026-12-31 17:52:41
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-The 1250 card failed its third check, so it still isn't posted. The checker found one error in the results file, which was my own mistake, and one in the card:
-- **Results file:** line 19 still pointed round C's full count at the 16:49 line, which now reads 21. My earlier edit had silently missed by one line. It now points to the 17:31 re-read, which reads 24 out of 24.
-- **Card wording:** the card said the 21 was changed to 24 by hand before the first check. It actually happened after the first check, in `baa17ce469`. The card no longer lists round C as one the worker counted, since I re-read it myself.
-
-These fixes are committed as `0b90c11342`, and the push is running detached with the wait registered. Once it lands, I'll send the card for a fourth check. If it passes, I'll post the card and give you the two 1250 paste lines.
+The 1250 card still isn't posted. The third set of fixes is on main as `0b90c11342`, and the card is on its fourth check. If it passes, I'll post the card and give you the two 1250 paste lines.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
