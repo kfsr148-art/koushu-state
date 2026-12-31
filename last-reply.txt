@@ -1,15 +1,11 @@
-刻: 2026-12-31 09:46:59
-件名: 枠 1248：一代目の今の台本を、四人の形を作る元として倉へ写す
+刻: 2026-12-31 09:53:12
+件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-I've copied 枠 1248's five scripts into koushu-handan, but they aren't on main yet: the push is still running.
+The watcher asked me to retry 1247, but `stable` still points at c53acc71e (v1516). Nothing moves until you paste the command below, so I've set it aside again.
 
-**Copied:** this machine's `push-mine.ps1`, `omosa-kazoe.js`, `kumo-set.ps1`, `block-wait.js` and `git-push.ps1` went into `w1988-ichi/moto/` byte for byte, committed as c741c7cf2f. A `shimon.tsv` next to them lists their fingerprints, for 二代目 to build this machine's four-worker install from. I scanned all five first and found no keys, topic names or addresses; "ntfy" appears only as file names.
+The current job has switched to 1216, which also waits on you.
 
-**Push:** my first push was killed by the 45-second limit I put in front of it, because the pre-push check runs longer than that. So it's running detached now through `local-run.ps1`, with a wait registered for about 10:00. When it finishes, I'll check the five on GitHub and write the card.
-
-That push also carries b2031fa91a, the 枠 1192 report commit, which I found had never reached main either.
-
-**枠 1246:** the worktree dig is on leg 5, after four successful legs at about 8 minutes each. Registering 1248's wait set the dig's wait aside rather than dropping it; I checked it's still kept. The inbox is empty.
+1248's push is still running in the background. The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
