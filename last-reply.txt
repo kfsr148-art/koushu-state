@@ -1,16 +1,7 @@
-刻: 2026-12-31 12:34:24
+刻: 2026-12-31 12:34:54
 件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-The second check on the fix-up card also failed, this time on exact times and on a number I said wasn't measured. I've corrected the card and the third and final check is running now.
-
-What the second check got right:
-- **Times:** the reproduction happened at 12:26:48, and the confirming resume at 12:27:04. I had written "12:3x".
-- **The gap:** the watcher had no cloud wait registered from 12:14:49 to 12:15:31, about 42 seconds, not 27.
-- **Dig lengths:** they were measured after all. The log has the last five dig runs, from 42 to 51 minutes, with a median of 46. Today's two ran about 53 and 48 minutes.
-
-The fix itself passed both checks: the new `--mikomi` option on `step-kumo`, plus resuming with `--mikomi-why`.
-
-The watcher asked me to retry 1216 and 1244. Neither has changed: both lock files are still there, and the token still has no `workflow` scope. I closed both lines without retrying.
+The card step now points at the third check, which is still running. The card goes to the bridge if it passes.
 
 The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
 
