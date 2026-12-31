@@ -1,9 +1,9 @@
-刻: 2026-12-31 13:33:45
+刻: 2026-12-31 13:41:16
 件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-The watcher asked me to retry 1216. Both lock files are still in `~/.claude/.git`, so nothing has changed and I closed the line. It still needs your answer to the question at the bottom.
+I closed another watcher nudge to start helpers. The only frames it lists, 1244 and 1247, are both still waiting on you.
 
-The stale dig for 1246 is running on the cloud, expected around 13:50. The inbox is empty.
+The stale dig for 1246 is still running on the cloud, expected around 13:50. The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
