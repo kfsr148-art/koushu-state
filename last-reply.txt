@@ -1,11 +1,9 @@
-刻: 2026-12-31 09:31:48
+刻: 2026-12-31 09:32:46
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I didn't start a second survey helper for 枠 1246. One already did that job at 09:18, and I've recorded that reason in the helper queue.
+The watcher asked me to retry 枠 1244. I checked: the GitHub token still lacks the `workflow` scope, so I set it aside again. The next retry is at twice the interval.
 
-That reply also said 3 items could be started, but the helper queue is empty. The 3 are most likely 1244, 1246 and 1247, and none can move on its own: 1246 is waiting on the cloud, and 1244 and 1247 are waiting on you.
-
-The worktree dig is still running on the cloud.
+The other two "startable" items can't move either. 1246 is waiting on the cloud, where the worktree dig is still running. 1247 is waiting on you to move `stable`. The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
