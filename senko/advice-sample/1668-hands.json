@@ -1,0 +1,992 @@
+{
+ "ver": "1668",
+ "at": "2026-12-31 23:01",
+ "rows": [
+  {
+   "n": 1,
+   "tiles": "11m 12067p 17899s 西",
+   "tone": "sensei",
+   "dial": "aomori",
+   "attack": true,
+   "text": "西を払って、チャンタは図書館の本の福袋みたいに来たら喜ぶ役です。",
+   "dirs": []
+  },
+  {
+   "n": 2,
+   "tiles": "3m 3567p 222078s 西北",
+   "tone": "ichihime",
+   "dial": "hakata",
+   "attack": true,
+   "text": "屋形船は両窓から風の入ると。西も降ろして、川風の平和で攻めてにゃ。",
+   "dirs": []
+  },
+  {
+   "n": 3,
+   "tiles": "168m 344566p 236s 白",
+   "tone": "lady",
+   "dial": "yoji",
+   "attack": true,
+   "text": "ばぶっ、ばらえんのもんはりょうびらき。平和で攻めて、白はしょとへ。",
+   "dirs": []
+  },
+  {
+   "n": 4,
+   "tiles": "1467m 6679p 579s 西發",
+   "tone": "butler",
+   "dial": "yoji",
+   "attack": false,
+   "text": "まもりましゅ。西はおやちきのあいかぎ、しゃいごまでむねのうちに。",
+   "dirs": []
+  },
+  {
+   "n": 5,
+   "tiles": "3067m 35p 5666s 東東發",
+   "tone": "strategist",
+   "dial": "aomori",
+   "attack": true,
+   "text": "攻めの采配は、發を払って平和の両翼ば広げることだ。",
+   "dirs": []
+  },
+  {
+   "n": 6,
+   "tiles": "24m 126p 177s 東西北中中",
+   "tone": "strategist",
+   "dial": "bushi",
+   "attack": false,
+   "text": "兜の前立ては左右一対、中は二枚そろって初めて守りの飾りじゃ。",
+   "dirs": [
+    "役牌"
+   ]
+  },
+  {
+   "n": 7,
+   "tiles": "1246m 56p 689s 東東東西",
+   "tone": "butler",
+   "dial": "okinawa",
+   "attack": false,
+   "text": "守りは鍵束を握る番、東二枚は旦那様の合鍵でございます。",
+   "dirs": []
+  },
+  {
+   "n": 8,
+   "tiles": "669m 448p 479s 東發中中",
+   "tone": "sensei",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "東の出番はおしまい、役牌は先斗町の灯、出たら鳴いて攻めまひょ。",
+   "dirs": [
+    "七対子（対子3）",
+    "役牌"
+   ]
+  },
+  {
+   "n": 9,
+   "tiles": "5m 22368p 236s 東北白中",
+   "tone": "butler",
+   "dial": "osaka",
+   "attack": false,
+   "text": "上がりは金剛山のてっぺんより遠うおます。東を抱えて守りの籠城だす。",
+   "dirs": []
+  },
+  {
+   "n": 10,
+   "tiles": "289m 12069p 2s 東西北中",
+   "tone": "ichihime",
+   "dial": "miyazaki",
+   "attack": false,
+   "text": "九筒を一ツ瀬川に流して、守りはリーチが来てからにしようにゃ。",
+   "dirs": []
+  },
+  {
+   "n": 11,
+   "tiles": "3469m 5569p 48s 東北中",
+   "tone": "lady",
+   "dial": "yoji",
+   "attack": false,
+   "text": "守りでも、降りるのはおやちゅのあと。いちばんに九萬をおきりあしょばしぇ。",
+   "dirs": []
+  },
+  {
+   "n": 12,
+   "tiles": "133449m 89p 30s 發中中",
+   "tone": "french",
+   "dial": "osaka",
+   "attack": true,
+   "text": "押す手や、八筒から抜いて、混一色は堂島の夜景みたいな金一色に。",
+   "dirs": [
+    "萬子への染め",
+    "七対子（対子3）",
+    "役牌"
+   ]
+  },
+  {
+   "n": 13,
+   "tiles": "247m 37p 2066779s 中",
+   "tone": "ichihime",
+   "dial": "miyazaki",
+   "attack": false,
+   "text": "中の一枚を、日向夏の最後のひと房みたいに大事に守ろうにゃ。",
+   "dirs": []
+  },
+  {
+   "n": 14,
+   "tiles": "267m 33568p 99s 東南北",
+   "tone": "lady",
+   "dial": "bushi",
+   "attack": true,
+   "text": "攻めでございます。北は綻びた袱紗、手放して平和でリーチなされ。",
+   "dirs": []
+  },
+  {
+   "n": 15,
+   "tiles": "3407m 788p 2249s 東發",
+   "tone": "strategist",
+   "dial": "hakata",
+   "attack": true,
+   "text": "両面ふたつは舞鶴城の両翼たい。平和で攻めて、東は大濠の向こうへ。",
+   "dirs": []
+  },
+  {
+   "n": 16,
+   "tiles": "899m 259p 1789s 西西中",
+   "tone": "sensei",
+   "dial": "hakata",
+   "attack": false,
+   "text": "西を二枚とも抱えて、守りは夜なべの採点のごと最後まで粘って。",
+   "dirs": []
+  },
+  {
+   "n": 17,
+   "tiles": "11247m 7p 246889s 中",
+   "tone": "sensei",
+   "dial": "yoji",
+   "attack": false,
+   "text": "守りましょー、中をいちまい、おまもりみたいににぎって。",
+   "dirs": []
+  },
+  {
+   "n": 18,
+   "tiles": "567788m 8p 2336s 白發",
+   "tone": "sensei",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "白から返して、七対子は夫婦箸みたいに二つずつ揃えて攻めよし。",
+   "dirs": [
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 19,
+   "tiles": "689m 58p 30568s 東西發",
+   "tone": "sensei",
+   "dial": "osaka",
+   "attack": false,
+   "text": "東は抱えたまま、上がりは生駒山の向こうやさかい守りに回ろうや。",
+   "dirs": []
+  },
+  {
+   "n": 20,
+   "tiles": "11256m 178p 266s 東發",
+   "tone": "blunt",
+   "dial": "osaka",
+   "attack": true,
+   "text": "東からほかして、平和のリーチをたこ焼き返しで決めたろか。",
+   "dirs": []
+  },
+  {
+   "n": 21,
+   "tiles": "7m 1407p 7889s 東東白白",
+   "tone": "strategist",
+   "dial": "",
+   "attack": true,
+   "text": "役牌の対子は二騎の旗本だ。出たら鳴いて迎え、一筒から払って押そう。",
+   "dirs": [
+    "七対子（対子3）",
+    "役牌"
+   ]
+  },
+  {
+   "n": 22,
+   "tiles": "579m 27p 14679s 南發中",
+   "tone": "strategist",
+   "dial": "aomori",
+   "attack": false,
+   "text": "退くなら南は遠い帰り道のかんじきだ、脱がねで履いておけ。",
+   "dirs": []
+  },
+  {
+   "n": 23,
+   "tiles": "2469m 2557p 1246s 中",
+   "tone": "butler",
+   "dial": "osaka",
+   "attack": false,
+   "text": "守りまっせ。中の一枚は裏木戸の錠前、しまいまで掛けときます。",
+   "dirs": []
+  },
+  {
+   "n": 24,
+   "tiles": "229m 148p 13478s 北發",
+   "tone": "lady",
+   "dial": "bushi",
+   "attack": false,
+   "text": "夢のまた夢の上がり。北を胸に抱いて守りに徹しなされ。",
+   "dirs": []
+  },
+  {
+   "n": 25,
+   "tiles": "38m 48p 11234509s 南",
+   "tone": "strategist",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "旗の色は決まったか？一色や。染めで押す、八筒の札は堀川の外へ。",
+   "dirs": [
+    "索子への染め"
+   ]
+  },
+  {
+   "n": 26,
+   "tiles": "3689m 134999s 發中中",
+   "tone": "blunt",
+   "dial": "yoji",
+   "attack": true,
+   "text": "染めなのだ。三萬はじゅんだあんのあじゅき、よけて攻めるのだ。",
+   "dirs": [
+    "索子への染め",
+    "役牌"
+   ]
+  },
+  {
+   "n": 27,
+   "tiles": "12367m 23p 46s 南白中中",
+   "tone": "lady",
+   "dial": "bushi",
+   "attack": true,
+   "text": "攻めまする。南は暇を出す腰元、払うて役牌の対子を鳴きに。",
+   "dirs": [
+    "役牌"
+   ]
+  },
+  {
+   "n": 28,
+   "tiles": "1127m 2368p 117s 東南",
+   "tone": "lady",
+   "dial": "kyoto",
+   "attack": false,
+   "text": "東は姫君の長い黒髪、守りの間は切らんとおくれやす。",
+   "dirs": []
+  },
+  {
+   "n": 29,
+   "tiles": "6m 2567p 37s 南北北白發中",
+   "tone": "strategist",
+   "dial": "",
+   "attack": false,
+   "text": "籠城には二枚の盾が要る。北は守りの要、手放すな。",
+   "dirs": []
+  },
+  {
+   "n": 30,
+   "tiles": "339m 256p 459s 東北發中",
+   "tone": "sensei",
+   "dial": "okinawa",
+   "attack": false,
+   "text": "新任の初出勤みたいな手さ。守りでも九萬を切って、降りは後にしよう。",
+   "dirs": []
+  },
+  {
+   "n": 31,
+   "tiles": "2688m 15p 23499s 東南",
+   "tone": "lady",
+   "dial": "osaka",
+   "attack": true,
+   "text": "上方舞の扇はどこから開きますの？東から払うて、攻めの舞いに。",
+   "dirs": []
+  },
+  {
+   "n": 32,
+   "tiles": "1234566m 477p 7s 南白",
+   "tone": "french",
+   "dial": "okinawa",
+   "attack": true,
+   "text": "贅沢な一色の夜さ！四筒はちぐはぐの帯、外して染めで攻める着付けに。",
+   "dirs": [
+    "萬子への染め"
+   ]
+  },
+  {
+   "n": 33,
+   "tiles": "6m 12466p 33478s 南發",
+   "tone": "sensei",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "錦市場の通りは両側にお店。平和もそうどす、南の札を外して攻めまひょ。",
+   "dirs": []
+  },
+  {
+   "n": 34,
+   "tiles": "1122489m 5689p 白發",
+   "tone": "blunt",
+   "dial": "okinawa",
+   "attack": false,
+   "text": "でーじなごちそう手やん！守りは白をラフテーみたいにじっくり寝かせて。",
+   "dirs": [
+    "萬子への染め"
+   ]
+  },
+  {
+   "n": 35,
+   "tiles": "5778m 14p 27s 南發發中中",
+   "tone": "blunt",
+   "dial": "yoji",
+   "attack": true,
+   "text": "攻めるから南をないないちて、役牌の対子はこけしのふたごなのだ。",
+   "dirs": [
+    "七対子（対子3）",
+    "役牌"
+   ]
+  },
+  {
+   "n": 36,
+   "tiles": "13408m 9p 14679s 白發",
+   "tone": "lady",
+   "dial": "",
+   "attack": false,
+   "text": "端の牌が多い手は、晩餐会の末席みたいなもの。白は残して守りますの。",
+   "dirs": []
+  },
+  {
+   "n": 37,
+   "tiles": "1458m 240p 240s 東北白",
+   "tone": "lady",
+   "dial": "okinawa",
+   "attack": true,
+   "text": "赤瓦の家は風通しがいちばんさー。北を先に払って攻めましょう。",
+   "dirs": []
+  },
+  {
+   "n": 38,
+   "tiles": "68m 11347p 2258s 北北",
+   "tone": "strategist",
+   "dial": "aomori",
+   "attack": true,
+   "text": "七対子だ。八索は相方の居ね早馬だ、先に放して攻めれ。",
+   "dirs": [
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 39,
+   "tiles": "247m 1458p 149s 東南南",
+   "tone": "lady",
+   "dial": "",
+   "attack": false,
+   "text": "下がりますわ。まず南の対子を手元に。",
+   "dirs": []
+  },
+  {
+   "n": 40,
+   "tiles": "6m 3447p 33s 北白發中中中",
+   "tone": "blunt",
+   "dial": "osaka",
+   "attack": true,
+   "text": "北から餅まきみたいにまいて、対々で押すねん。",
+   "dirs": [
+    "対々和",
+    "役牌"
+   ]
+  },
+  {
+   "n": 41,
+   "tiles": "299m 12258p 2s 南西西白",
+   "tone": "lady",
+   "dial": "aomori",
+   "attack": false,
+   "text": "対子の西はブナコの一対のランプ。守ってお抱えあそばせ。",
+   "dirs": [
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 42,
+   "tiles": "17m 4779p 246s 南北白白",
+   "tone": "sensei",
+   "dial": "hakata",
+   "attack": false,
+   "text": "玄界灘の荒波の日は、水泳は見学たい。守りやけん白は二枚とも手元に。",
+   "dirs": [
+    "役牌"
+   ]
+  },
+  {
+   "n": 43,
+   "tiles": "258m 23468p 579s 東南",
+   "tone": "lady",
+   "dial": "aomori",
+   "attack": false,
+   "text": "夜会の帰り道でランプを消します？ 守りの間は東の一灯をお残しあそばせ。",
+   "dirs": []
+  },
+  {
+   "n": 44,
+   "tiles": "34567m 35p 589s 南西西",
+   "tone": "butler",
+   "dial": "yoji",
+   "attack": true,
+   "text": "ぼっちゃまのおはなをかむように、南をちーんと払いましょう。",
+   "dirs": []
+  },
+  {
+   "n": 45,
+   "tiles": "9m 2407p 12678s 西中中",
+   "tone": "blunt",
+   "dial": "okinawa",
+   "attack": true,
+   "text": "指笛が鳴ったら踊り出すみたいに、西を払って役牌の対子はポンと鳴くのだ。",
+   "dirs": [
+    "役牌"
+   ]
+  },
+  {
+   "n": 46,
+   "tiles": "34667m 1337p 5799s",
+   "tone": "ichihime",
+   "dial": "miyazaki",
+   "attack": true,
+   "text": "猫の耳は二つでひとつにゃ。七対子で攻める、七筒を入れ替えようにゃ。",
+   "dirs": [
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 47,
+   "tiles": "0m 489p 23678s 西西白發",
+   "tone": "strategist",
+   "dial": "okinawa",
+   "attack": true,
+   "text": "エイサーの先頭はいつも旗頭さ。白を払って一番槍で攻め込め。",
+   "dirs": []
+  },
+  {
+   "n": 48,
+   "tiles": "348m 123477p 67s 東東",
+   "tone": "sensei",
+   "dial": "bushi",
+   "attack": true,
+   "text": "平和の両面、揃うてござる。八萬は汗を吸うた手拭い、切ってリーチと参ろう。",
+   "dirs": []
+  },
+  {
+   "n": 49,
+   "tiles": "1479m 230p 13069s 西",
+   "tone": "sensei",
+   "dial": "yoji",
+   "attack": false,
+   "text": "ひとりっこでしゅね。守りでしゅ、西はしぇんしぇーがだっこちましゅ。",
+   "dirs": []
+  },
+  {
+   "n": 50,
+   "tiles": "2377m 79p 478s 東東南中",
+   "tone": "butler",
+   "dial": "yoji",
+   "attack": true,
+   "text": "ねがえりがおじょうじゅになりまちた。平和のて、南を払って攻めましゅ。",
+   "dirs": []
+  },
+  {
+   "n": 51,
+   "tiles": "48m 234579p 47s 西白發",
+   "tone": "lady",
+   "dial": "bushi",
+   "attack": false,
+   "text": "西の一枚を杖に、遠い峠道は守りで越えまする。",
+   "dirs": [
+    "筒子への染め"
+   ]
+  },
+  {
+   "n": 52,
+   "tiles": "268m 2345p 188s 東北白",
+   "tone": "strategist",
+   "dial": "okinawa",
+   "attack": false,
+   "text": "守りなら東は今帰仁グスクの石垣、最後まで崩さんさ。",
+   "dirs": []
+  },
+  {
+   "n": 53,
+   "tiles": "1688m 1248p 27s 東南西",
+   "tone": "ichihime",
+   "dial": "bushi",
+   "attack": false,
+   "text": "守りじゃ。上がりは屋根を三つ越えた先、東を咥えて下がって参る。",
+   "dirs": []
+  },
+  {
+   "n": 54,
+   "tiles": "5589m 34p 09s 南白發發中",
+   "tone": "strategist",
+   "dial": "yoji",
+   "attack": true,
+   "text": "南のふるいおもちゃは払え。役牌のといちゅはポンとてをたたけ。",
+   "dirs": [
+    "役牌"
+   ]
+  },
+  {
+   "n": 55,
+   "tiles": "259m 130789p 17s 發中",
+   "tone": "french",
+   "dial": "aomori",
+   "attack": false,
+   "text": "發を寝台特急の毛布みたいに膝さ掛けて、遠い守りの夜を過ごしましょう。",
+   "dirs": []
+  },
+  {
+   "n": 56,
+   "tiles": "39m 125p 2344478s 東",
+   "tone": "french",
+   "dial": "aomori",
+   "attack": true,
+   "text": "平和の形だねさ。両面は連絡船の両の舷、東を桟橋さ置いてリーチでごす。",
+   "dirs": []
+  },
+  {
+   "n": 57,
+   "tiles": "33m 334778p 16s 南西白",
+   "tone": "blunt",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "混一色は緑のお茶っ葉なのや。まず一索をほかして攻めおし。",
+   "dirs": [
+    "筒子への染め",
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 58,
+   "tiles": "159m 240p 58s 東北白發中",
+   "tone": "lady",
+   "dial": "hakata",
+   "attack": false,
+   "text": "降りるとはまだ先、一萬の端切れから片付けて、守りの支度ばしまっしょう。",
+   "dirs": []
+  },
+  {
+   "n": 59,
+   "tiles": "4066678m 123p 278s",
+   "tone": "ichihime",
+   "dial": "yoji",
+   "attack": true,
+   "text": "タンヤオにゃ。二索はけにちゅいたはっぱ、ぷるぷる払って攻めるにゃ。",
+   "dirs": [
+    "タンヤオ"
+   ]
+  },
+  {
+   "n": 60,
+   "tiles": "44889m 2448p 45s 中中",
+   "tone": "butler",
+   "dial": "aomori",
+   "attack": true,
+   "text": "雪解けの畑に一番乗りするように、八筒から払って、役牌は鳴いて攻めなさいませ。",
+   "dirs": [
+    "七対子（対子4）",
+    "役牌"
+   ]
+  },
+  {
+   "n": 61,
+   "tiles": "344689m 14p 38s 東東中",
+   "tone": "french",
+   "dial": "bushi",
+   "attack": false,
+   "text": "東の対子は、縄のれんの両端の結び目。守りの間はほどかずにおきんす。",
+   "dirs": [
+    "萬子への染め"
+   ]
+  },
+  {
+   "n": 62,
+   "tiles": "45777m 3689p 239s 中",
+   "tone": "butler",
+   "dial": "yoji",
+   "attack": true,
+   "text": "おしゃんぽでしゅか？平和でリーチ、中はおいていきなしゃいましぇ。",
+   "dirs": []
+  },
+  {
+   "n": 63,
+   "tiles": "446m 4689p 3799s 發中",
+   "tone": "strategist",
+   "dial": "miyazaki",
+   "attack": false,
+   "text": "なんで対子だらけで攻めると？發を残して山城に下がらんか。",
+   "dirs": []
+  },
+  {
+   "n": 64,
+   "tiles": "59m 1209p 3789s 東東西",
+   "tone": "ichihime",
+   "dial": "okinawa",
+   "attack": false,
+   "text": "守りの番は、那覇の大綱引きみたいに東を二枚握って離さずにいて。",
+   "dirs": []
+  },
+  {
+   "n": 65,
+   "tiles": "4m 2p 1355678s 南西北發",
+   "tone": "french",
+   "dial": "miyazaki",
+   "attack": false,
+   "text": "字牌がばらばらっちゃが。守りは南の黒いドレス一枚で通しちょって。",
+   "dirs": [
+    "索子の混一色"
+   ]
+  },
+  {
+   "n": 66,
+   "tiles": "1468m 67789p 138s 北",
+   "tone": "strategist",
+   "dial": "aomori",
+   "attack": false,
+   "text": "家宝の太刀は一振りで足りる。北の一枚は握ったまま退く。",
+   "dirs": []
+  },
+  {
+   "n": 67,
+   "tiles": "14559m 4889p 38s 東東",
+   "tone": "ichihime",
+   "dial": "hakata",
+   "attack": false,
+   "text": "ストーブの前の猫みたいに東ば二枚抱えて、じっと守るっちゃんにゃ。",
+   "dirs": [
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 68,
+   "tiles": "405m 3578p 478s 東北中",
+   "tone": "blunt",
+   "dial": "kyoto",
+   "attack": false,
+   "text": "守りの番なのや。東は天神さんの牛の頭、撫でて手の内に。",
+   "dirs": []
+  },
+  {
+   "n": 69,
+   "tiles": "357m 1456789s 南西白",
+   "tone": "french",
+   "dial": "miyazaki",
+   "attack": false,
+   "text": "引く晩っちゃ。南は愛宕山の夜景、ひとつだけ窓に残しちょって。",
+   "dirs": [
+    "索子への染め"
+   ]
+  },
+  {
+   "n": 70,
+   "tiles": "2259m 112230p 1s 北中",
+   "tone": "sensei",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "二人ずつの遠足班どすか？ 七対子なら北はひとりぼっち、払うて攻めよし。",
+   "dirs": [
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 71,
+   "tiles": "146m 1134789p 39s 白",
+   "tone": "ichihime",
+   "dial": "aomori",
+   "attack": false,
+   "text": "守るにゃ。山小屋の最後の薪だ、一枚きりの白を取っとくにゃ。",
+   "dirs": []
+  },
+  {
+   "n": 72,
+   "tiles": "123058m 2099p 689s",
+   "tone": "sensei",
+   "dial": "aomori",
+   "attack": true,
+   "text": "チャンタは狙わない役です。二筒は黒板の日付、さっと書き換えて攻めへ。",
+   "dirs": []
+  },
+  {
+   "n": 73,
+   "tiles": "12330789m 0p 6s 白發中",
+   "tone": "lady",
+   "dial": "bushi",
+   "attack": true,
+   "text": "六索から払うて、初志貫徹の染め、お振袖を一色で仕立てましょう。",
+   "dirs": [
+    "萬子の混一色"
+   ]
+  },
+  {
+   "n": 74,
+   "tiles": "255667p 2499s 東北發",
+   "tone": "butler",
+   "dial": "osaka",
+   "attack": false,
+   "text": "守りに回って、まず東を中之島の蔵屋敷へ。",
+   "dirs": [
+    "筒子への染め",
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 75,
+   "tiles": "278m 23589p 1229s 白",
+   "tone": "blunt",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "ごちそうの手なのや！平和で攻めて、白は海老芋の皮、むいて屑かごへ。",
+   "dirs": []
+  },
+  {
+   "n": 76,
+   "tiles": "2346m 223467p 0s 南北",
+   "tone": "sensei",
+   "dial": "miyazaki",
+   "attack": true,
+   "text": "運動会の臼太鼓は誰が担ぐと？ 平和で攻めるっちゃ、北は見学席へ回して。",
+   "dirs": []
+  },
+  {
+   "n": 77,
+   "tiles": "1467m 47p 12369s 東南",
+   "tone": "strategist",
+   "dial": "okinawa",
+   "attack": false,
+   "text": "夢の手には遠すぎるさ。東はクバ笠、日差しを避けて守りの道を帰ろう。",
+   "dirs": []
+  },
+  {
+   "n": 78,
+   "tiles": "179m 37p 335689s 西發",
+   "tone": "sensei",
+   "dial": "miyazaki",
+   "attack": false,
+   "text": "守りじゃかい、西は運動会の弁当の里芋の親芋、最後まで取っちょって。",
+   "dirs": []
+  },
+  {
+   "n": 79,
+   "tiles": "1469m 126p 157s 發發中",
+   "tone": "sensei",
+   "dial": "yoji",
+   "attack": false,
+   "text": "守りのおやくしょく。發の対子は、ちゅくえのおとなりどうちでしゅ。",
+   "dirs": [
+    "役牌"
+   ]
+  },
+  {
+   "n": 80,
+   "tiles": "30m 36789p 1224s 東中",
+   "tone": "blunt",
+   "dial": "hakata",
+   "attack": false,
+   "text": "東は屋台の釣り銭の百円玉、守りで握っとこう。",
+   "dirs": []
+  },
+  {
+   "n": 81,
+   "tiles": "89m 2356p 167s 南南白發",
+   "tone": "sensei",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "お茶は道具を清めるのが先。白を払うて、それから攻めおし。",
+   "dirs": []
+  },
+  {
+   "n": 82,
+   "tiles": "17899m 45679p 南北白",
+   "tone": "strategist",
+   "dial": "",
+   "attack": true,
+   "text": "チャンタは道中の落ち穂、追わずに拾え。北を切って手なりで攻めよう。",
+   "dirs": []
+  },
+  {
+   "n": 83,
+   "tiles": "1506m 66p 2677s 東南西",
+   "tone": "french",
+   "dial": "bushi",
+   "attack": true,
+   "text": "西から払うて、七対子は対の雪洞のように攻めの座敷に並べんしょう。",
+   "dirs": [
+    "七対子（対子3）"
+   ]
+  },
+  {
+   "n": 84,
+   "tiles": "25799m 2067p 356s 南",
+   "tone": "french",
+   "dial": "",
+   "attack": true,
+   "text": "平和で押すなら、まず南をワインの澱みたいに捨てて。",
+   "dirs": []
+  },
+  {
+   "n": 85,
+   "tiles": "45m 257p 178s 南北北中中",
+   "tone": "sensei",
+   "dial": "osaka",
+   "attack": true,
+   "text": "押すで。南は先に下校させて、役牌は出たら号令一発でポンや。",
+   "dirs": [
+    "役牌"
+   ]
+  },
+  {
+   "n": 86,
+   "tiles": "38m 233478p 39s 南北發",
+   "tone": "ichihime",
+   "dial": "hakata",
+   "attack": false,
+   "text": "上がりは見えとると？ まだ遠かけん、南の札ば握って下がっとこうにゃ。",
+   "dirs": [
+    "筒子への染め"
+   ]
+  },
+  {
+   "n": 87,
+   "tiles": "125567m 36p 7s 西白發中",
+   "tone": "butler",
+   "dial": "bushi",
+   "attack": false,
+   "text": "江戸は遠うござる。守りの旅支度、西の一枚を道連れにしましょう。",
+   "dirs": [
+    "萬子への染め"
+   ]
+  },
+  {
+   "n": 88,
+   "tiles": "77m 799p 22446s 東東北",
+   "tone": "sensei",
+   "dial": "miyazaki",
+   "attack": true,
+   "text": "北を払って、七対子は遠泳のバディで組んで攻めようね。",
+   "dirs": [
+    "七対子（対子5）"
+   ]
+  },
+  {
+   "n": 89,
+   "tiles": "2279m 58p 238s 東東北白",
+   "tone": "sensei",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "大文字の送り火みたいに、北はぱっと手放して攻めどす。",
+   "dirs": []
+  },
+  {
+   "n": 90,
+   "tiles": "5m 12408p 17789s 東白",
+   "tone": "sensei",
+   "dial": "osaka",
+   "attack": false,
+   "text": "退く日や。東を上方落語の扇子みたいに離さんと持っとこうや。",
+   "dirs": []
+  },
+  {
+   "n": 91,
+   "tiles": "23449m 14448p 39s 西",
+   "tone": "blunt",
+   "dial": "kyoto",
+   "attack": true,
+   "text": "障子の張り替えは端から破るさかい、攻めるならまず西なのや。",
+   "dirs": []
+  },
+  {
+   "n": 92,
+   "tiles": "16m 2479p 12348s 北中",
+   "tone": "lady",
+   "dial": "miyazaki",
+   "attack": false,
+   "text": "守りぢゃす。北は秘蔵の茶碗、最後まで箱にしまっちょきます。",
+   "dirs": []
+  },
+  {
+   "n": 93,
+   "tiles": "1248m 49p 589s 東西北白",
+   "tone": "sensei",
+   "dial": "kyoto",
+   "attack": false,
+   "text": "初手から見学しはります？ まだどす、九筒をほかして守りはリーチの後に。",
+   "dirs": []
+  },
+  {
+   "n": 94,
+   "tiles": "357899m 55p 1457s 東",
+   "tone": "strategist",
+   "dial": "",
+   "attack": true,
+   "text": "攻めよ。平和の陣に東は要らぬ荷車、置いて進め。",
+   "dirs": []
+  },
+  {
+   "n": 95,
+   "tiles": "23678m 1239p 58s 西發",
+   "tone": "french",
+   "dial": "",
+   "attack": true,
+   "text": "宝塚の羽根、背負って歩きます？ 西を下ろして、身軽に攻めなさいな。",
+   "dirs": []
+  },
+  {
+   "n": 96,
+   "tiles": "11278m 289p 6s 東西中中",
+   "tone": "sensei",
+   "dial": "okinawa",
+   "attack": true,
+   "text": "ポンしていいの？役牌は鳴くのが校則さ、西の一枚から払いなさい。",
+   "dirs": [
+    "役牌"
+   ]
+  },
+  {
+   "n": 97,
+   "tiles": "378m 113477p 28s 南北",
+   "tone": "sensei",
+   "dial": "",
+   "attack": true,
+   "text": "両隣はそろいましたか？ 平和の教室で攻めます、北の席は空けなさい。",
+   "dirs": []
+  },
+  {
+   "n": 98,
+   "tiles": "1569m 268p 1128s 南中",
+   "tone": "sensei",
+   "dial": "okinawa",
+   "attack": false,
+   "text": "フェリーは欠航の日もあるさ。今日は港で待って、南を握って守りなさい。",
+   "dirs": []
+  },
+  {
+   "n": 99,
+   "tiles": "345669p 4679s 東北發",
+   "tone": "butler",
+   "dial": "",
+   "attack": false,
+   "text": "ばらばらの字牌は引き出しの中の小物。まず東を守りの小箱にしまいます。",
+   "dirs": [
+    "筒子への染め"
+   ]
+  },
+  {
+   "n": 100,
+   "tiles": "1166m 366p 11899s 西",
+   "tone": "blunt",
+   "dial": "yoji",
+   "attack": true,
+   "text": "役なしなのだ。西を払って、リーチかもぐもぐないてやくをちゅけるのだ。",
+   "dirs": [
+    "七対子（対子5）"
+   ]
+  }
+ ]
+}
