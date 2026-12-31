@@ -346,7 +346,7 @@ def tsuzuki(t):   # 錠「続」（12-31・同じ頼み）：「続：N」は N 
             k = git('show', 'origin/nidaime:kekka/' + b) if git('ls-tree', '--full-tree', 'origin/nidaime', 'kekka/' + b).strip() else ''
             if k and 'MARK: TOCHUU' in k.strip().splitlines()[-1] and not any(x.startswith(b[:-3] + '-tsuzuki-') for x in ls): ng.append(f'{b} は途中で返っている。続：を書くと誰も取らない。紙の名を {b[:-3]}-tsuzuki-1.md にする')
     return ng
-TASHI_JI = r'除く|除き|除外|数えない|見なさない|ただし|(の|た|る|い)(時|場合)(は|だけ)|一回(のまま|だけ|まで)|以外|例外|見送'
+TASHI_JI = r'(途中|間)(は|、)[^。]{0,14}待つ|除く|除き|除外|数えない|見なさない|ただし|(の|た|る|い)(時|場合)(は|だけ)|一回(のまま|だけ|まで)|以外|例外|見送'
 def jouken(t):   # 錠「足した条件」（12-31 22:03 本人・優先）：仕組みを作る・直す枠と紙は、本人の言葉に無い条件を足していないと書く。足すなら、本人に聞いた刻を書く
     if not re.search(r'二代目|一代目|三代目|二台|再起動|見張り|台本|作業場|働き手|台帳|錠|hook|仕組み|列|ぶつか|止ま', t.split('\n')[0]): return []
     m = re.search(r'^[-・ ]*条件[：:](.*)$', t, re.M)
@@ -457,7 +457,7 @@ def sagyou(t):   # 照らす行：紙は「する事」の番号の行と、い�
         if (re.match(r'\d+\. ', l) and k.startswith('する事')) or (re.match(r'[-・] ', l) and k.startswith('守る事') and not re.search(ITSUMO, l)) or re.match(r'[-・ ]*(事|守|終)[：:]', l): r.append(re.sub(r'^(\d+\.|[-・]) *', '', l).strip())
     return r
 def nejire_kami(t, koto):   # 別の働き手に読ませる字。こちらの訳や見込みは入れない
-    kw = '\n'.join(l for l in t.split('\n') if re.match(r'[-・ ]*(本人の(頼み|言葉)|訊いた事)', l)) or '\n'.join(re.findall(r'言\d+[：:].*', t))
+    kw = '\n'.join(l for l in t.split('\n') if re.match(r'[-・ ]*(本人の(頼み|言葉)|訊いた事|言\d+)', l))
     return '本人の言葉：\n' + kw + '\n\n頼む行：\n' + '\n'.join(f'{i}. {l}' for i, l in enumerate(sagyou(t), 1))
 def nejire_yubi(t): return hashlib.sha256(nejire_kami(t, '').encode()).hexdigest()[:16]
 def nejire_dasu(f):
@@ -535,9 +535,10 @@ def ireta_naosu(na, koto, gyou, itta):   # すり抜けを悪い例に足す。�
     if ban in warui_tameshi(): print(f'悪い例 {ban} を、今の錠がまだ通す。錠を直すまで直ったことにしない'); return 1
     open(IRETA_NAOSHI, 'a', encoding='utf-8').write(f'{ima_s()}\t{na}\t{ban}\t{itta.strip()[:200]}\n'); print('直った'); return 0
 def ireta(t=''):   # 錠「入った物」（12-31 22:52 本人・優先）：入った物を別の働き手が本人の言葉と照らすまで、足しが見つかれば錠を直して本人に言うまで、次の紙も枠も出せない
-    nao = {x[1] for x in yomu(IRETA_NAOSHI) if len(x) > 3}; han = {}
+    han = {}
     for x in yomu(IRETA):
         if len(x) > 4: han[x[1]] = x
+    nao = {x[1] for x in yomu(IRETA_NAOSHI) if len(x) > 3 and x[1] in han and x[0] >= han[x[1]][0]}   # 後からまた「違」が付いた物は、前の直しでは通さない（1-1 01:08）
     menjo = set(re.findall(r'^[-・ ]*直し[：:] *(\S+)', t, re.M)); ng = []
     if any(b in han and han[b][2] == '違' and b not in nao for b in menjo): return []   # すり抜けを外す紙と枠そのものは通す（二つ在っても互いに塞がない）
     for b in ireta_na():
@@ -624,7 +625,8 @@ def mae(waku, koto):
     if '段' not in {x[1] for x in yomu(HAZUSHI)} and not SHIKEN and not any(p.search(v) for v in K.values() for p in (SAI, YUU, ATO, SONOTA)):
         ng('段', '「入れて」だけで段を聞いていない。送る前に「ニンニク入れますか？」と一拍置き、段の名が返るまで送らない（「うん」は段の返事ではない）。本人がニンニクマシ（優先）・ニンニクマシマシ（最優先）・ニンニク少なめ（最終）と足したらその段にする')   # 2026-12-29 本人「入れてって言っちゃうんだよ、その癖で」
     if not shi: ng('印', '印が無いか、道具の決めた印と違う（tsukuru に付けさせる）')
-    kju = {m for v in K.values() for m in JUN.findall(v)}   # 本人が自分で使った順の言葉は、枠でも使ってよい
+    kiita = re.findall(r'^[-・ ]*訊いた事[：:](.*?)→ *本人「[^」]+」', open(waku, encoding='utf-8').read(), re.M)   # 本人に聞いて返事をもらった形の順は、本人の順と同じに扱う
+    kju = {m for v in list(K.values()) + kiita for m in JUN.findall(v)}   # 本人が自分で使った順の言葉は、枠でも使ってよい
     juno = any(JUN.search(v) for v in K.values()); tsukai = {}; ji = 0
     for l in open(waku, encoding='utf-8').read().splitlines():
         if re.match(r'印：(最優先|優先|速さ|その他|最後) *$', l): continue
