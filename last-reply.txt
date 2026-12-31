@@ -1,11 +1,17 @@
-刻: 2026-12-31 09:53:12
+刻: 2026-12-31 09:58:10
 件名: 枠 1216：今：控えを打ち直して commit と押しを見る
 
-The watcher asked me to retry 1247, but `stable` still points at c53acc71e (v1516). Nothing moves until you paste the command below, so I've set it aside again.
+1248's five script copies still aren't on main: the second push also failed, but its retry is running now.
 
-The current job has switched to 1216, which also waits on you.
+**Why it failed:** `push-mine` has to rebase onto main before pushing, and it can't while tracked files have uncommitted changes. Here those are the watcher's live state files (`state.json`, `board.json` and 8 others), which it rewrites all the time. So it aborted the rebase and pushed nothing. I didn't discard or stash those changes.
 
-1248's push is still running in the background. The inbox is empty.
+**Retry:** running detached now:
+- `git-heavy.sh -- rebase -q --autostash origin/main`, the sanctioned route, which sets the watcher's changes aside and puts them back afterwards;
+- then `push-mine`.
+
+The wait is registered for about 10:15. Once it finishes, I'll check the five on GitHub and write the card. The push also carries b2031fa91a, the 1192 report. The failure is logged in `tomari`.
+
+**枠 1246:** the worktree dig is still going leg by leg on the cloud. The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
