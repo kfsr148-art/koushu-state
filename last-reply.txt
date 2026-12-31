@@ -1,9 +1,16 @@
-刻: 2026-12-31 12:08:54
+刻: 2026-12-31 12:18:02
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I closed the watcher's latest nudge for the same reason as before: 1244 and 1247 are both waiting on you.
+I'm working through the 1246 digs: idle finished at 12:1x, and I've started the next one, deadlock.
 
-The idle dig for 1246 is still running on the cloud, with an expected finish around 12:15. The inbox is empty.
+The idle dig added 794 new items and dropped 43. Deadlock is running on the cloud, and its wait is registered with an expected finish around 13:10. After it, two digs remain: stale and overconfident.
+
+The watcher also flagged 1246 as 35 minutes past its estimate. I couldn't correct the estimate, so that warning may come back.
+- **Cause:** the estimate was set to 14 minutes when the frame came in. It never counted the six digs, which run about 50 minutes each.
+- **Why it's stuck:** `job-sync` can only change an estimate when it marks a step done. I didn't want to mark the dig step done while digs are still running.
+- **What I did:** I recorded the cause and the fix in the stop log and closed the flag. The fix is to change the watcher's scripts, which is outside this frame.
+
+The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
