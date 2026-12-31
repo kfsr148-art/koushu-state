@@ -1,7 +1,14 @@
-刻: 2026-12-31 15:37:50
-件名: 枠 1250：二代目の働き手が12人まで続けて起きるように直す
+刻: 2026-12-31 15:47:48
+件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-The watcher prompted me again to start a helper for 1244 or 1247. I closed it, because both frames are waiting on you and a helper can't move either one. The Opus worker is still building the 1250 fix. The inbox is empty.
+I took frame 1250 足し1 from the bridge and folded it into the 1250 job, because it changes the same installer. Here's what it asks for:
+- Thirty minutes after install, record the number of waiting sheets, running workers and free memory.
+- If sheets are waiting and there's enough free memory, but fewer workers are running than the limit, raise one alert.
+- Only count; never stop a worker or a sheet.
+
+I've passed it to the Opus worker that's building the 1250 fix. It also needs a new test: the alert fires once when the pool is cut to one worker, and stays silent with 12 running. The 30-minute delay will be shortened for the test.
+
+When the worker reports back, I'll check its work, push it to main, and give you the one line to paste on the second generation. 1250 and the add-on both go in with that same line. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
