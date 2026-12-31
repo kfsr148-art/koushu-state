@@ -1,31 +1,31 @@
 {
-    "t":  "2027-01-01T03:01:55+09:00",
-    "free_mb":  8200,
+    "t":  "2027-01-01T03:06:57+09:00",
+    "free_mb":  8180,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6912,
     "paper":  null,
-    "last_skip":  "2027-01-01 03:01:29 [s1] gh read shigoto/2045-kako-kesu.md begin (cut after 240 s)",
+    "last_skip":  "2027-01-01 03:05:23 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 03:01:32 [s1] w1984: 2045-kako-kesu.md waits for paper 2043 (tochuu): looked past",
-                     "2027-01-01 03:01:32 [s1] claim helper said no 2045-kako-kesu.md (try 1): given back",
-                     "2027-01-01 03:01:35 pool: worker 1 ended: none  (0.25 min, exit 0)",
-                     "2027-01-01 03:01:35 pool: worker 1 found no paper: no new worker until the lists are read again",
-                     "2027-01-01 03:01:52 pool: kakari nobasu (alive stamp, 1 running) iki 1798740110"
+                     "2027-01-01 03:05:25 gh list kekka done (exit 0)",
+                     "2027-01-01 03:05:27 pool: listed again, 2 waiting",
+                     "2027-01-01 03:05:30 pool: worker 2 ended: none  (0.21 min, exit 0)",
+                     "2027-01-01 03:05:30 pool: worker 2 found no paper: no new worker until the lists are read again",
+                     "2027-01-01 03:06:54 pool: kakari nobasu (alive stamp, 1 running) iki 1798740412"
                  ],
     "rc":  {
                "name":  "taba-38",
                "pid":  8472,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  4,
+    "claude_n":  3,
     "matsu":  3,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  15,
-                  "last_run_sw_s":  15
+                  "last_run_wall_s":  13,
+                  "last_run_sw_s":  13
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2470,
-    "lap":  "mem=386 loop=426 tail=597 lock=603 log=646 rc=2469",
+    "ms":  2291,
+    "lap":  "mem=388 loop=427 tail=597 lock=605 log=645 rc=2291",
     "win_busy":  true,
-    "win_at":  1798740115,
+    "win_at":  1798740410,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
-                     "floor":  "last heiretsu row is 5313 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 5615 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798740001,
+                 "ichi":  1798740357,
                  "san":  1798739112
              },
     "kami_matsu":  {
@@ -57,18 +57,10 @@
                                                                   "2014-jou-kazoe.md"
                                                               ]
                                                },
-                       "2038-ao-saki.md":  {
-                                               "why":  "tochuu",
-                                               "n":  "2037",
-                                               "at":  1798740087,
-                                               "tochuu":  [
-                                                              "2037-sukima.md"
-                                                          ]
-                                           },
                        "2045-kako-kesu.md":  {
                                                  "why":  "tochuu",
                                                  "n":  "2043",
-                                                 "at":  1798740092,
+                                                 "at":  1798740322,
                                                  "tochuu":  [
                                                                 "2043-kako-hashi-2.md"
                                                             ]
@@ -76,8 +68,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-01T02:49:48",
-                    "ms":  169865,
+                    "at":  "2027-01-01T03:02:08",
+                    "ms":  11563,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
