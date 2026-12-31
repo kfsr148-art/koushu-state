@@ -1,18 +1,17 @@
-刻: 2026-12-31 17:06:04
+刻: 2026-12-31 17:14:28
 件名: 一枚を作る：直しが三度目の部品 const m と const TONE_WORDS を docs/buhin/ に
 
-The two sheets are written and committed, but they're not on main yet. The push was rejected because main had moved on, so I'm merging it in. The merge is slow and still running in the background. Once it finishes I'll push, have the card checked and post it.
+I've committed the 1250 work as `80931bebda`, and the push is still running in the background. Once it lands I'll put the commit into both paste lines, push again, have the card checked and post it. The card for the two parts sheets is with its checker, and the sheets themselves are on main.
 
-What the sheets found:
-- **`const m`:** this isn't really one part. The file has about 30 short `const m`s, and the hotspot tool files each fix under the nearest heading line above it. So the three "fixes" were really edits to the advice-text tables just below the one at line 2226. The sheet describes those tables instead.
-- **`TONE_WORDS`:** this is the table of short attack/defend lines for the seven judge personalities. All three fixes came with matching updates to the voice catalogue, and that's the main thing to watch next time. The table's own comment says 4 types; there are seven.
+The 1250 fix has passed every test round:
+- **Second generation, 12 workers at once:** both runs finished all 24 sheets, with nothing taken twice and nothing lost. All 12 were running within 44 and 21 seconds.
+- **Second generation, little time left:** the fixed version finished 24 out of 24. The old version stopped at 12 out of 24.
+- **Second generation, 3 workers dropped:** the rerun with the corrected test settings finished 24 out of 24. During the round the count dropped to 9 at its lowest and came back up.
+- **First generation:** both runs finished 12 out of 12, with four running at once.
 
-For 1250, the worker found and fixed the test bug: `ninzu12.ps1` reused a variable name, which in PowerShell was the same as the results-file parameter, so it overwrote the path. It recovered the lost numbers from the test folders:
-- **Fixed version, two full runs:** 24 out of 24 sheets each time, nothing taken twice, nothing lost. All 12 workers were up within 44 seconds and 21 seconds.
-- **Fixed version, short time left:** 24 out of 24.
-- **Old version, same short-time case:** stopped at 12 out of 24 after 6 out-of-time ends.
-- **Fixed version, 3 workers dropped:** it lowered and restored the count correctly. But the run stopped at 19 out of 24, apparently from a test-only setting, so I've started a rerun of just that round, due in about 10 minutes.
-- **First generation:** 12 out of 12 twice, with 4 running at once.
+I left two things as they are:
+- **Next-round count after drops:** after the three-drop test, the next round would start at 11 rather than 12. It should climb back by one with each finished sheet.
+- **The worker-start stop:** when a crashed worker leaves its lock behind, a check on the next worker's start time can still halt the pool. The real limit is 60 seconds, and I haven't changed that rule.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
