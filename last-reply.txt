@@ -1,11 +1,11 @@
-刻: 2026-12-31 16:33:45
+刻: 2026-12-31 16:35:59
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-I'm not doing either thing the watcher asked for yet:
-- **Pushing the 1250 fix:** that waits for the long tests, which are still running, and for a check of their results. Pushing now would put untested code on main.
-- **A helper for 1244:** it's still waiting on your token scope, so a helper can't move it.
+The watcher asked for two helpers, to survey which files 1247 and 1244 touch. I didn't start them, and logged the reason in the stop log:
+- **1247:** it's waiting on you to move `stable`, which still points at c53acc71e.
+- **1244:** it's waiting on the token's workflow scope, and its survey already ran at 15:09 and found no files.
 
-The wait for the test run is registered, so I'll pick 1250 up again as soon as the tests finish, expected around 16:45. Nothing for 1250 is on main yet.
+A new survey wouldn't move either of them, and the machine is busy with the 1250 tests. Those tests should finish around 16:45, and I'll go on with 1250 from there.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
