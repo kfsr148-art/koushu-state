@@ -1,9 +1,7 @@
-刻: 2026-12-31 14:48:01
+刻: 2026-12-31 14:48:53
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I closed the watcher's latest "start the next queued frame" reminder without starting anything. The only frames waiting are 1244 and 1247, and both need you, so there's nothing a helper can take on.
-
-The second check on the 1246 card is still running, and I'll post the card when it comes back. The inbox is empty.
+I closed an inbox line about the first 1246 check. I'd already handled that one: the card is fixed, and a second check is running. The 1246 card goes up once that check comes back. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
