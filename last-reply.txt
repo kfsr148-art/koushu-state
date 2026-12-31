@@ -1,14 +1,9 @@
-刻: 2026-12-31 09:11:28
+刻: 2026-12-31 09:15:39
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-I took 枠 1246 (dig six new words until each is exhausted) and started the first one. The worktree dig is running on the cloud as run 52867919544, and the cloud wait is registered, so I'll be woken when it finishes.
+As the watcher asked, I've started a helper (sonnet) to list which files 枠 1246's remaining steps will touch. It only reads and writes nothing.
 
-- **The other five:** handoff, idle, deadlock, stale and overconfident. Each goes on the waiting list's dig-chain line and starts only after the one before it finishes, because the frame says not to stack them. The remaining-digs counter reads 5, with about 47 minutes per dig.
-- **Done means:** the frame's own test is seeing the worktree dig bring in new items. That run has only just started.
-- **Before starting:** I checked that no other dig was running; the last finished at 06:55 JST.
-- **A slip:** my first attempt to register the wait failed because I left out the commit id. I fixed it, and nothing else was affected.
-
-The inbox is empty.
+The worktree dig (run 52867919544) is still running on the cloud. The other five words wait on the dig-chain line and start one at a time after it. The inbox is empty.
 
 Still waiting on you:
 - **枠 1244:** type `! gh auth refresh -h github.com -s workflow`.
