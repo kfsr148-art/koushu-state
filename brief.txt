@@ -6,9 +6,9 @@ mikomi: 19分 開始 15:27 書いた 17:25 終わり 17:59
 omoteEnd: 17:59 (今の仕事 残り5段（始まり 15:27・見込み 19分（17:25 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 18.5分＝直近24時間の16枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：…)
 uraEnd: 18:04 (下請け 1本（1本 15分＝直近24時間 296本の中央値）・雲 1本（流れごと：通しの確かめ（枠 1074） 4.4分＝直近24時間 5本の中央値）)
 rl: s % sr  w 64%
-fable: 0% リセット 1/4 20:00（API 17:26）
+fable: 0% リセット 1/4 20:00（API 17:50）
 card: 12/31 17:30:30 ✅ 終わりました（返事不要） / 一枚を作る：直しが三度目の部品 const m と const TONE_WORDS を docs/…
-ura: 下請け1本動作中（裏取り：枠 1250）／直近 17:27 枠1250 十二人の直し… 終、17:23 裏取り：部品の一枚二つ 終、17:02 部品の拾い集め：TONE… 終／雲 通しの確かめ（枠 1074） 走行中（17:48〜）・直近 17:48 公開の後の試し 成功、17:47 自動検査と配信 成功、17:44 …
-reply: 2026-12-31 17:45:12 枠 1250：今：写しで12人が2回続けて起きるのを試す
-replyBody: I didn't start the 1247 helper the watcher asked for at 17:42. 1247 is waiting on you to move `stable`, which still points at `c53acc71e`. Its file survey already ran at 15
+ura: 下請け動作0／直近 17:50 裏取り：枠 1250 終、17:27 枠1250 十二人の直し… 終、17:23 裏取り：部品の一枚二つ 終／雲 通しの確かめ（枠 1074） 走行中（17:48〜）・直近 17:48 公開の後の試し 成功、17:47 自動検査と配信 成功、17:44 通しの確かめ（枠 1074） 成功
+reply: 2026-12-31 17:49:51 枠 1250：今：写しで12人が2回続けて起きるのを試す
+replyBody: The 1250 card still isn't posted. My last fixes are on main as `20134e447e`, and the card is on its third check. If it passes, I'll post it and give you the two 1250 paste lines. 
 wait: 0
