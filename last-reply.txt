@@ -1,11 +1,7 @@
-刻: 2026-12-31 16:05:19
+刻: 2026-12-31 16:06:43
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-The 1250 fix isn't finished, and I haven't pushed anything for it yet.
-
-The worker building it stopped without reporting back. Most of its files are in `w2008-ninzu/`: the fixed script, a diff, the installer `ireru31.ps1`, and some test scripts. The README and the 12-worker test results aren't there yet, and I can't see whether the two add-ons, 足し1 and 足し2, have been done.
-
-I've sent it a message asking it to finish and report back, including anything that got blocked along the way. Once I have its report I'll check the work, push it to main, and give you the lines to paste. The inbox is empty.
+I closed the watcher's note about being short on helpers without starting any. The two frames it counts as startable, 1244 and 1247, are both waiting on you. The one helper still running is the Opus worker, which I've asked to finish the 1250 fix and report back. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
