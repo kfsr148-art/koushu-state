@@ -1,9 +1,9 @@
-刻: 2026-12-31 11:26:49
+刻: 2026-12-31 11:33:34
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The handoff dig for 1246 finished successfully, so I started the next one, idle, on the cloud. Its wait is registered with an expected finish around 12:15. Three digs remain after it: deadlock, stale and overconfident. I'm still running them one at a time.
+The watcher asked me to retry 1244. I checked first: the token still has only `gist`, `read:org` and `repo`, with no `workflow` scope. Nothing can move without it, so I closed the line without retrying.
 
-1248 is closed and the inbox is empty.
+The idle dig for 1246 is still running on the cloud. The inbox is empty.
 
 `stable` still points at c53acc71e. To move it to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
