@@ -1,17 +1,19 @@
-刻: 2026-12-31 17:25:36
+刻: 2026-12-31 17:29:35
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-The sheets card is posted. It covers two short explainer sheets in `docs/buhin/`, for the two parts the hotspot tool flagged as fixed three times. They're on main as of `fae0c05697`, and the card passed its third check.
+The 1250 card still isn't posted: the worker's fixes are on main as `baa17ce469`, and the card is now on its second check.
 
-1250 is back as the current job, but its card failed its check, so it isn't posted. The worker is now fixing four things:
-- **Stale README text:** the README still describes the first drop-three-workers run, which stopped at 19 of 24, instead of the rerun, which finished 24 of 24. Some fingerprints and commit ids are out of date too.
-- **Round C count:** the card says round C finished 24 of 24, but its results line records 21 done, from before the test script was fixed. The worker will re-read it from the test folder or record the real figures.
-- **Spec items 1 and 4:** the second generation's per-round table and the list of stale workspace locks to ask you about. I'd said the 30-minute count would bring them back, and it won't.
-- **Per-round count after install:** the spec asks for one, and nothing produces it.
+The four fixes:
+- **Drop-three run:** the README now records the 16:54 rerun, which finished 24 of 24. The first run, which stopped at 19 of 24, stays as one line with its reason.
+- **Stale values:** the old fingerprints and commit ids in both READMEs now match what's on main.
+- **Round C:** the results file keeps two lines and says which is which. One records 21 done, from before the test script was fixed; the re-read records 24 of 24.
+- **Not built yet:** the README now lists three things, to be done in a separate task after you install: the second generation's per-round table, the stale-lock list to ask you about, and a count each round.
 
-Building items 1 and 4 and the per-round count only makes sense after you install on the second generation. So rather than build them now, I'm listing them in the README and adding them to the card as remaining, five items in all.
+The card lists five remaining items:
+- **1 and 2, yours:** the two paste lines, one for the second generation and one for the first.
+- **3 to 5:** those three post-install items.
 
-Once the worker is done I'll commit, push, have the card checked again and post it, then give you the two 1250 paste lines.
+Once the check passes, I'll post the card and give you the two paste lines here.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
