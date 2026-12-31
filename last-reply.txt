@@ -1,23 +1,7 @@
-刻: 2026-12-31 12:28:30
+刻: 2026-12-31 12:29:26
 件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-My fix for the "1246 is late" warning didn't hold up to its check. I've corrected the explanation and the fix, and the second check is running now.
-
-What actually happened:
-- **Where the 14 came from:** 1246 started with a 35-minute estimate. An 11:26 resume recalculated it to 14 with a formula that doesn't count the cloud digs.
-- **Why the alarm fired:** the watcher stays quiet while a cloud wait is registered. The alarm landed in a 27-second gap between closing the idle dig's wait (12:15:04) and registering deadlock's (12:15:31).
-
-I reproduced the problem: a plain resume of 1246 puts the estimate back to 14.
-
-The fix has two parts:
-- **`step-kumo --mikomi`:** this new option can now correct the estimate while the step stays on the cloud.
-- **`--mikomi-why` on resume:** resuming with it keeps the estimate. I tested it, and 1246's 170 minutes stayed.
-
-The 170 is my rough guess at about 50 minutes per dig, not a measurement.
-
-The gap problem is only partly fixed. Any resume without `--mikomi-why` will still put the estimate back to 14. That includes the watcher's own retry nudges, which don't pass it.
-
-The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
+I've updated the fix-up frame's step list: the fix step is marked done, and the re-check step now points to the second check, which is still running. The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
