@@ -1,9 +1,9 @@
-刻: 2026-12-31 17:45:12
+刻: 2026-12-31 17:49:51
 件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-I didn't start the 1247 helper the watcher asked for at 17:42. 1247 is waiting on you to move `stable`, which still points at `c53acc71e`. Its file survey already ran at 15:09, so another one wouldn't move it. I've logged that as the reason.
+The 1250 card still isn't posted. My last fixes are on main as `20134e447e`, and the card is on its third check. If it passes, I'll post it and give you the two 1250 paste lines.
 
-The 1250 push is still running detached, and I'm waiting on it before the card's third check.
+I closed the watcher's 17:48 request for a 1247 helper, for the same reason as before: 1247 is waiting on you.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
