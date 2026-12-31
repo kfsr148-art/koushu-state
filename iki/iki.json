@@ -1,31 +1,31 @@
 {
-    "t":  "2027-01-01T02:46:57+09:00",
-    "free_mb":  7400,
+    "t":  "2027-01-01T02:56:54+09:00",
+    "free_mb":  8051,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6912,
     "paper":  null,
-    "last_skip":  "2027-01-01 02:46:41 [s8] gh read shigoto/2038-ao-saki.md begin (cut after 240 s)",
+    "last_skip":  "2027-01-01 02:55:46 [s1] gh read shigoto/2045-kako-kesu.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 02:46:37 [s3] gh sha kekka/2042-kako-hashi-1.md done (exit 1)",
-                     "2027-01-01 02:46:37 [s3] gh sha kekka/2042-kako-hashi-1.md fell: exit 1, free 7454MB, err: gh: Not Found (HTTP 404)",
-                     "2027-01-01 02:46:37 [s3] gh put kekka/2042-kako-hashi-1.md begin (cut after 240 s)",
-                     "2027-01-01 02:46:39 [s8] free-mem 7511MB (line here 540)",
-                     "2027-01-01 02:46:41 [s8] gh read shigoto/2038-ao-saki.md begin (cut after 240 s)"
+                     "2027-01-01 02:55:54 [s1] w1984: 2045-kako-kesu.md waits for paper 2043 (tochuu): looked past",
+                     "2027-01-01 02:55:54 [s1] claim helper said no 2045-kako-kesu.md (try 1): given back",
+                     "2027-01-01 02:55:59 pool: worker 1 ended: none  (0.46 min, exit 0)",
+                     "2027-01-01 02:55:59 pool: worker 1 found no paper: no new worker until the lists are read again",
+                     "2027-01-01 02:56:50 pool: kakari nobasu (alive stamp, 2 running) iki 1798739808"
                  ],
     "rc":  {
                "name":  "taba-38",
                "pid":  8472,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  7,
-    "matsu":  8,
+    "claude_n":  6,
+    "matsu":  4,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  896,
-                  "last_run_sw_s":  896
+                  "last_run_wall_s":  27,
+                  "last_run_sw_s":  27
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  13753,
-    "lap":  "mem=1242 loop=1331 tail=1998 lock=2015 log=2197 rc=13753",
+    "ms":  2538,
+    "lap":  "mem=499 loop=547 tail=693 lock=700 log=742 rc=2538",
     "win_busy":  true,
-    "win_at":  1798739208,
+    "win_at":  1798739795,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 7 worker(s) running)",
-                     "floor":  "last heiretsu row is 4414 s old (over 1800 s)"
+                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
+                     "floor":  "last heiretsu row is 5012 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798739097,
+                 "ichi":  1798739681,
                  "san":  1798737311
              },
     "kami_matsu":  {
@@ -60,28 +60,38 @@
                        "2038-ao-saki.md":  {
                                                "why":  "tochuu",
                                                "n":  "2037",
-                                               "at":  1798739212,
+                                               "at":  1798739743,
                                                "tochuu":  [
                                                               "2037-sukima.md"
                                                           ]
-                                           }
+                                           },
+                       "2045-kako-kesu.md":  {
+                                                 "why":  "tochuu",
+                                                 "n":  "2043",
+                                                 "at":  1798739753,
+                                                 "tochuu":  [
+                                                                "2043-kako-hashi-2.md"
+                                                            ]
+                                             }
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-01T02:30:54",
-                    "ms":  206757,
+                    "at":  "2027-01-01T02:49:48",
+                    "ms":  169865,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
                                  "saikaku":  2,
-                                 "akashi":  0,
+                                 "akashi":  1,
                                  "kimari":  0,
-                                 "nokori":  1
+                                 "nokori":  2
                              },
                     "shirase":  [
                                     "12-31 17:50 saikaku 崩れ：2003-ichi-hitotsu.md（2026-12-31 15:00 済み）の確かめ「git grep -c a393c951289662a7742f3f87bd46b34fec610d91bfb18213f79c28b9be2",
                                     "12-31 19:58 nokori 作業場の残り 278 件（前 274 件・新しく 4 件：途中の紙 2・窓 2）",
-                                    "01-01 01:41 saikaku 崩れ：2035-saiki-shinakatta.md（2027-01-01 01:09 済み）の確かめ「git grep -n StillMin HEAD -- w2025-saiki/nidaime-jibun-saiki.ps1」が "
+                                    "01-01 01:41 saikaku 崩れ：2035-saiki-shinakatta.md（2027-01-01 01:09 済み）の確かめ「git grep -n StillMin HEAD -- w2025-saiki/nidaime-jibun-saiki.ps1」が ",
+                                    "01-01 02:45 akashi kake=nani",
+                                    "01-01 02:49 nokori 作業場の残り 206 件（前 7 件・新しく 199 件：窓 199）"
                                 ]
                 }
 }
