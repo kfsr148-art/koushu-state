@@ -1,7 +1,20 @@
-刻: 2026-12-31 15:24:50
-件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
+刻: 2026-12-31 15:32:21
+件名: 枠 1250：二代目の働き手が12人まで続けて起きるように直す
 
-I closed another watcher reminder to start a helper for 1244 or 1247. Both are still waiting on you, so a helper can't move them, and I didn't start one. The inbox is empty.
+I've started 枠 1250, which centered on the bridge, a new frame about why the second generation never gets past about three workers. The spec on `nidaime` pins down two causes in the worker script:
+- **New workers stop early:** a worker won't take a sheet unless twice the usual sheet length still fits in the current 70-minute round. That means new sheets only get picked up in roughly the first 12 minutes of each round.
+- **One stop halts everything:** when any worker ends for lack of time, the script stops starting new workers until the last running one finishes. At 15:22 the second generation had 21 sheets waiting, about 6.7 GB free, and only one worker running.
+
+An Opus worker is now writing the fix:
+- each worker gets its own 70 minutes;
+- running out of time no longer stops the others;
+- after a drop, workers come back one at a time.
+
+It's also writing the installer, `ireru31.ps1`, and a test with fake workers: 12 at once, twice, plus a run that drops three and checks they recover. When it's done I'll check it, push it to main, and give you the line to paste. The fix is meant to go in during the 17:00–18:00 window.
+
+The frame also asks me to apply the same fix to `w2002-ichi/ato/nidaime-shigoto.ps1`. That folder isn't on main yet, and sheet 2002 is still waiting in the second generation's queue, so for now the fix goes only into the new `w2008-ninzu/` folder.
+
+I also can't see the second generation's local logs from this machine. The cause is worked out from its status file and the script itself.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
