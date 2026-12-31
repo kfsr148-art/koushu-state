@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T10:28:38+09:00",
-    "free_mb":  6776,
+    "t":  "2026-12-31T10:33:41+09:00",
+    "free_mb":  6541,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 10:28:24 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 10:32:27 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 10:28:24 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-31 10:28:24 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 10:28:26 gh list kekka done (exit 0)",
-                     "2026-12-31 10:28:28 pool: listed again, 0 waiting",
-                     "2026-12-31 10:28:34 pool: kakari nobasu (alive stamp, 2 running) iki 1798680512"
+                     "2026-12-31 10:32:27 gh tree nidaime (for kekka) done (exit 0)",
+                     "2026-12-31 10:32:27 gh list kekka begin (cut after 240 s)",
+                     "2026-12-31 10:32:28 gh list kekka done (exit 0)",
+                     "2026-12-31 10:32:30 pool: listed again, 0 waiting",
+                     "2026-12-31 10:33:35 pool: kakari nobasu (alive stamp, 2 running) iki 1798680814"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -35,21 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2501,
-    "lap":  "mem=476 loop=518 tail=650 lock=657 log=701 rc=2501",
+    "ms":  3901,
+    "lap":  "mem=692 loop=758 tail=991 lock=1001 log=1072 rc=3901",
     "win_busy":  true,
-    "win_at":  1798680516,
+    "win_at":  1798680817,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)"
+                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
+                     "floor":  "last heiretsu row is 1977 s old (over 1800 s)"
                  },
-    "floor":  {
-                  "floor":  2,
-                  "run":  9,
-                  "m":  2
-              },
     "mita":  {
-                 "ichi":  1798680463,
+                 "ichi":  1798680770,
                  "san":  1798679109
              }
 }
