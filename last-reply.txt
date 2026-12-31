@@ -1,11 +1,9 @@
-刻: 2026-12-31 16:47:11
+刻: 2026-12-31 16:49:21
 件名: 一枚を作る：直しが三度目の部品 const m と const TONE_WORDS を docs/buhin/ に
 
-I closed two more watcher nudges without acting on them:
-- **1250 not moving:** its next step is waiting on the worker's fix for the test bug, which is still in progress.
-- **Too few helpers:** three are running: the 1250 worker and the two Sonnet collectors. The only other frames it counts as startable, 1244 and 1247, are waiting on you.
+I closed another reminder to start a helper for 1244 or 1247. Both are waiting on you, so a helper couldn't move them.
 
-The inbox is empty.
+Three helpers are still running: the worker fixing the 1250 test bug, and two Sonnet collectors gathering history for the component sheets. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
