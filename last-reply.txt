@@ -1,9 +1,16 @@
-刻: 2026-12-31 11:00:07
+刻: 2026-12-31 11:04:37
 件名: 枠 1248 足し1：掘りの雲待ちの間に、預けの三つへ手を付ける
 
-The watcher asked me to retry 1248's push. I closed that line without retrying, because the same rebase-and-push has already failed twice in the same way.
+The second check on the 1248 足し1 card also failed. It found one way to push that I hadn't tried, so I'm trying it now instead of writing "stopped".
 
-The 1248 足し1 card, now being checked a second time, records why: the watcher's live files keep the working copy dirty. It also records the recommended fix, which is to change `push-mine`'s rebase step.
+**The new try:** merge origin/main through `git-heavy.sh`, then push with `push-mine`.
+
+- **Why a merge might work:** unlike a rebase, it doesn't need a clean working copy, as long as the incoming changes don't touch the watcher's files.
+- **Precedent:** the repo's history shows 32 earlier merges done this way.
+- **Now:** it's running detached, and the wait is registered for about 11:25. `kumo-set` worked this time.
+- **If it fails:** I'll record the reason and write the card as stopped.
+
+The card stays on hold until then. This was the second failed check of three; a third would stop the job.
 
 The handoff dig is still running on the cloud. The inbox is empty.
 
