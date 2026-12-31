@@ -1,10 +1,10 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2026-12-31 09:03:14（札や枠が動くたびに作り直す）
+書いた刻：2026-12-31 09:07:44（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
-枠 1246 — 台帳に受けた橋の枠の最大は 枠 1245
+枠 1247 — 台帳に受けた橋の枠の最大は 枠 1246
 
 ## ② 待っている枠と各々の段
 
@@ -23,11 +23,17 @@
 - 枠 965：枠 965（12-22 12:5x センコ）：棚は採用だけを見せ、空になる「置き場」の釦を案を開く釦に作り替える／台帳：棚へ：koushu-ops#132（枠 976 の 04:00 の棚戻し：04:
 - 枠 967：枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す【急ぎ】／台帳：棚へ：koushu-ops#125（本人の言葉 12-23 00:3x：967 
 - 枠 1244：枠 1244（12-31 07:54 センコ）：片付けを月2回、自分で回る形で置く／台帳：未了：受領
+- 枠 1246：枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す／台帳：未了：受領
 
-今の仕事：枠 1245：一代目に、四人で働く形を入れる（段 7/7）
+今の仕事：枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す（段 0/4）
+  [ ] 掘りの鎖に6本を積む
+  [ ] worktree の掘りが起きて新しい物が入ったのを見る
+  [ ] 6本の掘りと読む紙
+  [ ] 札
 
-全部の枠：2 本・残りの段 2（決 0・雲 1）
+全部の枠：3 本・残りの段 6（決 0・雲 1）
 - 2026-12-31 07:52:49 枠 1244：片付けを月2回、自分で回る形で置く（窓・並び・残り 2／決 0／雲 1／全 5）
+- 2026-12-31 09:06:38 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す（窓・並び・残り 4／決 0／雲 0／全 4）
 
 預けた仕事 5 件：
 - 枠 1244：片付けを月2回、自分で回る形で置く（残りの段 3）
@@ -42,7 +48,7 @@
 
 ## ④ senko 枝のファイルの今の sha（git の blob）
 
-- senko/bell.txt：fe2e9bc08af6
+- senko/bell.txt：23def01ba750
 - senko/snap-ask.txt：567a7b0da938
 - senko/shelf-in.md：8c7e0ec59fe6
 
@@ -86,11 +92,11 @@
 - #398 棚：掘り出しの案：obieda279/ultracost：Cut Claude Code dynamic-workflo［棚-案・棚-控え］
 - #399 棚：掘り出しの案：deepaksinghcs14/deadeye-cc：Claude Code plugin that ［棚-案・棚-控え］
 - #400 棚：掘り出しの案：Claude Code PreToolUse Hook: 80 of 91 Secret Blocks［棚-案］
-- #401 棚：掘り出しの案：nordsym/skillsync：Keep AI agent skill files in sync［棚-案］
+- #401 棚：掘り出しの案：nordsym/skillsync：Keep AI agent skill files in sync［棚-案・棚-控え］
 - #402 棚：掘り出しの案：AgusRdz/keel：Claude Code plugin to calibrate code r［棚-案］
 - #403 棚：掘り出しの案：LZBiala/skill-tripwire：A fail-closed scanner for po［棚-案］
-- #404 棚：掘り出しの案：PSthelyBlog/intent_contract：Claude Code plugin: int［棚-案］
-- #405 棚：掘り出しの案：cognitive-fab/star-mem-plugin：A Claude Code plugin ［棚-案］
+- #404 棚：掘り出しの案：PSthelyBlog/intent_contract：Claude Code plugin: int［棚-案・棚-控え］
+- #405 棚：掘り出しの案：cognitive-fab/star-mem-plugin：A Claude Code plugin ［棚-案・棚-控え］
 - #406 棚：掘り出しの案：Human-Frontier-Labs-Inc/HFL-4d：HFL-4d: classify-agg［棚-案］
 - #407 棚：掘り出しの案：commt/think2spec：Turn plain prompts into structured［棚-案］
 - #408 棚：掘り出しの案：Feyerabend/precize：An audit record where agents sto［棚-案］
