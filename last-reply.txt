@@ -1,9 +1,7 @@
-刻: 2026-12-31 09:00:37
+刻: 2026-12-31 09:01:37
 件名: 枠 1245：一代目に、四人で働く形を入れる
 
-The card for 枠 1245 failed its first check, so it isn't out yet. The second check is running now.
-
-What failed was one line of mine. To explain why this machine's files differ from the README, I named the `push-mine.ps1` from a 12-30 backup commit. But the file here already holds a 12-31 fix made after that commit. I've reworded the line to point at that fix in lines 55–57 instead. The checker passed everything else: the stop was correct, and nothing was copied, placed, run or scheduled.
+Nothing has been installed for 枠 1245, and nothing will be: the frame says not to install if any fingerprint differs, and one does. Its last three steps (install, watch 一代目 finish a sheet, write the card) are now marked as waiting on the second check, which is still running. The inbox is empty.
 
 Still waiting on you:
 - **枠 1244:** type `! gh auth refresh -h github.com -s workflow`.
