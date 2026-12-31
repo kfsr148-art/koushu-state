@@ -1,35 +1,35 @@
 # 一緒に変わる組（センコ用・数えて知らせるだけ）
 
-書いた刻：2026-12-31 04:40（日本時間）
-見る範囲：直近90日の commit 619 件・ファイル 16 本
+書いた刻：2026-12-31 15:38（日本時間）
+見る範囲：直近90日の commit 623 件・ファイル 16 本
 読み方：「A を直した commit の何割で B も直されたか」。5回以上直された A で7割以上の組だけ並べる。
 
 ## いつも一緒に変わる組（A→B・割合・A の直しの数）
 
 - panel-ver.txt → panel.html｜100%（269／269）
-- ver.txt → koushu-handan.html｜100%（209／209）
+- ver.txt → koushu-handan.html｜100%（211／211）
 - panel-core.js → panel-ver.txt｜100%（204／204）
 - panel-core.js → panel.html｜100%（204／204）
-- serifu.txt → koushu-handan.html｜99%（183／184）
-- serifu-adv.txt → serifu.txt｜98%（181／184）
-- serifu.txt → serifu-adv.txt｜98%（181／184）
-- serifu-adv.txt → koushu-handan.html｜98%（180／184）
-- serifu.txt → ver.txt｜97%（179／184）
-- koushu-handan.html → ver.txt｜97%（209／216）
+- serifu.txt → koushu-handan.html｜99%（185／186）
+- serifu-adv.txt → serifu.txt｜98%（183／186）
+- serifu.txt → serifu-adv.txt｜98%（183／186）
+- serifu-adv.txt → koushu-handan.html｜98%（182／186）
+- serifu.txt → ver.txt｜97%（181／186）
+- koushu-handan.html → ver.txt｜97%（211／218）
 - panel.html → panel-ver.txt｜96%（269／281）
-- serifu-adv.txt → ver.txt｜96%（176／184）
+- serifu-adv.txt → ver.txt｜96%（178／186）
 - panel-core.js → panel-check.js｜88%（179／204）
+- advice-tone-core.js → koushu-handan.html｜87%（47／54）
 - panel-check.js → panel.html｜87%（218／251）
-- advice-tone-core.js → koushu-handan.html｜87%（46／53）
-- ver.txt → serifu.txt｜86%（179／209）
+- ver.txt → serifu.txt｜86%（181／211）
 - panel-check.js → panel-ver.txt｜85%（214／251）
-- koushu-handan.html → serifu.txt｜85%（183／216）
-- ver.txt → serifu-adv.txt｜84%（176／209）
-- koushu-handan.html → serifu-adv.txt｜83%（180／216）
-- advice-tone-core.js → serifu-adv.txt｜81%（43／53）
-- advice-tone-core.js → serifu.txt｜81%（43／53）
+- koushu-handan.html → serifu.txt｜85%（185／218）
+- ver.txt → serifu-adv.txt｜84%（178／211）
+- koushu-handan.html → serifu-adv.txt｜83%（182／218）
+- advice-tone-core.js → serifu-adv.txt｜81%（44／54）
+- advice-tone-core.js → serifu.txt｜81%（44／54）
+- advice-tone-core.js → ver.txt｜80%（43／54）
 - panel-ver.txt → panel-check.js｜80%（214／269）
-- advice-tone-core.js → ver.txt｜79%（42／53）
 - panel.html → panel-check.js｜78%（218／281）
 - panel-ver.txt → panel-core.js｜76%（204／269）
 - panel.html → panel-core.js｜73%（204／281）
