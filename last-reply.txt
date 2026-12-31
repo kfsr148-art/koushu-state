@@ -1,9 +1,7 @@
-刻: 2026-12-31 15:02:24
+刻: 2026-12-31 15:06:33
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The watcher asked me to start a helper to survey which files 1244 touches. I didn't start it. A Sonnet helper already did that survey earlier today, and 1244 is blocked on the token's workflow scope, which only you can add. I logged the reason in the stop log.
-
-Every frame is now waiting on you or on the second generation. The inbox is empty.
+The watcher had asked for this survey twice, so I've started a read-only helper to list which files 1244 touches. That should stop the repeated reminders. It won't move 1244 forward, because 1244 still needs the workflow scope on the token, and only you can add that. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
