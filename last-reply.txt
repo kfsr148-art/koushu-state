@@ -1,7 +1,7 @@
-刻: 2026-12-31 15:36:31
+刻: 2026-12-31 15:37:50
 件名: 枠 1250：二代目の働き手が12人まで続けて起きるように直す
 
-The watcher flagged that only 1 helper is running, below its floor of 8. I closed that line without starting more. The two frames it counts as startable are waiting on you: 1216 on the lock files and 1244 on the token scope. The one helper running is the Opus worker building the 1250 fix. The inbox is empty.
+The watcher prompted me again to start a helper for 1244 or 1247. I closed it, because both frames are waiting on you and a helper can't move either one. The Opus worker is still building the 1250 fix. The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
