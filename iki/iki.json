@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T15:30:08+09:00",
-    "free_mb":  6751,
+    "t":  "2026-12-31T15:35:10+09:00",
+    "free_mb":  6781,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 15:25:07 [naka] gh put iki/iki.json begin (cut after 15 s)",
+    "last_skip":  "2026-12-31 15:30:10 [naka] gh put iki/iki.json begin (cut after 15 s)",
     "log_tail":  [
-                     "2026-12-31 15:25:08 [naka] gh put iki/iki.json done (exit 0)",
-                     "2026-12-31 15:25:08 [naka] put iki/iki.json",
-                     "2026-12-31 15:25:09 [naka] iki naka: sheet 3466 ms, put 2445 ms (1 running, 21 waiting)",
-                     "2026-12-31 15:25:11 pool: iki naka ended in 9 s (exit 0)",
-                     "2026-12-31 15:30:03 pool: kakari nobasu (alive stamp, 1 running) iki 1798698602"
+                     "2026-12-31 15:30:11 [naka] gh put iki/iki.json done (exit 0)",
+                     "2026-12-31 15:30:12 [naka] put iki/iki.json",
+                     "2026-12-31 15:30:12 [naka] iki naka: sheet 3668 ms, put 2868 ms (1 running, 21 waiting)",
+                     "2026-12-31 15:30:13 pool: iki naka ended in 9 s (exit 0)",
+                     "2026-12-31 15:35:05 pool: kakari nobasu (alive stamp, 1 running) iki 1798698903"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3313,
-    "lap":  "mem=684 loop=735 tail=883 lock=890 log=935 rc=3313",
+    "ms":  3475,
+    "lap":  "mem=805 loop=874 tail=1050 lock=1058 log=1139 rc=3475",
     "win_busy":  true,
-    "win_at":  1798698604,
+    "win_at":  1798698910,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
-                     "floor":  "last heiretsu row is 1935 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 2237 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798698536,
+                 "ichi":  1798698746,
                  "san":  1798697110
              }
 }
