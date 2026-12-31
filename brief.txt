@@ -4,11 +4,11 @@ subj: 枠 1253：見張りに触らない直しは、本人に貼らせず台が
 sNow:  (1/1)
 mikomi: 10分 開始 12/31 22:38 書いた 00:19 終わり 00:29
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 28.1分＝直近24時間の12枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 228本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 229本の中央値）・雲 0本)
 rl: s % sr  w 68%
 fable: 0% リセット 1/4 20:00（API 00:26）
 card: 01/01 00:30:33 🪟 止まっとるかも：枠 1253：見張りに触ら… / 止まっとるかも：枠 1253：見張りに触らない直しは、本人に貼らせず台が自分で入れる・始まり 22:…
 ura: 下請け動作0／直近 00:17 枠1251 足し2・3 … 終、00:07 枠1251 足し2・3 … 終、12/31 23:46 枠1251 足し2・3 … 終／雲 走り0・直近 00:30 通しの確かめ（枠 1074） 成功、00:27 公開の後の試し 成功、00:24 通しの確かめ（枠 1074） 成功
-reply: 2027-01-01 00:24:54 枠 1253：見張りに触らない直しは、本人に貼らせず台が自分で入れる
-replyBody: The push is still running. Once it finishes, I'll confirm the report is on GitHub and write the result into the report.
+reply: 2027-01-01 00:37:35 枠 1253：見張りに触らない直しは、本人に貼らせず台が自分で入れる
+replyBody: I'm trying the push a second time. The first attempt stopped with exit 8; this time I timed it to run right after the watcher's write. That command is still running, so I'll check once it finishes.
 wait: 0
