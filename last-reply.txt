@@ -1,15 +1,27 @@
-刻: 2026-12-31 14:27:39
-件名: 枠 1249：四人で働く形の、一代目の台本四つを入れる
+刻: 2026-12-31 14:40:14
+件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The first check on the 1249 card failed, and it was right. I had written the command you'd paste three different ways, and the waiting-list version was PowerShell syntax, which won't run from this window's `!` prompt.
+The dig part of 1246 is finished: all six words were dug to the end, one at a time. There are now 20 reading sheets for the second generation on `nidaime` under `shigoto/`. The 1246 card isn't posted yet; it goes up once its check, running now, comes back.
 
-What I fixed:
-- **One command everywhere:** the card, the waiting list and the stop log now all show the same bash-friendly command. It downloads the installer from GitHub at commit 00e571d5c and runs it.
-- **Same file:** GitHub's copy hashes to f1bc11fc, the same as the copy I read in full.
-- **The exact refusal:** the card now quotes the blocked command and the refusal message word for word.
-- **A third remaining item:** first-generation workers won't actually run until the five worker scripts arrive on a separate sheet.
+**1246**
+- **What the digs found:** 8,861 new items in total:
 
-The second check is running now. The last 1246 dig, overconfident, is running on the cloud, expected around 14:45. The inbox is empty.
+  | Word | Items | Dropped by the first filter |
+  |---|---|---|
+  | worktree | 3,561 | 133 |
+  | handoff | 3,866 | 43 |
+  | idle | 837 | 43 |
+  | deadlock | 53 | 1 |
+  | stale | 543 | 5 |
+  | overconfident | 1 | 0 |
+
+- **How the sheets are cut:** each sheet covers about 500 items, the contents of one file from one dig. That gives 8 sheets each for worktree and handoff, 2 for idle, 1 for stale, and 1 for deadlock and overconfident together. My generator counted every item once, with nothing missing or doubled.
+- **Format:** I copied the template from frame 1194's sheets. The one-line meanings of the six words are my own reading, and each sheet says so.
+- **Not confirmed:** whether the second generation picks the sheets up and reads them. Twenty sheets may be more than it gets through in a day.
+
+**1249:** its card is on the bridge. Its job is stopped until you install the four scripts.
+
+The inbox is empty.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
