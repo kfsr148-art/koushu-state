@@ -4,11 +4,11 @@ subj: 異変：1246 の見込み 14分（掘り6本を数えていない）
 sNow:  (7/7)
 mikomi: 24分 開始 12:15 書いた 12:33 終わり 12:57
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 20.8分＝直近24時間の16枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: 13:01 (下請け 0本（1本 15分＝直近24時間 295本の中央値）・雲 1本（流れごと：掘り出し 45.6分＝直近24時間 5本の中央値）)
+uraEnd: 13:01 (下請け 0本（1本 15分＝直近24時間 296本の中央値）・雲 1本（流れごと：掘り出し 45.6分＝直近24時間 5本の中央値）)
 rl: s % sr  w 60%
 fable: 0% リセット 1/4 20:00（API 12:54）
 card: 12/31 12:07:26 🪟 止まっとるかも：雲の走りが 41 分たって… / 件名: 枠 1246：掘り idle（尽きるまで）
 ura: 下請け動作0／直近 12:54 書き物の見立て：枠124… 終、12:40 裏取り3：異変 1246… 終、12:32 裏取り2：異変 1246… 終／雲 掘り出し 走行中（12:15〜）・直近 12:40 通しの確かめ（枠 1074） 成功、12:34 公開の後の試し 成功、12:32 自動検査と配信 成功
-reply: 2026-12-31 12:54:46 異変：1246 の見込み 14分（掘り6本を数えていない）
-replyBody: The 1247 survey confirmed that `stable` hasn't moved, here or on GitHub: it still points at c53acc71e (v1516). Once it points at v1667, these places that still say v1516 need the new version: - CLAUDE
+reply: 2026-12-31 12:55:42 異変：1246 の見込み 14分（掘り6本を数えていない）
+replyBody: I closed the watcher's nudge to start more helpers. The only frames it could hand out, 1244 and 1247, both need your command first, so there's nothing for a helper to do. The deadlock dig for 1246 is 
 wait: 0
