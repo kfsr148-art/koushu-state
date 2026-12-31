@@ -1,7 +1,7 @@
-刻: 2026-12-31 11:36:34
+刻: 2026-12-31 11:51:29
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The watcher nudged me again to start helpers for 1244 and 1247. I closed the line without starting any. A helper can't do either one: 1244 needs the `workflow` scope on the token, and 1247 needs your `stable` command.
+The watcher asked for a helper to list which files 1244 touches, and its rule is to start one without second-guessing. It's read-only, so I started it. 1244 is still blocked on the token's missing `workflow` scope, though.
 
 The idle dig for 1246 is still running on the cloud. The inbox is empty.
 
