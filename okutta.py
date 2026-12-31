@@ -189,10 +189,16 @@ def betsu(t, hanashi):
         else: d.append(p)
     return ['別の話。今は言わない：' + p.strip()[:60] for p in d if BETSU.search(p.strip()) or not any(w in p for w in k)]
 KIKI = re.compile(r'(ニンニク|にんにく|普通)(で|に)(いい|する|入れて(も)?いい)[？?]|どの段(で|に)|段は(何|どれ)')
+JIKI = re.compile(r'(終わっ|済ん|空い|切れ|はけ|落ち着い)(て|た|だ|で|たら)?(ところ|所|から|後(に|で|、)|のを待)|(終わる|済む|空く|切れる|はける)まで|(まで|間は)(は)?(、)?(待つ|待って|やらない|しない|触らない|送らない)|(という|っていう)(決まり|決め)(だから|なので|で)|見てから(やる|送る|消す|始める)')
+def jikimari(t):   # 錠「自分の決まり」（1-1 02:12 本人・普通「俺の言ってないことを勝手に決めてさ、勝手に作ってんじゃねえよ」「そういうのを数値化して正確に入れて」）：待つ・後にする決まりは、同じ一文に本人の言葉「…」が無ければ、言わせない・守らせない
+    if '自分の決まり' in {x[1] for x in yomu(HAZUSHI)}: return []
+    return ['本人の言っていない決まり：' + x.strip()[:80] for x in re.split(r'(?<=[。\n])', t) if JIKI.search(x) and not re.search(r'「[^」]{4,}」', x) and not re.search(r'(てた|ていた|だった|外した|やめた|無くした|止まった|直した)[^。]*。?\s*$', x)]
 def henji(f, soudan=False, hanashi=''):
     # 錠「段」の聞き方：聞き返す言葉は「ニンニク入れますか？」に揃える（2026-12-29 15:52 本人「ニンニク入れますかに変えられる」）
     kk = KIKI.search(open(f, encoding='utf-8').read())
     if kk and '段' not in {x[1] for x in yomu(HAZUSHI)}: print('聞き方が違う：' + kk[0] + ' → ニンニク入れますか？'); print('出さない'); tome('段'); return 1
+    jk = jikimari(open(f, encoding='utf-8').read())
+    if jk: print('\n'.join(jk)); print('出さない'); tome('自分の決まり'); return 1
     bt = betsu(open(f, encoding='utf-8').read(), hanashi)
     if bt: print('\n'.join(bt)); print('出さない'); tome('別の話'); return 1
     # 錠「手の刻」の返事の側：「こちらで見る」「後で渡す」「出たら押して」と書いたのに、その一文か隣の文に刻が無ければ出さない（2026-12-29 本人「それちゃんと時間いった？」）
