@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 休憩中、、、。
 subj: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 sNow:  (4/4)
 mikomi: 170分 開始 09:06 書いた 14:32 終わり 17:22
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 18.5分＝直近24時間の18枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 296本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 297本の中央値）・雲 0本)
 rl: s % sr  w 61%
 fable: 0% リセット 1/4 20:00（API 15:02）
 card: 12/31 14:28:19 ✅ 終わりました（返事不要） / この間にまとまった知らせ 3本
 ura: 下請け動作0／直近 15:09 書き物の見立て：枠124… 終、14:50 裏取り2：枠1246 掘… 終、14:45 裏取り：枠1246 掘り… 終／雲 走り0・直近 15:03 通しの確かめ（枠 1074） 成功、14:59 公開の後の試し 成功、14:58 自動検査と配信 成功
-reply: 2026-12-31 15:09:59 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
-replyBody: The watcher is asking again to start a helper for 1244. I've checked it twice in the last 15 minutes: the token still has no workflow scope, and the helper found no files to work on. A third helper wo
+reply: 2026-12-31 15:10:40 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
+replyBody: I closed another "start a helper" reminder from the watcher without starting one. The two frames it counts as startable, 1244 and 1247, are both waiting on you, so a helper can't move either of them. 
 wait: 0
