@@ -4,11 +4,11 @@ subj: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足�
 sNow: 6本の掘りと読む紙 (2/4)
 mikomi: 14分 開始 09:06 書いた 11:26 終わり 12:15
 omoteEnd: 12:15 (今の仕事 残り2段（始まり 09:06・見込み 14分（11:26 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 16分＝直近24時間の15枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の…)
-uraEnd: 12:11 (下請け 1本（1本 15分＝直近24時間 280本の中央値）・雲 1本（流れごと：掘り出し 44.6分＝直近24時間 5本の中央値）)
+uraEnd: 12:11 (下請け 0本（1本 15分＝直近24時間 281本の中央値）・雲 1本（流れごと：掘り出し 44.6分＝直近24時間 5本の中央値）)
 rl: s % sr  w 59%
 fable: 0% リセット 1/4 20:00（API 11:52）
 card: 12/31 11:24:36 ✅ 終わりました（返事不要） / 枠 1248：一代目の今の台本を、四人の形を作る元として倉へ写す
-ura: 下請け1本動作中（書き物の見立て：枠1244）／直近 11:19 裏取り3：枠1248足し… 終、11:02 裏取り2：枠1248足し… 終、10:55 裏取り：枠1248足し1… 終／雲 掘り出し 順番待ち（11:26〜）・直近 11:30 通しの確かめ（枠 1074） 成功、11:26 公開の後の試し 成功、11:…
-reply: 2026-12-31 11:51:29 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
-replyBody: The watcher asked for a helper to list which files 1244 touches, and its rule is to start one without second-guessing. It's read-only, so I started it. 1244 is still blocked on the token's missing `wo
+ura: 下請け動作0／直近 11:53 書き物の見立て：枠124… 終、11:19 裏取り3：枠1248足し… 終、11:02 裏取り2：枠1248足し… 終／雲 掘り出し 順番待ち（11:26〜）・直近 11:30 通しの確かめ（枠 1074） 成功、11:26 公開の後の試し 成功、11:25 自動検査と配信 成功
+reply: 2026-12-31 11:54:19 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
+replyBody: The 1244 survey confirms the blocker: the cleanup workflow file can't be added to koushu-state's main until the token has the `workflow` scope. The second-generation setup (二代目) also stopped partway o
 wait: 0
