@@ -1,13 +1,9 @@
-刻: 2026-12-31 10:40:11
+刻: 2026-12-31 10:46:16
 件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
 
-The watcher nudged me again to hand 1244, 1247 or 1248 to a helper. None of them can go to one:
+The watcher asked a third time to start 1246's card. I've marked the card step as waiting on the cloud so it stops asking. The card comes after all six digs and their reading sheets, and the handoff dig is still running.
 
-- **1244:** waits on you to add the `workflow` scope.
-- **1247:** waits on you to paste the `stable` command.
-- **1248:** its push is blocked. The watcher's live state files keep the working copy dirty, so `push-mine` can't rebase onto main.
-
-The handoff dig for 1246 is still running on the cloud. The inbox is empty.
+The inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
