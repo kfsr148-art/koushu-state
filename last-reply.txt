@@ -1,15 +1,17 @@
-刻: 2026-12-31 17:23:12
-件名: 一枚を作る：直しが三度目の部品 const m と const TONE_WORDS を docs/buhin/ に
+刻: 2026-12-31 17:25:36
+件名: 枠 1250：今：写しで12人が2回続けて起きるのを試す
 
-Both cards are ready but neither is posted. Each is waiting on its checker:
-- **Sheets card:** the second check passed everything except one line count. I fixed that and it's on its third check, which only covers that one line.
-- **1250 card:** its first check is still running. It's checking the test numbers, the fix and the paste lines against the spec.
+The sheets card is posted. It covers two short explainer sheets in `docs/buhin/`, for the two parts the hotspot tool flagged as fixed three times. They're on main as of `fae0c05697`, and the card passed its third check.
 
-The 1250 fix is on main as `80931bebda`, and the paste lines with that commit filled in are in `017eab5d90`. GitHub serves both installers with the expected SHA256 values. The card isn't checked yet, so I'm not giving you the 1250 paste lines in this message.
+1250 is back as the current job, but its card failed its check, so it isn't posted. The worker is now fixing four things:
+- **Stale README text:** the README still describes the first drop-three-workers run, which stopped at 19 of 24, instead of the rerun, which finished 24 of 24. Some fingerprints and commit ids are out of date too.
+- **Round C count:** the card says round C finished 24 of 24, but its results line records 21 done, from before the test script was fixed. The worker will re-read it from the test folder or record the real figures.
+- **Spec items 1 and 4:** the second generation's per-round table and the list of stale workspace locks to ask you about. I'd said the 30-minute count would bring them back, and it won't.
+- **Per-round count after install:** the spec asks for one, and nothing produces it.
 
-The two explainer sheets in `docs/buhin/` are on main, fixed after the first check:
-- **`const m`:** the hotspot count only files the `ADV_TEXT` table under `const m`. The two tables below it are counted under their own neighbours' names, so I narrowed the sheet and linked the existing `ADV_W477` sheet.
-- **`TONE_WORDS`:** it now names the six scenes correctly.
+Building items 1 and 4 and the per-round count only makes sense after you install on the second generation. So rather than build them now, I'm listing them in the README and adding them to the card as remaining, five items in all.
+
+Once the worker is done I'll commit, push, have the card checked again and post it, then give you the two 1250 paste lines.
 
 To install the four 1249 scripts, paste:
 `! curl -sL -o ~/AppData/Local/Temp/ireru28.ps1 https://raw.githubusercontent.com/kfsr148-art/koushu-handan/00e571d5c/w1988-ichi/ireru28.ps1 && powershell -NoProfile -ExecutionPolicy Bypass -File ~/AppData/Local/Temp/ireru28.ps1 -Commit 00e571d5c`
