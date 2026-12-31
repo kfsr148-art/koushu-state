@@ -1,17 +1,17 @@
 {
-    "t":  "2026-12-31T18:15:01+09:00",
-    "free_mb":  6701,
+    "t":  "2026-12-31T18:20:18+09:00",
+    "free_mb":  6708,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6700,
     "paper":  null,
-    "last_skip":  "2026-12-31 18:13:39 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2026-12-31 18:19:44 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2026-12-31 18:13:39 gh tree nidaime (for kekka) done (exit 0)",
-                     "2026-12-31 18:13:39 gh list kekka begin (cut after 240 s)",
-                     "2026-12-31 18:13:51 gh list kekka done (exit 0)",
-                     "2026-12-31 18:13:55 pool: listed again, 0 waiting",
-                     "2026-12-31 18:14:56 pool: kakari nobasu (alive stamp, 2 running) iki 1798708495"
+                     "2026-12-31 18:19:50 [s3] room: 0 process(es) closed (left-over claude -p only)",
+                     "2026-12-31 18:19:56 [s3] w1905: no work place, no paper taken: no place of 12 is free and clean | 1: half-written work, 1 path(s): ?? Microsoft/Windows/PowerShell/ModuleAnalysisCache ; 2: half-written work, 15 path(s): ?? w1930-haru/.gitattributes / ?? w1930-haru/ato/block-wait.js / ?? w1930-haru/ato/byou-tasu.js ; 3: half-written work, 1 path(s):  M w1945-haru/kekka-futadai.txt ; 4: half-written work, 1 path(s): ?? w1974-mimi2/out/bamen-00000.json ; 5: half-written work, 18 path(s): ?? w1988-ichi/.gitattributes / ?? w1988-ichi/README.md / ?? w1988-ichi/ato/kumo-set.ps1 ; 6: git left index.lock in ~/Desktop/mahjong/koushu-handan/.git/worktrees/6 ; 7: in use (13796|639343049703467202|2026-12-31T18:09:36) ; 8: half-written work, 1 path(s):  M w1983-asa/tameshi/kekka-tameshi25.txt ; 9: half-written work, 20 path(s): ?? w1984-matsu/.gitattributes / ?? w1984-matsu/README.md / ?? w1984-matsu/ato/kami-matsu.js ; 10: half-written work, 4 path(s): ?? w1985-kugiri/ato/kugiri.js / ?? w1985-kugiri/tameshi/hiku-stop.js / ?? w1985-kugiri/tameshi/kugiri-tameshi.js ; 11: in use (14700|639343050327635282|2026-12-31T18:10:47) ; 12: half-written work, 5 path(s): ?? w1989-tsunagi/.gitattributes / ?? w1989-tsunagi/ato/block-wait.js / ?? w1989-tsunagi/ato/kan-no-shiri.js",
+                     "2026-12-31 18:20:07 pool: kakari nobasu (alive stamp, 3 running) iki 1798708802",
+                     "2026-12-31 18:20:08 pool: worker 3 ended: none  (0.17 min, exit 0)",
+                     "2026-12-31 18:20:08 pool: worker 3 found no paper: no new worker until the lists are read again"
                  ],
     "rc":  {
                "name":  "taba-f2",
@@ -19,13 +19,13 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  4,
-    "matsu":  2,
+    "matsu":  3,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  665,
-                  "last_run_sw_s":  665
+                  "last_run_wall_s":  10,
+                  "last_run_sw_s":  10
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3283,
-    "lap":  "mem=407 loop=520 tail=603 lock=609 log=645 rc=3283",
+    "ms":  7026,
+    "lap":  "mem=1070 loop=1178 tail=1593 lock=1611 log=1778 rc=7026",
     "win_busy":  true,
-    "win_at":  1798708487,
+    "win_at":  1798708793,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
-                     "floor":  "last heiretsu row is 2342 s old (over 1800 s)"
+                     "paper":  "lock is the pool (mid-round sheet, 3 worker(s) running)",
+                     "floor":  "last heiretsu row is 2660 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798708433,
+                 "ichi":  1798708729,
                  "san":  1798707910
              },
     "itsutsu":  {
