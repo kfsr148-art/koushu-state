@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-01T04:34:15+09:00",
-    "free_mb":  7479,
+    "t":  "2027-01-01T04:39:19+09:00",
+    "free_mb":  7288,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6912,
     "paper":  null,
-    "last_skip":  "2027-01-01 04:33:18 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2027-01-01 04:37:29 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 04:33:18 gh tree nidaime (for kekka) done (exit 0)",
-                     "2027-01-01 04:33:18 gh list kekka begin (cut after 240 s)",
-                     "2027-01-01 04:33:21 gh list kekka done (exit 0)",
-                     "2027-01-01 04:33:23 pool: listed again, 0 waiting",
-                     "2027-01-01 04:34:09 pool: kakari nobasu (alive stamp, 1 running) iki 1798745647"
+                     "2027-01-01 04:37:29 gh tree nidaime (for kekka) done (exit 0)",
+                     "2027-01-01 04:37:29 gh list kekka begin (cut after 240 s)",
+                     "2027-01-01 04:37:31 gh list kekka done (exit 0)",
+                     "2027-01-01 04:37:32 pool: listed again, 0 waiting",
+                     "2027-01-01 04:39:12 pool: kakari nobasu (alive stamp, 1 running) iki 1798745950"
                  ],
     "rc":  {
                "name":  "taba-38",
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3516,
-    "lap":  "mem=651 loop=717 tail=826 lock=833 log=898 rc=3516",
+    "ms":  5387,
+    "lap":  "mem=581 loop=651 tail=805 lock=811 log=852 rc=5387",
     "win_busy":  true,
-    "win_at":  1798745654,
+    "win_at":  1798745958,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
