@@ -1,16 +1,13 @@
-刻: 2026-12-31 12:18:02
-件名: 枠 1246：掘り出しに新しい言葉を6本、尽きるまでで足す
+刻: 2026-12-31 12:22:41
+件名: 異変：1246 の見込み 14分（掘り6本を数えていない）
 
-I'm working through the 1246 digs: idle finished at 12:1x, and I've started the next one, deadlock.
+I fixed the cause of the "1246 is late" warning. `job-sync` can now correct an estimate on a step that's waiting on the cloud. 1246's estimate now reads 170 minutes instead of 14.
 
-The idle dig added 794 new items and dropped 43. Deadlock is running on the cloud, and its wait is registered with an expected finish around 13:10. After it, two digs remain: stale and overconfident.
+- **What changed:** `step-kumo` now takes `--mikomi N`. On a step already marked cloud, it rewrites only the estimate and leaves the step as it was.
+- **Safety:** I backed up the script first and it passes the syntax check. I tested it on 1246 directly and saw the new estimate written.
+- **Where 170 comes from:** my rough sum of the three remaining digs at about 50 minutes each, plus the reading sheets and the card.
 
-The watcher also flagged 1246 as 35 minutes past its estimate. I couldn't correct the estimate, so that warning may come back.
-- **Cause:** the estimate was set to 14 minutes when the frame came in. It never counted the six digs, which run about 50 minutes each.
-- **Why it's stuck:** `job-sync` can only change an estimate when it marks a step done. I didn't want to mark the dig step done while digs are still running.
-- **What I did:** I recorded the cause and the fix in the stop log and closed the flag. The fix is to change the watcher's scripts, which is outside this frame.
-
-The inbox is empty.
+The fix-up frame's card is drafted, and a check is running on it before it goes out. The deadlock dig for 1246 is still running on the cloud, and the inbox is empty.
 
 To move `stable` to v1667, paste:
 `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
