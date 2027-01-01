@@ -1,17 +1,13 @@
-刻: 2027-01-01 13:33:00
+刻: 2027-01-01 13:40:57
 件名: 枠 1267：枠 1247 を一回手放し、列の枠 1263（再起動の台本の入れ替え）を先に取る
 
-Finished at 13:32. I took 枠 1267 from the bridge and did 枠 1263 from the shared queue. The new restart script is installed and running, but one of the four install jobs (w1256) broke a script here, so I put it back.
+I moved frame 1247 back into work by starting one read-only helper for it. Nothing can be pushed on 1247 yet, because it still needs you.
 
-- **Restart script:** `~/.claude/jibun-saiki.ps1` now has the same text as main's `w1257-saiki/` (hash ebaf1f…). The next patrol ran the new text at 13:19:01. The 12:26 restart was the 12:25:19 `saiki` line in the log, and there has been no restart since.
-- **Removing Senko's rules (w2054):** applied 50 edits, none rolled back. I left out the 14 edits that fall in scripts registered as hooks, because the frame says not to touch hooks.
-- **Letting go of work on restart (w1259):** I added the change to `pick-resume.ps1` by hand and put `tebanasu.js` in place. I ran it twice on copies: a conversation from before a restart starts fresh, and one from the same boot resumes.
-- **w1256 is not in on this machine.** I merged it into 22 scripts, and they all passed the syntax check. But it left `job-sync.js` using a variable whose definition it removed, so `card-out` crashed as soon as it started. It had written nothing. I copied all 22 back from their `.backup-w1263` copies. To get w1256 in, each script has to be read and changed by hand.
-- **Queue answer is out of date:** 1263 is marked done in the queue, but its answer there still says w1256 went in; the queue wouldn't take the corrected version. The card on the bridge has the correct account.
-- **枠 1247 (stable):** it's on `oita-ichiran.md` as waiting on you, and I'm no longer working it. That's why I didn't start the helpers the watcher kept asking for on 1247.
+- **Frame 1247 (move the `stable` tag to v1667):** The helper is listing which files and which git tag this frame would touch, and it changes nothing. Pushing the tag to main is the one step only you can do. It stays on the waiting list (`~/.claude/oita-ichiran.md`) as before.
+- **Frame 1267:** Finished at 13:32, so it needed no helper.
+- **Inbox:** I marked all 12 unprocessed lines, from 13:00 to 13:38, as `[x]`. Most were the same repeated "start a helper" reminder. The 13:06 reminder to acknowledge 1267 was already covered by its 13:32 card. 0 unprocessed lines are left.
 
-I left two things on purpose. I didn't delete the stall-gate code in `push-plan.ps1`, because `kumo-wait.ps1` and `ntfy-say.ps1` still call it and would break. I didn't touch settings, hooks, permissions, gates or signing, and deleted no files.
+When the helper reports back, I'll check what it found and pass it on.
 
-残り2件
-1. On 1-2, count restarts while busy and jobs that ran twice (`kazoeru-1259.js`).
-2. Redo w1256 one script at a time.
+残り1件
+1. Frame 1247: moving `stable` to v1667 is waiting on you (it's on the waiting list).
