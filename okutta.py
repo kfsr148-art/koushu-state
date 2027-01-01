@@ -372,7 +372,7 @@ def jouken(t):   # 錠「足した条件」（12-31 22:03 本人・優先）：�
     if not m: return ['「条件：」の行が無い。本人の言葉のままなら「条件：本人の言葉のまま・足した物は無し」、足すなら「条件：…（本人に聞いた HH:MM）」と書く']
     kiita = re.search(r'本人に聞いた ?\d\d?:\d\d', m[1]); nashi = re.search(r'足した物は無し', m[1]); ng = []
     if not kiita and not nashi: ng.append('「条件：」が、足した物は無しでも、本人に聞いた刻でもない')
-    if not kiita: ng += ['本人の言葉に無い条件らしい字：' + l.strip()[:90] for l in t.split('\n')[1:] if not re.match(r'[-・ ]*(言\d+|見|条件|台|前の返り|本人の頼み|本人の言葉)[：:（]', l) and re.search(TASHI_JI, l)]
+    if not kiita: ng += ['本人の言葉に無い条件らしい字：' + l.strip()[:90] for l in t.split('\n')[1:] if not re.match(r'[-・ ]*(言\d+|見|条件|台|前の返り|本人の頼み|本人の言葉|決め)[：:（]', l) and re.search(TASHI_JI, l)]
     return ng
 def sonoato(t, kami_ka):   # 錠「その後」（12-31 22:09 本人・優先）：ひとりでに動く決めは、一回動いた後に同じ様子が続いたらどうなるかを、30分・1時間・2時間で書く
     b = '\n'.join(l for l in t.split('\n') if not re.match(r'[-・ ]*(言\d+|見|前の返り|本人の(頼み|言葉).*)[：:]', l))
@@ -411,7 +411,7 @@ def nazashi(f):   # 錠「名指し」（1-1 09:49 本人・優先・例外な�
 OKURI_KIME = os.path.join(KOKO, 'okuri-kime.txt')   # 送る時の決め（本人の言葉つき）
 def kimeue(t):   # 錠「決めが上」（1-1 10:04 本人・優先「ああ、それ下に置いて」）：送る前に決めを開いて全部出す。紙には、その決めの言葉と、自分の判断を書く。自分の判断は、無しか、許した本人の言葉（決：「…」）が付く物だけ
     k = open(OKURI_KIME, encoding='utf-8').read(); print('送る時の決め：\n' + k.strip()); ng = []
-    m = re.search(r'^- 決め：「([^」]{4,})」', t, re.M); j = re.search(r'^- 自分の判断：(.+)$', t, re.M)
+    m = re.search(r'^- 決め：「([^」]{4,})」[ 　]*$', t, re.M); j = re.search(r'^- 自分の判断：(.+)$', t, re.M)
     if not m or '「' + m[1] + '」' not in k: ng.append('「- 決め：「…」」の行が無いか、送る時の決めに無い言葉')
     if not j: ng.append('「- 自分の判断：」の行が無い')
     elif not j[1].startswith('無し') and not moto_aru(j[1], ''): ng.append('自分の判断に、許した本人の言葉が付いていない。決めの方でやる：' + j[1][:60])
