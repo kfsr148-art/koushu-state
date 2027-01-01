@@ -325,10 +325,7 @@
    "sys": 0,
    "seq": 19,
    "at": 1798527824,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798832739
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -338,13 +335,7 @@
     "w1178-modori.md"
    ],
    "dai": "nidaime",
-   "hashiru": [
-    {
-     "kami": "w1178-modori.md",
-     "by": "nidaime",
-     "at": 1798832739
-    }
-   ],
+   "hashiru": [],
    "tochuu": {
     "n": 2,
     "at": 1798807433,
@@ -354,7 +345,8 @@
    },
    "kamiSumi": [
     "w1178-saiki.md",
-    "w1178-saiki-tsuzuki-1.md"
+    "w1178-saiki-tsuzuki-1.md",
+    "w1178-modori.md"
    ]
   },
   {
@@ -1310,12 +1302,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798767057,
-   "ji": "sumi",
-   "waku": "1257",
-   "by": "nidaime"
-  },
   {
    "at": 1798767225,
    "ji": "sumi",
@@ -2647,6 +2633,13 @@
   {
    "at": 1798832739,
    "ji": "toru",
+   "waku": "1178",
+   "by": "nidaime",
+   "kami": "w1178-modori.md"
+  },
+  {
+   "at": 1798832860,
+   "ji": "kamiSumi",
    "waku": "1178",
    "by": "nidaime",
    "kami": "w1178-modori.md"
