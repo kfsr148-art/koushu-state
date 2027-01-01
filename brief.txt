@@ -4,11 +4,11 @@ subj: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 sNow:  (1/1)
 mikomi: 49分 開始 1/1 23:07 書いた 1/1 23:43 終わり 00:32
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 70.4分＝直近24時間の9枠の中央値）・見込みと実測の比 1.11（直近24時間 3組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 15分＝直近24時間 111本の中央値）・雲 0本)
+uraEnd: 00:49 (下請け 1本（1本 15分＝直近24時間 111本の中央値）・雲 0本)
 rl: s % sr  w 80%
-fable: 0% リセット 1/4 20:00（API 00:20）
+fable: 14% リセット 11/23 20:00（API 11/19 00:16）
 card: 01/02 00:24:24 ✅ 終わりました（返事不要） / 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
-ura: 下請け動作0／直近 00:29 枠 1293 一代目へ直… 終、1/1 23:27 Frame 1290 m… 終、1/1 22:57 Uradori fram… 終／雲 走り0・直近 00:05 通しの確かめ（枠 1074） 成功、00:02 公開の後の試し 成功、00:00 自動検査と配信 成功
-reply: 2027-01-02 00:32:22 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
-replyBody: My push was rejected because someone else pushed to main first. `push-mine.ps1` is now pulling their changes in and will push again on its own, in the background. I'll wait for it to finish.
+ura: 下請け1本動作中（棚 121 済みの突き合わせ）／直近 00:29 枠 1293 一代目へ直… 終、1/1 23:27 Frame 1290 m… 終、1/1 22:57 Uradori fram… 終／雲 走り0・直近 00:05 通しの確かめ（枠 1074） 成功、00:02 公開の後の試し 成功、00:00 自動…
+reply: 2027-01-02 00:34:30 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
+replyBody: The fix from frame 1293 is now on this machine, but the push to main hasn't finished yet, so 1293 isn't marked done in the queue. I've also handed shelf item #121 to helper 2. **Frame 1293** - **Fix a
 wait: 0
