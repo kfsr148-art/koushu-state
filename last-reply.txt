@@ -1,13 +1,13 @@
-刻: 2027-01-02 00:17:38
+刻: 2027-01-02 00:23:21
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-I didn't run frame 1177 this time. It's the same job auto mode blocked at 00:08 (restarting this PC for real), and blocked actions aren't retried.
+I've taken frame 1293 from the queue and handed it to helper 1, which is working on it in the background now. The paper for 1293 asks to put the fix that removes the two unrequested exceptions into this machine's copy of `kakari.js`. That fix is already in the other machine's copy.
 
-**Do you want to restart this PC once yourself, or tell me it's OK to restart it (frame 1177)?**
+- **What the helper will do:** first a dry run. If that looks clean, it applies the fix for real and runs a syntax check (`node --check`). If the check fails, it puts back the saved copy.
+- **Test it will run:** copy-only runs of the queue (A, and B twice with 12 at once). It will report how many matched, and how many seconds both machines were stuck before and after the fix.
+- **Limits I gave it:** it won't commit or push, and won't touch the real queue, `gh` or ntfy.
+- **Queue and inbox:** I took 1293 by number rather than the top of the queue, so 1177 wasn't picked up again. The inbox line is marked [x], and nothing else is open.
 
-- **Why this keeps coming back:** the job is back in the queue, so the watcher will probably keep sending "hand 1177 to a helper" every 5 minutes. Each time I'll just mark it [x] and not pick it up.
-- **Nothing to stop it:** `kakari.js` has no command that marks a job as waiting on you, so I can't stop the repeats from my side.
-- **Inbox:** the 00:16 line is marked [x], and nothing else is open.
-
-Remaining: 1 item.
-1. Frame 1177: waiting on you to restart the PC, or to say I may.
+Remaining: 2 items.
+1. Frame 1293: waiting for the helper's report. After it, I'll write the card, mark it done in the queue, and do the single push to main.
+2. Frame 1177: waiting on you to restart this PC, or to say I may.
