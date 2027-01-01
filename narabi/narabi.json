@@ -759,10 +759,7 @@
    "sys": 0,
    "seq": 39,
    "at": 1798777524,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798783200
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -770,24 +767,22 @@
     "w1269-hori-tsuzuki-1.md",
     "w1269-hori-tsuzuki-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1269-hori-tsuzuki-2.md",
-     "by": "nidaime",
-     "at": 1798783200
-    }
-   ],
+   "hashiru": [],
    "tochuu": {
-    "n": 2,
-    "at": 1798783135,
+    "n": 3,
+    "at": 1798783270,
     "by": "nidaime",
-    "kami": "w1269-hori-tsuzuki-2.md",
-    "kawari": "w1269-hori-tsuzuki-1.md"
+    "kami": "w1269-hori-tsuzuki-3.md"
    },
    "kamiSumi": [
     "w1269-hori.md",
     "w1269-hori-tsuzuki-1.md"
-   ]
+   ],
+   "temachi": {
+    "at": 1798783270,
+    "why": "3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）",
+    "kami": "temachi/w1269-hori-tsuzuki-3.md"
+   }
   },
   {
    "waku": "1270",
@@ -1001,18 +996,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798517485,
-   "ji": "kaesu",
-   "waku": "1137",
-   "by": "ichidai"
-  },
-  {
-   "at": 1798517502,
-   "ji": "toru",
-   "waku": "1090",
-   "by": "ichidai"
-  },
   {
    "at": 1798517504,
    "ji": "toru",
@@ -2319,6 +2302,20 @@
    "waku": "1275",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798783270,
+   "ji": "tochuu",
+   "waku": "1269",
+   "by": "nidaime",
+   "n": 3
+  },
+  {
+   "at": 1798783270,
+   "ji": "temachi",
+   "waku": "1269",
+   "by": "nidaime",
+   "n": 3
   }
  ]
 }
