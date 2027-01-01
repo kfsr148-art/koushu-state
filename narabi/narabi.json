@@ -870,14 +870,12 @@
    "sys": 0,
    "seq": 45,
    "at": 1798780922,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798780954
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
-    "w1274-tebanasu-ireru.md"
+    "w1274-tebanasu-ireru.md",
+    "w1274-tebanasu-ireru-tsuzuki-1.md"
    ],
    "hashiru": [
     {
@@ -885,7 +883,13 @@
      "by": "nidaime",
      "at": 1798780954
     }
-   ]
+   ],
+   "tochuu": {
+    "n": 1,
+    "at": 1798781192,
+    "by": "nidaime",
+    "kami": "w1274-tebanasu-ireru-tsuzuki-1.md"
+   }
   }
  ],
  "iki": {
@@ -2062,6 +2066,13 @@
    "at": 1798781052,
    "ji": "yarenai",
    "waku": "1273",
+   "by": "nidaime",
+   "n": 1
+  },
+  {
+   "at": 1798781192,
+   "ji": "tochuu",
+   "waku": "1274",
    "by": "nidaime",
    "n": 1
   }
