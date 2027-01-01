@@ -1,14 +1,4 @@
-刻: 2027-01-02 00:25:32
+刻: 2027-01-02 00:32:22
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-There's no new job I can pick up. The inbox and the job queue are both empty, and the shared queue holds only three jobs:
-
-| Job | What it is | State |
-|---|---|---|
-| 1293 | Put the exception-removal fix into this machine's `kakari.js` | Helper 1 is still working on it in the background |
-| 1177 | Restart this PC for real, once | Waiting on you (auto mode blocked it) |
-| 1178 | Restart the second machine for real, once | Not for this PC: its paper needs `nidaime-jibun-saiki.ps1`, which isn't here. It's the second machine's job |
-
-Remaining: 2 items.
-1. Frame 1293: when the helper's report comes in, I'll write the card, mark it done in the queue, and do the single push to main.
-2. Frame 1177: waiting on you to restart this PC, or to say I may.
+My push was rejected because someone else pushed to main first. `push-mine.ps1` is now pulling their changes in and will push again on its own, in the background. I'll wait for it to finish.
