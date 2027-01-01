@@ -197,7 +197,16 @@ def okure(tano, oku, tashi, nani):   # 数「受け答え」（1-1 02:25 本人�
     import datetime as D
     a, b = (D.datetime.strptime(x, '%Y-%m-%d %H:%M') for x in (tano, oku)); m = int((b - a).total_seconds() // 60)
     open(os.environ.get('OKUTTA_OKURE') or os.path.join(KOKO, 'okure.tsv'), 'a', encoding='utf-8').write(f'{tano}\t{oku}\t{m}\t{int(tashi)}\t{nani}\n'); print(f'{m}分・言われていない手順 {tashi}'); return 0
-def henji(f, soudan=False, hanashi=''):
+NAI = re.compile(r'(口|道具|仕組み|台本|決まり|機能|設定|錠|記録|作り|道)[^。、\n]{0,12}?(が|は|も)?(まだ|そもそも|全然)?(?<!じゃ)(?<!では)(なかった|無かった|なくて|無くて|ない|無い)(?!か)|(作り|仕組み|道具|台本|一代目|二代目|1台目|2台目)の(せい|問題)(?!(じゃ|では)な)|しかできな|できない作り')
+def nashi(t, mita):   # 錠「見ずに無い」（1-1 09:59 本人・優先「そういうの直せよ。性格を数値化して」）：「口がなかった」「作りのせい」は、見た記録（見=枝:道 か 見=commit の番号）が本当に在る時だけ書ける
+    t2 = re.sub(r'「[^」]*」', '', t); hit = [x.strip() for x in re.split(r'(?<=[。\n])', t2) if NAI.search(x)]
+    if not hit: return []
+    ng = [m for m in mita if subprocess.run(['git', '-C', os.path.dirname(KOKO), 'cat-file', '-e', ('origin/' + m) if ':' in m else m + '^{commit}'], capture_output=True).returncode]
+    if mita and not ng: return []
+    return ['見た記録が付いていない：' + x[:70] for x in hit] + ['その記録は置き場に無い：' + m for m in ng]
+def henji(f, soudan=False, hanashi='', mita=()):
+    ns = nashi(open(f, encoding='utf-8').read(), mita)
+    if ns: print('\n'.join(ns)); print('出さない'); tome('見ずに無い'); return 1
     # 錠「段」の聞き方：聞き返す言葉は「ニンニク入れますか？」に揃える（2026-12-29 15:52 本人「ニンニク入れますかに変えられる」）
     kk = KIKI.search(open(f, encoding='utf-8').read())
     if kk and '段' not in {x[1] for x in yomu(HAZUSHI)}: print('聞き方が違う：' + kk[0] + ' → ニンニク入れますか？'); print('出さない'); tome('段'); return 1
@@ -243,7 +252,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('片言', '入った物', 'ねじれ', '声の案', '元の言葉', '安全のつもり', 'もしの備え', '勝手な順', '要らない手', '問い', 'その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('決めが上', '見ずに無い', '片言', '入った物', 'ねじれ', '声の案', '元の言葉', '安全のつもり', 'もしの備え', '勝手な順', '要らない手', '問い', 'その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -356,14 +365,14 @@ def tsuzuki(t):   # 錠「続」（12-31・同じ頼み）：「続：N」は N 
             k = git('show', 'origin/nidaime:kekka/' + b) if git('ls-tree', '--full-tree', 'origin/nidaime', 'kekka/' + b).strip() else ''
             if k and 'MARK: TOCHUU' in k.strip().splitlines()[-1] and not any(x.startswith(b[:-3] + '-tsuzuki-') for x in ls): ng.append(f'{b} は途中で返っている。続：を書くと誰も取らない。紙の名を {b[:-3]}-tsuzuki-1.md にする')
     return ng
-TASHI_JI = r'\d+ ?秒[^。]{0,8}待|(終わっ|済ん|空い|切れ|はけ)(て|た|だ|で|たら)?(から|後(に|で|、)|のを待)|(途中|間)(は|、)[^。]{0,14}待つ|除く|除き|除外|数えない|見なさない|ただし|(の|た|る|い)(時|場合)(は|だけ)|一回(のまま|だけ|まで)|以外|例外|見送'
+TASHI_JI = r'\d+ ?秒[^。]{0,8}待|(終わっ|済ん|空い|切れ|はけ)(て|た|だ|で|たら)?(から|後(に|で|、)|のを待)|(途中|間)(は|、)[^。]{0,14}待つ|除く|除き|除外|数えない|見なさない|ただし|(の|た|る|い)(時|場合)(は|だけ)|一回(のまま|だけ|まで)|以外|例外|見送|(最優先|マシマシ)[^。、]{0,4}は移さ|これから作る物として'   # 終わりの二つは 1-1 23:36 のすり抜け（悪い例10・11）
 def jouken(t):   # 錠「足した条件」（12-31 22:03 本人・優先）：仕組みを作る・直す枠と紙は、本人の言葉に無い条件を足していないと書く。足すなら、本人に聞いた刻を書く
     if not re.search(r'二代目|一代目|三代目|二台|再起動|見張り|台本|作業場|働き手|台帳|錠|hook|仕組み|列|ぶつか|止ま', t.split('\n')[0]): return []
     m = re.search(r'^[-・ ]*条件[：:](.*)$', t, re.M)
     if not m: return ['「条件：」の行が無い。本人の言葉のままなら「条件：本人の言葉のまま・足した物は無し」、足すなら「条件：…（本人に聞いた HH:MM）」と書く']
     kiita = re.search(r'本人に聞いた ?\d\d?:\d\d', m[1]); nashi = re.search(r'足した物は無し', m[1]); ng = []
     if not kiita and not nashi: ng.append('「条件：」が、足した物は無しでも、本人に聞いた刻でもない')
-    if not kiita: ng += ['本人の言葉に無い条件らしい字：' + l.strip()[:90] for l in t.split('\n')[1:] if not re.match(r'[-・ ]*(言\d+|見|条件|台|前の返り|本人の頼み)[：:（]', l) and re.search(TASHI_JI, l)]
+    if not kiita: ng += ['本人の言葉に無い条件らしい字：' + l.strip()[:90] for l in t.split('\n')[1:] if not re.match(r'[-・ ]*(言\d+|見|条件|台|前の返り|本人の頼み|本人の言葉|決め)[：:（]', l) and re.search(TASHI_JI, l)]
     return ng
 def sonoato(t, kami_ka):   # 錠「その後」（12-31 22:09 本人・優先）：ひとりでに動く決めは、一回動いた後に同じ様子が続いたらどうなるかを、30分・1時間・2時間で書く
     b = '\n'.join(l for l in t.split('\n') if not re.match(r'[-・ ]*(言\d+|見|前の返り|本人の(頼み|言葉).*)[：:]', l))
@@ -374,12 +383,12 @@ def sonoato(t, kami_ka):   # 錠「その後」（12-31 22:09 本人・優先）
     if kami_ka and not re.search(r'早回し', t): ng.append('写しで時間を早回しして、動いた回数を数える試し（早回し）が書いていない')
     return ng
 TOI = os.path.join(KOKO, 'toi.tsv')
-JIBUN = lambda l: re.search(r'(着手します|待っています|見ます|閉じます|取ります|書きます|続けます|外します|出します|押します)。?\s*$|→[^→]*札\s*$|控えへ移す（作法\d+）\s*$|(結果|戻り)の?待ちです。?\s*$|札に書いて出す|直す。?\s*$|札を出す。?\s*$|commit する。?\s*$', l) and not re.search(r'あなた|本人|(?<!人)手待ち|よい|いいか|ですか|？|\?|貼|打つ|打って|足すこと|許し', l)   # 一代目が自分で続ける物は問いではない
+JIBUN = lambda l: re.match(r"\d+\. 枠 ?\d+[:：](?!.*(\byou\b|\?))[ -~]+$", l.strip()) or re.match(r"\d+\. (?!.*(\byou|\?|paste|approve|allow|decide))[ -~]+$", l.strip(), re.I) or re.search(r'(着手します|待っています|見ます|閉じます|取ります|書きます|続けます|外します|出します|押します)。?\s*$|→[^→]*札\s*$|控えへ移す（作法\d+）\s*$|(結果|戻り)の?待ちです。?\s*$|札に書いて出す|直す。?\s*$|札を出す。?\s*$|commit する。?\s*$', l) and not re.search(r'あなた|本人|(?<!人)手待ち|よい|いいか|ですか|？|\?|貼|打つ|打って|足すこと|許し', l)   # 一代目が自分で続ける物は問いではない
 def toi_more():   # 錠「問い」（12-31 22:12 本人・優先）：一代目が本人の答えを待っている物で、一覧 toi.tsv に載っていない物を出す
     t = git('show', 'origin/main:last-reply.txt'); m = re.search(r'^残り ?\d+ ?件[^\n]*\n(.*?)(\n\n|\Z)', t, re.M | re.S)
     if not m: return []
     nori = ' '.join(x[2] for x in yomu(TOI) if len(x) > 4)
-    return ['一代目の問いが一覧に載っていない：' + l.strip()[:120] for l in m[1].split('\n') if re.match(r'\d+\. ', l) and not JIBUN(l) and not any(n in nori for n in re.findall(r'枠 ?(\d+)', l) or ['-'])]
+    return ['一代目の問いが一覧に載っていない：' + l.strip()[:120] for l in m[1].split('\n') if re.match(r'\d+\. ', l) and not JIBUN(l) and not any(n in nori for n in re.findall(r'(?:枠 ?|[Ff]rame |[（・])(\d{3,})', l) or ['-'])]
 def toi():
     git('fetch', '-q', 'origin'); r = toi_more(); a = [x for x in yomu(TOI) if len(x) > 4 and x[4] == '待ち']
     print(f'答え待ち {len(a)}件'); print('\n'.join('  ' + '｜'.join((x[0], x[1], x[2], x[3])) for x in a)); print('\n'.join(r)); return 1 if r else 0
@@ -391,7 +400,28 @@ def toi_kotae(n, kotoba):   # 消すのは本人の答えの言葉が在る時�
     if not h or len(kotoba.strip()) < 2: print('番号が無いか、本人の言葉が無い'); return 1
     h[0][4] = '済み'; h[0][5:] = [f'{ima_s()} 本人「{kotoba.strip()}」']
     open(TOI, 'w', encoding='utf-8').write(''.join('\t'.join(y) + '\n' for y in x)); print('済みにした', n); return 0
+NAZASHI = re.compile(r'一代目だけ|二代目だけ|ichidai-dake|(この|その)?(枠|紙|仕事)は[一二]代目へ|^- 台[：:]', re.M)
+def nazashi(f):   # 錠「名指し」（1-1 09:49 本人・優先・例外なし）：仕事は台を決めずに共通の列へ。橋に書く枠は一代目にしか届かないので、もう送れない
+    b = os.path.basename(f); t = open(os.path.join(KOKO, f), encoding='utf8').read(); ng = []
+    if not re.match(r'w\d{4}-[a-z0-9-]+\.md$', b): ng.append('紙の名が w<枠4桁>-….md でない。この名でないと列に入らない')
+    for l in t.split('\n'):
+        if not re.match(r'[-・ ]*(言\d+|見|本人の言葉)', l) and NAZASHI.search(l): ng.append('台を名指ししている：' + l[:80])
+    return ng
+
+OKURI_KIME = os.path.join(KOKO, 'okuri-kime.txt')   # 送る時の決め（本人の言葉つき）
+def kimeue(t):   # 錠「決めが上」（1-1 10:04 本人・優先「ああ、それ下に置いて」）：送る前に決めを開いて全部出す。紙には、その決めの言葉と、自分の判断を書く。自分の判断は「無し」だけ（10:07 に、小さい事も決めない形へ）
+    k = open(OKURI_KIME, encoding='utf-8').read(); print('送る時の決め：\n' + k.strip()); ng = []
+    m = re.search(r'^- 決め：「([^」]{4,})」[ 　]*$', t, re.M); j = re.search(r'^- 自分の判断：(.+)$', t, re.M)
+    if not m or '「' + m[1] + '」' not in k: ng.append('「- 決め：「…」」の行が無いか、送る時の決めに無い言葉')
+    if not j: ng.append('「- 自分の判断：」の行が無い')
+    elif j[1].strip() != '無し': ng.append('センコは小さい事も決めない。判断は消して、決めに無い細かい事は取った台に任せる：' + j[1][:60])   # 1-1 10:07 本人・優先「小さいこともダメだ。」「クロードコードの方で判断してやってくれるだろ、仕事の方は。」
+    if not re.search(r'^- 細かい事：取った台が決める[ 　]*$', t, re.M): ng.append('「- 細かい事：取った台が決める」の行が無い')
+    return ng
 def kami(f):
+    _k = kimeue(open(f, encoding='utf-8').read())
+    if _k: print('\n'.join('    ' + x for x in _k) + '\n置かない（錠「決めが上」）'); tome('決めが上'); return 1
+    _n = nazashi(f)
+    if _n: print('\n'.join('    ' + x for x in _n) + '\n置かない（錠「名指し」）'); return 1
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
     if '読むだけ' in t.split('\n')[0]: ng = [] if '何も変え' in t else ['読むだけの紙なのに「何も変えない」が書いていない']
     else:
@@ -510,7 +540,9 @@ def ireta_na():   # 照らす物：二代目の返り（番号の紙・読むだ
     r = []
     for f in sorted(set(git('log', 'origin/nidaime', '--since=' + IRETA_HAJIME, '--diff-filter=A', '--name-only', '--format=', '--', ':(top)kekka').split())):
         b = os.path.basename(f)
-        if re.match(r'\d{4}-', b) and git('ls-tree', '--full-tree', 'origin/nidaime', 'shigoto/' + b).strip() and '読むだけ' not in git('show', 'origin/nidaime:shigoto/' + b).split('\n')[0]: r.append(b)
+        if re.match(r'w1\d{3}-', b): b = re.sub(r'-tsuzuki-\d+\.md$', '.md', b)   # 1-1 23:3x：列の紙（w1264-… の形）が一枚も載っていなかった。続きは元の一枚にまとめる
+        if b in r: continue
+        if re.match(r'\d{4}-|w1\d{3}-', b) and git('ls-tree', '--full-tree', 'origin/nidaime', 'shigoto/' + b).strip() and '読むだけ' not in git('show', 'origin/nidaime:shigoto/' + b).split('\n')[0]: r.append(b)
     for c in git('log', 'origin/main', '--since=' + IRETA_HAJIME, '--format=%h', '--', ':(top)last-reply.txt').split():
         m = re.search(r'^件名: *枠 ?(\d+)[^\n]*札', git('show', c + ':last-reply.txt'), re.M)
         if m and '枠' + m[1] not in r: r.append('枠' + m[1])
@@ -522,9 +554,11 @@ def ireta_dasu(na):   # 働き手に読ませる字：本人の言葉と、入�
         b = next((git('show', c + ':last-reply.txt') for c in git('log', 'origin/main', '--since=' + IRETA_HAJIME, '--format=%h', '--', ':(top)last-reply.txt').split() if re.search(r'^件名: *枠 ?' + n + r'\D', git('show', c + ':last-reply.txt'), re.M)), '')
         print('本人の言葉：\n' + '\n'.join('「' + x + '」' for x in dict.fromkeys(k)))
     else:
-        t = git('show', 'origin/nidaime:shigoto/' + na); b = git('show', 'origin/nidaime:kekka/' + na)
+        t = git('show', 'origin/nidaime:shigoto/' + na)
+        ks = [f for f in git('ls-tree', '-r', '--full-tree', '--name-only', 'origin/nidaime', 'kekka').split() if re.match(re.escape(na[:-3]) + r'(-tsuzuki-\d+)?\.md$', os.path.basename(f))]
+        b = '\n\n'.join(git('show', 'origin/nidaime:' + f)[:9000 // max(1, len(ks)) + 3000] for f in ks)
         print('本人の言葉：\n' + '\n'.join(l for l in t.split('\n') if re.match(r'[-・ ]*(本人の(頼み|言葉)|訊いた事|条件)', l)))
-    print('\n入った物の返り：\n' + b[:9000]); return 0
+    print('\n入った物の返り：\n' + b[:20000]); return 0
 def ireta_kaku(na, han, tashi, wake):
     if han not in ('合', '違') or len(wake.strip()) < 4 or (han == '違' and len(tashi.strip()) < 4): print('形が違う'); return 1
     open(IRETA, 'a', encoding='utf-8').write(f'{ima_s()}\t{na}\t{han}\t{tashi.strip()[:160]}\t{wake.strip()[:160]}\n'); print('書いた'); return 0
@@ -758,7 +792,7 @@ def ato(t):
     print('返された' if kae else '受け取られた' if ok else 'state にはまだ出ていない。橋の「受領」を見て決める'); return 0 if ok and not kae else 1
 if __name__ == '__main__':
     if sys.argv[1:2] and sys.argv[1] in ('mae', 'tsukuru', 'kami', 'tamesu', 'haru', 'terasu', 'tanomu') and tomatteru(): sys.exit(1)
-    if len(sys.argv) == 4 and sys.argv[1] == 'mae': sys.exit(mae(*sys.argv[2:]))
+    if len(sys.argv) == 4 and sys.argv[1] == 'mae': print('送らない（錠「名指し」）：橋の枠は一代目にしか届かない。紙 w<枠>-….md にして retsu.sh で共通の列に入れる'); sys.exit(1)
     if len(sys.argv) == 6 and sys.argv[1] == 'tsukuru': sys.exit(tsukuru(*sys.argv[2:]))
     if len(sys.argv) == 2 and sys.argv[1] == 'ireta': git('fetch', '-q', 'origin'); r = ireta(); print('\n'.join(r) or '残り無し'); sys.exit(1 if r else 0)
     if len(sys.argv) == 3 and sys.argv[1] == 'ireta-dasu': sys.exit(ireta_dasu(sys.argv[2]))
@@ -782,7 +816,7 @@ if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == 'kazu': sys.exit(kazu())
     if len(sys.argv) == 2 and sys.argv[1] == 'nanmai': print(nanmai()); sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == 'hatta': sys.exit(hatta(sys.argv[2]))
-    if len(sys.argv) >= 3 and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2], 'soudan' in sys.argv[3:], next((a[2:] for a in sys.argv[3:] if a.startswith('話=')), '')))
+    if len(sys.argv) >= 3 and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2], 'soudan' in sys.argv[3:], next((a[2:] for a in sys.argv[3:] if a.startswith('話=')), ''), [a[2:] for a in sys.argv[3:] if a.startswith('見=')]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'tanomu': sys.exit(tanomu(sys.argv[2], sys.argv[3:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'mikomi': sys.exit(mikomi(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'terasu': sys.exit(terasu(sys.argv[2], sys.argv[3], sys.argv[4:]))
