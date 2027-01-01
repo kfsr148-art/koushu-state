@@ -1,27 +1,31 @@
 {
-    "t":  "2027-01-02T00:49:13+09:00",
-    "free_mb":  8438,
+    "t":  "2027-01-02T00:50:56+09:00",
+    "free_mb":  8370,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2448,
     "paper":  null,
-    "last_skip":  "2027-01-02 00:49:10 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 00:50:52 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 00:48:39 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 00:49:09 gh list kekka done (exit 0)",
-                     "2027-01-02 00:49:10 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-02 00:49:11 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-02 00:49:11 gh read iki/yasumi-ni.json fell: exit 1, free 8453MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-02 00:50:39 gh list kekka begin (cut after 240 s)",
+                     "2027-01-02 00:50:52 gh list kekka done (exit 0)",
+                     "2027-01-02 00:50:52 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-02 00:50:53 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-02 00:50:53 gh read iki/yasumi-ni.json fell: exit 1, free 8371MB, err: gh: Not Found (HTTP 404)"
                  ],
-    "rc":  null,
-    "claude_n":  1,
+    "rc":  {
+               "name":  "taba-40",
+               "pid":  4288,
+               "url":  "https://claude.ai/code"
+           },
+    "claude_n":  2,
     "matsu":  11,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  275,
+                  "gap_s":  29,
                   "late_s":  null,
-                  "last_run_wall_s":  21,
-                  "last_run_sw_s":  21
+                  "last_run_wall_s":  302,
+                  "last_run_sw_s":  302
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -31,16 +35,13 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  1710,
-    "lap":  "mem=360 loop=376 tail=485 lock=486 log=505 rc=1710",
-    "win_busy":  null,
-    "win_at":  null,
+    "ms":  2520,
+    "lap":  "mem=320 loop=336 tail=465 lock=466 log=484 rc=2520",
+    "win_busy":  false,
+    "win_at":  1798818587,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "rc":  "no live session record with bridgeSessionId in sessions/",
-                     "win_busy":  "no live interactive session record in sessions/",
-                     "win_at":  "no live interactive session record"
+                     "paper":  "lock is this run (called at the head, nothing taken yet)"
                  },
     "floor":  {
                   "floor":  11,
