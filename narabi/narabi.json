@@ -773,17 +773,16 @@
     "by": "nidaime",
     "at": 1798777843
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798778744
+   },
    "bubun": [],
    "kami": [
     "w1270-hako.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1270-hako.md",
-     "by": "nidaime",
-     "at": 1798777843
-    }
+   "hashiru": [],
+   "kamiSumi": [
+    "w1270-hako.md"
    ]
   },
   {
@@ -1856,6 +1855,12 @@
    "waku": "1271",
    "by": "nidaime",
    "kami": "w1271-hako-narashi.md"
+  },
+  {
+   "at": 1798778744,
+   "ji": "sumi",
+   "waku": "1270",
+   "by": "nidaime"
   }
  ]
 }
