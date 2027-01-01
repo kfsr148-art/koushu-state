@@ -788,10 +788,7 @@
    "sys": 0,
    "seq": 42,
    "at": 1798778198,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798780174
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -807,10 +804,15 @@
     }
    ],
    "tochuu": {
-    "n": 2,
-    "at": 1798780098,
+    "n": 3,
+    "at": 1798780375,
     "by": "nidaime",
-    "kami": "w1271-hako-narashi-tsuzuki-2.md"
+    "kami": "w1271-hako-narashi-tsuzuki-3.md"
+   },
+   "temachi": {
+    "at": 1798780375,
+    "why": "3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）",
+    "kami": "temachi/w1271-hako-narashi-tsuzuki-3.md"
    }
   },
   {
@@ -1985,6 +1987,20 @@
    "waku": "1271",
    "by": "nidaime",
    "kami": "w1271-hako-narashi-tsuzuki-2.md"
+  },
+  {
+   "at": 1798780375,
+   "ji": "tochuu",
+   "waku": "1271",
+   "by": "nidaime",
+   "n": 3
+  },
+  {
+   "at": 1798780375,
+   "ji": "temachi",
+   "waku": "1271",
+   "by": "nidaime",
+   "n": 3
   }
  ]
 }
