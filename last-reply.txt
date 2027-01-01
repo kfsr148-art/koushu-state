@@ -1,14 +1,8 @@
-刻: 2027-01-01 21:08:45
+刻: 2027-01-01 21:10:21
 件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-The first check failed 1285 on condition 3. The 4-person top-up only looked at ledger waits and never at the shared queue (`narabi.json`). It now does.
-
-- **Queue test:** with 1 helper running and 3 papers in the queue, it offers 2 papers. With 3 helpers running, it stays quiet.
-- **Report:** `reports/w1285.md` lists all 5 reasons helpers weren't started, the test results, and how to undo the changes.
-- **Other check finding:** the log wording that still said "0 helpers" is fixed too.
-
-The second check is running now. If it passes, I write the card, commit the report, and go back to 1281.
+The commit is running its pre-commit checks in the background; the first two passed. I'll wait for it and the second check.
 
 Remaining: 2
-1. Frame 1285, together with 1286: second check, then the card and commit.
+1. Frame 1285, together with 1286: second check, the commit finishing, then the card and push.
 2. Frame 1281: 3 steps left, starting after the 1285 card.
