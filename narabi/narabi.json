@@ -768,11 +768,21 @@
    "sys": 0,
    "seq": 41,
    "at": 1798777757,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798777843
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1270-hako.md"
+   ],
+   "hashiru": [
+    {
+     "kami": "w1270-hako.md",
+     "by": "nidaime",
+     "at": 1798777843
+    }
    ]
   }
  ],
@@ -1780,6 +1790,13 @@
    "ji": "sumi",
    "waku": "1263",
    "by": "ichidai"
+  },
+  {
+   "at": 1798777843,
+   "ji": "toru",
+   "waku": "1270",
+   "by": "nidaime",
+   "kami": "w1270-hako.md"
   }
  ]
 }
