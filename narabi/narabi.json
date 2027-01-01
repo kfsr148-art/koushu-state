@@ -695,27 +695,24 @@
     "by": "nidaime",
     "at": 1798781485
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798781493
+   },
    "bubun": [],
    "kami": [
     "w1268-ni-naosu.md",
     "w1268-ni-naosu-tsuzuki-1.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1268-ni-naosu.md",
-     "by": "nidaime",
-     "at": 1798781485
-    }
-   ],
+   "hashiru": [],
    "tochuu": {
-    "n": 1,
+    "n": 0,
     "at": 1798777982,
     "by": "nidaime",
     "kami": "w1268-ni-naosu-tsuzuki-1.md"
    },
    "kamiSumi": [
-    "w1268-ni-naosu-tsuzuki-1.md"
+    "w1268-ni-naosu-tsuzuki-1.md",
+    "w1268-ni-naosu.md"
    ]
   },
   {
@@ -2186,6 +2183,12 @@
    "waku": "1268",
    "by": "nidaime",
    "kami": "w1268-ni-naosu.md"
+  },
+  {
+   "at": 1798781493,
+   "ji": "sumi",
+   "waku": "1268",
+   "by": "nidaime"
   }
  ]
 }
