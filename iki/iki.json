@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-01T20:10:55+09:00",
-    "free_mb":  8484,
+    "t":  "2027-01-01T20:15:54+09:00",
+    "free_mb":  8400,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2704,
     "paper":  null,
-    "last_skip":  "2027-01-01 20:09:53 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2027-01-01 20:13:57 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 20:09:53 gh tree nidaime (for kekka) done (exit 0)",
-                     "2027-01-01 20:09:53 gh list kekka begin (cut after 240 s)",
-                     "2027-01-01 20:09:55 gh list kekka done (exit 0)",
-                     "2027-01-01 20:09:56 pool: listed again, 0 waiting (7 not takeable by this machine now)",
-                     "2027-01-01 20:10:51 pool: kakari nobasu (alive stamp, 1 running) iki 1798801849"
+                     "2027-01-01 20:13:57 gh tree nidaime (for kekka) done (exit 0)",
+                     "2027-01-01 20:13:57 gh list kekka begin (cut after 240 s)",
+                     "2027-01-01 20:13:59 gh list kekka done (exit 0)",
+                     "2027-01-01 20:14:00 pool: listed again, 0 waiting (7 not takeable by this machine now)",
+                     "2027-01-01 20:15:51 pool: kakari nobasu (alive stamp, 1 running) iki 1798802149"
                  ],
     "rc":  {
                "name":  "taba-4b",
@@ -36,9 +36,9 @@
                      "last":  null
                  },
     "ms":  2539,
-    "lap":  "mem=383 loop=422 tail=598 lock=605 log=644 rc=2539",
+    "lap":  "mem=378 loop=421 tail=589 lock=595 log=634 rc=2539",
     "win_busy":  true,
-    "win_at":  1798801851,
+    "win_at":  1798802148,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
@@ -49,7 +49,7 @@
                   "m":  8
               },
     "mita":  {
-                 "ichi":  1798801824,
+                 "ichi":  1798802124,
                  "san":  1798800311
              },
     "kami_matsu":  {
