@@ -197,7 +197,16 @@ def okure(tano, oku, tashi, nani):   # 数「受け答え」（1-1 02:25 本人�
     import datetime as D
     a, b = (D.datetime.strptime(x, '%Y-%m-%d %H:%M') for x in (tano, oku)); m = int((b - a).total_seconds() // 60)
     open(os.environ.get('OKUTTA_OKURE') or os.path.join(KOKO, 'okure.tsv'), 'a', encoding='utf-8').write(f'{tano}\t{oku}\t{m}\t{int(tashi)}\t{nani}\n'); print(f'{m}分・言われていない手順 {tashi}'); return 0
-def henji(f, soudan=False, hanashi=''):
+NAI = re.compile(r'(口|道具|仕組み|台本|決まり|機能|設定|錠|記録|作り|道)[^。、\n]{0,12}?(が|は|も)?(まだ|そもそも|全然)?(?<!じゃ)(?<!では)(なかった|無かった|なくて|無くて|ない|無い)(?!か)|(作り|仕組み|道具|台本|一代目|二代目|1台目|2台目)の(せい|問題)(?!(じゃ|では)な)|しかできな|できない作り')
+def nashi(t, mita):   # 錠「見ずに無い」（1-1 09:59 本人・優先「そういうの直せよ。性格を数値化して」）：「口がなかった」「作りのせい」は、見た記録（見=枝:道 か 見=commit の番号）が本当に在る時だけ書ける
+    t2 = re.sub(r'「[^」]*」', '', t); hit = [x.strip() for x in re.split(r'(?<=[。\n])', t2) if NAI.search(x)]
+    if not hit: return []
+    ng = [m for m in mita if subprocess.run(['git', '-C', os.path.dirname(KOKO), 'cat-file', '-e', ('origin/' + m) if ':' in m else m + '^{commit}'], capture_output=True).returncode]
+    if mita and not ng: return []
+    return ['見た記録が付いていない：' + x[:70] for x in hit] + ['その記録は置き場に無い：' + m for m in ng]
+def henji(f, soudan=False, hanashi='', mita=()):
+    ns = nashi(open(f, encoding='utf-8').read(), mita)
+    if ns: print('\n'.join(ns)); print('出さない'); tome('見ずに無い'); return 1
     # 錠「段」の聞き方：聞き返す言葉は「ニンニク入れますか？」に揃える（2026-12-29 15:52 本人「ニンニク入れますかに変えられる」）
     kk = KIKI.search(open(f, encoding='utf-8').read())
     if kk and '段' not in {x[1] for x in yomu(HAZUSHI)}: print('聞き方が違う：' + kk[0] + ' → ニンニク入れますか？'); print('出さない'); tome('段'); return 1
@@ -243,7 +252,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('片言', '入った物', 'ねじれ', '声の案', '元の言葉', '安全のつもり', 'もしの備え', '勝手な順', '要らない手', '問い', 'その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('見ずに無い', '片言', '入った物', 'ねじれ', '声の案', '元の言葉', '安全のつもり', 'もしの備え', '勝手な順', '要らない手', '問い', 'その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -792,7 +801,7 @@ if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == 'kazu': sys.exit(kazu())
     if len(sys.argv) == 2 and sys.argv[1] == 'nanmai': print(nanmai()); sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == 'hatta': sys.exit(hatta(sys.argv[2]))
-    if len(sys.argv) >= 3 and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2], 'soudan' in sys.argv[3:], next((a[2:] for a in sys.argv[3:] if a.startswith('話=')), '')))
+    if len(sys.argv) >= 3 and sys.argv[1] == 'henji': sys.exit(henji(sys.argv[2], 'soudan' in sys.argv[3:], next((a[2:] for a in sys.argv[3:] if a.startswith('話=')), ''), [a[2:] for a in sys.argv[3:] if a.startswith('見=')]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'tanomu': sys.exit(tanomu(sys.argv[2], sys.argv[3:]))
     if len(sys.argv) == 3 and sys.argv[1] == 'mikomi': sys.exit(mikomi(sys.argv[2]))
     if len(sys.argv) >= 4 and sys.argv[1] == 'terasu': sys.exit(terasu(sys.argv[2], sys.argv[3], sys.argv[4:]))
