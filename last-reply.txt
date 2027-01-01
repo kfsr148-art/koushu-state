@@ -1,11 +1,14 @@
-刻: 2027-01-02 00:43:02
-件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
+刻: 2027-01-02 02:00:49
+件名: 枠 1177 一代目の再起動の戻りを見る
 
-I didn't run frame 1177 again. It's the same restart-this-PC job auto mode blocked at 00:08. I marked the line [x], and the inbox has nothing else open.
+The inbox had one open item, and I closed it without handing anything off.
 
-**Do you want to restart this PC once yourself, or tell me it's OK to restart it (frame 1177)?**
+- **What it asked:** the watcher saw the number of running helpers drop to zero. It asked me to give some open shelf issues to helpers (#74, #75, #104–#117 and 11 more).
+- **Why I didn't:** I checked #74, #75, #104, #105, #107 and #111–#117, and every one carries the 棚-案 label, meaning "don't run until you say so." They also carry 棚-控え ("looked at, not used"). CLAUDE.md only lets me work shelf items you asked for. I didn't open the other 11; they are probably labeled the same way. I made the same call on this prompt at 22:49 and 23:11 last night.
+- **What I did:** closed the item with `job-sync.js inbox-done`. The inbox now has 0 unprocessed items, and the ledger and the shared list are both empty.
 
-Remaining: 3 items.
-1. Frame 1293: find out why test B failed under load (2 failed runs out of 4 while the CPU was at 94%).
-2. Shelf item #121: helper 2 is still working on it. When its report comes in, I'll do the re-checks and take off the done list any job that isn't really done.
-3. Frame 1177: waiting on you to restart this PC, or to say I may.
+One oddity: the status line shows "預け 2" (2 jobs set aside), but `job-sync.js next` says there are none. I left it alone.
+
+残り0件
+
+待ち: なし
