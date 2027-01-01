@@ -514,17 +514,16 @@
     "by": "nidaime",
     "at": 1798764835
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798767057
+   },
    "bubun": [],
    "kami": [
     "w1257-saiki-kesu.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1257-saiki-kesu.md",
-     "by": "nidaime",
-     "at": 1798764835
-    }
+   "hashiru": [],
+   "kamiSumi": [
+    "w1257-saiki-kesu.md"
    ]
   },
   {
@@ -1377,6 +1376,12 @@
    "ji": "toru",
    "waku": "1261",
    "by": "ichidai"
+  },
+  {
+   "at": 1798767057,
+   "ji": "sumi",
+   "waku": "1257",
+   "by": "nidaime"
   }
  ]
 }
