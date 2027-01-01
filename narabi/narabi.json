@@ -1453,11 +1453,21 @@
    "sys": 0,
    "seq": 71,
    "at": 1798846217,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798846376
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1303-kowake-ire.md"
+   ],
+   "hashiru": [
+    {
+     "kami": "w1303-kowake-ire.md",
+     "by": "nidaime",
+     "at": 1798846376
+    }
    ]
   },
   {
@@ -1483,13 +1493,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798771316,
-   "ji": "yarenai",
-   "waku": "1266",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798771856,
    "ji": "yarenai",
@@ -2815,6 +2818,13 @@
    "ji": "sumi",
    "waku": "1300",
    "by": "ichidai"
+  },
+  {
+   "at": 1798846376,
+   "ji": "toru",
+   "waku": "1303",
+   "by": "nidaime",
+   "kami": "w1303-kowake-ire.md"
   }
  ],
  "hako": [],
