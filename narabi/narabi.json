@@ -691,14 +691,23 @@
    "sys": 0,
    "seq": 38,
    "at": 1798775610,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798781485
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1268-ni-naosu.md",
     "w1268-ni-naosu-tsuzuki-1.md"
    ],
-   "hashiru": [],
+   "hashiru": [
+    {
+     "kami": "w1268-ni-naosu.md",
+     "by": "nidaime",
+     "at": 1798781485
+    }
+   ],
    "tochuu": {
     "n": 1,
     "at": 1798777982,
@@ -2170,6 +2179,13 @@
    "waku": "1274",
    "by": "nidaime",
    "kami": "w1274-tebanasu-ireru-tsuzuki-1.md"
+  },
+  {
+   "at": 1798781485,
+   "ji": "toru",
+   "waku": "1268",
+   "by": "nidaime",
+   "kami": "w1268-ni-naosu.md"
   }
  ]
 }
