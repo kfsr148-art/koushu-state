@@ -1,4 +1,11 @@
-刻: 2027-01-01 20:15:39
+刻: 2027-01-01 20:17:13
 件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-Both helpers are still running; I'll pick up when they report back. One thing already shows: the panel says 0 helpers running right now, even though I just started two. So the count doesn't see helpers started with the Agent tool.
+I'm working on 1285 and its first step isn't done yet. Two read-only helpers are still out: one finding where the "one paper at a time" rule comes from, one finding how the "not running" count is made. I'll make the fix once they report back.
+
+- **Inbox line at 20:08:38**: it asked to keep going on 1281 with helpers. I marked it `[x]` without doing it, because your words in frame 1285 (bridge frame 1286) say to put 1281 off. 1281 is held in the deposit list and resumes after 1285.
+- **Helpers**: I logged both in the ledger with `job-sync hataraki start` so the panel can count them. That may be part of why the panel showed 0 earlier.
+
+Remaining: 2
+1. Frame 1285: 0 of 5 steps done
+2. Frame 1281: deposited, resumes after 1285
