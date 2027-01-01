@@ -300,7 +300,10 @@
    "sys": 0,
    "seq": 18,
    "at": 1798527820,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798822436
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -312,14 +315,6 @@
    "tebanashi": {
     "at": 1798820903,
     "kara": "ichidai"
-   },
-   "yarenai": {
-    "nidaime": {
-     "nai": [
-      "~/.claude/job-stack.json"
-     ],
-     "at": 1798821913
-    }
    }
   },
   {
@@ -1296,19 +1291,13 @@
  ],
  "iki": {
   "ichidai": {
-   "at": 1798818455
+   "at": 1798822433
   },
   "nidaime": {
    "at": 1798821909
   }
  },
  "kiroku": [
-  {
-   "at": 1798766479,
-   "ji": "sumi",
-   "waku": "1256",
-   "by": "nidaime"
-  },
   {
    "at": 1798766576,
    "ji": "tochuu",
@@ -2643,6 +2632,12 @@
    "waku": "1177",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798822436,
+   "ji": "toru",
+   "waku": "1177",
+   "by": "ichidai"
   }
  ],
  "hako": [],
