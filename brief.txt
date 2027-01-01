@@ -1,14 +1,14 @@
-stat: 作業中
-head: 作業中、、、。
+stat: 待ち
+head: 裏方作業中、、、。
 subj: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 sNow: 返りと札 (4/5)
 mikomi: 71分 開始 20:08 書いた 20:12 終わり 20:44
 omoteEnd: 20:44 (今の仕事 残り1段（始まり 20:08・見込み 71分（20:12 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 33分＝直近24時間の11枠の中央値）・見込みと実測の比 3.09（直近24時間 4組・参考…)
-uraEnd: 20:55 (下請け 1本（1本 15分＝直近24時間 130本の中央値）・雲 0本・見込みを過ぎて動いているので今から5分刻みで延ばした)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 131本の中央値）・雲 0本)
 rl: s % sr  w 78%
 fable: 0% リセット 1/4 20:00（API 20:42）
 card: 01/01 20:16:21 🪟 異常です（手が要ります） / 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
-ura: 下請け1本動作中（Review ura.js …）／直近 20:53 Measure help… 終、20:35 Review idle-… 終、20:21 Find origin … 終／雲 走り0・直近 20:31 通しの確かめ（枠 1074） 成功、20:28 公開の後の試し 成功、20:27 自動検査と配信 成…
-reply: 2027-01-01 20:54:28 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直…
-replyBody: I have a before-and-after count from that log, one line per minute today. | Helpers running | Before 20:20 | After 20:20 | |---|---|---| | 0 | 464 of 575 (81%) | 6 of 15 (40%) 
+ura: 下請け動作0／直近 20:55 Review ura.j… 終、20:53 Measure help… 終、20:35 Review idle-… 終／雲 走り0・直近 20:31 通しの確かめ（枠 1074） 成功、20:28 公開の後の試し 成功、20:27 自動検査と配信 成功
+reply: 2027-01-01 20:55:25 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直…
+replyBody: I closed the 20:54 nudge that pointed at 1286 again. It's the same job as 1285, and its ledger row closes when the 1285 card goes out. The panel re-ring for 1281 (20:54:21) stays open in the inbox. I'
 wait: 0
