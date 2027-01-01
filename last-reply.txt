@@ -1,12 +1,10 @@
-刻: 2027-01-01 15:07:01
+刻: 2027-01-01 15:12:47
 件名: 枠 1255 の見込み超えの知らせが、札の後も閉じずに残った元
 
-終わり（VAIO 15:1x）。朝 04:56 の「枠 1255 の見込み超え」の急ぎが、1255 の札が 05:56 に出た後も約10時間順番待ちに残っていました。元を直して、この枠を済みにしました。
+I picked up where the last session left off: nothing is left to run.
 
-- **元**：台帳のその刻には行が二つありました。本物の直しの枠（未了）と、同じ知らせを捨てた「重複・捨てた」の行です。`uketori.js:33` は刻を鍵に行を引くので、後の「重複」の行が本物を隠していました。そのため `orders-count.js:119` の順番待ちの数えは、この枠を外しませんでした。受け取りの門のほうは、この枠を「閉じた」と間違えていました。
-- **直し**：二つの案を比べ、元から直る方を取りました。`uketori.js:33` で、「重複」の行が先にある同じ刻の行を上書きしないようにしました。写しは `uketori.js.bak-w1255tsumari` です。直す前の写しではこの枠が順番待ちから外れず、直した後は外れるのを、同じ台帳で確かめました。今の台帳で同じ形の刻は38件あり、まだ未了だったのはこの一件だけです。台帳の行は「済」になりました。
-- **1255 の見込み超え**：足し1〜3 で仕事が増えた分です。止まりの控えは 05:57 に自動で閉じていました。
-- **気づいた事**：~/.claude の git では、uketori.js が前から「消す」で積まれています。私が積んだものではないので触らず、commit もしていません。
-- 枠 1247 と 1263 はどちらも済んでいて、受信箱の行は [x] にしました。週の使用量の%は、控えが 11-23 の値のままで読めませんでした。
+- **Frame 1255:** all three of its steps are checked off and its closing card went out at 15:06. This was the look into why the alert for 1255 running past its estimate stayed open after the card. The cause was `uketori.js`, a script under `~/.claude`: it let a "duplicate, dropped" row hide the real row that had the same timestamp. That script is already fixed.
+- **Inbox:** the "conversation was cut" line is now marked `[x]`, so no open items are left.
+- **Still waiting on you:** for frame 1247, move the `stable` tag to `918b50dcec` (v1667) and push it. You have to type that one yourself with `!`.
 
-残り0件
+Remaining: 0 (apart from the one waiting on you above).
