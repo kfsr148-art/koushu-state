@@ -1481,18 +1481,14 @@
     "by": "nidaime",
     "at": 1798846443
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798847621
+   },
    "bubun": [],
    "kami": [
     "w1302-kanarazu.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1302-kanarazu.md",
-     "by": "nidaime",
-     "at": 1798846443
-    }
-   ],
+   "hashiru": [],
    "wakenai": [
     {
      "at": 1798847418,
@@ -1501,6 +1497,9 @@
      "shu": "toru",
      "why": "残りは同じ w1302-kanarazu/ の README と commit・push だけで、一続きの同じ書き物（分けると二人が同じファイルを触る）"
     }
+   ],
+   "kamiSumi": [
+    "w1302-kanarazu.md"
    ]
   }
  ],
@@ -1513,13 +1512,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798774275,
-   "ji": "yarenai",
-   "waku": "1266",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798775276,
    "ji": "yarenai",
@@ -2844,6 +2836,12 @@
    "by": "nidaime",
    "kami": "w1302-kanarazu.md",
    "shu": "toru"
+  },
+  {
+   "at": 1798847621,
+   "ji": "sumi",
+   "waku": "1302",
+   "by": "nidaime"
   }
  ],
  "hako": [],
