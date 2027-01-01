@@ -1,15 +1,17 @@
-刻: 2027-01-01 12:04:26
+刻: 2027-01-01 12:07:37
 件名: 枠 1247：安定版の印 stable を v1667 に進める
 
-`! gh workflow run stable-tsuki1.yml …` で起こした走りは、GitHub の側にまだ一本も見えていません。
+stable はまだ進んでいません。打ってもらった `gh workflow run stable-tsuki1.yml` の走りが GitHub の一覧に出ておらず、stable は今も c53acc71e（v1516）を指しています。
 
-- **走りの一覧**：`stable-tsuki1.yml` の走りは、最後が 12-31 10:26（走り 52878545652）の一本だけです。二度見ましたが、新しい走りは出ていません。
-- **stable**：遠隔では今も c53acc71e（v1516）のままです。
-- **打った字の出力**：窓には見えていません。gh が何か字を返していれば、それを貼ってください。窓は同じ命令を打ち直しません（前に見張りに断られたため）。
+- **記録**：置いた物の一覧（`~/.claude/oita-ichiran.md`）の枠 1247 の行に、この事を書き足しました。
+- **見張りの催促**：12:05 にまた「下請けを起こせ」が来ました。同じ見立ては 11:58 に済んでいるので、新しく下請けは起こさず、受信箱の行を [x] にしました。
 
-一つ気をつけてほしい点があります。この仕掛けは stable を check-pass へ進めます。check-pass は今 6789dbc032 で、版は v1668 です。走りが通れば、stable は v1667 でなく v1668 を指します。
-- v1668 でよければ：走りが出た後に窓が stable の指す先を確かめ、CLAUDE.md の作法46 を v1668 に直して札を出します。
-- 名指しどおり v1667 にしたければ：前に渡した一行（`! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`）の方を打ってください。
+**本人にしてもらう事**（どちらか一つ）：
+- gh が字を返していれば、その字をこの窓に貼ってください。ただし、この仕掛けは stable を check-pass へ進めるので、通れば stable は v1667 でなく v1668（6789dbc032）を指します。
+- 名指しどおり v1667 にしたければ、次の一行を貼ってください。
+  `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
+
+stable が動いたら、窓が指す先を確かめ、CLAUDE.md の作法46 の版を直して札を出します。
 
 残り1件
-1. 枠 1247：stable の付け替え（走りが見えない・gh の出力待ち）
+1. 枠 1247：stable の付け替え（本人の手待ち）
