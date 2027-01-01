@@ -1,16 +1,14 @@
-刻: 2027-01-02 00:00:15
+刻: 2027-01-02 00:08:24
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-The inbox is clear, so there is nothing new to pick up right now.
+Frame 1177 didn't run. Auto mode blocked it because the job is to restart this PC for real, and it flagged that as a destructive action.
 
-- **Inbox:** the one open line was the notice that the conversation had been cleared. I marked it [x]; no unprocessed lines remain.
-- **Carried-over job:** the job still in progress was explaining why frame 1281 took longer than estimated, and it was already finished in the last conversation. There were three causes:
-  1. One helper never returned, so only `ochita.js` had been finished.
-  2. The helper's working folder was refused write access, so the helper had to be asked again.
-  3. Another push beat mine to the remote, and git's automatic stash then clashed, so I pushed again.
+**Do you want to restart this PC once yourself, or tell me it's OK to restart it (frame 1177)?**
 
-  The frame-1281 card went out at 23:44 on 01-01, and all three orders for it (23:07, 23:25, 23:26) are recorded as done in the ledger.
-- **Queue:** there are no waiting jobs and no deferred jobs.
+- **What the job is:** restart this PC once, then check from the logs that it came back up, picked up jobs from the queue by itself, and didn't restart a second time.
+- **What I did after the block:** I didn't retry it or try another way. I took my mark off the job so it's back in the queue. The block is logged as a permission stop, and the job is in `~/.claude/oita-ichiran.md` as waiting on you.
+- **Inbox:** the line for this job is marked [x], and nothing else is open.
+- **Frame 1178:** its paper was rewritten to the same "restart once" wording, so it will most likely be blocked the same way.
 
-Remaining, 1 item:
-1. Adding the kakari.js mark fix to the second machine is parked until you can do it yourself.
+Remaining: 1 item.
+1. Frame 1177: waiting on you to restart the PC, or to say I may.
