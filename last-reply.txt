@@ -1,9 +1,7 @@
-刻: 2027-01-01 20:57:25
+刻: 2027-01-01 21:00:45
 件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-Frame 1286 kept being offered as waiting work, so I marked it as being handled (`job-sync.js hand-off 1286`). 1286 is the bridge frame that ordered 1285, so it closes when the 1285 card goes out.
-
-The 1285 card is still waiting on the checker's verdict. Frame 1281 picks up its last 3 steps after that.
+Frame 1286 is still offered as waiting work, and marking it as handled didn't stop that. Any ledger row not yet closed counts as waiting, and 1286's row only closes when the 1285 card goes out. So the repeat prompts stop once the checker passes 1285 and I write the card.
 
 Remaining: 2
 1. Frame 1285, together with 1286: waiting on the checker's verdict, then the card.
