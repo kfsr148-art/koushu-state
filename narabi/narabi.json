@@ -680,11 +680,21 @@
    "sys": 0,
    "seq": 35,
    "at": 1798769277,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798769332
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1057-modoru.md"
+   ],
+   "hashiru": [
+    {
+     "kami": "w1057-modoru.md",
+     "by": "nidaime",
+     "at": 1798769332
+    }
    ]
   },
   {
@@ -1526,6 +1536,13 @@
    "waku": "1265",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798769332,
+   "ji": "toru",
+   "waku": "1057",
+   "by": "nidaime",
+   "kami": "w1057-modoru.md"
   }
  ]
 }
