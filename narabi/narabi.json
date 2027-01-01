@@ -555,14 +555,12 @@
    "sys": 0,
    "seq": 30,
    "at": 1798764785,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798764978
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
-    "w1261-toreru-ka.md"
+    "w1261-toreru-ka.md",
+    "w1261-toreru-ka-tsuzuki-1.md"
    ],
    "hashiru": [
     {
@@ -570,7 +568,13 @@
      "by": "nidaime",
      "at": 1798764978
     }
-   ]
+   ],
+   "tochuu": {
+    "n": 1,
+    "at": 1798766576,
+    "by": "nidaime",
+    "kami": "w1261-toreru-ka-tsuzuki-1.md"
+   }
   },
   {
    "waku": "1262",
@@ -1346,6 +1350,13 @@
    "ji": "sumi",
    "waku": "1256",
    "by": "nidaime"
+  },
+  {
+   "at": 1798766576,
+   "ji": "tochuu",
+   "waku": "1261",
+   "by": "nidaime",
+   "n": 1
   }
  ]
 }
