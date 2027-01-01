@@ -1,10 +1,11 @@
-刻: 2027-01-01 17:49:21
+刻: 2027-01-01 17:51:03
 件名: 枠 1279・1247：今：1278 起こす係が共通の列も見る
 
-The inbox is clear, and the 1278 test run is still going (about 18:10); the watcher will wake me when it finishes.
+I'm still waiting on the 1278 test run; I moved its expected finish to 18:30 because it's slower than I estimated.
 
-- **Watcher's request:** I started one small read-only helper (sonnet) to list the files frame 1279 touches, as the nudge asked. It's still running.
-- **Inbox:** I marked 10 lines done: the frame 1279 signal and its reminders, the nudges to start a helper, and the third machine's "too few helpers" signal. That signal listed only one startable job, and that helper is now running.
+- **Helper's report:** the file list for frame 1279 matches what I already had, and the helper wrote nothing.
+- **Test run so far:** in the "takeable work the window ignores" case, the watcher woke the window exactly 3 times, 5 minutes apart, in both the 30-minute and 1-hour runs. The 2-hour run has also reached 3 wakes and is still going.
+- **Still to run:** the empty-queue case, the "only jobs this machine can't do" case, the "window takes it after one wake" case, and the 12-at-once test.
 
 残り3件
 1. 1278: read the test results; if they pass, install it in the real file, write the README, commit and push, and record when the window next takes a job from the queue.
