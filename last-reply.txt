@@ -1,28 +1,24 @@
-刻: 2027-01-01 21:24:05
-件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
+刻: 2027-01-01 21:38:22
+件名: 枠 1281：センコが足した決めを一代目の台本から一本ずつ消す
 
-Frame 1285 is done: this machine now keeps up to three helpers running alongside the window, four workers in all, whenever there's work. Bridge frame 1286, which ordered 1285 first, closed with it. The independent checker failed it twice and passed it on the third round; I fixed each gap it found. The report is pushed (`222562bd45`) and 1285 is marked done in the shared queue.
+**作業中**：受信箱にあった枠は全部受けました。1287 は済み、1281 は手伝い三人が今やっています。
 
-There were four reasons this machine ran alone:
-1. **The queue nudge said "one at a time".** The watcher's prompt told the window to take the top paper, finish it, then take the next. It now says to hand papers that don't share files to helpers and run them in parallel.
-2. **The "add helpers" nudge only fired at zero helpers.** Now it fires whenever fewer than three are running and fills only the empty seats. It never offers a frame that shares files with a running helper.
-3. **That nudge ignored the shared queue.** Papers waiting in the queue now count as work too.
-4. **The panel said "no helpers running" while helpers ran.** The background worker starts Claude with hooks turned off, so its helpers were never logged, and every counter saw zero. `ura.js` now reads the helpers' own transcript files and adds them to the log, and marks them stopped when they finish or go quiet for 10 minutes.
+**枠 1287（終わった仕事が表から自分で消える直しを一代目に入れる）＝済み**
+- 直しを一代目の kakari.js に入れました。入れた後の sha が手伝いの返しと同じで、構文検査も通ったのを自分で確かめました。
+- 写しの列の試しは、入れた後 60件全部通りました（30分・1時間・2時間刻んだ分と、12人同時を二回の分を含む）。
+- 終わったのに表に残っていた仕事は、入れる前6件・入れた後0件（同じ数え方）。本当に途中の仕事は消えずに残っています。
+- 入れる前の字での12人同時の試しは、25秒で切れたので数が取れていません。
+- 列では済みにしました。kakari.js は git に載っていない物で、前からの「消した印＋載っていない」形のままなので、commit・押しはしていません。
 
-I changed three scripts in `~/.claude`: `idle-wake.js`, `heiretsu-check.js` and `ura.js`. Each has a backup named `*.bak-20270101-w1285`. I didn't touch settings, hooks, permissions or `inbox-watch.ps1`, and deleted nothing.
+**列の残り**
+- 1177（再起動の確かめ）：紙は休みの所にあり「ほかの仕事が列に残る間は取らない」とあるので、列に返しました。
+- 1288・1289：二代目が取っていたので取っていません。
 
-**Seen for real:** at 20:34–20:35 the window plus three helpers were running at once.
+**枠 1281（センコが足した決めを一代目の台本から消す）＝途中**
+- 台帳では一段目が済みになっていましたが、実際に解き終わっていたのは 24本のうち ochita.js 1本だけでした。naoshi-bag-hook.js には、ぶつかった所の印がまだ残っています。
+- 残りの23本を三つに分け（8・8・7本）、手伝い三人に写しで解いて起こして見てもらっています。job-sync.js は前に本物で落ちた台本なので、念入りに確かめるよう頼みました。
+- 本物の ~/.claude へは、返りが揃ってから窓が一本ずつ入れます。
 
-**Tests on scratch copies:**
-- Moving the clock forward 30 minutes, 1 hour and 2 hours with nothing to do produced no nudges.
-- Running the helper scan 12 times at once, twice, added no duplicate rows.
-- Running `idle-wake.js` 12 times at once printed the same nudge line 4 times. This race existed before my change and shouldn't happen for real, because the background loop runs it once a minute.
-
-**Before and after:** from the per-minute log, 0 helpers were running in 81% of minutes before 20:20 (464 of 575) and in 40% after (6 of 15). The "after" window is only 15 minutes, so that isn't a result yet. I haven't redone the paper's own count (186 of 274 snapshots); reading today's git history takes over 3 minutes here, so it needs to go to the cloud.
-
-Frame 1281 resumes in the next conversation. The card triggered the usual clear-and-continue, and your panel re-ring for it (20:54) is still open in the inbox.
-
-Remaining: 3
-1. Frame 1281: 3 steps left, resuming in the next conversation.
-2. Redo the paper's before-and-after count in the cloud.
-3. Three small wording fixes the last check flagged in `idle-wake.js` (two lines that read as contradicting, one out-of-date comment).
+残り2件
+1. 枠 1281：三人の返りを受けて、一本ずつ本物へ入れて起こして見る（24本）
+2. 枠 1281：98件の刻を進めた写しと12人同時二回の試し、返りと札
