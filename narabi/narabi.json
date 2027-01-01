@@ -1301,11 +1301,21 @@
    "sys": 0,
    "seq": 63,
    "at": 1798832986,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798833056
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1294-surechigai.md"
+   ],
+   "hashiru": [
+    {
+     "kami": "w1294-surechigai.md",
+     "by": "nidaime",
+     "at": 1798833056
+    }
    ]
   }
  ],
@@ -1318,18 +1328,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798767225,
-   "ji": "sumi",
-   "waku": "1261",
-   "by": "ichidai"
-  },
-  {
-   "at": 1798767316,
-   "ji": "toru",
-   "waku": "1177",
-   "by": "ichidai"
-  },
   {
    "at": 1798767400,
    "ji": "kaesu",
@@ -2665,6 +2663,13 @@
    "ji": "sumi",
    "waku": "1178",
    "by": "senko"
+  },
+  {
+   "at": 1798833056,
+   "ji": "toru",
+   "waku": "1294",
+   "by": "nidaime",
+   "kami": "w1294-surechigai.md"
   }
  ],
  "hako": [],
