@@ -1,14 +1,17 @@
-刻: 2027-01-01 12:17:35
-件名: 枠 1247：安定版の印 stable を v1667 に進める
+刻: 2027-01-01 13:33:00
+件名: 枠 1267：枠 1247 を一回手放し、列の枠 1263（再起動の台本の入れ替え）を先に取る
 
-12:17 に見ても stable は c53acc71e（v1516）のままで、枠 1247 は本人の手待ちです。
+Finished at 13:32. I took 枠 1267 from the bridge and did 枠 1263 from the shared queue. The new restart script is installed and running, but one of the four install jobs (w1256) broke a script here, so I put it back.
 
-見張りが5分おきに「下請けを起こせ」（今回 12:15・3回目）を送ってきます。同じ見立ては 11:58 に済んでいるので起こさず、受信箱の行を [x] にして訳を控えました。本人の一手が入るまで、この催促は続きます。
+- **Restart script:** `~/.claude/jibun-saiki.ps1` now has the same text as main's `w1257-saiki/` (hash ebaf1f…). The next patrol ran the new text at 13:19:01. The 12:26 restart was the 12:25:19 `saiki` line in the log, and there has been no restart since.
+- **Removing Senko's rules (w2054):** applied 50 edits, none rolled back. I left out the 14 edits that fall in scripts registered as hooks, because the frame says not to touch hooks.
+- **Letting go of work on restart (w1259):** I added the change to `pick-resume.ps1` by hand and put `tebanasu.js` in place. I ran it twice on copies: a conversation from before a restart starts fresh, and one from the same boot resumes.
+- **w1256 is not in on this machine.** I merged it into 22 scripts, and they all passed the syntax check. But it left `job-sync.js` using a variable whose definition it removed, so `card-out` crashed as soon as it started. It had written nothing. I copied all 22 back from their `.backup-w1263` copies. To get w1256 in, each script has to be read and changed by hand.
+- **Queue answer is out of date:** 1263 is marked done in the queue, but its answer there still says w1256 went in; the queue wouldn't take the corrected version. The card on the bridge has the correct account.
+- **枠 1247 (stable):** it's on `oita-ichiran.md` as waiting on you, and I'm no longer working it. That's why I didn't start the helpers the watcher kept asking for on 1247.
 
-**本人にしてもらう事**（どちらか一つ）：
-- 名指しどおり v1667 にするなら、次の一行をこの窓に貼ってください。
-  `! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
-- 先に打った `gh workflow run stable-tsuki1.yml` は、まだ走りが一覧に出ていません。gh が何か字を返していれば貼ってください。ただしこの道は、通ると stable を v1667 でなく v1668（6789dbc032）へ進めます。
+I left two things on purpose. I didn't delete the stall-gate code in `push-plan.ps1`, because `kumo-wait.ps1` and `ntfy-say.ps1` still call it and would break. I didn't touch settings, hooks, permissions, gates or signing, and deleted no files.
 
-残り1件
-1. 枠 1247：stable の付け替え（本人の手待ち）
+残り2件
+1. On 1-2, count restarts while busy and jobs that ran twice (`kazoeru-1259.js`).
+2. Redo w1256 one script at a time.
