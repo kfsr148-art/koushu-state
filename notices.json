@@ -1,5 +1,19 @@
 [
     {
+        "title":  "✅ 戻りました（窓の立ち直り・111分・帯の間に黙らせた物 1件）",
+        "time":  1798831711,
+        "message":  "窓の立ち直りの静かな帯が明けました（01-02 02:36〜04:28・111分）。\n帯の間に黙らせた物：再起動の後の点検の欠け\n＊claude が立ち、hook.log が動き出したのを見て明けとしました。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "🪟 異常です（戻りません・60分）",
+        "time":  1798831357,
+        "message":  "窓の立ち直りの静かな帯が 105分たっても明けません（01-02 02:36〜）。\nclaude は居るが hook.log が動いていない。\n帯の間に黙らせた物：再起動の後の点検の欠け\n＊この知らせは帯ごとに一度だけ。明けたら「✅ 戻りました」を一通送ります。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 窓を起こし直しました（今日2回目）",
         "time":  1798831113,
         "message":  "対話の Claude Code が0本になっていたので、claude で起こし直しました（--continue は付けない）。\n落ちを見た刻 04:11:17／起こした刻 04:15:52（0本が5分）\n今日 2回目\n\n＊記録は ~/.claude/revive.log にあります。",
@@ -262,13 +276,6 @@
         "title":  "🔁 直しの溜まり場の知らせ（三度目 3・片方だけ 5）",
         "time":  1798788643,
         "message":  "同じ部分の直しが三度目（直近3日）：3 件。多い順の先頭：\n・panel.html｜function paDone｜30日で直し 4 回（全部 5）｜直しの訳：panel v405 「案」の箱の中に「控え N件」（hikaeList ／ 紙 w1270-hako（枠 1270）��どの台も取れない枠（1263 ／ 紙 w1271-hako-narashi（枠 1271）：返事パネル v\n・panel.html｜function wjCenter｜30日で直し 4 回（全部 4）｜直しの訳：panel v406 釦の並びを三つ直す：要点を一段目の一つ目（ヨシ待ち ／ 紙 w1270-hako（枠 1270）：どの台も取れない枠（1263  ／ 紙 w1271-hako-narashi（枠 1271）：返事パネル v\n・panel.html｜function paintOmosa｜30日で直し 3 回（全部 3）｜直しの訳：紙 w1270-hako（枠 1270）：どの台も取れない枠（1263  ／ 紙 w1271-hako-narashi（枠 1271）：返事パネル v ／ 紙 w1272-retsu-botan 続き1（枠 1272）：返事パネ\n\n一緒に変わる組の片方だけ変わった直し（直近3日）：5 件。先頭：\n・枠 1256：本人の言っていない条件を台本・スキルから外した（見極めの済んだ物・6 ファイル）・足し（b25fe40e2）：panel-check.js は変わったが panel.html は変わっていない（いつもは 86%）\n・枠 1256：本人の言っていない条件を台本・スキルから外した（見極めの済んだ物・6 ファイル）・足し（b25fe40e2）：panel-check.js は変わったが panel-ver.txt は変わっていない（いつもは 85%）\n・紙 w1272-retsu-botan 続き2（枠 1272）：雲のパネル検査（B）⑤の二十五「pa（02f2b6b68）：panel-core.js は変わったが panel-ver.txt は変わっていない（いつもは 100%）\n・紙 w1272-retsu-botan 続き2（枠 1272）：雲のパネル検査（B）⑤の二十五「pa（02f2b6b68）：panel-core.js は変わったが panel.html は変わっていない（いつもは 100%）\n・紙 w1272-retsu-botan 続き2（枠 1272）：雲のパネル検査（B）⑤の二十五「pa（02f2b6b68）：panel-core.js は変わったが panel-check.js は変わっていない（いつもは 87%）\n\n一枚がまだ無い部品：panel.html｜function paDone／panel.html｜function wjCenter／panel.html｜function paintOmosa（窓の受信箱に「一枚を作る」を入れた）\n\n一覧は senko/hotspots.md と senko/cochange.md。",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "📦 公開の大きさが 125MB（上限 1024MB）",
-        "time":  1798783895,
-        "message":  "公開（GitHub Pages）の荷が 125MB になりました（上限は 1024MB で、越えると配りは何も言わずに落ちます）。\n内訳：方言の声 0MB・人格の声 0MB・本体と画面 14.5MB・ほか 110.1MB\n前の配りから太った物：（git の差が取れない：Command failed: git -C ~/Des）\n消す・縮めるのは、本人が決めます（この見張りは知らせるだけ）。",
         "eid":  "",
         "pushedAt":  0
     },
