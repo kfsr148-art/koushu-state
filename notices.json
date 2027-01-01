@@ -1,8 +1,15 @@
 [
     {
         "title":  "📦 公開の大きさが 130MB（上限 1024MB）",
-        "time":  1798834325,
+        "time":  1798837017,
         "message":  "公開（GitHub Pages）の荷が 130MB になりました（上限は 1024MB で、越えると配りは何も言わずに落ちます）。\n内訳：方言の声 0MB・人格の声 0MB・本体と画面 14.5MB・ほか 115.4MB\n前の配りから太った物：（取れない）\n消す・縮めるのは、本人が決めます（この見張りは知らせるだけ）。",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
+        "title":  "🪟 Stop の hook の失敗（queue-next.js）",
+        "time":  1798835545,
+        "message":  "Stop の hook「queue-next.js」が失敗したので、止めにせず通しました。\nspawnSync C:\\Program Files\\nodejs\\node.exe ETIMEDOUT\n記録：~/.claude/stop-gate.log",
         "eid":  "",
         "pushedAt":  0
     },
