@@ -1417,7 +1417,10 @@
    "sys": 0,
    "seq": 69,
    "at": 1798843615,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798843637
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -1434,13 +1437,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798771151,
-   "ji": "toru",
-   "waku": "1265",
-   "by": "nidaime",
-   "kami": "w1265-zenbu-miru-tsuzuki-2.md"
-  },
   {
    "at": 1798771199,
    "ji": "tochuu",
@@ -2769,6 +2765,12 @@
    "ji": "sumi",
    "waku": "1299",
    "by": "nidaime"
+  },
+  {
+   "at": 1798843637,
+   "ji": "toru",
+   "waku": "1300",
+   "by": "ichidai"
   }
  ],
  "hako": [],
