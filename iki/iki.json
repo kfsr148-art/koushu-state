@@ -1,27 +1,31 @@
 {
-    "t":  "2027-01-02T08:27:53+09:00",
-    "free_mb":  8488,
+    "t":  "2027-01-02T08:29:35+09:00",
+    "free_mb":  8424,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6404,
     "paper":  null,
-    "last_skip":  "2027-01-02 08:27:49 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 08:29:33 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 08:27:18 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 08:27:48 gh list kekka done (exit 0)",
-                     "2027-01-02 08:27:49 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-02 08:27:50 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-02 08:27:50 gh read iki/yasumi-ni.json fell: exit 1, free 8489MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-02 08:29:31 gh list kekka begin (cut after 240 s)",
+                     "2027-01-02 08:29:32 gh list kekka done (exit 0)",
+                     "2027-01-02 08:29:33 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-02 08:29:33 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-02 08:29:33 gh read iki/yasumi-ni.json fell: exit 1, free 8424MB, err: gh: Not Found (HTTP 404)"
                  ],
-    "rc":  null,
+    "rc":  {
+               "name":  "taba-d6",
+               "pid":  8572,
+               "url":  "https://claude.ai/code"
+           },
     "claude_n":  2,
     "matsu":  19,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  259,
+                  "gap_s":  9,
                   "late_s":  null,
-                  "last_run_wall_s":  41,
-                  "last_run_sw_s":  41
+                  "last_run_wall_s":  296,
+                  "last_run_sw_s":  296
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -31,19 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2935,
-    "lap":  "mem=461 loop=478 tail=597 lock=598 log=616 rc=2935",
+    "ms":  1988,
+    "lap":  "mem=274 loop=291 tail=411 lock=412 log=432 rc=1988",
     "win_busy":  false,
-    "win_at":  null,
+    "win_at":  1798846103,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "rc":  "no live session record with bridgeSessionId in sessions/",
-                     "win_at":  "conversation record (projects/*/\u003csession\u003e.jsonl) not found",
-                     "floor":  "last heiretsu row is 3065 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 3167 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798846028,
+                 "ichi":  1798846128,
                  "san":  1798845012
              },
     "kami_matsu":  {
