@@ -1,31 +1,31 @@
 {
-    "t":  "2027-01-01T14:23:13+09:00",
-    "free_mb":  7930,
+    "t":  "2027-01-01T14:28:16+09:00",
+    "free_mb":  8106,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  612,
     "paper":  null,
-    "last_skip":  "2027-01-01 14:22:43 [s2] claude wait: cut after 877 s (2 x usual 438 s) only if the output stops, run end at 3937 s",
+    "last_skip":  "2027-01-01 14:26:48 [s1] claude wait: cut after 874 s (2 x usual 437 s) only if the output stops, run end at 3938 s",
     "log_tail":  [
-                     "2027-01-01 14:22:42 [s2] w2014 jou w1274-tebanasu-ireru.md: 古い錠 1 件（外していない）：共通 index.lock 2027-01-01T00:55:26Z 持ち主無し",
-                     "2027-01-01 14:22:42 [s2] guard words seen, not refused (Onaji, w1166) w1274-tebanasu-ireru.md hit=\\bstable\\b",
-                     "2027-01-01 14:22:42 [s2] claude tools: mcp off, claude.ai skills off",
-                     "2027-01-01 14:22:43 [s2] claude wait: cut after 877 s (2 x usual 438 s) only if the output stops, run end at 3937 s",
-                     "2027-01-01 14:23:08 pool: kakari nobasu (alive stamp, 2 running) iki 1798780951"
+                     "2027-01-01 14:26:48 [s1] w2014 jou w1272-retsu-botan-tsuzuki-2.md: 古い錠 1 件（外していない）：共通 index.lock 2027-01-01T00:55:26Z 持ち主無し",
+                     "2027-01-01 14:26:48 [s1] guard words seen, not refused (Onaji, w1166) w1272-retsu-botan-tsuzuki-2.md hit=\\bgit\\b \\bcommit \\bpush \\bstable\\b",
+                     "2027-01-01 14:26:48 [s1] claude tools: mcp off, claude.ai skills off",
+                     "2027-01-01 14:26:48 [s1] claude wait: cut after 874 s (2 x usual 437 s) only if the output stops, run end at 3938 s",
+                     "2027-01-01 14:28:11 pool: kakari nobasu (alive stamp, 1 running) iki 1798781290"
                  ],
     "rc":  {
                "name":  "taba-cf",
                "pid":  10320,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  4,
+    "claude_n":  3,
     "matsu":  6,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  3528,
-                  "last_run_sw_s":  3528
+                  "last_run_wall_s":  255,
+                  "last_run_sw_s":  255
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,13 +35,13 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3686,
-    "lap":  "mem=729 loop=788 tail=1111 lock=1127 log=1214 rc=3686",
+    "ms":  2826,
+    "lap":  "mem=430 loop=467 tail=611 lock=618 log=659 rc=2826",
     "win_busy":  true,
-    "win_at":  1798780992,
+    "win_at":  1798781295,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)"
+                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
                  },
     "floor":  {
                   "floor":  3,
@@ -49,7 +49,7 @@
                   "m":  6
               },
     "mita":  {
-                 "ichi":  1798780928,
+                 "ichi":  1798781173,
                  "san":  1798779611
              },
     "kami_matsu":  {
@@ -72,22 +72,22 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-01T14:11:23",
-                    "ms":  51833,
+                    "at":  "2027-01-01T14:24:01",
+                    "ms":  47147,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
                                  "saikaku":  3,
-                                 "akashi":  4,
+                                 "akashi":  5,
                                  "kimari":  4,
-                                 "nokori":  9
+                                 "nokori":  10
                              },
                     "shirase":  [
-                                    "01-01 10:23 nokori 作業場の残り 652 件（前 207 件・新しく 445 件：窓 443・返り無し 2）",
-                                    "01-01 11:36 akashi kake=michi",
                                     "01-01 12:38 nokori 作業場の残り 651 件（前 11 件・新しく 640 件：窓 640）",
                                     "01-01 13:30 nokori 作業場の残り 651 件（前 11 件・新しく 640 件：窓 640）",
-                                    "01-01 13:50 nokori 作業場の残り 652 件（前 651 件・新しく 1 件：返り無し 1）"
+                                    "01-01 13:50 nokori 作業場の残り 652 件（前 651 件・新しく 1 件：返り無し 1）",
+                                    "01-01 14:12 akashi kake=michi",
+                                    "01-01 14:24 nokori 作業場の残り 652 件（前 651 件・新しく 1 件：返り無し 1）"
                                 ]
                 }
 }
