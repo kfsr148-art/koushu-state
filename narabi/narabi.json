@@ -721,7 +721,10 @@
    "sys": 0,
    "seq": 40,
    "at": 1798576951,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798795155
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -734,7 +737,13 @@
     "w9194-yomu-35.md",
     "w9194-yomu-34.md"
    ],
-   "hashiru": [],
+   "hashiru": [
+    {
+     "kami": "w9194-yomu-06.md",
+     "by": "ichidai",
+     "at": 1798795155
+    }
+   ],
    "kamiSumi": [
     "w9194-yomu-29.md",
     "w9194-yomu-30.md",
@@ -1002,19 +1011,13 @@
  ],
  "iki": {
   "ichidai": {
-   "at": 1798794898
+   "at": 1798795152
   },
   "nidaime": {
    "at": 1798791289
   }
  },
  "kiroku": [
-  {
-   "at": 1798521217,
-   "ji": "sumi",
-   "waku": "1111",
-   "by": "nidaime"
-  },
   {
    "at": 1798523083,
    "ji": "toru",
@@ -2344,6 +2347,13 @@
    "waku": "9194",
    "by": "ichidai",
    "kami": "w9194-yomu-28.md"
+  },
+  {
+   "at": 1798795155,
+   "ji": "toru",
+   "waku": "9194",
+   "by": "ichidai",
+   "kami": "w9194-yomu-06.md"
   }
  ]
 }
