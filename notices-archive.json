@@ -1,63 +1,9 @@
 [
     {
         "title":  "✅ 終わりました（返事不要）",
-        "time":  1798633837,
-        "message":  "枠 1238：鳴らし直すの一覧は、自動で鳴らしても残った物だけを並べる\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 45分）。刻：着手 20:17／最初の書き込み 20:19（考え 2分）／commit 20:21〜20:46（書き込み 27分）／札 21:15。袋：19件読んだ（oita-ichiran.md・stall-auto.js・panel-view.js・panel-check.js）。割った形：割らない：stall-auto.js と stallView は1つの決めで繋がっていて割ると食い違う。裏取り：合格（書き換えの道具を持たない裏取り係・条件 0 合格）。枠 1238：鳴らし直すの一覧は、自動で鳴らしても残った物だけを並べる。鳴らす前・鳴らして30分たっていない枠は出さず、30分後に自分の済みの記録（その枠の commit・札・返り）が在る枠は台帳を keshi へ移して消し、残りは訳の一行付きで並べる。45分過ぎて鳴った控えの無い枠は並べる。裏取り2回目の重い1（別の枠の題に番号が出るだけで閉じる）を直して3回目 合格。釦は変えていない\nファイル: panel-view.js ~/.claude/stall-auto.js\n実機: パネルの「鳴らし直す」の一覧に、鳴らしてから30分たってもまだ動かない枠だけが訳の一行付きで並んでいれば合格（鳴らしたばかりの枠は出ない）",
-        "eid":  "e1798633833"
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798633235,
-        "message":  "枠 1235：取り込みと押しの git を途中で切らない形にする\n（次の枠が先に届いたため、止まる前に出した札。札の抜けではありません）\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 36分）。刻：着手 19:32／最初の書き込み 19:36（考え 4分）／commit 19:37〜20:46（書き込み 70分）／札 21:09。袋：20件読んだ（inbox.txt・1913-sandaime-mita-ato.md・w1234-push.sh・w1234-push2.sh）。裏取り：合格（書き換えの道具を持たない裏取り係・条件 0 合格）。枠 1235：当てなかった。手元の git-heavy.sh（a05e0f09・12-15）・git-push.ps1（bd15ad04・12-25）が README の元（0c6b70c2・671b04dc）と違うため、枠の字のとおり差分は当てず違いを札に書いた（段 3〜5 は当てていないので無し・写し 35 本も元と合わない）。押しは今のままの形で1回通った（5936e3ca80・0/0）。推し：二代目が今の2つを読んで差分を作り直す（裏取り 合格）",
-        "eid":  "e1798633230"
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798632734,
-        "message":  "枠 1234：「見張りの重さ」の釦に、1台目の数を載せる\n見えていた画面が 2 枚から 1 枚になりました。claude のプロセスも 2 本から 1 本へ、同じだけ終わっています。\n閉じられたか、こちらで止めたものです。残っている物は無いので、手は要りません。",
-        "eid":  "e1798632731"
-    },
-    {
-        "title":  "✅ 終わりました（控えから起こした札）",
-        "time":  1798632262,
-        "message":  "この間にまとまった知らせ 9本\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：一枚を作る：ADV_W477 と paintNarashi の部品の一枚\n触ったファイル（1）：docs/buhin/panel-narashi.md\n押した sha：（記録に無い）\n操作の数：25\n最後の言葉：A new bridge frame came in at 16:13. I\u0027m writing its receipt first, before the ADV_W477 sheet.\n\n［✅ 終わりました（返事不要）］\n写せます（19件）\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く\n触ったファイル（1）：~/.claude/inbox.txt\n押した sha：（記録に無い）\n操作の数：46\n最後の言葉：The receipt is in, but the ledger won\u0027t close without a full bridge read run through the picker, so I\u0027ll leave that and log the frame itself.\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く\n触ったファイル（1）：~/.claude/inbox.txt\n押した sha：（記録に無い）\n操作の数：47\n最後の言葉：The receipt is in, but the ledger won\u0027t close without a full bridge read run through the picker, so I\u0027ll leave that and log the frame itself.\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1231 の足し1：一代目の koushu-handan に残った取り込みの跡をよけて、押せる形に戻す\n触ったファイル（1）：~/.claude/inbox.txt\n押した sha：（記録に無い）\n操作の数：64\n最後の言葉：Receipt is in place. Queuing frame 1234 behind frame 1231 (it touches panel-view.js, not git leftovers).\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1234：「見張りの重さ」の釦に、1台目の数を載せる\n触ったファイル（5）：~/.claude/inbox.txt・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch2.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch3.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-pcheck.sh\n押した sha：（記録に無い）\n操作の数：164\n最後の言葉：No newer frame exists, so the 19:33 signal is for frame 1235 too. Writing its receipt directly under the heading.\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1235：取り込みと押しの git を途中で切らない形にする\n触ったファイル（5）：~/.claude/inbox.txt・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch2.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch3.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-push.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-push2.sh\n押した sha：（記録に無い）\n操作の数：101\n最後の言葉：New bridge signal at 20:01. This time I\u0027ll do the full read and run `bridge-pick.js` first, so the ledger can close and the gate doesn\u0027t lock up like it did at 19:33.\n\n［👀 見てください（返事不要）］\n枠 1234：「見張りの重さ」の釦に、1台目の数を載せる\n司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 45分）。刻：着手 18:01／最初の書き込み 18:18（考え 17分）／commit 18:03〜20:46（書き込み 148分）／札 21:02。袋：26件読んだ（omosa-kazoe.js・panel-view.js・count.js・w1231-switch.sh）。裏取り：合格（書き換えの道具を持たない裏取り係・条件 0 合格）。枠 1234：「見張りの重さ」の釦に1台目の数を載せた。panel-view.js に omosaOne・omosaView・omosaKick（切り離して10分に一度・Claude は使わない）・数えを切り上げた時は「途中まで数えた」の行。panel-check --static 通過・5936e3ca80 で押した（0/0）。state.json の panelView.omosa.ichi に 8 行（20:52）。nidaime-iki.ps1 は触っていない。公開の画面のます目は実機で見てもらう所（裏取り 2回目 合格）\nファイル: panel-view.js panel-check.js\n実機: パネルの「見張りの重さ」の釦を押した画面で、1台目の列に秒の書き忘れ・長い命令などの8行の数が出ていれば合格（数えが途中で切れた時は一番上に「途中まで数えた」の行と－が並ぶ）\n\n［✅ 終わりました（控えから起こした札）］\nこの間にまとまった知らせ 7本\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：一枚を作る：ADV_W477 と paintNarashi の部品の一枚\n触ったファイル（1）：docs/buhin/panel-narashi.md\n押した sha：（記録に無い）\n操作の数：25\n最後の言葉：A new bridge frame came in at 16:13. I\u0027m writing its receipt first, before the ADV_W477 sheet.\n\n［✅ 終わりました（返事不要）］\n写せます（19件）\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く\n触ったファイル（1）：~/.claude/inbox.txt\n押した sha：（記録に無い）\n操作の数：46\n最後の言葉：The receipt is in, but the ledger won\u0027t close without a full bridge read run through the picker, so I\u0027ll leave that and log the frame itself.\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1194 の足し2：掘るたびに読む紙を自動で置く\n触ったファイル（1）：~/.claude/inbox.txt\n押した sha：（記録に無い）\n操作の数：47\n最後の言葉：The receipt is in, but the ledger won\u0027t close without a full bridge read run through the picker, so I\u0027ll leave that and log the frame itself.\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1231 の足し1：一代目の koushu-handan に残った取り込みの跡をよけて、押せる形に戻す\n触ったファイル（1）：~/.claude/inbox.txt\n押した sha：（記録に無い）\n操作の数：64\n最後の言葉：Receipt is in place. Queuing frame 1234 behind frame 1231 (it touches panel-view.js, not git leftovers).\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1234：「見張りの重さ」の釦に、1台目の数を載せる\n触ったファイル（5）：~/.claude/inbox.txt・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch2.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch3.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-pcheck.sh\n押した sha：（記録に無い）\n操作の数：164\n最後の言葉：No newer frame exists, so the 19:33 signal is for frame 1235 too. Writing its receipt directly under the heading.\n\n［✅ 終わりました（控えから起こした札）］\n（この札は、札を書かずに終わった仕事から、走りの記録を元に自動で起こした物です）\n\n仕事：枠 1235：取り込みと押しの git を途中で切らない形にする\n触ったファイル（5）：~/.claude/inbox.txt・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch2.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1231-switch3.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-push.sh・~/AppData/Local/Temp/claude/s/973778084338/scratchpad/w1234-push2.sh\n押した sha：（記録に無い）\n操作の数：101\n最後の言葉：New bridge signal at 20:01. This time I\u0027ll do the full read and run `bridge-pick.js` first, so the ledger can close and the gate doesn\u0027t lock up like it did at 19:33.",
-        "eid":  "e1798632257"
-    },
-    {
-        "title":  "😺 今日の知らせのまとめ（12-30）",
-        "time":  1798632218,
-        "message":  "2026-12-30 の知らせ：鳴らした 20件（枠 N 15・🪟 オヌシがCodeタブで「next」と打つ（ 1・🔔 まとめて N件 1・🪟 異常です 1・🪟 枠の財布を越えた（枠 N 1）／札だけ 30件／静かにした 37件。\n鳴らすのは手が要る物だけ（push-plan.ps1 の決め）。何も無い日にも、この一枚は出ます。\n鳴らさなくなった知らせ：😽 終わったにゃ 7・🪟 手伝いが長い 5・起こし直しで戻った 0・🪟 止まっとるかも 7・🪟 窓が止まっています 0・🪟 待ち手が居ません 0。",
-        "eid":  ""
-    },
-    {
-        "title":  "🪟 枠の財布を越えた（枠 1234：「見張りの重さ」の釦に、1台目の数を載せる）",
-        "time":  1798623140,
-        "message":  "「枠 1234：「見張りの重さ」の釦に、1台目の数を載せる」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 46→47.6）。\n",
-        "eid":  ""
-    },
-    {
-        "title":  "🪟 止まっとるかも：雲の走りが 42 分たっても終わりません（2026-12-30 15:53:09）",
-        "time":  1798619699,
-        "message":  "件名: 枠 1232 の足し1：掘り 聞き返 clarify（2/16）\n走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。",
-        "eid":  ""
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1798618379,
-        "message":  "直しが三度目になった部品二つ（ADV_W477・paintNarashi）に、直す前に読む一枚を docs/buhin/ に書いて main に入れた\n走らせた手：窓＝Opus・下請け2本（拾い集め・sonnet）\n割った形：2本＝部品ごとに拾い集めを割った／確かめ・書き・押しは窓が順に\n状態：終わり（残り0件）\n\n1 paintNarashi：docs/buhin/panel-narashi.md。「鳴らし直す N件」の釦と止まった枠の箱が何をして、どこ（panel-view.js の stallView・端末の覚え kh_narashi／kh_keshi）とつながるか。崩れた所は v378（作った）・v405（消す）・v407（訳と手が要る印）の3回で、どれも本人の頼みで見せる物を足した回。次に崩れそうな所は6つ（消したはずの枠がまた出る・名と訳の字の切れ・描き直しで見ていた場所が跳ぶ・検査の切り出しが注の字面頼み など）。\n2 ADV_W477：docs/buhin/honntai-adv-w477.md。助言の書いた文の表（方言→人柄→場面→案1・案2）が何をして、旗二つ・言葉の番号の表・測った数の一文・耳打ち・部品の写しとどうつながるか。崩れた所は v1564 から v1656 までの7回の表。次に崩れそうな所の一番は「字を一字でも変えると声の名が変わり、声を作り直さないと文の途中が黙る」。v1656 で残した178個は表にまだ残っている見込み。\n3 確かめ：拾い集めの言い分のうち要の所（本体の行・panel-view.js 636〜655・panel-check.js 355〜358・reports/w706-bun-an.md 168〜170・w732-koe.md 7〜9 と 34・c4183290ad の本文）は窓が開いて見た。津軽の「たないでおります」は今の本体に無い（0件）。\n4 押し：手元の main は origin と分かれ（手元3・origin 20）、rebase が見張りの書き替えと時間切れで止まった。部品の二枚だけを GitHub の contents の道で main に入れた（f21a748a55・aab612d1e2）。手元の v1664（枠 1231）は origin の別の v1664（紙 1857）と同じ所を直しているので押していない。\n\n数の食い違い：無し\n条件：docs/buhin/ に知らせの鍵と同じ字の頭を持つ一枚が二つ在る｜合格｜main の aab612d1e2 に二枚\n残り0件\n人手待ち：koushu-handan の .git/rebase-merge と .git/next-index-8452.lock（rebase --abort が時間切れの途中で残した）を消してほしい。待ちの一覧に書いた\n見た：本体 2240〜2245・4551〜4584・panel.html 4500〜4527・panel-view.js 636〜655・panel-check.js 355〜358・二つの報告の該当行・c4183290ad の本文\n見ていない：v378 の差分そのもの・v1640 と v1641 の表の行の差分\n自分で足した：無し\n",
-        "eid":  ""
-    },
-    {
-        "title":  "🪟 止まっとるかも：雲の走りが 40 分たっても終わりません（2026-12-30 15:53:09）",
-        "time":  1798616397,
-        "message":  "件名: 枠 1232 の足し1：掘り estimate duration（1/16）\n走りは 見込みの40分（同じ種類の前5回に満たない）を過ぎています。gh run view で確かめてください。窓が動き止めば自分で消えます。",
-        "eid":  ""
-    },
-    {
-        "title":  "🪟 枠の財布を越えた（枠 1232 の足し1：残り16本の掘りを一本ずつ起こす）",
-        "time":  1798615641,
-        "message":  "「枠 1232 の足し1：残り16本の掘りを一本ずつ起こす」は見込みの使用量 0.6% の2.5倍＝上限 1.5% を越えて 1.6% 使った（週 44→45.6）。\n",
-        "eid":  ""
+        "time":  1798636234,
+        "message":  "この間にまとまった知らせ 4本\n\n［✅ 終わりました（返事不要）］\n枠 1239：秒を書き忘れた命令に、見張りが30秒を足して通す\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：触る書き物が書いていない：窓が受けた時に書き出して frame-groups・見込み 32分）。刻：着手 21:31／最初の書き込み 21:34（考え 3分）／札 21:47。袋：11件読んだ（1921-horidashi-hitokoto-kiku-tokoro.md・mk.js・1922-stallview-deru-denai-kimari.md・w1194-hiroi.md）。割った形：割らない：見張りの1本の差し替えで割れない。裏取り：合格（書き換えの道具を持たない裏取り係・条件 0 合格）。枠 1239：当てなかった（指紋違い）。見張りが繋ぐ ~/.claude/block-wait.js の指紋は 6d68c1fa7398（LF・12-29 07:54）で、w1914-byou/README.md §6 が当ててよいとする 45ea54bea637・215c4ea5e5e9 のどちらとも違う（mae-timeout.js は 014411334d2d で合う）。枠の守のとおり当てず、block-wait.js・byou-tasu.js・数の帳面は替えていない（段 3〜5 は無し）。推し：二代目が今の block-wait.js（6d68c1fa7398）の写しで差分と指紋を作り直す\n\n［✅ 終わりました（返事不要）］\n枠 1241：一代目の手元の本体を、公開の方に合わせる\n司令塔：呼ばない（機械が振り分け：窓：cloud-route：本体・核・声・パネル・workflows のどれかを触る（本体）・見込み 44分）。刻：着手 21:41／最初の書き込み 21:47（考え 5分）／commit 21:43（書き込み 0分）／札 21:57。袋：6件読んだ（yt-shinchaku.js・w1239-ura.md・yt-fetch.js・tameshi.js）。割った形：割らない：1本の git の合わせ。裏取り：合格（書き換えの道具を持たない裏取り係・条件 0 合格）。枠 1241：手元の main を origin に合わせた。着手時は 0 先・8 後で、手元だけの commit は 0 本（控えの枝は要らなかった）。切り離した rebase（git-heavy 経由・--autostash）で 0/0 になり、書きかけは autostash で戻った。reset --hard・force は使っていない。押しは 21:50:01〜21:50:38 に終了コード 0 で通った（押す物は 0 本で Everything up-to-date）。直後に origin へよそから 1 本足され、手元は 0/1 になった（裏取り 合格）\n\n［✅ 終わりました（返事不要）］\n写せます（1件）\n\n［✅ 終わりました（返事不要）］\n枠 1241：一代目の手元の本体を、公開の方に合わせる\n\n完了: 司令塔：呼ばない（機械が振り分け：窓：cloud-route：本体・核・声・パネル・workflows のどれかを触る（本体）・見込み 44分）。刻：着手 21:41／最初の書き込み 21:47（考え 5分）／commit 21:43（書き込み 0分）／札 21:57。袋：6件読んだ（yt-shinchaku.js・w1239-ura.md・yt-fetch.js・tameshi.js）。割った形：割らない：1本の git の合わせ。裏取り：合格（書き換えの道具を持たない裏取り係・条件 0 合格）。枠 1241：手元の main を origin に合わせた。着手時は 0 先・8 後で、手元だけの commit は 0 本（控えの枝は要らなかった）。切り離した rebase（git-heavy 経由・--autostash）で 0/0 になり、書きかけは autostash で戻った。reset --hard・force は使っていない。押しは 21:50:01〜21:50:38 に終了コード 0 で通った（押す物は 0 本で Everything up-to-date）。直後に origin へよそから 1 本足され、手元は 0/1 になった（裏取り 合格）",
+        "eid":  "e1798636231"
     },
     {
         "title":  "✅ 終わりました（返事不要）",
@@ -258,5 +204,50 @@
         "title":  "✅ 終わりました（返事不要）",
         "time":  1794960185,
         "message":  "声をAACで作る：convert（今の声のAAC化）の雲の走りを待っている（v1506）\n（札が立たないまま次の仕事へ移っていた分）\n種類: 外待ち\n完了: 二度目に届いた同じ指示（y1118-0500 が止まっている件）は、一件目と同じ。二重に起こさず、状態だけ確認した。塞がっていた訳＝私が長い手番の中で待っていた。部品974本は push 済み（main は origin と同じ）。convert は in_progress。\n実測: voice-m4a.yml の走り＝convert 実行中1本・parts 成功。job.yml の走りは無し。\nファイル: reports/y1118-0900.md CLAUDE.md（作法38）"
+    },
+    {
+        "title":  "🙋 ヨシしてください",
+        "time":  1794960135,
+        "message":  "声をAACで作る：雲の走り待ち（dial）\n印: y1118-0901\n待っているのは：なし（雲の走り 44202862262 の完了待ち。雲待ちに登録済み）\n要点：convert の成果（reports/voice-m4a-out 974件）を pull 済みと確認。voice-m4a.yml の走りが一本 in_progress（9/12 ジョブ済み）だったため、二重に起こさず雲待ちへ登録した。\n答え方：「y1118-0901 にヨシ」で進めます。裸の「ヨシ」は、いちばん新しい待ちへのヨシとして通ります。"
+    },
+    {
+        "title":  "😺 現在も順調にゃ",
+        "time":  1794960039,
+        "message":  "🔗 いまの線: https://claude.ai/code\n状態: 作業中 / y1118-0900（雲が終わって続き）声をAACで作る：今の声のA…\n台帳: 残り 39件（助言の文の、使い回しの多さと、話のまとまりを直す（意味の繰り返しの直しと一緒にや・麻雀の言葉の選び方を決める（さっきの二つの枠の続き）・読むだけで確かめる（何も変えない）・九種九牌の判断が本体に入っているか、見るだけで確かめる（何も変えない）・撤退予約線が出ているのに、助言の文（字と声）でその巡目を言わない場合がある・これから助言に足す麻雀の言葉（用語・俗語）の声を作る前に、読みをまとめて確かめる）\n見張り: 生存○ 見張り○ 片付け○ 受信箱○\n使用量: セッション 6% / 週全体 14% / 週Fable 2%\n起こし直し: 今日 1回（固まり 1・重さ 0・0本 0） / 最後に落ちた刻 03:15\n訴え: 4件（subj-gap・first・pub-late・push-defer）… pipe-warn.log"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1794959901,
+        "message":  "写せます（4件）"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1794959773,
+        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n声をAACで作る：今の声のAAC化（convert）の雲の走りを待っている（v1506）\n（札が立たないまま次の仕事へ移っていた分）\n種類: 外待ち\n完了: 部品の声（y1118-0500）の走りは成功・974本が reports/voice-m4a-out に入った（34MB）。窓が塞がっていた訳＝私が長い手番の中で待っていた（268分起こせず）。再発防止：kumo-wait.ps1 に「15分起こせなければ Esc で一打止め＋受信箱へ入れ直し（5分おき・3回まで・3回目後に🪟）」を入れ構文OK・常駐を起こし直し。CLAUDE.md に作法38（長く待たない・立ち直り・不要確認は待たない・ヨシ条件内は止まらない）を追記。convert を起こして雲待ち登録。\nファイル: CLAUDE.md ~/.claude/kumo-wait.ps1 (bak-20261118m)\n\n［✅ 終わりました（返事不要）］\n37 から雲待ち y1118-0500（声をAACで作る・部品）が ready\n何をしたかの控えがありません（止まる側の書き忘れです）。"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1794959649,
+        "message":  "声をAACで作る：部品の雲の走りを待っている（v1506・声の詰め方を変える）\n（札が立たないまま次の仕事へ移っていた分）\n種類: 外待ち\n完了: AAC 48kbps に決定（今の ADPCM の0.53倍・24kHzのまま・つなぎのずれ0）。道具（voice-m4a.yml・tools/voice-m4a.js・voice-plan）を push し、部品の声を雲で作成中。本体の写し w10 に m4a から読む再生を当て済み（構文 NG 0）。次：convert→dial→本体への取り込み（m4a の名簿・check・pack-site の直し）→Safari 確認（macOS の WebKit）→公開の荷の数え。\nファイル: .github/workflows/voice-m4a.yml tools/voice-m4a.js voice-plan/ pack-site.js scratchpad/w10"
+    },
+    {
+        "title":  "🪟 雲待ちが起こせない（y1118-0500・15分）",
+        "time":  1794944224,
+        "message":  "件名: 声をAACで作る（部品）\n状態: ready\n窓が仕事の最中で続きを始められていません。窓の仕事が終わり次第、続きに進みます。"
+    },
+    {
+        "title":  "👀 見てください（返事不要）",
+        "time":  1794942979,
+        "message":  "この間にまとまった知らせ 2本\n\n［✅ 終わりました（返事不要）］\n声の詰め方の比べ（AAC・24kHzのまま）を雲で実行中\n（札が立たないまま次の仕事へ移っていた分）\n種類: 外待ち\n完了: 乙はやめ、24kHzのまま AAC（m4a）24k／32k／48k と Opus（参考）で今の声を作り直し、大きさと音の差を測る雲の台本（scratchpad/jobs/codec-compare.js）を押した（9a81cf73）。今の声（字数の違う6本）を ADPCM から復号して各形式へ。iPhone の Safari で聞き比べ・つなぎ（decodeAudioData で繋ぐ）を試せるページ reports/codec-test/index.html も同じ走りが書く。声づくりには進まない（本人が見てから）。\nファイル: scratchpad/jobs/codec-compare.js\n\n［👀 見てください（返事不要）］\n声の詰め方の比べ（AAC）の結果を知らせた\nreports/codec-test/result.md と cloud-codec-compare-20261117-190408.md を読んだ。合計 今357KB／aac24 98KB（0.27）／aac32 127KB（0.36）／aac48 188KB（0.53）／opus24 91KB。つなぎのずれは全部0。声は本人が聞いてから作る。\nファイル: reports/y1118-0420.md／report-latest.md／work-note.txt\n実測: 雲の走り 53秒・終了コード0\n実機: iPhone で reports/codec-test/index.html を開き、六本を今／aac24／aac32／aac48 で聞き比べ、許せる最小の段を言う\n未検収: 声の聞き比べ（人手待ち）"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1794942510,
+        "message":  "写せます（1件）"
+    },
+    {
+        "title":  "✅ 終わりました（返事不要）",
+        "time":  1794942446,
+        "message":  "声の詰め方の比べ（AAC・24kHzのまま）を雲で実行中\nこの回は控えを書いていません（前の回の控えが残っています。中身は当てになりません）。"
     }
 ]
