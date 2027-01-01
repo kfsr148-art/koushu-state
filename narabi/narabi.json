@@ -641,17 +641,16 @@
     "by": "nidaime",
     "at": 1798767902
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798768324
+   },
    "bubun": [],
    "kami": [
     "w1264-yasumi.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1264-yasumi.md",
-     "by": "nidaime",
-     "at": 1798767902
-    }
+   "hashiru": [],
+   "kamiSumi": [
+    "w1264-yasumi.md"
    ]
   }
  ],
@@ -1460,6 +1459,12 @@
    "waku": "1264",
    "by": "nidaime",
    "kami": "w1264-yasumi.md"
+  },
+  {
+   "at": 1798768324,
+   "ji": "sumi",
+   "waku": "1264",
+   "by": "nidaime"
   }
  ]
 }
