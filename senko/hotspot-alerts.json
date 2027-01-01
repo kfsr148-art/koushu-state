@@ -1,5 +1,5 @@
 {
- "at": 1798747054,
+ "at": 1798787169,
  "third": [
   {
    "key": "koushu-handan.html｜const ADV_W477｜1798587771",
@@ -18,8 +18,8 @@
    "key": "panel.html｜function paintNarashi｜1798602182",
    "file": "panel.html",
    "part": "function paintNarashi",
-   "n": 3,
-   "nAll": 7,
+   "n": 4,
+   "nAll": 8,
    "nAdd": 4,
    "why": [
     "panel v405 「案」の箱の中に「控え N件」（hikaeList・新しい順・箱の中で動かして読む）・「鳴らし直す」の各行に「消す」（二度押し 5 秒・keshi <枠>・送",
@@ -38,6 +38,19 @@
     "v1573 枠 519・520：篩の直し 263件＋博多1件・青森沖縄京都の言い替え 722件・標本の手の釦・写真取込の直しの控え・声 1836本を公開の台帳へ",
     "v1656 声になっていない助言・判定の言葉の崩れを177個直す（枠 1137）",
     "v1667 紙 1977：長い助言の言葉の直し（乙 562 個・526 か所）を当て、声 606 名を台帳へ足した／紙 1974 が外した耳打ちの 5 行を戻した（ADV_MIMI"
+   ]
+  },
+  {
+   "key": "panel.html｜function paDone｜1798779307",
+   "file": "panel.html",
+   "part": "function paDone",
+   "n": 4,
+   "nAll": 5,
+   "nAdd": 1,
+   "why": [
+    "panel v405 「案」の箱の中に「控え N件」（hikaeList・新しい順・箱の中で動かして読む）・「鳴らし直す」の各行に「消す」（二度押し 5 秒・keshi <枠>・送",
+    "紙 w1270-hako（枠 1270）：どの台も取れない枠（1263 の形・二台とも yarenai で、もう一台の控えの道を紙がまだ書いている物）を取った台が列から narab",
+    "紙 w1271-hako-narashi（枠 1271）：返事パネル v426 釦「鳴らし直す」を「箱」（箱 N件＝止まった枠・貼り待ち・枠 1270 のどの台も取れない仕事）に・"
    ]
   },
   {
@@ -65,16 +78,82 @@
     "v1572 枠 517：棚5 の判定の一言の直し案 1203件を本体へ（青森・沖縄・京都のえは見送り）・変わった文の声 2566本を公開の台帳へ（欠け 0）",
     "v1667 紙 1977：長い助言の言葉の直し（乙 562 個・526 か所）を当て、声 606 名を台帳へ足した／紙 1974 が外した耳打ちの 5 行を戻した（ADV_MIMI"
    ]
+  },
+  {
+   "key": "panel.html｜function wjCenter｜1798779307",
+   "file": "panel.html",
+   "part": "function wjCenter",
+   "n": 4,
+   "nAll": 4,
+   "nAdd": 0,
+   "why": [
+    "panel v406 釦の並びを三つ直す：要点を一段目の一つ目（ヨシ待ちと入れ替え・ヨシ待ちは三段目の一つ目）・並べ直すを二段目の一つ目・掘り出しを三段目の四つ目・空きだけの四段目",
+    "紙 w1270-hako（枠 1270）：どの台も取れない枠（1263 の形・二台とも yarenai で、もう一台の控えの道を紙がまだ書いている物）を取った台が列から narab",
+    "紙 w1271-hako-narashi（枠 1271）：返事パネル v426 釦「鳴らし直す」を「箱」（箱 N件＝止まった枠・貼り待ち・枠 1270 のどの台も取れない仕事）に・"
+   ]
+  },
+  {
+   "key": "panel.html｜function paintOmosa｜1798780936",
+   "file": "panel.html",
+   "part": "function paintOmosa",
+   "n": 3,
+   "nAll": 3,
+   "nAdd": 0,
+   "why": [
+    "紙 w1270-hako（枠 1270）：どの台も取れない枠（1263 の形・二台とも yarenai で、もう一台の控えの道を紙がまだ書いている物）を取った台が列から narab",
+    "紙 w1271-hako-narashi（枠 1271）：返事パネル v426 釦「鳴らし直す」を「箱」（箱 N件＝止まった枠・貼り待ち・枠 1270 のどの台も取れない仕事）に・",
+    "紙 w1272-retsu-botan 続き1（枠 1272）：返事パネル v427 で「指さす」（#btnPoint）を外し同じ場所に「共通の列」（#btnRetsu）・押すと列"
+   ]
   }
  ],
  "oneSided": [
+  {
+   "key": "b25fe40e2｜panel.html",
+   "sha": "b25fe40e2",
+   "s": "枠 1256：本人の言っていない条件を台本・スキルから外した（見極めの済んだ物・6 ファイル）・足し1 によりパネルの検査は手元で回さず雲で見る",
+   "changed": "panel-check.js",
+   "missing": "panel.html",
+   "conf": 86
+  },
+  {
+   "key": "b25fe40e2｜panel-ver.txt",
+   "sha": "b25fe40e2",
+   "s": "枠 1256：本人の言っていない条件を台本・スキルから外した（見極めの済んだ物・6 ファイル）・足し1 によりパネルの検査は手元で回さず雲で見る",
+   "changed": "panel-check.js",
+   "missing": "panel-ver.txt",
+   "conf": 85
+  },
+  {
+   "key": "02f2b6b68｜panel-ver.txt",
+   "sha": "02f2b6b68",
+   "s": "紙 w1272-retsu-botan 続き2（枠 1272）：雲のパネル検査（B）⑤の二十五「panel-core.js の読み込みの道が違う」で落ちたのを前へ直す・retsuV",
+   "changed": "panel-core.js",
+   "missing": "panel-ver.txt",
+   "conf": 100
+  },
+  {
+   "key": "02f2b6b68｜panel.html",
+   "sha": "02f2b6b68",
+   "s": "紙 w1272-retsu-botan 続き2（枠 1272）：雲のパネル検査（B）⑤の二十五「panel-core.js の読み込みの道が違う」で落ちたのを前へ直す・retsuV",
+   "changed": "panel-core.js",
+   "missing": "panel.html",
+   "conf": 100
+  },
+  {
+   "key": "02f2b6b68｜panel-check.js",
+   "sha": "02f2b6b68",
+   "s": "紙 w1272-retsu-botan 続き2（枠 1272）：雲のパネル検査（B）⑤の二十五「panel-core.js の読み込みの道が違う」で落ちたのを前へ直す・retsuV",
+   "changed": "panel-core.js",
+   "missing": "panel-check.js",
+   "conf": 87
+  },
   {
    "key": "bb59f1003｜panel-check.js",
    "sha": "bb59f1003",
    "s": "panel v422 紙 2049：一番上の字の箱（#weekJob）の幅を字の幅に（justify-self:start）。v420 から 390px で空の箱が wjCente",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 88
+   "conf": 87
   },
   {
    "key": "b9a2b5b2e｜panel.html",
@@ -162,7 +241,7 @@
    "s": "panel v402 画面の下に漏れた字を外し版の行を p だけに戻す（枠 1210・本人 12-29 19:58）",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 88
+   "conf": 87
   }
  ]
 }
