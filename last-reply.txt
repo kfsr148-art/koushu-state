@@ -1,13 +1,25 @@
-刻: 2027-01-01 17:51:03
+刻: 2027-01-01 18:05:05
 件名: 枠 1279・1247：今：1278 起こす係が共通の列も見る
 
-I'm still waiting on the 1278 test run; I moved its expected finish to 18:30 because it's slower than I estimated.
+The new check is installed and passed every test case; I'm now going idle on purpose to see it wake the window.
 
-- **Helper's report:** the file list for frame 1279 matches what I already had, and the helper wrote nothing.
-- **Test run so far:** in the "takeable work the window ignores" case, the watcher woke the window exactly 3 times, 5 minutes apart, in both the 30-minute and 1-hour runs. The 2-hour run has also reached 3 wakes and is still going.
-- **Still to run:** the empty-queue case, the "only jobs this machine can't do" case, the "window takes it after one wake" case, and the 12-at-once test.
+**Test results (17:44–18:02, on a copy of the queue):**
+
+| Case | 30 min | 1 h | 2 h | Result |
+|---|---|---|---|---|
+| A: takeable job, window ignores it | 3 wakes (min 3, 8, 13) | 3 | 3 | Pass: wakes stop after 3 |
+| B: empty queue | 0 | 0 | 0 | Pass |
+| C: only jobs this machine can't do | 0 | 0 | 0 | Pass |
+| D: window takes the job after the first wake | 1 wake, then took and finished it | — | — | Pass: no further wakes |
+
+- **E (12 at once, twice):** round 1 took 12 jobs, round 2 took 11. No job was taken twice, and everything taken was finished. In round 2 one worker came away empty, because its queue write collided with another worker's.
+- **One gap:** the test never confirmed the single card that should go out after the third ignored wake. My log check was written wrong, and test mode doesn't send cards anyway, so I'll confirm it from the real wake log.
+
+**Installed:** at 18:03:24 the real `idle-wake.js` was patched and is byte-identical to the tested copy (backup at `.w1278-mae`). The README is written but not yet committed.
+
+**Now:** the paper also asks to see the window take a queue job on its own once. 1278 (which I hold) is the only job in the queue, so once I've been idle about 2 minutes the watcher should wake me with "共通の列の上から取る". When it does, I'll run `toru`, record the time in the README, then commit, push and mark 1278 done.
 
 残り3件
-1. 1278: read the test results; if they pass, install it in the real file, write the README, commit and push, and record when the window next takes a job from the queue.
-2. Check the queue again once 1278 is done.
+1. 1278: record when the window takes the job itself, then commit, push and mark it done.
+2. Check the queue once more; it's empty apart from 1278 right now.
 3. 1279's closing card. Before it, I'll trim the stale timestamps in the work note's `枠:` line.
