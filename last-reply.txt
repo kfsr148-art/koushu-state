@@ -1,10 +1,13 @@
-刻: 2027-01-01 15:12:47
+刻: 2027-01-01 15:24:03
 件名: 枠 1255 の見込み超えの知らせが、札の後も閉じずに残った元
 
-I picked up where the last session left off: nothing is left to run.
+None of the three items the patrol (frame 953) flagged needed a fix, but it led me to a real one: a wait left over from finished frame 1256 was making the wake script fire again and again. I closed that wait.
 
-- **Frame 1255:** all three of its steps are checked off and its closing card went out at 15:06. This was the look into why the alert for 1255 running past its estimate stayed open after the card. The cause was `uketori.js`, a script under `~/.claude`: it let a "duplicate, dropped" row hide the real row that had the same timestamp. That script is already fixed.
-- **Inbox:** the "conversation was cut" line is now marked `[x]`, so no open items are left.
-- **Still waiting on you:** for frame 1247, move the `stable` tag to `918b50dcec` (v1667) and push it. You have to type that one yourself with `!`.
+- **Two spinning wakes (the 12-31 one and today's from 13:10):** both had already stopped on their own, at 13:44 and 14:38.
+- **The "done but still showing" item:** it's no longer in the current anomalies, so it was already cleared.
+- **What I fixed:** from 13:38 on, the wake script kept firing "cloud run failed, state unknown (local:w1256-pc3)". That was a local `panel-check --static` run for frame 1256. Frame 1256 is committed and its card is out, and the run's log shows it reached the end at 07:35, but its "done" file was never written. So the wait never closed, and it never showed up as an anomaly either. I closed it with `kumo-set.ps1 -State clear` and kept a copy as `kumo-wait.txt.bak-w953-1519`.
+- **Not yet confirmed:** the last repeat was at 15:19:18, before the wait was closed. I haven't seen a later wake, so I can't yet say the repeats have stopped.
 
-Remaining: 0 (apart from the one waiting on you above).
+The inbox line is marked `[x]` with this note, and there are no open inbox items.
+
+Remaining: 0 (the frame 1247 `stable` tag is still waiting on you to type it).
