@@ -538,17 +538,16 @@
     "by": "nidaime",
     "at": 1798764912
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798766331
+   },
    "bubun": [],
    "kami": [
     "w1259-tebanasu.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1259-tebanasu.md",
-     "by": "nidaime",
-     "at": 1798764912
-    }
+   "hashiru": [],
+   "kamiSumi": [
+    "w1259-tebanasu.md"
    ]
   },
   {
@@ -1320,6 +1319,12 @@
    "waku": "1262",
    "by": "nidaime",
    "kami": "w1262-kyoutsuu-no-retsu-tsuzuki-2.md"
+  },
+  {
+   "at": 1798766331,
+   "ji": "sumi",
+   "waku": "1259",
+   "by": "nidaime"
   }
  ]
 }
