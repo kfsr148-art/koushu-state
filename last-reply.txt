@@ -1,8 +1,20 @@
-刻: 2027-01-01 20:40:59
+刻: 2027-01-01 20:54:28
 件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-Three of the four review findings are fixed and re-tested, and the fourth, the wording, is corrected. I'm waiting for the last two helpers: the ura.js review and the count before and after the fix. Then I write the card.
+I have a before-and-after count from that log, one line per minute today.
 
-Remaining: 2
-1. Frame 1285: 4 of 5 steps done. Step 5, the report and card, is waiting on two helpers.
-2. Frame 1281: deposited, resumes after 1285
+| Helpers running | Before 20:20 | After 20:20 |
+|---|---|---|
+| 0 | 464 of 575 (81%) | 6 of 15 (40%) |
+| 1 | 70 | 1 |
+| 2 | 27 | 5 |
+| 3 or more | 14 | 3 |
+
+This log doesn't separate "working" time from idle time, so it isn't the same measure as the paper's 186 of 274 copies. Redoing the paper's exact count means reading today's git history, over 3 minutes here, so that goes to the cloud as a follow-up. The "after" column is only 15 minutes, too short to judge yet.
+
+One review is still running: the check of the helper-count fix in `ura.js`. I'll write the card when it reports back.
+
+Remaining: 3
+1. Frame 1285: 4 of 5 steps done. Step 5, the report and card, waits on the `ura.js` review.
+2. The paper's exact count (the same method as its 186 of 274): goes to the cloud.
+3. Frame 1281: deposited, resumes after 1285
