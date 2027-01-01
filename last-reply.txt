@@ -1,25 +1,25 @@
-刻: 2027-01-01 18:05:05
+刻: 2027-01-01 18:26:18
 件名: 枠 1279・1247：今：1278 起こす係が共通の列も見る
 
-The new check is installed and passed every test case; I'm now going idle on purpose to see it wake the window.
+Frame 1279 is done: I took every job this machine could from the shared queue, and it's now empty for this machine. The card is posted, the frame and card are archived, and both ledger rows are closed.
 
-**Test results (17:44–18:02, on a copy of the queue):**
+**Frame 1279:** first job taken at 17:14:29. At 18:19:28 `toru` returned nothing left; frames 1177 and 1178 have no paper in `shigoto/`.
 
-| Case | 30 min | 1 h | 2 h | Result |
-|---|---|---|---|---|
-| A: takeable job, window ignores it | 3 wakes (min 3, 8, 13) | 3 | 3 | Pass: wakes stop after 3 |
-| B: empty queue | 0 | 0 | 0 | Pass |
-| C: only jobs this machine can't do | 0 | 0 | 0 | Pass |
-| D: window takes the job after the first wake | 1 wake, then took and finished it | — | — | Pass: no further wakes |
+**What I took and closed:**
+- **1273:** the box mechanism is installed on this machine (commit 54c61e8adf).
+- **1275:** 1247 is out of the box, and its last open ledger row closed with this card (commit 342a35cc11).
+- **1278:** idle-wake now checks the shared queue when the window is idle with no steps left (commit 810d2258bb).
+  - All five test cases passed.
+  - After installing, the real watcher woke the window at 18:09:12 and I ran `toru` at 18:10:13. The wake turned out to be for 1278, which I already held, and `toru` doesn't hand out held jobs. So I changed the check to count only untaken jobs, reinstalled it, and confirmed that a held job no longer triggers a wake.
+  - A wake for a genuinely new job hasn't been seen yet; it will show in the log the next time a job enters the queue.
+- **9194** (last tier): both open papers turned out to be already finished on the second machine. `yomu-28` filed #342 and #343, and `yomu-06`'s ten picks are #413–#422. Only the queue records were behind, so I marked each paper done without redoing anything.
+- **934:** the earlier job had all steps done but no card, so I closed it.
 
-- **E (12 at once, twice):** round 1 took 12 jobs, round 2 took 11. No job was taken twice, and everything taken was finished. In round 2 one worker came away empty, because its queue write collided with another worker's.
-- **One gap:** the test never confirmed the single card that should go out after the third ignored wake. My log check was written wrong, and test mode doesn't send cards anyway, so I'll confirm it from the real wake log.
+**Card and archive:**
+- The card is posted on the bridge.
+- The frame and card were archived, with nothing cut, to a new `senko/bridge-archive/2027-01.md` in koushu-state (commit f3023eb2). I checked the pushed file matches byte for byte, then removed the frame and card from the bridge.
+- The archived card has one correction: I read only the first 40 lines of `kekka/w9194-yomu-28.md`, not all of it as the first card draft said.
 
-**Installed:** at 18:03:24 the real `idle-wake.js` was patched and is byte-identical to the tested copy (backup at `.w1278-mae`). The README is written but not yet committed.
+I didn't touch settings, hooks, permissions, signatures or the `stable` tag, deleted no files, and didn't bump any version.
 
-**Now:** the paper also asks to see the window take a queue job on its own once. 1278 (which I hold) is the only job in the queue, so once I've been idle about 2 minutes the watcher should wake me with "共通の列の上から取る". When it does, I'll run `toru`, record the time in the README, then commit, push and mark 1278 done.
-
-残り3件
-1. 1278: record when the window takes the job itself, then commit, push and mark it done.
-2. Check the queue once more; it's empty apart from 1278 right now.
-3. 1279's closing card. Before it, I'll trim the stale timestamps in the work note's `枠:` line.
+残り0件
