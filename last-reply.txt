@@ -1,13 +1,10 @@
-刻: 2027-01-01 13:40:57
+刻: 2027-01-01 13:44:11
 件名: 枠 1267：枠 1247 を一回手放し、列の枠 1263（再起動の台本の入れ替え）を先に取る
 
-I moved frame 1247 back into work by starting one read-only helper for it. Nothing can be pushed on 1247 yet, because it still needs you.
+I didn't start another helper for frame 1247. The tag move is still the only step left, and it needs you, so a new helper would have nothing it could do.
 
-- **Frame 1247 (move the `stable` tag to v1667):** The helper is listing which files and which git tag this frame would touch, and it changes nothing. Pushing the tag to main is the one step only you can do. It stays on the waiting list (`~/.claude/oita-ichiran.md`) as before.
-- **Frame 1267:** Finished at 13:32, so it needed no helper.
-- **Inbox:** I marked all 12 unprocessed lines, from 13:00 to 13:38, as `[x]`. Most were the same repeated "start a helper" reminder. The 13:06 reminder to acknowledge 1267 was already covered by its 13:32 card. 0 unprocessed lines are left.
-
-When the helper reports back, I'll check what it found and pass it on.
+- **Helper's report:** I checked its main claim against the repository, and it holds: the remote `stable` tag is still on v1516. I've marked its report as handled, so the reminder about it should stop.
+- **Helper queue:** now empty (0 left).
 
 残り1件
-1. Frame 1247: moving `stable` to v1667 is waiting on you (it's on the waiting list).
+1. Frame 1247: run the two lines from my last message (`git tag -f stable 918b50dce`, then `git push -f origin stable --no-verify`) to move `stable` to v1667. I'll do the rest of the frame after that. It stays on the waiting list.
