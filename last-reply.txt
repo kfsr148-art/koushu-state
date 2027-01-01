@@ -1,13 +1,14 @@
-刻: 2027-01-02 00:23:21
+刻: 2027-01-02 00:25:32
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-I've taken frame 1293 from the queue and handed it to helper 1, which is working on it in the background now. The paper for 1293 asks to put the fix that removes the two unrequested exceptions into this machine's copy of `kakari.js`. That fix is already in the other machine's copy.
+There's no new job I can pick up. The inbox and the job queue are both empty, and the shared queue holds only three jobs:
 
-- **What the helper will do:** first a dry run. If that looks clean, it applies the fix for real and runs a syntax check (`node --check`). If the check fails, it puts back the saved copy.
-- **Test it will run:** copy-only runs of the queue (A, and B twice with 12 at once). It will report how many matched, and how many seconds both machines were stuck before and after the fix.
-- **Limits I gave it:** it won't commit or push, and won't touch the real queue, `gh` or ntfy.
-- **Queue and inbox:** I took 1293 by number rather than the top of the queue, so 1177 wasn't picked up again. The inbox line is marked [x], and nothing else is open.
+| Job | What it is | State |
+|---|---|---|
+| 1293 | Put the exception-removal fix into this machine's `kakari.js` | Helper 1 is still working on it in the background |
+| 1177 | Restart this PC for real, once | Waiting on you (auto mode blocked it) |
+| 1178 | Restart the second machine for real, once | Not for this PC: its paper needs `nidaime-jibun-saiki.ps1`, which isn't here. It's the second machine's job |
 
 Remaining: 2 items.
-1. Frame 1293: waiting for the helper's report. After it, I'll write the card, mark it done in the queue, and do the single push to main.
+1. Frame 1293: when the helper's report comes in, I'll write the card, mark it done in the queue, and do the single push to main.
 2. Frame 1177: waiting on you to restart this PC, or to say I may.
