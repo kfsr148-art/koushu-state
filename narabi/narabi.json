@@ -1146,21 +1146,23 @@
    "sys": 0,
    "seq": 58,
    "at": 1798806773,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798806845
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
-    "w1289-dare-ga.md"
+    "w1289-dare-ga.md",
+    "w1289-dare-ga-tsuzuki-1.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1289-dare-ga.md",
-     "by": "nidaime",
-     "at": 1798806845
-    }
+   "hashiru": [],
+   "tochuu": {
+    "n": 1,
+    "at": 1798807111,
+    "by": "nidaime",
+    "kami": "w1289-dare-ga-tsuzuki-1.md",
+    "kawari": "w1289-dare-ga.md"
+   },
+   "kamiSumi": [
+    "w1289-dare-ga.md"
    ]
   },
   {
@@ -1195,12 +1197,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798566553,
-   "ji": "sumi",
-   "waku": "1216",
-   "by": "nidaime"
-  },
   {
    "at": 1798586039,
    "ji": "toru",
@@ -2546,6 +2542,13 @@
    "ji": "sumi",
    "waku": "1287",
    "by": "ichidai"
+  },
+  {
+   "at": 1798807111,
+   "ji": "tochuu",
+   "waku": "1289",
+   "by": "nidaime",
+   "n": 1
   }
  ],
  "hako": [],
