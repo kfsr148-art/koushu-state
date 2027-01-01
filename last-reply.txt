@@ -1,11 +1,17 @@
-刻: 2027-01-01 07:33:07
+刻: 2027-01-01 09:09:30
 件名: 枠 1256：見極めが抜けた物も見て消す・鍵を伏せる所が残っているか見る
 
-受信箱に「下請けが1本から0本に落ちたので、枠 1247 を下請けに渡せ」と来ましたが、渡していません。1247 に残っているのは stable のタグを押す所だけで、あなたの手が要るからです。その行は済みにしました。
+I'm partway through two bridge frames and am now waiting on the git rebase and a background worker.
 
-枠 1256 の押す前のパネル検査（3回目）はまだ終わっていません。ここまで172件が合格で、不合格は0です。前の回も172件のあたりで数分止まって見えてから進んだので、そのまま待ちます。全部合格なら、koushu-handan と koushu-state を一度に押して札を書きます。
+- **Bridge:** 枠 1256 足し1 (push without running panel checks locally; let the cloud check) and 枠 1257 (the window restarted while it was still working) are both marked received, and their ledger rows are closed.
+- **枠 1256:** I committed its removals of conditions the user never asked for (6 files). The rebase onto origin/main had one conflict, in the koushu-handan-dev SKILL.md section on 作法43. The upstream side had already removed that rule on 1-1 at the user's word, so I kept the upstream text. The rebase is finishing its last step now. Nothing is pushed yet, and no cloud check result exists yet.
+- **An earlier rebase attempt failed.** The resident kept rewriting its state files during the slow autostash. The working tree's previous changes, including the file deletions you saw at the start, were not lost: they are saved in `stash@{0}`, not in the working tree. I have not restored them.
+- **枠 1257:** a background worker is finding what each of today's 3 restarts counted its 30 minutes from. It is drafting and testing a fix in `~/.claude/w1257/`, and the live `jibun-saiki.ps1` is untouched.
+- **The bridge also lists 23 older heads (12-24 to 12-28) with no receipt line.** They look already handled, so I didn't take them; I'll list them on the card.
 
-残り3件
-1. 枠 1256：3回目の検査の結果待ちです。
-2. 枠 1247：stable を v1667 に進めるのは、あなたの一手待ちです。貼る一行は `~/.claude/oita-ichiran.md` の 34 行にあります。
-3. 枠 1247：押せた後に、決め書きの「v1516」5行を直し、パネルに stable v1667 と出るのを見ます。
+Next, when the rebase ends: push koushu-handan and koushu-state, read the cloud check, write 枠 1256's card, then put 1257's fix in once the worker's tests pass.
+
+残り3件：
+1. 枠 1256: push both repos and read the cloud check
+2. 枠 1257: the worker's draft fix, then putting it in
+3. 枠 1247: moving `stable` to v1667 (waiting on you to type the command)
