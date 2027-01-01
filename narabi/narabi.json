@@ -967,22 +967,6 @@
    ]
   },
   {
-   "waku": "1281",
-   "tier": 2,
-   "sys": 0,
-   "seq": 50,
-   "at": 1798798977,
-   "taken": {
-    "by": "ichidai",
-    "at": 1798800751
-   },
-   "sumi": null,
-   "bubun": [],
-   "kami": [
-    "w1281-kesu-ichi.md"
-   ]
-  },
-  {
    "waku": "1280",
    "tier": 2,
    "sys": 0,
@@ -1103,20 +1087,15 @@
    "sys": 0,
    "seq": 56,
    "at": 1798806018,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798806659
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1287-jibun-kieru-ire.md"
-   ],
-   "yarenai": {
-    "nidaime": {
-     "nai": [
-      "~/.claude/job-stack.json"
-     ],
-     "at": 1798806056
-    }
-   }
+   ]
   },
   {
    "waku": "1288",
@@ -1151,18 +1130,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798539754,
-   "ji": "sumi",
-   "waku": "1193",
-   "by": "nidaime"
-  },
-  {
-   "at": 1798552246,
-   "ji": "toru",
-   "waku": "1193",
-   "by": "nidaime"
-  },
   {
    "at": 1798552378,
    "ji": "sumi",
@@ -2500,6 +2467,45 @@
    "waku": "1288",
    "by": "nidaime",
    "kami": "w1288-oshitara-kawaru.md"
+  },
+  {
+   "at": 1798806658,
+   "ji": "hako",
+   "waku": "1281",
+   "by": "ichidai"
+  },
+  {
+   "at": 1798806659,
+   "ji": "toru",
+   "waku": "1287",
+   "by": "ichidai"
   }
- ]
+ ],
+ "hako": [
+  {
+   "waku": "1281",
+   "tier": 2,
+   "sys": 0,
+   "seq": 50,
+   "at": 1798798977,
+   "taken": null,
+   "sumi": null,
+   "bubun": [],
+   "kami": [
+    "w1281-kesu-ichi.md"
+   ],
+   "tomariOchi": 1,
+   "hakoIri": {
+    "at": 1798806658,
+    "by": "ichidai",
+    "tomari": 1
+   }
+  }
+ ],
+ "hakoKazu": {
+  "2027-01-01": {
+   "ochi": 1,
+   "modoshi": 0
+  }
+ }
 }
