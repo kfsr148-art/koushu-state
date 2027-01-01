@@ -948,11 +948,21 @@
    "sys": 0,
    "seq": 48,
    "at": 1798781616,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798781775
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1277-tsuzuki-sumi.md"
+   ],
+   "hashiru": [
+    {
+     "kami": "w1277-tsuzuki-sumi.md",
+     "by": "nidaime",
+     "at": 1798781775
+    }
    ]
   }
  ],
@@ -2207,6 +2217,13 @@
    "ji": "sumi",
    "waku": "1276",
    "by": "nidaime"
+  },
+  {
+   "at": 1798781775,
+   "ji": "toru",
+   "waku": "1277",
+   "by": "nidaime",
+   "kami": "w1277-tsuzuki-sumi.md"
   }
  ]
 }
