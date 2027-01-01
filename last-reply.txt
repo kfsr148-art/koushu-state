@@ -1,8 +1,22 @@
-刻: 2027-01-01 21:10:46
+刻: 2027-01-01 21:14:26
 件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-The report is committed (`c0e84adf51`). I'll push it through `push-mine.ps1`, the push script, after the second check returns, together with the card.
+The second check failed 1285 on two gaps in my top-up code, and both are fixed and re-tested. The third and last check round is running now.
+
+- **Fix 1:** an early return ignored queue papers. It now looks at them.
+- **Fix 2:** while a helper whose frame is unknown is running, no queue papers are offered either.
+- **Also:** two wording fixes.
+
+Scratch test results:
+
+| Case | Result |
+|---|---|
+| 1 helper running, 3 queue papers | Offers 2 papers |
+| 3 helpers running | Stays quiet |
+| 1 unknown-frame helper running | Offers nothing |
+
+The report commit (`c0e84adf51`) is still pushing through the push script.
 
 Remaining: 2
-1. Frame 1285, together with 1286: second check, then the card and push.
+1. Frame 1285 (with 1286): third check, then the card.
 2. Frame 1281: 3 steps left, starting after the 1285 card.
