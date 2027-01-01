@@ -1036,17 +1036,16 @@
     "by": "nidaime",
     "at": 1798801016
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798801123
+   },
    "bubun": [],
    "kami": [
     "w1283-sumi-itsutsu.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1283-sumi-itsutsu.md",
-     "by": "nidaime",
-     "at": 1798801016
-    }
+   "hashiru": [],
+   "kamiSumi": [
+    "w1283-sumi-itsutsu.md"
    ]
   },
   {
@@ -1075,12 +1074,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798529754,
-   "ji": "toru",
-   "waku": "1179",
-   "by": "nidaime"
-  },
   {
    "at": 1798529811,
    "ji": "sumi",
@@ -2416,6 +2409,12 @@
    "waku": "1272",
    "by": "nidaime",
    "w": "1283"
+  },
+  {
+   "at": 1798801123,
+   "ji": "sumi",
+   "waku": "1283",
+   "by": "nidaime"
   }
  ]
 }
