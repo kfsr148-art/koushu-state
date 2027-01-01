@@ -1,6 +1,6 @@
 # 紙 w1263-ireru：消した決めと再起動の直しを、まだ入っていない台の ~/.claude に入れる（枠 1263・印：優先）
 
-- 見：nidaime:kekka/w1257-saiki-kesu.md・nidaime:kekka/2054-nokori-kesu.md・nidaime:kekka/w1256-kesu-98.md・nidaime:kekka/w1259-tebanasu.md を読んだ。四つとも `~/.claude/nidaime-jibun-saiki.ps1` の在る台には入り、`~/.claude/jibun-saiki.ps1` の在る台の分は koushu-handan の main に置いただけで残っている
+- 見：nidaime:kekka/w1257-saiki-kesu.md・nidaime:kekka/2054-nokori-kesu.md・nidaime:kekka/w1256-kesu-98.md・nidaime:kekka/w1259-tebanasu.md を読んだ。四つとも二台目には入り、`~/.claude/jibun-saiki.ps1` の在る台の分は koushu-handan の main に置いただけで残っている
 - 本人の言葉（1-1 09:39〜09:45・声・ニンニクマシ）：「お前の言ったことは全部消せ。」「再起動かかった方は仕事をさ、一回手放すように作ってくんない？」「もうゼロからスタートでいい。」
 - 決め：「例外はダメ」
 - 自分の判断：無し
