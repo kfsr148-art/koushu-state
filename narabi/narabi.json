@@ -659,15 +659,13 @@
    "sys": 0,
    "seq": 34,
    "at": 1798769104,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798770953
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1265-zenbu-miru.md",
-    "w1265-zenbu-miru-tsuzuki-1.md"
+    "w1265-zenbu-miru-tsuzuki-1.md",
+    "w1265-zenbu-miru-tsuzuki-2.md"
    ],
    "hashiru": [
     {
@@ -677,10 +675,10 @@
     }
    ],
    "tochuu": {
-    "n": 1,
-    "at": 1798770867,
+    "n": 2,
+    "at": 1798771038,
     "by": "nidaime",
-    "kami": "w1265-zenbu-miru-tsuzuki-1.md"
+    "kami": "w1265-zenbu-miru-tsuzuki-2.md"
    }
   },
   {
@@ -1614,6 +1612,13 @@
    "waku": "1265",
    "by": "nidaime",
    "kami": "w1265-zenbu-miru-tsuzuki-1.md"
+  },
+  {
+   "at": 1798771038,
+   "ji": "tochuu",
+   "waku": "1265",
+   "by": "nidaime",
+   "n": 2
   }
  ]
 }
