@@ -821,15 +821,13 @@
    "sys": 0,
    "seq": 43,
    "at": 1798779088,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798780696
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1272-retsu-botan.md",
-    "w1272-retsu-botan-tsuzuki-1.md"
+    "w1272-retsu-botan-tsuzuki-1.md",
+    "w1272-retsu-botan-tsuzuki-2.md"
    ],
    "hashiru": [
     {
@@ -839,10 +837,10 @@
     }
    ],
    "tochuu": {
-    "n": 1,
-    "at": 1798780476,
+    "n": 2,
+    "at": 1798781042,
     "by": "nidaime",
-    "kami": "w1272-retsu-botan-tsuzuki-1.md"
+    "kami": "w1272-retsu-botan-tsuzuki-2.md"
    }
   },
   {
@@ -2052,6 +2050,13 @@
    "waku": "1274",
    "by": "nidaime",
    "kami": "w1274-tebanasu-ireru.md"
+  },
+  {
+   "at": 1798781042,
+   "ji": "tochuu",
+   "waku": "1272",
+   "by": "nidaime",
+   "n": 2
   }
  ]
 }
