@@ -1,10 +1,16 @@
-刻: 2027-01-01 13:44:11
-件名: 枠 1267：枠 1247 を一回手放し、列の枠 1263（再起動の台本の入れ替え）を先に取る
+刻: 2027-01-01 13:55:09
+件名: 枠 1266：一台目あての預けを外す
 
-I didn't start another helper for frame 1247. The tag move is still the only step left, and it needs you, so a new helper would have nothing it could do.
+Frame 1247 still needs you, so on "next" I took frame 1266 from the shared queue (the one it gave this machine) and finished it.
 
-- **Helper's report:** I checked its main claim against the repository, and it holds: the remote `stable` tag is still on v1516. I've marked its report as handled, so the reminder about it should stop.
-- **Helper queue:** now empty (0 left).
+**Frame 1266 (clear this machine's parked items):**
+- **Frame 1057:** removed from the parked list, which went from 4 to 3. I saved a copy of the old list first at `~/.claude/job-stack.json.bak-w1266`.
+- **Stale notices:** the three "本人へ上げる：同じ訳（不明" lines from 04:59, 05:39 and 05:45 are now closed in the orders list, so the pending count went from 3 to 0.
+- **Left as the paper said:** 1247 stays parked untouched, and 1260 was not put back in the queue.
+- **Record:** the card is written and 1266 is marked done in the shared queue.
+- **Deviation:** I edited the parked list directly instead of through `job-sync`, and I noted that in the card.
+
+The queue had 1268 on top, but this machine's request handed it 1266.
 
 残り1件
-1. Frame 1247: run the two lines from my last message (`git tag -f stable 918b50dce`, then `git push -f origin stable --no-verify`) to move `stable` to v1667. I'll do the rest of the frame after that. It stays on the waiting list.
+1. Frame 1247: move `stable` to v1667 by typing the two lines from before (`! git tag -f stable 918b50dce`, then `! git push -f origin stable --no-verify`). It stays on the waiting list.
