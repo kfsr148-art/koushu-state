@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-01T10:22:50+09:00",
-    "free_mb":  8161,
+    "t":  "2027-01-01T10:27:49+09:00",
+    "free_mb":  8244,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6568,
     "paper":  null,
-    "last_skip":  "2027-01-01 10:22:43 [s6] gh put kekka/w1261-toreru-ka.md begin (cut after 240 s)",
+    "last_skip":  "2027-01-01 10:26:37 [s1] gh put kekka/w1261-toreru-ka-tsuzuki-1.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 10:22:43 [s6] gh sha kekka/w1261-toreru-ka.md done (exit 1)",
-                     "2027-01-01 10:22:43 [s6] gh sha kekka/w1261-toreru-ka.md fell: exit 1, free 8285MB, err: gh: Not Found (HTTP 404)",
-                     "2027-01-01 10:22:43 [s6] gh put kekka/w1261-toreru-ka.md begin (cut after 240 s)",
-                     "2027-01-01 10:22:44 pool: kakari nobasu (alive stamp, 2 running) iki 1798766562",
-                     "2027-01-01 10:22:45 [s6] gh put kekka/w1261-toreru-ka.md done (exit 0)"
+                     "2027-01-01 10:26:37 [s1] gh put kekka/w1261-toreru-ka-tsuzuki-1.md begin (cut after 240 s)",
+                     "2027-01-01 10:26:43 [s1] gh put kekka/w1261-toreru-ka-tsuzuki-1.md done (exit 0)",
+                     "2027-01-01 10:26:45 [s1] frame 1261 sumi {\"kamiSumi\":\"w1261-toreru-ka-tsuzuki-1.md\",\"nokori\":[\"w1261-toreru-ka.md\"],\"hashiru\":[],\"sumi\":false}",
+                     "2027-01-01 10:26:51 pool: worker 1 ended: sumi w1261-toreru-ka-tsuzuki-1.md (2.65 min, exit 0)",
+                     "2027-01-01 10:27:44 pool: kakari nobasu (alive stamp, 1 running) iki 1798766863"
                  ],
     "rc":  {
                "name":  "taba-be",
@@ -24,8 +24,8 @@
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  1742,
-                  "last_run_sw_s":  1742
+                  "last_run_wall_s":  159,
+                  "last_run_sw_s":  159
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4535,
-    "lap":  "mem=880 loop=968 tail=1298 lock=1308 log=1396 rc=4535",
+    "ms":  3095,
+    "lap":  "mem=854 loop=900 tail=1407 lock=1413 log=1455 rc=3095",
     "win_busy":  true,
-    "win_at":  1798766564,
+    "win_at":  1798766860,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
-                     "floor":  "last heiretsu row is 20278 s old (over 1800 s)"
+                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
+                     "floor":  "last heiretsu row is 20576 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798766520,
+                 "ichi":  1798766820,
                  "san":  1798765211
              },
     "kami_matsu":  {
@@ -68,22 +68,22 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-01T09:53:25",
-                    "ms":  79529,
+                    "at":  "2027-01-01T10:23:34",
+                    "ms":  42986,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
                                  "saikaku":  3,
-                                 "akashi":  1,
-                                 "kimari":  0,
-                                 "nokori":  5
+                                 "akashi":  3,
+                                 "kimari":  4,
+                                 "nokori":  6
                              },
                     "shirase":  [
-                                    "01-01 02:49 nokori 作業場の残り 206 件（前 7 件・新しく 199 件：窓 199）",
-                                    "01-01 04:12 nokori 作業場の残り 207 件（前 206 件・新しく 1 件：返り無し 1）",
-                                    "01-01 05:02 nokori 作業場の残り 207 件（前 10 件・新しく 197 件：窓 197）",
-                                    "01-01 05:47 nokori 作業場の残り 207 件（前 8 件・新しく 199 件：窓 199）",
-                                    "01-01 09:53 saikaku 崩れ：2042-kako-hashi-1.md（2027-01-01 02:34 済み）の確かめ「git grep -n 待ちを登録して手番を終える HEAD -- CLAUDE.md」が b1809827b「紙 2040：本人の言葉が見つ"
+                                    "01-01 09:55 kimari 決まりの変わり目の知らせ（7 行・まだ見ていない分だけ）： #1,#2,#3,#4,#5,#6,#7",
+                                    "01-01 09:55 kimari 決まりの変わり目の知らせ（7 行・まだ見ていない分だけ）： #1,#2,#3,#4,#5,#6,#7",
+                                    "01-01 10:05 akashi kake=nani,michi,tsugi,tarinai",
+                                    "01-01 10:20 akashi kake=nani,michi",
+                                    "01-01 10:23 nokori 作業場の残り 652 件（前 207 件・新しく 445 件：窓 443・返り無し 2）"
                                 ]
                 }
 }
