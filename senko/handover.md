@@ -1,6 +1,6 @@
 # センコの引き継ぎの一枚（VAIO が上書きする・今の写し）
 
-書いた刻：2027-01-01 18:23:27（札や枠が動くたびに作り直す）
+書いた刻：2027-01-01 19:56:15（札や枠が動くたびに作り直す）
 
 ## ① 次の枠の番号
 
@@ -23,9 +23,14 @@
 - 枠 965：枠 965（12-22 12:5x センコ）：棚は採用だけを見せ、空になる「置き場」の釦を案を開く釦に作り替える／台帳：棚へ：koushu-ops#132（枠 976 の 04:00 の棚戻し：04:
 - 枠 967：枠 967（12-22 13:5x センコ）：枠が一本ずつになっている元を全部出し、触る書き物が重ならない枠を同時に回す形に戻す【急ぎ】／台帳：棚へ：koushu-ops#125（本人の言葉 12-23 00:3x：967 
 
-今の仕事：枠 1279・1247：今：1278 起こす係が共通の列も見る（段 4/4）
+今の仕事：枠 1281：センコが足した決めを一代目の台本から一本ずつ消す（段 0/4）
+  [ ] 24本の当て所を読む（写しで差分を作る）
+  [ ] 1本ずつ入れて写しの家で起こして見る（24本）
+  [ ] 98件の判・刻を進めた写し・12人同時2回
+  [ ] 返りと札
 
-全部の枠：1 本・残りの段 0（決 0・雲 0）
+全部の枠：2 本・残りの段 4（決 0・雲 0）
+- 2027-01-01 19:48:29 枠 1281：センコが足した決めを一代目の台本から一本ずつ消す（窓・取りかかり・残り 4／決 0／雲 0／全 4）
 
 預けた仕事 2 件：
 - 枠 1179：今：1137 甲・声 606 本・乙の順で出す（声の無い 5 本も）（残りの段 2）
@@ -43,11 +48,6 @@
 
 ## ⑤ 棚の開いている課題と「案」（題だけ）
 
-- #363 棚：掘り出しの案：waitdeadai/honest-eta：Claude Code Stop hook that bl［棚-案・棚-控え］
-- #364 棚：掘り出しの案：iamkorun/hydra：Autonomous CTF batch solver with 3-l［棚-案・棚-控え］
-- #365 棚：掘り出しの案：agent-token-sentinel：Local-first watchdog and conte［棚-案・棚-控え］
-- #366 棚：掘り出しの案：richardchoism/duo-consensus-harness：A portable shel［棚-案・棚-控え］
-- #367 棚：掘り出しの案：oscarangulo/claude-status：Real-time spending alerts［棚-案・棚-控え］
 - #368 棚：掘り出しの案：ElliotJLT/dog-years：Fixes Claude's time-estimation ［棚-案・棚-控え］
 - #369 棚：掘り出しの案：admpluscontactbe-crypto/Entreprise-Martinni：Équipe ［棚-案・棚-控え］
 - #370 棚：掘り出しの案：MrBogomips/claude-code：Claude Code plugins for proj［棚-案・棚-控え］
@@ -103,6 +103,11 @@
 - #420 棚：掘り出しの案：7alexhale5-rgb/devils-advocate：Claude Code skill fo［棚-案・棚-控え］
 - #421 棚：掘り出しの案：a-ariff/ariff-claude-plugins：62 plugins that turn C［棚-案・棚-控え］
 - #422 棚：掘り出しの案：cryptonerdcn/UI-Visual-Validator-Agent：A specialize［棚-案・棚-控え］
+- #423 棚：掘り出しの案：viniciuscamp0s/maestro-multimaquinas：Seus computado［棚-案］
+- #424 棚：掘り出しの案：yvoolab/claude-code-cron：Run Claude Code unattended［棚-案］
+- #425 棚：掘り出しの案：@dr-co/dsh-graceful-restart：Graceful, idle-aware re［棚-案］
+- #426 棚：掘り出しの案：Imtiaj-Sajin/claude-revive：Auto-restart Claude Code［棚-案］
+- #427 棚：掘り出しの案：haoquangviet/ccfleet：Run and control many Claude Co［棚-案］
 
 ## ⑥ decisions.md（センコが書く・そのまま写す）
 
