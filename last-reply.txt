@@ -1,8 +1,14 @@
-刻: 2027-01-01 21:05:52
+刻: 2027-01-01 21:08:45
 件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-I closed the 21:05 prompt pointing at 1286 again, the third of its kind. It repeats every 5 minutes until the 1285 card closes 1286's row. The checker is still working; its last write was at 21:05:41.
+The first check failed 1285 on condition 3. The 4-person top-up only looked at ledger waits and never at the shared queue (`narabi.json`). It now does.
+
+- **Queue test:** with 1 helper running and 3 papers in the queue, it offers 2 papers. With 3 helpers running, it stays quiet.
+- **Report:** `reports/w1285.md` lists all 5 reasons helpers weren't started, the test results, and how to undo the changes.
+- **Other check finding:** the log wording that still said "0 helpers" is fixed too.
+
+The second check is running now. If it passes, I write the card, commit the report, and go back to 1281.
 
 Remaining: 2
-1. Frame 1285, together with 1286: waiting on the checker's verdict, then the card.
+1. Frame 1285, together with 1286: second check, then the card and commit.
 2. Frame 1281: 3 steps left, starting after the 1285 card.
