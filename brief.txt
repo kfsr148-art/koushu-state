@@ -4,11 +4,11 @@ subj: 枠 1285：一代目がほとんど一人で回っている訳を突き止
 sNow: 返りと札 (4/5)
 mikomi: 71分 開始 20:08 書いた 20:12 終わり 20:44
 omoteEnd: 20:44 (今の仕事 残り1段（始まり 20:08・見込み 71分（20:12 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 33分＝直近24時間の11枠の中央値）・見込みと実測の比 3.09（直近24時間 4組・参考…)
-uraEnd: 21:28 (下請け 1本（1本 15分＝直近24時間 130本の中央値）・雲 0本)
+uraEnd: なし (下請け 0本（1本 15分＝直近24時間 130本の中央値）・雲 0本)
 rl: s % sr  w 78%
 fable: 0% リセット 1/4 20:00（API 21:10）
 card: 01/01 20:16:21 🪟 異常です（手が要ります） / 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
-ura: 下請け1本動作中（Third check of…）／直近 21:11 Re-verify fr… 終、21:06 Verify frame… 終、20:55 Review ura.j… 終／雲 走り0・直近 20:31 通しの確かめ（枠 1074） 成功、20:28 公開の後の試し 成功、20:27 自動検査と配信 成…
-reply: 2027-01-01 21:14:26 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直…
-replyBody: The second check failed 1285 on two gaps in my top-up code, and both are fixed and re-tested. The third and last check round is running now. - **Fix 1:** an early return ignored queue papers. It now l
+ura: 下請け動作0／直近 21:17 Third check … 終、21:11 Re-verify fr… 終、21:06 Verify frame… 終／雲 走り0・直近 20:31 通しの確かめ（枠 1074） 成功、20:28 公開の後の試し 成功、20:27 自動検査と配信 成功
+reply: 2027-01-01 21:16:54 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直…
+replyBody: I closed the inbox line from the headless worker that looked at 1286. It agrees with how I'm handling it: 1286 only set the order (put 1281 off, take 1285 now) and touches no files of its own. So 1286
 wait: 0
