@@ -326,7 +326,9 @@
    "seq": 19,
    "at": 1798527824,
    "taken": null,
-   "sumi": null,
+   "sumi": {
+    "at": 1798832988
+   },
    "bubun": [],
    "kami": [
     "w1178-saiki.md",
@@ -337,7 +339,7 @@
    "dai": "nidaime",
    "hashiru": [],
    "tochuu": {
-    "n": 2,
+    "n": 0,
     "at": 1798807433,
     "by": "nidaime",
     "kami": "w1178-saiki-tsuzuki-2.md",
@@ -346,7 +348,8 @@
    "kamiSumi": [
     "w1178-saiki.md",
     "w1178-saiki-tsuzuki-1.md",
-    "w1178-modori.md"
+    "w1178-modori.md",
+    "w1178-saiki-tsuzuki-2.md"
    ]
   },
   {
@@ -2656,6 +2659,12 @@
    "waku": "1178",
    "by": "nidaime",
    "kami": "w1178-modori.md"
+  },
+  {
+   "at": 1798832988,
+   "ji": "sumi",
+   "waku": "1178",
+   "by": "senko"
   }
  ],
  "hako": [],
