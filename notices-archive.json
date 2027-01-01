@@ -1,5 +1,11 @@
 [
     {
+        "title":  "🪟 異常です（控えの預けが落ちました）",
+        "time":  1798660089,
+        "message":  "控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。\n最後に押せた日：2026-12-30\n記録の末尾：\n2026-12-31 04:16:41\thome-backup\t時間切れの git の木を止めた（git reset・PID 9096,12280,4216）\n2026-12-31 04:16:41\thome-backup\t時間切れで切った（20秒）: git -C ~\\.claude reset -q\n2026-12-31 04:16:42\thome-backup\t打ち直しの回も落ちた（拾い -1）。もう立てない。次は明日の 05:00\n全文は ~/.claude/git-push-full.log\n",
+        "eid":  ""
+    },
+    {
         "title":  "🪟 異常です：再起動の後の点検",
         "time":  1798659672,
         "message":  "再起動の10分後の通し点検（12-31 04:40）\n⓪ 定時の再起動 … 立ち上がってから 3135分・記録の最後「2026-12-28 06:00:15  この枠（2026-12-28 05）は落とし済み（2026-12-28 04:32:38）。何もしない」\n① 予定表 Claude* … 26件（無効 ClaudeDailyReboot／ClaudeSweepChecks）・悪い結果 ClaudeDailyReboot=無効／ClaudeHomeBackup=267014／ClaudeOskAtLogon-w963=267014／ClaudeYtShinchaku-w958=267014\n② 見張りの生存 … 1分前\n③ ntfy.sh の応答 … HTTP 200\n④ 公開側 … パネルが読む札（koushu-state の notices.json）のいちばん新しい札 12-31 04:27:40（13分前）／panel-ver.txt 417\n欠け 1件：予定の最終結果が悪い：ClaudeDailyReboot=無効／ClaudeHomeBackup=267014／ClaudeOskAtLogon-w963=267014／ClaudeYtShinchaku-w958=267014\n",
@@ -250,10 +256,5 @@
         "title":  "😺 現在も順調にゃ",
         "time":  1794960039,
         "message":  "🔗 いまの線: https://claude.ai/code\n状態: 作業中 / y1118-0900（雲が終わって続き）声をAACで作る：今の声のA…\n台帳: 残り 39件（助言の文の、使い回しの多さと、話のまとまりを直す（意味の繰り返しの直しと一緒にや・麻雀の言葉の選び方を決める（さっきの二つの枠の続き）・読むだけで確かめる（何も変えない）・九種九牌の判断が本体に入っているか、見るだけで確かめる（何も変えない）・撤退予約線が出ているのに、助言の文（字と声）でその巡目を言わない場合がある・これから助言に足す麻雀の言葉（用語・俗語）の声を作る前に、読みをまとめて確かめる）\n見張り: 生存○ 見張り○ 片付け○ 受信箱○\n使用量: セッション 6% / 週全体 14% / 週Fable 2%\n起こし直し: 今日 1回（固まり 1・重さ 0・0本 0） / 最後に落ちた刻 03:15\n訴え: 4件（subj-gap・first・pub-late・push-defer）… pipe-warn.log"
-    },
-    {
-        "title":  "✅ 終わりました（返事不要）",
-        "time":  1794959901,
-        "message":  "写せます（4件）"
     }
 ]
