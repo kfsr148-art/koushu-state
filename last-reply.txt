@@ -1,14 +1,13 @@
-刻: 2027-01-02 00:08:24
+刻: 2027-01-02 00:17:38
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-Frame 1177 didn't run. Auto mode blocked it because the job is to restart this PC for real, and it flagged that as a destructive action.
+I didn't run frame 1177 this time. It's the same job auto mode blocked at 00:08 (restarting this PC for real), and blocked actions aren't retried.
 
 **Do you want to restart this PC once yourself, or tell me it's OK to restart it (frame 1177)?**
 
-- **What the job is:** restart this PC once, then check from the logs that it came back up, picked up jobs from the queue by itself, and didn't restart a second time.
-- **What I did after the block:** I didn't retry it or try another way. I took my mark off the job so it's back in the queue. The block is logged as a permission stop, and the job is in `~/.claude/oita-ichiran.md` as waiting on you.
-- **Inbox:** the line for this job is marked [x], and nothing else is open.
-- **Frame 1178:** its paper was rewritten to the same "restart once" wording, so it will most likely be blocked the same way.
+- **Why this keeps coming back:** the job is back in the queue, so the watcher will probably keep sending "hand 1177 to a helper" every 5 minutes. Each time I'll just mark it [x] and not pick it up.
+- **Nothing to stop it:** `kakari.js` has no command that marks a job as waiting on you, so I can't stop the repeats from my side.
+- **Inbox:** the 00:16 line is marked [x], and nothing else is open.
 
 Remaining: 1 item.
 1. Frame 1177: waiting on you to restart the PC, or to say I may.
