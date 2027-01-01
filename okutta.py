@@ -252,7 +252,7 @@ def kazu():
     for k, v in sorted(n.items(), key=lambda q: -q[1]): print(v, k)
     print('外した錠：', [x[1] for x in yomu(HAZUSHI)]); return 0
 JOU = os.environ.get('OKUTTA_JOU') or os.path.join(KOKO, 'jou.tsv'); GOTOME = os.environ.get('OKUTTA_GOTOME') or os.path.join(KOKO, 'gotome.tsv')
-MAMORU = ('見ずに無い', '片言', '入った物', 'ねじれ', '声の案', '元の言葉', '安全のつもり', 'もしの備え', '勝手な順', '要らない手', '問い', 'その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
+MAMORU = ('決めが上', '見ずに無い', '片言', '入った物', 'ねじれ', '声の案', '元の言葉', '安全のつもり', 'もしの備え', '勝手な順', '要らない手', '問い', 'その後', '足した条件', '残り', '続', '写し', '手の刻', '版', '検', '別の話', '段', '最優先が開いている', '現実を見ていない', '見届け', '終わりの形', '言葉')
 def gyou_jou(l, kata): return not re.match(r'[-・ ]*(言\d+|守)[：: ]', l) and re.search(kata, l)
 def jou(na, dare, kata, wake, warui):
     import glob
@@ -408,7 +408,17 @@ def nazashi(f):   # 錠「名指し」（1-1 09:49 本人・優先・例外な�
         if not re.match(r'[-・ ]*(言\d+|見|本人の言葉)', l) and NAZASHI.search(l): ng.append('台を名指ししている：' + l[:80])
     return ng
 
+OKURI_KIME = os.path.join(KOKO, 'okuri-kime.txt')   # 送る時の決め（本人の言葉つき）
+def kimeue(t):   # 錠「決めが上」（1-1 10:04 本人・優先「ああ、それ下に置いて」）：送る前に決めを開いて全部出す。紙には、その決めの言葉と、自分の判断を書く。自分の判断は、無しか、許した本人の言葉（決：「…」）が付く物だけ
+    k = open(OKURI_KIME, encoding='utf-8').read(); print('送る時の決め：\n' + k.strip()); ng = []
+    m = re.search(r'^- 決め：「([^」]{4,})」', t, re.M); j = re.search(r'^- 自分の判断：(.+)$', t, re.M)
+    if not m or '「' + m[1] + '」' not in k: ng.append('「- 決め：「…」」の行が無いか、送る時の決めに無い言葉')
+    if not j: ng.append('「- 自分の判断：」の行が無い')
+    elif not j[1].startswith('無し') and not moto_aru(j[1], ''): ng.append('自分の判断に、許した本人の言葉が付いていない。決めの方でやる：' + j[1][:60])
+    return ng
 def kami(f):
+    _k = kimeue(open(f, encoding='utf-8').read())
+    if _k: print('\n'.join('    ' + x for x in _k) + '\n置かない（錠「決めが上」）'); tome('決めが上'); return 1
     _n = nazashi(f)
     if _n: print('\n'.join('    ' + x for x in _n) + '\n置かない（錠「名指し」）'); return 1
     git('fetch', '-q', 'origin'); t = open(f, encoding='utf-8').read()
