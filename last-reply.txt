@@ -1,12 +1,11 @@
-刻: 2027-01-02 00:36:54
+刻: 2027-01-02 00:41:08
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-Frame 1293 is finished. The fix is on this machine, pushed to main as `bbdae59285`, and 1293 is marked done in the shared queue.
+I cleared the stale alert that said frame 1281's record failed to push.
 
-- **First push failed:** someone else's push got there first. When `push-mine.ps1` pulled their changes in, the working changes it had set aside couldn't be put back cleanly.
-- **What happened to those changes:** they're only status files the background process keeps rewriting. There are no conflict markers, and git kept the full set as `stash@{0}`, so nothing was lost.
-- **I haven't dropped that stash.** The two older ones (`stash@{1}`, `stash@{2}`) are still there too.
-- **Second push:** it went through.
+- **Why it was stale:** the 23:06 push did fail, but the record (`e6a6af9099`) reached main later. I checked that with git (`merge-base`).
+- **What I changed:** I wrote that down against the alert and removed it, using `ochita.js te` and then `ok`.
+- **Left as it was:** the other alert, about the morning YouTube run failing (07:16, 01-01), isn't part of this request.
 - **Inbox:** every line is marked [x].
 
 Remaining: 3 items.
