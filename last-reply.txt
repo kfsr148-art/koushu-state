@@ -1,8 +1,10 @@
-刻: 2027-01-01 20:55:25
+刻: 2027-01-01 20:57:25
 件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-I closed the 20:54 nudge that pointed at 1286 again. It's the same job as 1285, and its ledger row closes when the 1285 card goes out. The panel re-ring for 1281 (20:54:21) stays open in the inbox. I'll resume 1281 from its remaining 3 steps right after the 1285 card. One reviewer (the `ura.js` check) is still working.
+Frame 1286 kept being offered as waiting work, so I marked it as being handled (`job-sync.js hand-off 1286`). 1286 is the bridge frame that ordered 1285, so it closes when the 1285 card goes out.
+
+The 1285 card is still waiting on the checker's verdict. Frame 1281 picks up its last 3 steps after that.
 
 Remaining: 2
-1. Frame 1285: step 5 (report and card) waits on the `ura.js` review.
-2. Frame 1281: resume 3 remaining steps after the 1285 card (panel re-ring 20:54).
+1. Frame 1285, together with 1286: waiting on the checker's verdict, then the card.
+2. Frame 1281: 3 steps left, starting after the 1285 card.
