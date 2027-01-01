@@ -1165,22 +1165,18 @@
     "by": "nidaime",
     "at": 1798808729
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798808945
+   },
    "bubun": [],
    "kami": [
     "w1289-dare-ga.md",
     "w1289-dare-ga-tsuzuki-1.md",
     "w1289-dare-ga-tsuzuki-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1289-dare-ga-tsuzuki-2.md",
-     "by": "nidaime",
-     "at": 1798808729
-    }
-   ],
+   "hashiru": [],
    "tochuu": {
-    "n": 2,
+    "n": 0,
     "at": 1798807512,
     "by": "nidaime",
     "kami": "w1289-dare-ga-tsuzuki-2.md",
@@ -1188,7 +1184,8 @@
    },
    "kamiSumi": [
     "w1289-dare-ga.md",
-    "w1289-dare-ga-tsuzuki-1.md"
+    "w1289-dare-ga-tsuzuki-1.md",
+    "w1289-dare-ga-tsuzuki-2.md"
    ],
    "tebanashi": {
     "at": 1798808688,
@@ -1227,13 +1224,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798620386,
-   "ji": "kamiSumi",
-   "waku": "9194",
-   "by": "nidaime",
-   "kami": "w9194-yomu-35.md"
-  },
   {
    "at": 1798623529,
    "ji": "toru",
@@ -2580,6 +2570,12 @@
    "waku": "1288",
    "by": "nidaime",
    "kami": "w1288-oshitara-kawaru-tsuzuki-1.md"
+  },
+  {
+   "at": 1798808945,
+   "ji": "sumi",
+   "waku": "1289",
+   "by": "nidaime"
   }
  ],
  "hako": [],
