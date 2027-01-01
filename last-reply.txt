@@ -1,11 +1,16 @@
-刻: 2027-01-01 23:44:47
+刻: 2027-01-02 00:00:15
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-**終わり（残り2件）**：順番待ちにあった3行は、どれも枠 1281 の「見込みを過ぎた」知らせでした（23:07 の直しの枠と、23:25・23:26 の止まりの訳）。訳も手当ても 1281 の札に書き済みなので、一つの枠にまとめて受け、訳を書いた札で閉じました。
+The inbox is clear, so there is nothing new to pick up right now.
 
-- 三行が台帳の上で「済」になるのは、この札が出た後に知らせの仕組み（ledger-close）が結んだ時です。その時までは確かめていません。
-- 台帳には、ほかに前からの未了が85行残っています。どれもこの回の物ではないので、触っていません。
+- **Inbox:** the one open line was the notice that the conversation had been cleared. I marked it [x]; no unprocessed lines remain.
+- **Carried-over job:** the job still in progress was explaining why frame 1281 took longer than estimated, and it was already finished in the last conversation. There were three causes:
+  1. One helper never returned, so only `ochita.js` had been finished.
+  2. The helper's working folder was refused write access, so the helper had to be asked again.
+  3. Another push beat mine to the remote, and git's automatic stash then clashed, so I pushed again.
 
-残り2件
-1. 枠 1290：二代目に入れる。二代目の台で `w1290-shirushi/README.md` の「入れる」の一行を打ちます。
-2. 枠 1290：次に台が仕事を始めた時、本物の列と公開のパネルの 1・2 が合うのを見る。
+  The frame-1281 card went out at 23:44 on 01-01, and all three orders for it (23:07, 23:25, 23:26) are recorded as done in the ledger.
+- **Queue:** there are no waiting jobs and no deferred jobs.
+
+Remaining, 1 item:
+1. Adding the kakari.js mark fix to the second machine is parked until you can do it yourself.
