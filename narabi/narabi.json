@@ -1136,14 +1136,23 @@
    "sys": 0,
    "seq": 57,
    "at": 1798806560,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798807546
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1288-oshitara-kawaru.md",
     "w1288-oshitara-kawaru-tsuzuki-1.md"
    ],
-   "hashiru": [],
+   "hashiru": [
+    {
+     "kami": "w1288-oshitara-kawaru-tsuzuki-1.md",
+     "by": "nidaime",
+     "at": 1798807546
+    }
+   ],
    "tochuu": {
     "n": 1,
     "at": 1798807435,
@@ -1214,13 +1223,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798619760,
-   "ji": "toru",
-   "waku": "9194",
-   "by": "nidaime",
-   "kami": "w9194-yomu-32.md"
-  },
   {
    "at": 1798619835,
    "ji": "toru",
@@ -2570,6 +2572,13 @@
    "waku": "1289",
    "by": "nidaime",
    "n": 2
+  },
+  {
+   "at": 1798807546,
+   "ji": "toru",
+   "waku": "1288",
+   "by": "nidaime",
+   "kami": "w1288-oshitara-kawaru-tsuzuki-1.md"
   }
  ],
  "hako": [],
