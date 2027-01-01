@@ -1,12 +1,9 @@
-刻: 2027-01-02 00:41:08
+刻: 2027-01-02 00:43:02
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-I cleared the stale alert that said frame 1281's record failed to push.
+I didn't run frame 1177 again. It's the same restart-this-PC job auto mode blocked at 00:08. I marked the line [x], and the inbox has nothing else open.
 
-- **Why it was stale:** the 23:06 push did fail, but the record (`e6a6af9099`) reached main later. I checked that with git (`merge-base`).
-- **What I changed:** I wrote that down against the alert and removed it, using `ochita.js te` and then `ok`.
-- **Left as it was:** the other alert, about the morning YouTube run failing (07:16, 01-01), isn't part of this request.
-- **Inbox:** every line is marked [x].
+**Do you want to restart this PC once yourself, or tell me it's OK to restart it (frame 1177)?**
 
 Remaining: 3 items.
 1. Frame 1293: find out why test B failed under load (2 failed runs out of 4 while the CPU was at 94%).
