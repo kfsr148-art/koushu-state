@@ -1395,11 +1395,21 @@
    "sys": 0,
    "seq": 68,
    "at": 1798842667,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798842783
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1299-606-ire.md"
+   ],
+   "hashiru": [
+    {
+     "kami": "w1299-606-ire.md",
+     "by": "nidaime",
+     "at": 1798842783
+    }
    ]
   }
  ],
@@ -1412,13 +1422,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798770953,
-   "ji": "toru",
-   "waku": "1265",
-   "by": "nidaime",
-   "kami": "w1265-zenbu-miru-tsuzuki-1.md"
-  },
   {
    "at": 1798771038,
    "ji": "tochuu",
@@ -2748,6 +2751,13 @@
    "ji": "sumi",
    "waku": "1298",
    "by": "ichidai"
+  },
+  {
+   "at": 1798842783,
+   "ji": "toru",
+   "waku": "1299",
+   "by": "nidaime",
+   "kami": "w1299-606-ire.md"
   }
  ],
  "hako": [],
