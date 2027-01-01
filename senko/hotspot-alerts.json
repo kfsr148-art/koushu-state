@@ -1,5 +1,5 @@
 {
- "at": 1798787169,
+ "at": 1798833501,
  "third": [
   {
    "key": "koushu-handan.html｜const ADV_W477｜1798587771",
@@ -54,19 +54,6 @@
    ]
   },
   {
-   "key": "panel.html｜function paintOkiba｜1798547009",
-   "file": "panel.html",
-   "part": "function paintOkiba",
-   "n": 3,
-   "nAll": 5,
-   "nAdd": 2,
-   "why": [
-    "v373 枠 998：パネルに「置き場 N件」の釦・上の10件・棚へ（落ちた後の押し直しも通す）",
-    "v378 パネル：枠 1041 の続き（溜まっていた v378 の直しを、置き去りの錠を退けた後に入れる・枠 1050）",
-    "panel v405 「案」の箱の中に「控え N件」（hikaeList・新しい順・箱の中で動かして読む）・「鳴らし直す」の各行に「消す」（二度押し 5 秒・keshi <枠>・送"
-   ]
-  },
-  {
    "key": "koushu-handan.html｜const TONE_WORDS｜1798668404",
    "file": "koushu-handan.html",
    "part": "const TONE_WORDS",
@@ -80,6 +67,19 @@
    ]
   },
   {
+   "key": "panel.html｜function paintOmosa｜1798780936",
+   "file": "panel.html",
+   "part": "function paintOmosa",
+   "n": 4,
+   "nAll": 4,
+   "nAdd": 0,
+   "why": [
+    "紙 w1270-hako（枠 1270）：どの台も取れない枠（1263 の形・二台とも yarenai で、もう一台の控えの道を紙がまだ書いている物）を取った台が列から narab",
+    "紙 w1271-hako-narashi（枠 1271）：返事パネル v426 釦「鳴らし直す」を「箱」（箱 N件＝止まった枠・貼り待ち・枠 1270 のどの台も取れない仕事）に・",
+    "紙 w1272-retsu-botan 続き1（枠 1272）：返事パネル v427 で「指さす」（#btnPoint）を外し同じ場所に「共通の列」（#btnRetsu）・押すと列"
+   ]
+  },
+  {
    "key": "panel.html｜function wjCenter｜1798779307",
    "file": "panel.html",
    "part": "function wjCenter",
@@ -90,19 +90,6 @@
     "panel v406 釦の並びを三つ直す：要点を一段目の一つ目（ヨシ待ちと入れ替え・ヨシ待ちは三段目の一つ目）・並べ直すを二段目の一つ目・掘り出しを三段目の四つ目・空きだけの四段目",
     "紙 w1270-hako（枠 1270）：どの台も取れない枠（1263 の形・二台とも yarenai で、もう一台の控えの道を紙がまだ書いている物）を取った台が列から narab",
     "紙 w1271-hako-narashi（枠 1271）：返事パネル v426 釦「鳴らし直す」を「箱」（箱 N件＝止まった枠・貼り待ち・枠 1270 のどの台も取れない仕事）に・"
-   ]
-  },
-  {
-   "key": "panel.html｜function paintOmosa｜1798780936",
-   "file": "panel.html",
-   "part": "function paintOmosa",
-   "n": 3,
-   "nAll": 3,
-   "nAdd": 0,
-   "why": [
-    "紙 w1270-hako（枠 1270）：どの台も取れない枠（1263 の形・二台とも yarenai で、もう一台の控えの道を紙がまだ書いている物）を取った台が列から narab",
-    "紙 w1271-hako-narashi（枠 1271）：返事パネル v426 釦「鳴らし直す」を「箱」（箱 N件＝止まった枠・貼り待ち・枠 1270 のどの台も取れない仕事）に・",
-    "紙 w1272-retsu-botan 続き1（枠 1272）：返事パネル v427 で「指さす」（#btnPoint）を外し同じ場所に「共通の列」（#btnRetsu）・押すと列"
    ]
   }
  ],
@@ -145,7 +132,7 @@
    "s": "紙 w1272-retsu-botan 続き2（枠 1272）：雲のパネル検査（B）⑤の二十五「panel-core.js の読み込みの道が違う」で落ちたのを前へ直す・retsuV",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 87
+   "conf": 88
   },
   {
    "key": "bb59f1003｜panel-check.js",
@@ -153,7 +140,15 @@
    "s": "panel v422 紙 2049：一番上の字の箱（#weekJob）の幅を字の幅に（justify-self:start）。v420 から 390px で空の箱が wjCente",
    "changed": "panel-core.js",
    "missing": "panel-check.js",
-   "conf": 87
+   "conf": 88
+  },
+  {
+   "key": "bb59f1003｜panel-check.js",
+   "sha": "bb59f1003",
+   "s": "panel v422 紙 2049：一番上の字の箱（#weekJob）の幅を字の幅に（justify-self:start）。v420 から 390px で空の箱が wjCente",
+   "changed": "panel-ver.txt",
+   "missing": "panel-check.js",
+   "conf": 80
   },
   {
    "key": "b9a2b5b2e｜panel.html",
@@ -202,46 +197,6 @@
    "changed": "panel-check.js",
    "missing": "panel-ver.txt",
    "conf": 85
-  },
-  {
-   "key": "47603d0bc｜panel.html",
-   "sha": "47603d0bc",
-   "s": "w1219-kensa-2：panel-check の三つ並び（二段目）が v406 で外した空き #akiShots を測っていたのを「並べ直す」（#btnNarabe）に合わせ",
-   "changed": "panel-check.js",
-   "missing": "panel.html",
-   "conf": 86
-  },
-  {
-   "key": "47603d0bc｜panel-ver.txt",
-   "sha": "47603d0bc",
-   "s": "w1219-kensa-2：panel-check の三つ並び（二段目）が v406 で外した空き #akiShots を測っていたのを「並べ直す」（#btnNarabe）に合わせ",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 85
-  },
-  {
-   "key": "f1d839e17｜panel.html",
-   "sha": "f1d839e17",
-   "s": "w1222 endat：全部の終わり（fullEndAt）を残っている枠が全部終わる刻にする（foot.allList の今でない行＋直に置いた紙を台ごとに一件ずつ・二代目の紙一枚",
-   "changed": "panel-check.js",
-   "missing": "panel.html",
-   "conf": 86
-  },
-  {
-   "key": "f1d839e17｜panel-ver.txt",
-   "sha": "f1d839e17",
-   "s": "w1222 endat：全部の終わり（fullEndAt）を残っている枠が全部終わる刻にする（foot.allList の今でない行＋直に置いた紙を台ごとに一件ずつ・二代目の紙一枚",
-   "changed": "panel-check.js",
-   "missing": "panel-ver.txt",
-   "conf": 85
-  },
-  {
-   "key": "12a9fb1d7｜panel-check.js",
-   "sha": "12a9fb1d7",
-   "s": "panel v402 画面の下に漏れた字を外し版の行を p だけに戻す（枠 1210・本人 12-29 19:58）",
-   "changed": "panel-core.js",
-   "missing": "panel-check.js",
-   "conf": 87
   }
  ]
 }
