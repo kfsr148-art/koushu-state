@@ -1,16 +1,15 @@
-刻: 2027-01-01 13:55:09
+刻: 2027-01-01 14:02:59
 件名: 枠 1266：一台目あての預けを外す
 
-Frame 1247 still needs you, so on "next" I took frame 1266 from the shared queue (the one it gave this machine) and finished it.
+受信箱の4件を片付けました。新しく進めた仕事はありません。残っている枠1247は、あなたの手が要る待ちです。
 
-**Frame 1266 (clear this machine's parked items):**
-- **Frame 1057:** removed from the parked list, which went from 4 to 3. I saved a copy of the old list first at `~/.claude/job-stack.json.bak-w1266`.
-- **Stale notices:** the three "本人へ上げる：同じ訳（不明" lines from 04:59, 05:39 and 05:45 are now closed in the orders list, so the pending count went from 3 to 0.
-- **Left as the paper said:** 1247 stays parked untouched, and 1260 was not put back in the queue.
-- **Record:** the card is written and 1266 is marked done in the shared queue.
-- **Deviation:** I edited the parked list directly instead of through `job-sync`, and I noted that in the card.
+- **枠1266**：13:53に札を出して終わっています。
+- **枠1247（stable を v1667 へ）**：押せていません。14:00に見たところ、stable はまだ `c53acc71e`（v1516）のままです。月一の仕掛けの走りも、12-31 01:26 の1回より後はありません。
+- **「列の次を起こす」の2件**：起こせる待ちは枠1247だけです。人手待ちなので下請けに渡せる物は無く、何も起こしていません。
+- **「手伝いが済んだ」の件**：13:29の札（枠1267）で、1247は置いた物の一覧に置いたままにして窓の仕事から外してあります。新しく拾う物はありませんでした。
 
-The queue had 1268 on top, but this machine's request handed it 1266.
+v1667 にする時は、この窓に次の一行を貼ってください（月一の仕掛けで押すと v1667 ではなく、今 check-pass が指している版になります）：
+`! cd ~/Desktop/mahjong/koushu-handan && git tag -f stable 918b50dcec3a10c7a66b43b02c71bb6bcddcf2fe && git push -f --no-verify origin stable`
 
 残り1件
-1. Frame 1247: move `stable` to v1667 by typing the two lines from before (`! git tag -f stable 918b50dce`, then `! git push -f origin stable --no-verify`). It stays on the waiting list.
+1. 枠1247：stable を v1667 へ進める（あなたが上の一行を打つ待ち）
