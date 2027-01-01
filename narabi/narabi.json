@@ -788,15 +788,13 @@
    "sys": 0,
    "seq": 42,
    "at": 1798778198,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798779544
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1271-hako-narashi.md",
-    "w1271-hako-narashi-tsuzuki-1.md"
+    "w1271-hako-narashi-tsuzuki-1.md",
+    "w1271-hako-narashi-tsuzuki-2.md"
    ],
    "hashiru": [
     {
@@ -806,10 +804,10 @@
     }
    ],
    "tochuu": {
-    "n": 1,
-    "at": 1798779433,
+    "n": 2,
+    "at": 1798780098,
     "by": "nidaime",
-    "kami": "w1271-hako-narashi-tsuzuki-1.md"
+    "kami": "w1271-hako-narashi-tsuzuki-2.md"
    }
   },
   {
@@ -1963,6 +1961,13 @@
    "waku": "1272",
    "kara": -1,
    "made": 0
+  },
+  {
+   "at": 1798780098,
+   "ji": "tochuu",
+   "waku": "1271",
+   "by": "nidaime",
+   "n": 2
   }
  ]
 }
