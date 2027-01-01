@@ -1036,17 +1036,16 @@
     "by": "nidaime",
     "at": 1798799048
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798799732
+   },
    "bubun": [],
    "kami": [
     "w1280-hori-nokori.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1280-hori-nokori.md",
-     "by": "nidaime",
-     "at": 1798799048
-    }
+   "hashiru": [],
+   "kamiSumi": [
+    "w1280-hori-nokori.md"
    ]
   },
   {
@@ -1081,12 +1080,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798527772,
-   "ji": "toru",
-   "waku": "1156",
-   "by": "nidaime"
-  },
   {
    "at": 1798527790,
    "ji": "tochuu",
@@ -2419,6 +2412,12 @@
    "at": 1798799512,
    "ji": "sumi",
    "waku": "1282",
+   "by": "nidaime"
+  },
+  {
+   "at": 1798799732,
+   "ji": "sumi",
+   "waku": "1280",
    "by": "nidaime"
   }
  ]
