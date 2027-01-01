@@ -1,11 +1,10 @@
-刻: 2027-01-01 20:17:13
+刻: 2027-01-01 20:20:45
 件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-I'm working on 1285 and its first step isn't done yet. Two read-only helpers are still out: one finding where the "one paper at a time" rule comes from, one finding how the "not running" count is made. I'll make the fix once they report back.
+I marked the 20:19 nudge done without starting anything new. The one waiting frame it pointed at, 1286, is the bridge frame that told me to take 1285, so it's the same job I'm already on.
 
-- **Inbox line at 20:08:38**: it asked to keep going on 1281 with helpers. I marked it `[x]` without doing it, because your words in frame 1285 (bridge frame 1286) say to put 1281 off. 1281 is held in the deposit list and resumes after 1285.
-- **Helpers**: I logged both in the ledger with `job-sync hataraki start` so the panel can count them. That may be part of why the panel showed 0 earlier.
+Frame 1285 is still at 0 of 5 steps. Two read-only helpers are out, one on where the one-at-a-time rule comes from and one on how the panel counts running helpers. I'll start the fix when they report back.
 
 Remaining: 2
-1. Frame 1285: 0 of 5 steps done
+1. Frame 1285 (together with 1286): 0 of 5 steps
 2. Frame 1281: deposited, resumes after 1285
