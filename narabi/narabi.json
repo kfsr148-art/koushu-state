@@ -659,20 +659,22 @@
    "sys": 0,
    "seq": 34,
    "at": 1798769104,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798770232
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1265-zenbu-miru.md"
    ],
-   "yarenai": {
-    "nidaime": {
-     "nai": [
-      "~/.claude/jibun-saiki.ps1"
-     ],
-     "at": 1798769158
+   "hashiru": [
+    {
+     "kami": "w1265-zenbu-miru.md",
+     "by": "nidaime",
+     "at": 1798770232
     }
-   }
+   ]
   },
   {
    "waku": "1057",
@@ -1570,6 +1572,13 @@
    "waku": "1263",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798770232,
+   "ji": "toru",
+   "waku": "1265",
+   "by": "nidaime",
+   "kami": "w1265-zenbu-miru.md"
   }
  ]
 }
