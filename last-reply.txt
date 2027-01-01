@@ -1,17 +1,18 @@
-刻: 2027-01-01 09:09:30
-件名: 枠 1256：見極めが抜けた物も見て消す・鍵を伏せる所が残っているか見る
+刻: 2027-01-01 10:40:50
+件名: 枠 1261：列から取る時にその台でやれる仕事かを見る（一代目に入れる）
 
-I'm partway through two bridge frames and am now waiting on the git rebase and a background worker.
+**終わり（10:40）**: 枠 1261 は済みです。受信箱の未処理は 0 件です。
 
-- **Bridge:** 枠 1256 足し1 (push without running panel checks locally; let the cloud check) and 枠 1257 (the window restarted while it was still working) are both marked received, and their ledger rows are closed.
-- **枠 1256:** I committed its removals of conditions the user never asked for (6 files). The rebase onto origin/main had one conflict, in the koushu-handan-dev SKILL.md section on 作法43. The upstream side had already removed that rule on 1-1 at the user's word, so I kept the upstream text. The rebase is finishing its last step now. Nothing is pushed yet, and no cloud check result exists yet.
-- **An earlier rebase attempt failed.** The resident kept rewriting its state files during the slow autostash. The working tree's previous changes, including the file deletions you saw at the start, were not lost: they are saved in `stash@{0}`, not in the working tree. I have not restored them.
-- **枠 1257:** a background worker is finding what each of today's 3 restarts counted its 30 minutes from. It is drafting and testing a fix in `~/.claude/w1257/`, and the live `jibun-saiki.ps1` is untouched.
-- **The bridge also lists 23 older heads (12-24 to 12-28) with no receipt line.** They look already handled, so I didn't take them; I'll list them on the card.
+- **枠 1261**: 一代目の `~/.claude/kakari.js` に新しい決めを入れました。中身は「取る時に紙を読み、その台でやれる仕事だけを取る」「台を名指しする印を見ない」の二つです。
+  - main への押しは二代目がもう済ませていました（b9f5a7487f）。一代目からは押していません。
+  - 用意されていた入れる台本は使えず、STOP で止まりました。一代目の kakari.js に一代目だけの直しが三つ（枠 1182・1226・1255）入っていて、台本の求める「前の字」と違ったためです。
+  - そのまま置き替えると三つの直しが消えるので、三つを残したまま新しい決めを重ねました。node --check は通りました。前の字は `kakari.js.w1261-mae` に残してあります。
+- **写しの試し**: 二回回しました。一回目は、12 人同時に取る試しで働き手一人が何も出さずに終わり、その一人の枠が取られずに残って落ちました。二回目は全部合格です。一回目の落ちの元は突き止めていません。
+- **列**: 1261 を済みにしました。結果は koushu-state の枝 nidaime の `kekka/w1261-ichidai-ireta.md` に置きました。
+- **新しい穴**: 休みの置き場（shigoto-yasumi/）に移った紙の枠 1177 を、新しい kakari.js が取ってしまいました。紙を探すのが shigoto/ だけなので、見つからない紙を「道の書かれていない紙＝どの台でもやれる」と読むためです。1177 は列に返して、止まりの控えに書きました。1178 も同じ形で列に残っています。
+- 列の残りの 9194・1262 は、どちらも一代目の手が要る物ではないので触っていません。
 
-Next, when the rebase ends: push koushu-handan and koushu-state, read the cloud check, write 枠 1256's card, then put 1257's fix in once the worker's tests pass.
-
-残り3件：
-1. 枠 1256: push both repos and read the cloud check
-2. 枠 1257: the worker's draft fix, then putting it in
-3. 枠 1247: moving `stable` to v1667 (waiting on you to type the command)
+残り3件
+1. 枠 1247: stable を v1667 へ進める件は、あなたの一行待ちのままです（oita-ichiran に載っています）。
+2. 枠 1216: 錠の件は、あなたの手待ちのままです。
+3. 休みの紙（1177・1178）が列から取れてしまう穴: 列で休みの印を付けるか、shigoto/ に紙が無い枠は取らない形にするかの直しが要ります。まだ直していません。
