@@ -557,11 +557,21 @@
    "sys": 0,
    "seq": 30,
    "at": 1798764785,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798764978
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1261-toreru-ka.md"
+   ],
+   "hashiru": [
+    {
+     "kami": "w1261-toreru-ka.md",
+     "by": "nidaime",
+     "at": 1798764978
+    }
    ]
   },
   {
@@ -1250,6 +1260,13 @@
    "waku": "1259",
    "by": "nidaime",
    "kami": "w1259-tebanasu.md"
+  },
+  {
+   "at": 1798764978,
+   "ji": "toru",
+   "waku": "1261",
+   "by": "nidaime",
+   "kami": "w1261-toreru-ka.md"
   }
  ]
 }
