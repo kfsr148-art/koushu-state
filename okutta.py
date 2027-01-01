@@ -409,12 +409,13 @@ def nazashi(f):   # 錠「名指し」（1-1 09:49 本人・優先・例外な�
     return ng
 
 OKURI_KIME = os.path.join(KOKO, 'okuri-kime.txt')   # 送る時の決め（本人の言葉つき）
-def kimeue(t):   # 錠「決めが上」（1-1 10:04 本人・優先「ああ、それ下に置いて」）：送る前に決めを開いて全部出す。紙には、その決めの言葉と、自分の判断を書く。自分の判断は、無しか、許した本人の言葉（決：「…」）が付く物だけ
+def kimeue(t):   # 錠「決めが上」（1-1 10:04 本人・優先「ああ、それ下に置いて」）：送る前に決めを開いて全部出す。紙には、その決めの言葉と、自分の判断を書く。自分の判断は「無し」だけ（10:07 に、小さい事も決めない形へ）
     k = open(OKURI_KIME, encoding='utf-8').read(); print('送る時の決め：\n' + k.strip()); ng = []
     m = re.search(r'^- 決め：「([^」]{4,})」[ 　]*$', t, re.M); j = re.search(r'^- 自分の判断：(.+)$', t, re.M)
     if not m or '「' + m[1] + '」' not in k: ng.append('「- 決め：「…」」の行が無いか、送る時の決めに無い言葉')
     if not j: ng.append('「- 自分の判断：」の行が無い')
-    elif not j[1].startswith('無し') and not moto_aru(j[1], ''): ng.append('自分の判断に、許した本人の言葉が付いていない。決めの方でやる：' + j[1][:60])
+    elif j[1].strip() != '無し': ng.append('センコは小さい事も決めない。判断は消して、決めに無い細かい事は取った台に任せる：' + j[1][:60])   # 1-1 10:07 本人・優先「小さいこともダメだ。」「クロードコードの方で判断してやってくれるだろ、仕事の方は。」
+    if not re.search(r'^- 細かい事：取った台が決める[ 　]*$', t, re.M): ng.append('「- 細かい事：取った台が決める」の行が無い')
     return ng
 def kami(f):
     _k = kimeue(open(f, encoding='utf-8').read())
