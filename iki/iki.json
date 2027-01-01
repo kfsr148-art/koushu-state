@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-01T13:40:18+09:00",
-    "free_mb":  7874,
+    "t":  "2027-01-01T13:45:18+09:00",
+    "free_mb":  7938,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  612,
     "paper":  null,
-    "last_skip":  "2027-01-01 13:39:01 [s1] claude wait: cut after 874 s (2 x usual 437 s) only if the output stops, run end at 3935 s",
+    "last_skip":  "2027-01-01 13:44:33 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 13:38:59 [s1] w2014 jou w1271-hako-narashi.md: 古い錠 1 件（外していない）：共通 index.lock 2027-01-01T00:55:26Z 持ち主無し",
-                     "2027-01-01 13:38:59 [s1] guard words seen, not refused (Onaji, w1166) w1271-hako-narashi.md hit=\\bcommit \\bpush \\bstable\\b",
-                     "2027-01-01 13:38:59 [s1] claude tools: mcp off, claude.ai skills off",
-                     "2027-01-01 13:39:01 [s1] claude wait: cut after 874 s (2 x usual 437 s) only if the output stops, run end at 3935 s",
-                     "2027-01-01 13:40:13 pool: kakari nobasu (alive stamp, 2 running) iki 1798778412"
+                     "2027-01-01 13:44:33 gh tree nidaime (for kekka) done (exit 0)",
+                     "2027-01-01 13:44:33 gh list kekka begin (cut after 240 s)",
+                     "2027-01-01 13:44:34 gh list kekka done (exit 0)",
+                     "2027-01-01 13:44:37 pool: listed again, 0 waiting (3 not takeable by this machine now)",
+                     "2027-01-01 13:45:15 pool: kakari nobasu (alive stamp, 2 running) iki 1798778713"
                  ],
     "rc":  {
                "name":  "taba-cf",
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2958,
-    "lap":  "mem=545 loop=609 tail=792 lock=801 log=851 rc=2958",
+    "ms":  2331,
+    "lap":  "mem=400 loop=444 tail=617 lock=623 log=664 rc=2331",
     "win_busy":  true,
-    "win_at":  1798778397,
+    "win_at":  1798778707,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
-                     "floor":  "last heiretsu row is 2349 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 2649 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798778293,
+                 "ichi":  1798778540,
                  "san":  1798777811
              },
     "kami_matsu":  {
@@ -68,8 +68,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-01T13:30:33",
-                    "ms":  12804,
+                    "at":  "2027-01-01T13:41:06",
+                    "ms":  47364,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
