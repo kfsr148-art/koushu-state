@@ -321,7 +321,7 @@
   },
   {
    "waku": "1178",
-   "tier": -1,
+   "tier": 0,
    "sys": 0,
    "seq": 19,
    "at": 1798527824,
@@ -1308,13 +1308,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798766804,
-   "ji": "kamiSumi",
-   "waku": "1261",
-   "by": "nidaime",
-   "kami": "w1261-toreru-ka-tsuzuki-1.md"
-  },
   {
    "at": 1798766838,
    "ji": "toru",
@@ -2647,6 +2640,13 @@
    "waku": "1178",
    "by": "ichidai",
    "n": 1
+  },
+  {
+   "at": 1798832186,
+   "ji": "dan",
+   "waku": "1178",
+   "kara": -1,
+   "made": 0
   }
  ],
  "hako": [],
