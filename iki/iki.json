@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-01T22:20:07+09:00",
-    "free_mb":  8044,
+    "t":  "2027-01-01T22:27:00+09:00",
+    "free_mb":  7959,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  1168,
     "paper":  null,
-    "last_skip":  "2027-01-01 22:20:00 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-01 22:26:52 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 22:19:59 pool: worker 2 ended: sumi w1288-oshitara-kawaru-tsuzuki-1.md (11.55 min, exit 0)",
-                     "2027-01-01 22:20:00 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-01 22:20:01 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-01 22:20:01 gh read iki/yasumi-ni.json fell: exit 1, free 8036MB, err: gh: Not Found (HTTP 404)",
-                     "2027-01-01 22:20:02 pool: worker 1 started (pid 13100, 1 running, free 8122 MB, 1 waiting)"
+                     "2027-01-01 22:26:41 gh list kekka begin (cut after 240 s)",
+                     "2027-01-01 22:26:51 gh list kekka done (exit 0)",
+                     "2027-01-01 22:26:52 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-01 22:26:53 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-01 22:26:53 gh read iki/yasumi-ni.json fell: exit 1, free 7960MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-45",
@@ -19,13 +19,13 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  2,
-    "matsu":  9,
+    "matsu":  10,
     "omosa":  {
-                  "stage":  "naka",
-                  "gap_s":  null,
+                  "stage":  "list",
+                  "gap_s":  30,
                   "late_s":  null,
-                  "last_run_wall_s":  693,
-                  "last_run_sw_s":  693
+                  "last_run_wall_s":  1433,
+                  "last_run_sw_s":  1432
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,18 +35,22 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  6137,
-    "lap":  "mem=1051 loop=1222 tail=1453 lock=1464 log=1553 rc=6137",
+    "ms":  7564,
+    "lap":  "mem=832 loop=871 tail=1276 lock=1279 log=1371 rc=7564",
     "win_busy":  false,
     "win_at":  1798808695,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
-                     "floor":  "last heiretsu row is 3506 s old (over 1800 s)"
+                     "paper":  "lock is this run (called at the head, nothing taken yet)"
                  },
+    "floor":  {
+                  "floor":  11,
+                  "run":  2,
+                  "m":  10
+              },
     "mita":  {
-                 "ichi":  1798809569,
-                 "san":  1798807812
+                 "ichi":  1798809938,
+                 "san":  1798809612
              },
     "kami_matsu":  {
                        "2021-jou-tsuzuki.md":  {
