@@ -388,7 +388,7 @@ def toi_more():   # 錠「問い」（12-31 22:12 本人・優先）：一代目
     t = git('show', 'origin/main:last-reply.txt'); m = re.search(r'^残り ?\d+ ?件[^\n]*\n(.*?)(\n\n|\Z)', t, re.M | re.S)
     if not m: return []
     nori = ' '.join(x[2] for x in yomu(TOI) if len(x) > 4)
-    return ['一代目の問いが一覧に載っていない：' + l.strip()[:120] for l in m[1].split('\n') if re.match(r'\d+\. ', l) and not JIBUN(l) and not any(n in nori for n in re.findall(r'枠 ?(\d+)', l) or ['-'])]
+    return ['一代目の問いが一覧に載っていない：' + l.strip()[:120] for l in m[1].split('\n') if re.match(r'\d+\. ', l) and not JIBUN(l) and not any(n in nori for n in re.findall(r'(?:枠 ?|[（・])(\d{3,})', l) or ['-'])]
 def toi():
     git('fetch', '-q', 'origin'); r = toi_more(); a = [x for x in yomu(TOI) if len(x) > 4 and x[4] == '待ち']
     print(f'答え待ち {len(a)}件'); print('\n'.join('  ' + '｜'.join((x[0], x[1], x[2], x[3])) for x in a)); print('\n'.join(r)); return 1 if r else 0
