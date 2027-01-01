@@ -1,25 +1,15 @@
-刻: 2027-01-02 00:34:30
+刻: 2027-01-02 00:36:54
 件名: 枠 1281 の見込み越えの訳（23:07・23:25・23:26 の三つ）
 
-The fix from frame 1293 is now on this machine, but the push to main hasn't finished yet, so 1293 isn't marked done in the queue. I've also handed shelf item #121 to helper 2.
+Frame 1293 is finished. The fix is on this machine, pushed to main as `bbdae59285`, and 1293 is marked done in the shared queue.
 
-**Frame 1293**
-- **Fix applied:** helper 1 put the exception-removal fix into `~/.claude/kakari.js`. I checked the file myself: it matches the expected result (`baf7b44e…`), the syntax check (`node --check`) passes, and the old copy is saved.
-- **Test A:** the check that moves the clock forward passed, 17 of 17.
-- **Test B:** the 12-at-once test passed in only 2 of 4 runs. I ran the 4th myself, and it passed.
-  - The 2 failures happened while the CPU was at 94%. In one, 5 jobs were left undone; in the other, 2 of the 12 workers vanished without writing results.
-  - I haven't found the cause.
-  - No run took a job twice.
-- **Seconds stuck:** about 10 per machine per run before the fix, and 0 in every run after.
-- **Push:** the results are committed as `baf77b668e` in `w1293-reigai-ire/`. The first push was rejected because someone else pushed first, and `push-mine.ps1` is pulling and retrying in the background. Once that finishes, I'll mark 1293 done in the queue (`sumi`) and write the card.
+- **First push failed:** someone else's push got there first. When `push-mine.ps1` pulled their changes in, the working changes it had set aside couldn't be put back cleanly.
+- **What happened to those changes:** they're only status files the background process keeps rewriting. There are no conflict markers, and git kept the full set as `stash@{0}`, so nothing was lost.
+- **I haven't dropped that stash.** The two older ones (`stash@{1}`, `stash@{2}`) are still there too.
+- **Second push:** it went through.
+- **Inbox:** every line is marked [x].
 
-**Shelf item #121 (check whether jobs marked done really are done)**
-- **Why this one:** every other open shelf item is still only a proposal, not adopted, so I didn't start any of those.
-- **What helper 2 does:** the first two steps only. It narrows which jobs to check, then sorts each into has a trace, has no trace, or can't be checked.
-- **Reading only:** it doesn't take anything off the done list and doesn't write to GitHub. I tagged #121 as running.
-
-Remaining: 4 items.
-1. Frame 1293: waiting on the push, then the done mark and the card.
-2. Frame 1293: find out why test B failed under load.
-3. Shelf item #121: waiting for helper 2's report, then the re-checks and taking off the done list any job that isn't really done.
-4. Frame 1177: waiting on you to restart this PC, or to say I may.
+Remaining: 3 items.
+1. Frame 1293: find out why test B failed under load (2 failed runs out of 4 while the CPU was at 94%).
+2. Shelf item #121: helper 2 is still working on it. When its report comes in, I'll do the re-checks and take off the done list any job that isn't really done.
+3. Frame 1177: waiting on you to restart this PC, or to say I may.
