@@ -300,22 +300,17 @@
    "sys": 0,
    "seq": 18,
    "at": 1798527820,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798818159
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1177-saiki.md"
    ],
    "ichidaiDake": 1,
-   "dai": "ichidai",
-   "yarenai": {
-    "nidaime": {
-     "nai": [
-      "~/.claude/job-stack.json"
-     ],
-     "at": 1798817237
-    }
-   }
+   "dai": "ichidai"
   },
   {
    "waku": "1178",
@@ -1298,13 +1293,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798766314,
-   "ji": "toru",
-   "waku": "1262",
-   "by": "nidaime",
-   "kami": "w1262-kyoutsuu-no-retsu-tsuzuki-2.md"
-  },
   {
    "at": 1798766331,
    "ji": "sumi",
@@ -2638,6 +2626,12 @@
    "at": 1798817787,
    "ji": "sumi",
    "waku": "1293",
+   "by": "ichidai"
+  },
+  {
+   "at": 1798818159,
+   "ji": "toru",
+   "waku": "1177",
    "by": "ichidai"
   }
  ],
