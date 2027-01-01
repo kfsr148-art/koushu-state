@@ -1339,38 +1339,26 @@
    "sys": 0,
    "seq": 65,
    "at": 1798833926,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798834477
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1296-surechigai-ire.md"
-   ],
-   "yarenai": {
-    "nidaime": {
-     "nai": [
-      "~/.claude/job-stack.json"
-     ],
-     "at": 1798833974
-    }
-   }
+   ]
   }
  ],
  "iki": {
   "ichidai": {
-   "at": 1798834416
+   "at": 1798834477
   },
   "nidaime": {
    "at": 1798833961
   }
  },
  "kiroku": [
-  {
-   "at": 1798768972,
-   "ji": "yarenai",
-   "waku": "1263",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798769158,
    "ji": "yarenai",
@@ -2705,6 +2693,12 @@
    "at": 1798834425,
    "ji": "toru",
    "waku": "1295",
+   "by": "ichidai"
+  },
+  {
+   "at": 1798834477,
+   "ji": "toru",
+   "waku": "1296",
    "by": "ichidai"
   }
  ],
