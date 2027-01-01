@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-01T16:46:24+09:00",
-    "free_mb":  7975,
+    "t":  "2027-01-01T16:51:19+09:00",
+    "free_mb":  7954,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  624,
     "paper":  null,
-    "last_skip":  "2027-01-01 16:45:32 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2027-01-01 16:49:29 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-01 16:45:32 gh tree nidaime (for kekka) done (exit 0)",
-                     "2027-01-01 16:45:32 gh list kekka begin (cut after 240 s)",
-                     "2027-01-01 16:45:33 gh list kekka done (exit 0)",
-                     "2027-01-01 16:45:35 pool: listed again, 0 waiting (5 not takeable by this machine now)",
-                     "2027-01-01 16:46:14 pool: kakari nobasu (alive stamp, 1 running) iki 1798789573"
+                     "2027-01-01 16:49:29 gh tree nidaime (for kekka) done (exit 0)",
+                     "2027-01-01 16:49:29 gh list kekka begin (cut after 240 s)",
+                     "2027-01-01 16:49:33 gh list kekka done (exit 0)",
+                     "2027-01-01 16:49:34 pool: listed again, 0 waiting (5 not takeable by this machine now)",
+                     "2027-01-01 16:51:15 pool: kakari nobasu (alive stamp, 1 running) iki 1798789873"
                  ],
     "rc":  {
                "name":  "taba-98",
@@ -35,18 +35,18 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3276,
-    "lap":  "mem=1279 loop=1321 tail=1478 lock=1486 log=1528 rc=3275",
+    "ms":  2260,
+    "lap":  "mem=435 loop=478 tail=646 lock=653 log=693 rc=2260",
     "win_busy":  true,
-    "win_at":  1798789583,
+    "win_at":  1798789868,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
-                     "floor":  "last heiretsu row is 2202 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 2496 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798786430,
-                 "san":  1798785011
+                 "ichi":  1798789777,
+                 "san":  1798788989
              },
     "kami_matsu":  {
                        "2021-jou-tsuzuki.md":  {
