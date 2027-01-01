@@ -323,13 +323,23 @@
    "sys": 0,
    "seq": 19,
    "at": 1798527824,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798806926
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1178-saiki.md"
    ],
-   "dai": "nidaime"
+   "dai": "nidaime",
+   "hashiru": [
+    {
+     "kami": "w1178-saiki.md",
+     "by": "nidaime",
+     "at": 1798806926
+    }
+   ]
   },
   {
    "waku": "1181",
@@ -1175,12 +1185,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798562510,
-   "ji": "toru",
-   "waku": "1216",
-   "by": "nidaime"
-  },
   {
    "at": 1798562566,
    "ji": "sumi",
@@ -2524,6 +2528,13 @@
    "waku": "1177",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798806926,
+   "ji": "toru",
+   "waku": "1178",
+   "by": "nidaime",
+   "kami": "w1178-saiki.md"
   }
  ],
  "hako": [],
