@@ -1,25 +1,15 @@
-刻: 2027-01-01 18:26:18
+刻: 2027-01-01 18:38:47
 件名: 枠 1279・1247：今：1278 起こす係が共通の列も見る
 
-Frame 1279 is done: I took every job this machine could from the shared queue, and it's now empty for this machine. The card is posted, the frame and card are archived, and both ledger rows are closed.
+前の会話は枠 1279 の札（18:23）の後で切れています。そこから先に残っている仕事はありませんでした。
 
-**Frame 1279:** first job taken at 17:14:29. At 18:19:28 `toru` returned nothing left; frames 1177 and 1178 have no paper in `shigoto/`.
+- **枠 1279**：4つの段（1273・1275・1278・列を空にして札）は全部済んでいて、札も出ています。
+- **受信箱**：残っていたのは会話を切った知らせの1行だけで、`[x]` を付けました。
+- **順番待ち**：0件。`job-sync next` は「預けは無い」と返しました。同じ出力の集計行は「預け 2」と出ていて、数が合いません。中身は確かめていません。
+- **待ち**：なし。
 
-**What I took and closed:**
-- **1273:** the box mechanism is installed on this machine (commit 54c61e8adf).
-- **1275:** 1247 is out of the box, and its last open ledger row closed with this card (commit 342a35cc11).
-- **1278:** idle-wake now checks the shared queue when the window is idle with no steps left (commit 810d2258bb).
-  - All five test cases passed.
-  - After installing, the real watcher woke the window at 18:09:12 and I ran `toru` at 18:10:13. The wake turned out to be for 1278, which I already held, and `toru` doesn't hand out held jobs. So I changed the check to count only untaken jobs, reinstalled it, and confirmed that a held job no longer triggers a wake.
-  - A wake for a genuinely new job hasn't been seen yet; it will show in the log the next time a job enters the queue.
-- **9194** (last tier): both open papers turned out to be already finished on the second machine. `yomu-28` filed #342 and #343, and `yomu-06`'s ten picks are #413–#422. Only the queue records were behind, so I marked each paper done without redoing anything.
-- **934:** the earlier job had all steps done but no card, so I closed it.
+**残り2件**（どちらも本人の手待ちで、手は付けていません）
+1. 枠 934 の札（人手待ち）
+2. 橋 16:32 の件（人手待ち）
 
-**Card and archive:**
-- The card is posted on the bridge.
-- The frame and card were archived, with nothing cut, to a new `senko/bridge-archive/2027-01.md` in koushu-state (commit f3023eb2). I checked the pushed file matches byte for byte, then removed the frame and card from the bridge.
-- The archived card has one correction: I read only the first 40 lines of `kekka/w9194-yomu-28.md`, not all of it as the first card draft said.
-
-I didn't touch settings, hooks, permissions, signatures or the `stable` tag, deleted no files, and didn't bump any version.
-
-残り0件
+次の枠が届くか、「続けて」の合図があれば受信箱から取ります。
