@@ -1,12 +1,4 @@
-刻: 2027-01-01 20:04:49
-件名: 枠 1281：センコが足した決めを一代目の台本から一本ずつ消す
+刻: 2027-01-01 20:15:39
+件名: 枠 1285：一代目がほとんど一人で回っている訳を突き止めて、四人で回るように直す
 
-この窓は止まります。その段には手を付けていません。止まる関門が求めた次の段「1本ずつ入れて写しの家で起こして見る（24本）」は、枠 1281 の段です。
-
-1281 を回している別の働き手（PID 9704、19:49 に起動）は、今も生きています。`w1256-kesu/ichidai/ato` に 20:01:55 の書き込みがあります。段の台帳はこの一台で一つなので、私が `step-done` を書いたり、同じ24本を入れ直したりすると、その働き手の台帳と本物の台本を壊します。台帳は 9704 が書きます。
-
-1284 は列に戻したままです。
-
-残り2件
-1. 枠 1281：PID 9704 が回しています
-2. 枠 1284：列で待っています（1281 の後に取られます）
+Both helpers are still running; I'll pick up when they report back. One thing already shows: the panel says 0 helpers running right now, even though I just started two. So the count doesn't see helpers started with the Agent tool.
