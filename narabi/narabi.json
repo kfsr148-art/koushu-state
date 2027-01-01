@@ -307,7 +307,15 @@
     "w1177-saiki.md"
    ],
    "ichidaiDake": 1,
-   "dai": "ichidai"
+   "dai": "ichidai",
+   "yarenai": {
+    "nidaime": {
+     "nai": [
+      "~/.claude/job-stack.json"
+     ],
+     "at": 1798806916
+    }
+   }
   },
   {
    "waku": "1178",
@@ -1167,12 +1175,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798560422,
-   "ji": "sumi",
-   "waku": "1216",
-   "by": "nidaime"
-  },
   {
    "at": 1798562510,
    "ji": "toru",
@@ -2515,6 +2517,13 @@
    "ji": "modosu",
    "waku": "1281",
    "by": "ichidai"
+  },
+  {
+   "at": 1798806916,
+   "ji": "yarenai",
+   "waku": "1177",
+   "by": "nidaime",
+   "n": 1
   }
  ],
  "hako": [],
