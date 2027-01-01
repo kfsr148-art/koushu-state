@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-02T07:53:44+09:00",
-    "free_mb":  8421,
+    "t":  "2027-01-02T07:56:35+09:00",
+    "free_mb":  8623,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  3940,
     "paper":  null,
-    "last_skip":  "2027-01-02 07:53:41 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 07:56:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 07:53:35 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 07:53:40 gh list kekka done (exit 0)",
-                     "2027-01-02 07:53:41 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-02 07:53:42 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-02 07:53:42 gh read iki/yasumi-ni.json fell: exit 1, free 8425MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-02 07:56:30 gh list kekka begin (cut after 240 s)",
+                     "2027-01-02 07:56:31 gh list kekka done (exit 0)",
+                     "2027-01-02 07:56:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-02 07:56:33 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-02 07:56:33 gh read iki/yasumi-ni.json fell: exit 1, free 8622MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-99",
@@ -22,10 +22,10 @@
     "matsu":  17,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  19,
+                  "gap_s":  10,
                   "late_s":  null,
-                  "last_run_wall_s":  18,
-                  "last_run_sw_s":  18
+                  "last_run_wall_s":  29,
+                  "last_run_sw_s":  29
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2374,
-    "lap":  "mem=262 loop=277 tail=400 lock=401 log=422 rc=2374",
+    "ms":  2191,
+    "lap":  "mem=262 loop=277 tail=399 lock=400 log=421 rc=2191",
     "win_busy":  false,
     "win_at":  1798842202,
     "yasumi":  false,
@@ -49,7 +49,7 @@
                   "m":  17
               },
     "mita":  {
-                 "ichi":  1798843966,
+                 "ichi":  1798844143,
                  "san":  1798843212
              },
     "kami_matsu":  {
