@@ -1991,7 +1991,10 @@
    "sys": 0,
    "seq": 83,
    "at": 1798862311,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798865695
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -2074,19 +2077,13 @@
  ],
  "iki": {
   "ichidai": {
-   "at": 1798865577
+   "at": 1798865695
   },
   "nidaime": {
    "at": 1798865631
   }
  },
  "kiroku": [
-  {
-   "at": 1798801123,
-   "ji": "sumi",
-   "waku": "1283",
-   "by": "nidaime"
-  },
   {
    "at": 1798801373,
    "ji": "kaesu",
@@ -3430,6 +3427,13 @@
    "waku": "1314",
    "by": "ichidai",
    "kami": "w1314-okurinaosu-wake-1.md"
+  },
+  {
+   "at": 1798865695,
+   "ji": "toru",
+   "waku": "1314",
+   "by": "ichidai",
+   "tsuzuki": 1
   }
  ],
  "hako": [],
