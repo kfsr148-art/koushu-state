@@ -2419,11 +2419,17 @@
     "by": "ichidai",
     "at": 1798878886
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798880646
+   },
    "bubun": [],
    "kami": [
     "w1323-lockref-ire.md"
-   ]
+   ],
+   "kamiSumi": [
+    "w1323-lockref-ire.md"
+   ],
+   "hashiru": []
   }
  ],
  "iki": {
@@ -2435,12 +2441,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798809454,
-   "ji": "sumi",
-   "waku": "1288",
-   "by": "nidaime"
-  },
   {
    "at": 1798809618,
    "ji": "yarenai",
@@ -3798,6 +3798,12 @@
   {
    "at": 1798878886,
    "ji": "toru",
+   "waku": "1323",
+   "by": "ichidai"
+  },
+  {
+   "at": 1798880646,
+   "ji": "sumi",
    "waku": "1323",
    "by": "ichidai"
   }
