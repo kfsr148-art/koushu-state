@@ -2620,10 +2620,7 @@
    "sys": 0,
    "seq": 96,
    "at": 1798887097,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798887659
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -2632,33 +2629,32 @@
     "w1327-juuroku-wake-wake-2.md",
     "w1327-juuroku-wake-wake-3.md",
     "w1327-juuroku-wake-wake-4.md",
-    "w1327-juuroku-wake-wake-5.md"
+    "w1327-juuroku-wake-wake-5.md",
+    "w1327-juuroku-wake-wake-1-tsuzuki-1.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1327-juuroku-wake-wake-1.md",
-     "by": "nidaime",
-     "at": 1798887659
-    }
-   ],
+   "hashiru": [],
    "kamiSumi": [
     "w1327-juuroku-wake.md",
-    "w1327-juuroku-wake-wake-2.md"
+    "w1327-juuroku-wake-wake-2.md",
+    "w1327-juuroku-wake-wake-1.md"
    ],
    "ato": {
     "w1327-juuroku-wake-wake-3.md": [
      "w1327-juuroku-wake-wake-1.md",
      "w1327-juuroku-wake-wake-2.md",
-     "w1327-juuroku-wake-wake-5.md"
+     "w1327-juuroku-wake-wake-5.md",
+     "w1327-juuroku-wake-wake-1-tsuzuki-1.md"
     ],
     "w1327-juuroku-wake-wake-4.md": [
      "w1327-juuroku-wake-wake-1.md",
      "w1327-juuroku-wake-wake-2.md",
-     "w1327-juuroku-wake-wake-5.md"
+     "w1327-juuroku-wake-wake-5.md",
+     "w1327-juuroku-wake-wake-1-tsuzuki-1.md"
     ],
     "w1327-juuroku-wake-wake-5.md": [
      "w1327-juuroku-wake-wake-1.md",
-     "w1327-juuroku-wake-wake-2.md"
+     "w1327-juuroku-wake-wake-2.md",
+     "w1327-juuroku-wake-wake-1-tsuzuki-1.md"
     ]
    },
    "wake": {
@@ -2689,7 +2685,17 @@
       "w1327-juuroku-wake.md"
      ]
     }
-   ]
+   ],
+   "wakeTochuu": {
+    "w1327-juuroku-wake-wake-1": 1
+   },
+   "tochuu": {
+    "n": 1,
+    "at": 1798887893,
+    "by": "nidaime",
+    "kami": "w1327-juuroku-wake-wake-1-tsuzuki-1.md",
+    "kawari": "w1327-juuroku-wake-wake-1.md"
+   }
   }
  ],
  "iki": {
@@ -2701,12 +2707,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798822444,
-   "ji": "sumi",
-   "waku": "1177",
-   "by": "ichidai"
-  },
   {
    "at": 1798822495,
    "ji": "yarenai",
@@ -4086,6 +4086,13 @@
    "waku": "1326",
    "by": "nidaime",
    "kami": "w1326-juurokunin-wake-2-tsuzuki-1.md"
+  },
+  {
+   "at": 1798887893,
+   "ji": "tochuu",
+   "waku": "1327",
+   "by": "nidaime",
+   "n": 1
   }
  ],
  "hako": [],
