@@ -1,15 +1,14 @@
-刻: 2027-01-02 10:16:24
-件名: 枠 1304・1305 下請け二本（パネルわけ分数／もう一台に入れる）
+刻: 2027-01-02 10:35:33
+件名: 枠 1308 分け2 控えの預けの直し（下請け）
 
-Frames 1304, 1305 and 1306 are done, and the finish card is written.
+Frame 1308 is with a helper now; I'll check its work, then commit and push when it reports back.
 
-- **Frame 1304:** the panel's "わけ" column now shows papers in progress over the people that machine can run at once: 3/4 for machine 1 and 4/12 for machine 2. The public `panel-ver.txt` returns 431. The fact-check confirmed the change and the test results.
-- **Frame 1305:** the frame 1302 rule is in this machine's `kakari.js`, and a backup of the old file is kept. The 12-people-at-once test failed on this machine (3/7 and 2/7, with jobs taken twice), and I recorded it as failed. The same test passed in the cloud, which points to this machine's slow clock.
-- **Frame 1306:** the same rule was added to the line that starts helpers here, in 3 places in `idle-wake.js`. Copy-queue tests passed, and jobs held past 30 minutes dropped from 10 to 2.
-- **Frame 1306 cloud result:** the fact-checker couldn't open the cloud report on the `cloud-out` branch. I opened it myself: both rounds of the 12-people-at-once test came out 7/7, with no job taken twice.
-
-The card set the mark to cut this conversation, so the always-on watcher will `/clear` and continue when things are quiet.
+- **What 1308 is:** the backup of this machine's home folder to GitHub hasn't gone through since December 30. The frame is already split into 3 papers. I took paper 2: fix the cause and show on a copy that the backup goes through every day.
+- **The snag:** paper 2 is meant to start from paper 1's findings (why the backup failed). Another worker on this machine is still running paper 1, and no findings have come back yet. So I told the helper to read only what it needs to confirm the cause itself: the backup log, the scheduler records and any leftover lock files. It must not touch paper 1.
+- **Limits I set:** it can edit only the backup script and the files in `~/.claude` that script uses, and it keeps a backup of each before changing it. All tests push to a fake receiver, not GitHub. The check that runs before each backup stays as it is. Nothing gets deleted, including lock files. The 12-people-at-once test goes to the cloud, because it fails on this machine.
+- **Bookkeeping:** I logged the frame in the ledger and closed its inbox line.
 
 残り
-1. Frame 1304: the 320px and 390px screen-width check hasn't been confirmed to run in the cloud.
-2. Frames 1305 and 1306: once the real queue has been running a while, count again with `kazoe1302.js` to get the after numbers.
+1. Frame 1308 paper 2: get the helper's report, check it, commit and push.
+2. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
+3. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
