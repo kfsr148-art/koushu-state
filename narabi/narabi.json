@@ -2811,25 +2811,24 @@
     "w1330-mittsu-ire.md",
     "w1330-mittsu-ire-wake-1.md",
     "w1330-mittsu-ire-wake-2.md",
-    "w1330-mittsu-ire-wake-3.md"
+    "w1330-mittsu-ire-wake-3.md",
+    "w1330-mittsu-ire-wake-3-tsuzuki-1.md"
    ],
    "kamiSumi": [
     "w1330-mittsu-ire.md",
     "w1330-mittsu-ire-wake-1.md",
-    "w1330-mittsu-ire-wake-2.md"
+    "w1330-mittsu-ire-wake-2.md",
+    "w1330-mittsu-ire-wake-3.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1330-mittsu-ire-wake-3.md",
-     "by": "ichidai",
-     "at": 1798893648
-    }
-   ],
+   "hashiru": [],
    "ato": {
     "w1330-mittsu-ire-wake-2.md": [
      "w1330-mittsu-ire-wake-1.md"
     ],
     "w1330-mittsu-ire-wake-3.md": [
+     "w1330-mittsu-ire-wake-2.md"
+    ],
+    "w1330-mittsu-ire-wake-3-tsuzuki-1.md": [
      "w1330-mittsu-ire-wake-2.md"
     ]
    },
@@ -2865,6 +2864,16 @@
     "kaketa": [],
     "at": 1798893581,
     "kami": "w1330-mittsu-ire-wake-3.md"
+   },
+   "wakeTochuu": {
+    "w1330-mittsu-ire-wake-3": 1
+   },
+   "tochuu": {
+    "n": 1,
+    "at": 1798894231,
+    "by": "ichidai",
+    "kami": "w1330-mittsu-ire-wake-3-tsuzuki-1.md",
+    "kawari": "w1330-mittsu-ire-wake-3.md"
    }
   }
  ],
@@ -2877,13 +2886,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798858825,
-   "ji": "toru",
-   "waku": "1310",
-   "by": "nidaime",
-   "kami": "w1310-korekara-michi-wake-2-tsuzuki-1.md"
-  },
   {
    "at": 1798858887,
    "ji": "sumi",
@@ -4289,6 +4291,13 @@
    "waku": "1330",
    "by": "ichidai",
    "kami": "w1330-mittsu-ire-wake-3.md"
+  },
+  {
+   "at": 1798894231,
+   "ji": "tochuu",
+   "waku": "1330",
+   "by": "ichidai",
+   "n": 1
   }
  ],
  "hako": [],
