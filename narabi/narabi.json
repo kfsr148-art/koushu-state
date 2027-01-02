@@ -1691,7 +1691,10 @@
    "seq": 78,
    "at": 1798857465,
    "taken": null,
-   "sumi": null,
+   "sumi": {
+    "by": "senko",
+    "at": 1798867631
+   },
    "bubun": [],
    "kami": [
     "w1309-okosu-ichimai.md",
@@ -1704,7 +1707,8 @@
     "w1309-okosu-ichimai.md",
     "w1309-okosu-ichimai-wake-1.md",
     "w1309-okosu-ichimai-wake-2.md",
-    "w1309-okosu-ichimai-wake-1-tsuzuki-1.md"
+    "w1309-okosu-ichimai-wake-1-tsuzuki-1.md",
+    "w1309-okosu-ichimai-wake-1-tsuzuki-2.md"
    ],
    "hashiru": [],
    "wake": {
@@ -1740,11 +1744,6 @@
     "at": 1798860350,
     "by": "nidaime",
     "kami": "w1309-okosu-ichimai-wake-1-tsuzuki-3.md"
-   },
-   "temachi": {
-    "at": 1798860350,
-    "why": "3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）",
-    "kami": "temachi/w1309-okosu-ichimai-wake-1-tsuzuki-3.md"
    }
   },
   {
@@ -1754,7 +1753,10 @@
    "seq": 79,
    "at": 1798857851,
    "taken": null,
-   "sumi": null,
+   "sumi": {
+    "by": "senko",
+    "at": 1798867631
+   },
    "bubun": [],
    "kami": [
     "w1310-korekara-michi.md",
@@ -1768,7 +1770,8 @@
     "w1310-korekara-michi.md",
     "w1310-korekara-michi-wake-1.md",
     "w1310-korekara-michi-wake-2.md",
-    "w1310-korekara-michi-wake-2-tsuzuki-1.md"
+    "w1310-korekara-michi-wake-2-tsuzuki-1.md",
+    "w1310-korekara-michi-wake-2-tsuzuki-2.md"
    ],
    "wake": {
     "by": "nidaime",
@@ -1803,11 +1806,6 @@
     "at": 1798859163,
     "by": "nidaime",
     "kami": "w1310-korekara-michi-wake-2-tsuzuki-3.md"
-   },
-   "temachi": {
-    "at": 1798859163,
-    "why": "3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）",
-    "kami": "temachi/w1310-korekara-michi-wake-2-tsuzuki-3.md"
    }
   },
   {
@@ -1817,7 +1815,10 @@
    "seq": 80,
    "at": 1798859915,
    "taken": null,
-   "sumi": null,
+   "sumi": {
+    "by": "senko",
+    "at": 1798867631
+   },
    "bubun": [],
    "kami": [
     "w1311-kazoenai-ire.md",
@@ -1826,15 +1827,10 @@
    ],
    "kamiSumi": [
     "w1311-kazoenai-ire.md",
-    "w1311-kazoenai-ire-wake-1.md"
+    "w1311-kazoenai-ire-wake-1.md",
+    "w1311-kazoenai-ire-wake-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1311-kazoenai-ire-wake-2.md",
-     "by": "ichidai",
-     "at": 1798860111
-    }
-   ],
+   "hashiru": [],
    "wake": {
     "by": "ichidai",
     "at": 1798860087,
