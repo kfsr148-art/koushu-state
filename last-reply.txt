@@ -1,25 +1,18 @@
-刻: 2027-01-02 14:28:32
+刻: 2027-01-02 14:34:56
 件名: 枠 1314 分け1 押し直し（hataraki-1 が走っている）
 
-Helper 1 is finished. It changed the live push script, `~/.claude/push-mine.ps1`, but the before-and-after measurement you asked for ("測らないとダメだ") hasn't been taken, so I haven't marked frame 1314 paper 1 as done.
+枠 1314 の分け1 はまだ止まっていて、あなたの一言が要ります。ほかに今始められる枠はありません。
 
-**What the script change does:**
-- **Pull, then resend:** a pull-and-resend is no longer refused just because the background process rewrote `state.json` or `ntfy-latest.txt` in the meantime.
-- **Set-aside changes:** if git couldn't put your set-aside changes back, the script restores them itself instead of stopping.
-- **Retry on "unstaged changes":** when the pull fails with that error, it pulls again.
-- **Done mark:** once a push goes through, it marks that paper as done in the queue.
+- **止まっている所：** `push-mine.ps1` の直す前と後の数を取る試し（写しの倉で時間を早回しする）が止まっています。写しの倉の中で打つ `git push` が、見張りの錠オに断られました。
+- **待っている一言：** 次の三つのどれにするか決めてください。
+  1. 写しの倉の押しを `push-mine.ps1 -Repo <写し>` に通す
+  2. 雲で回す
+  3. 測らない
+- **済んだ所：** `push-mine.ps1` の直しは 14:25 に commit 済みで、札は 14:28 に出ています。
+- **この回にした事：** 会話を切った知らせの一行を、受信箱で済みの印に変えただけです。止まっている件は、人手待ちの一覧にもう一行あります。
 
-**What I checked:**
-- The script has no syntax errors, and the helper functions it calls in `kakari.js` exist. I also read the full diff.
-- The old script is saved as `push-mine.ps1.w1314-mae`.
-- The progress commit `0322782049` was pushed with the new script and went through.
-- In the helper's test copy, one push pulled and retried three times, then went through. The done mark was never reached there, so that part is untested.
-- The 12:50 stuck rebase wasn't caused by the push script. It was a rebase I had run myself.
+残り2件
+1. 分け1 の早回しの数（あなたの一言待ち）
+2. 分け2（分け1 が済んでから）
 
-**Where it stopped:** the measurement runs in a throwaway test repo, and that setup pushes with `git push` directly. The safety guard refused it. I didn't retry or look for another way round; it's on the waiting list (`oita-ichiran.md`) and in the stop log.
-
-Remaining: 2
-1. Frame 1314 paper 1: the before-and-after count is waiting for your answer below.
-2. Frame 1314 paper 2: this waits until paper 1 is done.
-
-Should the test repo's pushes go through `push-mine.ps1`, run in the cloud instead, or should this measurement be dropped?
+写しの倉の押しを、`push-mine.ps1 -Repo <写し>` に通してよいですか（それとも雲で回すか、測らないか）？
