@@ -21,4 +21,8 @@
 - 起こす前の gh run list --workflow job.yml --limit 5：走っている分は 0（前に同じ印 w1309-kumo12 の走り 53242995321 が 03:36 に success で済んでいた）。
 - 起こした：`gh workflow run job.yml -f only=w1309-B.js -f mark=w1309-kumo12` → 走り 53248091301（2027-01-02 04:26:56 UTC、起こした時は in_progress）。
 - 雲の台本 kumo1309.js が読むのは repo の w1309-okosu-ichimai/ato/idle-wake.js で、その retsuToreru() は常駐と一字も同じ。
-- 結果の数（二重取り）は、この返りを書いた時はまだ出ていない。窓が reports/cloud-w1309-B-*.md を読む。終わりを待つループはしていない。
+- 結果（枝 cloud-out の reports/cloud-w1309-B-20270102-042808.md・終了コード 0・16秒）：ALL OK (2/2)。
+  - 一回目：ALL OK (11/11)・二重取り 0・取り逃し 0（265 回見て）・やれる紙は全部済み（残り 0）・ほかの12枠 12/12 済み・やれない紙は一度も取られず残る・取り 63・分け（取った時 11／30分 8）。
+  - 二回目：ALL OK (11/11)・二重取り 0・取り逃し 0（364 回見て）・やれる紙は全部済み（残り 0）・ほかの12枠 12/12 済み・やれない紙は一度も取られず残る・取り 61・分け（取った時 11／30分 8）。
+  - 両回とも、入れる前（mae/idle-wake.js）の retsuToreru() は同じ列で [] を返した（INFO）。
+  - 雲の kakari.js は w1306-okoshi-kotoba/kakari-ichidai.js（雲には ~/.claude/kakari.js が無い）。
