@@ -2437,14 +2437,42 @@
    "sys": 0,
    "seq": 93,
    "at": 1798884465,
-   "taken": {
-    "by": "ichidai",
-    "at": 1798886503
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1324-sumi-akashi.md",
+    "w1324-sumi-akashi-wake-1.md",
+    "w1324-sumi-akashi-wake-2.md"
+   ],
+   "kamiSumi": [
     "w1324-sumi-akashi.md"
+   ],
+   "hashiru": [],
+   "wake": {
+    "by": "ichidai",
+    "at": 1798887427,
+    "kami": [
+     "w1324-sumi-akashi-wake-1.md",
+     "w1324-sumi-akashi-wake-2.md"
+    ],
+    "moto": [
+     "w1324-sumi-akashi.md"
+    ]
+   },
+   "wakeKai": [
+    {
+     "by": "ichidai",
+     "at": 1798887427,
+     "shu": "toru",
+     "kami": [
+      "w1324-sumi-akashi-wake-1.md",
+      "w1324-sumi-akashi-wake-2.md"
+     ],
+     "moto": [
+      "w1324-sumi-akashi.md"
+     ]
+    }
    ]
   },
   {
@@ -2626,13 +2654,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798816681,
-   "ji": "yarenai",
-   "waku": "1293",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798816963,
    "ji": "toru",
@@ -4003,6 +4024,14 @@
    "waku": "1326",
    "by": "nidaime",
    "kami": "w1326-juurokunin-wake-1.md"
+  },
+  {
+   "at": 1798887427,
+   "ji": "wakeru",
+   "waku": "1324",
+   "by": "ichidai",
+   "n": 2,
+   "shu": "toru"
   }
  ],
  "hako": [],
