@@ -1699,17 +1699,14 @@
    "kami": [
     "w1309-okosu-ichimai.md",
     "w1309-okosu-ichimai-wake-1.md",
-    "w1309-okosu-ichimai-wake-2.md"
+    "w1309-okosu-ichimai-wake-2.md",
+    "w1309-okosu-ichimai-wake-1-tsuzuki-1.md"
    ],
    "kamiSumi": [
-    "w1309-okosu-ichimai.md"
+    "w1309-okosu-ichimai.md",
+    "w1309-okosu-ichimai-wake-1.md"
    ],
    "hashiru": [
-    {
-     "kami": "w1309-okosu-ichimai-wake-1.md",
-     "by": "nidaime",
-     "at": 1798859807
-    },
     {
      "kami": "w1309-okosu-ichimai-wake-2.md",
      "by": "nidaime",
@@ -1740,7 +1737,17 @@
       "w1309-okosu-ichimai.md"
      ]
     }
-   ]
+   ],
+   "wakeTochuu": {
+    "w1309-okosu-ichimai-wake-1": 1
+   },
+   "tochuu": {
+    "n": 1,
+    "at": 1798859932,
+    "by": "nidaime",
+    "kami": "w1309-okosu-ichimai-wake-1-tsuzuki-1.md",
+    "kawari": "w1309-okosu-ichimai-wake-1.md"
+   }
   },
   {
    "waku": "1310",
@@ -1828,12 +1835,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798781493,
-   "ji": "sumi",
-   "waku": "1268",
-   "by": "nidaime"
-  },
   {
    "at": 1798781526,
    "ji": "sumi",
@@ -3159,6 +3160,13 @@
    "waku": "1309",
    "by": "nidaime",
    "kami": "w1309-okosu-ichimai-wake-2.md"
+  },
+  {
+   "at": 1798859932,
+   "ji": "tochuu",
+   "waku": "1309",
+   "by": "nidaime",
+   "n": 1
   }
  ],
  "hako": [],
