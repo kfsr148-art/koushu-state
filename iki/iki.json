@@ -1,31 +1,31 @@
 {
-    "t":  "2027-01-02T20:47:04+09:00",
-    "free_mb":  7933,
+    "t":  "2027-01-02T20:52:06+09:00",
+    "free_mb":  7782,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2204,
     "paper":  null,
-    "last_skip":  "2027-01-02 20:46:59 [s1] gh read shigoto/w1324-sumi-akashi-wake-2-tsuzuki-1.md begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 20:51:39 [s2] gh read shigoto/w1328-wake-kazu-wake-14.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 20:46:58 pool: kakari nobasu (alive stamp, 1 running) iki 1798890416",
-                     "2027-01-02 20:46:58 [s1] free-mem 8050MB (line here 540)",
-                     "2027-01-02 20:46:59 [s1] gh read shigoto/w1324-sumi-akashi-wake-2-tsuzuki-1.md begin (cut after 240 s)",
-                     "2027-01-02 20:47:00 [s1] gh-split gh read shigoto/w1324-sumi-akashi-wake-2-tsuzuki-1.md: dns 14 ms, tcp 40 ms, spawn 28 ms, whole call 638 ms",
-                     "2027-01-02 20:47:00 [s1] gh read shigoto/w1324-sumi-akashi-wake-2-tsuzuki-1.md done (exit 0)"
+                     "2027-01-02 20:51:43 [s2] claim helper said no w1328-wake-kazu-wake-14.md (try 6): given back",
+                     "2027-01-02 20:51:43 [s2] no paper could be claimed in 6 tries",
+                     "2027-01-02 20:51:47 pool: worker 2 ended: none  (0.73 min, exit 0)",
+                     "2027-01-02 20:51:47 pool: worker 2 found no paper: no new worker until the lists are read again",
+                     "2027-01-02 20:52:02 pool: kakari nobasu (alive stamp, 1 running) iki 1798890670"
                  ],
     "rc":  {
                "name":  "taba-18",
                "pid":  7840,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  2,
+    "claude_n":  3,
     "matsu":  87,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  1553,
-                  "last_run_sw_s":  1553
+                  "last_run_wall_s":  44,
+                  "last_run_sw_s":  44
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4638,
-    "lap":  "mem=909 loop=1076 tail=1311 lock=1320 log=1391 rc=4638",
-    "win_busy":  false,
-    "win_at":  1798888895,
+    "ms":  2492,
+    "lap":  "mem=489 loop=539 tail=696 lock=720 log=841 rc=2492",
+    "win_busy":  true,
+    "win_at":  1798890721,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
-                     "floor":  "last heiretsu row is 3967 s old (over 1800 s)"
+                     "floor":  "last heiretsu row is 4269 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798890385,
+                 "ichi":  1798890664,
                  "san":  1798888512
              },
     "kami_matsu":  {
@@ -68,22 +68,22 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T20:22:01",
-                    "ms":  42116,
+                    "at":  "2027-01-02T20:47:26",
+                    "ms":  20475,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  1,
                                  "saikaku":  3,
-                                 "akashi":  25,
+                                 "akashi":  26,
                                  "kimari":  4,
                                  "nokori":  31
                              },
                     "shirase":  [
-                                    "01-02 20:04 akashi kake=nani,michi,tsugi,tarinai",
                                     "01-02 20:05 akashi kake=nani,michi,tsugi",
                                     "01-02 20:11 karamawari 空回り：Bash を 5 回（一回り 10 秒・記録 4b323dc1）",
                                     "01-02 20:11 nokori 作業場の残り 667 件（前 665 件・新しく 2 件：返り無し 2）",
-                                    "01-02 20:22 nokori 作業場の残り 668 件（前 667 件・新しく 1 件：返り無し 1）"
+                                    "01-02 20:22 nokori 作業場の残り 668 件（前 667 件・新しく 1 件：返り無し 1）",
+                                    "01-02 20:22 akashi kake=tsugi"
                                 ]
                 }
 }
