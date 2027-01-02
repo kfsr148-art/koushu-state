@@ -2157,20 +2157,15 @@
    "sys": 0,
    "seq": 87,
    "at": 1798872382,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798872997
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1318-kumo-nokori.md"
-   ],
-   "yarenai": {
-    "nidaime": {
-     "nai": [
-      "~/.claude/job-stack.json"
-     ],
-     "at": 1798872427
-    }
-   }
+   ]
   },
   {
    "waku": "1319",
@@ -2188,20 +2183,13 @@
  ],
  "iki": {
   "ichidai": {
-   "at": 1798872700
+   "at": 1798872995
   },
   "nidaime": {
    "at": 1798872423
   }
  },
  "kiroku": [
-  {
-   "at": 1798806521,
-   "ji": "dan",
-   "waku": "1177",
-   "kara": -1,
-   "made": 0
-  },
   {
    "at": 1798806527,
    "ji": "dan",
@@ -3550,6 +3538,12 @@
    "waku": "1318",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798872997,
+   "ji": "toru",
+   "waku": "1318",
+   "by": "ichidai"
   }
  ],
  "hako": [],
