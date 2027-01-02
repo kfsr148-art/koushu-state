@@ -1,20 +1,28 @@
-# 紙 w1311-kazoenai-ire-wake-1：一代目の ~/.claude/kakari.js に ireru1310.js で直しを入れる（枠 1311 の分け 1）
+# 分け 1：一代目の kakari.js に、これから作るファイルがまだ無いことをやれない理由に数えない直しを、自分で入れる（枠 1311）
 
-- 元の紙：w1311-kazoenai-ire.md（koushu-state の nidaime:shigoto/）
-- 本人の言葉（1-2 12:18・声）：「うん、ニンニクで。」（1310 の直しを1台目が自分で入れる仕事を 1311 として列に入れる事への答え）
+- 元の紙：shigoto/w1311-kazoenai-ire.md（する事の 1）
+- 見：nidaime:narabi/narabi.json で枠 1310 は 12:06 に手待ち。返り nidaime:kekka/w1310-korekara-michi-wake-2-tsuzuki-1.md に、二代目には入って雲の12人同時二回が 10/10、もう一台はまだ、と在る。入れる台本は koushu-handan の main の w1310-korekara-michi/ireru1310.js（701437552）
+- 見た事：koushu-handan の main の f6ec74c7b に、この台の kakari.js は枠 1182・1226 の行が在って w1310 の mae とも ato とも違い、ireru1310.js --dry は STOP、ato をファイルごと写すとその行が消える、と在る
+- 終：本人の手は0回。二台とも、これから作るファイルの名前が書いてある紙を取れる形で動く
+- 本人の言葉（1-2 12:18・声・ニンニク）：「うん、ニンニクで。」（「1310の直しを1台目が自分で入れる仕事を1311として列に入れるのは、ニンニク入れますか？」への答え）
+- 本人の言葉（1-2 11:43・字）：「数えないでいい」
 - 本人の言葉（1-1 12:54）：「両方は両方だろうが。」
 - 決め：「余計なもん足すなよ」
+- 自分の判断：無し
+- 細かい事：取った台が決める
+- 声の案：無し
+- 条件：本人の言葉のまま・足した物は無し
+- 後：30分・1時間・2時間と刻を進めて写しで早回しし、これから作るファイルの名前が在る紙が残ったままにならないのを見る
+- 同：12人同時で二回は、同じ字で雲で 10/10（枠 1310 の返り）。入れた字がその字と一字も違わないのを見る
+- 無駄：入れる前と後で、誰にも取られずに残った紙の数を、同じ数え方で返りに書く
 
 ## する事
-1. `git -C C:/Users/user/Desktop/mahjong/koushu-handan show origin/main:w1310-korekara-michi/ireru1310.js` と同じ所の README を読む。
-2. 入れる前の字の控えを残す（台本が残さなければ先に C:/Users/user/.claude/kakari.js.w1311-mae に写す）。
-3. --dry が在ればまず --dry で見て、この台（一代目）で走らせて入れる。STOP・FAIL なら書かずに止まる。
-4. node --check C:/Users/user/.claude/kakari.js。二度目は ALREADY になるのを見る。
-5. 入れた字が二代目の字（雲で 10/10 だった字・w1310-korekara-michi/ の ato）と一字も違わないかを見る。違えば違いの行を返す。
+1. `~/.claude/job-stack.json` が在る台の ~/.claude/kakari.js の控えを、隣に kakari.js.w1311-mae の名で残す（決：「測らないとダメだ」）
+2. koushu-handan の main の w1310-korekara-michi/ の mae と ato の違いの行を、その台の kakari.js に当てる。枠 1182・1226 の行はそのまま残す（言：「両方は両方だろうが。」）
+3. node --check を通し、当てた後に、違いが w1310 の mae と ato の違いと同じで、枠 1182・1226 の行が残っているのを見て返りに書く（決：「測らないとダメだ」）
 
 ## 触る物
-- C:/Users/user/.claude/kakari.js とその控え kakari.js.w1311-mae（ireru1310.js が書く物）
-- ~/.claude/idle-wake.js は読むだけ
+- ~/.claude/kakari.js とその控え
 
 ## 守る事
-- settings・hook・許し・門・署名・stable タグに触らない。ファイルを消さない。git の書き込みをしない。
+- settings・hook・許し・門・署名・stable タグに触らない。ファイルを消さない。二台で同じファイルを同時に触らない
