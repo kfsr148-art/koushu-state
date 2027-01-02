@@ -7,8 +7,8 @@ omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていな
 uraEnd: 09:50 (下請け 0本（1本 6.1分＝直近24時間 48本の中央値）・雲 1本（流れごと：自動検査と配信 2.6分＝直近7日 5本の中央値）・見込みを過ぎて動いているので今から5分刻みで延ばした)
 rl: s % sr  w 82%
 fable: 0% リセット 1/4 20:00（API 09:32）
-card: 01/02 09:43:22 🪟 届いた先の食い違い：panel の版：ma… / 🪟 届いた先の食い違い：panel の版：main と公開（8分）
-ura: 下請け動作0／直近 09:34 枠 1304 パネルわけ… 終、09:17 枠 1305 もう一台に… 終、08:36 枠 1301 パネルにわ… 終／雲 自動検査と配信 走行中（09:36〜）・直近 09:37 YouTube の要点 成功、09:37 YouTube の要点 成功、09:42 w848 訳す・要点を…
+card: 01/02 09:46:47 🪟 届いた先の食い違い：panel の版：ma… / 🪟 届いた先の食い違い：panel の版：main と公開（12分）
+ura: 下請け1本動作中（枠 1306 起こす一行に決…）／直近 09:34 枠 1304 パネルわけ… 終、09:17 枠 1305 もう一台に… 終、08:36 枠 1301 パネルにわ… 終／雲 自動検査と配信 走行中（09:36〜）・直近 09:37 YouTube の要点 成功、09:37 YouTube の要点 成…
 reply: 2027-01-02 09:37:10 枠 1304・1305 下請け二本（パネルわけ分数／もう一台に入れる）
-replyBody: Frames 1304 and 1305 are both committed and pushed, but the new panel (version 431) isn't live yet: the public `panel-ver.txt` still returns 430 while the cloud check-and-deploy run finis
+replyBody: Frames 1304 and 1305 are both committed and pushed, but the new panel (version 431) isn't live yet: the public `panel-ver.txt` still returns 430 while the cloud check-and-deplo
 wait: 0
