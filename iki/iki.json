@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-02T20:16:18+09:00",
-    "free_mb":  7332,
+    "t":  "2027-01-02T20:21:18+09:00",
+    "free_mb":  7479,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2204,
     "paper":  null,
-    "last_skip":  "2027-01-02 20:16:14 [s4] gh read shigoto/w1328-wake-kazu-wake-4.md begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 20:20:59 [s2] claude wait: cut after 397 s (2 x usual 199 s) only if the output stops, run end at 3922 s",
     "log_tail":  [
-                     "2027-01-02 20:16:11 [s4] claim helper: kakari toru-na said dame: no for w1328-wake-kazu-wake-3.md",
-                     "2027-01-02 20:16:11 [s4] claim helper said no w1328-wake-kazu-wake-3.md (try 3): given back",
-                     "2027-01-02 20:16:11 pool: kakari nobasu (alive stamp, 4 running) iki 1798888546",
-                     "2027-01-02 20:16:14 [s4] free-mem 7318MB (line here 540)",
-                     "2027-01-02 20:16:14 [s4] gh read shigoto/w1328-wake-kazu-wake-4.md begin (cut after 240 s)"
+                     "2027-01-02 20:20:57 [s2] w2014 jou w1327-juuroku-wake-wake-6.md: 古い錠 1 件（外していない）：共通 index.lock 2027-01-01T00:55:26Z 持ち主無し",
+                     "2027-01-02 20:20:57 [s2] guard words seen, not refused (Onaji, w1166) w1327-juuroku-wake-wake-6.md hit=\\bstable\\b",
+                     "2027-01-02 20:20:57 [s2] claude tools: mcp off, claude.ai skills off",
+                     "2027-01-02 20:20:59 [s2] claude wait: cut after 397 s (2 x usual 199 s) only if the output stops, run end at 3922 s",
+                     "2027-01-02 20:21:12 pool: kakari nobasu (alive stamp, 3 running) iki 1798888833"
                  ],
     "rc":  {
                "name":  "taba-18",
@@ -19,13 +19,13 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  5,
-    "matsu":  64,
+    "matsu":  89,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  210,
-                  "last_run_sw_s":  210
+                  "last_run_wall_s":  263,
+                  "last_run_sw_s":  263
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,18 +35,18 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4430,
-    "lap":  "mem=1222 loop=1362 tail=1468 lock=1473 log=1512 rc=4430",
+    "ms":  3169,
+    "lap":  "mem=543 loop=654 tail=853 lock=859 log=918 rc=3169",
     "win_busy":  true,
-    "win_at":  1798888571,
+    "win_at":  1798888874,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 4 worker(s) running)",
-                     "floor":  "last heiretsu row is 2120 s old (over 1800 s)"
+                     "paper":  "lock is the pool (mid-round sheet, 3 worker(s) running)",
+                     "floor":  "last heiretsu row is 2420 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798888517,
-                 "san":  1798886712
+                 "ichi":  1798888814,
+                 "san":  1798888512
              },
     "kami_matsu":  {
                        "2021-jou-tsuzuki.md":  {
