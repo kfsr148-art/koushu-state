@@ -1,31 +1,31 @@
 {
-    "t":  "2027-01-02T12:05:14+09:00",
-    "free_mb":  8176,
+    "t":  "2027-01-02T12:10:20+09:00",
+    "free_mb":  8439,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  5600,
     "paper":  null,
-    "last_skip":  "2027-01-02 12:05:10 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 12:10:14 [s1] gh read shigoto/w1309-okosu-ichimai-wake-1.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 12:04:32 [s1] guard words seen, not refused (Onaji, w1166) w1310-korekara-michi-wake-2-tsuzuki-2.md hit=\\bgit\\b \\bcommit \\bpush \\bstable\\b 枝",
-                     "2027-01-02 12:04:32 [s1] claude tools: mcp off, claude.ai skills off",
-                     "2027-01-02 12:04:33 [s1] claude wait: cut after 400 s (2 x usual 200 s) only if the output stops, run end at 3933 s",
-                     "2027-01-02 12:05:08 pool: kakari nobasu (alive stamp, 1 running) iki 1798859052",
-                     "2027-01-02 12:05:10 gh read iki/yasumi-ni.json begin (cut after 240 s)"
+                     "2027-01-02 12:10:14 [s1] free-mem 8516MB (line here 540)",
+                     "2027-01-02 12:10:14 [s1] gh read shigoto/w1309-okosu-ichimai-wake-1.md begin (cut after 240 s)",
+                     "2027-01-02 12:10:15 [s1] gh-split gh read shigoto/w1309-okosu-ichimai-wake-1.md: dns 15 ms, tcp 30 ms, spawn 33 ms, whole call 617 ms",
+                     "2027-01-02 12:10:15 [s1] gh read shigoto/w1309-okosu-ichimai-wake-1.md done (exit 0)",
+                     "2027-01-02 12:10:15 pool: kakari nobasu (alive stamp, 1 running) iki 1798859414"
                  ],
     "rc":  {
                "name":  "taba-f9",
                "pid":  8288,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  3,
-    "matsu":  34,
+    "claude_n":  2,
+    "matsu":  33,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  199,
-                  "last_run_sw_s":  199
+                  "last_run_wall_s":  16,
+                  "last_run_sw_s":  16
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,21 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4521,
-    "lap":  "mem=817 loop=860 tail=1010 lock=1016 log=1055 rc=4521",
-    "win_busy":  true,
-    "win_at":  1798859113,
+    "ms":  3199,
+    "lap":  "mem=510 loop=560 tail=761 lock=768 log=811 rc=3199",
+    "win_busy":  false,
+    "win_at":  1798856813,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
+                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
+                     "floor":  "last heiretsu row is 1836 s old (over 1800 s)"
                  },
-    "floor":  {
-                  "floor":  12,
-                  "run":  1,
-                  "m":  34
-              },
     "mita":  {
-                 "ichi":  1798859086,
+                 "ichi":  1798859346,
                  "san":  1798857612
              },
     "kami_matsu":  {
@@ -72,22 +68,22 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T11:55:40",
-                    "ms":  33248,
+                    "at":  "2027-01-02T12:05:41",
+                    "ms":  25744,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
                                  "saikaku":  3,
-                                 "akashi":  13,
+                                 "akashi":  14,
                                  "kimari":  4,
                                  "nokori":  25
                              },
                     "shirase":  [
-                                    "01-02 08:53 akashi kake=nani",
                                     "01-02 09:53 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：返り無し 11・窓 640）",
                                     "01-02 10:50 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：返り無し 11・窓 640）",
                                     "01-02 11:35 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：返り無し 11・窓 640）",
-                                    "01-02 11:46 akashi kake=michi,tarinai"
+                                    "01-02 11:46 akashi kake=michi,tarinai",
+                                    "01-02 12:02 akashi kake=michi"
                                 ]
                 }
 }
