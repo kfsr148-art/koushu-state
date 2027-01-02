@@ -1,21 +1,23 @@
-刻: 2027-01-02 09:48:56
+刻: 2027-01-02 10:01:19
 件名: 枠 1304・1305 下請け二本（パネルわけ分数／もう一台に入れる）
 
-Panel version 431 is now live for frame 1304, and frame 1306 is still with a helper.
+Frame 1306 is installed and pushed, but its 12-people-at-once test is still running in the cloud, so it isn't fully proven yet.
 
-**Frame 1304:** the public `panel-ver.txt` now returns 431. The cloud check-and-deploy run for that commit (`dd5d75ef3`) passed, and I closed the cloud wait. I didn't confirm that the 320px and 390px screen-width check was part of that run, so that part is still unchecked.
-
-**Frame 1306:** I marked it as mine and handed the whole paper to a helper. It adds the rule from frame 1302 to the wake-up line in `idle-wake.js`, the one that starts helpers on this machine:
-- Split the job on the first move.
-- If it can't be split, write down why.
-- After 30 minutes, split off what's left and send it back to the queue.
-
-The helper keeps a backup of `idle-wake.js` before changing it and tests on a copy of the queue. The 12-people-at-once test fails on this machine, so the helper only writes that test for the cloud and doesn't run it here. I'll commit and push once its report is back.
-
-I marked the inbox line done.
+- **The change:** helpers that `idle-wake.js` starts on this machine now get the same rule the second machine got in frame 1302:
+  - Split a taken job on the first move.
+  - If it can't be split, write down why.
+  - After 30 minutes, split off what's left and send it back to the queue.
+  It's commit `4ad75ac0d2`. A backup of the old `idle-wake.js` is kept, the file passes the syntax check, and the always-on watcher has run it twice since with no errors.
+- **One wording difference from the second machine:** helpers here don't commit or push, so "commit and push what is done" became "write what is done into the report".
+- **Tests on a copy of the queue passed:**
+  - The 30-minute, 1-hour and 2-hour runs passed 15/15 each.
+  - Jobs held past 30 minutes dropped from 10 to 2, with a reason written for 7.
+  - In the real queue before the change, 11 of the last 60 jobs were held past 30 minutes. Frame 1304's 34-minute hold is one of them.
+- **Cloud test:** I started the 12-people-at-once test in the cloud and registered a wait, so I'll be woken to read the result.
+- **Inbox:** I marked frame 1306 done in the queue and closed its inbox lines. One was the open-shelf notice again; I took nothing from the shelf, since shelf items go in only when you ask.
 
 残り
-1. Frame 1306: get the helper's report, check it, commit and push. Then run its 12-people-at-once test in the cloud.
-2. Frame 1304: confirm the 320px and 390px check actually ran in the cloud.
-3. Frame 1305: the 12-people-at-once test failed here and needs two re-runs on the second machine or in the cloud.
-4. Frame 1305: count again with `kazoe1302.js` after the real queue has been running a while.
+1. Frame 1306: read the cloud 12-people-at-once result and write it on the card.
+2. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
+3. Frame 1305: the 12-people-at-once test failed on this machine and needs two re-runs on the second machine or in the cloud.
+4. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
