@@ -4,11 +4,11 @@ subj: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 sNow:  (3/3)
 mikomi: 30分 開始 15:25 書いた 15:28 終わり 15:58
 omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 53.3分＝直近24時間の2枠の中央値）・見込みと実測の比 1（直近24時間 0組・参考：今の仕事の終わりには掛けない）)
-uraEnd: なし (下請け 0本（1本 7.1分＝直近24時間 78本の中央値）・雲 3本（流れごと：w1321 kakari.js の順番の前後を雲で測る 見込み不明（この流れの記録が30日に無い）、公開の後の試し 1.4分＝直近7日 5本の中央値、自動検査…)
+uraEnd: 16:50 (下請け 0本（1本 7.1分＝直近24時間 78本の中央値）・雲 2本（流れごと：公開の後の試し 1.4分＝直近7日 5本の中央値、通しの確かめ（枠 1074） 3.5分＝直近24時間 5本の中央値）)
 rl: s % sr  w 85%
 fable: 0% リセット 1/4 20:00（API 16:44）
 card: 01/02 16:47:52 📦 公開の大きさが 133MB（上限 1024… / 公開（GitHub Pages）の荷が 133MB になりました（上限は 1024MB で、越えると…
-ura: 下請け動作0／直近 16:44 Frame 1321 s… 終、16:41 Frame 1321 s… 終、16:35 Shelf 121 re… 終／雲 w1321 kakari.js の順番の前後を雲で測る 順番待ち（16:45〜）・公開の後の試し 走行中（16:44〜）・自動検査と配信 走行中（16:44〜）・直…
-reply: 2027-01-02 16:47:01 棚 #121 済みの枠を記録と突き合わせる（下請け）
-replyBody: Frame 1320 is done, and frame 1321's cloud run has started (run 53267948376, expected around 17:05). Frame 1321's fast-forward results are committed, and that push is s
+ura: 下請け動作0／直近 16:44 Frame 1321 s… 終、16:41 Frame 1321 s… 終、16:35 Shelf 121 re… 終／雲 公開の後の試し 走行中（16:47〜）・通しの確かめ（枠 1074） 走行中（16:47〜）・直近 16:46 w1321 kakari.js の順番の前後を雲で測…
+reply: 2027-01-02 16:48:31 棚 #121 済みの枠を記録と突き合わせる（下請け）
+replyBody: The #121 card is out, and I've marked the two inbox lines done. Frame 1321's first-half push was refused because the remote had moved. push-mine is now waiting 30 seconds before pulling in the changes
 wait: 0
