@@ -2173,20 +2173,15 @@
    "sys": 0,
    "seq": 88,
    "at": 1798872881,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798873007
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1319-junban-ire.md"
-   ],
-   "yarenai": {
-    "nidaime": {
-     "nai": [
-      "~/.claude/job-stack.json"
-     ],
-     "at": 1798873014
-    }
-   }
+   ]
   }
  ],
  "iki": {
@@ -2198,13 +2193,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798806593,
-   "ji": "toru",
-   "waku": "1288",
-   "by": "nidaime",
-   "kami": "w1288-oshitara-kawaru.md"
-  },
   {
    "at": 1798806658,
    "ji": "hako",
@@ -3552,6 +3540,12 @@
    "waku": "1319",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798873007,
+   "ji": "toru",
+   "waku": "1319",
+   "by": "ichidai"
   }
  ],
  "hako": [],
