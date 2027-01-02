@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-02T17:23:03+09:00",
-    "free_mb":  8177,
+    "t":  "2027-01-02T17:28:09+09:00",
+    "free_mb":  8196,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6320,
     "paper":  null,
-    "last_skip":  "2027-01-02 17:21:47 [s1] gh read shigoto/w1322-okuri-tameshi2-wake-3.md begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 17:27:53 [s1] gh read shigoto/w1322-okuri-tameshi2-wake-3.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 17:21:54 [s1] claim helper: kakari toru-na said dame: no for w1322-okuri-tameshi2-wake-3.md",
-                     "2027-01-02 17:21:54 [s1] claim helper said no w1322-okuri-tameshi2-wake-3.md (try 1): given back",
-                     "2027-01-02 17:22:00 pool: worker 1 ended: none  (0.28 min, exit 0)",
-                     "2027-01-02 17:22:00 pool: worker 1 found no paper: no new worker until the lists are read again",
-                     "2027-01-02 17:22:58 pool: kakari nobasu (alive stamp, 1 running) iki 1798878176"
+                     "2027-01-02 17:28:00 [s1] claim helper: kakari toru-na said dame: no for w1322-okuri-tameshi2-wake-3.md",
+                     "2027-01-02 17:28:00 [s1] claim helper said no w1322-okuri-tameshi2-wake-3.md (try 1): given back",
+                     "2027-01-02 17:28:05 pool: kakari nobasu (alive stamp, 2 running) iki 1798878475",
+                     "2027-01-02 17:28:05 pool: worker 1 ended: none  (0.31 min, exit 0)",
+                     "2027-01-02 17:28:05 pool: worker 1 found no paper: no new worker until the lists are read again"
                  ],
     "rc":  {
                "name":  "taba-da",
@@ -24,8 +24,8 @@
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  17,
-                  "last_run_sw_s":  17
+                  "last_run_wall_s":  19,
+                  "last_run_sw_s":  19
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,17 +35,17 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3731,
-    "lap":  "mem=405 loop=450 tail=661 lock=671 log=726 rc=3731",
+    "ms":  2321,
+    "lap":  "mem=392 loop=437 tail=602 lock=609 log=650 rc=2321",
     "win_busy":  true,
-    "win_at":  1798878176,
+    "win_at":  1798878480,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)",
-                     "floor":  "last heiretsu row is 1881 s old (over 1800 s)"
+                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)",
+                     "floor":  "last heiretsu row is 2187 s old (over 1800 s)"
                  },
     "mita":  {
-                 "ichi":  1798878128,
+                 "ichi":  1798878404,
                  "san":  1798877412
              },
     "kami_matsu":  {
@@ -68,8 +68,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T17:13:25",
-                    "ms":  24116,
+                    "at":  "2027-01-02T17:23:24",
+                    "ms":  20345,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
