@@ -1,22 +1,15 @@
-刻: 2027-01-02 14:55:48
+刻: 2027-01-02 15:04:42
 件名: 枠 1314 分け1 押し直し（hataraki-1 が走っている）
 
-手伝いの結果を確かめて、commit・push し、札も出しました。直した `push-mine.ps1` は、写しの試しでは断られる押しが無くなりました。
+Stopped for your answer (VAIO 15:04). Frame 1314, part 1 is still unfinished: I couldn't add the 1-hour and 2-hour fast-forward runs.
 
-**出た数（押しを偽の送り手に替えた写しで、直す前と後を3回りずつ）**
-- 断られた押しは、直す前 3/3 → 直した後 0/3 になりました。手伝いの数を、私も数え直して同じ値を見ました。
-- 直した後は、取り込み直しが6回、「別の手が書き換えた」として進んだ所が13回、rebase が途中で残ったのは0回でした。
-- 気になる点が一つあります。直した後は、取り込みのたびに stash が一つずつ残ります（直す前 1 → 後 3）。
-- 前の回に45秒で返らなかったのは、試しの台の時間切れが短すぎたためでした。`push-mine.ps1` の誤りではないので、触っていません。
-- 写しの試しも本物の押しの錠を、一回り最長25.8秒つかみます。その間、常駐の押しは待たされます。
-- 写しの中で `git push` は一度も打っていません。この回の物は commit b84956429e で押しました（終了0）。
+- **What I tried:** on the before-fix test copy, rounds 4 and 5 were both cut off while pulling in changes. Round 4 was killed by my outer 29-second timeout and round 5 by the test's own 28-second limit. Rounds 1–3 had finished in 19 seconds or less, so a round no longer fits the 30-second command limit.
+- **Those two rounds don't count:** they left two unsent papers and one stash in the copy, so it needs rebuilding before any more runs. I logged the stop in tomari.
+- **Cloud:** I didn't send the runs to the cloud. That would mean putting push-mine.ps1, kakari.js and git-heavy.sh from `~/.claude` into the public repo.
+- **Saved:** I added section 5 to `w1314-okurinaosu/tameshi/kekka-wake1.md` and pushed it through push-mine as 700f1df617 (exit 0). The card is written, the inbox line is marked done, and the waiting list (`oita-ichiran.md`) now lists the fast-forward runs under the same question.
+- **Remaining: 3**
+  1. Part 1's numbers on what reached origin, and the done marks (needs your answer).
+  2. The 1-hour and 2-hour fast-forward runs (needs the same answer).
+  3. Part 2 (starts after part 1 is finished).
 
-**受信箱で、していない物が一つあります**
-見張りの「棚から下請けに渡す」の一行は、済みの印を付けましたが、棚の課題は渡していません。会話を切る前に、この回の札を閉じる方を先にしたためです。すぐ要るなら、棚の番号を一つ渡せます。
-
-残り3件
-1. 分け1 の origin に入った数と列の済みの印（本物の押しが要るので、あなたの一言待ち）
-2. 1〜2時間の早回し（手元では3分を超えるので雲へ回す）
-3. 分け2（分け1 が済んでから）
-
-写しの倉の押しを、`push-mine.ps1 -Repo <写し>` に通してよいですか（それとも雲で回すか、測らないか）？
+Should the test copy's pushes go through `push-mine.ps1 -Repo <copy>`, run in the cloud, or not be measured at all? One answer settles both items 1 and 2.
