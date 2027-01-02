@@ -1740,7 +1740,10 @@
    "sys": 0,
    "seq": 79,
    "at": 1798857851,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798859106
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -1754,7 +1757,7 @@
     {
      "kami": "w1310-korekara-michi-wake-2-tsuzuki-2.md",
      "by": "nidaime",
-     "at": 1798859066
+     "at": 1798859106
     }
    ],
    "kamiSumi": [
@@ -1809,13 +1812,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798781395,
-   "ji": "yarenai",
-   "waku": "1275",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798781431,
    "ji": "tochuu",
@@ -3137,6 +3133,14 @@
    "ji": "toru",
    "waku": "1310",
    "by": "nidaime",
+   "kami": "w1310-korekara-michi-wake-2-tsuzuki-2.md"
+  },
+  {
+   "at": 1798859106,
+   "ji": "toru",
+   "waku": "1310",
+   "by": "nidaime",
+   "tsuzuki": 1,
    "kami": "w1310-korekara-michi-wake-2-tsuzuki-2.md"
   }
  ],
