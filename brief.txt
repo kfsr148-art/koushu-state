@@ -9,6 +9,6 @@ rl: s % sr  w 84%
 fable: 0% リセット 1/4 20:00（API 16:10）
 card: 01/02 16:11:50 🪟 届いた先の食い違い：合図と受領（1203分… / 🪟 届いた先の食い違い：合図と受領（1203分）
 ura: 下請け3本動作中（Shelf 121 chec…・Shelf 121 chec…・Frame 1318 spl…）／直近 16:04 Frame 1318 s… 終、16:03 Frame 1319 s… 終、16:00 Frame 1319 k… 終／雲 自動検査と配信 走行中（16:10〜）・直近 15:40 止ま…
-reply: 2027-01-02 16:11:37 棚 #121 済みの枠を記録と突き合わせる（下請け）
-replyBody: The first halves of frames 1318 and 1319 are pushed: `8d7e30bcc3..48b3c90418` went to main, and push-mine exited 0. push-mine also set the done marks in the queue on its own. - **1319:** it came back 
+reply: 2027-01-02 16:12:27 棚 #121 済みの枠を記録と突き合わせる（下請け）
+replyBody: Shelf #121's step 1 (narrowing down which frames to check) is done and ticked in the ledger. Helper 3 has written it in `reports/w121.md`: - **Marked done in the ledger:** frames 950, 951, 952, 956 an
 wait: 0
