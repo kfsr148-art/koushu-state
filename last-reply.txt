@@ -1,19 +1,16 @@
-刻: 2027-01-02 12:36:56
+刻: 2027-01-02 12:39:32
 件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
 
-Three things are running now: two helpers, one each on frames 1311 and 1313, and the cloud test for frame 1309.
+The first helper on frame 1313 split the job into two papers and changed nothing yet. I took paper 1 and gave it to a new helper. Paper 2 can't start until paper 1 is done.
 
-- **Frame 1311 paper 1:** this helper puts frame 1310's fix into this machine's `kakari.js`. It applies only the changed lines, because this machine's copy has extra lines from frames 1182 and 1226 that must stay. It then re-runs the copy-queue check and shows how the result differs from the second machine's version.
-- **Frame 1313:** this helper puts frame 1309's fix into this machine's `idle-wake.js`. That fix lets a machine take any doable paper from a split job. The second machine's `idle-wake.js` doesn't have the part being changed, so the fix belongs on this machine. Again only the changed lines go in, and lines like frame 1306's rule are kept.
-- **Frame 1309:** its fixed file is now in main, so I started the cloud test with 12 helpers at once. I registered a wait so I'm woken when it finishes.
+- **Paper 1 (running now):** puts frame 1309's fix into this machine's `idle-wake.js`, the one that lets a machine take any doable paper from a split job. It applies only the changed lines inside the part that decides which papers can be taken. Lines that exist only on this machine stay, such as frame 1306's always-split rule. The helper keeps a backup, runs the syntax check and shows how the result differs from the fixed file in main.
+- **Paper 2 (waiting on paper 1):** the before-and-after counts on a copy of the queue at 30 minutes, 1 hour and 2 hours, plus the cloud test with 12 helpers at once, run twice.
 
-The two helpers edit different files. Each keeps a backup first and puts the backup back if the syntax check fails.
-
-I closed the inbox line.
+The inbox note for this frame is closed.
 
 残り
-1. Frame 1311 paper 1: get the helper's report, then commit and push.
-2. Frame 1313: get the helper's report, then commit and push.
+1. Frame 1313 paper 1: get the helper's report, then commit and push; then take paper 2.
+2. Frame 1311 paper 1: get the helper's report, then commit and push.
 3. Frame 1309: read the cloud 12-people test result and write the card.
 4. Frame 1312 paper 2: get the helper's counts, then commit and push.
 5. Frame 1307: confirm the second machine is using the new restart script.
