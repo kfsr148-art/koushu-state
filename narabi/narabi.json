@@ -2458,20 +2458,41 @@
    "sys": 0,
    "seq": 94,
    "at": 1798885281,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798885433
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1325-kimari-ichimai.md",
+    "w1325-kimari-ichimai-wake-1.md",
+    "w1325-kimari-ichimai-wake-3.md"
+   ],
+   "hashiru": [],
+   "kamiSumi": [
     "w1325-kimari-ichimai.md"
    ],
-   "hashiru": [
+   "wake": {
+    "by": "nidaime",
+    "at": 1798885500,
+    "kami": [
+     "w1325-kimari-ichimai-wake-1.md",
+     "w1325-kimari-ichimai-wake-3.md"
+    ],
+    "moto": [
+     "w1325-kimari-ichimai.md"
+    ]
+   },
+   "wakeKai": [
     {
-     "kami": "w1325-kimari-ichimai.md",
      "by": "nidaime",
-     "at": 1798885433
+     "at": 1798885500,
+     "shu": "toru",
+     "kami": [
+      "w1325-kimari-ichimai-wake-1.md",
+      "w1325-kimari-ichimai-wake-3.md"
+     ],
+     "moto": [
+      "w1325-kimari-ichimai.md"
+     ]
     }
    ]
   }
@@ -2485,13 +2506,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798809762,
-   "ji": "yarenai",
-   "waku": "1290",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798809794,
    "ji": "toru",
@@ -3850,6 +3864,14 @@
    "waku": "1325",
    "by": "nidaime",
    "kami": "w1325-kimari-ichimai.md"
+  },
+  {
+   "at": 1798885500,
+   "ji": "wakeru",
+   "waku": "1325",
+   "by": "nidaime",
+   "n": 2,
+   "shu": "toru"
   }
  ],
  "hako": [],
