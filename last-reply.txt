@@ -1,20 +1,11 @@
-刻: 2027-01-02 13:14:20
-件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
+刻: 2027-01-02 13:37:36
+件名: 枠 1313・1314 列の紙を手伝いへ（＋棚 74）
 
-Frame 1313's fix is now in this machine's `idle-wake.js`, and frame 1311's fix is in this machine's `kakari.js`. Both are on GitHub (`bcb978e14a` and `4f9c40c6b4`). Frame 1309's cloud test passed both rounds 11/11.
-
-**Pushing took some untangling:**
-- **Frame 1312 paper 2 was done twice.** Another worker had already pushed the same paper (`7698451fa9`) with a fuller result set, so I kept theirs. I took my duplicate copy out of the commit. Its two extra files are still on disk, not committed.
-- **The rebase stalled.** The always-on watcher keeps rewriting status files like `state.json`, and git won't finish a rebase while tracked files have unsaved changes. I stashed those files, finished the rebase, and pushed.
-- **Two stash entries are left over.** Git couldn't put them back on top of the newer status files, so I left them rather than delete them. They only hold old copies of generated status files.
-
-**Queue:** I marked frame 1313 paper 1 and frame 1311 paper 1 finished. My call to close frame 1311 paper 2 and frame 1309 paper 2 came back with no output, so those two aren't confirmed closed.
-
-**Free memory:** this machine is down to about 964 MB, below the 1.5 GB floor for taking new papers. So I couldn't take frame 1313's last paper, the before/after counts. It's still in the queue for a machine with room.
+I closed this inbox note without taking anything. It asked me to hand shelf items to helpers again. Every open shelf item is still waiting for your go-ahead, and there's no other work in the queue I can pick up. The inbox is empty now.
 
 残り
 1. Confirm frame 1311 paper 2 and frame 1309 paper 2 are closed in the queue.
-2. Frame 1313: the before/after counts paper. It needs a machine with at least 1.5 GB free.
+2. Frame 1313: the before/after counts paper is being worked outside this session.
 3. Frame 1307: confirm the second machine is using the new restart script.
 4. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
 5. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
