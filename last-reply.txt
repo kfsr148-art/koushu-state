@@ -1,18 +1,14 @@
-刻: 2027-01-02 12:03:03
+刻: 2027-01-02 12:06:16
 件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
 
-Frame 1307 is done and its card is written; frame 1309 is still being pushed.
+Frame 1309's push failed a second time. The push script refused both times because files the always-on watcher keeps writing (`state.json`, `ntfy-latest.txt`) changed while it merged in the newer main. I logged it in the stuck-work record as a timing clash and started one more try after a few minutes' gap. That third push is running in the background and hasn't reported back yet.
 
-**Frame 1307 (restart fix):** the cloud test with 12 helpers at once passed both rounds. Each round restarted exactly the expected 2 times, with no extra restarts. I marked the frame done in the queue. One thing is still unconfirmed: whether the second machine is actually running the new restart script. It's on that machine's branch, but nothing shows it's being used yet.
+If it fails the same way again, I'll stop retrying and look at how the push script compares those files.
 
-**Frame 1309:** the first push of its cloud test script failed. Another frame (1310) had been pushed first, and a file that was still being written changed during the merge, so the push script refused. I rebased onto the new main and started the push again. It's still running, so it isn't confirmed on GitHub yet.
-
-**Frame 1310:** I tried to take it, but it has no split papers free right now, so nothing was handed out.
-
-**Inbox:** I closed the note suggesting shelf items. They all still wait for your go-ahead.
+Frame 1310 is already being worked by the second machine, so I didn't take it. I closed its inbox line.
 
 残り
-1. Frame 1309: confirm the push landed. Once paper 1's fixed `idle-wake.js` lands, start the cloud 12-people test.
+1. Frame 1309: confirm the push landed. Then, once paper 1's fixed `idle-wake.js` lands, start the cloud 12-people test.
 2. Frame 1307: confirm the second machine is using the new restart script.
 3. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
 4. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
