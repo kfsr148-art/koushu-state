@@ -9,7 +9,7 @@
 - 決め：「余計なもん足すなよ」。決まりの値は今の値のまま移す。仕事は32枚に均一に分け、中身が足りない小さい仕事だけ中身で割れる所まで
 
 ## する事
-1. 写し ~/.claude の kakari.js.bak-w1330 を取る
+1. （`~/.claude/job-stack.json` が在る台でする）写し ~/.claude の kakari.js.bak-w1330 を取る
 2. w1325 の kakari.js.diff（字の値を kimari('<鍵>', <今の値>) で包む）を当てる。kakari.MEM_MIN_MB は一代目の今の値 0 のまま
 3. 続けて w1327 の分け方の直しを当てる。枠 1324 で入った所と 2 で入った所は残す
 4. node --check、通らなければ写しから戻す。node ~/.claude/kakari.js mite <枠> --kami <紙> が動く事を見る
