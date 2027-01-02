@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-02T10:44:45+09:00",
-    "free_mb":  8521,
+    "t":  "2027-01-02T10:50:44+09:00",
+    "free_mb":  8645,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  3972,
     "paper":  null,
-    "last_skip":  "2027-01-02 10:44:42 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 10:50:41 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 10:44:36 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 10:44:41 gh list kekka done (exit 0)",
-                     "2027-01-02 10:44:42 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-02 10:44:42 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-02 10:44:42 gh read iki/yasumi-ni.json fell: exit 1, free 8521MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-02 10:50:39 gh list kekka begin (cut after 240 s)",
+                     "2027-01-02 10:50:40 gh list kekka done (exit 0)",
+                     "2027-01-02 10:50:41 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-02 10:50:41 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-02 10:50:42 gh read iki/yasumi-ni.json fell: exit 1, free 8645MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-7d",
@@ -19,13 +19,13 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  2,
-    "matsu":  29,
+    "matsu":  28,
     "omosa":  {
                   "stage":  "list",
                   "gap_s":  19,
                   "late_s":  null,
-                  "last_run_wall_s":  569,
-                  "last_run_sw_s":  569
+                  "last_run_wall_s":  308,
+                  "last_run_sw_s":  308
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2412,
-    "lap":  "mem=360 loop=377 tail=501 lock=501 log=523 rc=2412",
+    "ms":  2251,
+    "lap":  "mem=270 loop=284 tail=400 lock=401 log=420 rc=2251",
     "win_busy":  false,
     "win_at":  1798853825,
     "yasumi":  false,
@@ -46,11 +46,11 @@
     "floor":  {
                   "floor":  12,
                   "run":  1,
-                  "m":  29
+                  "m":  28
               },
     "mita":  {
-                 "ichi":  1798854222,
-                 "san":  1798852212
+                 "ichi":  1798854601,
+                 "san":  1798854012
              },
     "kami_matsu":  {
                        "2021-jou-tsuzuki.md":  {
@@ -72,22 +72,22 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T10:35:57",
-                    "ms":  166903,
+                    "at":  "2027-01-02T10:50:36",
+                    "ms":  10442,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
                                  "saikaku":  3,
                                  "akashi":  12,
                                  "kimari":  4,
-                                 "nokori":  23
+                                 "nokori":  24
                              },
                     "shirase":  [
-                                    "01-02 06:02 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：返り無し 11・窓 640）",
                                     "01-02 07:32 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：返り無し 11・窓 640）",
                                     "01-02 08:38 nokori 作業場の残り 665 件（前 25 件・新しく 640 件：窓 640）",
                                     "01-02 08:53 akashi kake=nani",
-                                    "01-02 09:53 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：返り無し 11・窓 640）"
+                                    "01-02 09:53 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：返り無し 11・窓 640）",
+                                    "01-02 10:50 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：返り無し 11・窓 640）"
                                 ]
                 }
 }
