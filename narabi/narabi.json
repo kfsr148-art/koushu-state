@@ -2258,20 +2258,41 @@
    "sys": 0,
    "seq": 89,
    "at": 1798875065,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798875188
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1320-okuri-ire2.md",
+    "w1320-okuri-ire2-wake-1.md",
+    "w1320-okuri-ire2-wake-2.md"
+   ],
+   "hashiru": [],
+   "kamiSumi": [
     "w1320-okuri-ire2.md"
    ],
-   "hashiru": [
+   "wake": {
+    "by": "nidaime",
+    "at": 1798875257,
+    "kami": [
+     "w1320-okuri-ire2-wake-1.md",
+     "w1320-okuri-ire2-wake-2.md"
+    ],
+    "moto": [
+     "w1320-okuri-ire2.md"
+    ]
+   },
+   "wakeKai": [
     {
-     "kami": "w1320-okuri-ire2.md",
      "by": "nidaime",
-     "at": 1798875188
+     "at": 1798875257,
+     "shu": "toru",
+     "kami": [
+      "w1320-okuri-ire2-wake-1.md",
+      "w1320-okuri-ire2-wake-2.md"
+     ],
+     "moto": [
+      "w1320-okuri-ire2.md"
+     ]
     }
    ]
   },
@@ -2329,12 +2350,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798807027,
-   "ji": "sumi",
-   "waku": "1287",
-   "by": "ichidai"
-  },
   {
    "at": 1798807111,
    "ji": "tochuu",
@@ -3687,6 +3702,14 @@
    "ji": "wakeru",
    "waku": "1321",
    "by": "ichidai",
+   "n": 2,
+   "shu": "toru"
+  },
+  {
+   "at": 1798875257,
+   "ji": "wakeru",
+   "waku": "1320",
+   "by": "nidaime",
    "n": 2,
    "shu": "toru"
   }
