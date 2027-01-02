@@ -1562,7 +1562,10 @@
    "sys": 0,
    "seq": 76,
    "at": 1798852670,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798856968
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -1682,20 +1685,13 @@
  ],
  "iki": {
   "ichidai": {
-   "at": 1798856916
+   "at": 1798856968
   },
   "nidaime": {
    "at": 1798856931
   }
  },
  "kiroku": [
-  {
-   "at": 1798779544,
-   "ji": "toru",
-   "waku": "1271",
-   "by": "nidaime",
-   "kami": "w1271-hako-narashi-tsuzuki-1.md"
-  },
   {
    "at": 1798780054,
    "ji": "dan",
@@ -3017,6 +3013,13 @@
    "waku": "1307",
    "by": "ichidai",
    "kami": "w1307-saiki-wake-wake-2.md"
+  },
+  {
+   "at": 1798856968,
+   "ji": "toru",
+   "waku": "1307",
+   "by": "ichidai",
+   "tsuzuki": 1
   }
  ],
  "hako": [],
