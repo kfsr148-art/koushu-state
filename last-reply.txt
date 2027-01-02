@@ -1,13 +1,15 @@
-刻: 2027-01-02 08:47:17
-件名: 枠 1301 パネルのわけの欄
+刻: 2027-01-02 09:05:52
+件名: 枠 1304・1305 下請け二本（パネルわけ分数／もう一台に入れる）
 
-Nothing is waiting right now.
+I've marked frames 1304 and 1305 as mine and handed each to its own helper; both are still running.
 
-- **Frame 1301** (the new "わけ" column on the panel) finished before the last conversation was cut: all 3 steps are done and its card was written at 08:40.
-- **Inbox**: I marked the "conversation was cut" line as done, so the inbox has no open items left.
-- **Queue**: no frames are waiting. The progress tool lists 2 deposits but also says there's nothing at the head to resume, so I didn't pick either up.
-- **Speed-up list** (`reports/w758.md`, practice 56): no items are marked not started (未着手), so there was nothing to take.
+- **1304:** changes the panel's "わけ" column to show papers in progress over the people that machine can run at once, in the form 1台目 3/4 and 2台目 4/12.
+- **1305:** installs the change from frame 1302 on this machine: every job taken gets split, and after 30 minutes with one person the rest goes back to the queue. It then re-runs the copy-queue tests.
 
-I'll start the next frame when it arrives from the bridge or the inbox.
+Before handing off I updated local main to the latest remote commit, which finished cleanly. I also marked the inbox line done and logged both frames in the job ledger.
 
-残り0件
+When the helpers report back I'll check their results, then commit and push them myself.
+
+残り
+1. Frame 1304: wait for the helper, check the result, commit and push
+2. Frame 1305: wait for the helper, check the result, commit and push
