@@ -4,11 +4,11 @@ subj: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 sNow: 見る枠を絞る (0/3)
 mikomi: 30分 開始 15:25 書いた 15:28 終わり 15:58
 omoteEnd: 15:58 (今の仕事 残り3段（始まり 15:25・見込み 30分（15:28 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 70.4分＝直近24時間の3枠の中央値）・見込みと実測の比 1.11（直近24時間 1組・参…)
-uraEnd: 16:08 (下請け 3本（1本 7.1分＝直近24時間 70本の中央値）・雲 0本)
+uraEnd: 16:10 (下請け 4本（1本 7.1分＝直近24時間 70本の中央値）・雲 0本)
 rl: s % sr  w 84%
 fable: 0% リセット 1/4 20:00（API 15:56）
 card: 01/02 16:01:45 🪟 届いた先の食い違い：合図と受領（1193分… / 🪟 届いた先の食い違い：合図と受領（1193分）
-ura: 下請け3本動作中（Shelf 121 chec…・Frame 1318 spl…・Frame 1319 spl…）／直近 16:00 Frame 1319 k… 終、16:00 Frame 1318 c… 終、15:38 棚 #121 突き合わせ 終／雲 走り0・直近 15:40 止まりの鈴 成功、15:40 通しの確…
-reply: 2027-01-02 16:02:18 棚 #121 済みの枠を記録と突き合わせる（下請け）
-replyBody: Both frames were split in two, as the queue requires. I took the first half of each and gave them to two new helpers, which are running now. - **1318, first half (helper 1):** it copies the before-fix
+ura: 下請け4本動作中（Shelf 121 chec…・Frame 1318 spl…・Frame 1319 spl…・Shelf 121 chec…）／直近 16:00 Frame 1319 k… 終、16:00 Frame 1318 c… 終、15:38 棚 #121 突き合わせ 終／雲 走り0・直近 15:40 止まり…
+reply: 2027-01-02 16:03:29 棚 #121 済みの枠を記録と突き合わせる（下請け）
+replyBody: Three helpers are running now, and I'm waiting for them to report. - **Frame 1318, first half (helper 1):** the secret-text check on push-mine.ps1 and putting it in place. - **Frame 1319, first half (
 wait: 0
