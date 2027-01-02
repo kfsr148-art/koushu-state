@@ -1,11 +1,12 @@
-刻: 2027-01-02 14:06:00
-件名: 棚 #130・#131・#132 がもう済んでいるかの確かめ（列の次・下請け3本）
+刻: 2027-01-02 14:17:55
+件名: 枠 1314 分け1 押し直し（hataraki-1 が走っている）
 
-I checked the open shelf issues for something to hand to another helper, and there's nothing I can start.
+I fixed the panel warning that said "stopped but still working". The panel was right that work is going on, since helper 1 is still running in the background. What was stale was its subject line, which still showed "shelf #130–#132".
 
-- **Why:** I read #104, #105, #107 and #111–#119. Every one says not to run it until you say "やる". The list also mentions 8 more numbers I didn't read, so I didn't check whether they say the same.
-- **Inbox:** the "wake the next item" line is marked done, and nothing is left in the inbox.
+- **Fix:** I registered frame 1314, paper 1 in the ledger with `frame-in`. The panel now shows "枠 1314 分け1 押し直し（hataraki-1 が走っている）" (helper 1 running), with about 51 minutes left.
+- **Inbox:** the line is marked done, and nothing is left.
+- **Left for later:** the work note's frame line still carries three old stamps from 12-29. I'll reset it to the current frame before writing the card.
 
 Remaining: 2
-1. Frame 1314, paper 1 (changing `push-mine.ps1` so a refused push pulls, resends and marks the queue). Helper 1 is still running it; once its report arrives I'll check it, then commit and push.
-2. Frame 1314, paper 2 (sending the change to the other machine, plus running the 12-at-once check twice in the cloud). This waits until paper 1 is done.
+1. Frame 1314, paper 1: helper 1 is still running it. When its report comes in, I'll check it, then commit and push.
+2. Frame 1314, paper 2: this waits until paper 1 is done.
