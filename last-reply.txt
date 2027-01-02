@@ -1,14 +1,9 @@
-刻: 2027-01-02 10:47:37
+刻: 2027-01-02 10:59:37
 件名: 枠 1308 分け2 控えの預けの直し（下請け）
 
-I didn't hand out any shelf items, because every open one is on hold until you say to run it.
+The panel says "working" (作業中) because a helper really is still running, so nothing needed fixing and I changed nothing.
 
-The inbox note asked me to give helpers open shelf items from `koushu-ops` that don't overlap running work. I checked all of them:
-
-- **All open shelf items are marked as proposals (the 棚-案 label), with none left over.**
-- **#74, #75 and #104 are the ones I read in full.** On #74, a comment from frame 964 says not to run it until you say "やる".
-
-I closed that inbox line. The frame 1308 paper-2 helper (the backup fix) is still running.
+The note said the main window had been idle for 10 minutes while the panel still showed "working". The panel's state file (`state.json`) shows one helper running: the frame 1308 paper-2 backup fix, started at 10:33. It also shows the ledger waiting on the "check the results" step, so the "working" status is correct. I closed that inbox line.
 
 残り
 1. Frame 1308 paper 2: get the helper's report, check it, commit and push.
