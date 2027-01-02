@@ -1740,10 +1740,7 @@
    "sys": 0,
    "seq": 79,
    "at": 1798857851,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798859106
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -1753,13 +1750,7 @@
     "w1310-korekara-michi-wake-2-tsuzuki-1.md",
     "w1310-korekara-michi-wake-2-tsuzuki-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1310-korekara-michi-wake-2-tsuzuki-2.md",
-     "by": "nidaime",
-     "at": 1798859106
-    }
-   ],
+   "hashiru": [],
    "kamiSumi": [
     "w1310-korekara-michi.md",
     "w1310-korekara-michi-wake-1.md",
@@ -1792,14 +1783,18 @@
     }
    ],
    "wakeTochuu": {
-    "w1310-korekara-michi-wake-2": 2
+    "w1310-korekara-michi-wake-2": 3
    },
    "tochuu": {
-    "n": 2,
-    "at": 1798859000,
+    "n": 3,
+    "at": 1798859163,
     "by": "nidaime",
-    "kami": "w1310-korekara-michi-wake-2-tsuzuki-2.md",
-    "kawari": "w1310-korekara-michi-wake-2-tsuzuki-1.md"
+    "kami": "w1310-korekara-michi-wake-2-tsuzuki-3.md"
+   },
+   "temachi": {
+    "at": 1798859163,
+    "why": "3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）",
+    "kami": "temachi/w1310-korekara-michi-wake-2-tsuzuki-3.md"
    }
   }
  ],
@@ -1812,20 +1807,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798781431,
-   "ji": "tochuu",
-   "waku": "1272",
-   "by": "nidaime",
-   "n": 3
-  },
-  {
-   "at": 1798781431,
-   "ji": "temachi",
-   "waku": "1272",
-   "by": "nidaime",
-   "n": 3
-  },
   {
    "at": 1798781452,
    "ji": "toru",
@@ -3142,6 +3123,20 @@
    "by": "nidaime",
    "tsuzuki": 1,
    "kami": "w1310-korekara-michi-wake-2-tsuzuki-2.md"
+  },
+  {
+   "at": 1798859163,
+   "ji": "tochuu",
+   "waku": "1310",
+   "by": "nidaime",
+   "n": 3
+  },
+  {
+   "at": 1798859163,
+   "ji": "temachi",
+   "waku": "1310",
+   "by": "nidaime",
+   "n": 3
   }
  ],
  "hako": [],
