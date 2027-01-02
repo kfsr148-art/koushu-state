@@ -1,15 +1,14 @@
-刻: 2027-01-02 15:23:30
-件名: 枠 1316 雲で測る（紙を三枚に分けて列へ戻した）
+刻: 2027-01-02 15:29:12
+件名: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 
-Stopped (VAIO ~15:20). None of the three inbox items left anything to start, so they're all marked done.
+Stopped (VAIO ~15:27). The watcher asked again (15:25) for open shelf items to go to helpers, and I didn't pass any on. I marked its inbox line done.
 
-1. **Frame 1316:** `kakari.js toru-na` found no paper of that frame free for this machine to take (`wakeAkiNashi`). I didn't start any helper.
-2. **Frame 1317:** the other machine (nidaime) already has it. Nothing to hand off.
-3. **Open shelf items (#104, #105, #107, #111 and the rest):** I checked four, and all are only proposals or marked "on hold". The rest of the list is proposals from the dig-out runs. Under rule 47 the shelf only gets what you put there, and rule 61 says dig-out items run only when you press the button. So I didn't give any of them to a helper.
+- **Why not:** #104 says in its body that it waits until you say "do it". The items the watcher keeps naming (#104, #105, #107, #111 and the rest) are all proposals or marked "on hold".
+- **Logged:** I recorded the mismatch in tomari. Changing the watcher's rule (from frame 1001) so it stops suggesting proposals needs your word. Until then it will likely keep asking about every 10 minutes, and I'll keep saying no.
 
-Frame 1314 still needs your answer from my last message: should the test copy's pushes go through `push-mine.ps1 -Repo <copy>`, run in the cloud, or not be measured? It's also listed in `oita-ichiran.md`.
-
-Remaining: 3 (all for frame 1314)
-1. Part 1's numbers on what reached origin, and the done marks (needs your answer).
-2. The 1-hour and 2-hour fast-forward runs (needs the same answer).
+Remaining: 3 (all for frame 1314, waiting on you)
+1. Part 1's numbers on what reached origin, and the done marks.
+2. The 1-hour and 2-hour fast-forward runs.
 3. Part 2 (starts after part 1 is finished).
+
+One answer covers items 1 and 2: should the test copy's pushes go through `push-mine.ps1 -Repo <copy>`, run in the cloud, or not be measured at all?
