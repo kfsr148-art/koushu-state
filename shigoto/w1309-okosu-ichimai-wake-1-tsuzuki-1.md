@@ -41,7 +41,7 @@
 
 ## する事
 1. 先に控えを、~/.claude/idle-wake.js の隣に idle-wake.js.w1309-mae の名で写す。（決：「測らないとダメだ」）
-2. retsuToreru の中で、x.wake の枠だけ、`K.wakeAki(x)`（誰も走らせていない紙の名）を一枚ずつ `K.yareruMiru(st, cache, x, who, <紙の名>)` で見て、一枚でも ok なら取れる枠に数える。分けていない枠は今のまま。ほかは足さない（「余計なもん足すなよ」）。（言：「2が余ってるのに使えてないっていう。」）
+2. `~/.claude/job-stack.json` が在る台の idle-wake.js の retsuToreru の中で、x.wake の枠だけ、`K.wakeAki(x)`（誰も走らせていない紙の名）を一枚ずつ `K.yareruMiru(st, cache, x, who, <紙の名>)` で見て、一枚でも ok なら取れる枠に数える。分けていない枠は今のまま。ほかは足さない（「余計なもん足すなよ」）。（言：「2が余ってるのに使えてないっていう。」）
 3. `node --check ~/.claude/idle-wake.js` を通す。通らなければ控えへ戻す。（決：「測らないとダメだ」）
 4. 写しの列（KAKARI_STORE に写しの置き場・IW_RETSU は使わない・本物の列・ntfy・push・claude -p を作り値から叩かない）で、分けた枠に「この台でやれない紙」を一枚と「やれる紙」を一枚以上混ぜ、30分・1時間・2時間と刻を進めて早回しする。直す前（控え）と後で、分けた紙が取れるのに誰にも取られずに残った分を同じ数え方で数え、koushu-handan の w1309-okosu-ichimai/ に試しの台本と結果（kekka-1.md）を置く。（決：「測らないとダメだ」）
 
