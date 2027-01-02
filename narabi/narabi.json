@@ -1508,7 +1508,10 @@
    "sys": 0,
    "seq": 73,
    "at": 1798848079,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798848120
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -1538,13 +1541,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798775276,
-   "ji": "yarenai",
-   "waku": "1263",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798775282,
    "ji": "yarenai",
@@ -2868,6 +2864,12 @@
    "ji": "sumi",
    "waku": "1302",
    "by": "nidaime"
+  },
+  {
+   "at": 1798848120,
+   "ji": "toru",
+   "waku": "1304",
+   "by": "ichidai"
   }
  ],
  "hako": [],
