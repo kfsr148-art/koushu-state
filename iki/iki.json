@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-02T15:19:53+09:00",
-    "free_mb":  8031,
+    "t":  "2027-01-02T15:24:56+09:00",
+    "free_mb":  8040,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  660,
     "paper":  null,
-    "last_skip":  "2027-01-02 15:19:23 [s1] claude wait: cut after 905 s (2 x usual 452 s) only if the output stops, run end at 3931 s",
+    "last_skip":  "2027-01-02 15:24:52 gh list shigoto begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 15:19:22 [s1] w2014 jou w1317-junban.md: 古い錠 1 件（外していない）：共通 index.lock 2027-01-01T00:55:26Z 持ち主無し",
-                     "2027-01-02 15:19:22 [s1] guard words seen, not refused (Onaji, w1166) w1317-junban.md hit=\\bpush \\bstable\\b",
-                     "2027-01-02 15:19:22 [s1] claude tools: mcp off, claude.ai skills off",
-                     "2027-01-02 15:19:23 [s1] claude wait: cut after 905 s (2 x usual 452 s) only if the output stops, run end at 3931 s",
-                     "2027-01-02 15:19:48 pool: kakari nobasu (alive stamp, 1 running) iki 1798870739"
+                     "2027-01-02 15:23:17 pool: worker 2 found no paper: no new worker until the lists are read again",
+                     "2027-01-02 15:24:50 pool: kakari nobasu (alive stamp, 1 running) iki 1798871089",
+                     "2027-01-02 15:24:51 gh tree nidaime (for shigoto) begin (cut after 240 s)",
+                     "2027-01-02 15:24:52 gh tree nidaime (for shigoto) done (exit 0)",
+                     "2027-01-02 15:24:52 gh list shigoto begin (cut after 240 s)"
                  ],
     "rc":  {
                "name":  "taba-43",
@@ -24,8 +24,8 @@
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  13,
-                  "last_run_sw_s":  13
+                  "last_run_wall_s":  16,
+                  "last_run_sw_s":  16
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3858,
-    "lap":  "mem=571 loop=631 tail=857 lock=864 log=905 rc=3858",
+    "ms":  4007,
+    "lap":  "mem=670 loop=734 tail=912 lock=919 log=961 rc=4007",
     "win_busy":  true,
-    "win_at":  1798870792,
+    "win_at":  1798871054,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
@@ -49,8 +49,8 @@
                   "m":  43
               },
     "mita":  {
-                 "ichi":  1798870720,
-                 "san":  1798868412
+                 "ichi":  1798871033,
+                 "san":  1798870212
              },
     "kami_matsu":  {
                        "2021-jou-tsuzuki.md":  {
