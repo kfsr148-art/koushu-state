@@ -1,14 +1,11 @@
-刻: 2027-01-02 13:57:44
-件名: 枠 1313・1314 列の紙を手伝いへ（＋棚 74）
+刻: 2027-01-02 14:06:00
+件名: 棚 #130・#131・#132 がもう済んでいるかの確かめ（列の次・下請け3本）
 
-I've handed the first of frame 1314's two papers to helper 1, and it's running in the background now. Nothing is finished yet.
+I checked the open shelf issues for something to hand to another helper, and there's nothing I can start.
 
-- **What it's doing:** it's changing `~/.claude/push-mine.ps1`. When a push is refused because two pushes overlap, this machine should pull the changes back in itself, resend, and mark the paper as done in the queue.
-- **Testing:** it saves a copy of the old script first. Then it runs a fast-forward test on a copy at 30 minutes, 1 hour and 2 hours. It compares before and after on two counts: refused pushes, and how many minutes it takes for the "done" mark to appear.
-- **What it won't touch:** commit and push are left to me, and it won't change settings, hooks, permissions or the stable tag.
-- **Inbox:** all 3 lines are processed (0 left). The "wake the next item" line from 13:51 was written before I started the helper, so I closed it as already covered.
-- **Leftover command:** I stopped a file search I'd started myself that hit its time limit.
+- **Why:** I read #104, #105, #107 and #111–#119. Every one says not to run it until you say "やる". The list also mentions 8 more numbers I didn't read, so I didn't check whether they say the same.
+- **Inbox:** the "wake the next item" line is marked done, and nothing is left in the inbox.
 
 Remaining: 2
-1. Frame 1314, paper 1 (helper 1 is on it). When its report comes in, I'll check it, then commit and push.
-2. Frame 1314, paper 2: the test that sends the before and after changes to the other machine, and running the 12-at-once check twice in the cloud. This waits until paper 1 is done.
+1. Frame 1314, paper 1 (changing `push-mine.ps1` so a refused push pulls, resends and marks the queue). Helper 1 is still running it; once its report arrives I'll check it, then commit and push.
+2. Frame 1314, paper 2 (sending the change to the other machine, plus running the 12-at-once check twice in the cloud). This waits until paper 1 is done.
