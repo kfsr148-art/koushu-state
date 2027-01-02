@@ -1,12 +1,21 @@
-刻: 2027-01-02 11:36:54
+刻: 2027-01-02 11:40:49
 件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
 
-I closed the inbox note saying frame 1307 paper 1 had finished. I'd already read and recorded its findings on the four overnight restarts. The inbox is now empty.
+Frame 1309 is with a helper now, and frame 1307's helper is still working. I'll commit and push each one as it reports back.
 
-The helper fixing the restart script for paper 2 is still working. I'll take it from there when it reports back.
+**What 1309 fixes:** when a job is split into papers, one paper that can't be done here keeps this machine from taking any of the others. That's because `idle-wake.js` checks the whole job at once instead of paper by paper. For example, frame 1307 sat in the queue from 10:23 to 11:19 with no one taking it. You put it as "2が余ってるのに使えてないっていう."
+
+**What the helper does:**
+- Changes the check to look at each paper no one is running. If even one can be done here, the job counts as takeable.
+- Keeps a backup of `idle-wake.js` before changing it.
+- Tests on a copy of the queue at 30 minutes, 1 hour and 2 hours, counting papers left untaken before and after.
+- Builds the 12-helpers-at-once test for the cloud only, since it fails on this machine.
+
+**Overlap check:** frame 1307's helper edits the restart script, not `idle-wake.js`, so the two don't touch the same files. I closed the inbox line.
 
 残り
 1. Frame 1307 paper 2: get the helper's report, then commit and push. Push the new script to the second machine's branch and start the cloud 12-people test.
-2. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
-3. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
-4. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
+2. Frame 1309: get the helper's report, then commit and push and start the cloud 12-people test.
+3. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
+4. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
+5. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
