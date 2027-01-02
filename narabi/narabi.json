@@ -1606,7 +1606,10 @@
    "sys": 0,
    "seq": 77,
    "at": 1798852994,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798853068
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -1616,20 +1619,13 @@
  ],
  "iki": {
   "ichidai": {
-   "at": 1798852871
+   "at": 1798853062
   },
   "nidaime": {
    "at": 1798847571
   }
  },
  "kiroku": [
-  {
-   "at": 1798777982,
-   "ji": "tochuu",
-   "waku": "1268",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798778084,
    "ji": "toru",
@@ -2949,6 +2945,12 @@
    "by": "ichidai",
    "n": 2,
    "shu": "toru"
+  },
+  {
+   "at": 1798853068,
+   "ji": "toru",
+   "waku": "1308",
+   "by": "ichidai"
   }
  ],
  "hako": [],
