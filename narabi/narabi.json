@@ -2437,20 +2437,15 @@
    "sys": 0,
    "seq": 93,
    "at": 1798884465,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798886503
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1324-sumi-akashi.md"
-   ],
-   "yarenai": {
-    "nidaime": {
-     "nai": [
-      "~/.claude/orders-open.tsv"
-     ],
-     "at": 1798886421
-    }
-   }
+   ]
   },
   {
    "waku": "1325",
@@ -2506,20 +2501,13 @@
  ],
  "iki": {
   "ichidai": {
-   "at": 1798880568
+   "at": 1798886500
   },
   "nidaime": {
    "at": 1798886417
   }
  },
  "kiroku": [
-  {
-   "at": 1798814355,
-   "ji": "yarenai",
-   "waku": "1177",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798814517,
    "ji": "toru",
@@ -3883,6 +3871,12 @@
    "ji": "sumi",
    "waku": "1325",
    "by": "nidaime"
+  },
+  {
+   "at": 1798886503,
+   "ji": "toru",
+   "waku": "1324",
+   "by": "ichidai"
   }
  ],
  "hako": [],
