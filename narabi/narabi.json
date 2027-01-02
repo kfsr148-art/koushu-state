@@ -2157,14 +2157,42 @@
    "sys": 0,
    "seq": 87,
    "at": 1798872382,
-   "taken": {
-    "by": "ichidai",
-    "at": 1798872997
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1318-kumo-nokori.md",
+    "w1318-kumo-nokori-wake-1.md",
+    "w1318-kumo-nokori-wake-2.md"
+   ],
+   "kamiSumi": [
     "w1318-kumo-nokori.md"
+   ],
+   "hashiru": [],
+   "wake": {
+    "by": "ichidai",
+    "at": 1798873228,
+    "kami": [
+     "w1318-kumo-nokori-wake-1.md",
+     "w1318-kumo-nokori-wake-2.md"
+    ],
+    "moto": [
+     "w1318-kumo-nokori.md"
+    ]
+   },
+   "wakeKai": [
+    {
+     "by": "ichidai",
+     "at": 1798873228,
+     "shu": "toru",
+     "kami": [
+      "w1318-kumo-nokori-wake-1.md",
+      "w1318-kumo-nokori-wake-2.md"
+     ],
+     "moto": [
+      "w1318-kumo-nokori.md"
+     ]
+    }
    ]
   },
   {
@@ -2193,12 +2221,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798806658,
-   "ji": "hako",
-   "waku": "1281",
-   "by": "ichidai"
-  },
   {
    "at": 1798806659,
    "ji": "toru",
@@ -3546,6 +3568,14 @@
    "ji": "toru",
    "waku": "1319",
    "by": "ichidai"
+  },
+  {
+   "at": 1798873228,
+   "ji": "wakeru",
+   "waku": "1318",
+   "by": "ichidai",
+   "n": 2,
+   "shu": "toru"
   }
  ],
  "hako": [],
