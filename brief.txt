@@ -4,11 +4,11 @@ subj: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 sNow: 見る枠を絞る (0/3)
 mikomi: 30分 開始 15:25 書いた 15:28 終わり 15:58
 omoteEnd: 15:58 (今の仕事 残り3段（始まり 15:25・見込み 30分（15:28 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 70.4分＝直近24時間の3枠の中央値）・見込みと実測の比 1.11（直近24時間 1組・参…)
-uraEnd: 15:38 (下請け 4本（1本 7.1分＝直近24時間 64本の中央値）・雲 1本（流れごと：通しの確かめ（枠 1074） 3.4分＝直近24時間 5本の中央値）)
+uraEnd: 15:42 (下請け 3本（1本 7.1分＝直近24時間 66本の中央値）・雲 1本（流れごと：通しの確かめ（枠 1074） 3.4分＝直近24時間 5本の中央値）)
 rl: s % sr  w 84%
 fable: 0% リセット 1/4 20:00（API 15:20）
-card: 01/02 15:32:53 🪟 届いた先の食い違い：合図と受領（1164分… / 🪟 届いた先の食い違い：合図と受領（1164分）
-ura: 下請け2本動作中（棚 #121 突き合わせ・w121 group A f…）／直近 15:35 w121 group C… 終、15:34 w121 group B… 終、15:24 枠 1316 の紙をこな… 終／雲 通しの確かめ（枠 1074） 走行中（15:32〜）・直近 15:32 公開の後の試し 成功、15:…
-reply: 2027-01-02 15:29:12 棚 #121 済みの枠を記録と突き合わせる（下請け）
-replyBody: Stopped (VAIO ~15:27). The watcher asked again (15:25) for open shelf items to go to helpers, and I didn't pass any on. I marked its inbox line done. - **Why not:** #104 says in its body that it waits
+card: 01/02 15:36:19 🪟 止まっとるかも：札が立たないまま裏で動いて… / 止まっとるかも：札が立たないまま裏で動いている仕事があります（claude -p が 1 本・状態は…
+ura: 下請け3本動作中（棚 #121 突き合わせ・w121 group A f…・Shelf 121 chec…）／直近 15:35 w121 group C… 終、15:34 w121 group B… 終、15:24 枠 1316 の紙をこな… 終／雲 通しの確かめ（枠 1074） 走行中（15:32〜）・直近 15:3…
+reply: 2027-01-02 15:36:18 棚 #121 済みの枠を記録と突き合わせる（下請け）
+replyBody: I handed the first part of shelf #121 to helper 1: checking whether frames marked done really are done. It's still running, and I'll pick it up when it reports back. - **What it's doing:** it takes th
 wait: 0
