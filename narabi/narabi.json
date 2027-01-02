@@ -2354,7 +2354,10 @@
    "sys": 0,
    "seq": 91,
    "at": 1798876868,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798877271
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -2367,12 +2370,12 @@
     {
      "kami": "w1322-okuri-tameshi2-wake-1.md",
      "by": "nidaime",
-     "at": 1798877110
+     "at": 1798877271
     },
     {
      "kami": "w1322-okuri-tameshi2-wake-2.md",
      "by": "nidaime",
-     "at": 1798877174
+     "at": 1798877271
     }
    ],
    "kamiSumi": [
@@ -2422,13 +2425,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798808047,
-   "ji": "dan",
-   "waku": "1177",
-   "kara": 0,
-   "made": -1
-  },
   {
    "at": 1798808047,
    "ji": "dan",
@@ -3786,6 +3782,14 @@
    "waku": "1322",
    "by": "nidaime",
    "kami": "w1322-okuri-tameshi2-wake-2.md"
+  },
+  {
+   "at": 1798877271,
+   "ji": "toru",
+   "waku": "1322",
+   "by": "nidaime",
+   "tsuzuki": 1,
+   "kami": "w1322-okuri-tameshi2-wake-1.md"
   }
  ],
  "hako": [],
