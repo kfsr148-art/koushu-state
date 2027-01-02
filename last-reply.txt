@@ -1,13 +1,29 @@
-刻: 2027-01-02 12:23:22
+刻: 2027-01-02 12:28:52
 件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
 
-I closed that inbox note: it was for the first frame 1311 helper, which only split the job into two papers. Its report was already handled, and the inbox is empty now.
+Frame 1311's test results are pushed, and frame 1312 paper 2 is with a helper.
 
-The paper 2 helper, which runs the before-and-after counts on a copy of the queue, is still running.
+**Frame 1311 paper 2 (commit `f6ec74c7b8`):** the copy-queue tests at 30 minutes, 1 hour and 2 hours passed 6/6, and no paper was taken twice.
+
+| Papers left untaken | Before the fix | After the fix |
+|---|---|---|
+| Papers that name a file they'll create | 4 | 0 |
+| All papers (out of 24) | 8 | 4 |
+
+The 4 still left after the fix fall outside what this fix covers. 2 name a folder that doesn't exist, and 2 name a path that doesn't exist.
+
+**Problem for frame 1311 paper 1, the actual fix on this machine:** this machine's `kakari.js` has extra lines from frames 1182 and 1226. So it matches neither frame 1310's before-file nor its after-file, and the install script's dry run refused with STOP. Copying the after-file over it whole would delete those lines; only the difference should be applied. Paper 1 is being worked outside this session, so I put this warning in the commit message where that worker will see it.
+
+**Frame 1312 paper 2:** this is about the cat at the top of the panel. It switches to the pointing pose whenever cards are left, even when both machines are idle. You said that pose should mean work in progress. Paper 1 does the fix itself, in the panel files. My helper only counts:
+- How often the pointing cat appears while idle, before and after the fix.
+- Whether the cat matches each machine's state with 12 helpers at once.
+- Whether it stays the idle cat when the panel is reopened after 30 minutes, 1 hour and 2 hours.
+
+If paper 1's fix isn't in main yet, the helper gives the before count now and the after count later.
 
 残り
-1. Frame 1311 paper 2: get the helper's counts, then commit and push.
-2. Frame 1311 paper 1: confirm the fix lands in this machine's `kakari.js`.
+1. Frame 1312 paper 2: get the helper's counts, then commit and push.
+2. Frame 1311 paper 1: confirm the fix lands in this machine's `kakari.js` as a difference only, keeping the frame 1182 and 1226 lines.
 3. Frame 1309: once paper 1's fixed `idle-wake.js` lands, start the cloud 12-people test.
 4. Frame 1307: confirm the second machine is using the new restart script.
 5. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
