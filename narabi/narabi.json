@@ -1875,23 +1875,20 @@
     "by": "nidaime",
     "at": 1798860542
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798861338
+   },
    "bubun": [],
    "kami": [
     "w1312-neko.md",
     "w1312-neko-wake-1.md",
     "w1312-neko-wake-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1312-neko-wake-2.md",
-     "by": "nidaime",
-     "at": 1798860594
-    }
-   ],
+   "hashiru": [],
    "kamiSumi": [
     "w1312-neko.md",
-    "w1312-neko-wake-1.md"
+    "w1312-neko-wake-1.md",
+    "w1312-neko-wake-2.md"
    ],
    "wake": {
     "by": "nidaime",
@@ -1991,13 +1988,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798789308,
-   "ji": "yarenai",
-   "waku": "1278",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798790217,
    "ji": "yarenai",
@@ -3328,6 +3318,12 @@
    "waku": "1313",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798861338,
+   "ji": "sumi",
+   "waku": "1312",
+   "by": "nidaime"
   }
  ],
  "hako": [],
