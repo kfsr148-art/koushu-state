@@ -1,15 +1,20 @@
-刻: 2027-01-02 09:05:52
+刻: 2027-01-02 09:19:43
 件名: 枠 1304・1305 下請け二本（パネルわけ分数／もう一台に入れる）
 
-I've marked frames 1304 and 1305 as mine and handed each to its own helper; both are still running.
+Frame 1305 is committed and pushed (commit `37fb67dcc0`), but only part of it works, and frame 1304 is still with its helper.
 
-- **1304:** changes the panel's "わけ" column to show papers in progress over the people that machine can run at once, in the form 1台目 3/4 and 2台目 4/12.
-- **1305:** installs the change from frame 1302 on this machine: every job taken gets split, and after 30 minutes with one person the rest goes back to the queue. It then re-runs the copy-queue tests.
-
-Before handing off I updated local main to the latest remote commit, which finished cleanly. I also marked the inbox line done and logged both frames in the job ledger.
-
-When the helpers report back I'll check their results, then commit and push them myself.
+**Frame 1305: the change is on this machine, but only part of it took**
+- **Installed:** the frame 1302 change is now in `kakari.js` on this machine. A job that gets taken is always split, and after 30 minutes with one person the rest is split off and sent back to the queue. A backup of the old file was kept, a dry run now reports it as already installed, and the file passes the syntax check.
+- **Not done yet:** the paper says both machines should work this way, and this one doesn't fully. The rule text for the worker doesn't exist here (`nidaime-shigoto.ps1` is missing), so the provided install script stopped without writing anything. The helper made a new script that patches only `kakari.js`. Here, workers only see the split rule in the text `kakari.js` hands back when they take a job. The worker-rule sentence itself would have to go into `idle-wake.js`, which was outside what the helper was allowed to edit, so nobody touched it.
+- **Tests on a copy of the queue:**
+  - The 30-minute, 1-hour and 2-hour runs passed 24/24 each.
+  - Jobs held past 30 minutes dropped from 10 to 2, with a reason written for 7 of them.
+- **12-people-at-once test failed twice on this machine:** 3/7 and 2/7, with the same job taken twice 5 times and 3 times. The changed file that passed 7/7 on the second machine also fails here. The cause looks like this machine being too slow for the test's sped-up clock, but that isn't proven. I recorded it in the commit as a failure.
+- **Done in the queue:** I marked frame 1305 done.
+- **Inbox:** I closed the note listing open shelf items without taking any. Shelf items go in only when you ask, and nothing here asked.
 
 残り
-1. Frame 1304: wait for the helper, check the result, commit and push
-2. Frame 1305: wait for the helper, check the result, commit and push
+1. Frame 1304 (panel "わけ" column as 3/4 and 4/12): still with its helper. When it reports back I'll check the result, then commit and push.
+2. Frame 1305: the worker-rule sentence for this machine needs to go into `idle-wake.js`. It isn't written in yet.
+3. Frame 1305: re-run the 12-people-at-once test twice, on the second machine or in the cloud.
+4. Frame 1305: once the real queue has been running for a while, count again with `kazoe1302.js` to get the after numbers. The real queue before the change had 10 of the last 59 jobs held past 30 minutes.
