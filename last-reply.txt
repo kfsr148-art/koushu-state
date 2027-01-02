@@ -1,13 +1,18 @@
-刻: 2027-01-02 11:44:19
+刻: 2027-01-02 11:52:06
 件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
 
-The ledger is on "frame 1307 paper 2 fix report". That report hasn't come back yet, because the helper fixing the restart script is still working. So I'm leaving that step open rather than marking it done.
+The cloud test script for frame 1309 is committed as `637f61390d`. The push is still running in the background, so I haven't confirmed it reached GitHub yet.
 
-The frame 1309 paper 2 helper, building the cloud 12-people test, is also still running. Nothing else can be started right now.
+**The test script:** it runs 12 helpers at once on a copy of the queue. One paper in the split job can't be done here. It checks three things: every paper that can be done gets taken, no paper is taken twice, and all doable papers finish. In a small run here with 2 helpers:
+- With a copy of the fixed file, it passed 10/10.
+- With the current, unfixed `idle-wake.js`, it failed 7/10. In all 169 rounds, papers that could have been taken weren't, and 2 doable papers were left behind.
+
+**Why I haven't started the cloud run:** it needs the fixed `idle-wake.js` from frame 1309 paper 1, and that fix hasn't landed yet. That paper was taken outside this session, and neither its backup nor its fixed file exists yet. Without that file, the script just reports that the fixed file is missing and stops. So I'll start the cloud run once the fixed file is committed.
 
 残り
-1. Frame 1307 paper 2: get the helper's report, then commit and push. Push the new script to the second machine's branch and start the cloud 12-people test.
-2. Frame 1309 paper 2: get the helper's report, then commit and push and start the cloud 12-people test. This needs paper 1's fixed `idle-wake.js`.
-3. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
-4. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
-5. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
+1. Frame 1309: confirm the push went through. Once paper 1's fixed `idle-wake.js` lands, start the cloud 12-people test.
+2. Frame 1307: read the cloud 12-people test result (both rounds, pass or fail, extra restarts), then write the card.
+3. Frame 1307: confirm the second machine is actually using the new restart script.
+4. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
+5. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
+6. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
