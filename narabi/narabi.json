@@ -1606,14 +1606,45 @@
    "sys": 0,
    "seq": 77,
    "at": 1798852994,
-   "taken": {
-    "by": "ichidai",
-    "at": 1798853068
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1308-hikae-azuke.md",
+    "w1308-hikae-azuke-wake-1.md",
+    "w1308-hikae-azuke-wake-2.md",
+    "w1308-hikae-azuke-wake-3.md"
+   ],
+   "kamiSumi": [
     "w1308-hikae-azuke.md"
+   ],
+   "hashiru": [],
+   "wake": {
+    "by": "ichidai",
+    "at": 1798853189,
+    "kami": [
+     "w1308-hikae-azuke-wake-1.md",
+     "w1308-hikae-azuke-wake-2.md",
+     "w1308-hikae-azuke-wake-3.md"
+    ],
+    "moto": [
+     "w1308-hikae-azuke.md"
+    ]
+   },
+   "wakeKai": [
+    {
+     "by": "ichidai",
+     "at": 1798853189,
+     "shu": "toru",
+     "kami": [
+      "w1308-hikae-azuke-wake-1.md",
+      "w1308-hikae-azuke-wake-2.md",
+      "w1308-hikae-azuke-wake-3.md"
+     ],
+     "moto": [
+      "w1308-hikae-azuke.md"
+     ]
+    }
    ]
   }
  ],
@@ -1626,13 +1657,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798778084,
-   "ji": "toru",
-   "waku": "1268",
-   "by": "nidaime",
-   "kami": "w1268-ni-naosu-tsuzuki-1.md"
-  },
   {
    "at": 1798778210,
    "ji": "yarenai",
@@ -2951,6 +2975,14 @@
    "ji": "toru",
    "waku": "1308",
    "by": "ichidai"
+  },
+  {
+   "at": 1798853189,
+   "ji": "wakeru",
+   "waku": "1308",
+   "by": "ichidai",
+   "n": 3,
+   "shu": "toru"
   }
  ],
  "hako": [],
