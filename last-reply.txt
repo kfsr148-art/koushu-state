@@ -1,23 +1,11 @@
-刻: 2027-01-02 16:51:20
-件名: 棚 #121 済みの枠を記録と突き合わせる（下請け）
+刻: 2027-01-02 17:04:48
+件名: 見回り（枠 953）：起こし役の空回り 01-02 08:45〜09:01
 
-Frame 1321 is finished. Its cloud results are pushed (`94925d10bd..cb11fc99db`), push-mine marked the whole frame done in the queue, and I've cleared the cloud wait.
+終わり（VAIO 17:0x）。見回りの枠 953（起こし役の空回り）は調べて、直す所はありませんでした。
 
-With 12 copies working the queue at once, twice, after the fix no paper was taken before the one ahead of it was done:
+- **元**：雲待ちの台帳に t128-history の待ちが残っていました。走りの番号（runid）が無く、見込みの 08:20 を過ぎても消えていませんでした。そのため idle-wake が毎分「状態が取れない：起こす」と書き、08:45〜09:01 に12回、最後は 09:58 まで続きました。
+- **異変への出方**：09:49 の見回りで mimawari-red.json に書かれ、異変には出ていました。受信箱に入るのが 16:59 まで遅れたのは、門が閉じていたのと、一日の起こしの上限3回に当たっていたためです。
+- **今**：この待ちは 10:05 より後に台帳から消えています。mimawari-red.json も退けの台帳も空で、「出るべきなのに出ていない物」「済んだのに残る物」はありません。
+- **直していない所**：番号の無い待ちで毎分この行を書く idle-wake の動きは、枠の範囲の外なので変えていません。
 
-| | Before fix | After fix |
-|---|---|---|
-| Taken before the paper ahead was done | 62 | 0 |
-| Taken only after the paper ahead was done | 0 of 62 | 24 of 24 |
-| Jobs finished | 8 of 24 | 24 of 24 |
-| Jobs stuck waiting | 16 | 0 |
-
-No paper was ever taken twice, and no worker crashed, in either version. This agrees with the fast-forward tests from the first half.
-
-Frames 1318, 1319, 1320 and 1321 are now all done.
-
-Remaining: 2 (both shelf #121)
-1. Taking the done marks off 952, 961 and 951 (on the waiting list).
-2. The frames before 947 (not looked at yet).
-
-Should I take the done marks off frames 952, 961 and 951 by editing that column in `orders-open.tsv` by hand, or have a ledger command made for it?
+受信箱の行には [x] を付け、札を出しました。残り0件。
