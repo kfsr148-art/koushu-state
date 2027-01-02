@@ -1,11 +1,24 @@
-刻: 2027-01-02 10:59:37
-件名: 枠 1308 分け2 控えの預けの直し（下請け）
+刻: 2027-01-02 11:10:07
+件名: 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
 
-The panel says "working" (作業中) because a helper really is still running, so nothing needed fixing and I changed nothing.
+The backup from frame 1308 paper 3 is running for real now, and it hasn't pushed yet. The last successful push is still dated December 30.
 
-The note said the main window had been idle for 10 minutes while the panel still showed "working". The panel's state file (`state.json`) shows one helper running: the frame 1308 paper-2 backup fix, started at 10:33. It also shows the ledger waiting on the "check the results" step, so the "working" status is correct. I closed that inbox line.
+**The real backup run:** I started it by hand at 11:07:46, through its normal scheduled task. Here is what the fixed script has done so far, according to its log:
+- It set up a retry for 11:37 in case a restart cuts it off (that is the first try today).
+- It found one backup that was committed earlier but never pushed, and is folding it into today's backup.
+
+The "pick up changes" step has run 4½ minutes before, so I'm not watching it in a loop. I'll check whether it pushed when the helpers report back.
+
+**The other two papers went to helpers:**
+- **Paper 4:** builds the cloud test where 12 helpers keep writing files while the backup runs, done on two simulated days. It pushes only to a fake copy of the storage repo, never the real one. I'll start the cloud run myself when it's built.
+- **Paper 5:** read-only. It counts how long each backup took from start to push, before and after the fix. It also records today's real run. Tomorrow's 03:30 run is marked "not yet".
+
+**Inbox:** I logged these papers in the job ledger and closed the inbox lines.
 
 残り
-1. Frame 1308 paper 2: get the helper's report, check it, commit and push.
-2. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
-3. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
+1. Frame 1308 paper 3: confirm the real run pushed and the last-pushed date changed to today.
+2. Frame 1308 paper 4: get the helper's report, then start the cloud 12-people test twice.
+3. Frame 1308 paper 5: get the helper's counts; check the real 03:30 run on 1-3.
+4. Frame 1308: commit, push and write the card.
+5. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
+6. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
