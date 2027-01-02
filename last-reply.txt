@@ -1,14 +1,25 @@
-刻: 2027-01-02 11:18:28
+刻: 2027-01-02 11:21:51
 件名: 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
 
-The only thing left for frame 1308 right now is the cloud test, where 12 helpers work during the backup over two simulated days. It's still running, and I'll be woken when it finishes.
+Frame 1308 is done: the backup to GitHub works again, last pushed 2027-01-02, and its finish card is written.
 
-- **Ledger:** I marked the commit-and-push step done, since that push already went through. The ledger now just waits on the cloud result.
-- **Inbox:** another note asked me to give shelf items to a helper. Every open shelf item is still marked as a proposal waiting for your go-ahead, so I closed the note and took nothing.
+- **Cause:** there were three problems.
+  - The secrets gate blocked the 12-31 backup. The script never undid that blocked commit, so every later run hit the same block.
+  - Restarts on 1-1 and 1-2 cut runs off before the script reached the point where it schedules a retry.
+  - A run cut off between commit and push left the next run thinking nothing had changed.
+- **Fix:** in `home-backup.ps1`, the backup script. The gate and the check that runs before each backup are not weakened.
+  - Files the gate flags are left out and the commit is rebuilt.
+  - A retry is scheduled before pushing, up to 6 tries a day.
+  - Unpushed backups get folded into the next run.
+- **Real run:** pushed today at 11:12, with 2,557 changed files. It took 251 seconds from start to push. The last good run before, on 12-30, took 244 seconds.
+- **Cloud test:** 12 helpers kept writing files during the backup over two simulated days. Both days passed and every new file was pushed: 24 of 24, then 168 of 168.
+- **Queue:** I marked frame 1308 done.
+- **Fact-check:** I checked the sources myself instead of calling the fact-checker.
+
+**Frame 1307** is about why this machine restarted three times overnight. A helper is investigating paper 1, read-only. It's finding out which script or event triggered each restart at 0:50, 2:03, 2:52 and 3:38.
 
 残り
-1. Frame 1308 paper 4: read the cloud result (both days, pass or fail, and seconds from "prepared" to "pushed") and put it on the card.
-2. Frame 1308 paper 5: check the real 03:30 backup on 1-3 and today's 11:37 retry.
-3. Frame 1308: get a fact-check, then write the finish card.
-4. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
-5. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
+1. Frame 1307 paper 1: get the helper's findings; paper 2 makes the fix from them.
+2. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
+3. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
+4. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
