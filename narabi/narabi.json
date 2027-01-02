@@ -2000,18 +2000,14 @@
    "kami": [
     "w1314-okurinaosu.md",
     "w1314-okurinaosu-wake-1.md",
-    "w1314-okurinaosu-wake-2.md"
+    "w1314-okurinaosu-wake-2.md",
+    "w1314-okurinaosu-wake-2-tsuzuki-1.md"
    ],
    "kamiSumi": [
-    "w1314-okurinaosu.md"
+    "w1314-okurinaosu.md",
+    "w1314-okurinaosu-wake-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1314-okurinaosu-wake-2.md",
-     "by": "nidaime",
-     "at": 1798863931
-    }
-   ],
+   "hashiru": [],
    "wake": {
     "by": "ichidai",
     "at": 1798863801,
@@ -2036,7 +2032,17 @@
       "w1314-okurinaosu.md"
      ]
     }
-   ]
+   ],
+   "wakeTochuu": {
+    "w1314-okurinaosu-wake-2": 1
+   },
+   "tochuu": {
+    "n": 1,
+    "at": 1798864208,
+    "by": "nidaime",
+    "kami": "w1314-okurinaosu-wake-2-tsuzuki-1.md",
+    "kawari": "w1314-okurinaosu-wake-2.md"
+   }
   },
   {
    "waku": "1315",
@@ -2079,12 +2085,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798799732,
-   "ji": "sumi",
-   "waku": "1280",
-   "by": "nidaime"
-  },
   {
    "at": 1798800135,
    "ji": "yarenai",
@@ -3425,6 +3425,13 @@
    "waku": "1314",
    "by": "nidaime",
    "kami": "w1314-okurinaosu-wake-2.md"
+  },
+  {
+   "at": 1798864208,
+   "ji": "tochuu",
+   "waku": "1314",
+   "by": "nidaime",
+   "n": 1
   }
  ],
  "hako": [],
