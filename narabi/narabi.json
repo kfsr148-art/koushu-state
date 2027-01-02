@@ -2563,7 +2563,8 @@
     "w1326-juurokunin-wake-1.md",
     "w1326-juurokunin-wake-2.md",
     "w1326-juurokunin-wake-2-tsuzuki-1.md",
-    "w1326-juurokunin-wake-2-tsuzuki-2.md"
+    "w1326-juurokunin-wake-2-tsuzuki-2.md",
+    "w1326-juurokunin-wake-2-tsuzuki-3.md"
    ],
    "hashiru": [],
    "kamiSumi": [
@@ -2599,17 +2600,6 @@
    ],
    "wakeTochuu": {
     "w1326-juurokunin-wake-2": 3
-   },
-   "tochuu": {
-    "n": 3,
-    "at": 1798888344,
-    "by": "nidaime",
-    "kami": "w1326-juurokunin-wake-2-tsuzuki-3.md"
-   },
-   "temachi": {
-    "at": 1798888344,
-    "why": "3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）",
-    "kami": "temachi/w1326-juurokunin-wake-2-tsuzuki-3.md"
    }
   },
   {
@@ -2631,7 +2621,8 @@
     "w1327-juuroku-wake-wake-3.md",
     "w1327-juuroku-wake-wake-4.md",
     "w1327-juuroku-wake-wake-5.md",
-    "w1327-juuroku-wake-wake-1-tsuzuki-1.md"
+    "w1327-juuroku-wake-wake-1-tsuzuki-1.md",
+    "w1327-juuroku-wake-wake-6.md"
    ],
    "hashiru": [
     {
@@ -2713,33 +2704,36 @@
    "sys": 0,
    "seq": 97,
    "at": 1798888083,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798888319
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1328-wake-kazu.md",
+    "w1328-wake-kazu-tsuzuki-1.md",
+    "w1328-wake-kazu-wake-1.md",
+    "w1328-wake-kazu-wake-29.md"
+   ],
+   "hashiru": [],
+   "kamiSumi": [
+    "w1328-wake-kazu.md",
     "w1328-wake-kazu-tsuzuki-1.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1328-wake-kazu-wake-3.md",
-     "by": "nidaime",
-     "at": 1798888568
-    }
-   ],
-   "tochuu": {
-    "n": 1,
-    "at": 1798888610,
-    "by": "nidaime",
-    "kami": "w1328-wake-kazu-tsuzuki-1.md",
-    "kawari": "w1328-wake-kazu.md"
+   "ato": {
+    "w1328-wake-kazu-wake-29.md": [
+     "w1328-wake-kazu-wake-1.md"
+    ]
    },
-   "kamiSumi": [
-    "w1328-wake-kazu.md"
-   ]
+   "wake": {
+    "by": "nidaime",
+    "at": 1798888726,
+    "kami": [
+     "w1328-wake-kazu-wake-1.md",
+     "w1328-wake-kazu-wake-29.md"
+    ],
+    "moto": [
+     "w1328-wake-kazu.md"
+    ]
+   }
   }
  ],
  "iki": {
