@@ -2720,7 +2720,9 @@
    "seq": 97,
    "at": 1798888083,
    "taken": null,
-   "sumi": null,
+   "sumi": {
+    "at": 1798893163
+   },
    "bubun": [],
    "kami": [
     "w1328-wake-kazu.md",
@@ -2730,19 +2732,14 @@
     "w1328-wake-kazu-wake-30.md",
     "w1328-wake-kazu-wake-30-tsuzuki-1.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1328-wake-kazu-wake-30-tsuzuki-1.md",
-     "by": "nidaime",
-     "at": 1798893003
-    }
-   ],
+   "hashiru": [],
    "kamiSumi": [
     "w1328-wake-kazu.md",
     "w1328-wake-kazu-tsuzuki-1.md",
     "w1328-wake-kazu-wake-1.md",
     "w1328-wake-kazu-wake-29.md",
-    "w1328-wake-kazu-wake-30.md"
+    "w1328-wake-kazu-wake-30.md",
+    "w1328-wake-kazu-wake-30-tsuzuki-1.md"
    ],
    "ato": {
     "w1328-wake-kazu-wake-29.md": [
@@ -2772,7 +2769,7 @@
     "w1328-wake-kazu-wake-30": 1
    },
    "tochuu": {
-    "n": 1,
+    "n": 0,
     "at": 1798892900,
     "by": "nidaime",
     "kami": "w1328-wake-kazu-wake-30-tsuzuki-1.md",
@@ -2875,14 +2872,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798858198,
-   "ji": "toru",
-   "waku": "1310",
-   "by": "nidaime",
-   "tsuzuki": 1,
-   "kami": "w1310-korekara-michi-wake-1.md"
-  },
   {
    "at": 1798858216,
    "ji": "kamiSumi",
@@ -4289,6 +4278,12 @@
    "waku": "1328",
    "by": "nidaime",
    "kami": "w1328-wake-kazu-wake-30-tsuzuki-1.md"
+  },
+  {
+   "at": 1798893163,
+   "ji": "sumi",
+   "waku": "1328",
+   "by": "nidaime"
   }
  ],
  "hako": [],
