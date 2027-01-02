@@ -1,31 +1,31 @@
 {
-    "t":  "2027-01-02T19:50:39+09:00",
-    "free_mb":  8359,
+    "t":  "2027-01-02T19:56:07+09:00",
+    "free_mb":  7753,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2204,
     "paper":  null,
-    "last_skip":  "2027-01-02 19:50:34 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 19:55:35 [s1] claude wait: cut after 899 s (2 x usual 449 s) only if the output stops, run end at 3933 s",
     "log_tail":  [
-                     "2027-01-02 19:50:31 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 19:50:33 gh list kekka done (exit 0)",
-                     "2027-01-02 19:50:34 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-02 19:50:34 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-02 19:50:34 gh read iki/yasumi-ni.json fell: exit 1, free 8358MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-02 19:55:34 [s1] w2014 jou w1326-juurokunin-wake-2.md: 古い錠 1 件（外していない）：共通 index.lock 2027-01-01T00:55:26Z 持ち主無し",
+                     "2027-01-02 19:55:34 [s1] guard words seen, not refused (Onaji, w1166) w1326-juurokunin-wake-2.md hit=\\bpush \\bstable\\b",
+                     "2027-01-02 19:55:34 [s1] claude tools: mcp off, claude.ai skills off",
+                     "2027-01-02 19:55:35 [s1] claude wait: cut after 899 s (2 x usual 449 s) only if the output stops, run end at 3933 s",
+                     "2027-01-02 19:55:58 pool: kakari nobasu (alive stamp, 2 running) iki 1798887317"
                  ],
     "rc":  {
                "name":  "taba-18",
                "pid":  7840,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  2,
-    "matsu":  55,
+    "claude_n":  4,
+    "matsu":  57,
     "omosa":  {
-                  "stage":  "list",
-                  "gap_s":  11,
+                  "stage":  "naka",
+                  "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  19,
-                  "last_run_sw_s":  19
+                  "last_run_wall_s":  160,
+                  "last_run_sw_s":  160
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,21 +35,21 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4583,
-    "lap":  "mem=500 loop=530 tail=741 lock=742 log=763 rc=4583",
-    "win_busy":  false,
-    "win_at":  1798885295,
+    "ms":  6307,
+    "lap":  "mem=936 loop=1010 tail=1230 lock=1239 log=1325 rc=6307",
+    "win_busy":  true,
+    "win_at":  1798887354,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is this run (called at the head, nothing taken yet)"
+                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)"
                  },
     "floor":  {
                   "floor":  12,
                   "run":  2,
-                  "m":  55
+                  "m":  57
               },
     "mita":  {
-                 "ichi":  1798886995,
+                 "ichi":  1798887272,
                  "san":  1798886712
              },
     "kami_matsu":  {
@@ -72,8 +72,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T19:39:16",
-                    "ms":  22273,
+                    "at":  "2027-01-02T19:50:46",
+                    "ms":  20937,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
