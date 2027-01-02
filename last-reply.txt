@@ -1,17 +1,15 @@
-刻: 2027-01-02 16:03:29
+刻: 2027-01-02 16:08:28
 件名: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 
-Three helpers are running now, and I'm waiting for them to report.
+I committed the first halves of frames 1318 and 1319. The push through push-mine is still running in the background, and I'll check how it ends when it finishes.
 
-- **Frame 1318, first half (helper 1):** the secret-text check on push-mine.ps1 and putting it in place.
-- **Frame 1319, first half (helper 2):** applying frame 1317's fix to this machine's `kakari.js`.
-- **Shelf #121, steps 1–2 (helper 3):** the other worker's helper stopped at 15:38 when its session went away, and it left nothing in `reports/w121.md`. So I started the first 10 frames (950–957, 961, 962) over. This time the helper saves its file as it goes, so nothing is lost if it stops.
-
-I've also marked the two helpers that split the 1318 and 1319 papers as handled.
+- **1318, first half (commit b0fc194361):** both push-mine.ps1 copies passed the secret-text check, 2 of 2 with no failures. A test with a planted fake secret was caught, so the check works. I compared the copies with the originals and they're identical. After the push I'll run the installer `ireru1314.js` dry again, because it only reads what's on main.
+- **1319, first half (commit 8473b63da7):** frame 1317's fix is in this machine's `kakari.js`. All 11 patch spots were found once each, it applied with exit 0, and it passed the syntax check (I reran the check myself). It differs from the saved copy `kakari.js.w1317-mae` by 33 lines added and 9 removed. The lines that exist only on this machine are untouched.
+- **Shelf #121:** helper 3 is still checking the first 10 frames.
 
 Remaining: 5
-1. Frame 1318, first half (running, then I commit and push).
-2. Frame 1318, second half (the cloud run, after that push).
-3. Frame 1319, first half (running).
-4. Frame 1319, second half (the fast-forward tests).
-5. Shelf #121 (the first 10 frames are running; checking the doubtful ones and taking their done marks off come after).
+1. Frame 1318, first half (check the push result, rerun the dry run).
+2. Frame 1318, second half (the cloud run, after the push).
+3. Frame 1319, second half (the fast-forward tests).
+4. Both frames' done marks in the queue (after the push).
+5. Shelf #121 (helper 3 running).
