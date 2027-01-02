@@ -2769,11 +2769,21 @@
    "sys": 0,
    "seq": 98,
    "at": 1798891340,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798892296
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1329-wake-ateru-wake-1.md"
+   ],
+   "hashiru": [
+    {
+     "kami": "w1329-wake-ateru-wake-1.md",
+     "by": "nidaime",
+     "at": 1798892296
+    }
    ]
   },
   {
@@ -2847,13 +2857,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798856968,
-   "ji": "toru",
-   "waku": "1307",
-   "by": "ichidai",
-   "tsuzuki": 1
-  },
   {
    "at": 1798857537,
    "ji": "yarenai",
@@ -4262,6 +4265,13 @@
    "waku": "1328",
    "by": "nidaime",
    "kami": "w1328-wake-kazu-wake-30.md"
+  },
+  {
+   "at": 1798892296,
+   "ji": "toru",
+   "waku": "1329",
+   "by": "nidaime",
+   "kami": "w1329-wake-ateru-wake-1.md"
   }
  ],
  "hako": [],
