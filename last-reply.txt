@@ -1,12 +1,29 @@
-刻: 2027-01-02 16:33:28
+刻: 2027-01-02 16:42:48
 件名: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 
-I took queue frame 1321 and gave it to helper 2. It's the measuring half of 1319 that the queue had shown as done without being run.
+Frame 1320's cloud results are in, and frame 1321's cloud workflow is built. Neither is committed yet, because the earlier #121 push is still running and I don't want to collide with it.
 
-The helper copies the before-fix and after-fix `kakari.js` and runs the 30-minute, 1-hour and 2-hour fast-forward tests on a copy of the queue. The real queue isn't touched. The 12-at-once runs (twice) need the cloud, so the helper will build that workflow and I'll push it and start it.
+**Frame 1320** (run 53267025364): once again, no pushes were refused after the fix.
 
-Remaining: 4
-1. Frame 1321: helper 2 is running the fast-forward tests and building the cloud workflow, then I push it and start the run.
-2. Shelf #121: the checker is still on the 5 frames.
-3. Shelf #121: taking done marks off the failures, then the card.
-4. Shelf #121: the frames before 947 (not looked at yet).
+| | Before fix | After fix |
+|---|---|---|
+| 2-hour fast-forward: refused | 1 of 12 | 0 of 12 |
+| 12 at once, twice: refused | 2 of 24 | 0 of 24 |
+| 12 at once: reached origin | 22 of 24 | 24 of 24 |
+
+- **Why the before-fix pushes were refused:** all three had the same reason, "the file being edited changed while pulling in changes".
+- **Different from 1318's run:** the before-fix version was refused once even in a single-copy fast-forward, which didn't happen in 1318's run. Whether it shows depends on a rewrite landing at the same moment as the push.
+- **Saved to:** `w1314-okurinaosu/tameshi/kekka-w1320-wake2.md`.
+
+**Frame 1321, second half (helper 3):** it built the 12-at-once workflow `w1321-kumo-junban.yml` and its test script. I read the workflow: it uses no secrets, and the only thing it pushes is one new file under `reports/`. It reuses the before/after `kakari.js` already on main, so nothing new from `~/.claude` has to be published.
+
+I've marked the inbox lines and the helper done.
+
+Remaining: 5
+1. Shelf #121: confirm the push landed, then the card.
+2. Shelf #121: taking done marks off 952, 961 and 951 (added to the waiting list).
+3. Frame 1320: commit and push the results after that push.
+4. Frame 1321: commit and push the workflow, then start the cloud run. Helper 2's fast-forward tests are still running.
+5. Shelf #121: the frames before 947 (not looked at yet).
+
+Should I take the done marks off frames 952, 961 and 951 by editing that column in `orders-open.tsv` by hand, or have a ledger command made for it?
