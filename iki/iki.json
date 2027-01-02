@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-02T19:33:52+09:00",
-    "free_mb":  8252,
+    "t":  "2027-01-02T19:38:53+09:00",
+    "free_mb":  8244,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2204,
     "paper":  null,
-    "last_skip":  "2027-01-02 19:31:50 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 19:37:57 gh list kekka begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 19:31:50 gh tree nidaime (for kekka) done (exit 0)",
-                     "2027-01-02 19:31:50 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 19:31:52 gh list kekka done (exit 0)",
-                     "2027-01-02 19:31:53 pool: listed again, 0 waiting (54 not takeable by this machine now)",
-                     "2027-01-02 19:33:45 pool: kakari nobasu (alive stamp, 1 running) iki 1798886023"
+                     "2027-01-02 19:37:57 gh tree nidaime (for kekka) done (exit 0)",
+                     "2027-01-02 19:37:57 gh list kekka begin (cut after 240 s)",
+                     "2027-01-02 19:37:59 gh list kekka done (exit 0)",
+                     "2027-01-02 19:38:02 pool: listed again, 0 waiting (54 not takeable by this machine now)",
+                     "2027-01-02 19:38:47 pool: kakari nobasu (alive stamp, 1 running) iki 1798886325"
                  ],
     "rc":  {
                "name":  "taba-18",
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4286,
-    "lap":  "mem=1241 loop=1280 tail=1411 lock=1416 log=1456 rc=4286",
+    "ms":  2713,
+    "lap":  "mem=458 loop=498 tail=654 lock=660 log=701 rc=2713",
     "win_busy":  true,
-    "win_at":  1798886028,
+    "win_at":  1798886330,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
@@ -49,8 +49,8 @@
                   "m":  55
               },
     "mita":  {
-                 "ichi":  1798882740,
-                 "san":  1798881013
+                 "ichi":  1798886272,
+                 "san":  1798884912
              },
     "kami_matsu":  {
                        "2021-jou-tsuzuki.md":  {
