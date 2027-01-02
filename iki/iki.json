@@ -1,27 +1,31 @@
 {
-    "t":  "2027-01-02T15:12:52+09:00",
-    "free_mb":  8652,
+    "t":  "2027-01-02T15:14:35+09:00",
+    "free_mb":  8323,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  660,
     "paper":  null,
-    "last_skip":  "2027-01-02 15:12:48 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 15:14:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 15:12:17 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 15:12:47 gh list kekka done (exit 0)",
-                     "2027-01-02 15:12:48 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-02 15:12:49 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-02 15:12:49 gh read iki/yasumi-ni.json fell: exit 1, free 8652MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-02 15:14:30 gh list kekka begin (cut after 240 s)",
+                     "2027-01-02 15:14:31 gh list kekka done (exit 0)",
+                     "2027-01-02 15:14:32 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-02 15:14:33 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-02 15:14:33 gh read iki/yasumi-ni.json fell: exit 1, free 8323MB, err: gh: Not Found (HTTP 404)"
                  ],
-    "rc":  null,
+    "rc":  {
+               "name":  "taba-43",
+               "pid":  8048,
+               "url":  "https://claude.ai/code"
+           },
     "claude_n":  2,
-    "matsu":  39,
+    "matsu":  42,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  229,
+                  "gap_s":  10,
                   "late_s":  null,
-                  "last_run_wall_s":  294,
-                  "last_run_sw_s":  294
+                  "last_run_wall_s":  258,
+                  "last_run_sw_s":  258
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -31,23 +35,21 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  3805,
-    "lap":  "mem=303 loop=318 tail=416 lock=418 log=436 rc=3805",
+    "ms":  2423,
+    "lap":  "mem=287 loop=302 tail=405 lock=405 log=422 rc=2423",
     "win_busy":  false,
-    "win_at":  null,
+    "win_at":  1798870407,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is this run (called at the head, nothing taken yet)",
-                     "rc":  "no live session record with bridgeSessionId in sessions/",
-                     "win_at":  "conversation record (projects/*/\u003csession\u003e.jsonl) not found"
+                     "paper":  "lock is this run (called at the head, nothing taken yet)"
                  },
     "floor":  {
                   "floor":  12,
                   "run":  1,
-                  "m":  39
+                  "m":  42
               },
     "mita":  {
-                 "ichi":  1798870241,
+                 "ichi":  1798870425,
                  "san":  1798868412
              },
     "kami_matsu":  {
