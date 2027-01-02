@@ -1,15 +1,15 @@
-刻: 2027-01-02 15:04:42
-件名: 枠 1314 分け1 押し直し（hataraki-1 が走っている）
+刻: 2027-01-02 15:23:30
+件名: 枠 1316 雲で測る（紙を三枚に分けて列へ戻した）
 
-Stopped for your answer (VAIO 15:04). Frame 1314, part 1 is still unfinished: I couldn't add the 1-hour and 2-hour fast-forward runs.
+Stopped (VAIO ~15:20). None of the three inbox items left anything to start, so they're all marked done.
 
-- **What I tried:** on the before-fix test copy, rounds 4 and 5 were both cut off while pulling in changes. Round 4 was killed by my outer 29-second timeout and round 5 by the test's own 28-second limit. Rounds 1–3 had finished in 19 seconds or less, so a round no longer fits the 30-second command limit.
-- **Those two rounds don't count:** they left two unsent papers and one stash in the copy, so it needs rebuilding before any more runs. I logged the stop in tomari.
-- **Cloud:** I didn't send the runs to the cloud. That would mean putting push-mine.ps1, kakari.js and git-heavy.sh from `~/.claude` into the public repo.
-- **Saved:** I added section 5 to `w1314-okurinaosu/tameshi/kekka-wake1.md` and pushed it through push-mine as 700f1df617 (exit 0). The card is written, the inbox line is marked done, and the waiting list (`oita-ichiran.md`) now lists the fast-forward runs under the same question.
-- **Remaining: 3**
-  1. Part 1's numbers on what reached origin, and the done marks (needs your answer).
-  2. The 1-hour and 2-hour fast-forward runs (needs the same answer).
-  3. Part 2 (starts after part 1 is finished).
+1. **Frame 1316:** `kakari.js toru-na` found no paper of that frame free for this machine to take (`wakeAkiNashi`). I didn't start any helper.
+2. **Frame 1317:** the other machine (nidaime) already has it. Nothing to hand off.
+3. **Open shelf items (#104, #105, #107, #111 and the rest):** I checked four, and all are only proposals or marked "on hold". The rest of the list is proposals from the dig-out runs. Under rule 47 the shelf only gets what you put there, and rule 61 says dig-out items run only when you press the button. So I didn't give any of them to a helper.
 
-Should the test copy's pushes go through `push-mine.ps1 -Repo <copy>`, run in the cloud, or not be measured at all? One answer settles both items 1 and 2.
+Frame 1314 still needs your answer from my last message: should the test copy's pushes go through `push-mine.ps1 -Repo <copy>`, run in the cloud, or not be measured? It's also listed in `oita-ichiran.md`.
+
+Remaining: 3 (all for frame 1314)
+1. Part 1's numbers on what reached origin, and the done marks (needs your answer).
+2. The 1-hour and 2-hour fast-forward runs (needs the same answer).
+3. Part 2 (starts after part 1 is finished).
