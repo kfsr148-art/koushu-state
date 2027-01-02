@@ -2565,7 +2565,9 @@
     "by": "nidaime",
     "at": 1798889475
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798889696
+   },
    "bubun": [],
    "kami": [
     "w1326-juurokunin.md",
@@ -2576,20 +2578,15 @@
     "w1326-juurokunin-wake-2-tsuzuki-3.md",
     "w1326-juurokunin-wake-2-tsuzuki-4.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1326-juurokunin-wake-2-tsuzuki-4.md",
-     "by": "nidaime",
-     "at": 1798889475
-    }
-   ],
+   "hashiru": [],
    "kamiSumi": [
     "w1326-juurokunin.md",
     "w1326-juurokunin-wake-2.md",
     "w1326-juurokunin-wake-2-tsuzuki-1.md",
     "w1326-juurokunin-wake-1.md",
     "w1326-juurokunin-wake-2-tsuzuki-2.md",
-    "w1326-juurokunin-wake-2-tsuzuki-3.md"
+    "w1326-juurokunin-wake-2-tsuzuki-3.md",
+    "w1326-juurokunin-wake-2-tsuzuki-4.md"
    ],
    "wake": {
     "by": "nidaime",
@@ -2780,14 +2777,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798853026,
-   "ji": "wakeru",
-   "waku": "1307",
-   "by": "ichidai",
-   "n": 2,
-   "shu": "toru"
-  },
   {
    "at": 1798853068,
    "ji": "toru",
@@ -4195,6 +4184,12 @@
    "waku": "1328",
    "by": "ichidai",
    "kami": "w1328-wake-kazu-wake-29.md"
+  },
+  {
+   "at": 1798889696,
+   "ji": "sumi",
+   "waku": "1326",
+   "by": "nidaime"
   }
  ],
  "hako": [],
