@@ -9,6 +9,6 @@ rl: s % sr  w 83%
 fable: 0% リセット 1/4 20:00（API 11:48）
 card: 01/02 11:58:23 📦 公開の大きさが 132MB（上限 1024… / 公開（GitHub Pages）の荷が 132MB になりました（上限は 1024MB で、越えると…
 ura: 下請け動作0／直近 11:50 枠 1309 分け2 雲… 終、11:44 枠 1307 分け2 再… 終、11:43 枠 1309 分けた紙を… 終／雲 公開の後の試し 走行中（12:00〜）・直近 12:00 雲で回す 成功、12:00 自動検査と配信 成功、11:58 通しの確かめ（枠 1074） 成功
-reply: 2027-01-02 11:52:06 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
-replyBody: The cloud test script for frame 1309 is committed as `637f61390d`. The push is still running in the background, so I haven't confirmed it reached GitHub yet. **The test script:** it runs 12 helpers at
+reply: 2027-01-02 12:03:03 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
+replyBody: Frame 1307 is done and its card is written; frame 1309 is still being pushed. **Frame 1307 (restart fix):** the cloud test with 12 helpers at once passed both rounds. Each round restarted exactly the 
 wait: 0
