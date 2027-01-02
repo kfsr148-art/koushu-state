@@ -1,22 +1,18 @@
-刻: 2027-01-02 11:10:07
+刻: 2027-01-02 11:11:01
 件名: 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
 
-The backup from frame 1308 paper 3 is running for real now, and it hasn't pushed yet. The last successful push is still dated December 30.
+The real backup is still running and hasn't pushed yet. Its last pushed date is still 2026-12-30.
 
-**The real backup run:** I started it by hand at 11:07:46, through its normal scheduled task. Here is what the fixed script has done so far, according to its log:
-- It set up a retry for 11:37 in case a restart cuts it off (that is the first try today).
-- It found one backup that was committed earlier but never pushed, and is folding it into today's backup.
+Progress since it started at 11:07:46:
+- **11:10:21:** the step that gathers changed files exited with code 1, because files were changing while it read them.
+- **11:10:22:** its second try skipped those files and gathered the rest. The skipped files go into the next backup.
 
-The "pick up changes" step has run 4½ minutes before, so I'm not watching it in a loop. I'll check whether it pushed when the helpers report back.
+It still has to pass the key check, the gate, commit and push. If something cuts it off, the retry is set for 11:37. The ledger stays on "run the real backup once" until it pushes.
 
-**The other two papers went to helpers:**
-- **Paper 4:** builds the cloud test where 12 helpers keep writing files while the backup runs, done on two simulated days. It pushes only to a fake copy of the storage repo, never the real one. I'll start the cloud run myself when it's built.
-- **Paper 5:** read-only. It counts how long each backup took from start to push, before and after the fix. It also records today's real run. Tomorrow's 03:30 run is marked "not yet".
-
-**Inbox:** I logged these papers in the job ledger and closed the inbox lines.
+I also marked the fact-check report for frames 1304–1306 as dealt with. The helpers for papers 4 and 5 are still working.
 
 残り
-1. Frame 1308 paper 3: confirm the real run pushed and the last-pushed date changed to today.
+1. Frame 1308 paper 3: confirm the real run pushed and the last pushed date shows today.
 2. Frame 1308 paper 4: get the helper's report, then start the cloud 12-people test twice.
 3. Frame 1308 paper 5: get the helper's counts; check the real 03:30 run on 1-3.
 4. Frame 1308: commit, push and write the card.
