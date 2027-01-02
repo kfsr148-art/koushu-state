@@ -1922,29 +1922,22 @@
    "sys": 0,
    "seq": 82,
    "at": 1798860679,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798861456
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1313-ichimai-ire.md",
     "w1313-ichimai-ire-wake-1.md",
     "w1313-ichimai-ire-wake-2.md",
-    "w1313-ichimai-ire-wake-2-tsuzuki-1.md"
+    "w1313-ichimai-ire-wake-2-tsuzuki-1.md",
+    "w1313-ichimai-ire-wake-2-tsuzuki-2.md"
    ],
    "kamiSumi": [
     "w1313-ichimai-ire.md",
-    "w1313-ichimai-ire-wake-2.md"
+    "w1313-ichimai-ire-wake-2.md",
+    "w1313-ichimai-ire-wake-2-tsuzuki-1.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1313-ichimai-ire-wake-2-tsuzuki-1.md",
-     "by": "nidaime",
-     "at": 1798861456
-    }
-   ],
+   "hashiru": [],
    "wake": {
     "by": "ichidai",
     "at": 1798861084,
@@ -1971,14 +1964,14 @@
     }
    ],
    "wakeTochuu": {
-    "w1313-ichimai-ire-wake-2": 1
+    "w1313-ichimai-ire-wake-2": 2
    },
    "tochuu": {
-    "n": 1,
-    "at": 1798861332,
+    "n": 2,
+    "at": 1798861507,
     "by": "nidaime",
-    "kami": "w1313-ichimai-ire-wake-2-tsuzuki-1.md",
-    "kawari": "w1313-ichimai-ire-wake-2.md"
+    "kami": "w1313-ichimai-ire-wake-2-tsuzuki-2.md",
+    "kawari": "w1313-ichimai-ire-wake-2-tsuzuki-1.md"
    },
    "yarenai": {
     "nidaime": {
@@ -1999,12 +1992,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798791273,
-   "ji": "toru",
-   "waku": "1273",
-   "by": "ichidai"
-  },
   {
    "at": 1798791293,
    "ji": "yarenai",
@@ -3336,6 +3323,13 @@
    "waku": "1313",
    "by": "nidaime",
    "n": 1
+  },
+  {
+   "at": 1798861507,
+   "ji": "tochuu",
+   "waku": "1313",
+   "by": "nidaime",
+   "n": 2
   }
  ],
  "hako": [],
