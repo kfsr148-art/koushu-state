@@ -1,5 +1,12 @@
 [
     {
+        "title":  "🪟 届いた先の食い違い：合図と受領（1018分）",
+        "time":  1798862756,
+        "message":  "🪟 届いた先の食い違い：合図と受領（1018分）\n合図 20:08／受領 ?（閾値 3分・compare-dest.js）",
+        "eid":  "",
+        "pushedAt":  0
+    },
+    {
         "title":  "🪟 届いた先の食い違い：まとめて写すの残り（0分）",
         "time":  1798862582,
         "message":  "🪟 届いた先の食い違い：まとめて写すの残り（0分）\n読み印 12:29:45 が札を全部覆うのに残14（閾値 6分・compare-dest.js）",
@@ -269,13 +276,6 @@
         "title":  "🪟 Stop の hook の失敗（queue-next.js）",
         "time":  1798835545,
         "message":  "Stop の hook「queue-next.js」が失敗したので、止めにせず通しました。\nspawnSync C:\\Program Files\\nodejs\\node.exe ETIMEDOUT\n記録：~/.claude/stop-gate.log",
-        "eid":  "",
-        "pushedAt":  0
-    },
-    {
-        "title":  "🪟 異常です（控えの預けが落ちました）",
-        "time":  1798832727,
-        "message":  "控えの預け（ClaudeHomeBackup・05:00）が今日の分を押せていません。\n最後に押せた日：2026-12-30\n記録の末尾：\n2027-01-01 03:42:23\thome-backup\t落ちた（拾い -1）。04:12 に一度だけ打ち直す（予定表 ClaudeHomeBackupRetry）\n2027-01-01 04:12:32\thome-backup\t優先度を BelowNormal から Normal に上げた（台本の終わりまで）\n2027-01-02 03:30:04\thome-backup\t優先度を BelowNormal から Normal に上げた（台本の終わりまで）\n全文は ~/.claude/git-push-full.log",
         "eid":  "",
         "pushedAt":  0
     },
