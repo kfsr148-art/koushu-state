@@ -1,31 +1,31 @@
 {
-    "t":  "2027-01-02T21:19:57+09:00",
-    "free_mb":  7616,
+    "t":  "2027-01-02T21:24:57+09:00",
+    "free_mb":  7853,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2204,
     "paper":  null,
-    "last_skip":  "2027-01-02 21:19:42 gh list kekka begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 21:23:57 [s2] gh read shigoto/w1330-mittsu-ire-wake-3.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 21:19:42 gh tree nidaime (for kekka) done (exit 0)",
-                     "2027-01-02 21:19:42 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 21:19:43 gh list kekka done (exit 0)",
-                     "2027-01-02 21:19:45 pool: listed again, 3 waiting (59 not takeable by this machine now)",
-                     "2027-01-02 21:19:52 pool: kakari nobasu (alive stamp, 2 running) iki 1798892352"
+                     "2027-01-02 21:24:05 [s2] claim helper: frame 1330 is taken by ichidai: no for w1330-mittsu-ire-wake-3.md",
+                     "2027-01-02 21:24:05 [s2] claim helper said no w1330-mittsu-ire-wake-3.md (try 1): given back",
+                     "2027-01-02 21:24:11 pool: worker 2 ended: none  (0.28 min, exit 0)",
+                     "2027-01-02 21:24:11 pool: worker 2 found no paper: no new worker until the lists are read again",
+                     "2027-01-02 21:24:53 pool: kakari nobasu (alive stamp, 1 running) iki 1798892641"
                  ],
     "rc":  {
                "name":  "taba-18",
                "pid":  7840,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  4,
-    "matsu":  64,
+    "claude_n":  3,
+    "matsu":  63,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  35,
-                  "last_run_sw_s":  35
+                  "last_run_wall_s":  17,
+                  "last_run_sw_s":  17
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,22 +35,22 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  4136,
-    "lap":  "mem=470 loop=507 tail=640 lock=645 log=682 rc=4136",
+    "ms":  2793,
+    "lap":  "mem=487 loop=552 tail=748 lock=754 log=827 rc=2793",
     "win_busy":  true,
-    "win_at":  1798892397,
+    "win_at":  1798892695,
     "yasumi":  false,
     "null_why":  {
-                     "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)"
+                     "paper":  "lock is the pool (mid-round sheet, 1 worker(s) running)"
                  },
     "floor":  {
                   "floor":  12,
                   "run":  1,
-                  "m":  64
+                  "m":  63
               },
     "mita":  {
-                 "ichi":  1798892338,
-                 "san":  1798890312
+                 "ichi":  1798892648,
+                 "san":  1798892112
              },
     "kami_matsu":  {
                        "2021-jou-tsuzuki.md":  {
@@ -72,8 +72,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T21:08:44",
-                    "ms":  18374,
+                    "at":  "2027-01-02T21:20:37",
+                    "ms":  37902,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  1,
