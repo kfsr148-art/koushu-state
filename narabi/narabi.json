@@ -1706,13 +1706,7 @@
     "w1309-okosu-ichimai-wake-2.md",
     "w1309-okosu-ichimai-wake-1-tsuzuki-1.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1309-okosu-ichimai-wake-1-tsuzuki-2.md",
-     "by": "nidaime",
-     "at": 1798860252
-    }
-   ],
+   "hashiru": [],
    "wake": {
     "by": "ichidai",
     "at": 1798857748,
@@ -1739,14 +1733,18 @@
     }
    ],
    "wakeTochuu": {
-    "w1309-okosu-ichimai-wake-1": 2
+    "w1309-okosu-ichimai-wake-1": 3
    },
    "tochuu": {
-    "n": 2,
-    "at": 1798860061,
+    "n": 3,
+    "at": 1798860350,
     "by": "nidaime",
-    "kami": "w1309-okosu-ichimai-wake-1-tsuzuki-2.md",
-    "kawari": "w1309-okosu-ichimai-wake-1-tsuzuki-1.md"
+    "kami": "w1309-okosu-ichimai-wake-1-tsuzuki-3.md"
+   },
+   "temachi": {
+    "at": 1798860350,
+    "why": "3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）",
+    "kami": "temachi/w1309-okosu-ichimai-wake-1-tsuzuki-3.md"
    }
   },
   {
@@ -1895,20 +1893,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798783046,
-   "ji": "yarenai",
-   "waku": "1273",
-   "by": "nidaime",
-   "n": 1
-  },
-  {
-   "at": 1798783054,
-   "ji": "toru",
-   "waku": "1269",
-   "by": "nidaime",
-   "kami": "w1269-hori-tsuzuki-1.md"
-  },
   {
    "at": 1798783135,
    "ji": "tochuu",
@@ -3230,6 +3214,20 @@
    "waku": "1312",
    "by": "nidaime",
    "kami": "w1312-neko.md"
+  },
+  {
+   "at": 1798860350,
+   "ji": "tochuu",
+   "waku": "1309",
+   "by": "nidaime",
+   "n": 3
+  },
+  {
+   "at": 1798860350,
+   "ji": "temachi",
+   "waku": "1309",
+   "by": "nidaime",
+   "n": 3
   }
  ],
  "hako": [],
