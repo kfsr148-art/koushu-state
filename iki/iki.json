@@ -1,31 +1,31 @@
 {
-    "t":  "2027-01-02T17:12:59+09:00",
-    "free_mb":  8059,
+    "t":  "2027-01-02T17:18:00+09:00",
+    "free_mb":  8033,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6320,
     "paper":  null,
-    "last_skip":  "2027-01-02 17:11:41 [s3] gh read shigoto/w1322-okuri-tameshi2-wake-3.md begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 17:17:46 [s1] gh read shigoto/w1322-okuri-tameshi2-wake-3.md begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 17:11:48 [s3] claim helper: kakari toru-na said dame: no for w1322-okuri-tameshi2-wake-3.md",
-                     "2027-01-02 17:11:48 [s3] claim helper said no w1322-okuri-tameshi2-wake-3.md (try 1): given back",
-                     "2027-01-02 17:11:53 pool: worker 3 ended: none  (0.31 min, exit 0)",
-                     "2027-01-02 17:11:53 pool: worker 3 found no paper: no new worker until the lists are read again",
-                     "2027-01-02 17:12:55 pool: kakari nobasu (alive stamp, 2 running) iki 1798877574"
+                     "2027-01-02 17:17:48 [s1] gh-split gh read shigoto/w1322-okuri-tameshi2-wake-3.md: dns 13 ms, tcp 96 ms, spawn 100 ms, whole call 1072 ms",
+                     "2027-01-02 17:17:48 [s1] gh read shigoto/w1322-okuri-tameshi2-wake-3.md done (exit 0)",
+                     "2027-01-02 17:17:53 [s1] claim helper: kakari toru-na said dame: no for w1322-okuri-tameshi2-wake-3.md",
+                     "2027-01-02 17:17:53 [s1] claim helper said no w1322-okuri-tameshi2-wake-3.md (try 1): given back",
+                     "2027-01-02 17:17:55 pool: kakari nobasu (alive stamp, 2 running) iki 1798877869"
                  ],
     "rc":  {
                "name":  "taba-da",
                "pid":  11584,
                "url":  "https://claude.ai/code"
            },
-    "claude_n":  5,
-    "matsu":  55,
+    "claude_n":  4,
+    "matsu":  54,
     "omosa":  {
                   "stage":  "naka",
                   "gap_s":  null,
                   "late_s":  null,
-                  "last_run_wall_s":  19,
-                  "last_run_sw_s":  19
+                  "last_run_wall_s":  16,
+                  "last_run_sw_s":  16
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,10 +35,10 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2861,
-    "lap":  "mem=520 loop=672 tail=779 lock=785 log=826 rc=2861",
+    "ms":  3746,
+    "lap":  "mem=496 loop=544 tail=686 lock=692 log=730 rc=3746",
     "win_busy":  true,
-    "win_at":  1798877577,
+    "win_at":  1798877869,
     "yasumi":  false,
     "null_why":  {
                      "paper":  "lock is the pool (mid-round sheet, 2 worker(s) running)"
@@ -46,10 +46,10 @@
     "floor":  {
                   "floor":  12,
                   "run":  1,
-                  "m":  55
+                  "m":  54
               },
     "mita":  {
-                 "ichi":  1798877503,
+                 "ichi":  1798877837,
                  "san":  1798875612
              },
     "kami_matsu":  {
@@ -72,8 +72,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T17:02:35",
-                    "ms":  9443,
+                    "at":  "2027-01-02T17:13:25",
+                    "ms":  24116,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
