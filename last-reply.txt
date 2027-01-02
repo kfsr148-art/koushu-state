@@ -1,15 +1,14 @@
-刻: 2027-01-02 16:11:37
+刻: 2027-01-02 16:12:27
 件名: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 
-The first halves of frames 1318 and 1319 are pushed: `8d7e30bcc3..48b3c90418` went to main, and push-mine exited 0. push-mine also set the done marks in the queue on its own.
+Shelf #121's step 1 (narrowing down which frames to check) is done and ticked in the ledger. Helper 3 has written it in `reports/w121.md`:
 
-- **1319:** it came back as fully done (`sumi: true`), including the fast-forward half I'd expected to still be open. The half I ran is in. I didn't check why the measuring half counts as done too.
-- **1318, first half:** marked done. On the second run after the push, the installer dry run said `ALREADY`, so this machine's push-mine.ps1 already matches the fixed version.
-- **1318, second half (helper 1):** I took it and gave it to helper 1. It's building one cloud workflow and its test setup to measure the before-fix and after-fix push-mine.ps1 on cloud Windows. The runs are 3 rounds, 30 minutes, 1 hour, 2 hours, and 12 at once run twice. Pushes go only to a throwaway copy of the repo on the cloud machine, never to the real repo, queue or ntfy.
+- **Marked done in the ledger:** frames 950, 951, 952, 956 and 961.
+- **Moved to the shelf:** frames 953 (#97), 954 (#128), 955 (#129), 957 (#130) and 962 (#124).
 
-The workflow can only be started once it's on main. So after the helper reports, I'll push it and start it with `gh workflow run`.
+Step 2 is now running: sorting each of the 10 frames into "traces found", "no traces" or "can't confirm".
 
 Remaining: 3
-1. Frame 1318, second half (helper 1 running, then I push it and start the cloud run).
-2. Shelf #121 (helper 3 running).
+1. Frame 1318, second half (helper 1 building the cloud workflow, then I push it and start it).
+2. Shelf #121, steps 2 and 3 (helper 3 running).
 3. Frame 1319: the queue shows it fully done, but the fast-forward half hasn't been run.
