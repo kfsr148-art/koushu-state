@@ -1810,7 +1810,10 @@
    "sys": 0,
    "seq": 80,
    "at": 1798859915,
-   "taken": null,
+   "taken": {
+    "by": "ichidai",
+    "at": 1798859996
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -1827,13 +1830,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798781775,
-   "ji": "toru",
-   "waku": "1277",
-   "by": "nidaime",
-   "kami": "w1277-tsuzuki-sumi.md"
-  },
   {
    "at": 1798782029,
    "ji": "yarenai",
@@ -3160,6 +3156,12 @@
    "waku": "1309",
    "by": "nidaime",
    "kami": "w1309-okosu-ichimai-wake-2.md"
+  },
+  {
+   "at": 1798859996,
+   "ji": "toru",
+   "waku": "1311",
+   "by": "ichidai"
   }
  ],
  "hako": [],
