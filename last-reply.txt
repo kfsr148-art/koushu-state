@@ -1,24 +1,14 @@
-刻: 2027-01-02 11:17:50
+刻: 2027-01-02 11:18:28
 件名: 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
 
-Frame 1308 papers 3–5 are committed and pushed (`4fd1321741`). The cloud test where 12 helpers work during the backup, over two simulated days, is running now.
+The only thing left for frame 1308 right now is the cloud test, where 12 helpers work during the backup over two simulated days. It's still running, and I'll be woken when it finishes.
 
-**Cloud test (paper 4):**
-- The helper built it to push only to a fake copy of the storage repo. Scheduler calls in it just write to a file.
-- A small version ran here first (2 helpers, 1 day) and passed. It took 19 seconds from "prepared" to "pushed". The file built to trip the secrets gate was left out of the backup, and it stayed in the working folder.
-- I registered a cloud wait, so I'll be woken when the 12-helper run finishes.
-
-**Before publishing:** the test needed public copies of the backup script, `git-push.ps1` and `secret-gate.js`. I checked first:
-- `secret-gate.js` reads its secret words from separate local files, so no words are written inside the code.
-- The helper blanked out the backup destination's name in a comment.
-- Copies of `git-push.ps1` from earlier frames are already in the repo.
-- The push passed the secrets gate.
-
-The commit also includes the before/after timings from paper 5 and today's real backup result.
+- **Ledger:** I marked the commit-and-push step done, since that push already went through. The ledger now just waits on the cloud result.
+- **Inbox:** another note asked me to give shelf items to a helper. Every open shelf item is still marked as a proposal waiting for your go-ahead, so I closed the note and took nothing.
 
 残り
-1. Frame 1308 paper 4: read the cloud result (two days, pass or fail, and seconds from "prepared" to "pushed") and write it on the card.
-2. Frame 1308 paper 5: check the real 03:30 run on 1-3 and today's 11:37 retry.
-3. Frame 1308: write the finish card after a fact-check.
+1. Frame 1308 paper 4: read the cloud result (both days, pass or fail, and seconds from "prepared" to "pushed") and put it on the card.
+2. Frame 1308 paper 5: check the real 03:30 backup on 1-3 and today's 11:37 retry.
+3. Frame 1308: get a fact-check, then write the finish card.
 4. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
 5. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
