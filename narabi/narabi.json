@@ -1747,19 +1747,15 @@
     "w1310-korekara-michi.md",
     "w1310-korekara-michi-wake-1.md",
     "w1310-korekara-michi-wake-2.md",
-    "w1310-korekara-michi-wake-2-tsuzuki-1.md"
+    "w1310-korekara-michi-wake-2-tsuzuki-1.md",
+    "w1310-korekara-michi-wake-2-tsuzuki-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1310-korekara-michi-wake-2-tsuzuki-1.md",
-     "by": "nidaime",
-     "at": 1798858825
-    }
-   ],
+   "hashiru": [],
    "kamiSumi": [
     "w1310-korekara-michi.md",
     "w1310-korekara-michi-wake-1.md",
-    "w1310-korekara-michi-wake-2.md"
+    "w1310-korekara-michi-wake-2.md",
+    "w1310-korekara-michi-wake-2-tsuzuki-1.md"
    ],
    "wake": {
     "by": "nidaime",
@@ -1787,14 +1783,14 @@
     }
    ],
    "wakeTochuu": {
-    "w1310-korekara-michi-wake-2": 1
+    "w1310-korekara-michi-wake-2": 2
    },
    "tochuu": {
-    "n": 1,
-    "at": 1798858755,
+    "n": 2,
+    "at": 1798859000,
     "by": "nidaime",
-    "kami": "w1310-korekara-michi-wake-2-tsuzuki-1.md",
-    "kawari": "w1310-korekara-michi-wake-2.md"
+    "kami": "w1310-korekara-michi-wake-2-tsuzuki-2.md",
+    "kawari": "w1310-korekara-michi-wake-2-tsuzuki-1.md"
    }
   }
  ],
@@ -1807,13 +1803,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798781200,
-   "ji": "toru",
-   "waku": "1272",
-   "by": "nidaime",
-   "kami": "w1272-retsu-botan-tsuzuki-2.md"
-  },
   {
    "at": 1798781323,
    "ji": "toru",
@@ -3136,6 +3125,13 @@
    "ji": "sumi",
    "waku": "1307",
    "by": "ichidai"
+  },
+  {
+   "at": 1798859000,
+   "ji": "tochuu",
+   "waku": "1310",
+   "by": "nidaime",
+   "n": 2
   }
  ],
  "hako": [],
