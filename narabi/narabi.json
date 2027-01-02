@@ -2559,7 +2559,10 @@
    "sys": 0,
    "seq": 95,
    "at": 1798886921,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798888264
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -2573,7 +2576,7 @@
     {
      "kami": "w1326-juurokunin-wake-2-tsuzuki-2.md",
      "by": "nidaime",
-     "at": 1798888043
+     "at": 1798888264
     }
    ],
    "kamiSumi": [
@@ -2624,7 +2627,10 @@
    "sys": 0,
    "seq": 96,
    "at": 1798887097,
-   "taken": null,
+   "taken": {
+    "by": "nidaime",
+    "at": 1798888264
+   },
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -2640,7 +2646,7 @@
     {
      "kami": "w1327-juuroku-wake-wake-5.md",
      "by": "nidaime",
-     "at": 1798888252
+     "at": 1798888264
     }
    ],
    "kamiSumi": [
@@ -2731,18 +2737,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798834477,
-   "ji": "toru",
-   "waku": "1296",
-   "by": "ichidai"
-  },
-  {
-   "at": 1798834983,
-   "ji": "sumi",
-   "waku": "1296",
-   "by": "ichidai"
-  },
   {
    "at": 1798836740,
    "ji": "sumi",
@@ -4119,6 +4113,22 @@
    "ji": "toru",
    "waku": "1327",
    "by": "nidaime",
+   "kami": "w1327-juuroku-wake-wake-5.md"
+  },
+  {
+   "at": 1798888264,
+   "ji": "toru",
+   "waku": "1326",
+   "by": "nidaime",
+   "tsuzuki": 1,
+   "kami": "w1326-juurokunin-wake-2-tsuzuki-2.md"
+  },
+  {
+   "at": 1798888264,
+   "ji": "toru",
+   "waku": "1327",
+   "by": "nidaime",
+   "tsuzuki": 1,
    "kami": "w1327-juuroku-wake-wake-5.md"
   }
  ],
