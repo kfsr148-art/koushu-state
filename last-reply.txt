@@ -1,24 +1,21 @@
-刻: 2027-01-02 09:37:10
+刻: 2027-01-02 09:48:56
 件名: 枠 1304・1305 下請け二本（パネルわけ分数／もう一台に入れる）
 
-Frames 1304 and 1305 are both committed and pushed, but the new panel (version 431) isn't live yet: the public `panel-ver.txt` still returns 430 while the cloud check-and-deploy run finishes.
+Panel version 431 is now live for frame 1304, and frame 1306 is still with a helper.
 
-**Frame 1304: the panel's "わけ" column now shows a fraction**
-- The column shows papers being worked on over how many people that machine can run at once: 3/4 for machine 1 and 4/12 for machine 2. This is commit `dd5d75ef34`, and the panel version went from 430 to 431 in all five places.
-- **Where the people counts come from:**
-  - Machine 1 is 4: the 3 helpers set in `idle-wake.js` plus the main window.
-  - Machine 2 is 12: that machine's worker limit of 12 isn't published anywhere the panel can read. So it's typed into `panel-core.js`, and if machine 2's limit changes, that number has to be changed by hand.
-- **Tests on a copy of the queue passed:**
-  - The 30-minute, 1-hour and 2-hour runs passed 13/13 each.
-  - The 12-people-at-once test passed 7/7 both times, with no job taken twice.
-- **Against the real queue:** the numbers matched 49 times and never disagreed. No split papers ran there since 08:30, though, so this compared quiet readings only.
-- **Delay:** in the copy, the number changes about 0.1–0.2 seconds after a paper is taken. On the real panel, code reading puts it at 3–6 minutes plus publishing time. The one real measurement was 564 seconds.
-- **Not checked yet:** the 320px and 390px screen-width check. Running it on this machine was blocked for taking too long; it was not retried and needs to run in the cloud.
+**Frame 1304:** the public `panel-ver.txt` now returns 431. The cloud check-and-deploy run for that commit (`dd5d75ef3`) passed, and I closed the cloud wait. I didn't confirm that the 320px and 390px screen-width check was part of that run, so that part is still unchecked.
 
-I've set a cloud wait so I'm woken to confirm 431 once the deploy finishes. Both frames are marked done in the queue.
+**Frame 1306:** I marked it as mine and handed the whole paper to a helper. It adds the rule from frame 1302 to the wake-up line in `idle-wake.js`, the one that starts helpers on this machine:
+- Split the job on the first move.
+- If it can't be split, write down why.
+- After 30 minutes, split off what's left and send it back to the queue.
+
+The helper keeps a backup of `idle-wake.js` before changing it and tests on a copy of the queue. The 12-people-at-once test fails on this machine, so the helper only writes that test for the cloud and doesn't run it here. I'll commit and push once its report is back.
+
+I marked the inbox line done.
 
 残り
-1. Frame 1304: confirm the public `panel-ver.txt` returns 431, and get the 320px/390px check run in the cloud.
-2. Frame 1305: the worker-rule sentence hasn't been added to `idle-wake.js` on this machine.
-3. Frame 1305: the 12-people-at-once test failed here, so it needs two re-runs on the second machine or in the cloud.
+1. Frame 1306: get the helper's report, check it, commit and push. Then run its 12-people-at-once test in the cloud.
+2. Frame 1304: confirm the 320px and 390px check actually ran in the cloud.
+3. Frame 1305: the 12-people-at-once test failed here and needs two re-runs on the second machine or in the cloud.
 4. Frame 1305: count again with `kazoe1302.js` after the real queue has been running a while.
