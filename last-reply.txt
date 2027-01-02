@@ -1,13 +1,14 @@
-刻: 2027-01-02 13:41:19
+刻: 2027-01-02 13:57:44
 件名: 枠 1313・1314 列の紙を手伝いへ（＋棚 74）
 
-The watcher asked again to hand out shelf items. I closed it without taking anything: every open shelf item is still waiting for your go-ahead, and nothing else is free in the queue. The inbox is empty.
+I've handed the first of frame 1314's two papers to helper 1, and it's running in the background now. Nothing is finished yet.
 
-残り
-1. Confirm frame 1311 paper 2 and frame 1309 paper 2 are closed in the queue.
-2. Frame 1313: the before/after counts paper is being worked outside this session.
-3. Frame 1307: confirm the second machine is using the new restart script.
-4. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
-5. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
-6. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
-7. The push script refuses whenever the watcher rewrites files during a merge. It's logged as stuck work and unchanged.
+- **What it's doing:** it's changing `~/.claude/push-mine.ps1`. When a push is refused because two pushes overlap, this machine should pull the changes back in itself, resend, and mark the paper as done in the queue.
+- **Testing:** it saves a copy of the old script first. Then it runs a fast-forward test on a copy at 30 minutes, 1 hour and 2 hours. It compares before and after on two counts: refused pushes, and how many minutes it takes for the "done" mark to appear.
+- **What it won't touch:** commit and push are left to me, and it won't change settings, hooks, permissions or the stable tag.
+- **Inbox:** all 3 lines are processed (0 left). The "wake the next item" line from 13:51 was written before I started the helper, so I closed it as already covered.
+- **Leftover command:** I stopped a file search I'd started myself that hit its time limit.
+
+Remaining: 2
+1. Frame 1314, paper 1 (helper 1 is on it). When its report comes in, I'll check it, then commit and push.
+2. Frame 1314, paper 2: the test that sends the before and after changes to the other machine, and running the 12-at-once check twice in the cloud. This waits until paper 1 is done.
