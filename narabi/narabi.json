@@ -2011,18 +2011,14 @@
     "by": "nidaime",
     "at": 1798863319
    },
-   "sumi": null,
+   "sumi": {
+    "at": 1798863672
+   },
    "bubun": [],
    "kami": [
     "w1315-saiki-ire.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1315-saiki-ire.md",
-     "by": "nidaime",
-     "at": 1798863319
-    }
-   ],
+   "hashiru": [],
    "wakenai": [
     {
      "at": 1798863364,
@@ -2031,6 +2027,9 @@
      "shu": "toru",
      "why": "二つの手は同じ台の同じ ~/.claude/nidaime-jibun-saiki.ps1 を触り、2は1で入れた字をその台で測るので一枚でしか回せない"
     }
+   ],
+   "kamiSumi": [
+    "w1315-saiki-ire.md"
    ]
   }
  ],
@@ -2043,13 +2042,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798799041,
-   "ji": "yarenai",
-   "waku": "1281",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798799048,
    "ji": "toru",
@@ -3388,6 +3380,12 @@
    "ji": "toru",
    "waku": "1314",
    "by": "ichidai"
+  },
+  {
+   "at": 1798863672,
+   "ji": "sumi",
+   "waku": "1315",
+   "by": "nidaime"
   }
  ],
  "hako": [],
