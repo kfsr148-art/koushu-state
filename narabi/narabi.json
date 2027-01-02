@@ -1987,10 +1987,7 @@
    "sys": 0,
    "seq": 83,
    "at": 1798862311,
-   "taken": {
-    "by": "ichidai",
-    "at": 1798865695
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -2006,13 +2003,7 @@
     "w1314-okurinaosu-wake-2-tsuzuki-1.md",
     "w1314-okurinaosu-wake-2-tsuzuki-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1314-okurinaosu-wake-1.md",
-     "by": "ichidai",
-     "at": 1798865414
-    }
-   ],
+   "hashiru": [],
    "wake": {
     "by": "ichidai",
     "at": 1798863801,
@@ -2036,15 +2027,6 @@
      "moto": [
       "w1314-okurinaosu.md"
      ]
-    }
-   ],
-   "wakenai": [
-    {
-     "at": 1798867313,
-     "by": "ichidai",
-     "kami": "w1314-okurinaosu-wake-1.md",
-     "shu": "30",
-     "why": "残りは直した push-mine.ps1 を写しで回して数える一続きで、試しが落ちれば同じ push-mine.ps1 を直すので二枚に分けられない（残りの書き出しは kami/wake-1-tsuzuki-1.md）"
     }
    ]
   },
