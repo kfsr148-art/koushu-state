@@ -1,12 +1,9 @@
-刻: 2027-01-02 12:22:34
+刻: 2027-01-02 12:23:22
 件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
 
-The first helper on frame 1311 split it into two papers without changing anything yet. I took one of them, and it's with a new helper now.
+I closed that inbox note: it was for the first frame 1311 helper, which only split the job into two papers. Its report was already handled, and the inbox is empty now.
 
-- **Paper 1:** the actual fix, installing frame 1310's change into this machine's `kakari.js`. Another worker picked it up before I could, so it isn't running in this session.
-- **Paper 2 (mine):** the test. It runs copies of the queue at 30 minutes, 1 hour and 2 hours. It counts papers that name a file they will create and were left untaken, before and after the fix. The helper only reads `kakari.js`, since paper 1 is the one changing it.
-
-I marked the first helper's report as dealt with.
+The paper 2 helper, which runs the before-and-after counts on a copy of the queue, is still running.
 
 残り
 1. Frame 1311 paper 2: get the helper's counts, then commit and push.
