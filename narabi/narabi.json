@@ -2559,10 +2559,7 @@
    "sys": 0,
    "seq": 95,
    "at": 1798886921,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798888264
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
@@ -2572,13 +2569,7 @@
     "w1326-juurokunin-wake-2-tsuzuki-1.md",
     "w1326-juurokunin-wake-2-tsuzuki-2.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1326-juurokunin-wake-2-tsuzuki-2.md",
-     "by": "nidaime",
-     "at": 1798888264
-    }
-   ],
+   "hashiru": [],
    "kamiSumi": [
     "w1326-juurokunin.md",
     "w1326-juurokunin-wake-2.md",
@@ -2611,14 +2602,18 @@
     }
    ],
    "wakeTochuu": {
-    "w1326-juurokunin-wake-2": 2
+    "w1326-juurokunin-wake-2": 3
    },
    "tochuu": {
-    "n": 2,
-    "at": 1798887931,
+    "n": 3,
+    "at": 1798888344,
     "by": "nidaime",
-    "kami": "w1326-juurokunin-wake-2-tsuzuki-2.md",
-    "kawari": "w1326-juurokunin-wake-2-tsuzuki-1.md"
+    "kami": "w1326-juurokunin-wake-2-tsuzuki-3.md"
+   },
+   "temachi": {
+    "at": 1798888344,
+    "why": "3 回続けて途中で返った（列に戻さない・手待ちの一覧へ）",
+    "kami": "temachi/w1326-juurokunin-wake-2-tsuzuki-3.md"
    }
   },
   {
@@ -2747,20 +2742,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798839174,
-   "ji": "yarenai",
-   "waku": "1297",
-   "by": "nidaime",
-   "n": 1
-  },
-  {
-   "at": 1798840078,
-   "ji": "yarenai",
-   "waku": "1298",
-   "by": "nidaime",
-   "n": 1
-  },
   {
    "at": 1798840203,
    "ji": "yarenai",
@@ -4141,6 +4122,20 @@
    "waku": "1328",
    "by": "nidaime",
    "kami": "w1328-wake-kazu.md"
+  },
+  {
+   "at": 1798888344,
+   "ji": "tochuu",
+   "waku": "1326",
+   "by": "nidaime",
+   "n": 3
+  },
+  {
+   "at": 1798888344,
+   "ji": "temachi",
+   "waku": "1326",
+   "by": "nidaime",
+   "n": 3
   }
  ],
  "hako": [],
