@@ -1,14 +1,11 @@
-刻: 2027-01-02 15:59:45
+刻: 2027-01-02 16:00:19
 件名: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 
-I took queue frames 1318 and 1319 and gave each to a helper. Both are still running.
+The watcher asked again (15:56) for shelf items to go to helpers, and I didn't pass any on. I marked its inbox line done.
 
-- **Your answer on 1314 was already in:** on 1-2 you said "やって" at 14:41, to running the test in the cloud. You said it again at 15:04, to putting the script on the public repo after the usual secret-text check. I took that line off the waiting list (`oita-ichiran.md`). The rest of 1314 continues as frame 1318.
-- **Frame 1318 (helper 1):** it puts the before-fix and after-fix push-mine.ps1 into `w1314-okurinaosu/ireru/` in the repo, after the secret-text check. It also prepares a cloud workflow to measure them over 3 rounds, 30 minutes, 1 hour, 2 hours, and 12 at once run twice.
-- **Frame 1319 (helper 2):** it saves the current kakari.js as `kakari.js.w1317-mae`, then dry-runs frame 1317's installer before applying it to this machine's copy. 1317's fix stops any machine taking a paper before the one ahead of it is done. It then runs the 30-minute, 1-hour and 2-hour fast-forward tests on a copy of the queue.
-- **Commits, pushes and cloud runs:** the helpers don't do these; I'll do them when they report back.
+Two helpers are already running, on frames 1318 and 1319. The only adopted shelf item is #121, which the other worker has, and the rest are proposals or on hold.
 
 Remaining: 3
-1. Frame 1318 (helper 1 running; I push and start the cloud run afterwards).
-2. Frame 1319 (helper 2 running; I commit and push afterwards).
+1. Frame 1318 (helper 1 running).
+2. Frame 1319 (helper 2 running).
 3. Shelf #121 (the other worker's helper is running it).
