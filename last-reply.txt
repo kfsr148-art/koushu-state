@@ -1,19 +1,9 @@
-刻: 2027-01-02 11:29:52
+刻: 2027-01-02 11:36:54
 件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
 
-Paper 1 of frame 1307 found why this machine restarted four times on the night of 1-2, and the fix (paper 2) is now with a helper.
+I closed the inbox note saying frame 1307 paper 1 had finished. I'd already read and recorded its findings on the four overnight restarts. The inbox is now empty.
 
-**What caused each restart** (from the restart log and Windows' own event log; details in `~/.claude/w1307/shirabe-kekka.md`):
-- **0:50:** a restart requested by an earlier job, frame 1177. It was not the restart that's supposed to come 30 minutes after work ends.
-- **2:03:** the restart script (`jibun-saiki.ps1`) fired 12 minutes late. Work had come back in the meantime, and it didn't re-check before restarting.
-- **2:52:** an inbox line at 01:56:35 cleared the "already restarted once" mark, so the script restarted again after 30 minutes.
-- **3:38:** the script wrote that mark file empty at one point (lines 241–243), which cleared it again and caused a third restart.
-
-So there were 3 restarts with no work waiting, where the rule allows 1. The helper couldn't explain why the log has no lines at all between 2:52 and 3:31.
-
-**The fix (paper 2):** the rule is one restart 30 minutes after work ends, then none until new work arrives. The helper is changing the restart script on this machine to follow it, and keeps a backup of the old script first.
-- **Second machine:** the helper puts the same new script in a folder. I'll push it to the second machine's branch myself.
-- **Testing:** runs use a fake restart, nothing real. They count restarts with no work waiting at 30 minutes, 1, 2 and 3 hours, before and after the fix. The 12-helpers-at-once test gets built for the cloud, because it fails on this machine.
+The helper fixing the restart script for paper 2 is still working. I'll take it from there when it reports back.
 
 残り
 1. Frame 1307 paper 2: get the helper's report, then commit and push. Push the new script to the second machine's branch and start the cloud 12-people test.
