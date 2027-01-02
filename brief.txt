@@ -9,6 +9,6 @@ rl: s % sr  w 82%
 fable: 0% リセット 1/4 20:00（API 11:12）
 card: 01/02 11:14:20 ✅ 終わりました（控えから起こした札） / この間にまとまった知らせ 2本
 ura: 下請け1本動作中（枠 1307 分け1 再起動…）／直近 11:15 枠 1308 分け4 雲… 終、11:13 枠 1308 分け5 前… 終、11:05 枠 1308 分け2 預… 終／雲 公開の後の試し 順番待ち（11:19〜）・雲で回す 走行中（11:17〜）・直近 11:19 雲で回す 成功、11:19 自動…
-reply: 2027-01-02 11:18:28 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
-replyBody: The only thing left for frame 1308 right now is the cloud test, where 12 helpers work during the backup over two simulated days. It's still running, and I'll be woken when it finishes. - **Ledger:** I
+reply: 2027-01-02 11:21:51 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
+replyBody: Frame 1308 is done: the backup to GitHub works again, last pushed 2027-01-02, and its finish card is written. - **Cause:** there were three problems.   - The secrets gate blocked the 12-31 backup. The
 wait: 0
