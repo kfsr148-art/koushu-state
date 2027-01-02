@@ -2559,20 +2559,57 @@
    "sys": 0,
    "seq": 96,
    "at": 1798887097,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798887197
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1327-juuroku-wake.md",
+    "w1327-juuroku-wake-wake-1.md",
+    "w1327-juuroku-wake-wake-2.md",
+    "w1327-juuroku-wake-wake-3.md",
+    "w1327-juuroku-wake-wake-4.md"
+   ],
+   "hashiru": [],
+   "kamiSumi": [
     "w1327-juuroku-wake.md"
    ],
-   "hashiru": [
+   "ato": {
+    "w1327-juuroku-wake-wake-3.md": [
+     "w1327-juuroku-wake-wake-1.md",
+     "w1327-juuroku-wake-wake-2.md"
+    ],
+    "w1327-juuroku-wake-wake-4.md": [
+     "w1327-juuroku-wake-wake-1.md",
+     "w1327-juuroku-wake-wake-2.md"
+    ]
+   },
+   "wake": {
+    "by": "nidaime",
+    "at": 1798887331,
+    "kami": [
+     "w1327-juuroku-wake-wake-1.md",
+     "w1327-juuroku-wake-wake-2.md",
+     "w1327-juuroku-wake-wake-3.md",
+     "w1327-juuroku-wake-wake-4.md"
+    ],
+    "moto": [
+     "w1327-juuroku-wake.md"
+    ]
+   },
+   "wakeKai": [
     {
-     "kami": "w1327-juuroku-wake.md",
      "by": "nidaime",
-     "at": 1798887197
+     "at": 1798887331,
+     "shu": "toru",
+     "kami": [
+      "w1327-juuroku-wake-wake-1.md",
+      "w1327-juuroku-wake-wake-2.md",
+      "w1327-juuroku-wake-wake-3.md",
+      "w1327-juuroku-wake-wake-4.md"
+     ],
+     "moto": [
+      "w1327-juuroku-wake.md"
+     ]
     }
    ]
   }
@@ -2586,12 +2623,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798815996,
-   "ji": "toru",
-   "waku": "1177",
-   "by": "ichidai"
-  },
   {
    "at": 1798816064,
    "ji": "kaesu",
@@ -3958,6 +3989,15 @@
    "waku": "1326",
    "by": "nidaime",
    "kami": "w1326-juurokunin-wake-2.md"
+  },
+  {
+   "at": 1798887331,
+   "ji": "wakeru",
+   "waku": "1327",
+   "by": "nidaime",
+   "n": 4,
+   "shu": "toru",
+   "jun": 2
   }
  ],
  "hako": [],
