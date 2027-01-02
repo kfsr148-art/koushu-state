@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-02T16:26:45+09:00",
-    "free_mb":  8290,
+    "t":  "2027-01-02T16:32:48+09:00",
+    "free_mb":  8538,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  6320,
     "paper":  null,
-    "last_skip":  "2027-01-02 16:26:42 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 16:32:43 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 16:26:36 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 16:26:42 gh list kekka done (exit 0)",
-                     "2027-01-02 16:26:42 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-02 16:26:43 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-02 16:26:43 gh read iki/yasumi-ni.json fell: exit 1, free 8291MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-02 16:32:41 gh list kekka begin (cut after 240 s)",
+                     "2027-01-02 16:32:43 gh list kekka done (exit 0)",
+                     "2027-01-02 16:32:43 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-02 16:32:44 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-02 16:32:44 gh read iki/yasumi-ni.json fell: exit 1, free 8540MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-da",
@@ -19,13 +19,13 @@
                "url":  "https://claude.ai/code"
            },
     "claude_n":  2,
-    "matsu":  48,
+    "matsu":  50,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  20,
+                  "gap_s":  21,
                   "late_s":  null,
-                  "last_run_wall_s":  593,
-                  "last_run_sw_s":  593
+                  "last_run_wall_s":  226,
+                  "last_run_sw_s":  226
               },
     "list_state":  "ok",
     "rest_n":  0,
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2678,
-    "lap":  "mem=308 loop=324 tail=433 lock=435 log=453 rc=2678",
+    "ms":  3291,
+    "lap":  "mem=299 loop=315 tail=457 lock=458 log=487 rc=3291",
     "win_busy":  false,
     "win_at":  1798874368,
     "yasumi":  false,
@@ -46,10 +46,10 @@
     "floor":  {
                   "floor":  12,
                   "run":  1,
-                  "m":  48
+                  "m":  50
               },
     "mita":  {
-                 "ichi":  1798874776,
+                 "ichi":  1798875110,
                  "san":  1798873812
              },
     "kami_matsu":  {
@@ -72,22 +72,22 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T16:18:13",
-                    "ms":  159683,
+                    "at":  "2027-01-02T16:32:37",
+                    "ms":  10511,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
                                  "saikaku":  3,
                                  "akashi":  19,
                                  "kimari":  4,
-                                 "nokori":  27
+                                 "nokori":  28
                              },
                     "shirase":  [
-                                    "01-02 12:26 akashi kake=michi",
                                     "01-02 12:41 akashi kake=nani,michi",
                                     "01-02 13:29 akashi kake=tsugi",
                                     "01-02 14:35 nokori 作業場の残り 665 件（前 14 件・新しく 651 件：済んだ紙 11・窓 640）",
-                                    "01-02 15:25 nokori 作業場の残り 665 件（前 25 件・新しく 640 件：窓 640）"
+                                    "01-02 15:25 nokori 作業場の残り 665 件（前 25 件・新しく 640 件：窓 640）",
+                                    "01-02 16:32 nokori 作業場の残り 665 件（前 25 件・新しく 640 件：窓 640）"
                                 ]
                 }
 }
