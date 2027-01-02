@@ -1,14 +1,14 @@
 stat: 作業中
 head: 作業中、、、。
-subj: 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
-sNow:  (3/3)
-mikomi: 51分 開始 11:05 書いた 11:09 終わり 12:00
-omoteEnd: なし (今の仕事なし・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 53.3分＝直近24時間の4枠の中央値）・見込みと実測の比 1.11（直近24時間 1組・参考：今の仕事の終わりには掛けない）)
+subj: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
+sNow: 分け2 直しの返り (1/3)
+mikomi: 64分 開始 11:19 書いた 11:29 終わり 12:00
+omoteEnd: 12:00 (今の仕事 残り2段（始まり 11:19・見込み 64分（11:29 に書いた））・順番待ち 0件はまだ始めていないので見込みに入れない（参考：一件 53.3分＝直近24時間の4枠の中央値）・見込みと実測の比 1.11（直近24時間 1組・参…)
 uraEnd: 11:35 (下請け 1本（1本 6.3分＝直近24時間 53本の中央値）・雲 0本)
-rl: s % sr  w 82%
+rl: s % sr  w 83%
 fable: 0% リセット 1/4 20:00（API 11:24）
 card: 01/02 11:24:32 ✅ 終わりました（返事不要） / 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
 ura: 下請け1本動作中（枠 1307 分け2 再起動…）／直近 11:28 枠 1307 分け1 再… 終、11:15 枠 1308 分け4 雲… 終、11:13 枠 1308 分け5 前… 終／雲 走り0・直近 11:25 通しの確かめ（枠 1074） 成功、11:21 公開の後の試し 成功、11:19 雲で回す 成功
-reply: 2027-01-02 11:21:51 枠 1308 分け3〜5 本物の預け一回・雲の12人・前後の数
-replyBody: Frame 1308 is done: the backup to GitHub works again, last pushed 2027-01-02, and its finish card is written. - **Cause:** there were three problems.   - The secrets gate blocked the 12-31 backup. The
+reply: 2027-01-02 11:29:52 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
+replyBody: Paper 1 of frame 1307 found why this machine restarted four times on the night of 1-2, and the fix (paper 2) is now with a helper. **What caused each restart** (from the restart log and Windows' own e
 wait: 0
