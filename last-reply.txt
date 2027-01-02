@@ -1,14 +1,14 @@
-刻: 2027-01-02 15:29:12
+刻: 2027-01-02 15:36:18
 件名: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 
-Stopped (VAIO ~15:27). The watcher asked again (15:25) for open shelf items to go to helpers, and I didn't pass any on. I marked its inbox line done.
+I handed the first part of shelf #121 to helper 1: checking whether frames marked done really are done. It's still running, and I'll pick it up when it reports back.
 
-- **Why not:** #104 says in its body that it waits until you say "do it". The items the watcher keeps naming (#104, #105, #107, #111 and the rest) are all proposals or marked "on hold".
-- **Logged:** I recorded the mismatch in tomari. Changing the watcher's rule (from frame 1001) so it stops suggesting proposals needs your word. Until then it will likely keep asking about every 10 minutes, and I'll keep saying no.
+- **What it's doing:** it takes the 10 frames that were bundled together in one ledger line (950–957, 961 and 962). For each one it compares the done conditions with what was actually left behind, sorting them into "traces found", "no traces" and "can't confirm". The results go in `reports/t121-kiroku-tsukiawase.md`.
+- **Not yet:** the extra check on the doubtful frames and taking the done mark off the ones that fail both come after its answer. The helper won't commit; I'll do that.
+- **Also waiting on you:** frame 1314 still needs your answer.
 
-Remaining: 3 (all for frame 1314, waiting on you)
-1. Part 1's numbers on what reached origin, and the done marks.
-2. The 1-hour and 2-hour fast-forward runs.
-3. Part 2 (starts after part 1 is finished).
-
-One answer covers items 1 and 2: should the test copy's pushes go through `push-mine.ps1 -Repo <copy>`, run in the cloud, or not be measured at all?
+Remaining: 4
+1. Shelf #121, steps 1–2 for the first 10 frames (helper running).
+2. Shelf #121, steps 3–4 (after the helper's answer).
+3. Frame 1314, part 1's numbers on what reached origin, and the done marks (needs your answer).
+4. Frame 1314, the 1-hour and 2-hour fast-forward runs, then part 2 (same answer).
