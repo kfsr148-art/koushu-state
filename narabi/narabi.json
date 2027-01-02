@@ -1738,27 +1738,20 @@
    "sys": 0,
    "seq": 79,
    "at": 1798857851,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798858198
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
     "w1310-korekara-michi.md",
     "w1310-korekara-michi-wake-1.md",
-    "w1310-korekara-michi-wake-2.md"
+    "w1310-korekara-michi-wake-2.md",
+    "w1310-korekara-michi-wake-2-tsuzuki-1.md"
    ],
-   "hashiru": [
-    {
-     "kami": "w1310-korekara-michi-wake-2.md",
-     "by": "nidaime",
-     "at": 1798858198
-    }
-   ],
+   "hashiru": [],
    "kamiSumi": [
     "w1310-korekara-michi.md",
-    "w1310-korekara-michi-wake-1.md"
+    "w1310-korekara-michi-wake-1.md",
+    "w1310-korekara-michi-wake-2.md"
    ],
    "wake": {
     "by": "nidaime",
@@ -1784,7 +1777,17 @@
       "w1310-korekara-michi.md"
      ]
     }
-   ]
+   ],
+   "wakeTochuu": {
+    "w1310-korekara-michi-wake-2": 1
+   },
+   "tochuu": {
+    "n": 1,
+    "at": 1798858755,
+    "by": "nidaime",
+    "kami": "w1310-korekara-michi-wake-2-tsuzuki-1.md",
+    "kawari": "w1310-korekara-michi-wake-2.md"
+   }
   }
  ],
  "iki": {
@@ -1796,13 +1799,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798781042,
-   "ji": "tochuu",
-   "waku": "1272",
-   "by": "nidaime",
-   "n": 2
-  },
   {
    "at": 1798781052,
    "ji": "yarenai",
@@ -3126,6 +3122,13 @@
    "waku": "1310",
    "by": "nidaime",
    "kami": "w1310-korekara-michi-wake-1.md"
+  },
+  {
+   "at": 1798858755,
+   "ji": "tochuu",
+   "waku": "1310",
+   "by": "nidaime",
+   "n": 1
   }
  ],
  "hako": [],
