@@ -2072,14 +2072,45 @@
    "sys": 0,
    "seq": 85,
    "at": 1798869904,
-   "taken": {
-    "by": "ichidai",
-    "at": 1798869942
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1316-kumo-hakaru.md",
+    "w1316-kumo-hakaru-wake-1.md",
+    "w1316-kumo-hakaru-wake-2.md",
+    "w1316-kumo-hakaru-wake-3.md"
+   ],
+   "kamiSumi": [
     "w1316-kumo-hakaru.md"
+   ],
+   "hashiru": [],
+   "wake": {
+    "by": "ichidai",
+    "at": 1798870292,
+    "kami": [
+     "w1316-kumo-hakaru-wake-1.md",
+     "w1316-kumo-hakaru-wake-2.md",
+     "w1316-kumo-hakaru-wake-3.md"
+    ],
+    "moto": [
+     "w1316-kumo-hakaru.md"
+    ]
+   },
+   "wakeKai": [
+    {
+     "by": "ichidai",
+     "at": 1798870292,
+     "shu": "toru",
+     "kami": [
+      "w1316-kumo-hakaru-wake-1.md",
+      "w1316-kumo-hakaru-wake-2.md",
+      "w1316-kumo-hakaru-wake-3.md"
+     ],
+     "moto": [
+      "w1316-kumo-hakaru.md"
+     ]
+    }
    ]
   }
  ],
@@ -2092,12 +2123,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798801899,
-   "ji": "toru",
-   "waku": "1285",
-   "by": "ichidai"
-  },
   {
    "at": 1798802441,
    "ji": "tochuu",
@@ -3443,6 +3468,14 @@
    "ji": "toru",
    "waku": "1316",
    "by": "ichidai"
+  },
+  {
+   "at": 1798870292,
+   "ji": "wakeru",
+   "waku": "1316",
+   "by": "ichidai",
+   "n": 3,
+   "shu": "toru"
   }
  ],
  "hako": [],
