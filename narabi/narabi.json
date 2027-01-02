@@ -2201,14 +2201,42 @@
    "sys": 0,
    "seq": 88,
    "at": 1798872881,
-   "taken": {
-    "by": "ichidai",
-    "at": 1798873007
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1319-junban-ire.md",
+    "w1319-junban-ire-wake-1.md",
+    "w1319-junban-ire-wake-2.md"
+   ],
+   "kamiSumi": [
     "w1319-junban-ire.md"
+   ],
+   "hashiru": [],
+   "wake": {
+    "by": "ichidai",
+    "at": 1798873241,
+    "kami": [
+     "w1319-junban-ire-wake-1.md",
+     "w1319-junban-ire-wake-2.md"
+    ],
+    "moto": [
+     "w1319-junban-ire.md"
+    ]
+   },
+   "wakeKai": [
+    {
+     "by": "ichidai",
+     "at": 1798873241,
+     "shu": "toru",
+     "kami": [
+      "w1319-junban-ire-wake-1.md",
+      "w1319-junban-ire-wake-2.md"
+     ],
+     "moto": [
+      "w1319-junban-ire.md"
+     ]
+    }
    ]
   }
  ],
@@ -2221,12 +2249,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798806659,
-   "ji": "toru",
-   "waku": "1287",
-   "by": "ichidai"
-  },
   {
    "at": 1798806761,
    "ji": "toru",
@@ -3573,6 +3595,14 @@
    "at": 1798873228,
    "ji": "wakeru",
    "waku": "1318",
+   "by": "ichidai",
+   "n": 2,
+   "shu": "toru"
+  },
+  {
+   "at": 1798873241,
+   "ji": "wakeru",
+   "waku": "1319",
    "by": "ichidai",
    "n": 2,
    "shu": "toru"
