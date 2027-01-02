@@ -1866,20 +1866,41 @@
    "sys": 0,
    "seq": 81,
    "at": 1798860021,
-   "taken": {
-    "by": "nidaime",
-    "at": 1798860327
-   },
+   "taken": null,
    "sumi": null,
    "bubun": [],
    "kami": [
+    "w1312-neko.md",
+    "w1312-neko-wake-1.md",
+    "w1312-neko-wake-2.md"
+   ],
+   "hashiru": [],
+   "kamiSumi": [
     "w1312-neko.md"
    ],
-   "hashiru": [
+   "wake": {
+    "by": "nidaime",
+    "at": 1798860391,
+    "kami": [
+     "w1312-neko-wake-1.md",
+     "w1312-neko-wake-2.md"
+    ],
+    "moto": [
+     "w1312-neko.md"
+    ]
+   },
+   "wakeKai": [
     {
-     "kami": "w1312-neko.md",
      "by": "nidaime",
-     "at": 1798860327
+     "at": 1798860391,
+     "shu": "toru",
+     "kami": [
+      "w1312-neko-wake-1.md",
+      "w1312-neko-wake-2.md"
+     ],
+     "moto": [
+      "w1312-neko.md"
+     ]
     }
    ]
   }
@@ -1893,13 +1914,6 @@
   }
  },
  "kiroku": [
-  {
-   "at": 1798783135,
-   "ji": "tochuu",
-   "waku": "1269",
-   "by": "nidaime",
-   "n": 2
-  },
   {
    "at": 1798783200,
    "ji": "toru",
@@ -3228,6 +3242,14 @@
    "waku": "1309",
    "by": "nidaime",
    "n": 3
+  },
+  {
+   "at": 1798860391,
+   "ji": "wakeru",
+   "waku": "1312",
+   "by": "nidaime",
+   "n": 2,
+   "shu": "toru"
   }
  ],
  "hako": [],
