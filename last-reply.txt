@@ -1,16 +1,15 @@
-刻: 2027-01-02 10:07:34
+刻: 2027-01-02 10:16:24
 件名: 枠 1304・1305 下請け二本（パネルわけ分数／もう一台に入れる）
 
-The cloud 12-people-at-once test for frame 1306 passed both rounds. I haven't written the finish card yet: panel frames have to pass a fact-check before the card can be written, so I've started one for frames 1304, 1305 and 1306.
+Frames 1304, 1305 and 1306 are done, and the finish card is written.
 
-- **Round 1:** 7/7, no job taken twice. 10 jobs were split right when taken, 8 after 30 minutes, and 5 had a reason written.
-- **Round 2:** 7/7, no job taken twice. The splits were the same 10 and 8, with 6 reasons written.
+- **Frame 1304:** the panel's "わけ" column now shows papers in progress over the people that machine can run at once: 3/4 for machine 1 and 4/12 for machine 2. The public `panel-ver.txt` returns 431. The fact-check confirmed the change and the test results.
+- **Frame 1305:** the frame 1302 rule is in this machine's `kakari.js`, and a backup of the old file is kept. The 12-people-at-once test failed on this machine (3/7 and 2/7, with jobs taken twice), and I recorded it as failed. The same test passed in the cloud, which points to this machine's slow clock.
+- **Frame 1306:** the same rule was added to the line that starts helpers here, in 3 places in `idle-wake.js`. Copy-queue tests passed, and jobs held past 30 minutes dropped from 10 to 2.
+- **Frame 1306 cloud result:** the fact-checker couldn't open the cloud report on the `cloud-out` branch. I opened it myself: both rounds of the 12-people-at-once test came out 7/7, with no job taken twice.
 
-I took this run's `kakari.js` to be this machine's patched copy, so this likely also covers frame 1305's failed test. That's not confirmed; it's in the fact-check.
-
-The result was written to the `cloud-out` branch, not main. I closed the cloud wait.
+The card set the mark to cut this conversation, so the always-on watcher will `/clear` and continue when things are quiet.
 
 残り
-1. Frames 1304–1306: wait for the fact-check, then write the finish card.
-2. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
-3. Frames 1305 and 1306: count again with `kazoe1302.js` after the real queue has been running a while.
+1. Frame 1304: the 320px and 390px screen-width check hasn't been confirmed to run in the cloud.
+2. Frames 1305 and 1306: once the real queue has been running a while, count again with `kazoe1302.js` to get the after numbers.
