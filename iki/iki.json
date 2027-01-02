@@ -1,17 +1,17 @@
 {
-    "t":  "2027-01-02T19:14:34+09:00",
-    "free_mb":  8573,
+    "t":  "2027-01-02T19:17:41+09:00",
+    "free_mb":  8470,
     "loop_window":  true,
     "loop_how":  "title",
     "loop_pid":  2204,
     "paper":  null,
-    "last_skip":  "2027-01-02 19:14:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+    "last_skip":  "2027-01-02 19:17:38 gh read iki/yasumi-ni.json begin (cut after 240 s)",
     "log_tail":  [
-                     "2027-01-02 19:14:30 gh list kekka begin (cut after 240 s)",
-                     "2027-01-02 19:14:31 gh list kekka done (exit 0)",
-                     "2027-01-02 19:14:31 gh read iki/yasumi-ni.json begin (cut after 240 s)",
-                     "2027-01-02 19:14:32 gh read iki/yasumi-ni.json done (exit 1)",
-                     "2027-01-02 19:14:32 gh read iki/yasumi-ni.json fell: exit 1, free 8573MB, err: gh: Not Found (HTTP 404)"
+                     "2027-01-02 19:17:36 gh list kekka begin (cut after 240 s)",
+                     "2027-01-02 19:17:37 gh list kekka done (exit 0)",
+                     "2027-01-02 19:17:38 gh read iki/yasumi-ni.json begin (cut after 240 s)",
+                     "2027-01-02 19:17:38 gh read iki/yasumi-ni.json done (exit 1)",
+                     "2027-01-02 19:17:38 gh read iki/yasumi-ni.json fell: exit 1, free 8470MB, err: gh: Not Found (HTTP 404)"
                  ],
     "rc":  {
                "name":  "taba-18",
@@ -22,7 +22,7 @@
     "matsu":  54,
     "omosa":  {
                   "stage":  "list",
-                  "gap_s":  9,
+                  "gap_s":  15,
                   "late_s":  null,
                   "last_run_wall_s":  18,
                   "last_run_sw_s":  18
@@ -35,8 +35,8 @@
                      "n":  0,
                      "last":  null
                  },
-    "ms":  2296,
-    "lap":  "mem=279 loop=295 tail=406 lock=407 log=426 rc=2296",
+    "ms":  2833,
+    "lap":  "mem=270 loop=286 tail=402 lock=403 log=420 rc=2833",
     "win_busy":  false,
     "win_at":  1798881738,
     "yasumi":  false,
@@ -72,8 +72,8 @@
                    },
     "itsutsu":  {
                     "v":  1,
-                    "at":  "2027-01-02T19:08:34",
-                    "ms":  8550,
+                    "at":  "2027-01-02T19:17:35",
+                    "ms":  9591,
                     "kazu":  {
                                  "wa":  0,
                                  "karamawari":  0,
