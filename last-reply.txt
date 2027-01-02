@@ -1,24 +1,9 @@
-刻: 2027-01-02 16:27:43
+刻: 2027-01-02 16:28:53
 件名: 棚 #121 済みの枠を記録と突き合わせる（下請け）
 
-The cloud results for frame 1318 are in: after the fix, no pushes were refused. The results file is committed with a title that counts as done, and the push is still running in the background.
+The inbox line saying the 1318 cloud run had finished (16:25) was already handled: I'd read the results, written them up and committed them. I've marked it done.
 
-Run 53265689873 passed all 7 jobs. The difference only shows when 12 copies push at once while the resident keeps rewriting files:
-
-| 12 at once, twice (24 pushes) | Before fix | After fix |
-|---|---|---|
-| Pushes refused | 3 | 0 |
-| Papers that reached origin | 23 | 24 |
-| Papers given a done mark | 21 | 24 |
-| Commits left unpushed | 1 | 0 |
-| Stash left behind | 1 | 0 |
-
-- **Before the fix:** two of the refusals said "the file being edited changed while pulling in changes" and one said "autostash couldn't be restored". Those are the same two errors seen locally earlier today.
-- **After the fix:** push-mine set every done mark itself, with no hand from the window.
-- **One copy at a time** (3 rounds and the 30-minute, 1-hour and 2-hour fast-forward runs): neither version had a single refusal, double push or lost paper.
-- **Paper to done mark, 2-hour run:** 8.1 seconds before the fix and 1.3–3.4 seconds after.
-
-Once the push finishes, I'll confirm it landed on origin and clear the cloud wait.
+The commit-and-push is still running in the background. I'll confirm it reached origin once it finishes, then clear the cloud wait.
 
 Remaining: 3
 1. Frame 1318: confirm the push landed and clear the cloud wait.
