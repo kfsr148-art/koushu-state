@@ -1,14 +1,14 @@
-刻: 2027-01-02 12:06:16
+刻: 2027-01-02 12:09:15
 件名: 枠 1307 夜中の再起動3回の訳と直し（分け1・2）
 
-Frame 1309's push failed a second time. The push script refused both times because files the always-on watcher keeps writing (`state.json`, `ntfy-latest.txt`) changed while it merged in the newer main. I logged it in the stuck-work record as a timing clash and started one more try after a few minutes' gap. That third push is running in the background and hasn't reported back yet.
+Frame 1309's cloud test script is on GitHub now, as commit `2ec4c80784`. I closed the stuck-work entry.
 
-If it fails the same way again, I'll stop retrying and look at how the push script compares those files.
-
-Frame 1310 is already being worked by the second machine, so I didn't take it. I closed its inbox line.
+- **Why it kept failing:** all three tries failed because another frame had been pushed first. The push script had to merge in the newer main first, and during that merge the always-on watcher rewrote `state.json` and `ntfy-latest.txt`. The script treats that as unsafe and refuses.
+- **What worked:** that third try had already brought local up to date before it refused. So this time local was exactly one commit ahead of GitHub, and the push went straight through with nothing to merge.
+- **What's still open:** the clash will come back whenever another frame pushes during a merge. I didn't change the push script, because that's outside this frame.
 
 残り
-1. Frame 1309: confirm the push landed. Then, once paper 1's fixed `idle-wake.js` lands, start the cloud 12-people test.
+1. Frame 1309: once paper 1's fixed `idle-wake.js` lands, start the cloud 12-people test.
 2. Frame 1307: confirm the second machine is using the new restart script.
 3. Frame 1308: check the real 03:30 backup on 1-3 and whether it pushed.
 4. Frame 1304: confirm the 320px and 390px screen-width check ran in the cloud.
