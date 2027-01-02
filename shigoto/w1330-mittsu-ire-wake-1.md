@@ -6,13 +6,13 @@
 - 決め：「余計なもん足すなよ」。決まりの値は今の値のまま移す。台本の直しには承認を足さない
 
 ## する事
-1. `~/.claude/job-stack.json` が在る台（一代目）の ~/.claude に、ato/kimari-yomu.js を置き、kimari-ichidai.json を一代目の台本の今の値と突き合わせてから ~/.claude/kimari.json に置く。今の値と違う物は変えずに並べて返す
+1. `~/.claude/job-stack.json` が在る台（一代目）の ~/.claude に、ato/kimari-yomu.js を置き、kimari-ichidai.json を一代目の台本の今の値と突き合わせてから ~/.claude の kimari.json に置く。今の値と違う物は変えずに並べて返す
 2. ateru/turn-mark.js.diff・ateru/idle-wake.js.diff を当てる（当たらない所は同じ所を同じ形で手で：字の値を kimari('<鍵>', <今の値>) で包むだけ）。kakari.js はここでは触らない（分け 3 で一緒に当てる）。一代目に無い台本（nidaime-shigoto.ps1・hataraki-dai.ps1）は当てない
-3. 鍵の三つのファイルを ~/.claude/kimari-kagi/ に置き、その試しを回して止まった数と通った数を返りに書く
+3. 鍵の三つのファイルを ~/.claude の kimari-kagi/ に置き、その試しを回して止まった数と通った数を返りに書く
 4. 直す前に写し <名>.bak-w1330、直した後 node --check、通らなければ戻す
 
 ## 触る物
-- ~/.claude/kimari.json（新）・~/.claude/kimari-yomu.js（新）・~/.claude/kimari-kagi/（新・三つ）・~/.claude/turn-mark.js・~/.claude/idle-wake.js（とその写し .bak-w1330）
+- ~/.claude の kimari.json（新）・~/.claude の kimari-yomu.js（新）・~/.claude の kimari-kagi/（新・三つ）・~/.claude/turn-mark.js・~/.claude/idle-wake.js（とその写し .bak-w1330）
 - 読むだけ：koushu-handan の main の w1325-kimari-ichimai/
 
 ## 守る事
